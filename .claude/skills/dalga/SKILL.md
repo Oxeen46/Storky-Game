@@ -57,8 +57,9 @@ Worktree'lerde Unity açılmaz; Unity yalnızca ana klasörde, birleştirmeden s
    Sonuç `.orkestra/dalga-NN/raporlar/neon-inceleme.md`. Yalnızca kodda doğrulayabildiğin bulguları düzelt.
 5. **Derleme ve test (batchmode):** Safa'ya "Unity kapalı mı?" diye sor. Evet derse ana klasörde çalıştır (Unity yolu Safa'nın kurulumuna göre; varsayılan Unity Hub yolu):
    ```powershell
-   & "C:\Program Files\Unity\Hub\Editor\6000.3.27f1\Editor\Unity.exe" -batchmode -nographics -projectPath UnityProject -runTests -testPlatform EditMode -testResults .orkestra\dalga-NN\loglar\test.xml -logFile .orkestra\dalga-NN\loglar\unity.log
+   & "C:\Program Files\Unity\Hub\Editor\6000.3.27f1\Editor\Unity.exe" -batchmode -nographics -projectPath UnityProject -runTests -testPlatform EditMode -testResults "$PWD\.orkestra\dalga-NN\loglar\test.xml" -logFile .orkestra\dalga-NN\loglar\unity.log
    ```
+   `-testResults` yolu **proje klasörüne göre** çözülür: tam yol ver (`$PWD` ana klasördür). Hiç test yoksa "No tests were executed" yazar, çıkış kodu 0 olur. Derleme hatasında çıkış kodu 1 olur, hata `unity.log` içinde `error CS` satırlarıdır.
    Sonucu `kesifci`ye özetlet (hata ve başarısız test satırları). Hata varsa düzelt ve tekrarla. Unity açıksa bu adımı atla, karar paketinde "Unity'yi açınca Console'a bak" notu düş.
 6. Worktree'leri kaldır: `git worktree remove ..\Storky-wt\dNN-X` ve şerit dallarını sil.
 
