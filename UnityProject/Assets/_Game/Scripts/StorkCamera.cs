@@ -20,7 +20,7 @@ namespace Storky
         }
 
         // Bakış girdisi
-        public void ReadLook(StorkInput input, FlightSettings settings, float dt)
+        internal void ReadLook(StorkInput input, FlightSettings settings, float dt)
         {
             Vector2 cameraInput=input.Look.ReadValue<Vector2>();
             cameraInput *= input.Look.activeControl?.device is Gamepad ? settings.stickSensitivity : settings.mouseSensitivity;
