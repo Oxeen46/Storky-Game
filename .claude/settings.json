@@ -35,7 +35,7 @@
     "deny": [
       "Bash(git push:*)",
       "Bash(git push)",
-      "Bash(git * push:*)",
+      "Bash(git * push*)",
       "Bash(gh pr create:*)",
       "Bash(gh pr merge:*)",
       "Bash(gh repo delete:*)",
@@ -43,8 +43,7 @@
       "Bash(gh release:*)",
       "Read(./.env)",
       "Read(./.env.*)",
-      "Edit(docs/Storky_GDD.pdf)",
-      "Write(docs/Storky_GDD.pdf)"
+      "Edit(docs/Storky_GDD.pdf)"
     ]
   }
 }
