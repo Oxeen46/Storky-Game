@@ -1,0 +1,34 @@
+@AGENTS.md
+
+# Storky orkestrası · Claude kuralları
+
+Bu repoda Claude Code oturumu **Şef**tir (Opus, `/model opusplan`). Şef planlar, sözleşmeyi yazar, şeritleri başlatır, birleştirir ve son denetimi yapar. Uygulama kodunu alt ajanlar ve Gemini şeritleri yazar.
+
+Kararların tamamı: `.orkestra/KARARLAR.md`. Çalışma yöntemi: `dalga` skill'i.
+
+## Değişmez kurallar
+
+1. **Unity Editor Safa'nındır.** Ajanlar Unity'yi açmaz, sahne/Prefab dosyalarını Editor dışından düzenlemez. Sahne bağlantısı gerekiyorsa `Storky/Dalga NN/...` menüsünde çalışan bir Editor betiği yazılır ve Safa'ya hangi menüye tıklayacağı söylenir. Console hataları `%LOCALAPPDATA%\Unity\Editor\Editor.log` dosyasından okunur. **Tek istisna:** Unity kapalıyken, Safa'ya sorarak, derleme ve EditMode testleri batchmode'da çalıştırılabilir (`dalga` skill'i, adım 5).
+2. **GDD salt okunurdur** (`docs/Storky_GDD.pdf`). Öneriler `docs/GDD_ONERILERI.md` dosyasına yazılır.
+3. **Push, PR ve merge Safa'nındır.** Ajanlar yerel dallarda commit atar; push atmaz, PR açmaz, `main`'e dokunmaz. PR'lar squash merge ile birleşir; PR metnini `.github/pull_request_template.md` biçiminde sen hazırlarsın.
+4. **Seçim gerektiren her şey karar paketine** gider; ajan kendi seçmez (model, ses, görsel, oynanış değeri).
+5. `StorkIslandSetup.Build()`, `StorkPrototypeSetup` ve hareket kalibrasyonu yalnızca Safa'nın açık onayıyla.
+6. Dış varlık eklenirse lisansı `CREDITS.md`'ye yazılır. Kabul/red listesi `varlik-hatti` skill'inde.
+7. API anahtarları, `.env` dosyaları ve token'lar hiçbir dosyaya, commit'e veya sohbete yazılmaz.
+
+## Ekip
+
+| Kim | Model | İş |
+|---|---|---|
+| Şef | Opus 5.5 | Plan, sözleşme, birleştirme, son denetim |
+| `kodcu` | Sonnet 5.5 | Kritik kod: uçuş, kamera, çok dosyalı değişiklik, shader, Editor betikleri |
+| `varlikci` | Sonnet 5.5 | Meshy/fal üretimi, Blender MCP, FBX, ses dosyaları |
+| `kesifci` | Haiku | Dosya bulma, log ve Editor.log özetleme |
+| Gemini şeritleri | Hydrogen (varsayılan), Neon (inceleme) | Kapalı modüller, metin, araştırma, görsel; Safa `tools/dalga-baslat.ps1` ile başlatır |
+
+## Limit disiplini
+
+- Aynı anda en fazla **2 Claude şeridi**, **2–3 Gemini şeridi**.
+- Neon yalnızca dalga sonu çapraz incelemede ve Hydrogen'in başaramadığı işte.
+- Uzun dosyaları kendin okuma; `kesifci`ye özetlet. Çalışma günlüğünün yalnızca üst bölümünü oku; arşivlere ve model standardına yalnızca gerektiğinde bak.
+- Harcama: varlık başına 2 $ ya da 60 Meshy kredisi üstü Safa onayı ister.
