@@ -9,7 +9,7 @@
 ![Unity](https://img.shields.io/badge/Unity-6000.3.27f1-a78bfa?style=flat-square)
 ![Git LFS](https://img.shields.io/badge/Sanat%20varlıkları-Git%20LFS-34d399?style=flat-square)
 
-[🎮 Kurulum](#kurulum) · [🕹️ Kontroller](#kontroller) · [📒 Proje durumu](docs/CALISMA_GUNLUGU.md#guncel-durum) · [🤖 Ajan rehberi](AGENTS.md) · [📄 GDD](docs/Storky_GDD.pdf)
+[🎮 Kurulum](#kurulum) · [🕹️ Kontroller](#kontroller) · [📒 Proje durumu](docs/CALISMA_GUNLUGU.md#guncel-durum) · [🌊 İş sırası](.orkestra/PANO.md) · [🤖 Geliştirme düzeni](#gelistirme) · [📄 GDD](docs/Storky_GDD.pdf)
 
 </div>
 
@@ -46,27 +46,31 @@ Storky, bebek üretim ve kargolama şirketinde işe başlayan bir leyleğin terf
 
 Kanat çırpılmadığında otomatik süzülme devreye girer. Konmak staminayı hızlı, süzülmek yavaş yeniler. Dalışta biriken destek, burnu kaldırırken stamina harcamadan kısa süreli hız ve yükseliş sağlar. Denize düşünce leylek fabrika avlusuna döner.
 
-Duraklatma menüsünden ses, grafik, kontroller ve kamera tercihlerini düzenleyebilirsin. Klavye ve kol atamaları ayrı kaydedilir. Sağa sola uçuş dönüşünün hassasiyeti varsayılan olarak 2×. Ayrıntılar ve bekleyen testler [Oturum 5 kaydında](docs/CALISMA_GUNLUGU.md#oturum-5).
+Duraklatma menüsünden ses, grafik, kontroller ve kamera tercihlerini düzenleyebilirsin. Klavye ve kol atamaları ayrı kaydedilir. Sağa sola uçuş dönüşünün hassasiyeti varsayılan olarak 2×. Ayrıntılar ve bekleyen testler [Oturum 5 kaydında](docs/arsiv/OTURUMLAR.md#oturum-5).
 
 ## 📂 Kaynaklar
 
 | Aradığın şey | Dosya veya klasör |
 | --- | --- |
-| Güncel durum, kararlar, teknik harita ve oturum geçmişi | [Çalışma günlüğü](docs/CALISMA_GUNLUGU.md) |
+| Güncel durum, kararlar ve teknik harita | [Çalışma günlüğü](docs/CALISMA_GUNLUGU.md) |
+| İş sırası ve aktif dalga | [Orkestra panosu](.orkestra/PANO.md) |
+| Geçmiş kayıtlar | [Dalga arşivi](docs/arsiv/DALGALAR.md) · [Oturum arşivi 1–6](docs/arsiv/OTURUMLAR.md) |
+| Model ve optimizasyon kuralları | [Model standardı](docs/MODEL_STANDARDI.md) |
 | Hedeflenen oyun tasarımı | [Storky GDD](docs/Storky_GDD.pdf) |
 | Unity oyunu ve içe aktarılan varlıklar | [UnityProject](UnityProject/) · [`_Game`](UnityProject/Assets/_Game/) |
 | Düzenlenebilir Blender kaynakları | [Leylek](ArtSource/Stork/Stork_Hero_Lite.blend) · [Kuş Adası](ArtSource/Environment/BirdIsland/Storky_BirdIsland.blend) |
-| Yeni bir modelle çalışmaya başlama | [AGENTS.md](AGENTS.md) |
+| Yapay zekâ ajanlarının kuralları | [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) |
+| Lisans ve dış kaynaklar | [LICENSE](LICENSE) · [CREDITS](CREDITS.md) |
 
-## 🤖 Yeni çalışma alanı
+<a id="gelistirme"></a>
 
-GitHub’a veya klonlanmış depoya erişebilen modele şu metni gönder:
+## 🤖 Geliştirme düzeni
 
-```text
-https://github.com/Oxeen46/Storky-Game
+Storky, bir yapay zekâ orkestrasıyla geliştiriliyor. Claude Opus planlar ve denetler; Claude Sonnet ve Gemini ajanları paralel şeritlerde çalışır. Unity Editor, tasarım seçimleri, testler ve yayınlama ekipte kalır.
 
-Storky için ana daldaki AGENTS.md yönergelerini uygula. Çalışma günlüğünü okuyup
-projenin güncel durumunu ve sıradaki işi kısaca özetle.
-```
+- **Dalga:** Her hedef bir dalgadır: bir dal (`dalga/NN`), paralel şeritler, tek bir PR. `main` korumalıdır ve PR’lar squash merge ile birleşir.
+- **Ekip yüklemeleri:** Model, görsel ve ses dosyaları [Storky-TeamUploads](https://github.com/Oxeen46/Storky-TeamUploads) reposuna yüklenir. Ana projeye lisans ve bütçe kontrolünden sonra alınır.
+- **Hata ve öneri:** [Issues](https://github.com/Oxeen46/Storky-Game/issues) bölümünden bildirilebilir.
+- **Kurallar:** [AGENTS.md](AGENTS.md) · Kararlar: [.orkestra/KARARLAR.md](.orkestra/KARARLAR.md)
 
-Model, yeni oturumun numarasını çalışma günlüğünden hesaplar. Sohbet adı değiştirme aracı varsa sohbeti `Unity-Storky-N` biçiminde adlandırır.
+Telif hakkı saklıdır, ayrıntı [LICENSE](LICENSE) dosyasında.

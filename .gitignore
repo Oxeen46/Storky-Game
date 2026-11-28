@@ -77,3 +77,7 @@ crashlytics-build.properties
 # Blender otomatik yedekleri
 *.blend1
 *.blend2
+# Orkestra
+.orkestra/*/loglar/
+.env
+.env.*
