@@ -40,6 +40,7 @@ function Baslat([string]$Ad, [string]$Klasor, [string]$Model, [string]$Istem) {
     $onayBayrak = ""
     if ($Ayar.OtomatikOnay) { $onayBayrak = $Ayar.OtomatikOnay }
     $alt = @"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 Set-Location -LiteralPath '$(& $q $Klasor)'
 `$istem = @'
 $Istem
