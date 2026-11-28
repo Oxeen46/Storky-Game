@@ -34,11 +34,22 @@ if (-not (Get-Command agy -ErrorAction SilentlyContinue)) { Write-Error "agy bul
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 
 function Baslat([string]$Ad, [string]$Klasor, [string]$Model, [string]$Istem) {
+    # Komut, tirnak sorunlarini onlemek icin -EncodedCommand ile yeni pencereye aktarilir.
     $log = Join-Path $logDir "$Ad.log"
-    $bayraklar = @("-p", "`"$Istem`"", $Ayar.ModelBayragi, $Model)
-    if ($Ayar.OtomatikOnay) { $bayraklar += $Ayar.OtomatikOnay.Split(" ") }
-    $komut = "Set-Location '$Klasor'; agy $($bayraklar -join ' ') 2>&1 | Tee-Object -FilePath '$log'; Write-Host ''; Write-Host 'Serit $Ad bitti. Bu pencereyi kapatabilirsin.'"
-    Start-Process powershell -ArgumentList "-NoExit", "-Command", $komut | Out-Null
+    $q = { param($t) $t -replace "'", "''" }
+    $onayBayrak = ""
+    if ($Ayar.OtomatikOnay) { $onayBayrak = $Ayar.OtomatikOnay }
+    $alt = @"
+Set-Location -LiteralPath '$(& $q $Klasor)'
+`$istem = @'
+$Istem
+'@
+& agy -p `$istem $($Ayar.ModelBayragi) $Model $onayBayrak 2>&1 | Tee-Object -FilePath '$(& $q $log)'
+Write-Host ''
+Write-Host 'Serit $Ad bitti. Bu pencereyi kapatabilirsin.'
+"@
+    $kodlu = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($alt))
+    Start-Process powershell -ArgumentList "-NoExit", "-ExecutionPolicy", "Bypass", "-EncodedCommand", $kodlu | Out-Null
     Write-Host "  -> $Ad baslatildi ($Model) : $Klasor"
 }
 
