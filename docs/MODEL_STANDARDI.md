@@ -35,3 +35,13 @@ Sayılar, tek varlığın en ayrıntılı oyun içi sürümü için Unity’ye a
 İlk oyuncu modelinde yaklaşık **4.000 üçgen ve 1 materyal** hedefle. Daha az üçgenle kabul ölçütlerini karşılayan modeli kullan. Üst sınırın aşılmasını oyun kamerasında görülen silüet veya deformasyon ihtiyacıyla gerekçelendir. Tekrarlanan çevre modellerini aynı karede görünen kopya sayısıyla birlikte değerlendir.
 
 İlk FPS kontrolünü Unity’de FlightTest sahnesini oynatarak Game → Stats üzerinden yap. Fabrika avlusunda ve adanın büyük bölümünü gösteren uçuş açısında FPS ve kare süresini kaydet. 180 FPS hedefini aynı rotada hedef sınıftaki PC’de Windows derlemesiyle doğrula.
+
+## Oyuncu leyleği üretim hattı (29.11.2026, Opus kararı)
+
+1. **Konsept (Gemini).** Gemini Hydrogen şeridi 4 yönde konsept görseli üretir; Safa birini seçer.
+2. **Meshy.** Topology Mesh, dokusuz, Quad topoloji, hedef ~5.000 yüz. Girdi: kanatlar tam açık, önden düz bakış resmi.
+3. **Blender (varlikci + Blender MCP).** ~4.000 üçgene indirme. Kanat kökü, bacak ve boyunda düzgün kenar akışı kurulur. Meshy dokusu atılır.
+4. **Renk.** UV'ler küçük renk geçişi paletine yerleştirilir (`Stork_Palette`, en fazla 512 px). Tek materyal, normal map yok, düz gölgeleme.
+5. **İskelet.** Blender'da Storky iskeleti kurulur; Meshy kuşları iskeletlendiremiyor. Gaga ayrı kemik (Talk, Carry). Kuyruk birkaç kemik (Brake ve Parachute'ta yelpaze). Dinlenme pozu kanatlar açık.
+6. **Animasyonlar.** Liste `docs/GDD_ONERILERI.md` 8. bölümde. İlk taslağı varlikci çıkarır, Safa elden geçirir.
+7. **Yedek.** Meshy sonucu kötüyse model, konsepte bakılarak Blender'da elle yapılır.
