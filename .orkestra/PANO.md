@@ -5,32 +5,38 @@
 | | |
 | --- | --- |
 | 🔒 **Blender kilidi** | boş |
-| 🌊 **Aktif dalga** | — |
-| ⏭️ **Sıradaki dalga** | **Dalga 1 · Altyapı** (aşağıda) |
-| 💰 **Kredi durumu** | Claude API 25 $ (Console) · Meshy: ay sonu sıfırlanır · fal 19,51 $ |
+| 🌊 **Aktif dalga** | — (Dalga 1 kapandı, Safa testi ve PR bekleniyor) |
+| ⏭️ **Sıradaki dalga** | **Dalga 2 · Teknik tasarım belgesi** (aşağıda) |
+| 💰 **Kredi durumu** | Claude API 25 $ (Console) · Meshy: kredi **12 Aralık'ta sıfırlanıyor** · fal 19,51 $ |
 | 📈 **Kota notları** | Antigravity (Hydrogen/Neon) ilk hafta ölçülecek |
 
 ---
 
-## Dalga 1 · Altyapı (hedef)
+## Yol haritası (KARARLAR v7, 29.11.2026)
 
-Amaç: Paralel çalışmayı güvenli hale getirmek. Oyun özelliği eklenmez, oynanış hissi değişmez.
+### Dalga 2 · Teknik tasarım belgesi
+Kod yazılmaz. Amaç: `docs/GDD_ONERILERI.md` içindeki kararlardan **leylek kontrolcüsü sözleşmesi** çıkarmak (Dalga 3'ün girdisi).
+Kapsam: enerji modeli · uçuş · kamera · stamina · termik · başarısızlık (checkpoint, yanma, suya iniş).
+Çıktı: tek belge (`docs/` altında, yeri Şef belirler), sayısal değerler tablosu, EditMode test listesi, açık sorular (karar paketine).
+Kabul: Dalga 3 şeritleri belgeyi okuyup soru sormadan başlayabiliyor.
 
-1. Git LFS kuralları (Meshy üretiminden önce): png, tga, psd, exr, wav, ogg, mp3, glb (.gitattributes).
-2. Unity Smart Merge (UnityYAMLMerge) ayarı ve kısa kurulum notu.
-3. `StorkPrototype.cs` bölünmesi: StorkInput, StorkMotor, StorkCamera, StaminaRingView, StorkAnimation. Davranış birebir korunur.
-4. Kamera: Cinemachine'e geçiş + klavyede takip takılmasının kök nedeni.
-5. Girdiler koddan `InputSystem_Actions.inputactions` dosyasına; mevcut tuş atama sistemi çalışmaya devam eder.
-6. asmdef: Storky.Runtime / Storky.Editor / Storky.Tests.
-7. Şablon kalıntıları: TutorialInfo, Readme.asset, SampleScene; build listesi FlightTest + HumanIsland (Editor menü betiğiyle, Safa çalıştırır).
-8. Gereksiz paketler: Visual Scripting, Collab Proxy, Multiplayer Center (manifest).
-9. Uçuş matematiği için EditMode testleri.
-10. Unity batchmode ile derleme ve EditMode test komutunun ilk çalıştırılması (Unity kapalıyken, Safa'ya sorarak); komut `dalga` skill'ine yazılır.
-11. (Düşük öncelik) Unity Smart Merge ayarı.
+### Paralel hat · Leylek modeli (konsept → Meshy → Blender)
+Dalga 2 ile aynı anda yürür; kod ile çakışmaz. Aşamalar: konsept görseller (karar paketi) → Meshy üretimi → Blender'da bütçeye indirme ve palete eşleme (`varlik-hatti` skill'i, `docs/MODEL_STANDARDI.md`).
+**Meshy kredileri 12 Aralık'ta sıfırlanıyor:** konsept ve seçim şimdi, pahalı Meshy üretimi 12 Aralık'tan sonra (harcama sınırı: model başına 60 kredi, Safa onayı).
+Blender kilidi: aynı anda tek `varlikci`.
 
-Kurulumda yapıldı: belge düzeni (günlük, arşiv, model standardı), AGENTS.md revizyonu, TeamUploads klasörünün ana repodan çıkarılması.
+### Dalga 3 · Yeni FlightTest sahnesi ve leylek kontrolcüsü v2
+Dalga 2 belgesine göre yeni `FlightTest` sahnesi ve kontrolcü v2. **Eski içerik `_Legacy`'ye taşınır** (taşıma Editor menü betiğiyle, Safa çalıştırır; `.meta` dosyaları birlikte). Cinemachine ve uçuş matematiği EditMode testleri (eski Dalga 1 Faz 2) burada ele alınır.
+Ön koşul: Dalga 2 belgesi onaylı; model hattından en az geçici bir leylek modeli.
 
-Kabul: Unity'de derleme hatası yok · FlightTest ve HumanIsland'da uçuş hissi öncekiyle aynı (Safa testi) · testler yeşil · klavye takılması giderildi veya nedeni yazıldı.
+---
+
+## Dalga 1 · Altyapı (KAPANDI, 29.11.2026)
+
+Dal `dalga/01`. Yapılanlar: StorkPrototype bölündü (Input/Motor/Camera/StaminaRingView/Animation), "Stork" girdi haritası, asmdef'ler, şablon kalıntıları ve paket temizliği, Git LFS, batchmode komutu, klavye performansı analizi (D1).
+**Faz 2 (Cinemachine ve uçuş testleri) yeni yol haritasına taşındı** → Dalga 3. Gerekçe: kontrolcü v2 baştan yazılacağı için eski kod üzerine kamera ve test yatırımı boşa gider.
+Açık kalan: klavye takılmasının kesin nedeni ölçülmedi (D1 raporu aday sıralaması verdi); Safa'nın Play testi ve PR'ı bekleniyor.
+Karar paketi: `.orkestra/dalga-01/karar.md` içinde.
 
 ---
 
@@ -49,4 +55,4 @@ Codex dönemindeki "Sıradaki işler" listesi, olduğu gibi. Dalgalar planlanır
 
 ## Biten dalgalar
 
-(henüz yok)
+- **Dalga 1 · Altyapı** (dal `dalga/01`, 29.11.2026): kapandı, Safa testi ve PR bekleniyor.
