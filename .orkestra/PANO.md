@@ -7,7 +7,7 @@
 | 🔒 **Blender kilidi** | boş |
 | 🌊 **Aktif dalga** | — (Dalga 1 kapandı, Safa testi ve PR bekleniyor) |
 | ⏭️ **Sıradaki dalga** | **Dalga 2 · Teknik tasarım belgesi** (aşağıda) |
-| 💰 **Kredi durumu** | Claude API 25 $ (Console) · Meshy: kredi **12 Aralık'ta sıfırlanıyor** · fal 19,51 $ |
+| 💰 **Kredi durumu** | Claude API 25 $ (Console) · Meshy: aylık 705 kredi **12 Aralık'ta sıfırlanıyor**, harcanmayan kredi kaybolur · fal 19,51 $ |
 | 📈 **Kota notları** | Antigravity (Hydrogen/Neon) ilk hafta ölçülecek |
 
 ---
@@ -22,7 +22,7 @@ Kabul: Dalga 3 şeritleri belgeyi okuyup soru sormadan başlayabiliyor.
 
 ### Paralel hat · Leylek modeli (konsept → Meshy → Blender)
 Dalga 2 ile aynı anda yürür; kod ile çakışmaz. Aşamalar: konsept görseller (karar paketi) → Meshy üretimi → Blender'da bütçeye indirme ve palete eşleme (`varlik-hatti` skill'i, `docs/MODEL_STANDARDI.md`).
-**Meshy kredileri 12 Aralık'ta sıfırlanıyor:** konsept ve seçim şimdi, pahalı Meshy üretimi 12 Aralık'tan sonra (harcama sınırı: model başına 60 kredi, Safa onayı).
+**Meshy zamanlaması:** aylık 705 kredi 12 Aralık'ta sıfırlanıyor ve harcanmayan kredi kaybolur. Leylek modelinin Meshy denemeleri 12 Aralık'tan **ÖNCE** yapılır (harcama sınırı: model başına 60 kredi, Safa onayı).
 Blender kilidi: aynı anda tek `varlikci`.
 
 ### Dalga 3 · Yeni FlightTest sahnesi ve leylek kontrolcüsü v2
