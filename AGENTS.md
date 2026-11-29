@@ -2,7 +2,7 @@
 
 Storky: Windows PC için stilize low poly 3D leylek uçuş ve keşif oyunu. Unity 6000.3.27f1, URP 17.3, Input System. Ölçek: 1 Unity birimi = 1 m.
 
-- Kaynak sırası: Safa'nın son talimatı, sonra [docs/Storky_GDD.pdf](docs/Storky_GDD.pdf) (genel tanım), sonra [docs/KARARLAR.md](docs/KARARLAR.md) (ayrıntılı kararlar). [docs/FIKIR_TASLAKLARI.md](docs/FIKIR_TASLAKLARI.md) karar değil, taslaktır. Çelişki görürsen uygulamadan önce yaz.
+- Kaynak sırası: Safa'nın son talimatı, sonra [docs/Storky_GDD.pdf](docs/Storky_GDD.pdf) (genel tanım), sonra [docs/KARARLAR.md](docs/KARARLAR.md) (ayrıntılı kararlar). [docs/DURUM.md](docs/DURUM.md) içindeki "Alınacak kararlar" karar değildir. Çelişki görürsen uygulamadan önce yaz.
 - Yalnızca sana verilen işi yap. Sana verilen klasör ve dosyalar dışında hiçbir şeyi değiştirme, silme veya "düzeltme". Fark ettiğin başka sorunları yalnızca raporla.
 - `_Legacy/` klasörünü okuma ve referans alma.
 - Git komutu çalıştırma; commit'i yalnızca ana ajan atar.

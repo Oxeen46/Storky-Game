@@ -1,6 +1,6 @@
 # Storky · Kararlar
 
-Kaynak sırası: 1) Safa'nın son talimatı 2) [docs/Storky_GDD.pdf](Storky_GDD.pdf) 3) bu dosya. GDD oyunun genel ve yüzeysel tanımıdır; ayrıntılı kararlar burada. Çelişki görülürse uygulamadan önce Safa'ya bildirilir. Taslaklar [docs/FIKIR_TASLAKLARI.md](FIKIR_TASLAKLARI.md)'dedir ve karar değildir.
+Kaynak sırası: 1) Safa'nın son talimatı 2) [docs/Storky_GDD.pdf](Storky_GDD.pdf) 3) bu dosya. GDD oyunun genel ve yüzeysel tanımıdır; ayrıntılı kararlar burada. Çelişki görülürse uygulamadan önce Safa'ya bildirilir. Henüz alınmamış kararlar [DURUM.md](DURUM.md) içinde "Alınacak kararlar" altındadır ve karar değildir.
 
 Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 

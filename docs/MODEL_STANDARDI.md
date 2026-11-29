@@ -43,5 +43,5 @@ Sayılar, tek varlığın en ayrıntılı oyun içi sürümü için Unity’ye a
 3. **Blender (Claude + Blender MCP).** ~4.000 üçgene indirme. Kanat kökü, bacak ve boyunda düzgün kenar akışı kurulur. Meshy dokusu atılır.
 4. **Renk.** UV'ler küçük renk geçişi paletine yerleştirilir (`Stork_Palette`, en fazla 512 px). Tek materyal, normal map yok, düz gölgeleme.
 5. **İskelet.** Blender'da Storky iskeleti kurulur; Meshy kuşları iskeletlendiremiyor. Gaga ayrı kemik (Talk, Carry). Kuyruk birkaç kemik (Brake ve Parachute'ta yelpaze). Dinlenme pozu kanatlar açık.
-6. **Animasyonlar.** Liste baştan belirlenecek (bkz. `docs/FIKIR_TASLAKLARI.md`). İlk taslağı Claude çıkarır, Safa elden geçirir.
+6. **Animasyonlar.** Liste baştan belirlenecek (bkz. `docs/DURUM.md`, Alınacak kararlar). İlk taslağı Claude çıkarır, Safa elden geçirir.
 7. **Yedek.** Meshy sonucu kötüyse model, konsepte bakılarak Blender'da elle yapılır.

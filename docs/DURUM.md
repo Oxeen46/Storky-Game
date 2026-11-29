@@ -11,6 +11,16 @@
 3. Adalar (çıplak arazi).
 4. Kahraman leylek modeli.
 
+## Alınacak kararlar
+
+Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
+
+- **Yavaş uçuş:** L2 basılıyken hız sıfıra inince paraşüt pozu ve yavaş alçalma; L2 basılı değilken çok yavaşlayınca burun kendiliğinden düşer, leylek hız kazanıp süzülmeye döner (frensiz havada asılı kalınmaz).
+- **Dalgalar:** Yalnızca deniz üstünde uçarken, rastgele aralıklarla önde engel olarak beliren dalgalar; bunun dışında dalga yok.
+- **Animasyon listesi ve bebek taşıma (Carry) katmanı:** Baştan karar verilecek.
+- **Model ve dünya üretimi:** Model standardıyla birlikte yeniden düşünülecek.
+- **Açık konular:** Keşif adalarının içeriği ve teması (Safa belirleyecek), termiklerin kesin yerleşimi, dalga uyarısının biçimi, kapaklanma animasyonunun ayrıntısı, parkur görevleri ve parkur checkpoint'leri.
+
 ## Bekleyen testler
 
 - Unity Console temiz mi? Oturum 7'de Unity Editor kapalıydı; Safa açıp kontrol edecek.
@@ -18,4 +28,4 @@
 
 ## Belgeler
 
-[KARARLAR](KARARLAR.md) · [GDD](Storky_GDD.pdf) · [Fikir taslakları](FIKIR_TASLAKLARI.md) · [Model standardı](MODEL_STANDARDI.md) · [Oturumlar](oturumlar/)
+[KARARLAR](KARARLAR.md) · [GDD](Storky_GDD.pdf) · [Model standardı](MODEL_STANDARDI.md) · [Oturumlar](oturumlar/)

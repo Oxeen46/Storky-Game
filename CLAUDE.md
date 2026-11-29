@@ -12,7 +12,7 @@ Safa yalnızca test eder ve karar verir; seninle konuşur. Planlama, kod, Unity,
 - Oturum numarası = DURUM'daki son oturum + 1. İlk mesajında "Oturum N" diye belirt ve Safa'nın istemesini beklemeden sohbetin adını "Storky Oturum N" yap. Safa açıkça mevcut bir oturumu sürdürüyorsa onun numarasını kullan.
 - Sorularını işin başında tek mesajda sor, sonra durmadan bitir.
 - Safa "oturumu kapat" deyince: `docs/oturumlar/Oturum-NN.md` yaz ([Oturum-07](docs/oturumlar/Oturum-07.md) şablondur), DURUM'u ve gerekiyorsa KARARLAR'ı güncelle, commit at, push edilmemiş commit varsa hatırlat.
-- KARARLAR.md'ye yalnızca Safa'nın açıkça onayladığı kararlar girer.
+- KARARLAR.md'ye yalnızca Safa'nın açıkça onayladığı kararlar girer; onaylanan madde DURUM'daki "Alınacak kararlar"dan silinir.
 
 ## İş dağıtımı
 
