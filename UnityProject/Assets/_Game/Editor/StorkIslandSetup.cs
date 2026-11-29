@@ -40,8 +40,6 @@ namespace Storky.Editor
             var scene=SceneManager.GetActiveScene();
             if(scene.path!=Root+"Scenes/FlightTest.unity")throw new InvalidOperationException("Expected FlightTest scene.");
             if(scene.isDirty)throw new InvalidOperationException("Scene has unsaved user edits. Refusing to replace them.");
-            var player=UnityEngine.Object.FindFirstObjectByType<StorkPrototype>();
-            if(!player || player.gameObject.name!="Stork Player")throw new InvalidOperationException("Expected original Stork Player.");
             var importer=AssetImporter.GetAtPath(Fbx) as ModelImporter;
             if(!importer)throw new InvalidOperationException("Island FBX not imported.");
             var stone=Material("Island_Grey_Stone",new Color(.56f,.56f,.56f));
@@ -60,9 +58,9 @@ namespace Storky.Editor
             importer.SaveAndReimport();
             var model=AssetDatabase.LoadAssetAtPath<GameObject>(Fbx);
             if(!model)throw new InvalidOperationException("Island model load failed.");
-            // Preserve the entire original bird hierarchy; remove only other scene roots.
+            // Sahnedeki diğer kökler kaldırılır.
             Undo.IncrementCurrentGroup();int undo=Undo.GetCurrentGroup();Undo.SetCurrentGroupName("Replace training field with Bird Island");
-            foreach(var go in scene.GetRootGameObjects())if(go!=player.gameObject)Undo.DestroyObjectImmediate(go);
+            foreach(var go in scene.GetRootGameObjects())Undo.DestroyObjectImmediate(go);
 
             // Ada modeli, görünürlük ve çarpışmalar
             var island=(GameObject)PrefabUtility.InstantiatePrefab(model,scene);island.name="Bird Island - 600m";
@@ -153,32 +151,12 @@ namespace Storky.Editor
             var seaRenderer=ocean.GetComponent<MeshRenderer>();seaRenderer.sharedMaterial=seaMat;seaRenderer.shadowCastingMode=ShadowCastingMode.Off;seaRenderer.receiveShadows=false;
             ocean.GetComponent<InfiniteOcean>().follow=camera.transform;
 
-            // Oyuncunun başlangıç konumu
-            // Spawn in the open forecourt, with the bird facing away from production.
-            var court=renderers.First(r=>r.name=="Factory_Courtyard");
-            var hall=renderers.First(r=>r.name=="Factory_01_Production_Hall");
-            Vector3 forward=Vector3.ProjectOnPlane(court.bounds.center-hall.bounds.center,Vector3.up).normalized;
-            Vector3 spawn=court.bounds.center+forward*18;
-            Physics.SyncTransforms();
-            if(!Physics.Raycast(spawn+Vector3.up*100,Vector3.down,out RaycastHit ground,200,1,QueryTriggerInteraction.Ignore))throw new InvalidOperationException("Factory spawn surface missing.");
-            spawn.y=ground.point.y+.06f;
-            var body=player.GetComponent<CharacterController>();body.enabled=false;player.transform.SetPositionAndRotation(spawn,Quaternion.LookRotation(forward));body.enabled=true;
-            player.gameObject.layer=2;
-            player.followCamera=camera;player.walkSpeed=1.4f;player.flightSpeed=14;player.maxAirSpeed=62;
-            player.environmentMask=(1<<0)|(1<<detailLayer)|(1<<buildingLayer);
-            camera.transform.position=spawn-forward*5.5f+Vector3.up*2.5f;camera.transform.LookAt(spawn+Vector3.up*.85f);
-
-            // Kıyı hava akımı
-            // One light updraft, with no extra stamina regeneration.
-            var thermal=new GameObject("Coastal Updraft");thermal.transform.SetParent(env.transform);
-            var lightHouse=renderers.First(r=>r.name=="East_Headland_Lighthouse");thermal.transform.position=lightHouse.bounds.center+Vector3.up*18;
-            var draft=thermal.AddComponent<StorkUpdraft>();draft.player=player;draft.radius=20;draft.height=60;draft.acceleration=1.4f;
-            EditorUtility.SetDirty(player);EditorUtility.SetDirty(camera);EditorUtility.SetDirty(scene.GetRootGameObjects().First());
+            EditorUtility.SetDirty(camera);EditorUtility.SetDirty(scene.GetRootGameObjects().First());
             if(SceneView.lastActiveSceneView)SceneView.lastActiveSceneView.LookAt(new Vector3(0,20,0),Quaternion.Euler(48,-35,0),550);
             Undo.CollapseUndoOperations(undo);
             PrefabUtility.SaveAsPrefabAssetAndConnect(island,Root+"Prefabs/BirdIsland.prefab",InteractionMode.AutomatedAction);
             AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
-            return $"Island ready. Renderers={renderers.Length}, Colliders={colliders}, screen-size culling groups={lods}, spawn={spawn}, facing={forward}, ocean triangles=2.";
+            return $"Island ready. Renderers={renderers.Length}, Colliders={colliders}, screen-size culling groups={lods}, ocean triangles=2.";
         }
     }
 }
