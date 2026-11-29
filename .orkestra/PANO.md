@@ -5,7 +5,7 @@
 | | |
 | --- | --- |
 | 🔒 **Blender kilidi** | boş |
-| 🌊 **Aktif dalga** | **Dalga 2 · leylek modeli teslim edildi** (dal `dalga/02`). Sırada: Dalga 2 teknik tasarım belgesi, ayrı PR (dal `dalga/02b`) |
+| 🌊 **Aktif dalga** | **Dalga 3 teslim edildi, Safa Play testi bekleniyor** (PR dalga/03, rapor: `.orkestra/dalga-03/teslim/rapor.md`) |
 | ⏭️ **Sıradaki dalga** | Dalga 3 · Yeni FlightTest sahnesi ve kontrolcü v2 (aşağıda) |
 | 🛠️ **Kurulum notu** | Unity eklentisi kuruldu (unity@unity-agent-plugin 0.1.10-beta, local; MCP yok, Unity'ye yalnızca onay isteyen 'unity' komutlarıyla ulaşır). Blender MCP doğrulandı (29.11); sefer 2 sırasında eklenti bağlantısı koptu (Blender'da Add-ons → Blender MCP kapat-aç, Start MCP Server). Sefer 2 başsız Blender ile yürütüldü. |
 | 💰 **Kredi durumu** | Claude API 25 $ (Console) · Meshy: bakiye **830** (leylek için 25 harcandı; bütçe 200); aylık kredi **12 Aralık'ta sıfırlanıyor**, harcanmayan kaybolur · fal ≈ 18,4 $ (leylek için 1,12 $ harcandı; bütçe 3 $) |
