@@ -3,6 +3,7 @@
     "rootNamespace": "Storky",
     "references": [
         "Storky.Runtime",
+        "Unity.Cinemachine",
         "Unity.InputSystem",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
