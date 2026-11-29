@@ -55,6 +55,7 @@ namespace Storky.Player
         private float glancePitch;
         private float glanceYawVelocity;
         private float glancePitchVelocity;
+        private bool groundSnapped;
 
         // Yaşam döngüsü
         private void Awake()
@@ -80,6 +81,8 @@ namespace Storky.Player
 
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
+
+            if (!groundSnapped) { SnapGroundToHeading(); groundSnapped = true; }
 
             UpdateMode();
             UpdateSpeedFeel(dt);
@@ -237,7 +240,7 @@ namespace Storky.Player
         private void SnapGroundToHeading()
         {
             if (orbital == null || target == null) return;
-            orbital.HorizontalAxis.Value = Mathf.DeltaAngle(0f, target.Heading);
+            orbital.HorizontalAxis.Value = Mathf.DeltaAngle(0f, target.transform.eulerAngles.y);
         }
 
         // Hız hissi: mesafe ve FOV

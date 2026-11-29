@@ -58,6 +58,12 @@ namespace Storky.Player
 
         // Başlatma ve dışarıdan müdahale
 
+        /// <summary>Roll açısını doğrudan ayarlar (su sıyırması gibi yeniden kurma sonrası korumak için).</summary>
+        public void SetRoll(float rollDeg)
+        {
+            Roll = Mathf.Clamp(rollDeg, -tuning.maxRoll, tuning.maxRoll);
+        }
+
         /// <summary>Durumu verilen değerlere sıfırlar; stamina'ya dokunmaz.</summary>
         public void Reset(Vector3 position, float headingDeg, float speed, float pitchDeg)
         {

@@ -472,7 +472,9 @@ namespace Storky.Player
             {
                 Vector3 position = flight.Position;
                 position.y = waterHeight + tuning.skimLift;
+                float keptRoll = flight.Roll;
                 flight.Reset(position, flight.Heading, flight.V * (1f - tuning.skimSpeedLoss), Mathf.Max(flight.Pitch, 0f));
+                flight.SetRoll(keptRoll);
                 skimTimer = tuning.skimDuration;
                 WaterSkimStarted?.Invoke();
                 StorkEvents.RaiseWaterScrape();
@@ -559,12 +561,17 @@ namespace Storky.Player
             stateTimer = tuning.crashDuration;
             velocity = Vector3.zero;
             airVelocity = Vector3.zero;
+            verticalVelocity = 0f;
             CrashStarted?.Invoke();
             StorkEvents.RaiseCrash();
         }
 
         private void UpdateCrashed(float dt)
         {
+            // Yanma sırasında yer çekimiyle düşmeye devam et
+            verticalVelocity = character.isGrounded ? -groundStickSpeed : verticalVelocity - tuning.gravity * dt;
+            character.Move(Vector3.up * (verticalVelocity * dt));
+
             stateTimer -= dt;
             if (stateTimer > 0f) return;
 
