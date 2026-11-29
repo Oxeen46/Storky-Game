@@ -1,4 +1,4 @@
-# Storky Multi-AI Orkestrası · Kararlar (v6 · 28.11.2026)
+# Storky Multi-AI Orkestrası · Kararlar (v7 · 29.11.2026)
 
 Öncelik: 1) kalite 2) limit 3) kolaylık. Sabit araçlar: Claude Pro + Google AI Pro. Diğerleri geçici.
 Durum: ONAYLANDI.
@@ -19,7 +19,8 @@ Durum: ONAYLANDI.
 8. fal: ikinci 3D motor, ses efekti (ElevenLabs SFX), müzik.
 9. Blender MCP: yalnızca Claude Sonnet varlık şeridi kullanır; aynı anda tek Blender (Blender kilidi). Bütçeye indirme, palet UV, FBX, kuş animasyonları.
 10. Krediler bitince: Quaternius, Kenney, Poly Pizza (CC0 3D), Freesound CC0, Mixamo, Claude+Blender prosedürel modelleme.
-11. Sistemde yok: DeepSeek, Unity MCP, Gemini GitHub Action, Codex.
+11. Sistemde yok: DeepSeek, Gemini GitHub Action, Codex.
+11b. Unity bağlantısı (v7): Unity'nin resmi Claude Code eklentisi (unity@unity-agent-plugin, kapsam: local), Unity CLI ve Unity MCP. Yalnızca Şef kullanır ve yalnızca Safa açıkça istediğinde, o iş için. Her kullanım onay ister (settings.json "ask"). Alt ajanlar ve Gemini şeritleri Unity'ye bağlanmaz.
 
 ## B. İşleyiş: dalga modeli
 12. Hedef verilir → Opus planlar ve sözleşmeyi yazar → Safa onaylar → şeritler aynı anda çalışır → Opus birleştirir, Neon inceler → karar paketi → Safa test eder → merge.
@@ -29,7 +30,7 @@ Durum: ONAYLANDI.
 15. Arayüz: API kredisi dönemi terminalde (Claude Code CLI), sonra Claude masaüstü uygulaması → Code sekmesi.
 
 ## C. Safa'nın rolü
-16. Unity tamamen Safa'da. Tek istisna: Unity kapalıyken, Safa'ya sorarak, batchmode'da derleme ve EditMode testleri. Ajanlar kod, shader, FBX ve tek tıklık Editor menü komutları hazırlar; Console hatalarını Editor.log'dan okur.
+16. Unity tamamen Safa'da. İstisnalar: (a) Unity kapalıyken, Safa'ya sorarak, batchmode'da derleme ve EditMode testleri; (b) Safa açıkça istediğinde Unity bağlantısı (madde 11b). Ajanlar kod, shader, FBX ve tek tıklık Editor menü komutları hazırlar; Console hatalarını Editor.log'dan okur.
 17. Plan onayı, seçim (yerel seçim sayfası), Play testi, merge. Günde ~45–60 dk + Unity.
 
 ## D. Kredi ve limit
@@ -70,3 +71,6 @@ Durum: ONAYLANDI.
 4. docs/arsiv/OTURUMLAR.md: Oturum 1–6, değiştirilmeden. docs/arsiv/DALGALAR.md: yeni dalga kayıtları.
 5. "Sıradaki işler" .orkestra/PANO.md'ye taşındı. README: Codex dönemi "Yeni çalışma alanı" bölümü yerine "Geliştirme düzeni".
 6. Gemini şeritlerini Safa başlatır (1a).
+
+## H. Oyun tasarımı kararları (29.11.2026)
+Dünya, ada, uçuş fiziği, stamina, termik, kontrol, kamera ve başarısızlık kararlarının tamamı `docs/GDD_ONERILERI.md` dosyasında. Leylek kontrolcüsü ve yeni sahneler bu dosyaya göre yapılır; GDD ile çelişen yerlerde bu dosya geçerlidir (Safa onayladı).

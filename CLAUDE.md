@@ -9,6 +9,7 @@ Kararların tamamı: `.orkestra/KARARLAR.md`. Çalışma yöntemi: `dalga` skill
 ## Değişmez kurallar
 
 1. **Unity Editor Safa'nındır.** Ajanlar Unity'yi açmaz, sahne/Prefab dosyalarını Editor dışından düzenlemez. Sahne bağlantısı gerekiyorsa `Storky/Dalga NN/...` menüsünde çalışan bir Editor betiği yazılır ve Safa'ya hangi menüye tıklayacağı söylenir. Console hataları `%LOCALAPPDATA%\Unity\Editor\Editor.log` dosyasından okunur. **Tek istisna:** Unity kapalıyken, Safa'ya sorarak, derleme ve EditMode testleri batchmode'da çalıştırılabilir (`dalga` skill'i, adım 5).
+   **Unity bağlantısı:** Unity eklentisi, `unity` CLI ve Unity MCP araçları yalnızca Safa açıkça "Unity'ye bağlan ve şunu yap" dediğinde, yalnızca o iş için kullanılır. Kendiliğinden, "kolaylık olsun" diye ya da bir dalga adımı gerektirdiği için kullanılmaz; gerekiyorsa önce Safa'ya sorulur. Bu araçlar `.claude/settings.json` içinde her kullanımda onay ister ("ask"). Alt ajanlara Unity bağlantısı verilmez.
 2. **GDD salt okunurdur** (`docs/Storky_GDD.pdf`). Öneriler `docs/GDD_ONERILERI.md` dosyasına yazılır.
 3. **Push, PR ve merge Safa'nındır.** Ajanlar yerel dallarda commit atar; push atmaz, PR açmaz, `main`'e dokunmaz. PR'lar squash merge ile birleşir; PR metnini `.github/pull_request_template.md` biçiminde sen hazırlarsın.
 4. **Seçim gerektiren her şey karar paketine** gider; ajan kendi seçmez (model, ses, görsel, oynanış değeri).

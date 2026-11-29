@@ -30,7 +30,11 @@
       "Bash(git rebase:*)",
       "Bash(git clean:*)",
       "Bash(git branch -D:*)",
-      "Bash(gh api:*)"
+      "Bash(gh api:*)",
+      "Bash(unity:*)",
+      "Bash(unity)",
+      "mcp__unity",
+      "mcp__unity-mcp"
     ],
     "deny": [
       "Bash(git push:*)",

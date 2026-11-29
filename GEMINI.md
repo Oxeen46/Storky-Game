@@ -13,6 +13,7 @@
 ## Yasaklar
 
 - `.unity`, `.prefab`, `.asset`, `ProjectSettings/` ve `Packages/` dosyalarına dokunmak.
+- Unity'ye bağlanmak (Unity CLI, Unity MCP veya benzeri bir araç kullanmak).
 - `docs/Storky_GDD.pdf` dosyasını değiştirmek; öneri varsa raporuna yaz.
 - Sözleşmeyi değiştirmek; sorun görürsen raporda "Sözleşme sorunu" başlığıyla yaz ve en makul varsayımla devam et.
 - Lisansı belirsiz dış içerik eklemek.
