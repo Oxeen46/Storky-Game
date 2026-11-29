@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff739db17fbc37f40aed3ac5a5952030, type: 3}
+  m_Name: StorkTuning
+  m_EditorClassIdentifier: Storky.Runtime::Storky.Player.StorkTuning
+  gravity: 9.81
+  glideSpeed: 13
+  maxSpeed: 25
+  thrustMaxSpeed: 18
+  thrustAccel: 2
+  brakeDecel: 5
+  parachuteSpeed: 6
+  lowSpeedRegime: 2
+  stallSpeed: 6
+  stallRecoverSpeed: 10
+  stallPitch: -35
+  lowSpeedControlThreshold: 9
+  lowSpeedControlScale: 0.6
+  pitchRate: 60
+  maxPitchUp: 45
+  maxPitchDown: 60
+  autoGlideGain: 2.5
+  autoGlideLimit: 15
+  rollRate: 180
+  maxRoll: 45
+  rollMagnetThreshold: 5
+  rollMagnetDelay: 1
+  rollMagnetDuration: 0.3
+  rollTurnRate: 90
+  stickTurnRate: 45
+  maxTurnRate: 90
+  flapHeight: 4
+  flapDuration: 0.9
+  flapForceStart: 0.2
+  flapForceEnd: 0.47
+  flapCeilingStart: 120
+  flapCeilingZero: 150
+  flapStaminaCost: 7
+  thrustStaminaPerSecond: 5
+  groundEffectHeight: 2
+  groundEffectLossReduction: 0.6
+  groundEffectNormalY: 0.95
+  takeoffHeight: 6
+  takeoffSpeed: 9
+  takeoffRunHeight: 4
+  takeoffRunSpeed: 12
+  takeoffDuration: 0.6
+  jumpVelocity: 3.5
+  jumpStartDuration: 0.1
+  wingOpenDuration: 0.4
+  wingOpenMinSpeed: 8
+  walkSpeed: 1.2
+  runSpeed: 4
+  groundAccel: 8
+  groundTurnRate: 540
+  walkClipSpeed: 0.518
+  runClipSpeed: 1.851
+  idleVariantDelay: 8
+  interactRange: 1.5
+  staminaMax: 120
+  staminaLandedRegen: 60
+  staminaGlideRegen: 0.5
+  staminaThermalRegen: 20
+  staminaLowFraction: 0.25
+  crashSpeed: 10
+  wallImpactNormalSpeed: 6
+  landableNormalY: 0.8
+  skimMaxAngle: 20
+  skimMinSpeed: 10
+  skimSpeedLoss: 0.33333334
+  skimDuration: 0.4
+  skimLift: 0.3
+  crashDuration: 1
+  checkpointStillTime: 1
+  fadeDuration: 0.5
+  thermalLiftCenter: 5
+  thermalLiftEdge: 3
+  thermalFadeHeight: 10
+  thermalDefaultHeight: 50
+  boundsPushTurnRate: 20
+  worldBoundsCenter: {x: 0, y: 0}
+  worldBoundsSize: {x: 3000, y: 3000}
+  descentSpeeds:
+  - 0
+  - 6
+  - 9
+  - 12
+  - 14
+  - 18
+  - 25
+  descentValues:
+  - 3
+  - 2
+  - 1.4
+  - 1
+  - 1.2
+  - 1.5
+  - 2.5

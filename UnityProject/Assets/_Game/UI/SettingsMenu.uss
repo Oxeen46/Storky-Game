@@ -1,0 +1,71 @@
+.overlay {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.panel {
+    width: 640px;
+    max-height: 90%;
+    padding: 24px;
+    border-radius: 12px;
+    background-color: rgb(28, 34, 44);
+}
+
+.title {
+    font-size: 32px;
+    -unity-font-style: bold;
+    color: rgb(240, 244, 250);
+    margin-bottom: 12px;
+}
+
+.scroll {
+    flex-shrink: 1;
+    margin-bottom: 12px;
+}
+
+.section {
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(140, 210, 150);
+    margin-top: 14px;
+    margin-bottom: 4px;
+}
+
+.panel Slider,
+.panel SliderInt,
+.panel Toggle,
+.panel DropdownField {
+    margin: 3px 0;
+    font-size: 16px;
+    color: rgb(230, 236, 245);
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 6px;
+}
+
+.panel Slider:focus,
+.panel SliderInt:focus,
+.panel Toggle:focus,
+.panel DropdownField:focus {
+    border-color: rgb(140, 210, 150);
+}
+
+.buttons {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.buttons Button {
+    flex-grow: 1;
+    margin: 0 4px;
+    padding: 10px 6px;
+    font-size: 16px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.buttons Button:focus {
+    border-color: rgb(140, 210, 150);
+}

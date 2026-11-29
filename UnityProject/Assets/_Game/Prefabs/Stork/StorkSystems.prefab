@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3486029281914948536
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5265642901531675835}
+  - component: {fileID: 3883598747185935923}
+  - component: {fileID: 6050926563620754678}
+  - component: {fileID: 2120863819842430232}
+  - component: {fileID: 6656879277472707504}
+  - component: {fileID: 1007962474479219525}
+  - component: {fileID: 1770115190594514284}
+  m_Layer: 0
+  m_Name: StorkSystems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5265642901531675835
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3486029281914948536}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3883598747185935923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3486029281914948536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21fe8f9d704be854eb97bff64062e8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.Player.StorkCameraRig
+  settings:
+    distance: 3.6
+    height: 1.75
+    speedPullback: 5
+    flightRollMax: 22.5
+    invertY: 0
+  target: {fileID: 0}
+  blendSeconds: 0.5
+  fovSlow: 60
+  fovFast: 75
+  speedSlow: 13
+  speedFast: 25
+  targetHeight: 1
+  returnSeconds: 0.6
+  glanceYawMax: 100
+  glancePitchMax: 50
+  mouseDegreesPerPixel: 0.12
+  stickDegreesPerSecond: 140
+--- !u!114 &6050926563620754678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3486029281914948536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e75b321f06f4cd4ea12cc4ffdd71e43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.World.CheckpointService
+  stillSeconds: 1
+--- !u!114 &2120863819842430232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3486029281914948536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03d6616b4a33d4b4890fad55a56c8df5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.World.ScreenFader
+  fadeDuration: 0.5
+--- !u!114 &6656879277472707504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3486029281914948536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ed74405d1920fe4a982558705b7d93d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.UI.StaminaHud
+  controller: {fileID: 0}
+  ringSize: 84
+  ringThickness: 7
+  bottomMargin: 56
+  groundedFullOpacity: 0.18
+  blinkRate: 5
+  fadeSpeed: 6
+--- !u!114 &1007962474479219525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3486029281914948536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31b349d5fe02b6e4b8928334c6116d21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.UI.SettingsMenu
+  inputReader: {fileID: 0}
+  visualTree: {fileID: 9197481963319205126, guid: 8d0c727eb1c09494ab03be02d6d1cfbd, type: 3}
+  styleSheet: {fileID: 7433441132597879392, guid: dd42d2be244514d4bb6f2612be554b30, type: 3}
+--- !u!114 &1770115190594514284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3486029281914948536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47401a2f1407ce14fa1d83ec3bf68000, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.UI.SettingsBinder
+  menu: {fileID: 0}
