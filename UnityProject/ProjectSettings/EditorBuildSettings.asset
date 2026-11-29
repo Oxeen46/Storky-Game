@@ -4,13 +4,7 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes:
-  - enabled: 1
-    path: Assets/_Game/Scenes/FlightTest.unity
-    guid: ceb3dd292db786d4f8ca0cb0c9295732
-  - enabled: 1
-    path: Assets/_Game/Scenes/HumanIsland.unity
-    guid: 1f2f2ad6482cb3c4b88c12d2b32b27ae
+  m_Scenes: []
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
