@@ -6,7 +6,7 @@
 > **[GDD'den farklı]** = GDD'deki mevcut metinle çelişiyor; GDD güncellenene kadar bu öneri geçerlidir.
 > Sayısal değerler başlangıç değerleridir; Safa'nın Play testinden sonra ayarlanır.
 
-Son güncelleme: 29.11.2026 (dünya, mekanik, termik, uçuş fiziği ve denge oturumu)
+Son güncelleme: 29.11.2026 (dünya, mekanik, termik, uçuş fiziği ve denge oturumu; leylek animasyon listesi ve kargo taşıma)
 
 > **Ajanlar için:** Bu dosya 28–29.11.2026'da Safa ile kararlaştırılan oyun tasarımının tek kaynağıdır. Leylek kontrolcüsü, kamera, yeni sahneler ve level design bu dosyaya göre yapılır. GDD ile çeliştiği yerlerde bu dosya geçerlidir. "Reddedilen fikirler" bölümündekileri yeniden önerme.
 
@@ -20,6 +20,8 @@ Son güncelleme: 29.11.2026 (dünya, mekanik, termik, uçuş fiziği ve denge ot
 
 - **[Safa onayladı] [GDD'den farklı]** Temel oynanıştaki uçuş listesi: "kanat çırpma, süzülme, fren ve Air Roll". Dalış çıkarıldı.
 - **[Safa onayladı]** Taşınan şey her zaman bebek değildir; genel ad **kargo**. Kundakta bebek, kargo türlerinden biridir.
+- **[Safa onayladı]** **Kargo gagada taşınır** (ayakta değil). Gerekçe: arkadan ve yukarıdan bakan kamerada görünür, bacaklar iniş/fren/yürüme için boş kalır, tanıdık leylek imgesi. Her kargo türünün gagayla tutulacak bir tutma yeri vardır (bohça düğümü, sepet sapı, paket ipi).
+- **[Safa onayladı]** Kargolu görevler parkur içindedir; görev başlangıcında ve bitişinde siyah ekran geçişi olur. Bu yüzden kargo alma ve bırakma animasyonu yapılmaz.
 
 ## 2. Hikâye ve terfi yarışı
 
@@ -231,6 +233,15 @@ Son güncelleme: 29.11.2026 (dünya, mekanik, termik, uçuş fiziği ve denge ot
   6. Çatıdan düşerken A kanat açar.
   7. İniş: L2 → Brake pozu → Land (son ters çırpma) → hıza göre Idle ya da Run.
 - Teknik not: hareketi fizik sürer (root motion kapalı). Flap ve Brake ayrı Animator katmanları; vuruş kuvveti animasyon olayıyla senkron.
+- **[Safa onayladı]** **Leylek animasyon listesi (24):**
+  - Yerde (8): Idle, Walk, Run (hıza göre tek blend tree), Jump_Start (~0,1 sn), Jump_Air, Jump_Fall, Land_Soft, Interact.
+  - Kalkış ve uçuş (11): Takeoff (~0,6 sn), Glide, Glide_PitchUp, Glide_PitchDown, Lean_Left, Lean_Right (çubukla dönüşte ~20° görsel eğilme), Flap (~0,8–1,0 sn, kuvvet animasyon olayıyla), Thrust (R2, döngü), Brake, Parachute (termikte asılı kalma da bu poz), WingOpen (düşerken A).
+  - İniş ve başarısızlık (3): Land (son ters çırpma), WaterSkim (~0,4 sn), Crash (~1 sn, komik kapaklanma).
+  - Ek (2): Talk (konuşurken gaga ve baş), Idle_Variant (uzun beklemede tüy düzeltme vb.).
+  - Katman: **Carry** (gaga kapalı kargoyu tutar, boyun hafif aşağıda). Bütün animasyonların üstüne biner; kargolu ayrı animasyon seti yapılmaz. Kargonun sallanması animasyonla değil fizikle (eklem) yapılır.
+  - Kargo taşırken konuşmada gaga açılmaz; baş hareketi ve boğuk, komik ses kullanılır (varsayılan).
+  - Air Roll için ayrı animasyon yok: ±45° yatışı kod gövdeyi döndürerek yapar.
+  - Stall için ayrı animasyon yok: burun düşüşü pitch pozlarıyla gösterilir.
 
 ## 9. Başarısızlık ve kayıt
 
@@ -298,6 +309,9 @@ Bunlar Safa ile konuşulup reddedildi ya da ertelendi. Ajanlar bunları yeniden 
 | Termikte daire çizme zorunluluğu | Reddedildi | Frenle asılı kalınır |
 | Süzülme menzili ipucu (hedefte yeşil/sarı/kırmızı) | Reddedildi | — |
 | Hızlı yolculuk | Şimdilik reddedildi | Oynanış testinden sonra yeniden değerlendirilebilir |
+| Kargoyu ayakta taşımak | Reddedildi | Gagada taşınır |
+| Kargo alma / bırakma animasyonu | Reddedildi | Görev giriş-çıkışında siyah ekran |
+| Ayrı Stall animasyonu | Reddedildi | Pitch pozları yeterli |
 | Karada sığ temasın affedilmesi | Reddedildi | Karada sığ temas da yanma (yüksek risk, yüksek ödül) |
 | Tökezleme / bohça düşmesi ara cezası | Reddedildi | 10 m/s üstü yere değme doğrudan yanma |
 
