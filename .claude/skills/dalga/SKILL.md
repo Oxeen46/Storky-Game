@@ -25,7 +25,7 @@ Motor seçimi:
 - **Gemini Neon:** Yalnızca Hydrogen için riskli kapalı modül. Toplam en fazla 2–3 Gemini şeridi.
 - **Claude varlikci:** Model, ses, müzik. Aynı anda bir tane.
 
-Planı Safa'ya **tek ekranlık tablo** olarak göster ve onay bekle. Onaysız şerit başlatma.
+Planı Safa'ya **tek ekranlık tablo** olarak göster; bütün sorularını aynı mesajda sor (v7.3: sorular yalnızca başta). Safa "başla" dedikten sonra iş bitene kadar soru sorma, onay isteme; belirsiz noktada standartlara göre karar ver ve teslim raporuna yaz. "Başla" gelmeden şerit başlatma.
 
 ## 2. Sözleşme (Opus)
 1. `git switch -c dalga/NN` (main'den).
@@ -43,19 +43,16 @@ Worktree'lerde Unity açılmaz; Unity yalnızca ana klasörde, birleştirmeden s
 
 ## 4. Şeritleri başlat (aynı anda)
 - **Claude şeritleri:** `kodcu` / `varlikci` alt ajanlarını **arka planda** başlat. Prompt: çalışma klasörü yolu (`..\Storky-wt\dNN-A`), şerit dosyası yolu, dalga numarası.
-- **Gemini şeritleri:** Kendin `agy` çalıştırma. Safa'ya tek satır yaz:
-  `powershell -File tools\dalga-baslat.ps1 -Dalga NN`
-  Script, motoru `gemini-*` olan şerit dosyalarını bulup her biri için ayrı pencerede `agy` başlatır.
+- **Gemini şeritleri (v7.3):** Şef kendisi başlatır: `agy -p "<istem>" --model gemini-4-hydrogen-medium --mode accept-edits` (gerekirse arka planda, bitene kadar bekleyerek). İstemin sonuna şunu ekle: "Alt ajan veya arka plan görevi başlatma; işi kendin yap; bütün çıktı dosyaları belirtilen yolda var olmadan bitirme." Ayrıntı `gemini-serit` skill'inde.
 - Beklerken Safa'ya ne kadar süreceğini söyle; gereksiz durum mesajı atma.
 
 ## 5. Birleştirme
 1. Gemini şeritleri commit atmaz: her Gemini worktree'sinde `git add -A` + `git commit -m "Dalga NN · Şerit X"` sen yap. Sonra her şeridin raporu `..\Storky-wt\dNN-X\.orkestra\dalga-NN\raporlar\X.md`. Uzunsa `kesifci`ye özetlet.
 2. Kabul ölçütlerini rapordan ve diff'ten kontrol et. Eksik varsa aynı şeride kısa bir düzeltme turu ver (en fazla 1 tur).
 3. `dalga/NN` dalında sırayla `git merge --no-ff dalga/NN-X`. Çakışmayı sen çöz; sözleşmeyi gerekçesiz değiştirme.
-4. **Neon çapraz incelemesi:** Safa'dan iste:
-   `powershell -File tools\dalga-baslat.ps1 -Dalga NN -Inceleme`
+4. **Neon çapraz incelemesi:** Şef kendisi `agy -p ... --model <Neon modeli> --mode accept-edits` ile başlatır.
    Sonuç `.orkestra/dalga-NN/raporlar/neon-inceleme.md`. Yalnızca kodda doğrulayabildiğin bulguları düzelt.
-5. **Derleme ve test (batchmode):** Safa'ya "Unity kapalı mı?" diye sor. Evet derse ana klasörde çalıştır (Unity yolu Safa'nın kurulumuna göre; varsayılan Unity Hub yolu):
+5. **Derleme ve test (batchmode):** Unity kapalıysa ana klasörde (v7.3: "Unity kapalı mı?" sorusu işe başlamadan önce, diğer sorularla birlikte sorulur; sonra tekrar sorulmaz) çalıştır (Unity yolu Safa'nın kurulumuna göre; varsayılan Unity Hub yolu):
    ```powershell
    & "C:\Program Files\Unity\Hub\Editor\6000.3.27f1\Editor\Unity.exe" -batchmode -nographics -projectPath UnityProject -runTests -testPlatform EditMode -testResults "$PWD\.orkestra\dalga-NN\loglar\test.xml" -logFile .orkestra\dalga-NN\loglar\unity.log
    ```
@@ -72,11 +69,12 @@ Worktree'lerde Unity açılmaz; Unity yalnızca ana klasörde, birleştirmeden s
 ## 7. Kapanış
 - Safa'nın seçimlerini uygula (gerekirse küçük bir düzeltme turu).
 - `.orkestra/PANO.md`: dalgayı "Bitti"ye taşı, sıradaki dalga önerisi, harcanan kredi ve kota notu.
-- PR metnini `.github/pull_request_template.md` biçiminde `.orkestra/dalga-NN/pr.md` dosyasına yaz. Safa'ya şu komutları ver:
+- PR metnini `.github/pull_request_template.md` biçiminde `.orkestra/dalga-NN/pr.md` dosyasına yaz. Şef (v7.3, sormadan) şu komutları sırayla çalıştırır:
   ```powershell
   git push -u origin dalga/NN
   gh pr create --base main --head dalga/NN --title "Dalga NN: ..." --body-file .orkestra/dalga-NN/pr.md
   gh pr merge --squash --delete-branch
+  git switch main; git pull
   ```
 - Dalga arşivine (`docs/arsiv/DALGALAR.md`) şablona uygun kısa kayıt ekle (Safa onayıyla).
 

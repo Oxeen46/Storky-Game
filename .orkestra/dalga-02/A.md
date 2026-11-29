@@ -1,12 +1,12 @@
 # Dalga 02 · Şerit A · Oyuncu leyleği konsepti
 
 - **Motor:** gemini-hydrogen
-- **Çalışma klasörü:** ..\Storky-wt\d02-A
-- **Dal:** dalga/02-A
+- **Çalışma klasörü:** ana repo (worktree yok)
+- **Dal:** dalga/02
 - **Rapor:** .orkestra/dalga-02/raporlar/A.md
 
 ## Bağlam (bu görev kendi başına yeterlidir)
-Storky, bebek üretim ve kargo şirketinde işe başlayan, insan gibi konuşan, bahçeli müstakil evde yaşayan bir leylektir. Oyun Unity ile yapılan, üçüncü şahıs uçuş oyunudur. Dünya stilize, sıcak renkli, low poly. Oyuncu leyleği çoğunlukla uçarken **arkadan ve hafif yukarıdan** görür. Bu görseller konsept seçimi içindir; seçilen yön Meshy ile 3D modele çevrilecek, sonra düşük üçgenli ve iskeletli hâle getirilecektir. Bu yüzden silüet ve düz renk alanları süsten önemlidir. Terminal komutu çalıştırma (görsel üretimi dışında); commit ve push atma.
+Storky, bebek üretim ve kargo şirketinde işe başlayan, insan gibi konuşan, bahçeli müstakil evde yaşayan bir leylektir. Oyun Unity ile yapılan, üçüncü şahıs uçuş oyunudur. Dünya stilize, sıcak renkli, low poly. Oyuncu leyleği çoğunlukla uçarken **arkadan ve hafif yukarıdan** görür. Bu görseller konsept seçimi içindir; seçilen yön Meshy ile 3D modele çevrilecek, sonra düşük üçgenli ve iskeletli hâle getirilecektir. Bu yüzden silüet ve düz renk alanları süsten önemlidir. Terminal komutu çalıştırma (görsel üretimi dışında); commit ve push atma. **Alt ajan veya arka plan görevi başlatma; işi kendin yap; bütün çıktı dosyaları belirtilen yolda var olmadan bitirme.**
 
 ## Amaç
 4 farklı konsept yönü üret. Her yön farklı bir **oran ve silüet fikri** taşısın (ör. boyun/gövde/kanat oranı, bacak uzunluğu, kafa ve gaga boyutu, gövde yuvarlaklığı). Yönleri sen yaz ve adlandır (dosya adı için `kucuk_ascii_ad`). **Yönlerden biri sade ve aksesuarsız olsun.**
