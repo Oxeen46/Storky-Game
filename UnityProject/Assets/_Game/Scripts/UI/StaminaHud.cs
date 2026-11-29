@@ -46,6 +46,7 @@ namespace Storky.UI
             host.SetActive(false);
             document = host.AddComponent<UIDocument>();
             PanelSettings panel = ScriptableObject.CreateInstance<PanelSettings>();
+            panel.themeStyleSheet = Resources.Load<ThemeStyleSheet>("StorkyHudTheme");
             panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
             panel.referenceResolution = new Vector2Int(1920, 1080);
             panel.sortingOrder = 50f;

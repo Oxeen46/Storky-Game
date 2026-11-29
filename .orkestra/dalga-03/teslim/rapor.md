@@ -62,3 +62,30 @@ Meshy ve fal harcaması yok. Console harcaması: 8 alt ajan çalışması.
 10. Suya alçak açıyla temas (sıyırma) ve suya düşme.
 11. Kamera: yerde serbest, havada takip, yatış ayarı, hızla FOV.
 12. Ayarlar menüsü: hepsi çalışıyor ve kaydediliyor mu?
+
+## Kontrol turu (dal `dalga/03-duzeltme`)
+
+Ekran görüntüleri: `.orkestra/dalga-03/teslim/kontrol/` (flighttest.png, humanisland.png; toplam 3 görüntü alındı).
+
+### Bulunan ve düzeltilen
+1. **HumanIsland'da eski "Stork Player" (Missing Prefab, guid 6be02390…)** kalmıştı; önceki raporumdaki "eski oyuncu yok" tespiti yanlıştı (nesne eksik prefab olduğu için adıyla bulunamamıştı). Silindi; "Prefab instance problem" hatası gitti. Kontrol betiği (`StorkyKontrol`) eksik prefab nesnelerini, eksik script'leri tarar: FlightTest ve `Assets/_Game/Prefabs` temiz (0), HumanIsland'da 1 eksik prefab. Sahne kökleri artık yalnızca Environment, Main Camera, Storky, StorkSystems, CheckpointMarker, Thermal. Eski kamera düzeni/UI/termik kalıntısı bulunmadı.
+2. **Boş referanslar:** iki sahnede `StorkController.cameraTransform`, `StorkCameraRig.target`, `StaminaHud.controller`, `SettingsMenu.inputReader`, `SettingsBinder.menu` boştu (çalışma anında bulunuyorlardı); sahnelerde dolduruldu (`StorkyKontrolBaglanti`). Prefab'larda kalan boşlar yalnızca prefab içinde anlamsız olanlar (sahne referansları) ve fizik materyali alanları. StorkTuning, input dosyası, Animator Controller, CinemachineBrain, UXML/USS atanmış.
+3. **UI Toolkit uyarısı** "No Theme Style Sheet set to PanelSettings": HUD ve menü `Resources/StorkyHudTheme.tss` temasını artık atıyor. Play'de Console'da hata/uyarı kalmadı.
+4. **Kamera başlangıçta leyleğin önündeydi** olasılığına karşı: yer kamerasının yatay ekseni ilk karede leyleğin yönüne (kök yaw) hizalanıyor; `SnapGroundToHeading` artık `Heading` yerine kök yaw'ı kullanıyor (yerdeyken Heading güncel değildi, inişte yanlış arkaya kayabilirdi). Sayısal kontrol: iki sahnede kamera leyleğin 3–3,6 m arkasında, kamera yönü leylek yönüyle aynı.
+5. **(a) Kamera yatış işareti:** koddan doğrulandı, değişiklik yok. Model görseli `Euler Z = -Roll` (roll+ = sağa yatış = sağ kanat aşağı); Cinemachine `Dutch` `AngleAxis(Dutch, forward)` ile uygulanıyor (kaynak: CameraState.cs). Kamera `-Roll·k` ile aynı yöne yatıyor, ufuk sağa yatışta doğru yöne eğilir. Play'de görsel doğrulanmadı (uçuş girdisi verilmedi).
+6. **(b) Crash'te donma:** `Crashed` durumunda artık yer çekimiyle düşüyor, yere oturuyor (`UpdateCrashed`).
+7. **(c) Su sıyırmasında Air Roll** korunuyor (`FlightModel.SetRoll`, sıyırmada Reset sonrası geri yazılıyor).
+8. **(d) Flap olayı:** FBX klibi 0,9 sn, 30 fps; `OnFlapForce` olayı 0,3333 sn'de (Unity'nin okuduğu `AnimationEvent.time`), doğrulandı.
+
+### Play kontrolü (her sahne, ~7 sn)
+- FlightTest: Console'da error/exception/uyarı yok. Leylek yerde (Grounded), zeminin üstünde (yüzey üstünde 0,06 m), Animator "Idle" klibini oynuyor, kamera arkasında, HUD halkası görünüyor.
+- HumanIsland: aynı; leylek meydanda çeşmenin yanındaki zeminde, kamera arkasında.
+- Test: derleme temiz, EditMode 41/41 geçti.
+
+### Kalan sorunlar
+- **Idle pozunda kanatlar yukarı V şeklinde açık görünüyor** (Idle klibinin pozu; model/animasyon işi, Dalga 2 klibi). Safa karar verir (Idle'ı sıkı kanatlı yapmak ya da başka klibe geçmek).
+- Termik parçacıkları düz beyaz kareler olarak görünüyor (yer tutucu).
+- Ayarlar menüsü ve gamepad gezinmesi Play'de elle denenmedi; uçuş, iniş, crash ve su senaryoları girdi gerektirdiği için denenmedi.
+- Yatış işareti kodla doğrulandı, ekranda doğrulanmadı.
+- Önceki turdan: stall'dan V≈4 altında kurtulmak zor olabilir; `Carry` klibi yok; ses yok.
+- **Safa Play testine önce `FlightTest` sahnesiyle başlamalı** (düz avlu, termik 40 m ileride); sonra HumanIsland.
