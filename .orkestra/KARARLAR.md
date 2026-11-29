@@ -1,4 +1,4 @@
-# Storky Multi-AI Orkestrası · Kararlar (v7.1 · 29.11.2026)
+# Storky Multi-AI Orkestrası · Kararlar (v7.2 · 29.11.2026)
 
 Öncelik: 1) kalite 2) limit 3) kolaylık. Sabit araçlar: Claude Pro + Google AI Pro. Diğerleri geçici.
 Durum: ONAYLANDI.
@@ -45,7 +45,7 @@ Durum: ONAYLANDI.
     Lisans red: CC BY-NC, CC BY-ND, CC BY-SA, GPL kod, "kişisel kullanım", lisansı belirsiz. Yayından önce mağazanın AI beyan kuralı kontrol edilir.
 24. AGENTS.md tek kural kaynağı (Codex döneminden korunur). CLAUDE.md ve GEMINI.md ona yönlendirir.
 
-25. GitHub düzeni: fork yok. Tek repo. main korumalı (ruleset main-koruma). Her dalga bir dal (dalga/NN) ve bir PR; PR'lar squash merge, birleşen dal otomatik silinir. PR şablonu .github/pull_request_template.md. Şerit dalları yereldir. Claude yerel commit atar. **v7.1:** Push, PR açma ve squash merge'ü Şef yapar, ama yalnızca Safa'ya sorup "tamam" aldıktan sonra (settings.json "ask"). Force push ve main'e doğrudan push yasak. Geri alma: `git revert` ile yeni PR ya da GitHub'daki PR sayfasında Revert düğmesi. Safa her push'tan sonra GitHub'da değişiklikleri kontrol eder.
+25. GitHub düzeni: fork yok. Tek repo. main korumalı (ruleset main-koruma). Her dalga bir dal (dalga/NN) ve bir PR; PR'lar squash merge, birleşen dal otomatik silinir. PR şablonu .github/pull_request_template.md. Şerit dalları yereldir. Claude yerel commit atar. **v7.2:** Şef her dalganın sonunda testler geçince push eder, PR açar, squash merge eder ve dalı siler; Safa'ya ayrıca "pushlayayım mı" diye sormaz. Bu komutlar settings.json'da "ask" listesindedir; otomatik modda Şef kendi değerlendirir, izin ekranı çıkarsa Safa onaylar. Merge'den sonra Şef, main'e neyin girdiğini PR bağlantısıyla kısaca bildirir; Safa GitHub'dan kontrol eder. Safa beğenmezse ilgili squash commit `git revert` ile yeni bir PR üzerinden geri alınır (ya da GitHub'daki Revert düğmesi). Değişmeyenler: force push yasak, main'e doğrudan push yasak, alt ajanlar ve Gemini şeritleri asla push atmaz, ajanlar kendi izin ayarlarını değiştirmez.
 26. Ekip (3 collaborator): UYGULANDI. Ana repoda yazma yetkisi kaldırıldı (repo açık, çekebilirler). Yüklemeler için ayrı repo: Storky-TeamUploads (orada yazma yetkileri var). Sebep: klasör bazlı yetki GitHub'da yalnızca ücretli planlı private repolarda var.
 
 ## F. Repo değişiklikleri (ilk dalga: altyapı)
