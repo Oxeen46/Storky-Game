@@ -1165,11 +1165,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6086814468101432489, guid: f653f6ac631aee842bc1c43045497503, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 697995669}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f653f6ac631aee842bc1c43045497503, type: 3}
+--- !u!114 &463292839 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2595278649051819195, guid: f653f6ac631aee842bc1c43045497503, type: 3}
+  m_PrefabInstance: {fileID: 463292838}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 478bb6ccabc1cc64d813a5cbfe21976f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.Player.StorkInputReader
+--- !u!114 &463292840 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6086814468101432489, guid: f653f6ac631aee842bc1c43045497503, type: 3}
+  m_PrefabInstance: {fileID: 463292838}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e8ef8876ed75284b8b8710858cad7ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.Player.StorkController
 --- !u!64 &481321392
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -16158,10 +16184,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1007962474479219525, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+      propertyPath: inputReader
+      value: 
+      objectReference: {fileID: 463292839}
+    - target: {fileID: 1770115190594514284, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+      propertyPath: menu
+      value: 
+      objectReference: {fileID: 1424848275}
     - target: {fileID: 3486029281914948536, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
       propertyPath: m_Name
       value: StorkSystems
       objectReference: {fileID: 0}
+    - target: {fileID: 3883598747185935923, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 463292840}
     - target: {fileID: 5265642901531675835, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -16202,11 +16240,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6656879277472707504, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+      propertyPath: controller
+      value: 
+      objectReference: {fileID: 463292840}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+--- !u!114 &1424848275 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1007962474479219525, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+  m_PrefabInstance: {fileID: 1424848274}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31b349d5fe02b6e4b8928334c6116d21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.UI.SettingsMenu
 --- !u!64 &1431945571
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -16867,75 +16920,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -763206399299559191, guid: 82e374af6edcf864e8635c0dee3af6f1, type: 3}
---- !u!1001 &1686270667
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1433157653682696752, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: followCamera
-      value: 
-      objectReference: {fileID: 697995665}
-    - target: {fileID: 1433157653682696752, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: environmentMask.m_Bits
-      value: 769
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134455145374125146, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -11.373117
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134455145374125146, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 19.31001
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134455145374125146, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 86.20681
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134455145374125146, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.12350554
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134455145374125146, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134455145374125146, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.9923439
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134455145374125146, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134455145374125146, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134455145374125146, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134455145374125146, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2724471440162087394, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_Name
-      value: Stork Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 2724471440162087394, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
-      propertyPath: m_Layer
-      value: 2
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6be023908eebcdc498f0f1373f5faa46, type: 3}
 --- !u!64 &1717945939
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -17778,7 +17762,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1593424451}
   - {fileID: 697995669}
-  - {fileID: 1686270667}
   - {fileID: 463292838}
   - {fileID: 1424848274}
   - {fileID: 1039147079}

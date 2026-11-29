@@ -311,10 +311,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1007962474479219525, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+      propertyPath: inputReader
+      value: 
+      objectReference: {fileID: 1120811887}
+    - target: {fileID: 1770115190594514284, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+      propertyPath: menu
+      value: 
+      objectReference: {fileID: 783009924}
     - target: {fileID: 3486029281914948536, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
       propertyPath: m_Name
       value: StorkSystems
       objectReference: {fileID: 0}
+    - target: {fileID: 3883598747185935923, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1120811888}
     - target: {fileID: 5265642901531675835, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -355,11 +367,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6656879277472707504, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+      propertyPath: controller
+      value: 
+      objectReference: {fileID: 1120811888}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+--- !u!114 &783009924 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1007962474479219525, guid: 6cddff236c483474ca6dd8a08f110c4c, type: 3}
+  m_PrefabInstance: {fileID: 783009923}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31b349d5fe02b6e4b8928334c6116d21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.UI.SettingsMenu
 --- !u!1001 &1120811886
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -412,11 +439,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6086814468101432489, guid: f653f6ac631aee842bc1c43045497503, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1281859489}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f653f6ac631aee842bc1c43045497503, type: 3}
+--- !u!114 &1120811887 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2595278649051819195, guid: f653f6ac631aee842bc1c43045497503, type: 3}
+  m_PrefabInstance: {fileID: 1120811886}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 478bb6ccabc1cc64d813a5cbfe21976f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.Player.StorkInputReader
+--- !u!114 &1120811888 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6086814468101432489, guid: f653f6ac631aee842bc1c43045497503, type: 3}
+  m_PrefabInstance: {fileID: 1120811886}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e8ef8876ed75284b8b8710858cad7ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Storky.Runtime::Storky.Player.StorkController
 --- !u!1 &1281859485
 GameObject:
   m_ObjectHideFlags: 0
