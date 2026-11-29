@@ -5,7 +5,11 @@ description: Gemini (Antigravity CLI) şeridi için görev dosyası yazma kurall
 
 # Gemini şeridi
 
-Gemini şeritleri Antigravity CLI (`agy`) ile, Safa'nın `tools\dalga-baslat.ps1` komutuyla başlar. Claude `agy`'yi kendisi çağırmaz.
+Gemini şeritlerini (v7.3) Şef kendisi başlatır:
+```
+agy -p "<istem>" --model gemini-4-hydrogen-medium --mode accept-edits
+```
+Gerekirse arka planda çalıştırılır; Şef bitene kadar bekler. **Her istemin sonuna şu cümle eklenir:** "Alt ajan veya arka plan görevi başlatma; işi kendin yap; bütün çıktı dosyaları belirtilen yolda var olmadan bitirme." Bitince çıktı dosyalarının varlığı kontrol edilir. Gemini başarısız olursa (eksik dosya, kota, hata) görseller fal ile üretilir; Safa'ya sorulmaz, durum teslim raporuna yazılır.
 
 ## Model seçimi
 | İş | Model |
@@ -17,7 +21,7 @@ Gemini şeritleri Antigravity CLI (`agy`) ile, Safa'nın `tools\dalga-baslat.ps1
 | Riskli kapalı modül, Hydrogen'in başaramadığı iş | Neon |
 | Dalga sonu çapraz inceleme (script `-Inceleme` ile) | Neon |
 
-Neon kotası çabuk bitiyor: bir dalgada en fazla 1 Neon şeridi + 1 inceleme.
+Neon kotası çabuk bitiyor: bir dalgada en fazla 1 Neon şeridi + 1 inceleme (Neon için `--model` değerini Şef değiştirir).
 
 ## Görev dosyası nasıl yazılır
 Gemini bu sohbeti, planı ve diğer şeritleri **görmez**. Şerit dosyası kendi başına yeterli olmalı:

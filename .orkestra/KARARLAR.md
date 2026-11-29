@@ -1,4 +1,4 @@
-# Storky Multi-AI Orkestrası · Kararlar (v7.2 · 29.11.2026)
+# Storky Multi-AI Orkestrası · Kararlar (v7.3 · 29.11.2026)
 
 Öncelik: 1) kalite 2) limit 3) kolaylık. Sabit araçlar: Claude Pro + Google AI Pro. Diğerleri geçici.
 Durum: ONAYLANDI.
@@ -12,7 +12,7 @@ Durum: ONAYLANDI.
    - Gemini 4 Neon: kotası çabuk bitiyor; yalnızca dalga başına 1 çapraz inceleme ve Hydrogen'in başaramadığı iş.
    - Orchestrator (Neon): yalnızca istisna.
    - Aynı anda 2–3 şerit; her şerit tek agy çağrısında toplu iş yapar (her çağrı yeni oturum = kota).
-   - Gemini şeritlerini Safa tek komutla başlatır (dalga-baslat.ps1); Google kurallarındaki gri alanı önler.
+   - **v7.3:** Gemini şeritlerini Şef kendisi başlatır: `agy -p "<istem>" --model gemini-4-hydrogen-medium --mode accept-edits` (gerekirse arka planda, bitene kadar bekleyerek). Her istemin sonuna şu eklenir: "Alt ajan veya arka plan görevi başlatma; işi kendin yap; bütün çıktı dosyaları belirtilen yolda var olmadan bitirme." Gemini başarısız olursa görseller fal ile üretilir. (`dalga-baslat.ps1` artık zorunlu değil.)
 5. Antigravity içindeki Claude/GPT modelleri: bonus, sistemin parçası değil (kota güvenilmez, bazıları 30 Kasım'da kalkıyor). Argon da 30 Kasım'da kalkıyor.
 6. Gemini uygulaması: sisteme bağlanmaz. Görseller Antigravity CLI içinden (Pro kotası) üretilir. Uygulama yalnızca Safa'nın kişisel kullanımı.
 7. Meshy: ana 3D motor. Krediler ay sonunda sıfırlanıyor, önce bu harcanır. API/MCP bakiye ortaklığı kurulumda test edilecek.
@@ -26,7 +26,9 @@ Durum: ONAYLANDI.
 12. Hedef verilir → Opus planlar ve sözleşmeyi yazar → Safa onaylar → şeritler aynı anda çalışır → Opus birleştirir, Neon inceler → karar paketi → Safa test eder → merge.
 13. Şerit = kendi görevi, kendi dosyaları ve kendi çalışma kopyası olan tek bir paralel işçi. Ajanlar birbiriyle konuşmaz. Senkron: sözleşme + dosya sahipliği + her şeride ayrı git worktree + rapor dosyası. Panoyu yalnızca Opus günceller.
 14. Her şey yerel diskte: .orkestra/PANO.md (yalnız Opus), .orkestra/dalga-NN/ (sözleşme, şerit görev dosyaları, raporlar), her şeride ayrı git worktree klasörü. GitHub canlı koordinasyon için kullanılmaz.
-14b. Claude şeritleri Claude Code alt ajanı olarak, Gemini şeritleri Safa'nın tek komutuyla agy headless olarak başlar. Meshy/fal/Blender MCP Claude'dan çağrılır. Kopyala-yapıştır yok.
+14b. Claude şeritleri Claude Code alt ajanı olarak, Gemini şeritleri (v7.3) Şef'in kendi çalıştırdığı `agy -p ... --mode accept-edits` ile başlar. Meshy/fal/Blender MCP Claude'dan çağrılır. Kopyala-yapıştır yok.
+14c. **Sorular yalnızca başta (v7.3):** Şef bir işe başlamadan önce bütün sorularını tek mesajda sorar. Safa "başla" dedikten sonra iş bitene kadar soru sorulmaz ve onay istenmez. Belirsiz noktada Şef standartlara (MODEL_STANDARDI, GDD_ONERILERI, varlik-hatti) göre karar verir ve kararı teslim raporuna yazar.
+14d. **Varlık işi iki seferde (v7.3):** (1) konsept ve karar sayfası, Safa seçer; (2) model, renk, iskelet, animasyon, teslim, push, PR ve merge.
 15. Arayüz: API kredisi dönemi terminalde (Claude Code CLI), sonra Claude masaüstü uygulaması → Code sekmesi.
 
 ## C. Safa'nın rolü
@@ -35,6 +37,7 @@ Durum: ONAYLANDI.
 
 ## D. Kredi ve limit
 18. Harcama sırası: Meshy → Claude API 25 $ (Epic MegaJam promosyonu) → fal → abonelikler.
+   - **v7.3 bütçe:** oyuncu leyleği için toplam 200 Meshy kredisi ve 3 $ fal; bütçe içinde sorulmaz. Bütçe dolarsa iş durmaz: ek kredi gerektirmeyen her şey eldeki en iyi sonuçla tamamlanır, ek harcama isteği teslim raporunun en üstüne yazılır ve Safa sonra onaylar. Harcanan her kredi rapora ve PANO'ya yazılır.
 19. Claude API kullanımı: terminalde `claude` → /login → Claude Console hesabı. Bitince: /logout → /login → yalnızca Claude Pro. ANTHROPIC_API_KEY ortam değişkeni tanımlı olmamalı. Auto-reload kapalı kalır.
 20. Paralellik: Claude en fazla 2, Gemini 2–3 şerit. Hydrogen varsayılan, Neon yalnızca kritik inceleme. İlk hafta Antigravity kotası ölçülür.
 
@@ -45,7 +48,7 @@ Durum: ONAYLANDI.
     Lisans red: CC BY-NC, CC BY-ND, CC BY-SA, GPL kod, "kişisel kullanım", lisansı belirsiz. Yayından önce mağazanın AI beyan kuralı kontrol edilir.
 24. AGENTS.md tek kural kaynağı (Codex döneminden korunur). CLAUDE.md ve GEMINI.md ona yönlendirir.
 
-25. GitHub düzeni: fork yok. Tek repo. main korumalı (ruleset main-koruma). Her dalga bir dal (dalga/NN) ve bir PR; PR'lar squash merge, birleşen dal otomatik silinir. PR şablonu .github/pull_request_template.md. Şerit dalları yereldir. Claude yerel commit atar. **v7.2:** Şef her dalganın sonunda testler geçince push eder, PR açar, squash merge eder ve dalı siler; Safa'ya ayrıca "pushlayayım mı" diye sormaz. Bu komutlar settings.json'da "ask" listesindedir; otomatik modda Şef kendi değerlendirir, izin ekranı çıkarsa Safa onaylar. Merge'den sonra Şef, main'e neyin girdiğini PR bağlantısıyla kısaca bildirir; Safa GitHub'dan kontrol eder. Safa beğenmezse ilgili squash commit `git revert` ile yeni bir PR üzerinden geri alınır (ya da GitHub'daki Revert düğmesi). Değişmeyenler: force push yasak, main'e doğrudan push yasak, alt ajanlar ve Gemini şeritleri asla push atmaz, ajanlar kendi izin ayarlarını değiştirmez.
+25. GitHub düzeni: fork yok. Tek repo. main korumalı (ruleset main-koruma). Her dalga bir dal (dalga/NN) ve bir PR; PR'lar squash merge, birleşen dal otomatik silinir. PR şablonu .github/pull_request_template.md. Şerit dalları yereldir. Claude yerel commit atar. **v7.2:** Şef her dalganın sonunda testler geçince push eder, PR açar, squash merge eder ve dalı siler; Safa'ya ayrıca "pushlayayım mı" diye sormaz. **v7.3:** Push, PR ve merge sormadan yapılır; bu komutlar artık settings.json'da "allow" listesindedir (force push ve main'e doğrudan push "deny"). Merge'den sonra Şef, main'e neyin girdiğini PR bağlantısıyla kısaca bildirir; Safa GitHub'dan kontrol eder. Safa beğenmezse ilgili squash commit `git revert` ile yeni bir PR üzerinden geri alınır (ya da GitHub'daki Revert düğmesi). Değişmeyenler: force push yasak, main'e doğrudan push yasak, alt ajanlar ve Gemini şeritleri asla push atmaz, ajanlar kendi izin ayarlarını değiştirmez.
 26. Ekip (3 collaborator): UYGULANDI. Ana repoda yazma yetkisi kaldırıldı (repo açık, çekebilirler). Yüklemeler için ayrı repo: Storky-TeamUploads (orada yazma yetkileri var). Sebep: klasör bazlı yetki GitHub'da yalnızca ücretli planlı private repolarda var.
 
 ## F. Repo değişiklikleri (ilk dalga: altyapı)

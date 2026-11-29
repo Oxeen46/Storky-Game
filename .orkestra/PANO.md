@@ -5,9 +5,10 @@
 | | |
 | --- | --- |
 | 🔒 **Blender kilidi** | boş |
-| 🌊 **Aktif dalga** | — (Dalga 1 kapandı, Safa testi ve PR bekleniyor) |
-| ⏭️ **Sıradaki dalga** | **Dalga 2 · Teknik tasarım belgesi** (aşağıda) |
-| 💰 **Kredi durumu** | Claude API 25 $ (Console) · Meshy: aylık 705 kredi **12 Aralık'ta sıfırlanıyor**, harcanmayan kredi kaybolur · fal 19,51 $ |
+| 🌊 **Aktif dalga** | **Dalga 2 · leylek modeli teslim edildi** (dal `dalga/02`). Sırada: Dalga 2 teknik tasarım belgesi, ayrı PR (dal `dalga/02b`) |
+| ⏭️ **Sıradaki dalga** | Dalga 3 · Yeni FlightTest sahnesi ve kontrolcü v2 (aşağıda) |
+| 🛠️ **Kurulum notu** | Unity eklentisi kuruldu (unity@unity-agent-plugin 0.1.10-beta, local; MCP yok, Unity'ye yalnızca onay isteyen 'unity' komutlarıyla ulaşır). Blender MCP doğrulandı (29.11); sefer 2 sırasında eklenti bağlantısı koptu (Blender'da Add-ons → Blender MCP kapat-aç, Start MCP Server). Sefer 2 başsız Blender ile yürütüldü. |
+| 💰 **Kredi durumu** | Claude API 25 $ (Console) · Meshy: bakiye **830** (leylek için 25 harcandı; bütçe 200); aylık kredi **12 Aralık'ta sıfırlanıyor**, harcanmayan kaybolur · fal ≈ 18,4 $ (leylek için 1,12 $ harcandı; bütçe 3 $) |
 | 📈 **Kota notları** | Antigravity (Hydrogen/Neon) ilk hafta ölçülecek |
 
 ---
@@ -31,11 +32,11 @@ Dalga 2 belgesine göre yeni `FlightTest` sahnesi ve kontrolcü v2. **Eski içer
 
 ---
 
-## Dalga 1 · Altyapı (KAPANDI, 29.11.2026)
+## Dalga 1 · Altyapı (main'de, PR #3)
 
 Dal `dalga/01`. Yapılanlar: StorkPrototype bölündü (Input/Motor/Camera/StaminaRingView/Animation), "Stork" girdi haritası, asmdef'ler, şablon kalıntıları ve paket temizliği, Git LFS, batchmode komutu, klavye performansı analizi (D1).
 **Faz 2 (Cinemachine ve uçuş testleri) yeni yol haritasına taşındı** → Dalga 3. Gerekçe: kontrolcü v2 baştan yazılacağı için eski kod üzerine kamera ve test yatırımı boşa gider.
-Açık kalan: klavye takılmasının kesin nedeni ölçülmedi (D1 raporu aday sıralaması verdi); Safa'nın Play testi ve PR'ı bekleniyor.
+Açık kalan: klavye takılmasının kesin nedeni ölçülmedi (D1 raporu aday sıralaması verdi); Safa'nın Play testi bekleniyor.
 Karar paketi: `.orkestra/dalga-01/karar.md` içinde.
 
 ---
@@ -55,4 +56,5 @@ Codex dönemindeki "Sıradaki işler" listesi, olduğu gibi. Dalgalar planlanır
 
 ## Biten dalgalar
 
-- **Dalga 1 · Altyapı** (dal `dalga/01`, 29.11.2026): kapandı, Safa testi ve PR bekleniyor.
+- **Dalga 1 · Altyapı** (dal `dalga/01`, 29.11.2026): main'de, PR #3.
+- **Dalga 2 · leylek modeli** (dal `dalga/02`, 29.11.2026): konsept (sefer 1) ve model + iskelet + 24 animasyon + Carry (sefer 2) teslim edildi. FBX: `UnityProject/Assets/_Game/Art/Stork/v2/`, kaynak: `ArtSource/Stork/Storky_v2/`, rapor: `.orkestra/dalga-02/teslim/rapor.md`. Teknik tasarım belgesi ayrı PR (`dalga/02b`).
