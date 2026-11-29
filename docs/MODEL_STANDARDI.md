@@ -6,7 +6,7 @@ Her model tarifinde oynanış rolünü, oyuncunun onu hangi sıklıkta ve ne kad
 
 | Model türü | Korunacak ayrıntı | Oyun kamerasında kabul ölçütü |
 | --- | --- | --- |
-| Storky | Gaga, boyun, açık ve katlı kanat silüeti. Kanat kökü ve bacaklarda bükülmeyi taşıyan kenar akışı ve kemik ağırlıkları. Kemik ve geometri ihtiyacını hedeflenen hareket açıklığında sınayarak belirle. | Yürüyüş, kalkış, kanat vuruşu, süzülme, dalış ve inişte uç pozları ve geçişleri izle. Kanat kökü hacmini korumalı, süzülme ve dalış arkadan ayırt edilebilmeli, yürüyüşte basan ayak zeminde kaymamalı. |
+| Storky | Gaga, boyun, açık ve katlı kanat silüeti. Kanat kökü ve bacaklarda bükülmeyi taşıyan kenar akışı ve kemik ağırlıkları. Kemik ve geometri ihtiyacını hedeflenen hareket açıklığında sınayarak belirle. | Yürüyüş, kalkış, kanat vuruşu, süzülme, fren ve inişte uç pozları ve geçişleri izle. Kanat kökü hacmini korumalı, süzülme ve fren pozu arkadan ayırt edilebilmeli, yürüyüşte basan ayak zeminde kaymamalı. |
 | Toplanabilir eşya ve etkileşimli nesne | İşlevi anlatan dış hat, renk ve yaklaşma yönünden görülen işaret. | Oyuncu normal yaklaşma hızında nesneyi zamanında tanıyabilmeli. Etkileşim alanı kullanım mesafesine uymalı. |
 | Bina, çatı ve yön bulma noktası | Havadan çatı profili ve ana kütle, inişte saçak ve konma yüzeyi. | Yön bulmak için tasarlanan yapılar uçuş rotasından ayırt edilebilmeli. Yakından görünen çatı eğimi ile fiziksel iniş yüzeyi örtüşmeli. |
 | Tekrarlanan ağaç, kaya ve dekor | Birkaç ayırt edilebilir silüet, ortak mesh ve materyali kullanan kopyalar. | Yoğun bir uçuş rotasında kopyaları gölgeleriyle birlikte değerlendir. Uzak modelde küçük dal ve çıkıntıları önce sadeleştir. |
@@ -40,8 +40,8 @@ Sayılar, tek varlığın en ayrıntılı oyun içi sürümü için Unity’ye a
 
 1. **Konsept (Gemini).** Gemini Hydrogen şeridi 4 yönde konsept görseli üretir; Safa birini seçer.
 2. **Meshy.** Topology Mesh, dokusuz, Quad topoloji, hedef ~5.000 yüz. Girdi: kanatlar tam açık, önden düz bakış resmi.
-3. **Blender (varlikci + Blender MCP).** ~4.000 üçgene indirme. Kanat kökü, bacak ve boyunda düzgün kenar akışı kurulur. Meshy dokusu atılır.
+3. **Blender (Claude + Blender MCP).** ~4.000 üçgene indirme. Kanat kökü, bacak ve boyunda düzgün kenar akışı kurulur. Meshy dokusu atılır.
 4. **Renk.** UV'ler küçük renk geçişi paletine yerleştirilir (`Stork_Palette`, en fazla 512 px). Tek materyal, normal map yok, düz gölgeleme.
 5. **İskelet.** Blender'da Storky iskeleti kurulur; Meshy kuşları iskeletlendiremiyor. Gaga ayrı kemik (Talk, Carry). Kuyruk birkaç kemik (Brake ve Parachute'ta yelpaze). Dinlenme pozu kanatlar açık.
-6. **Animasyonlar.** Liste `docs/FIKIR_TASLAKLARI.md` 8. bölümde. İlk taslağı varlikci çıkarır, Safa elden geçirir.
+6. **Animasyonlar.** Liste baştan belirlenecek (bkz. `docs/FIKIR_TASLAKLARI.md`). İlk taslağı Claude çıkarır, Safa elden geçirir.
 7. **Yedek.** Meshy sonucu kötüyse model, konsepte bakılarak Blender'da elle yapılır.

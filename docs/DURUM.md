@@ -14,6 +14,7 @@
 ## Bekleyen testler
 
 - Unity Console temiz mi? Oturum 7'de Unity Editor kapalıydı; Safa açıp kontrol edecek.
+- GDD güncellemesi (bölüm 1, 5–9, 11): Safa PDF'i okuyup onaylayacak.
 
 ## Belgeler
 

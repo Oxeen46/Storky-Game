@@ -1,27 +1,152 @@
 # Storky · Kararlar
 
-Yalnızca Safa'nın açıkça onayladığı, kesinleşmiş kararlar. Taslaklar [FIKIR_TASLAKLARI](FIKIR_TASLAKLARI.md) dosyasındadır.
+Kaynak sırası: 1) Safa'nın son talimatı 2) [docs/Storky_GDD.pdf](Storky_GDD.pdf) 3) bu dosya. GDD oyunun genel ve yüzeysel tanımıdır; ayrıntılı kararlar burada. Çelişki görülürse uygulamadan önce Safa'ya bildirilir. Taslaklar [docs/FIKIR_TASLAKLARI.md](FIKIR_TASLAKLARI.md)'dedir ve karar değildir.
 
-## Geçerli kararlar
+Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 
-| Konu | Karar | Oturum |
+## Genel
+
+| Konu | Karar | Not |
 | --- | --- | --- |
-| Hedef platform | Windows PC. | 2 |
-| Motor | Unity 6000.3.27f1, URP, Input System. | 7 |
-| Ölçek ve sanat kaynağı | 1 Unity birimi = 1 m. Düzenlenebilir sanat kaynağı `.blend`, Unity'ye FBX. `.blend` ve `.fbx` Git LFS'te, Unity varlıkları `.meta` dosyalarıyla birlikte. | 1–2 |
-| Unity proje ayarı | Asset serileştirme Force Text, Visible Meta Files. | 1 |
-| Görsel yön | Sıcak, stilize low poly. Nihai biçim ve oranlar oyun kamerası ve oynanış ihtiyacına göre seçilir. | 3 |
-| Kamera ve performans hedefi | Oyuncu leyleği yakın üçüncü şahıs kameradan izler. Ryzen 3 1200 / Radeon RX 560 sınıfı Windows PC'de yoğun oynanışta 180 FPS hedeflenir (GDD s. 6). | 4 |
-| Tasarım kaynağı | Kesin kaynak [GDD](Storky_GDD.pdf); [FIKIR_TASLAKLARI](FIKIR_TASLAKLARI.md) taslaktır. | 7 |
-| Git | Yalnızca main dalı. Commit'i Claude atar, push'u Safa yapar. | 7 |
-| Çalışma düzeni | Safa yalnızca Claude Code ile konuşur; Opus ana ajandır. | 7 |
-| Antigravity | Yalnızca Hydrogen; Neon çok nadir. | 7 |
-| İsimlendirme | Dosya, klasör ve kod adları Türkçe, Türkçe karakter yok. | 7 |
+| Platform | Windows PC; dağıtım Microsoft Store. | |
+| Motor | Unity 6000.3.27f1, URP, Input System. | |
+| Unity proje ayarı | Force Text serileştirme, Visible Meta Files. | |
+| Görsel yön | Sıcak, stilize low poly. | Nihai biçim ve oranlar oyun kamerası ve oynanış ihtiyacına göre. |
+| Ölçek | 1 Unity birimi = 1 m. Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m. | |
+
+## Çalışma düzeni
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Git | Yalnızca main; commit Claude, push Safa. | |
+| İletişim | Safa yalnızca Claude Code ile konuşur; Opus ana ajan. | |
+| Antigravity | Yalnızca Hydrogen. | Neon çok nadir. |
+| İsimlendirme | Dosya, klasör ve kod adları Türkçe, Türkçe karakter yok. | |
+
+## Oyun ve görevler
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Taşınan yük | Leylek yalnızca bebek taşır (kundakta), gagasında. | Her zaman bebek taşımaz; gagası çoğu zaman boştur. |
+| Görev geçişi | Görev başında ve sonunda siyah ekran geçişi. | Bebek alma ve bırakma animasyonu yapılmaz. |
+| Air Roll kullanımı | Yoğun kullanım parkurlarda. | Açık dünyada keskin dönüş için. |
+
+## Dünya
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Ana adalar | ~1.500 × 1.200 m, organik kıyılı. Kuş Adası batıda, İnsan Adası doğuda; aralarında ~3,9 km deniz. | Dünya ~10 × 6 km. |
+| Konma adacıkları | Ana adalar arasında ~650 m arayla 5 adacık. | |
+| Kayalıklar | Denizde seyrek, iki tür: büyük kayalık (üstünde termik, konulabilir) ve küçük kayalık (yalnızca konmak için). | |
+| Yerleşim | Kuş Adası ~%60, İnsan Adası ~%70; hektar başına ~5–8 yapı. | Evler havadan okunur, aralarına konulabilir. |
+| Açık alanlar | Nehir, park, meydan ve ana caddeler binasız. | Uçuş koridoru ve yön bulma çizgisi. |
+| Üretim | Modüler kit ve GPU instancing. | İnsan Adası için 12–15 ev tipi + simge yapılar. |
+| Kuşlar | Müstakil, bahçeli evlerde yaşar; yuva yok. Kuş Adası'nda ~250–300 ev. | Kuşlar ve insanlar gibberish konuşur ve birbirini anlar. |
+| Kuş Adası bölgeleri | Fabrika kompleksi (görev merkezi), Kargo avlusu (başlangıç), Kalkış kulesi, Kuş Meydanı · Meclis, Koru mahallesi, Uçurum evleri, Güney bahçeleri, Liman, Deniz feneri, Sazlık. | |
+| İnsan Adası | ~400–500 bina; basık, 1–2 katlı, kiremit çatılı; giriş zemindeki kapıdan; çitli küçük bahçeler; taş, sıva, kiremit; sık sokak ağı. | |
+| Konma | Su dışındaki her sabit yüzeye konulabilir; hareketli objeler hariç. | Ayrı "Konulabilir" katmanı yok. |
+
+## Uçuş
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Dalış | Yok; ayrı tuş veya hareket değil. Burnu aşağı vermek yüksekliği hıza, kaldırmak hızı yüksekliğe çevirir. | Uçuş hareketleri: kanat çırpma, süzülme, fren, Air Roll. |
+| Süzülme | Varsayılan durum; Air Roll sırasında da sürer. | |
+| Burun açısı | Otomatik süzülme açısı ve otomatik hız ayarı yok; çubuk bırakılınca burun o anki açısını korur. | İleri hız kazandıran tek tuş R2. |
+| Enerji modeli | Toplam enerji = hız + yükseklik; hava direnci alçalma eğrisinin içindedir; hiçbir hareket bedava hız eklemez. Enerji yalnızca termik, yer etkisi ve stamina (A, R2) ile kazanılır. | Test: dalıp çıkan leylek düz süzülenden verimli olamaz. |
+| Alçalma eğrisi | Hız → alçalma: 0 → ~3,0 m/s; 6 → ~2,0; 9 → ~1,4; 12–14 → ~1,0–1,2 (en verimli); 18 → ~1,5; 25 → ~2,5. | |
+| Kanat çırpma (A) | Yalnızca yükseklik; tek, derin vuruş (~0,8–1,0 sn), vuruş bitmeden yenisi yok; vuruş başına ~4 m. | Kuvvet animasyonla senkron. |
+| İleri itme (R2) | Havada R2 basılı: en fazla ~18 m/s; stamina saniye başına. | L2 ve R2 birlikte basılırsa fren kazanır. |
+| Hız tavanları | R2 ~18 m/s, yer etkisi ~22 m/s, burun aşağı ~25 m/s. | |
+| Tetikler | L2 ve R2 dijital. | |
+| Fren (L2) | Basılıyken kademeli, ~5 m/s², sıfıra kadar; yavaşladıkça daha hızlı alçalınır. Gövde dik, bacaklar aşağı, kuyruk yelpaze. | Konma noktasına yakınken otomatik ters çırpma ve yumuşak iniş; stamina harcamaz. |
+| Air Roll | L1 sol, R1 sağ, ~180°/sn, en fazla 45°, ters dönme yok; bırakınca açı korunur. | 5° altında 1 sn sonra kendiliğinden düzelir. |
+| Yatış ve dönüş | Yatış dönüş yaratır: 45°'de ~90°/sn; çubuk tek başına ~45°/sn; ters çubuk dönüşü azaltır; çubukla dönerken ~20° görsel eğilme. | Air Roll ek alçalma getirmez, her hızda açık. |
+| Kontrol ekseni | Kontroller dünyaya göredir, gövdeye göre değil. | Tuşların anlamı yatışla değişmez. |
+| Yer etkisi | Zemine veya suya ~2 m'den yakınken (su ve düz açık alanlar) hız kaybı %60 azalır. | Net hız kazanılmaz. |
+
+## Stamina ve termik
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Harcama | Havada yalnızca A ve R2 harcar. | Yerden kalkış ve fren stamina harcamaz. |
+| Değerler | Havuz 100. A vuruş başına 10. R2 saniye başına 20. | |
+| Dolum | Konunca 2 sn'de tam; süzülürken saniyede 1. | Termikte özel kural yok (normal süzülme dolumu). |
+| Stamina barı | Zelda BotW tarzı; yeşil, 25 altında sarı, 10 altında kırmızı. | Düşük stamina sesi yok. |
+| Rüzgâr ve zaman | Genel rüzgâr sistemi yok. Gün döngüsü yok. | |
+| Dünya sınırı | 120 m'den sonra A'nın verdiği yükseklik azalır, 150 m'de sıfır; termikler 120 m'yi geçmez. Harita kenarında, adalardan ~1 km uzakta yoğunlaşan sis; leylek nazikçe geri çevrilir. | Görünmez duvar yok. |
+| Termik | Dikey silindir, çapı 5–20 m; adalarda ve denizdeki büyük kayalıklarda, açık denizde yok. İçinde yavaşça tepeye yükselinir (asılıyken net ~2 m/s), itme son ~10 m'de söner. | L2 ile paraşüt pozunda yerinde yükselinir; daire çizmek gerekmez. |
+| Termik ve checkpoint | Termik aynı zamanda checkpoint'tir. | |
+| Termik yükseklikleri | Kayalık ~40 m, keşif adası ~50 m, ana ada ~90 m. | |
+| Termik sayısı | Her ana adada 1 büyük, her keşif adasında 1 küçük; ayrıca büyük kayalıklarda. | |
+| Termik görünüşü | Tepede küçük low poly bulut, spiral yükselen tüy, yaprak ve toz parçacıkları, hafif ısı dalgalanması, içeride yumuşak rüzgâr sesi. | Hep açık ve sabit; ayarlanabilir Termik prefab'ı (çap, yükseklik, güç). |
+
+## Kontroller ve kamera
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Gamepad | Sol çubuk: yerde yürüme, havada pitch ve dönüş. Sağ çubuk: yerde serbest kamera, havada kısa etrafa bakma. A/X: yerde zıplama; havada ilk basış kalkış, sonrakiler kanat vuruşu; düşerken kanat açma. R2: yerde koşma, havada ileri itme. L2: havada fren. L1/R1: Air Roll. X/□: yerde etkileşim. | |
+| Klavye ve fare | W/S pitch, A/D dönüş, Q/E Air Roll, sol fare tıkı zıplama ve kanat çırpma, Sol Shift koşma ve ileri itme, sağ fare fren, F etkileşim, fare kamera. | |
+| Y ekseni | Ayarlarda "Y eksenini ters çevir". | |
+| Kamera | Yerde serbest yörünge kamerası. Havada sert takip: yön ve dönüşe kilitli, kalkışta ~0,5 sn geçiş, asla ters dönmez. | |
+| Air Roll kamerası | Kamera yatışı varsayılan olarak leyleğin yarısı. | Ayarlarda 0°–45° kaydırıcı. |
+| Hız hissi | Hız arttıkça FOV genişler, kamera biraz geride kalır. | |
+
+## Yerde hareket
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Yerde | Durma, yürüme, R2 ile koşma, A ile zıplama. | Etkileşim yalnızca yerde. |
+| Kalkış | A → zıplama; havadayken tekrar A → kalkış (2–3 güçlü vuruş) → uçuş. Kalkış bedava: duruştan ~6 m ve ~9 m/s, koşarak ~4 m ve ~12 m/s. | Çatıdan düşerken A kanat açar. |
+| İniş | L2 → fren → iniş. | |
+| Fizik ve animasyon | Hareketi fizik sürer, animasyon değil (root motion kapalı). | Vuruş kuvveti animasyon olayıyla senkron. |
+| Animasyon kapsamı | Air Roll ve stall için ayrı animasyon yok. | Air Roll'u kod döndürür; stall pitch pozlarıyla. |
+
+## Başarısızlık ve kayıt
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Çarpma | Kasaba dahil her yerde: 10 m/s altında konma normal; 10 m/s üstünde yere değme → komik kapaklanma (~1 sn) → yanma → checkpoint. Duvar, kayalık veya direğe dik çarpma yanmadır (sıyırmak değil). | Suya dalma ve suya yavaş inme yanmadır. |
+| Su sıyırma | Suya ve dalga tepesine hafif temas (açı < 20°, hız > 10 m/s): su sıyırma, sürtünme sesi, hızın üçte biri kaybolur. | Dalgaya doğrudan çarpma yanmadır. |
+| Karada sığ temas | Yanmadır. | |
+| Checkpoint | Leylek su dışındaki sabit bir yüzeyde 1 sn durunca konumu kaydedilir; termiğe girince de kaydedilir; hareketli objeler sayılmaz. Tek konum tutulur, ek maliyet yok. | Dönüşte kısa kararma, stamina dolu, taşınan bebek geri gelir. |
+| Konma aralığı | Açık dünyada iki konma noktası arası en fazla ~650 m / ~50 sn uçuş. | |
+
+## Ses ve uyarı
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Su teması | Suya hafif temasta sürtünme sesi. | |
+| Dalga uyarısı | Yaklaşan dalga için ses ve görsel uyarı. | |
+
+## Kapsam
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Hareket | Yürüme, koşma, zıplama, temel etkileşim, arcade uçuş, sınırlı kanat çırpma, süzülme, fren ve Air Roll. | |
 
 ## Reddedilenler
 
-| Konu | Karar | Oturum |
-| --- | --- | --- |
-| Çalışma düzeni | Terminal tabanlı çoklu ajan orkestrası, dalga sistemi, PR ve çoklu dal akışı. | 7 |
-| Antigravity | Orchestrator modu. | 7 |
-| Eski üretim | Önceki setup'ta üretilen kod, sahne ve modeller. | 7 |
+| Konu | Not |
+| --- | --- |
+| Terminal tabanlı çoklu ajan orkestrası, dalga sistemi, PR ve çoklu dal akışı | |
+| Antigravity Orchestrator | |
+| Önceki setup'ta üretilen kod, sahne ve modeller | |
+| Termikte özel stamina dolumu | |
+| Leylek yuvaları | Kuşlar müstakil evlerde yaşar. |
+| Bacaya konma hedefi | |
+| V formasyonu / grup uçuşu | |
+| Genel rüzgâr sistemi; gün döngüsü | |
+| Dalga kaldırması (dalga sırtından yükselme) | |
+| Hava akıntıları (ileri iten şeritler) | Parkurda da yok. |
+| Analog tetik | |
+| Air Roll'da ek alçalma; düşük hızda Air Roll'u kapatmak | |
+| Fren için stamina | |
+| Yer etkisinde net hız kazancı | |
+| Termikte daire çizme zorunluluğu | |
+| Süzülme menzili ipucu | |
+| Hızlı yolculuk | |
+| Kargoyu ayakta taşımak | |
+| Bebek alma / bırakma animasyonu | |
+| Ayrı stall animasyonu | |
+| Karada sığ temasın affedilmesi | |
