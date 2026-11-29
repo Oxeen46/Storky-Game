@@ -1,4 +1,4 @@
-# Storky Multi-AI Orkestrası · Kararlar (v6 · 28.11.2026)
+# Storky Multi-AI Orkestrası · Kararlar (v7.1 · 29.11.2026)
 
 Öncelik: 1) kalite 2) limit 3) kolaylık. Sabit araçlar: Claude Pro + Google AI Pro. Diğerleri geçici.
 Durum: ONAYLANDI.
@@ -19,7 +19,8 @@ Durum: ONAYLANDI.
 8. fal: ikinci 3D motor, ses efekti (ElevenLabs SFX), müzik.
 9. Blender MCP: yalnızca Claude Sonnet varlık şeridi kullanır; aynı anda tek Blender (Blender kilidi). Bütçeye indirme, palet UV, FBX, kuş animasyonları.
 10. Krediler bitince: Quaternius, Kenney, Poly Pizza (CC0 3D), Freesound CC0, Mixamo, Claude+Blender prosedürel modelleme.
-11. Sistemde yok: DeepSeek, Unity MCP, Gemini GitHub Action, Codex.
+11. Sistemde yok: DeepSeek, Gemini GitHub Action, Codex.
+11b. Unity bağlantısı (v7): Unity'nin resmi Claude Code eklentisi (unity@unity-agent-plugin, kapsam: local), Unity CLI ve Unity MCP. Yalnızca Şef kullanır ve yalnızca Safa açıkça istediğinde, o iş için. Her kullanım onay ister (settings.json "ask"). Alt ajanlar ve Gemini şeritleri Unity'ye bağlanmaz.
 
 ## B. İşleyiş: dalga modeli
 12. Hedef verilir → Opus planlar ve sözleşmeyi yazar → Safa onaylar → şeritler aynı anda çalışır → Opus birleştirir, Neon inceler → karar paketi → Safa test eder → merge.
@@ -29,7 +30,7 @@ Durum: ONAYLANDI.
 15. Arayüz: API kredisi dönemi terminalde (Claude Code CLI), sonra Claude masaüstü uygulaması → Code sekmesi.
 
 ## C. Safa'nın rolü
-16. Unity tamamen Safa'da. Tek istisna: Unity kapalıyken, Safa'ya sorarak, batchmode'da derleme ve EditMode testleri. Ajanlar kod, shader, FBX ve tek tıklık Editor menü komutları hazırlar; Console hatalarını Editor.log'dan okur.
+16. Unity tamamen Safa'da. İstisnalar: (a) Unity kapalıyken, Safa'ya sorarak, batchmode'da derleme ve EditMode testleri; (b) Safa açıkça istediğinde Unity bağlantısı (madde 11b). Ajanlar kod, shader, FBX ve tek tıklık Editor menü komutları hazırlar; Console hatalarını Editor.log'dan okur.
 17. Plan onayı, seçim (yerel seçim sayfası), Play testi, merge. Günde ~45–60 dk + Unity.
 
 ## D. Kredi ve limit
@@ -44,7 +45,7 @@ Durum: ONAYLANDI.
     Lisans red: CC BY-NC, CC BY-ND, CC BY-SA, GPL kod, "kişisel kullanım", lisansı belirsiz. Yayından önce mağazanın AI beyan kuralı kontrol edilir.
 24. AGENTS.md tek kural kaynağı (Codex döneminden korunur). CLAUDE.md ve GEMINI.md ona yönlendirir.
 
-25. GitHub düzeni: fork yok. Tek repo. main korumalı (ruleset main-koruma). Her dalga bir dal (dalga/NN) ve bir PR; PR'lar squash merge, birleşen dal otomatik silinir. PR şablonu .github/pull_request_template.md. Şerit dalları yereldir. Claude yerel commit atar; push/PR/merge Safa'da.
+25. GitHub düzeni: fork yok. Tek repo. main korumalı (ruleset main-koruma). Her dalga bir dal (dalga/NN) ve bir PR; PR'lar squash merge, birleşen dal otomatik silinir. PR şablonu .github/pull_request_template.md. Şerit dalları yereldir. Claude yerel commit atar. **v7.1:** Push, PR açma ve squash merge'ü Şef yapar, ama yalnızca Safa'ya sorup "tamam" aldıktan sonra (settings.json "ask"). Force push ve main'e doğrudan push yasak. Geri alma: `git revert` ile yeni PR ya da GitHub'daki PR sayfasında Revert düğmesi. Safa her push'tan sonra GitHub'da değişiklikleri kontrol eder.
 26. Ekip (3 collaborator): UYGULANDI. Ana repoda yazma yetkisi kaldırıldı (repo açık, çekebilirler). Yüklemeler için ayrı repo: Storky-TeamUploads (orada yazma yetkileri var). Sebep: klasör bazlı yetki GitHub'da yalnızca ücretli planlı private repolarda var.
 
 ## F. Repo değişiklikleri (ilk dalga: altyapı)
@@ -70,3 +71,6 @@ Durum: ONAYLANDI.
 4. docs/arsiv/OTURUMLAR.md: Oturum 1–6, değiştirilmeden. docs/arsiv/DALGALAR.md: yeni dalga kayıtları.
 5. "Sıradaki işler" .orkestra/PANO.md'ye taşındı. README: Codex dönemi "Yeni çalışma alanı" bölümü yerine "Geliştirme düzeni".
 6. Gemini şeritlerini Safa başlatır (1a).
+
+## H. Oyun tasarımı kararları (29.11.2026)
+Dünya, ada, uçuş fiziği, stamina, termik, kontrol, kamera ve başarısızlık kararlarının tamamı `docs/GDD_ONERILERI.md` dosyasında. Leylek kontrolcüsü ve yeni sahneler bu dosyaya göre yapılır; GDD ile çelişen yerlerde bu dosya geçerlidir (Safa onayladı).

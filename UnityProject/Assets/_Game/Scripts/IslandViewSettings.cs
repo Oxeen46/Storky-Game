@@ -18,8 +18,6 @@ namespace Storky
             if(detail>=0)distances[detail]=smallDetailDistance;
             if(buildings>=0)distances[buildings]=buildingDistance;
             camera.layerCullDistances=distances;
-            QualitySettings.vSyncCount=1;
-            Application.targetFrameRate=60;
         }
     }
 }
