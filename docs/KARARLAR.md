@@ -12,6 +12,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Motor | Unity 6000.3.27f1, URP, Input System. | |
 | Unity proje ayarı | Force Text serileştirme, Visible Meta Files. | |
 | Görsel yön | Sıcak, stilize low poly. Ayrıntılı kurallar [MODEL_STANDARDI](MODEL_STANDARDI.md)'nda. | Palet ve low poly hissi için referans: ISLANDERS, Poly Skies, The Tree, Impossible Pizza Delivery; kopyalanmaz. |
+| Renk paleti | Çevre tek palet dokusuyla boyanır: `Palet_Dunya`, 16 satır, her satır bir renk ailesi. Kare yerleri sabittir: bir karenin tonu değişebilir, boş kareye veya boş satıra yeni renk eklenebilir; var olan bir kare yer değiştirmez. | Satır düzeni [MODEL_STANDARDI](MODEL_STANDARDI.md) bölüm 7'de. Yer değişirse o kareyi kullanan bütün modeller yanlış renge döner. |
 | Gölgeleme ve ışık | Çevre düz gölgeli (faset), karakterler yumuşak gölgeli. Kontur çizgisi yok. Işık hafif kademeli. | |
 | Gün saati | Sabit: öğleden sonra, sıcak, hafif altın ışık. | Gün döngüsü yok. |
 | Gökyüzü | Sade gök rengi ve birkaç 3D low poly bulut. | |

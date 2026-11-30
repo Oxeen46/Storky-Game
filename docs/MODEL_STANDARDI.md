@@ -93,7 +93,7 @@ Sayılar Unity'ye giren tam ayrıntılı modelin üçgenleridir. Alt sınır hed
 
 | Konu | Kural |
 | --- | --- |
-| Çevre paleti | `Palet_Dunya`: 256 × 256 px, 16 × 16 px'lik düz renkli hücreler; her satır bir renk ailesi, tonlar satırdaki komşu hücrelerde. |
+| Çevre paleti | `Palet_Dunya` (`UnityProject/Assets/_Game/Textures/Palet_Dunya.png`): 256 × 256 px, 16 × 16 px'lik düz renkli hücreler; her satır bir renk ailesi, tonlar satırdaki komşu hücrelerde. Hücre yerleri sabittir (aşağıdaki düzen). Boş hücreler magentadır; modelde magenta görünürse UV boş hücreye düşmüştür. |
 | Karakter paleti | `Palet_Karakter`: 256 × 256 px; leylek, kuş NPC'ler, insanlar ve bebek aynı paleti paylaşır. |
 | Materyal | Çevre için tek opak materyal `Dunya`, karakterler için tek materyal `Karakter`. Parlayan pencere ve fener ışığı için aynı düzende bir parlama haritası kullanan `Dunya_Parlak` varyantı. |
 | UV | Her yüzün UV'si ait olduğu renk hücresinin merkezinde. Ton değişimi için yüz komşu hücreye taşınır. |
@@ -101,6 +101,29 @@ Sayılar Unity'ye giren tam ayrıntılı modelin üçgenleridir. Alt sınır hed
 | Renk çeşitliliği | Aynı evin farklı renkli sürümü, UV'si başka hücreye kaydırılmış ayrı bir mesh'tir. Nesne başına materyal özelliği değiştirilmez; bu toplu çizimi bozar. |
 | Ayrı shader alan yüzeyler | Deniz, dalgalar, termik VFX, bulut, gökyüzü ve arayüz. Bunların her biri kendi tek materyalini kullanır. |
 | Yasak | Normal map, PBR doku seti, 512 px üstü dünya dokusu, nesne başına ayrı materyal, Meshy'nin ürettiği dokular. |
+
+### Palet_Dunya düzeni
+
+Satır ve sütun 0'dan başlar; satır 0 en üstte. Hücre merkezinin UV'si: `u = (sütun × 16 + 8) / 256`, `v = 1 − (satır × 16 + 8) / 256`. 0–11. satırlarda sütun 0 en koyu, sütun 5 en açık tondur; 6–15. sütunlar yeni tonlara ayrılmıştır.
+
+| Satır | Aile | Kullanım | Sütunlar |
+| ---: | --- | --- | --- |
+| 0 | Çimen | Arazi çimi, çimen öbekleri | 0–5 koyu → açık |
+| 1 | Yaprak | Yapraklı ağaç, zeytin, çalı | 0–5 koyu → açık |
+| 2 | Çam ve selvi | İğne yapraklılar, koyu bitki | 0–5 koyu → açık |
+| 3 | Gövde ve ahşap | Ağaç gövdesi, dal, ahşap kapı, çit, tekne | 0–5 koyu → açık |
+| 4 | Toprak ve yol | Toprak, patika, sokak | 0–5 koyu → açık |
+| 5 | Kum | Kumsal, kum taşı | 0–5 koyu → açık |
+| 6 | Kaya | Kaya, taş duvar, kaldırım | 0–5 koyu → açık |
+| 7 | Duvar | Beyaz ve krem sıva | 0–5 koyu → açık |
+| 8 | Kiremit | Çatı kiremidi, tuğla | 0–5 koyu → açık |
+| 9 | Ege mavisi | Panjur, kapı, pencere çerçevesi | 0–5 koyu → açık |
+| 10 | Renkli sıva | Ev renk sürümleri | 0 hardal, 1 şeftali, 2 pembe, 3 açık mavi, 4 nane, 5 lila |
+| 11 | Metal ve cam | Demir, boru, pencere camı (0 en koyu) | 0–5 koyu → açık |
+| 12 | Çiçek | Çimendeki çiçek noktaları | 0 sarı, 1 turuncu, 2 kırmızı, 3 pembe, 4 mor, 5 beyaz, 6 mavi |
+| 13 | Kumaş ve boya | Tente, bayrak, tabela, tekne boyası, fabrika bantları | 0 kırmızı, 1 turuncu, 2 sarı, 3 yeşil, 4 turkuaz, 5 mavi, 6 mor, 7 beyaz, 8 siyah |
+| 14 | Parlayan ışık | Gece pencereleri, fener (`Dunya_Parlak` ile) | 0–4 sıcak ışık tonları |
+| 15 | Boş | Yeni aile için yedek | — |
 
 ## 8. Karakterler, iskelet ve animasyon
 
