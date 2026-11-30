@@ -29,6 +29,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Model teslimi | Her model tek parça teslim edilir; uzakta sadeleşmeyi Unity'nin Mesh LOD'u otomatik yapar. `.blend` dosyasında yalnızca model ve çarpışma mesh'i bulunur. | Otomatik sonuç kötüyse yalnızca o model için elle sade hâl yapılır. |
 | Oyun dili | Ana dil İngilizce: menüler, arayüz, diyalog yazıları, karakter ve yer adları. Türkçe sonradan ikinci dil olarak eklenebilir. | Oyundaki bütün metinler baştan bir metin tablosunda tutulur, koda gömülmez. Dosya, klasör ve kod adları Türkçe kalır; oyuncu görmez. |
 | Ton ve yaş kitlesi | Her yaşa uygun, sıcak iş yeri komedisi. Küfür, şiddet, silah, avcı, bayıltma ve yaralanma yok. Tek tehlike uçuşun kendisi: çarpma ve suya düşme. | Mizah: iş yeri rekabeti, bürokrasi, yanlış anlaşılmalar, insanlardan gizli fabrika. |
+| Anlatım | Ara sahneler çizgi roman (comic book) tarzı: paneller, konuşma balonları, ses yazıları. Açılış sahnesi de böyledir. | Balon ve ses yazıları arayüz metnidir (metin tablosundan), modelde yazı olmaz. |
 | Takvim | Gantt bağlayıcı değil; hedef, oyunu final tarihinden (22 Ocak 2027) önce yayınlamak. | |
 
 ## Çalışma düzeni
@@ -48,6 +49,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Bebek | Kundakta, bohça gibi; yüzü hiç görünmez. | |
 | Storky | Genç, ilk işi bu. Hevesli, biraz sakar, kendini kanıtlamaya çalışır. Hikâye boyunca "her şeyi tek başıma yaparım"dan ekibine güvenen birine dönüşür. | |
 | Rakipler | Terfi yarışındaki rakipler şirket içindeki iş arkadaşlarıdır; dışarıdan rakip firma yok. | GDD ile aynı. |
+| Masal gerçek | Çocuklara söylenen "seni leylekler getirdi" sözü gerçektir. Bebek fabrikasında leylekler çalışır. İnsanlar, yetişkinler dahil, bunu bilmez; gizli bilgidir. Açılış sahnesi bunu anlatır. | |
 | Görev geçişi | Görev başında ve sonunda siyah ekran geçişi. | Bebek alma ve bırakma animasyonu yapılmaz. |
 | Kendi ev | Storky'nin kendi evi var, Koru mahallesinde; oyun orada başlar. | İlk iş görevi Kargo avlusunda başlar. |
 | Air Roll kullanımı | Yoğun kullanım parkurlarda. | Açık dünyada keskin dönüş için. |
@@ -62,7 +64,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Yerleşim | Kuş Adası ~%60, İnsan Adası ~%70; hektar başına ~5–8 yapı. | Evler havadan okunur, aralarına konulabilir. |
 | Açık alanlar | Nehir, park, meydan ve ana caddeler binasız. | Uçuş koridoru ve yön bulma çizgisi. |
 | Üretim | Modüler kit ve GPU instancing. | İnsan Adası için 12–15 ev tipi + simge yapılar. |
-| Kuşlar | Müstakil, bahçeli evlerde yaşar; yuva yok. Kuş Adası'nda ~250–300 ev. | Kuşlar ve insanlar gibberish konuşur ve birbirini anlar. |
+| Kuşlar | Müstakil, bahçeli evlerde yaşar; yuva yok. Kuş Adası'nda ~250–300 ev. Kuş Adası'nda insan yok. | Kuşlar ve insanlar gibberish konuşur ve birbirini anlar. |
 | Kuş Adası bölgeleri | Fabrika kompleksi (görev merkezi), Kargo avlusu (ilk iş görevi), Kalkış kulesi, Kuş Meydanı · Meclis, Koru mahallesi, Uçurum evleri, Güney bahçeleri, Liman, Deniz feneri, Sazlık. | |
 | İnsan Adası | ~400–500 bina; basık, 1–2 katlı, kiremit çatılı; giriş zemindeki kapıdan; çitli küçük bahçeler; taş, sıva, kiremit; sık sokak ağı. | |
 | Konma | Su dışındaki her sabit yüzeye konulabilir; hareketli objeler hariç. | Ayrı "Konulabilir" katmanı yok. |
