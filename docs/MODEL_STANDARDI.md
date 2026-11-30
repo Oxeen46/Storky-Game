@@ -30,11 +30,12 @@ Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu s
 | Konu | Kural |
 | --- | --- |
 | Birim | 1 Unity birimi = 1 m. Blender'da Metric, Unit Scale 1,0, uzunluk metre. |
-| Referans ölçüler | Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m. İnsan ~1,75 m. Kapı 2,1 × 0,9 m. Kat yüksekliği 3,0 m. |
+| Referans ölçüler | Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylek: boy 1,0–1,25 m, kanat 1,55–2,15 m). İnsan ~1,75 m. Kapı 2,1 × 0,9 m. Kat yüksekliği 3,0 m. Ağaç ~6–10 m (gerçeğinden biraz küçük; leylek dünyada kaybolmaz). |
+| Ölçü kontrolü | Modelleme sırasında yanına 1,1 m'lik basit bir leylek silüeti konur; işi bitince silinir. |
 | Yön | Model Unity'de +Z'ye bakar (Blender'da ön görünüme, −Y'ye). Unity'ye gelince rotasyon 0/0/0, ölçek 1/1/1 olmalı. |
 | Pivot | Zemindeki tabanın ortasında. Karakterde iki ayağın arası. Kapı ve kapakta menteşe. Modüler parçalarda ızgara köşesi. |
 | Izgara (İnsan Adası) | Modüler parçalar 0,5 m ızgaraya oturur; duvar modülü 2 m, kat 3 m. |
-| Kuş Adası ölçeği | Kuş evleri, insan evlerinin insana oranıyla leyleğe göre ölçeklenir: 1,1 / 1,75 ≈ **0,63**. Kapı ~1,3 × 0,6 m, kat ~1,9 m, duvar modülü 1,25 m; ızgara 0,25 m. Kuş Adası kiti bu ölçülerde ayrıca modellenir; insan kiti küçültülerek kullanılmaz. |
+| Kuş Adası ölçeği | Kuş evleri, insan evlerinin insana oranıyla leyleğe göre ölçeklenir: 1,1 / 1,75 ≈ **0,63**. Kapı ~1,3 × 0,6 m, kat ~1,9 m, duvar modülü 1,25 m; ızgara 0,25 m. Kuş Adası kiti bu ölçülerde ayrıca modellenir; insan kiti küçültülerek kullanılmaz. Sokak genişliği, meydanlar, çitler ve diğer yapılar da aynı orana uyar; Kuş Adası kasabası sıkı ve küçük ölçeklidir. |
 | Transform | Dışa aktarmadan önce bütün rotasyon ve ölçek uygulanmış (Apply) olmalı. Sahnede prefab ölçeği 1'dir; ölçekle oynanarak "yeni model" üretilmez. |
 
 ## 3a. İç mekânlar
@@ -48,20 +49,20 @@ Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu s
 
 ## 4. Üçgen bütçeleri
 
-Sayılar Unity'ye giren LOD0 üçgenleridir. Alt sınır hedeftir; üst sınır ancak oyun kamerasında görünen bir gerekçeyle aşılır.
+Sayılar Unity'ye giren tam ayrıntılı modelin üçgenleridir. Alt sınır hedeftir; üst sınır ancak oyun kamerasında görünen bir gerekçeyle aşılır.
 
-| Varlık | LOD0 üçgen | LOD seviyesi | Not |
+| Varlık | Üçgen | Uzakta sadeleşme | Not |
 | --- | ---: | --- | --- |
 | Oyuncu leyleği | 3.000–5.000 (hedef ~4.000) | Yok | Kamera hep yakın. |
-| Kuş NPC | 800–1.800 | LOD1 | |
-| İnsan NPC | 1.000–2.000 | LOD1 | |
+| Kuş NPC | 800–1.800 | Mesh LOD | |
+| İnsan NPC | 1.000–2.000 | Mesh LOD | |
 | Kundaktaki bebek | 150–400 | Yok | |
-| Standart ev (tüm dış kabuk) | 300–1.200 | LOD1, LOD2 | İç mekân yok. |
-| Simge yapı (fabrika, fener, kule, meclis) | 1.500–5.000 | LOD1, LOD2 | |
-| Ağaç | 150–600 | LOD1 | |
-| Kaya, çalı | 30–200 | Yok veya LOD1 | |
+| Standart ev (tüm dış kabuk) | 300–1.200 | Mesh LOD | İç mekân yok. |
+| Simge yapı (fabrika, fener, kule, meclis) | 1.500–5.000 | Mesh LOD | |
+| Ağaç | 150–600 | Mesh LOD | |
+| Kaya, çalı | 30–200 | Mesh LOD veya yok | |
 | Küçük dekor (çit, tabela, fıçı, bank) | 12–250 | Yok | Uzakta tamamen gizlenir. |
-| Arazi parçası (250 × 250 m) | 3.000–6.000 | LOD1, LOD2 | Kenar uzunluğu ~4–6 m. |
+| Arazi parçası (250 × 250 m) | 3.000–6.000 | Mesh LOD | Kenar uzunluğu ~4–6 m. |
 | Uzak ada vekili (adanın tamamı) | 2.000–5.000 | — | Yalnızca uzaktan görünür. |
 | Termik bulutu | 50–200 | Yok | |
 
@@ -71,12 +72,14 @@ Sayılar Unity'ye giren LOD0 üçgenleridir. Alt sınır hedeftir; üst sınır 
 
 | Konu | Kural |
 | --- | --- |
-| LOD oranı | LOD1 ≈ LOD0'ın %50'si, LOD2 ≈ %20–25'i. Önce küçük ayrıntılar (pencere çıkıntısı, baca, dal) silinir, silüet korunur. |
-| Geçiş eşiği | Ekran yüksekliğine göre başlangıç: LOD0 > %15, LOD1 %15–%5, LOD2 %5–%1,5, altında gizlenir. Küçük dekor %2 altında gizlenir. |
-| Geçiş kontrolü | Geçiş normal uçuş hızında (12–18 m/s) izlenir; göze batan sıçrama varsa eşik değiştirilir. Gerekirse LOD Cross-fade açılır. |
+| Yöntem | Her model tek parça teslim edilir. Unity içe aktarırken "Generate Mesh LODs" ile sade hâlleri kendisi üretir ve aynı mesh'in içinde saklar; uzaklığa göre geçişi de kendisi yapar. Blender'da ayrı sade hâl yapılmaz. |
+| İstisna | Otomatik sonuç bir modelin silüetini bozarsa yalnızca o model için Blender'da elle sade hâl yapılır ve LOD Group kullanılır. Aynı modelde Mesh LOD ile LOD Group birlikte kullanılmaz (Unity önermiyor). |
+| Sınır | Mesh LOD yalnızca üçgen topolojiyle çalışır; dışa aktarılan mesh zaten üçgenlenmiştir (bölüm 6). |
+| Küçük dekor | Ekranda çok küçüldüğünde tamamen gizlenir (katman bazlı görünme mesafesi). |
+| Geçiş kontrolü | Geçiş normal uçuş hızında (12–18 m/s) izlenir; göze batan sıçrama varsa Mesh LOD kalitesi veya eşiği ayarlanır. |
 | Uzak adalar | Her ana ve keşif adasının tek parça, tek materyal bir uzak vekili olur. ~800 m'den uzakta asıl ada yerine o görünür. |
 | Uzak sınır | Kameranın görüş mesafesi ~6.000 m; diğer ana ada her yerden silüet olarak görünür ve yön bulmaya yardım eder. Uzaklık arttıkça atmosfer sisi renkleri gök rengine çeker; harita kenarındaki yoğun sis ayrıdır. |
-| Gölge | Yüksek ayarda gölge mesafesi ~300 m, 4 kademe (cascade); uçuş yüksekliğinde de yer gölgeleri görünür. Küçük dekor ve LOD2 gölge düşürmez. |
+| Gölge | Yüksek ayarda gölge mesafesi ~300 m, 4 kademe (cascade); uçuş yüksekliğinde de yer gölgeleri görünür. Küçük dekor ve uzak ada vekilleri gölge düşürmez. |
 
 ## 6. Topoloji ve mesh temizliği
 
@@ -90,11 +93,11 @@ Sayılar Unity'ye giren LOD0 üçgenleridir. Alt sınır hedeftir; üst sınır 
 
 | Konu | Kural |
 | --- | --- |
-| Çevre paleti | `Palet_Dunya`: 256 × 256 px, 16 × 16 px'lik renk hücreleri; her satır bir renk ailesi, hücre içinde hafif açık-koyu geçiş. |
+| Çevre paleti | `Palet_Dunya`: 256 × 256 px, 16 × 16 px'lik düz renkli hücreler; her satır bir renk ailesi, tonlar satırdaki komşu hücrelerde. |
 | Karakter paleti | `Palet_Karakter`: 256 × 256 px; leylek, kuş NPC'ler, insanlar ve bebek aynı paleti paylaşır. |
 | Materyal | Çevre için tek opak materyal `Dunya`, karakterler için tek materyal `Karakter`. Parlayan pencere ve fener ışığı için aynı düzende bir parlama haritası kullanan `Dunya_Parlak` varyantı. |
-| UV | Her yüzün UV'si ait olduğu renk hücresinin içinde, kenarlardan en az 2 px içeride. UV'nin hücredeki konumu açık-koyu tonu seçer. |
-| Doku ayarı | Mipmap kapalı, Bilinear filtre, Clamp, sıkıştırma yok (256 px tek doku ~256 KB). |
+| UV | Her yüzün UV'si ait olduğu renk hücresinin merkezinde. Ton değişimi için yüz komşu hücreye taşınır. |
+| Doku ayarı | Mipmap kapalı, Point (Closest) filtre, Clamp, sıkıştırma yok (256 px tek doku ~256 KB). |
 | Renk çeşitliliği | Aynı evin farklı renkli sürümü, UV'si başka hücreye kaydırılmış ayrı bir mesh'tir. Nesne başına materyal özelliği değiştirilmez; bu toplu çizimi bozar. |
 | Ayrı shader alan yüzeyler | Deniz, dalgalar, termik VFX, bulut, gökyüzü ve arayüz. Bunların her biri kendi tek materyalini kullanır. |
 | Yasak | Normal map, PBR doku seti, 512 px üstü dünya dokusu, nesne başına ayrı materyal, Meshy'nin ürettiği dokular. |
@@ -119,7 +122,7 @@ Sayılar Unity'ye giren LOD0 üçgenleridir. Alt sınır hedeftir; üst sınır 
 | Arazi | Unity Terrain değil, Blender'da üretilen düz gölgeli mesh. Ada 250 × 250 m parçalara bölünür; parça kenarlarındaki vertex'ler komşusuyla birebir hizalıdır. |
 | Konma yüzeyi | Çatı, kaya ve arazi eğimi modelde neyse çarpışmada da odur; çatı eğimi ile konma yüzeyi örtüşür. |
 | Modüler bina kiti | Duvar, çatı, kapı, pencere, baca ve çit parçaları Blender'da kit olarak üretilir. Her ev tipi bu parçalardan kurulup tek mesh olarak birleştirilerek dışa aktarılır (12–15 ev tipi × 2–3 renk sürümü). |
-| Bitki örtüsü | Her ağaç türünden 3–5 silüet. Çimen öbekleri yalnızca yakından görülen yerlerde ve az; geniş çimen alanı arazi rengiyle verilir. |
+| Bitki örtüsü | Ağaçlar ~6–10 m. Her ağaç türünden 3–5 silüet. Çimen öbekleri yalnızca yakından görülen yerlerde ve az; geniş çimen alanı arazi rengiyle verilir. |
 | Deniz | Kameraya göre hareket eden düz gölgeli ızgara mesh ve deniz shader'ı; derinliğe göre renk ve kıyıda köpük şeridi. Engel dalgaları ayrı mesh ve ayrı çarpışmadır. |
 | Gökyüzü ve bulut | Gök rengi geçişi shader'la; bulutlar birkaç fasetli 3D model (50–200 üçgen), gölge düşürmez. |
 | Yön bulma | Simge yapılar havadan, uçuş rotasından ayırt edilebilir silüete sahiptir. |
@@ -138,9 +141,10 @@ Sayılar Unity'ye giren LOD0 üçgenleridir. Alt sınır hedeftir; üst sınır 
 | Kaynak dosyalar | `.blend` kaynakları repo kökünde `Kaynak/Blender/` altında, Git LFS'te. Unity klasörüne `.blend` girmez. |
 | Unity'deki yer | `UnityProject/Assets/_Game/Models/<Tur>/` (Karakterler, Binalar, Dogal, Dekor, Arazi), materyaller `Materials/`, paletler `Textures/`. |
 | Ham çıktılar | Meshy ham modelleri, konsept görselleri ve referanslar repoya girmez; yerelde `Documents/Others/Storky` altında tutulur (düzeni oradaki `OKUBENI.md`'de). Repoya yalnızca temizlenmiş, onaylı sürüm girer. |
-| Adlar | Türkçe, Türkçe karakter yok, PascalCase: `EvTip03_Kirmizi.fbx`, `Agac_Cam02`. LOD'lar `_LOD0`, `_LOD1`, `_LOD2` son ekiyle (Unity bunları otomatik LOD grubuna çevirir), çarpışma mesh'i `_Carpisma` son ekiyle. |
+| Adlar | Türkçe, Türkçe karakter yok, PascalCase: `EvTip03_Kirmizi.fbx`, `FistikCami01`. Çarpışma mesh'i `_Carpisma` son ekiyle. Elle sade hâl gereken istisnalarda `_LOD0`, `_LOD1` son ekleri (Unity bunları LOD Group'a çevirir). |
+| `.blend` içeriği | Yalnızca model ve çarpışma mesh'i. Kontrol için kurulan kamera, ışık, zemin ve ölçü silüeti kaydetmeden önce silinir. Önizleme görseli ayrı PNG olarak saklanır. |
 | Format | FBX, bütün modellerde tek ayar: Blender'da Apply Scalings "FBX All", Forward −Z, Up Y, leaf bone eklenmez, yalnızca seçili nesneler; Unity'de "Bake Axis Conversion" açık. Ayarlar bir Blender dışa aktarma ön ayarı olarak kaydedilir. Her dışa aktarmadan sonra bölüm 3'teki yön ve ölçek kuralı doğrulanır. |
-| Bir dosya, bir varlık | Her FBX tek varlık ve onun LOD'ları ile çarpışma mesh'idir. Kit parçaları Blender'da bir arada durabilir, ama Unity'ye birleştirilmiş ev tipleri olarak gider. |
+| Bir dosya, bir varlık | Her FBX tek varlık ve onun çarpışma mesh'idir. Kit parçaları Blender'da bir arada durabilir, ama Unity'ye birleştirilmiş ev tipleri olarak gider. |
 
 ### Unity içe aktarma ayarları
 
@@ -154,6 +158,7 @@ Sayılar Unity'ye giren LOD0 üçgenleridir. Alt sınır hedeftir; üst sınır 
 | Kamera ve ışık içe aktarma | Kapalı | Kapalı |
 | Materyal | İçe aktarılmaz; projedeki `Dunya` veya `Karakter` atanır | Aynı |
 | Lightmap UV | Kapalı | Kapalı |
+| Generate Mesh LODs | Açık (istisna modellerde kapalı) | Oyuncu leyleğinde kapalı; NPC'lerde denenir, sonuç iyiyse açık |
 | Animation Type | None | Generic (kuş) / Humanoid (insan) |
 
 ## 12. Kabul listesi
@@ -164,7 +169,7 @@ Bir varlık repoya girmeden önce:
 2. Üçgen, Unity vertex ve materyal sayısı bütçede (bölüm 4). Karakterde kemik sayısı ve vertex başına etki de kayıtlı.
 3. Tek materyal; renkler doğru palet hücrelerinde, hücre kenarına taşmıyor.
 4. Ters normal, delik, gereksiz iç yüz yok; alttan ve yandan bakıldığında boşluk yok.
-5. LOD geçişleri uçuş hızında göze batmıyor; silüet LOD2'de de tanınıyor.
+5. Uzakta sadeleşme uçuş hızında göze batmıyor; en sade hâlde de silüet tanınıyor.
 6. Collider oynanışa yetiyor, fazlası yok; çatı ve kaya üstüne konulabiliyor.
 7. Karakterde yürüme, kalkış, kanat vuruşu, süzülme, fren ve konmanın uç pozlarında kanat kökü hacmini koruyor, ayak zeminde kaymıyor; süzülme ve fren pozu arkadan ayırt ediliyor.
 8. Oyun kamerasında, yoğun bir rotada, kopyalarıyla ve gölgeleriyle birlikte bakıldı.
@@ -173,7 +178,7 @@ Bir varlık repoya girmeden önce:
 
 1. **Konsept:** Antigravity'de görsel; 429 alınırsa fal (aynı model). Karakterde önden, yandan ve arkadan görünüm; kanatlar açık. Ham görseller `Others`'ta kalır.
 2. **Meshy:** Oyun varlığı için akıllı topoloji (meshy-t2.5 karakter, meshy-t2 dekor), hedef üçgen sayısı bütçeye göre verilir, dokusuz veya en ucuz doku. Meshy dokusu kullanılmaz.
-3. **Blender temizliği (zorunlu):** ölçek ve yön, gizli yüzlerin silinmesi, bütçeye indirme, karakterde eklem kenar halkaları, UV'lerin palete yerleştirilmesi, LOD ve çarpışma mesh'leri.
+3. **Blender temizliği (zorunlu):** ölçek ve yön, gizli yüzlerin silinmesi, bütçeye indirme, karakterde eklem kenar halkaları, UV'lerin palete yerleştirilmesi, çarpışma mesh'i.
 4. **İskelet:** Kuşlar Blender'da, insanlar Meshy auto-rig + Blender'da kontrol.
 5. **Kabul:** Bölüm 12'deki liste; ardından FBX dışa aktarma ve Unity'de oyun kamerasıyla son bakış.
 6. **Yedek:** Meshy sonucu kötüyse model konsepte bakılarak Blender'da elle yapılır. Basit çevre parçaları (duvar, çit, kaya, arazi) doğrudan Blender'da elle yapılır; Meshy'ye gönderilmez.
@@ -203,7 +208,7 @@ Menüde yalnızca üç seçenek var: **Yüksek**, **Orta**, **Düşük**. Oyun Y
 | SSAO | Tam kalite | Yarım çözünürlük | Kapalı |
 | Bloom | Açık | Açık | Kapalı |
 | Renk ayarı ve ton eşleme | Açık | Açık | Açık |
-| LOD eşikleri | Bölüm 5'teki gibi | %30 daha erken | %50 daha erken |
+| Uzakta sadeleşme | Normal | %30 daha erken | %50 daha erken |
 | Küçük dekor | Tam mesafe | Daha erken gizlenir | Çok daha erken gizlenir, çiçekler azalır |
 | Parçacıklar | %100 | %70 | %40 |
 | Görüş mesafesi | 6 km | 6 km | 6 km |

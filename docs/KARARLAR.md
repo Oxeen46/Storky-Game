@@ -24,7 +24,8 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Hazır modeller | Önce CC0. CC-BY de kullanılabilir: Claude modeli inceler (kalite, standarda uygunluk, ne için kullanılacağı), kararını verir ve kullanmadan önce Safa'ya sorar. Kullanılan her hazır model [CREDITS](../CREDITS.md)'e yazılır; CC-BY'de yapanın adı oyundaki emeği geçenler ekranında da yer alır. | CC-BY-SA, CC-BY-ND ve CC-BY-NC kullanılmaz. |
 | Meshy | ~900–1.000 kredi var; gerekirse ek kredi alınabilir. | |
 | Others klasörü | `Documents/Others/Storky`: referanslar, konseptler ve ham çıktılar repo dışında, düzenli klasör ve adlarla tutulur. Referansları Claude toplar, Safa seçer. | |
-| Ölçek | 1 Unity birimi = 1 m. Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m. | |
+| Ölçek | 1 Unity birimi = 1 m. Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylekle uyumlu). Ağaçlar ~6–10 m, gerçeğinden biraz küçük. | Leylek dünyada kaybolmasın, ağaçlar konma noktası olarak okunsun. |
+| Model teslimi | Her model tek parça teslim edilir; uzakta sadeleşmeyi Unity'nin Mesh LOD'u otomatik yapar. `.blend` dosyasında yalnızca model ve çarpışma mesh'i bulunur. | Otomatik sonuç kötüyse yalnızca o model için elle sade hâl yapılır. |
 | Takvim | Gantt bağlayıcı değil; hedef, oyunu final tarihinden (22 Ocak 2027) önce yayınlamak. | |
 
 ## Çalışma düzeni
@@ -59,7 +60,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Kuş Adası bölgeleri | Fabrika kompleksi (görev merkezi), Kargo avlusu (ilk iş görevi), Kalkış kulesi, Kuş Meydanı · Meclis, Koru mahallesi, Uçurum evleri, Güney bahçeleri, Liman, Deniz feneri, Sazlık. | |
 | İnsan Adası | ~400–500 bina; basık, 1–2 katlı, kiremit çatılı; giriş zemindeki kapıdan; çitli küçük bahçeler; taş, sıva, kiremit; sık sokak ağı. | |
 | Konma | Su dışındaki her sabit yüzeye konulabilir; hareketli objeler hariç. | Ayrı "Konulabilir" katmanı yok. |
-| Kuş Adası ölçeği | Kuş evleri insan evlerinin ~0,63 katı: insan evinin insana oranı, leylek boyuna (~1,1 m) uygulanır. Bütün kuşlar bu tek ölçekteki evlerde yaşar. | |
+| Kuş Adası ölçeği | Kuş evleri insan evlerinin ~0,63 katı: insan evinin insana oranı, leylek boyuna (~1,1 m) uygulanır. Bütün kuşlar bu tek ölçekteki evlerde yaşar. Sokaklar, meydanlar ve diğer yapılar da bu ölçekte; Kuş Adası kasabası sıkı ve küçük ölçeklidir. | |
 | Kuş Adası evleri | 8–10 ev tipi; kuşa özgü mimari (yuvarlak hatlar, saz çatı, kuş evi ve yuva esintisi). | |
 | İlham | Ege ve Akdeniz kıyı kasabası; çam, zeytin, selvi. | |
 | Fabrika | Masalsı: borular, bacalar, renkli bantlar. | |
