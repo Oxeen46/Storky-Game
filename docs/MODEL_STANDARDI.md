@@ -33,7 +33,7 @@ Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu s
 | Birim | 1 Unity birimi = 1 m. Blender'da Metric, Unit Scale 1,0, uzunluk metre. |
 | Referans ölçüler | Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylek: boy 1,0–1,25 m, kanat 1,55–2,15 m). İnsan ~1,75 m. Kapı 2,1 × 0,9 m. Kat yüksekliği 3,0 m. Ağaç ~6–10 m (gerçeğinden biraz küçük; leylek dünyada kaybolmaz). |
 | Ölçü kontrolü | Modelleme sırasında yanına 1,1 m'lik basit bir leylek silüeti konur; işi bitince silinir. |
-| Yön | Model Unity'de +Z'ye bakar (Blender'da ön görünüme, −Y'ye). Unity'ye gelince rotasyon 0/0/0, ölçek 1/1/1 olmalı. |
+| Yön | Model Unity'de +Z'ye bakar; bunun için Blender'da +Y'ye bakar (Blender'ın arka görünümünden yüzü görünür). Eksen eşleşmesi: Blender X → Unity X, Blender Y → Unity Z, Blender Z → Unity Y (Oturum 11 denemesi). Unity'ye gelince rotasyon 0/0/0, ölçek 1/1/1 olmalı. |
 | Pivot | Zemindeki tabanın ortasında. Karakterde iki ayağın arası. Kapı ve kapakta menteşe. Modüler parçalarda ızgara köşesi. |
 | Izgara (İnsan Adası) | Modüler parçalar 0,5 m ızgaraya oturur; duvar modülü 2 m, kat 3 m. |
 | Kuş Adası ölçeği | Kuş evleri, insan evlerinin insana oranıyla leyleğe göre ölçeklenir: 1,1 / 1,75 ≈ **0,63**. Kapı ~1,3 × 0,6 m, kat ~1,9 m, duvar modülü 1,25 m; ızgara 0,25 m. Kuş Adası kiti bu ölçülerde ayrıca modellenir; insan kiti küçültülerek kullanılmaz. Sokak genişliği, meydanlar, çitler ve diğer yapılar da aynı orana uyar; Kuş Adası kasabası sıkı ve küçük ölçeklidir. |
@@ -168,7 +168,7 @@ Satır ve sütun 0'dan başlar; satır 0 en üstte. Hücre merkezinin UV'si: `u 
 | Ham çıktılar | Meshy ham modelleri, konsept görselleri ve referanslar repoya girmez; yerelde `Documents/Others/Storky` altında tutulur (düzeni oradaki `OKUBENI.md`'de). Repoya yalnızca temizlenmiş, onaylı sürüm girer. |
 | Adlar | Türkçe, Türkçe karakter yok, PascalCase: `EvTip03_Kirmizi.fbx`, `FistikCami01`. Çarpışma mesh'i `_Carpisma` son ekiyle. Elle sade hâl gereken istisnalarda `_LOD0`, `_LOD1` son ekleri (Unity bunları LOD Group'a çevirir). |
 | `.blend` içeriği | Yalnızca model ve çarpışma mesh'i. Kontrol için kurulan kamera, ışık, zemin ve ölçü silüeti kaydetmeden önce silinir. Önizleme görseli ayrı PNG olarak saklanır. |
-| Format | FBX, bütün modellerde tek ayar: Blender'da Apply Scalings "FBX All", Forward −Z, Up Y, leaf bone eklenmez, yalnızca seçili nesneler; Unity'de "Bake Axis Conversion" açık. Ayarlar bir Blender dışa aktarma ön ayarı olarak kaydedilir. Her dışa aktarmadan sonra bölüm 3'teki yön ve ölçek kuralı doğrulanır. |
+| Format | FBX, bütün modellerde tek ayar: Blender'da Apply Scalings "FBX All", Forward −Z, Up Y, Apply Transform (`bake_space_transform`) açık, leaf bone eklenmez, yalnızca seçili nesneler; Unity'de "Bake Axis Conversion" açık (ikisi birlikte rotasyonu 0/0/0 yapar; biri kapanırsa model dönük gelir). Ayarlar bir Blender dışa aktarma ön ayarı olarak kaydedilir. Her dışa aktarmadan sonra bölüm 3'teki yön ve ölçek kuralı doğrulanır. |
 | Bir dosya, bir varlık | Her FBX tek varlık ve onun çarpışma mesh'idir. Kit parçaları Blender'da bir arada durabilir, ama Unity'ye birleştirilmiş ev tipleri olarak gider. |
 
 ### Unity içe aktarma ayarları

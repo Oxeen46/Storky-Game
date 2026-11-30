@@ -1,13 +1,13 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 10](oturumlar/Oturum-10.md) · Yapay zekâ çalışma sistemi
+**Son oturum:** [Oturum 11](oturumlar/Oturum-11.md) · Çıplak dünya
 
-**Aşama:** Boş Unity projesi (yalnızca URP ayarları ve `Palet_Dunya`). Kod, sahne ve oyun modeli yok. Model standardı, hikâye ve ajan sistemi hazır.
+**Aşama:** Unity temiz; Yüksek, Orta ve Düşük grafik ayarları kurulu. Çıplak dünya `Dunya` sahnesinde: iki ana ada, 5 adacık, 4 keşif adası, 9 kayalık ve 2 nehir, çarpışmalarıyla birlikte. Deniz geçici, düz bir düzlem. Kod yalnızca model içe aktarma betiği; uçuş, karakter ve bina yok.
 
 ## Sıradaki
 
-1. Uçuş çekirdeği.
-2. Adalar (çıplak arazi).
+1. **Deniz, gökyüzü ve sis:** deniz shader'ı (sığlık rengi, kıyı köpüğü), nehir suyu, gökyüzü ve low poly bulutlar, uzaklık sisi ve harita kenarı sisi, son işlem, gezmek için serbest kamera. Ayrıntılı brief Oturum 11'de öneri kartı olarak hazırlandı.
+2. Uçuş çekirdeği (ölçek denemesi de bunun içinde).
 3. Kahraman leylek modeli.
 
 ## Alınacak kararlar
@@ -18,22 +18,27 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Dünya ölçeği (Safa'nın hissi: ağaç leyleğe göre büyük):** Uçuş çekirdeğinde oyun kamerasıyla test edilecek; leylek 1,1 m sabit, ağaç 5 / 7 / 9 m ve bir ev yan yana konup uçarak bakılacak. Karar sonrası standarttaki ağaç ölçüsü ve deneme ağacı güncellenir.
 - **Animasyon listesi ve bebek taşıma (Carry) katmanı:** Baştan karar verilecek.
 - **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri.
-- **Açık konular:** Termiklerin kesin yerleşimi, dalga uyarısının biçimi, kapaklanma animasyonunun ayrıntısı, parkur görevleri ve parkur checkpoint'leri.
+- **Açık konular:** Termiklerin kesin yerleşimi (dünya planında öneri yerler var: Featherby'de kule yanı, Villamar'da Bell Tower Hill yanı, 2 büyük kayalık, her keşif adası), dalga uyarısının biçimi, kapaklanma animasyonunun ayrıntısı, parkur görevleri ve parkur checkpoint'leri.
 - **Ev numaraları (rafa kaldırıldı):** Bölgelerde evlere sırayla numara; rakamlar "modelde yazı yok" kuralına istisna olabilir. Ayrıntı [HIKAYE](HIKAYE.md) bölüm 25.
 - **Mini oyunlar:** 8 mini oyun şimdilik kabul; yapım sırasında değişebilir.
+- **Düşünme seviyesi (öneri):** Varsayılan orta, zor işlerde (uçuş, kamera, zor hata) yüksek; her büyük iş için yeni oturum. Onaylanırsa KARARLAR "Çalışma düzeni"ndeki "oturumlar yüksek düşünme seviyesinde" satırı değişir.
 
 ## Bekleyen testler
 
-- Unity Console temiz mi? Oturum 7'de Unity Editor kapalıydı; Safa açıp kontrol edecek.
-- `Palet_Dunya.png` içe aktarma ayarları (.meta elle yazıldı): Unity açılınca Point filtre, mipmap kapalı, Clamp, sıkıştırma yok olduğu doğrulanacak.
-- `kodcu` ve `kasif` alt ajanları ilk gerçek işte denenecek.
+- Arazi çarpışması ve konma: uçuş çekirdeğinde leylekle denenecek (çatı yok, arazi ve kayalık yüzeyleri).
+- Mesh LOD geçişleri normal uçuş hızında (12–18 m/s) izlenecek.
+- `kasif` alt ajanı ilk gerçek işte denenecek (`kodcu` Oturum 11'de çalıştı).
 - Görsel kotası: ilk görsel işinde Antigravity'nin kaçıncı görselde sınıra takıldığı not edilecek.
 
 ## Sonraki oturum için notlar
 
-- **Unity temizliği:** Uçuş çekirdeğine başlarken Unity projesi gerekirse sıfırlanır; şablondan kalan mobil ayarlar (`Mobile_RPAsset`, `Mobile_Renderer`) silinir, Yüksek / Orta / Düşük grafik ayarları [MODEL_STANDARDI](MODEL_STANDARDI.md)'na göre kurulur. Safa yetki verdi.
-- **Deneme ağacı:** `Others/Storky/Varliklar/FistikCami01` içinde; oyunda kullanılmayacak, standart denemesi. Yeni `Palet_Dunya`'ya göre yeniden boyandı (gövde satır 3, taç satır 2).
-- **Codex paketi:** `Others/Storky/CodexPaketi`; Safa yönetir, ajanlar dokunmaz.
+- **Arazi yeniden üretimi:** Plan değişirse `Kaynak/Dunya/PlanCiz.mjs` (node) çalıştırılır, ardından Blender'da `AraziUret.py` içindeki `uret()` ve `disaAktar()` çağrılır. FBX'ler `Assets/_Game/Models/Arazi/` altına yazılır.
+- **Eksen:** Blender FBX'te Apply Transform açık ve Unity'de Bake Axis Conversion açık; ikisi birlikte doğru sonuç verir. Model Blender'da +Y'ye bakar (MODEL_STANDARDI bölüm 3 ve 11).
+- **Yer tutucular:** `Su.mat` düz turkuaz bir yer tutucu, `Deniz_Gecici` ve `Kamera_Gecici` sahnede geçici. Uzak ada vekilleri (MODEL_STANDARDI bölüm 5) henüz yapılmadı.
+- **İyileştirilecek:** Uçurum yüzleri düz dikey duvar; ev dizerken çıkıntı ve basamak eklenebilir. Yerleşim parselleri plandaki gibi temsilîdir; gerçek yerleşim düzenli sokaklarla yapılacak.
+- **Yerleşik alan:** Planda yalnızca mahalleler sayılınca Featherby ~%69, Villamar ~%73 (KARARLAR'da ~%60 / ~%70); Safa planı bu oranlarla onayladı.
+- **Deneme ağacı:** `Others/Storky-Others/Varliklar/FistikCami01` içinde; oyunda kullanılmayacak, standart denemesi.
+- **Codex paketi:** `Others/Storky-Others/CodexPaketi`; Safa yönetir, ajanlar dokunmaz.
 - **GDD:** Bilerek yüzeysel; Safa söylemeden değiştirilmez.
 
 ## Belgeler
