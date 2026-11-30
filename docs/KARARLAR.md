@@ -13,6 +13,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Unity proje ayarı | Force Text serileştirme, Visible Meta Files. | |
 | Görsel yön | Sıcak, stilize low poly. | Nihai biçim ve oranlar oyun kamerası ve oynanış ihtiyacına göre. |
 | Ölçek | 1 Unity birimi = 1 m. Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m. | |
+| Takvim | Gantt bağlayıcı değil; hedef, oyunu final tarihinden (22 Ocak 2027) önce yayınlamak. | |
 
 ## Çalışma düzeni
 
@@ -45,6 +46,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Kuş Adası bölgeleri | Fabrika kompleksi (görev merkezi), Kargo avlusu (başlangıç), Kalkış kulesi, Kuş Meydanı · Meclis, Koru mahallesi, Uçurum evleri, Güney bahçeleri, Liman, Deniz feneri, Sazlık. | |
 | İnsan Adası | ~400–500 bina; basık, 1–2 katlı, kiremit çatılı; giriş zemindeki kapıdan; çitli küçük bahçeler; taş, sıva, kiremit; sık sokak ağı. | |
 | Konma | Su dışındaki her sabit yüzeye konulabilir; hareketli objeler hariç. | Ayrı "Konulabilir" katmanı yok. |
+| Dalgalar | Yalnızca deniz üstünde uçarken, rastgele aralıklarla önde engel olarak belirir; bunun dışında dalga yok. Dalgaya çarpmak yanmadır. | Dalga tepesinden su sıyırma yok. |
 
 ## Uçuş
 
@@ -107,7 +109,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Çarpma | Kasaba dahil her yerde: 10 m/s altında konma normal; 10 m/s üstünde yere değme → komik kapaklanma (~1 sn) → yanma → checkpoint. Duvar, kayalık veya direğe dik çarpma yanmadır (sıyırmak değil). | Suya dalma ve suya yavaş inme yanmadır. |
-| Su sıyırma | Suya ve dalga tepesine hafif temas (açı < 20°, hız > 10 m/s): su sıyırma, sürtünme sesi, hızın üçte biri kaybolur. | Dalgaya doğrudan çarpma yanmadır. |
+| Su sıyırma | Suya hafif temas (açı < 20°, hız > 10 m/s): su sıyırma, sürtünme sesi, hızın üçte biri kaybolur. | Dalgaya her temas yanmadır. |
 | Karada sığ temas | Yanmadır. | |
 | Checkpoint | Leylek su dışındaki sabit bir yüzeyde 1 sn durunca konumu kaydedilir; termiğe girince de kaydedilir; hareketli objeler sayılmaz. Tek konum tutulur, ek maliyet yok. | Dönüşte kısa kararma, stamina dolu, taşınan bebek geri gelir. |
 | Konma aralığı | Açık dünyada iki konma noktası arası en fazla ~650 m / ~50 sn uçuş. | |
@@ -138,6 +140,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | V formasyonu / grup uçuşu | |
 | Genel rüzgâr sistemi; gün döngüsü | |
 | Dalga kaldırması (dalga sırtından yükselme) | |
+| Dalga tepesinden su sıyırma | Dalgaya her temas yanmadır. |
 | Hava akıntıları (ileri iten şeritler) | Parkurda da yok. |
 | Analog tetik | |
 | Air Roll'da ek alçalma; düşük hızda Air Roll'u kapatmak | |
