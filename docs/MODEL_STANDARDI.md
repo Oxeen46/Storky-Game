@@ -17,7 +17,7 @@ Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu s
 | Gölgeleme | Çevre (arazi, kaya, bina, ağaç) düz gölgelidir: yüzeyler belirgin faset görünür. Karakterler yumuşak gölgelidir; yalnızca gaga ucu, tırnak ve giysi kenarı gibi yerlerde sert kenar kullanılır. Kontur çizgisi yok. |
 | Biçim | Büyük, okunaklı, iri fasetli kütleler. Kayalar birkaç büyük yüzlü yuvarlak blok; çamlar üst üste konmuş koniler; yapraklı ağaçlar fasetli top kümeleri. Küçük süs çıkıntıları yerine renk alanı kullanılır. |
 | Renk | Doygun ama yumuşak, sıcak palet; çimen yeşili, deniz turkuazı ve turuncu-kiremit çatılar arasında net ton karşıtlığı. Aynı tür nesne her yerde aynı renk ailesini kullanır (bütün kiremitler aynı kırmızı aileden). |
-| Yüzey canlılığı | Yaprak, çimen, kaya ve arazi gibi geniş yüzeylerde komşu yüzler aynı renk ailesinin 2–3 tonuna dağıtılır. Doku kullanmadan zengin görünüm böyle elde edilir. Çimende küçük renkli çiçek noktaları seyrek serpiştirilir. |
+| Yüzey canlılığı | Geniş yüzeylerde (arazi, çimen, yaprak) renk, birbirine çok yakın tonlarla geniş ve yumuşak alanlar halinde değişir; komşu üçgenler arasında rastgele ton sıçraması yapılmaz (gürültülü, eski oyun görünümü verir). Şekli ve fasetleri ışık gösterir. Kaya ve uçurumlar yatay katmanlarla boyanır. Çiçek ve çimen ayrıntısı arazi rengiyle değil, ayrı küçük nesnelerle verilir (Oturum 12). |
 | Su | Düz renkli, sığda açık turkuaz, derinde koyu mavi. Kıyıda ve kayaların çevresinde beyaz köpük şeridi. |
 | Işık | Gerçek zamanlı tek güneş ışığı, sabit öğleden sonra açısı; hafif kademeli geçiş. Ortam ışığı gök renginden. Lightmap yok (boyutu şişirir; gün döngüsü olmadığı için de gerek yok). |
 | Atmosfer | Uzaklık arttıkça renkler gök rengine karışır (yükseklik ve mesafe sisi). Adalar uzaktan yumuşak, yakından canlı görünür. |
@@ -109,7 +109,7 @@ Satır ve sütun 0'dan başlar; satır 0 en üstte. Hücre merkezinin UV'si: `u 
 
 | Satır | Aile | Kullanım | Sütunlar |
 | ---: | --- | --- | --- |
-| 0 | Çimen | Arazi çimi, çimen öbekleri | 0–5 koyu → açık |
+| 0 | Çimen | Arazi çimi, çimen öbekleri | 0–5 koyu → açık; 6–15 arazi için birbirine çok yakın 10 tonluk ince rampa (koyu → açık) |
 | 1 | Yaprak | Yapraklı ağaç, zeytin, çalı | 0–5 koyu → açık |
 | 2 | Çam ve selvi | İğne yapraklılar, koyu bitki | 0–5 koyu → açık |
 | 3 | Gövde ve ahşap | Ağaç gövdesi, dal, ahşap kapı, çit, tekne | 0–5 koyu → açık |
@@ -121,7 +121,7 @@ Satır ve sütun 0'dan başlar; satır 0 en üstte. Hücre merkezinin UV'si: `u 
 | 9 | Ege mavisi | Panjur, kapı, pencere çerçevesi | 0–5 koyu → açık |
 | 10 | Renkli sıva | Ev renk sürümleri | 0 hardal, 1 şeftali, 2 pembe, 3 açık mavi, 4 nane, 5 lila |
 | 11 | Metal ve cam | Demir, boru, pencere camı (0 en koyu) | 0–5 koyu → açık |
-| 12 | Çiçek | Çimendeki çiçek noktaları | 0 sarı, 1 turuncu, 2 kırmızı, 3 pembe, 4 mor, 5 beyaz, 6 mavi |
+| 12 | Çiçek | Çiçek nesneleri | 0 sarı, 1 turuncu, 2 kırmızı, 3 pembe, 4 mor, 5 beyaz, 6 mavi |
 | 13 | Kumaş ve boya | Tente, bayrak, tabela, tekne boyası, fabrika bantları | 0 kırmızı, 1 turuncu, 2 sarı, 3 yeşil, 4 turkuaz, 5 mavi, 6 mor, 7 beyaz, 8 siyah |
 | 14 | Parlayan ışık | Gece pencereleri, fener (`Dunya_Parlak` ile) | 0–4 sıcak ışık tonları |
 | 15 | Boş | Yeni aile için yedek | — |

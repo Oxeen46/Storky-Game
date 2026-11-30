@@ -309,69 +309,68 @@ def sec(secenekler, r):
     sutun = np.array([s[1] for s in secenekler])[idx]
     return satir, sutun
 
+CIM_RAMPA = 6       # Palet_Dunya satır 0, sütun 6-15: birbirine çok yakın 10 çim tonu (koyu -> açık)
+CIM_RAMPA_ADET = 10
+
 def renkle(pr, hc, egim, sc, kumsal, tip, drn, cx, cz, tohum):
+    """Renk rastgele üçgen üçgen değil, geniş ve yumuşak alanlarla verilir; şekli ışık gösterir.
+    Çim: yakın tonlu rampadan, geniş alan + yükseklik + eğime göre. Yamaç: toprak. Uçurum: yatay kaya katmanları."""
     n = hc.shape[0]
-    # ton seçimi: büyük lekeler (35 m gürültü) + az miktar üçgen başı serpinti
-    tek = karistir(np.round(cx * 3).astype(np.int64), np.round(cz * 3).astype(np.int64), tohum + 99)
-    leke = fbm(cx, cz, 35.0, tohum + 41, 2)
-    r = np.clip(0.5 + 0.75 * leke + 0.3 * (tek - 0.5), 0.0, 0.999)
-    r2 = karistir(np.round(cx * 2).astype(np.int64), np.round(cz * 5).astype(np.int64), tohum + 7)
-    cicekLeke = fbm(cx, cz, 18.0, tohum + 77, 2)
     satir = np.zeros(n, dtype=int)
     sutun = np.zeros(n, dtype=int)
 
-    def ata(maske, secenekler):
-        s1, s2 = sec(secenekler, r)
-        satir[maske] = s1[maske]
-        sutun[maske] = s2[maske]
+    def koy(maske, s, c):
+        satir[maske] = s
+        sutun[maske] = c if np.isscalar(c) else c[maske]
 
-    cimen = [(0, 2, 3), (0, 3, 4), (0, 4, 2)]
+    # çim tonu: çok geniş alanlar (260 m) + hafif orta ölçek (80 m), tepelere doğru biraz açık, eğimde biraz koyu
+    alan = fbm(cx, cz, 260.0, tohum + 41, 2)
+    orta = fbm(cx, cz, 80.0, tohum + 43, 2)
+    t = 0.48 + 0.30 * alan + 0.08 * orta + np.clip(hc, 0.0, 60.0) * 0.003 - 0.22 * yumusak(10.0, 30.0, egim)
     if pr["kuru"]:
-        cimen = [(0, 3, 4), (0, 4, 4), (0, 5, 2)]
+        t = t + 0.22
     if pr.get("cicek"):
-        cimen = [(0, 3, 3), (0, 4, 4), (0, 5, 2)]
-    ata(np.ones(n, dtype=bool), cimen)
-
+        t = t + 0.12
     if tip is not None:
-        ata(tip == "doga", [(0, 1, 1), (0, 2, 3), (0, 3, 3), (0, 4, 1)])
-        ata(tip == "sazlik", [(0, 1, 3), (0, 2, 2), (2, 3, 1)])
-        ata(tip == "zeytinlik", [(4, 3, 2), (4, 4, 3), (0, 4, 2)])
+        t = t - 0.10 * (tip == "doga") + 0.15 * (tip == "zeytinlik")
+    rampa = CIM_RAMPA + np.clip(np.round(t * (CIM_RAMPA_ADET - 1)), 0, CIM_RAMPA_ADET - 1).astype(int)
+    koy(np.ones(n, dtype=bool), 0, rampa)
+    if tip is not None:
+        koy(tip == "sazlik", 1, np.where(alan > 0, 3, 2))
 
-    # çiçek noktaları (yalnızca çimende, seyrek)
-    cimenMi = satir == 0
-    cicekOran = 0.05 if pr.get("cicek") else 0.03
-    cicek = cimenMi & (r2 < cicekOran) & (egim < 20) & (cicekLeke > 0.35)
-    s1, s2 = sec([(12, 0, 3), (12, 1, 2), (12, 3, 2), (12, 4, 1), (12, 5, 3), (12, 6, 1)], r2 / cicekOran % 1.0)
-    satir[cicek], sutun[cicek] = s1[cicek], s2[cicek]
+    # kıyı ve deniz tabanı: derinliğe göre sabit tonlar, kumsal sınırı kıvrımlı
+    kenar = 25.0 + 10.0 * fbm(cx, cz, 60.0, tohum + 51, 2)
+    koy((kumsal > 0.4) & (sc < kenar) & (hc < 2.5), 5, 4)
+    koy((hc < 0.9) & (hc >= -0.6), 5, 3)
+    koy((hc < -0.6) & (hc >= -5.0), 5, 2)
+    koy(hc < -5.0, 5, 1)
 
-    # kumsal ve kıyı
-    ata((kumsal > 0.4) & (sc < 35) & (hc < 3.5), [(5, 4, 3), (5, 5, 2), (5, 3, 1)])
-    ata((hc < 0.9) & (hc >= -2.5), [(5, 3, 3), (5, 4, 2)])
-    ata((hc < -2.5) & (hc >= -8.0), [(5, 2, 2), (5, 3, 2)])
-    ata(hc < -8.0, [(5, 1, 2), (6, 2, 1)])
-
-    # nehir yatağı
-    if drn is not None:
-        ata((drn < 10.0) & (hc > -1.0), [(5, 2, 2), (5, 1, 1)])
-
-    # eğim: yamaç ve uçurum
+    # eğim: çimden toprağa, topraktan kayaya temiz geçiş
     kizil = pr.get("kizil")
-    yamac = (egim > 27) & (egim <= 40) & (hc > 0.3)
-    ucurumM = (egim > 40) & (hc > -1.0)
+    yamac = (egim > 28) & (egim <= 48) & (hc > 0.3)
+    ucurumM = (egim > 48) & (hc > -1.0)
+    # kaya katmanları: yüksekliğe göre yatay şeritler, hafif dalgalı
+    katman = np.floor((hc + 1.2 * fbm(cx, cz, 45.0, tohum + 61, 2)) / 3.5).astype(int) % 5
     if kizil:
-        ata(yamac, [(8, 2, 2), (4, 2, 1)])
-        ata(ucurumM, [(8, 1, 2), (8, 2, 2), (8, 3, 1)])
-        ust = (egim <= 27) & (hc > 8)
-        ata(ust, [(4, 4, 3), (4, 3, 2), (0, 4, 1)])
+        koy(yamac, 8, 2)
+        koy(ucurumM, 8, np.array([2, 1, 2, 3, 1])[katman])
+        ust = (egim <= 28) & (hc > 8)
+        koy(ust, 4, np.where(alan > -0.3, 4, 3))
     else:
-        ata(yamac, [(4, 2, 2), (4, 3, 2)])
-        ata(ucurumM, [(6, 2, 2), (6, 3, 3), (6, 4, 1)])
+        koy(yamac, 4, 3)
+        koy(ucurumM, 6, np.array([4, 3, 4, 5, 3])[katman])
 
     if pr["tur"] == "kaya":
-        ata(hc > -1.0, [(6, 2, 2), (6, 3, 3), (6, 4, 1)])
+        koy(hc > -1.0, 6, np.array([4, 3, 4, 5, 3])[katman])
     if (pr["tur"] == "adacik" or pr["tur"] == "kesif") and not kizil:
         # kıyı kayalık bant
-        ata((sc < 9) & (hc > 0.5) & ~((kumsal > 0.4)), [(6, 3, 2), (6, 4, 1)])
+        koy((sc < 9) & (hc > 0.5) & ~(kumsal > 0.4), 6, 3)
+
+    # nehir yatağı en son: yatak ıslak kum, kenar kum, oyulmuş şev açık toprak (yamaç kuralının üstüne yazar)
+    if drn is not None:
+        koy((drn < 15.0) & (hc > -1.0), 4, 4)
+        koy((drn < 11.0) & (hc > -1.0), 5, 3)
+        koy((drn < 6.5) & (hc > -1.0), 5, 2)
 
     return hucreUV(satir, sutun)
 
@@ -432,12 +431,11 @@ def izgaraMesh(xs, zs, poly, merkez, pr, tohum, kenarSabit):
     jx = (karistir(gx, gz, 11) - 0.5) * 2 * OYNATMA
     jz = (karistir(gx, gz, 23) - 0.5) * 2 * OYNATMA
     if kenarSabit:
+        # parça kenarı düz kalır: Unity uzakta sadeleştirirken (Mesh LOD) düz kenar iki parçada aynı kalır, çatlak açılmaz
         kenarX = np.isclose(np.mod(X, PARCA), 0.0) | np.isclose(np.mod(X, PARCA), PARCA)
         kenarZ = np.isclose(np.mod(Z, PARCA), 0.0) | np.isclose(np.mod(Z, PARCA), PARCA)
-        jx = np.where(kenarX, 0.0, jx)
-        jz = np.where(kenarZ, 0.0, jz)
-        jz = np.where(kenarX, 0.0, jz) * 1.0
-        jx = np.where(kenarZ, 0.0, jx) * 1.0
+        jx = np.where(kenarX | kenarZ, 0.0, jx)
+        jz = np.where(kenarX | kenarZ, 0.0, jz)
     else:
         kenar = np.zeros(X.shape, dtype=bool)
         kenar[0, :] = kenar[-1, :] = True
@@ -461,6 +459,14 @@ def izgaraMesh(xs, zs, poly, merkez, pr, tohum, kenarSabit):
 def ucgenBilgi(verts, tris, H, S, KUM, pr):
     p0, p1, p2 = verts[tris[:, 0]], verts[tris[:, 1]], verts[tris[:, 2]]
     nrm = np.cross(p1 - p0, p2 - p0)
+    nrm = nrm * np.sign(nrm[:, 2:3] + 1e-9)
+    # eğim, komşu üçgenlerle yumuşatılmış normalden: renk bölgeleri üçgen üçgen titremez
+    kose = np.zeros((len(verts), 3))
+    for _ in range(2):
+        kose[:] = 0.0
+        for k in range(3):
+            np.add.at(kose, tris[:, k], nrm)
+        nrm = kose[tris[:, 0]] + kose[tris[:, 1]] + kose[tris[:, 2]]
     egim = np.degrees(np.arccos(np.clip(np.abs(nrm[:, 2]) / np.linalg.norm(nrm, axis=1), 0, 1)))
     hc = (H[tris[:, 0]] + H[tris[:, 1]] + H[tris[:, 2]]) / 3.0
     hmax = np.maximum(np.maximum(H[tris[:, 0]], H[tris[:, 1]]), H[tris[:, 2]])

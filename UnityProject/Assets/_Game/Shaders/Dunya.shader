@@ -8,7 +8,8 @@ Shader "Storky/Dunya"
         [MainColor] _BaseColor ("Renk çarpanı", Color) = (1, 1, 1, 1)
         _Kademe ("Işık kademeleri", Range(2, 8)) = 4
         _KademeKarisim ("Kademe karışımı", Range(0, 1)) = 0.35
-        _GolgeRengi ("Gölge rengi", Color) = (0.42, 0.47, 0.66, 1)
+        _GolgeRengi ("Gölge rengi", Color) = (0.60, 0.64, 0.78, 1)
+        _FasetGucu ("Faset belirginliği", Range(1, 5)) = 2.5
         _OrtamGucu ("Ortam ışığı gücü", Range(0, 2)) = 1
     }
 
@@ -27,6 +28,7 @@ Shader "Storky/Dunya"
             half _KademeKarisim;
             half4 _GolgeRengi;
             half _OrtamGucu;
+            half _FasetGucu;
         CBUFFER_END
 
         TEXTURE2D(_BaseMap);
@@ -64,7 +66,8 @@ Shader "Storky/Dunya"
             struct Cikti
             {
                 float4 positionCS : SV_POSITION;
-                float2 uv : TEXCOORD0;
+                // palet: üçgen rengini tek köşeden alır; uzakta sadeleşen (Mesh LOD) üçgenlerde renk boş hücreye kaymaz
+                nointerpolation float2 uv : TEXCOORD0;
                 float3 positionWS : TEXCOORD1;
                 float3 normalWS : TEXCOORD2;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
@@ -94,7 +97,11 @@ Shader "Storky/Dunya"
                 // güneş ve gölge
                 float4 golgeKoord = TransformWorldToShadowCoord(c.positionWS);
                 Light gunes = GetMainLight(golgeKoord);
-                half ndl = saturate(dot(n, gunes.direction));
+                // faset: yüzün yataydan sapması büyütülür; neredeyse düz arazide de üçgenler ışıkla seçilir
+                // dik yüzlerde (şev, uçurum) güçlendirme söner; gölgede kalan dik yüzler kararmaz
+                half fasetK = lerp(_FasetGucu, 1.0, saturate((1.0 - n.y) * 5.0));
+                float3 nFaset = normalize(float3(n.x * fasetK, n.y, n.z * fasetK));
+                half ndl = saturate(dot(nFaset, gunes.direction));
                 // hafif kademeli geçiş: yumuşak ışık ile basamaklı ışığın karışımı
                 half basamak = floor(ndl * _Kademe + 0.5) / _Kademe;
                 half isik = lerp(ndl, basamak, _KademeKarisim);
