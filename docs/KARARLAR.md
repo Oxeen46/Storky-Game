@@ -23,7 +23,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Geniş ekran | 21:9 desteklenir; arayüz buna göre yerleşir. | |
 | Oyun boyutu | Sabit üst sınır yok; çapına göre optimize. | |
 | Hazır modeller | Önce CC0. CC-BY de kullanılabilir: Claude modeli inceler (kalite, standarda uygunluk, ne için kullanılacağı), kararını verir ve kullanmadan önce Safa'ya sorar. Kullanılan her hazır model [CREDITS](../CREDITS.md)'e yazılır; CC-BY'de yapanın adı oyundaki emeği geçenler ekranında da yer alır. | CC-BY-SA, CC-BY-ND ve CC-BY-NC kullanılmaz. |
-| Meshy | ~900–1.000 kredi var; gerekirse ek kredi alınabilir. | |
+| Meshy | 830 kredi: 680 aylık (her ayın 12'sinde yenilenir) + 150 kalıcı; gerekirse ek kredi alınabilir. | |
 | Others klasörü | `Documents/Others/Storky`: referanslar, konseptler ve ham çıktılar repo dışında, düzenli klasör ve adlarla tutulur. Referansları Claude toplar, Safa seçer. | |
 | Ölçek | 1 Unity birimi = 1 m. Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylekle uyumlu). Ağaçlar ~6–10 m, gerçeğinden biraz küçük. | Leylek dünyada kaybolmasın, ağaçlar konma noktası olarak okunsun. |
 | Model teslimi | Her model tek parça teslim edilir; uzakta sadeleşmeyi Unity'nin Mesh LOD'u otomatik yapar. `.blend` dosyasında yalnızca model ve çarpışma mesh'i bulunur. | Otomatik sonuç kötüyse yalnızca o model için elle sade hâl yapılır. |

@@ -26,7 +26,7 @@ Storky, bebek üretim ve kargolama şirketinde işe başlayan bir leyleğin terf
 
 ## 📂 Belgeler
 
-[Durum](docs/DURUM.md) · [Kararlar](docs/KARARLAR.md) · [GDD](docs/Storky_GDD.pdf) · [Gantt şeması](docs/Gantt_Semasi.pdf)
+[Durum](docs/DURUM.md) · [Kararlar](docs/KARARLAR.md) · [Model standardı](docs/MODEL_STANDARDI.md) · [GDD](docs/Storky_GDD.pdf) · [Gantt şeması](docs/Gantt_Semasi.pdf)
 
 ## 🤖 Ajanlarla çalışma
 
