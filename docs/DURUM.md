@@ -30,7 +30,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Unity temizliği:** Uçuş çekirdeğine başlarken Unity projesi gerekirse sıfırlanır; şablondan kalan mobil ayarlar (`Mobile_RPAsset`, `Mobile_Renderer`) silinir, Yüksek / Orta / Düşük grafik ayarları [MODEL_STANDARDI](MODEL_STANDARDI.md)'na göre kurulur. Safa yetki verdi.
 - **Küçük düzeltmeler (onay bekliyor):** README'deki belge listesine Model standardı bağlantısı; KARARLAR'daki Meshy kredisi ~900–1.000 değil, 830 (680 aylık, 12 Aralık'ta yenilenir + 150 kalıcı).
 - **Karakter soruları:** Hikâye taslağı gelince Safa'ya hatırlatılacak.
-- **Deneme ağacı:** `Others/Storky/Modeller/Dogal/FistikCami01` içinde; oyunda kullanılmayacak, standart denemesi. Eski taslak palete bağlı (taslak `Arsiv`'e taşındı); Blender açıkken yeni `Palet_Dunya`'ya göre yeniden boyanacak, sonra `Others/Storky/CodexPaketi/Ornek` içindeki kopyası da güncellenecek.
+- **Deneme ağacı:** `Others/Storky/Modeller/Dogal/FistikCami01` içinde; oyunda kullanılmayacak, standart denemesi. Yeni `Palet_Dunya`'ya göre yeniden boyandı (gövde satır 3, taç satır 2); Codex paketindeki örnek de güncel.
 - **Codex paketi:** `Others/Storky/CodexPaketi`; standart veya palet değişince buradaki kopyalar da güncellenir.
 - **GDD:** Bilerek yüzeysel; Safa söylemeden değiştirilmez.
 
