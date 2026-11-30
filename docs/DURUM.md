@@ -16,6 +16,7 @@
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 - **Yavaş uçuş:** L2 basılıyken hız sıfıra inince paraşüt pozu ve yavaş alçalma; L2 basılı değilken çok yavaşlayınca burun kendiliğinden düşer, leylek hız kazanıp süzülmeye döner (frensiz havada asılı kalınmaz).
+- **Dünya ölçeği (Safa'nın hissi: ağaç leyleğe göre büyük):** Uçuş çekirdeğinde oyun kamerasıyla test edilecek; leylek 1,1 m sabit, ağaç 5 / 7 / 9 m ve bir ev yan yana konup uçarak bakılacak. Karar sonrası standarttaki ağaç ölçüsü ve deneme ağacı güncellenir.
 - **Animasyon listesi ve bebek taşıma (Carry) katmanı:** Baştan karar verilecek.
 - **Karakterler (askıda, hikâye taslağından sonra):** Adı olan karakterler ve sayısı, rakiplerin kuş türleri, adlı karakterlerin modellenme biçimi, Storky'nin kişiliği ve yaşı, bebeğin yüzü, ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri.
 - **Açık konular:** Keşif adalarının içeriği ve teması (Safa belirleyecek), termiklerin kesin yerleşimi, dalga uyarısının biçimi, kapaklanma animasyonunun ayrıntısı, parkur görevleri ve parkur checkpoint'leri.
