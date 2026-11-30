@@ -10,7 +10,7 @@ Her model bu sırayla üretilir. Adım atlanmaz.
 ## 0. Hazırlık
 1. [MODEL_STANDARDI](../../../docs/MODEL_STANDARDI.md)'nı baştan sona oku. Karakterse [HIKAYE](../../../docs/HIKAYE.md) bölüm 4 ve 23'ü, KARARLAR'da "Karakter görünüşü"nü de oku.
 2. Bütçeyi (bölüm 4), ölçüyü (bölüm 3) ve palet satırını (bölüm 7) belirle.
-3. Varlık klasörü: `Documents/Others/Storky/Varliklar/<VarlikAdi>/`. Bu varlığın bütün ham dosyaları (konsept, Meshy çıktısı, `.blend`, `.fbx`, önizleme) bu klasörde, alt klasör açmadan, OKUBENI'deki adlandırmayla durur.
+3. Varlık klasörü: `Documents/Others/Storky-Others/Varliklar/<VarlikAdi>/`. Bu varlığın bütün ham dosyaları (konsept, Meshy çıktısı, `.blend`, `.fbx`, önizleme) bu klasörde, alt klasör açmadan, OKUBENI'deki adlandırmayla durur.
 
 ## 1. Yol kararı
 Safa'ya tek satır yaz: "Yol: …, çünkü …". Sırayla bak:

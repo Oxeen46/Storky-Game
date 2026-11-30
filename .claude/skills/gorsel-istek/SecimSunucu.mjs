@@ -1,5 +1,5 @@
 // Storky seçim sayfası için küçük yerel sunucu.
-// Others/Storky klasörünü yalnızca bu bilgisayardan (127.0.0.1) okunur kılar ve
+// Others/Storky-Others klasörünü yalnızca bu bilgisayardan (127.0.0.1) okunur kılar ve
 // Safa'nın seçimini ilgili klasöre _Secim.json olarak yazar.
 // Çalıştırma: node .claude/skills/gorsel-istek/SecimSunucu.mjs  (repo kökünden)
 
@@ -11,13 +11,13 @@ import { fileURLToPath } from "node:url";
 // Ayarlar
 const BURASI = path.dirname(fileURLToPath(import.meta.url));
 const REPO_KOKU = path.resolve(BURASI, "..", "..", "..");
-const OTHERS_KOKU = path.resolve(process.env.STORKY_OTHERS || path.join(REPO_KOKU, "..", "..", "Others", "Storky"));
+const OTHERS_KOKU = path.resolve(process.env.STORKY_OTHERS || path.join(REPO_KOKU, "..", "..", "Others", "Storky-Others"));
 const PORT = Number(process.env.PORT || 8765);
 const SAYFA = path.join(BURASI, "Secim.html");
 const SECIM_DOSYASI = "_Secim.json";
 const MEDYA = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4", ".webm": "video/webm" };
 
-// Yol güvenliği: Others/Storky dışına çıkılamaz
+// Yol güvenliği: Others/Storky-Others dışına çıkılamaz
 function guvenliYol(goreli) {
   const tam = path.resolve(OTHERS_KOKU, goreli || ".");
   if (tam !== OTHERS_KOKU && !tam.startsWith(OTHERS_KOKU + path.sep)) return null;
@@ -84,6 +84,6 @@ const sunucu = http.createServer((req, res) => {
 });
 
 sunucu.listen(PORT, "127.0.0.1", () => {
-  console.log(`Seçim sayfası: http://127.0.0.1:${PORT}/?klasor=<Others/Storky içindeki klasör>`);
+  console.log(`Seçim sayfası: http://127.0.0.1:${PORT}/?klasor=<Others/Storky-Others içindeki klasör>`);
   console.log(`Others kökü: ${OTHERS_KOKU}`);
 });

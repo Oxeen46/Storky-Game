@@ -165,7 +165,7 @@ Satır ve sütun 0'dan başlar; satır 0 en üstte. Hücre merkezinin UV'si: `u 
 | --- | --- |
 | Kaynak dosyalar | `.blend` kaynakları repo kökünde `Kaynak/Blender/` altında, Git LFS'te. Unity klasörüne `.blend` girmez. |
 | Unity'deki yer | `UnityProject/Assets/_Game/Models/<Tur>/` (Karakterler, Binalar, Dogal, Dekor, Arazi), materyaller `Materials/`, paletler `Textures/`. |
-| Ham çıktılar | Meshy ham modelleri, konsept görselleri ve referanslar repoya girmez; yerelde `Documents/Others/Storky` altında tutulur (düzeni oradaki `OKUBENI.md`'de). Repoya yalnızca temizlenmiş, onaylı sürüm girer. |
+| Ham çıktılar | Meshy ham modelleri, konsept görselleri ve referanslar repoya girmez; yerelde `Documents/Others/Storky-Others` altında tutulur (düzeni oradaki `OKUBENI.md`'de). Repoya yalnızca temizlenmiş, onaylı sürüm girer. |
 | Adlar | Türkçe, Türkçe karakter yok, PascalCase: `EvTip03_Kirmizi.fbx`, `FistikCami01`. Çarpışma mesh'i `_Carpisma` son ekiyle. Elle sade hâl gereken istisnalarda `_LOD0`, `_LOD1` son ekleri (Unity bunları LOD Group'a çevirir). |
 | `.blend` içeriği | Yalnızca model ve çarpışma mesh'i. Kontrol için kurulan kamera, ışık, zemin ve ölçü silüeti kaydetmeden önce silinir. Önizleme görseli ayrı PNG olarak saklanır. |
 | Format | FBX, bütün modellerde tek ayar: Blender'da Apply Scalings "FBX All", Forward −Z, Up Y, Apply Transform (`bake_space_transform`) açık, leaf bone eklenmez, yalnızca seçili nesneler; Unity'de "Bake Axis Conversion" açık (ikisi birlikte rotasyonu 0/0/0 yapar; biri kapanırsa model dönük gelir). Ayarlar bir Blender dışa aktarma ön ayarı olarak kaydedilir. Her dışa aktarmadan sonra bölüm 3'teki yön ve ölçek kuralı doğrulanır. |
