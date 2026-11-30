@@ -6,7 +6,7 @@
 
 ## Sıradaki
 
-1. Hikâye ve görev listesi sıfırdan: İngilizce, GDD'ye ve KARARLAR'a göre, yeni mekanik eklemeden. Karakter isimleri, sayıları ve türleri de bununla önerilecek.
+1. Hikâye ve görevler: taslak [HIKAYE](HIKAYE.md)'de (9 ana görev, 20 yan görev, 13 mini oyun, 4 keşif adası, karakterler). Safa okuyup düzenleyecek; onaylanan kısımlar KARARLAR'a işlenecek.
 2. Uçuş çekirdeği.
 3. Adalar (çıplak arazi).
 4. Kahraman leylek modeli.
@@ -35,4 +35,4 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Belgeler
 
-[KARARLAR](KARARLAR.md) · [GDD](Storky_GDD.pdf) · [Model standardı](MODEL_STANDARDI.md) · [Oturumlar](oturumlar/)
+[KARARLAR](KARARLAR.md) · [GDD](Storky_GDD.pdf) · [Model standardı](MODEL_STANDARDI.md) · [Hikâye (taslak)](HIKAYE.md) · [Oturumlar](oturumlar/)
