@@ -15,10 +15,12 @@ namespace Storky.Editor
         // Adlandirma
         const string carpismaSonEki = "_Carpisma";
         const string nehirOnEki = "Nehir_";
+        const string bulutOnEki = "Bulut";
 
         // Materyal yollari
         const string dunyaMateryalYolu = "Assets/_Game/Materials/Dunya.mat";
         const string suMateryalYolu = "Assets/_Game/Materials/Su.mat";
+        const string bulutMateryalYolu = "Assets/_Game/Materials/Bulut.mat";
 
         // Ayar degerleri
         // MODEL_STANDARDI bolum 11: Unity Bake Axis Conversion acik; Blender tarafinda da bake_space_transform acik (ikisi birlikte dogru sonuc verir, Oturum 11 denemesi).
@@ -26,7 +28,7 @@ namespace Storky.Editor
         const bool meshLodUret = true;
 
         // Surum: ayarlar degisince artirilir, modeller yeniden ice aktarilir
-        const uint surum = 2;
+        const uint surum = 3;
 
         public override uint GetVersion()
         {
@@ -66,6 +68,7 @@ namespace Storky.Editor
             // Materyal sonradan olusturulur veya degisirse model yeniden ice aktarilsin
             context.DependsOnSourceAsset(dunyaMateryalYolu);
             context.DependsOnSourceAsset(suMateryalYolu);
+            context.DependsOnSourceAsset(bulutMateryalYolu);
         }
 
         // Ice aktarma sonrasi duzenleme
@@ -75,6 +78,7 @@ namespace Storky.Editor
 
             Material dunyaMateryali = AssetDatabase.LoadAssetAtPath<Material>(dunyaMateryalYolu);
             Material suMateryali = AssetDatabase.LoadAssetAtPath<Material>(suMateryalYolu);
+            Material bulutMateryali = AssetDatabase.LoadAssetAtPath<Material>(bulutMateryalYolu);
 
             Transform[] hepsi = kok.GetComponentsInChildren<Transform>(true);
             foreach (Transform t in hepsi)
@@ -95,6 +99,13 @@ namespace Storky.Editor
                         MateryalAta(renderer, suMateryali);
                         renderer.shadowCastingMode = ShadowCastingMode.Off;
                     }
+                }
+                else if (t.name.StartsWith(bulutOnEki))
+                {
+                    // bulutlar gölge düşürmez (MODEL_STANDARDI bölüm 9)
+                    if (bulutMateryali != null) MateryalAta(renderer, bulutMateryali);
+                    renderer.shadowCastingMode = ShadowCastingMode.Off;
+                    renderer.receiveShadows = false;
                 }
                 else if (dunyaMateryali != null)
                 {

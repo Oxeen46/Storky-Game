@@ -589,10 +589,8 @@ def nehirSuyu(ada, kol):
     ters = np.cross(v1 - v0, v2 - v0)[:, 2] < 0
     tris[ters] = tris[ters][:, [0, 2, 1]]
     adSade = ada["ad"].replace(" Isle", "").replace(" ", "")
-    merkez = ada["merkez"]
-    verts[:, 0] -= merkez[0]
-    verts[:, 1] -= merkez[1]
-    nesneKur("Nehir_" + adSade, kol, verts, tris, None, merkez)
+    # köşeler dünya koordinatında, nesne konumu 0: tek nesnelik FBX'te Unity nesne konumunu atar
+    nesneKur("Nehir_" + adSade, kol, verts, tris, None, [0.0, 0.0])
     return f"Nehir_{adSade}: {len(tris)} üçgen, su {su.max():.1f} -> {su.min():.1f} m"
 
 
