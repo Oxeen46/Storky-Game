@@ -1,26 +1,26 @@
 # 🪶 Storky · Hikâye, karakterler ve görevler
 
-> **Taslak, sürüm 3.** Safa okuyup düzenler; onaylanan kısımlar [KARARLAR](KARARLAR.md)'a işlenir. Oyunda görünen bütün adlar ve yazılar İngilizcedir; parantez içindeki Türkçeler yalnızca bu belge içindir. Replikler örnektir, son metin değildir.
+> **Onaylı sürüm (Oturum 9).** Değişiklikler Safa'nın onayıyla yapılır; özet kararlar [KARARLAR](KARARLAR.md)'dadır. Oyunda görünen bütün adlar ve yazılar İngilizcedir; parantez içindeki Türkçeler yalnızca bu belge içindir. Replikler yönü gösterir; son metin yapım sırasında cilalanır.
 
 ## İçindekiler
 
 - **Hikâye özeti**
 - **A · Dünya:** 1. Dünyanın kuralları · 2. Gündüz ve gece · 3. Yerler ve adlar
 - **B · Karakterler:** 4. Kadro · 5. Karakter yolculukları
-- **C · Anlatım:** 6. Çizgi roman sayfaları · 7. Yazım kuralları
-- **D · Ana hikâye:** 8. Açılış · 9. Perde 1 (M1–M3) · 10. Perde 2 (M4–M7) · 11. Perde 3 (M8–M9) ve final
-- **E · Oynanış sistemleri:** 12. Görev yapı taşları · 13. Teslimat · 14. Duraklatma ekranı ve harita · 15. Teslimat panosu
-- **F · Yan içerik:** 16. Yan görevler (20) · 17. Mini oyunlar (8) · 18. Keşif adaları · 19. Kartpostallar ve pano
-- **G · Üretim:** 20. Süre · 21. Üretim notları · 22. Öncelik · 23. Açık sorular
+- **C · Anlatım:** 6. Çizgi roman sayfaları · 7. Yerde konuşmalar · 8. Yazım kuralları
+- **D · Ana hikâye:** 9. Açılış · 10. Perde 1 (M1–M3) · 11. Perde 2 (M4–M7) · 12. Perde 3 (M8–M9) ve final
+- **E · Oynanış sistemleri:** 13. Görev yapı taşları · 14. Görevleri başlatma · 15. Teslimat · 16. Duraklatma ekranı ve harita · 17. Teslimat panosu
+- **F · Yan içerik:** 18. Yan görevler (20) · 19. Mini oyunlar (8) · 20. Keşif adaları · 21. Kartpostallar ve pano
+- **G · Üretim:** 22. Süre · 23. Üretim notları · 24. Öncelik · 25. Sonra bakılacaklar
 
 ## Hikâye özeti
 
 > *"The storks brought you" is just a bedtime story. Except it isn't — and Storky just got hired.*
 > ("Seni leylekler getirdi" yalnızca bir masal. Ama değil — ve Storky az önce işe alındı.)
 
-Çocuklara söylenen "seni leylekler getirdi" sözü gerçektir; yetişkinler bunu masal sanır. Batıdaki Featherby Adası'nda, yalnızca leyleklerin çalıştığı gizli **StorkWorks** fabrikası bebekleri kundaklar ve geceleri, herkes uyurken, doğudaki insan kasabası **Villamar**'da evlerin kapı önüne bırakır.
+Çocuklara söylenen "seni leylekler getirdi" sözü gerçektir; yetişkinler bunu masal sanır. Batıdaki kuş adası Featherby'de, yalnızca leyleklerin çalıştığı **StorkWorks** fabrikası bebekleri kundaklar ve geceleri, herkes uyurken, doğudaki insan kasabası **Villamar**'da evlerin kapı önüne bırakır.
 
-Genç leylek **Storky** burada işe başlar. Aynı gün müdür **Mr. Pemberton** emekli olacağını ve yerine birini seçeceğini açıklar. Storky her şeyi tek başına yapmaya çalışır; hızlı kurye **Gale** onunla yarışır, kurnaz görev dağıtıcı **Quill** evraklarla işleri karıştırır. Fırtınalı bir gecede Storky rakibi Gale'e yardım eder; son ve en önemli teslimatta ise ilk kez kendisi yardım ister. Bebek güneş doğmadan yerine ulaşır ve Pemberton yerine Storky'yi seçer: en iyi yönetici en hızlı uçan değil, ekibinin güvendiği kişidir.
+Genç leylek **Storky** burada işe başlar. Aynı gün müdür **Mr. Pemberton** emekli olacağını ve yerine birini seçeceğini açıklar. Storky her şeyi tek başına yapmaya çalışır; hızlı kurye **Gale** onunla yarışır, kurnaz görev dağıtıcı **Quill** evraklarla işleri karıştırır. Fırtınalı bir gecede Storky rakibi Gale'e yardım eder; son ve en önemli teslimatta ise ilk kez kendisi yardım ister. Bebek güneş doğmadan yerine ulaşır ve Pemberton yerine Storky'yi seçer: en iyi müdür en hızlı uçan değil, ekibinin güvendiği kişidir.
 
 ---
 
@@ -28,14 +28,13 @@ Genç leylek **Storky** burada işe başlar. Aynı gün müdür **Mr. Pemberton*
 
 ### 1. Dünyanın kuralları
 
-Hikâyenin tutarlılığı bu altı kurala dayanır.
-
 1. **Masal gerçektir.** Bebekleri gerçekten leylekler getirir. Bebekler fabrikanın **Cradle Line** (beşik hattı) adlı büyülü makinesinden kundaklı çıkar; nasıl yapıldıkları hiç anlatılmaz.
 2. **İnsanlar bilmez.** Çocuklar masala inanır, yetişkinler masal sanır. Mizahın kaynağı budur.
-3. **Teslimatlar gece yapılır.** İnsanlar uyurken. Gündüz Villamar'da leylek görmek sıradandır; ama kimse gagasında kundakla bir leylek görmez.
-4. **Bebek kapının önüne bırakılır.** Evin kapı önünde, bahçesinde veya balkonunda bir **teslim noktası** vardır. Aile sabah kapıyı açınca bebeği bulur.
-5. **İnsanlar Featherby'ye gitmez.** Onlar için Featherby girilmesi yasak bir **kuş koruma adasıdır**. Featherby'de insan yoktur.
-6. **Kuşlar sır tutar.** Featherby'de her kuş StorkWorks'ü bilir. Kuşlarla insanlar gündüz konuşabilir ama bu konu hiç açılmaz. İşini soranlara Storky geçiştirir: *"I'm in… logistics."* (Lojistikteyim… diyelim.)
+3. **Teslimatlar gece yapılır,** insanlar uyurken. Gündüz Villamar'da leylek görmek sıradandır; ama kimse gagasında kundakla bir leylek görmez.
+4. **Bebek kapının önüne bırakılır.** Aile sabah kapıyı açınca bebeği bulur.
+5. **Kuşlar sır tutar.** Kuşlarla insanlar gündüz konuşabilir ama bu konu hiç açılmaz. İşini soranlara Storky geçiştirir: *"I'm in… logistics."* (Lojistikteyim… diyelim.)
+
+Featherby kuş adasıdır, kuşlar yaşar; Villamar insan adasıdır, insanlar yaşar. Bunun ötesinde ayrıca bir açıklama aranmaz.
 
 ### 2. Gündüz ve gece
 
@@ -45,10 +44,10 @@ Hikâyenin tutarlılığı bu altı kurala dayanır.
 - **Gece görünüşü:** Zifiri karanlık değildir; her şey net görünür.
   - Parlak, soğuk mavi ay ışığı ve güçlü bir genel gece aydınlığı.
   - Koyu lacivert gök, ay ve yıldızlar.
-  - Pencereler, sokak lambaları ve deniz feneri parlar (palette "Parlayan ışık" satırı, `Dunya_Parlak` materyali ve hafif parıltı efekti). Lambalar gerçek ışık kaynağı değil, parlayan yüzeydir; bu yüzden ucuzdur.
+  - Pencereler, sokak lambaları ve deniz feneri parlar. Lambalar gerçek ışık kaynağı değil, parlayan yüzeydir (`Dunya_Parlak` materyali ve hafif parıltı efekti); bu yüzden ucuzdur.
   - Termik, stamina ve uçuş kuralları gündüzle aynıdır.
 - **Gece görevinin akışı:**
-  1. Görev gündüz alınır (Cargo Yard'da konuşarak).
+  1. Görev, başlangıç noktasında başlatılır (bölüm 14).
   2. Çizgi roman karesi: *"That night…"* (O gece…). Işık bu karenin arkasında geceye geçer.
   3. Storky StorkWorks'te, gagasında kundakla başlar; teslimatı yapar.
   4. Fabrikaya geri uçar ve Cargo Yard'daki rapor noktasına konarak görevi bildirir.
@@ -61,8 +60,8 @@ Hikâyenin tutarlılığı bu altı kurala dayanır.
 | Belgede | Oyunda (EN) | Not |
 | --- | --- | --- |
 | Kasaba | **Featherby** | Çeşitli kuş türleri yaşar. |
-| Fabrika kompleksi | **StorkWorks** | Görev merkezi. Borular, bacalar, renkli bantlar, buhar. Çalışanların hepsi leylek. |
-| Kargo avlusu | **Cargo Yard** | Görevler, teslimat panosu, Quill'in masası ve rapor noktası. |
+| Fabrika kompleksi | **StorkWorks** | Görev merkezi. Borular, bacalar, renkli bantlar, buhar. Çalışanların hepsi leylek. İç mekânı var: Cradle Line salonu ve Pemberton'ın ofisi. |
+| Kargo avlusu | **Cargo Yard** | Ana görevlerin başlangıç noktası, teslimat panosu, Quill'in masası ve rapor noktası. |
 | Kalkış kulesi | **Launch Tower** | Adanın büyük termiği kulenin yanında. |
 | Kuş Meydanı · Meclis | **Plume Square** · **Roost Hall** | |
 | Koru mahallesi | **The Grove** | Storky'nin evi; oyun burada başlar. |
@@ -72,13 +71,13 @@ Hikâyenin tutarlılığı bu altı kurala dayanır.
 | Deniz feneri | **The Lighthouse** | |
 | Sazlık | **Reedmarsh** | |
 
-**Villamar** (İnsan Adası, doğuda; kiremit çatılı Ege-Akdeniz kasabası)
+**Villamar** (İnsan Adası, doğuda). Görünüş Ege-Akdeniz: kiremit çatı, sıva, zeytin. Düzen Amerikan banliyösü gibi: müstakil evler, önde bahçe, geniş aralar. Yalnızca Old Town küçük ve sık bir eski merkezdir.
 
 | Bölge | Not |
 | --- | --- |
-| **Old Town** | Dar sokaklar, çamaşır ipleri. |
+| **Old Town** | Küçük, sık eski merkez; dar sokaklar, çamaşır ipleri. |
 | **Market Street** | Pazar caddesi. |
-| **Villamar Harbor** | Şirket teknesi **The Daisy** burada bağlıdır. |
+| **Villamar Harbor** | StorkWorks'ün teknesi **The Daisy** burada bağlıdır. |
 | **Olive Groves** | Zeytinlikler. |
 | **Bell Tower Hill** | Kasabanın en yüksek yeri; Başkan'ın evi kulenin yanında. |
 | **Fountain Square** | Çeşmeli meydan. |
@@ -88,8 +87,8 @@ Hikâyenin tutarlılığı bu altı kurala dayanır.
 | Ad | Not |
 | --- | --- |
 | **The Stepping Stones** | İki ada arasında 5 konma adacığı (Stone 1–5). |
-| **The Daisy** | Balıkçı teknesi kılığında StorkWorks teknesi. Kasaba içindeki teslimatlarda bebekler buradan alınır. Hareket etmez; üstüne konulur. |
-| Keşif adaları | **Rookstone Fort**, **Twisty Canyon**, **Sunny Lagoon**, **Windmill Knoll** (bölüm 18). |
+| **The Daisy** | Balıkçı teknesi kılığında StorkWorks teknesi; Villamar limanında hep bağlıdır, gündüz de görülür. Yalnızca çok yoğun gecelerde "sahra deposu" olarak açılır: kundaklar önceden tekneye yüklenir, kurye tekne ile evler arasında mekik dokur. Oyunda yalnızca M6'da kullanılır. Hareket etmez; üstüne konulur. |
+| Keşif adaları | **Rookstone Fort**, **Twisty Canyon**, **Sunny Lagoon**, **Windmill Knoll** (bölüm 20). |
 
 ---
 
@@ -101,8 +100,8 @@ StorkWorks'te yalnızca leylekler çalışır. Leylek türleri birbirinden çok 
 
 | Ad | Tür · cinsiyet | Rol | Kişilik | Ayırt edici |
 | --- | --- | --- | --- | --- |
-| **Storky** | Beyaz leylek · erkek, genç | Yeni kurye, kahraman | Hevesli, biraz sakar, laf yetiştirir. "I've got this!" demeyi sever. | Şirket şapkası. |
-| **Mr. Pemberton** | Marabu · erkek | Müdür, emekli olacak | Törenli, eski usul, kuralcı ama yumuşak kalpli. Eski teslimat hikâyelerine bayılır. | Kel baş, sarkık gerdan, yuvarlak gözlük. |
+| **Storky** | Beyaz leylek · erkek, genç | Yeni kurye, kahraman | Hevesli, biraz sakar, laf yetiştirir. "I've got this!" demeyi sever. | Oyuna şapkasız başlar; M1'de şirket şapkasını alır; finalde şapkasına altın tüy eklenir. |
+| **Mr. Pemberton** | Marabu · erkek | Müdür, emekli olacak | Törenli, eski usul, kuralcı ama yumuşak kalpli. Eski teslimat hikâyelerini abartarak anlatır. | Kel baş, sarkık gerdan, yuvarlak gözlük. |
 | **Doris** | Boyalı leylek · dişi | Feather Resources (insan kaynakları) | Sıcak, anaç, her şeyi bilir; herkese "sweetie" der. | Pembe tüyler, atkı. |
 | **Hector** | Açık gagalı leylek · erkek | Cradle Line operatörü, Storky'nin dostu | Rahat, kötü espri ustası; Storky'ye "Long-legs" der. Gagasındaki boşluk yüzünden kundak tutamaz, bu yüzden kurye olamamıştır; bununla kendisi de dalga geçer. | Gagasındaki boşluk, baret. |
 | **Gale** | Kara leylek · dişi | En hızlı kurye, rakip 1 | Gösterişçi ama dürüst. Kaybedince bahane bulur. | Parlak siyah tüyler, kırmızı gaga, spor gözlüğü. |
@@ -115,7 +114,7 @@ StorkWorks'te yalnızca leylekler çalışır. Leylek türleri birbirinden çok 
 
 ### 5. Karakter yolculukları
 
-- **Storky:** M1–M7'de yardım tekliflerini geri çevirir ("I've got this!") ve bu her seferinde küçük, komik bir aksiliğe yol açar. M8'de bir rakibe yardım eder. M9'da ilk kez kendisi yardım ister ve görevi böyle başarır.
+- **Storky:** M1–M7'de yardım tekliflerini geri çevirir ("I've got this!") ve bu her seferinde küçük, komik bir aksiliğe yol açar. M8'de bir rakibe yardım eder. M9'da ilk kez kendisi yardım ister ve görevi böyle başarır. Finalde yeni müdür olur.
 - **Gale:** Dürüst rakipten dosta döner.
 - **Quill:** Entrikalarını finalde itiraf eder; Storky'nin verdiği ikinci şansla şirkette kalır.
 - **Pemberton:** Emekli olur, finalde limanda balık tutar.
@@ -130,23 +129,32 @@ StorkWorks'te yalnızca leylekler çalışır. Leylek türleri birbirinden çok 
 - **Görünüş:** Kalın çerçeveli paneller, konuşma balonları, ses yazıları ("FLAP!", "ZZZ…", "COCK-A-DOODLE-DOO!").
 - **Ses:** Balon açılınca gibberish ses duyulur (GDD).
 - **Kontrol:** Oyuncu tıklayarak ilerler; sayfa atlanabilir.
-- **Üretim:** Paneller oyunun kendi 3D sahnelerinden, karakterlere poz verilerek çekilir. Balon ve ses yazıları arayüz metnidir (metin tablosundan). Böylece:
-  - modellerde yazı olmaz,
-  - Türkçe eklemek yalnızca çeviri işi olur,
-  - görsel dil oyunla aynı kalır.
-- **Poz kütüphanesi (~10):** Konuşma, işaret etme, şaşırma, gülme, omuz silkme, uçuş, uyuma, selam, donup kalma, tek ayak üstünde sessizce kaçma. Yüzde yalnızca göz kırpma ve gaga açma var; duygu poz ve ses yazısıyla verilir.
-- **Oyun içi konuşmalar** (yerde NPC'lerle) aynı balonlarla, karakterin başının üstünde gösterilir.
+- **Üretim:** Paneller, oyunun kendi 3D sahnelerinde karakterlere poz verip fotoğraf çeker gibi çekilir. Balon ve ses yazıları arayüz metnidir (metin tablosundan). Böylece modellerde yazı olmaz, Türkçe eklemek yalnızca çeviri işi olur ve görsel dil oyunla aynı kalır.
+- **Poz kütüphanesi:** Her panel için ayrı animasyon yapılmaz. Tekrar tekrar kullanılan ~10 sabit vücut duruşu hazırlanır ve her panel bunlardan biriyle kurulur: konuşma, işaret etme, şaşırma, gülme, omuz silkme, uçuş, uyuma, selam, donup kalma, sessizce kaçma. Yüzde yalnızca göz kırpma ve gaga açma var; duygu poz ve ses yazısıyla verilir.
 
-### 7. Yazım kuralları
+### 7. Yerde konuşmalar
+
+- Konuşma balonu yalnızca çizgi roman sayfalarındadır. Oyun içindeki konuşmalar **altyazıyla** yapılır.
+- **Akış:**
+  1. Storky bir karakterin yanında etkileşim tuşuna basar.
+  2. Karakter yerinde dönüp Storky'ye bakar, Storky de ona döner.
+  3. Kamera ikisini gösteren yakın bir açıya geçer.
+  4. Ekranın altında konuşanın adı ve altyazı çıkar; gibberish ses duyulur.
+  5. Her basışta sonraki satıra geçilir. Son satırdan sonra kamera geri döner.
+- Seçmeli cevap yok; konuşma boyunca hareket kontrolü kapalı.
+- **Telsiz yok:** Uçarken kimse konuşmaz. Görev konuşmaları görevin başında ve sonunda yerde veya çizgi roman sayfasında geçer.
+
+### 8. Yazım kuralları
 
 - **Ton:** Her yaşa uygun; küfür, şiddet, silah, yaralanma yok. Tek tehlike uçuşun kendisi (çarpma, suya düşme).
 - **Sır:** Storky insanlara hiçbir zaman teslimattan söz etmez. Gece teslimatlarında insanlarla konuşulmaz; yalnızca uykusunda konuşan insanlarla "az kalsın" şakaları olur.
 - **Taşıma:** Leylek yalnızca kundaktaki bebeği taşır. Yan görevlerde eşya taşınmaz; işler konuşarak, bularak, konarak ve içinden geçerek yapılır.
 - **Animasyon:** Bebek alma ve bırakma animasyonu yok; kısa kararmayla geçilir.
+- **Kontroller:** Bütün kontroller baştan açıktır; görevler mekanik açmaz, öne çıkarır. Her hareketin ipucu ilk kullanımda bir kez görünür.
 - **Yok:** Gün döngüsü, rüzgâr, hava akıntısı, grup uçuşu, bacaya konma, gizlenme mekaniği.
-- **Mekân:** Etkileşim yalnızca yerde. İç mekân yalnızca Storky'nin evi ve Pemberton'ın ofisi.
-- **Mekanik:** Yeni uçuş mekaniği yok; her şey bölüm 12'deki yapı taşlarından kurulur.
-- **Yazı:** Modellerde okunur yazı yok. Adresler bile sembolle verilir.
+- **Mekân:** Etkileşim yalnızca yerde. İç mekânlar: Storky'nin evi ve fabrika içi (Cradle Line salonu, Pemberton'ın ofisi); gerekirse sonra eklenir.
+- **Mekanik:** Yeni uçuş mekaniği yok; her şey bölüm 13'teki yapı taşlarından kurulur.
+- **Yazı:** Modellerde okunur yazı yok. Adresler sembolle verilir.
 
 ---
 
@@ -156,21 +164,21 @@ StorkWorks'te yalnızca leylekler çalışır. Leylek türleri birbirinden çok 
 
 | Görev | Saat | Kısaca |
 | --- | --- | --- |
-| M1 Day One | Gündüz | İlk gün, fabrikaya varış |
+| M1 Day One | Gündüz | İlk gün, şapka, fabrikaya varış |
 | M2 Yard Duty | Gündüz | Avluda ilk iş, emeklilik duyurusu |
 | M3 Across the Water | **Gece** | İlk teslimat |
 | M4 Gale Force | **Gece** | Gale'le yarış |
 | M5 The Smudged Slip | **Gece** | Silik adres fişi |
-| M6 Fizzberry Rush | **Gece** | 4 dakikada 4 teslimat |
+| M6 Fizzberry Rush | **Gece** | Yoğun gece: The Daisy'den 4 teslimat |
 | M7 The Inspector's Course | Gündüz | Müfettişin parkuru |
 | M8 Choppy Waters | **Gece** | Dalgalı deniz, Gale'e yardım |
 | M9 The Big Delivery | **Gece → şafak** | Final |
 
-### 8. Açılış sayfası · *Bedtime Story*
+### 9. Açılış sayfası · *Bedtime Story*
 
 | Panel | Görüntü | Metin |
 | ---: | --- | --- |
-| 1 | Gece, Villamar'ın kiremit çatıları, ayışığı. | *Caption:* "Villamar. Bedtime." (Villamar. Yatma vakti.) |
+| 1 | Gece, Villamar'ın kiremit çatıları, ayışığı. | *Caption:* "Bedtime in Villamar." (Villamar'da yatma vakti.) |
 | 2 | Küçük bir kız yatağında, uykusu yok. Annesi battaniyesini örtüyor. | *Girl:* "Mama… where did I come from?" (Anne… ben nereden geldim?) |
 | 3 | Anne gülümsüyor, alnını öpüyor. | *Mama:* "The storks brought you, sweetheart. Now sleep." (Seni leylekler getirdi, tatlım. Hadi uyu.) |
 | 4 | Pencereden dışarı: bütün kasaba uyuyor; ayın önünden bir leylek silueti geçiyor. "ZZZ…" | *Caption:* "Every grown-up thinks it's just a bedtime story." (Bütün yetişkinler bunun bir masal olduğunu sanır.) |
@@ -178,36 +186,36 @@ StorkWorks'te yalnızca leylekler çalışır. Leylek türleri birbirinden çok 
 | 6 | Featherby'de buhar tüten borular, renkli bantlar; kuleden kundakla havalanan bir leylek. | Logo: **STORKY** |
 | 7 | Sabah. The Grove'da küçük bir ev; yatakta horlayan genç bir leylek, komodinde açık bir mektup. Saat 8:52. | *Horoz:* "COCK-A-DOODLE-DOO!" |
 
-### 9. Perde 1 · *First Day on the Job* (İşte ilk gün)
+### 10. Perde 1 · *First Day on the Job* (İşte ilk gün)
 
 #### M1 · *Day One* (İlk gün) · Gündüz
 
-- **Yer:** Storky'nin evi (The Grove) → StorkWorks
+- **Yer:** Storky'nin evi (The Grove) → StorkWorks (dış ve iç mekân)
 - **Yapı taşları:** Konuşma, konma hedefi
-- **Öğrettiği:** Yürüme, koşma, zıplama, kalkış, süzülme, fren, konma
+- **Öne çıkardığı:** Yürüme, koşma, zıplama, kalkış, süzülme, fren, konma
 - **Akış:**
   1. Ev içinde başlar. Storky mektubu okur: işe alınmıştır ve geç kalmak üzeredir.
-  2. Dışarıda kısa bir yer hareketi öğreticisi; sonra kalkış ve fabrikaya uçuş. Yolda süzülme ve fren ipuçları.
-  3. Kapıda Hector ve Doris karşılar. Doris kısa bir tur yaptırır: Cradle Line, Cargo Yard, Launch Tower.
-  4. Pemberton'ın ofisi (iç mekân): Pemberton eski günleri anlatmaya başlar, Doris kibarca keser. Storky Cargo Yard'a gönderilir.
+  2. Dışarıda kısa bir yer hareketi bölümü; sonra kalkış ve fabrikaya uçuş. Yolda süzülme ve fren ipuçları.
+  3. Kapıda Hector ve Doris karşılar. Doris, Storky'ye **şirket şapkasını** verir; Storky şapkalı olur.
+  4. Fabrika içinde kısa tur: Cradle Line salonu, sonra Pemberton'ın ofisi. Pemberton eski günlerini abartarak anlatır, Doris kibarca keser. Storky Cargo Yard'a gönderilir.
 - **Bitiş sayfası:** Hector Cradle Line'ı gösterir; makineden kundaklı bir bebek çıkar. Storky'nin gözleri parlar.
 - **Replikler:**
   - *Storky (mektup):* "'Welcome to StorkWorks. Report at nine. Do NOT be late.' …It's eight fifty-two." ('StorkWorks'e hoş geldin. Saat dokuzda gel. Sakın geç kalma.' …Saat sekiz elli iki.)
   - *Hector:* "New guy! I'm Hector. I run the Cradle Line. I'd carry bundles too, but—" (gagasını açar, boşluktan bakar) "—they keep falling through." (Yeni çocuk! Ben Hector, Cradle Line'ı ben çalıştırıyorum. Ben de kundak taşırdım ama… hep aradan düşüyorlar.)
-  - *Doris:* "Welcome to Feather Resources, sweetie. Paperwork first, flying later. Actually — flying now. Paperwork never." (Feather Resources'a hoş geldin tatlım. Önce evrak, sonra uçuş. Aslında… şimdi uçuş. Evrak hiçbir zaman.)
-  - *Pemberton:* "In my day, we delivered uphill. Both ways. Into the wind." (Bizim zamanımızda yokuş yukarı teslimat yapardık. Gidiş dönüş. Rüzgâra karşı.) *Doris:* "There's no wind here, sir." (Burada rüzgâr yok efendim.) *Pemberton:* "That's how good we were." (İşte o kadar iyiydik.)
+  - *Doris (şapkayı uzatarak):* "Welcome to Feather Resources, sweetie. One cap, company property. Don't lose it." (Feather Resources'a hoş geldin tatlım. Bir şapka, şirket malı. Kaybetme.)
+  - *Pemberton:* "In my day, I delivered twelve bundles in one night!" (Benim zamanımda bir gecede on iki kundak teslim ederdim!) *Doris:* "Last week it was ten, sir." (Geçen hafta on demiştiniz efendim.) *Pemberton:* "I've improved since." (O zamandan beri geliştim.)
 
 #### M2 · *Yard Duty* (Avlu nöbeti) · Gündüz
 
 - **Yer:** Cargo Yard → Launch Tower
 - **Yapı taşları:** Konma hedefi, süre (gevşek)
-- **Öğrettiği:** Bebek taşıma, termik, dar platforma konma
+- **Öne çıkardığı:** Bebek taşıma, termik, dar platforma konma
 - **Akış:**
   1. Quill üç bebeği avludan kulenin tepesindeki kalkış platformuna taşıtır. Her seferinde termikle yükselinir ve platforma konulur. (Featherby'de insan olmadığı için gündüz bebek taşımak serbesttir.)
   2. Üçüncüsünden sonra Pemberton kulenin tepesinde bütün ekibe duyuru yapar. Gale ve Quill burada tanıtılır.
 - **Replikler:**
   - *Quill:* "Three bundles. Yard to tower. Try not to keep them waiting." (Üç kundak. Avludan kuleye. Onları bekletmemeye çalış.)
-  - *Pemberton:* "After forty-one years, I am hanging up my cap. Before I go, I will choose who wears it next." (Kırk bir yıldan sonra şapkamı asıyorum. Gitmeden önce onu kimin takacağını seçeceğim.)
+  - *Pemberton:* "After forty-one years, I am hanging up my cap. Before I go, I will choose who leads StorkWorks next." (Kırk bir yıldan sonra şapkamı asıyorum. Gitmeden önce StorkWorks'ü kimin yöneteceğini seçeceğim.)
   - *Gale:* "Save everyone the trouble, sir. It's me." (Kimseyi yormayın efendim. Benim.)
   - *Quill (kalemini yalayarak):* "Noted." (Not edildi.)
   - *Storky (kendi kendine):* "Director Storky… it does have a ring to it." (Müdür Storky… kulağa hoş geliyor.)
@@ -216,30 +224,30 @@ StorkWorks'te yalnızca leylekler çalışır. Leylek türleri birbirinden çok 
 
 - **Yer:** StorkWorks → Stepping Stones → Villamar → StorkWorks
 - **Yapı taşları:** Konma hedefi, adres fişi, süre (gevşek)
-- **Öğrettiği:** Deniz geçişi, adacıklara konma, kayalık termikleri, dalga uyarısı, su sıyırma, yer etkisi, adres fişi okumak, gece teslimatı ve rapor verme
+- **Öne çıkardığı:** Deniz geçişi, adacıklara konma, kayalık termikleri, dalga uyarısı, su sıyırma, yer etkisi, gece teslimatı ve rapor verme
 - **Akış:**
-  1. Gündüz Quill ilk gerçek teslimatı verir. *"That night…"* Storky gagasında kundakla fabrikadadır.
-  2. Hector rota tavsiyesi vermek ister; Storky dinlemez.
-  3. Adacıkların üstünden geçilir. Komik an: Storky yanlış kayalığa konar ve bir yengeçle göz göze gelir.
-  4. Villamar'da adres fişindeki evi bulur. Teslim noktası bahçe kapısının önündedir; hemen yanında hamakta uyuyan bir baba vardır. Storky konunca baba uykusunda mırıldanıp döner. Storky tek ayak üstünde donakalır, baba horlamaya devam edince sessizce uzaklaşır. (Kimse uyanmaz, kimseyle konuşulmaz.)
-  5. Fabrikaya dönüp Cargo Yard'daki rapor noktasına konulur. Siyah ekran, horoz sesi, sabah.
-  6. Sabah evin kapısında **Pip** bekler: mini oyunları tanıtır. Bundan sonra adalar arası serbest uçuş ve teslimat panosu açılır.
+  1. Cargo Yard'da Quill ilk gerçek teslimatı verir. *"That night…"* Storky gagasında kundakla fabrikadadır.
+  2. Kalkıştan önce, yerde, Hector rota tavsiyesi vermek ister; Storky lafını keser.
+  3. Adacıkların üstünden Villamar'a uçulur. **İsteğe bağlı şaka:** Stone 3'te küçük bir yengeç durur. Oyuncu oraya konarsa yengeç kıskacını şaklatır, Storky irkilip zıplar, altyazıda "Hey!" çıkar. Oyun durmaz, ara sahne yoktur.
+  4. Villamar'da adres fişindeki ev bulunur. Teslim noktası bahçe kapısının önündedir; hemen yanında hamakta uyuyan bir baba vardır. Storky konunca baba uykusunda mırıldanıp döner; Storky tek ayak üstünde donakalır. Kimse uyanmaz, kimseyle konuşulmaz.
+  5. Fabrikaya dönülür, rapor noktasına konulur. Siyah ekran, horoz sesi, sabah.
+  6. Sabah evin kapısında **Pip** bekler ve mini oyunları tanıtır. Bundan sonra adalar arası serbest uçuş, Villamar ve keşif adalarındaki yan görevler ve teslimat panosu açılır.
 - **Replikler:**
-  - *Hector:* "Stone two has a great thermal, and stone three—" (İkinci taşta harika bir termik var, üçüncü taşta da…) *Storky:* "I've got this!" (Ben hallederim!) *Hector:* "…has a crab." (…bir yengeç var.)
-  - *Uyuyan baba (uykusunda):* "Mmm… five more minutes…" (Mmm… beş dakika daha…) *Storky (yalnızca düşünce balonu):* "Don't wake up. Don't wake up. Don't wake up." (Uyanma. Uyanma. Uyanma.)
+  - *Hector:* "Stone two has a great thermal, and stone three—" (İkinci taşta harika bir termik var, üçüncü taşta da…) *Storky:* "I've got this!" (Ben hallederim!) *Hector (Storky havalanırken):* "…has a crab." (…bir yengeç var.)
+  - *Uyuyan baba (uykusunda, altyazı):* "Mmm… five more minutes…" (Mmm… beş dakika daha…)
   - *Pip:* "Psst! You like games? I've hidden eight of them. Look for my flags!" (Pst! Oyun sever misin? Sekiz tane sakladım. Bayraklarımı ara!)
 
-### 10. Perde 2 · *The Race for the Cap* (Şapka yarışı)
+### 11. Perde 2 · *The Race for the Cap* (Şapka yarışı)
 
 #### M4 · *Gale Force* (Gale fırtınası) · Gece
 
 - **Yer:** Launch Tower → Villamar, Market Street → StorkWorks
 - **Yapı taşları:** Rota izleyen uçucu (yarış), konma hedefi
-- **Öğrettiği:** R2 itme, hız ve stamina yönetimi, kasabada Air Roll
+- **Öne çıkardığı:** R2 itme, hız ve stamina yönetimi, kasabada Air Roll
 - **Akış:**
   1. Aynı sokağa iki teslimat var. Gale meydan okur: ilk varan bir sonraki büyük işi alır.
   2. Pemberton duyar ve kuleden izleyeceğini söyler.
-  3. Yarış: Gale biraz önden başlar; dar sokaklarda yakalanabilir. Kaybedilirse görev baştan denenir.
+  3. Yarış: Gale biraz önden başlar; sokaklarda yakalanabilir. Kaybedilirse görev baştan denenir.
 - **Bitiş sayfası:** İki leylek aynı anda iki komşu kapının önüne konar; iki kurye fısıltıyla tartışır.
 - **Replikler:**
   - *Gale:* "Same street, two bundles. First one there takes the next big job." (Aynı sokak, iki kundak. İlk varan sonraki büyük işi alır.)
@@ -248,59 +256,61 @@ StorkWorks'te yalnızca leylekler çalışır. Leylek türleri birbirinden çok 
 
 #### M5 · *The Smudged Slip* (Silik fiş) · Gece
 
-- **Yer:** Villamar Harbor (The Daisy) → Old Town → StorkWorks
+- **Yer:** StorkWorks → Old Town → StorkWorks
 - **Yapı taşları:** Konma hedefi (3 aday ev), konuşma
-- **Öğrettiği:** Adres fişini dikkatle okumak, kasabada yön bulmak
+- **Öne çıkardığı:** Adres fişini dikkatle okumak, kasabada yön bulmak
 - **Akış:**
-  1. Quill bir fiş verir. Bebek The Daisy'den alınır (tekne burada tanıtılır).
-  2. Fişteki semboller silinmiştir: yalnızca "kırmızı kapı" okunuyor ve Old Town'da üç kırmızı kapılı ev var. Bu görevde teslim noktası üç evde de görünür.
-  3. Her eve konup bakılır. Yanlış evlerde "az kalsın" şakaları: biri verandadaki sallanan sandalyede uyuklayan dede, öbürü pencereden dik dik bakan bir kedi. Doğru ev, bahçesinde bisiklet olan evdir.
-  4. Raporda Doris fişteki silik mürekkebe dikkat çeker ve fişleri bundan sonra kendisinin kontrol etmesini önerir. Storky reddeder.
+  1. Quill bir fiş verir. Fişteki semboller silinmiştir: yalnızca "kırmızı kapı" okunuyor ve Old Town'da üç kırmızı kapılı ev var. Haritada ve ekranda üç ev de işaretlenir.
+  2. Her eve konup bakılır. Yanlış evlerde "az kalsın" şakaları: biri verandadaki sallanan sandalyede uyuklayan dede, öbürü pencereden dik dik bakan bir kedi. Doğru ev, bahçesinde bisiklet olan evdir.
+  3. Raporda Doris fişteki silik mürekkebe dikkat çeker ve fişleri bundan sonra kendisinin kontrol etmesini önerir. Storky reddeder.
 - **Replikler:**
   - *Dede (uykusunda):* "Martha? Is that you?" (Martha? Sen misin?) *Storky (gagası dolu):* "Mm-hmm!" (Hı-hı!) *Dede:* "…Zzz."
   - *Doris:* "Quill's handwriting is usually perfect, sweetie. Funny, that. Want me to check your slips from now on?" (Quill'in yazısı genelde kusursuzdur tatlım. Tuhaf. Fişlerini bundan sonra ben kontrol edeyim mi?) *Storky:* "I've got this!" (Ben hallederim!)
 
 #### M6 · *Fizzberry Rush* (Fizzberry telaşı) · Gece
 
-- **Yer:** Villamar (The Daisy ↔ 4 ev) → StorkWorks
+- **Yer:** Villamar Harbor (The Daisy) ↔ 4 ev → StorkWorks
 - **Yapı taşları:** Konma hedefi × 4, süre, sınırsız stamina
-- **Öğrettiği:** Hızlı ve akıcı kasaba uçuşu
+- **Öne çıkardığı:** Hızlı ve akıcı kasaba uçuşu
 - **Akış:**
-  1. Quill o gecenin listesini "unutup" geç verir: güneş doğmadan 4 teslimat, 4 dakika.
-  2. Hector gece vardiyasının Fizzberry gazozunu verir. Görev boyunca stamina sınırsız ve parlak mor; Storky aşırı hızlı.
-  3. Her teslimattan sonra yeni bebek The Daisy'den alınır.
-  4. Raporda Storky Pemberton'ın önünde hıçkırır. Pemberton gazozu fark eder; Storky Hector'u ele vermez.
+  1. Yılın en yoğun gecesi. Quill o gecenin listesini "unutup" geç verir: güneş doğmadan 4 teslimat, 4 dakika. Fabrikadan dört kez gidip gelmek imkânsızdır.
+  2. Pemberton yoğun gece düzenini açar: **The Daisy** devreye girer. Hector kundakları önceden tekneye yükletmiştir. The Daisy burada tanıtılır.
+  3. Hector gece vardiyasının Fizzberry gazozunu verir. Görev boyunca stamina sınırsız ve parlak mor; Storky aşırı hızlı.
+  4. Storky denizi geçip The Daisy'ye konar; her teslimattan sonra yeni kundak tekneden alınır.
+  5. Raporda Storky Pemberton'ın önünde hıçkırır. Pemberton gazozu fark eder; Storky Hector'u ele vermez.
 - **Replikler:**
+  - *Pemberton:* "Busiest night of the year. Open the Daisy!" (Yılın en yoğun gecesi. Daisy'yi açın!)
   - *Hector:* "Fizzberry. Machine-grade fizz. Don't tell Doris." (Fizzberry. Makine kalitesinde köpük. Doris'e söyleme.)
   - *Pemberton:* "Four before sunrise. Excellent work, Storky. Is that… Fizzberry I smell?" (Güneş doğmadan dört. Harika iş, Storky. Bu… Fizzberry kokusu mu?) *Storky:* "*hic* — I brought my own, sir." (*hık* — Kendiminkini getirdim efendim.)
 
 #### M7 · *The Inspector's Course* (Müfettişin parkuru) · Gündüz
 
-- **Yer:** Featherby: Launch Tower → Lighthouse → Cliffside → Plume Square
+- **Yer:** Featherby, havada kurulmuş bir parkur: Launch Tower → Lighthouse → Cliffside → Plume Square
 - **Yapı taşları:** Kapı / halka (sembollü), süre
-- **Öğrettiği:** Hızlı karar, Air Roll ile kapı geçişi
+- **Öne çıkardığı:** Hızlı karar, Air Roll ile kapı geçişi
 - **Akış:**
-  1. Genel merkezden Inspector Woodley gelir ve kuryelerin "adres okuma" yeteneğini ölçer.
-  2. Parkurda 6 kapı çifti var. Her çiftten önce havada büyük bir adres fişi belirir (mavi kapı, kırmızı çatı, saksı, bisiklet, çan, balık); aynı sembollü kapıdan geçilir.
-  3. Yanlış kapı +5 saniye. Hedef süre altında bitirmek gerekir. Soru ekranı ve yazı yok.
-  4. Storky en yüksek puanı alır. Bitiş sayfasında Pemberton tam onunla geleceği hakkında konuşacakken Quill araya girer.
+  1. Genel merkezden Inspector Woodley gelir: "Hızlı uçarken adresi doğru okuyabiliyor musun?"
+  2. Parkurda 6 noktada **yan yana iki kapı** durur. Her kapının üstünde bir adres sembolü vardır (mavi kapı, kırmızı çatı, saksı, bisiklet, çan, balık).
+  3. Kapı çiftine yaklaşırken ekranda bir adres fişi belirir. Oyuncu fişteki sembolle eşleşen kapıdan geçer.
+  4. Yanlış kapı süreye +5 saniye ekler. Hedef süre altında bitirmek gerekir. Soru ekranı ve yazı yok.
+  5. Storky en yüksek puanı alır. Bitiş sayfasında Pemberton tam onunla geleceği hakkında konuşacakken Quill araya girer.
 - **Replikler:**
   - *Woodley:* "Speed is nothing without judgment. Choose wisely, and quickly. Mostly quickly." (Muhakeme olmadan hız bir hiçtir. Akıllıca seçin, hızlıca da. Daha çok hızlıca.)
   - *Pemberton:* "Storky, my boy, about your future here—" (Storky evlat, buradaki geleceğin hakkında…) *Quill:* "Sir! Urgent memo from Head Office. Storm warning." (Efendim! Genel merkezden acil not. Fırtına uyarısı.) *Pemberton:* "…Later, then." (…Sonra o zaman.)
 
-### 11. Perde 3 · *Storm Season* (Fırtına mevsimi)
+### 12. Perde 3 · *Storm Season* (Fırtına mevsimi)
 
 #### M8 · *Choppy Waters* (Dalgalı sular) · Gece
 
 - **Yer:** StorkWorks → Stepping Stones → Villamar → StorkWorks
-- **Yapı taşları:** Konma hedefi, dalga sıklığı yüksek
-- **Öğrettiği:** Yüksekte kalma, kayalık termiklerini kullanma, rakibe yardım
+- **Yapı taşları:** Konma hedefi, konuşma, dalga sıklığı yüksek
+- **Öne çıkardığı:** Yüksekte kalma, kayalık termiklerini kullanma, rakibe yardım
 - **Akış:**
-  1. Fırtına akşam geçmiştir; gök açık ve ay parlak ama deniz hâlâ çok dalgalı. The Daisy sallandığı için kullanılamaz; bebekler doğrudan fabrikadan götürülür.
+  1. Fırtına akşam geçmiştir; gök açık ve ay parlak ama deniz hâlâ çok dalgalı.
   2. Dalgalar sık; alçak uçuş tehlikeli. Kayalık termikleriyle yüksekte kalınır.
   3. Stone 3'te mahsur kalmış Gale görülür: dalga uyarısı ona iletilmemiştir. Konup konuşmak zorunludur.
   4. Storky önce kendi bebeğini teslim eder, sonra Stone 3'e dönüp Gale'in bebeğini de Villamar'a götürür.
-  5. Dönüşte Gale'i alıp birlikte rapor verirler.
+  5. Dönüşte Gale ile birlikte rapor verirler.
 - **Bitiş sayfası:** Gale ile Storky adacıkta yan yana oturur, deniz sakinleşir.
 - **Replikler:**
   - *Gale:* "Don't laugh. I misjudged a wave. The bundle's fine. My pride isn't." (Gülme. Bir dalgayı yanlış hesapladım. Kundak iyi. Gururum değil.)
@@ -311,33 +321,33 @@ StorkWorks'te yalnızca leylekler çalışır. Leylek türleri birbirinden çok 
 
 - **Yer:** Pemberton'ın ofisi → StorkWorks → Launch Tower → Stepping Stones → Old Town → Bell Tower Hill
 - **Yapı taşları:** Konuşma × 3, konma hedefi, süre (cömert)
-- **Öğrettiği:** Her şeyin sınavı
+- **Öne çıkardığı:** Her şeyin sınavı
 - **Akış:**
   1. Gündüz, Pemberton'ın ofisi. Pemberton kararını son bir teslimattan sonra açıklayacaktır: Villamar Belediye Başkanı Rosa yıllardır bir bebek dilemektedir. Bebek o gece, **güneş doğmadan**, Bell Tower'ın yanındaki evin kapısına bırakılmalıdır.
   2. *"That night…"* Quill'in son entrikası: Launch Tower'ı "bakımda" diye kapatmış ve fişe yanlış adres sembolleri koymuştur.
   3. Storky "I've got this!" diyecekken durur ve ilk kez yardım ister. Yerde üç arkadaşla konuşulur (sıra serbest):
      - **Hector** kuleyi açar.
-     - **Doris** fişi düzeltir.
-     - **Gale** adacıklar üzerinden en güvenli rotayı işaretler: termikli kayalıklardan geçen yol.
+     - **Doris** fişi düzeltir; hedef işareti doğru eve geçer.
+     - **Gale** adacıklar üzerinden en güvenli rotayı gösterir: termikli kayalıklardan geçen yol.
   4. En uzun uçuş: kule termiği → adacıklar → Villamar limanı → şenlik süsleriyle dolu Old Town sokakları (Air Roll) → Bell Tower Hill. Süre göstergesi: güneşin doğmasına kalan süre.
   5. Teslimat. Ufuk tam o anda pembeleşir. Siyah ekran. (Bu görevde rapor uçuşu yok; final sayfaları onun yerini alır.)
 - **Final sayfaları** (şafak ışığı yalnızca bu sayfalarda kullanılır):
   1. Şafak. Başkan Rosa kapıyı açar, bebeği bulur. Açılıştaki anneyle aynı kare: "The storks brought you." (Seni leylekler getirdi.)
-  2. Sabah, Cargo Yard: herkes toplanmıştır. Pemberton kararını açıklar ve Storky'nin şapkasına **altın tüy rozetini** takar: Storky iki yıl müdür yardımcısı olacak, sonra müdür.
-  3. Quill itiraf eder ve özür diler. Storky'nin ilk kararı: Quill görevinde kalır.
+  2. Sabah, Cargo Yard: herkes toplanmıştır. Pemberton kararını açıklar: **StorkWorks'ün yeni müdürü Storky.** Storky'nin şapkasına **altın tüyü** takar.
+  3. Quill itiraf eder ve özür diler. Yeni müdürün ilk kararı: Quill görevinde kalır.
   4. Son panel: emekli Pemberton limanda oltasıyla; Storky kulenin tepesinden yeni bir kundakla havalanır. "THE END… of the shift." (SON… vardiyanın sonu.)
-- Ardından gündüz serbest dolaşım sürer.
+- Ardından gündüz serbest dolaşım sürer; Storky'nin şapkasında altın tüy görünür.
 - **Replikler:**
   - *Doris:* "This slip says green door, sweetie. The Mayor's door is blue. Every child in Villamar knows that." (Bu fişte yeşil kapı yazıyor tatlım. Başkan'ın kapısı mavi. Villamar'daki her çocuk bunu bilir.)
   - *Pemberton:* "Gale is the fastest courier I have ever seen. Quill keeps the neatest paperwork in the company—" (Gale gördüğüm en hızlı kurye. Quill şirketin en düzenli evraklarını tutar…) *Quill:* "Thank you, s—" (Teşekkürler, efen…) *Pemberton:* "—when he isn't smudging it on purpose." (…bilerek silikleştirmediği zamanlarda.)
   - *Pemberton:* "But tonight, everyone helped Storky. Because he helped them first. That, my boy, is the job." (Ama bu gece herkes Storky'ye yardım etti. Çünkü önce o onlara yardım etti. İşte evlat, iş budur.)
-  - *Storky:* "Quill, you keep your desk. Everybody deserves a second slip." (Quill, masan senin. Herkes ikinci bir fişi hak eder.) *Quill:* "…That is a terrible pun. Thank you." (…Bu berbat bir kelime oyunu. Teşekkürler.) — İngilizcede "second slip" hem "ikinci fiş" hem "ikinci hata" çağrışımı yapar.
+  - *Storky:* "Quill, you keep your desk. Everybody deserves a second slip." (Quill, masan senin. Herkes ikinci bir fişi hak eder.) *Quill:* "…That is a terrible pun. Thank you." (…Bu berbat bir kelime oyunu. Teşekkürler.) — İngilizcede "slip" hem "fiş" hem "hata" anlamına gelir.
 
 ---
 
 ## E · Oynanış sistemleri
 
-### 12. Görev yapı taşları
+### 13. Görev yapı taşları
 
 Bütün içerik bu parçalardan kurulur; her parça bir kez kodlanır.
 
@@ -346,44 +356,50 @@ Bütün içerik bu parçalardan kurulur; her parça bir kez kodlanır.
 | **Konma hedefi** | Parlak halka; içine konunca hedef tamamlanır. Teslim noktası, rapor noktası, keşif noktası. |
 | **Kapı / halka** | İçinden geçilen halka. Seçenekler: sıra, renk, üstünde sembol. |
 | **Toplanabilir** | İçinden geçince toplanan nesne (balon, kartpostal, buhar halkası). Taşınmaz, sayılır. |
-| **Rota izleyen uçucu** | Önceden çizilmiş rotada uçan rakip veya hedef (yarışan leylek). |
+| **Rota izleyen uçucu** | Önceden çizilmiş rotada uçan rakip (yarışan leylek). |
 | **Süre** | Geri sayım veya kronometre. Gece teslimatlarında "güneşin doğmasına kalan süre". |
-| **Konuşma** | Yerde, etkileşim tuşuyla çizgi roman balonlu diyalog. |
+| **Konuşma** | Yerde, etkileşim tuşuyla altyazılı konuşma (bölüm 7). |
 | **Ayarlar** | Görev boyunca sınırsız stamina, sınırlı kanat vuruşu, dalga sıklığı, ışık (gündüz / gece). |
+| **Dönen engel** | Tek ek parça: yerinde dönen ve çarpışması olan bir model (Mill Run'daki değirmen kanatları). Çarpınca normal kaza kuralı işler; ayrı mekanik gerekmez. |
 
-Tek ek parça: **dönen pervane** (Mill Run'daki gerçek çarpışmalı değirmen kanadı). Kesilebilir.
+### 14. Görevleri başlatma
 
-### 13. Teslimat
+- **Ana görevler:** Sıradaki ana görevin başlangıç noktası haritada işaretlidir (çoğunlukla Cargo Yard). Oraya gidip etkileşince görev **hemen başlar**. Gece görevinde "That night…" karesi girer ve doğrudan gece başlar; beklemek yok.
+- **Yan görevler:** Görev verecek karakterin başının üstünde ~50 m'den görünen küçük bir simge olur. Görülen karakter haritaya da eklenir.
+  - Featherby'dekiler M2'den sonra açılır.
+  - Villamar ve keşif adalarındakiler M3'ten sonra açılır.
+- **Mini oyunlar:** Pip bayrağının yanında Pip'le konuşunca başlar (bölüm 19).
+- **Teslimat panosu:** Cargo Yard'daki panoyla etkileşince hemen başlar (bölüm 17).
 
-- **Adres fişi:** Hedef evin yeri haritada veya ekranda gösterilmez. Adres, fişteki bilgiyle bulunur:
-  - bölge adı (ör. Old Town),
-  - semboller: kapı rengi, çatı rengi, ayırt edici bir eşya (saksı, bisiklet, çamaşır ipi…).
-- Fiş görev başında bir kez büyük gösterilir; sonra duraklatma ekranının sağ panelinden bakılır.
-- **Teslim noktası:** Hedef evin kapı önünde parlak bir konma halkası. Ancak eve yaklaşınca (~40 m, testle ayarlanır) görünür. Sepet yok; halkanın içine konmak teslimdir.
+### 15. Teslimat
+
+- **Hedef:** Aktif teslimatın evi haritada işaretlidir; ekranda da hedefin üstünde mesafesiyle küçük bir işaret görünür.
+- **Adres fişi:** Bölge adı ve semboller (kapı rengi, çatı rengi, ayırt edici eşya). Görev başında bir kez gösterilir; sonra duraklatma ekranının sağ panelinden bakılır. M5, M7 ve M9'da fiş oyunun parçasıdır.
+- **Teslim noktası:** Hedef evin kapı önünde parlak bir konma halkası. Sepet yok; halkanın içine konmak teslimdir.
 - **Konunca olanlar:**
   1. Yarım saniyelik yumuşak kararma; açılınca kundak kapının önünde, Storky yanında durur.
   2. Ekrana çizgi roman tarzı **"DELIVERED!"** (Teslim edildi!) damgası basılır.
-  3. Ses: yumuşak bir zil, bebeğin kısa "agu" sesi, evden "ZZZ…" balonu.
+  3. Ses: yumuşak bir zil, bebeğin kısa "agu" sesi, evden horultu.
   4. Süreli görevse sonuç: "On time" (Zamanında) veya "Late" (Geç).
   5. Uçuşa devam: fabrikaya dönüp rapor noktasına konulur (bölüm 2).
-- **Hikâyede:** Aile sabah kapıyı açınca bebeği bulur.
+- Bebekler fabrikadan alınır; yalnızca M6'da The Daisy'den alınır.
 
-### 14. Duraklatma ekranı ve harita
+### 16. Duraklatma ekranı ve harita
 
 - **Duraklatma ekranı:** Oyun durur, arkada görünür ve hafifçe kararır. Ekran üçe bölünür:
   - **Sol:** Menü seçenekleri: Resume, Map, Corkboard, Settings, Quit.
   - **Orta (~%60):** Seçilen şeyin içeriği. İlk açılışta boştur, oyun görünür. Map seçilince harita, Settings seçilince ayar listesi burada açılır.
   - **Sağ:** Normalde alınmış görevlerin listesi ve seçili görevin detayı (adres fişi, hedef, ne isteniyor). Ayarlarda bir ayarın üstündeyken o ayarın açıklaması.
 - **Harita:** El çizimi tarzında tek bir 2D resim.
-  - Gösterir: Storky'nin yeri, bölge adları, termikler, bulunmuş Pip bayrakları, bölge başına kartpostal sayısı (ör. 2/4).
-  - Keşif adalarının adı, gidilene kadar "?" görünür.
-  - Göstermez: görev hedefleri ve teslim noktaları.
-- **Minimap yok.** Ekranda hedef oku da yok; yön, fiş ve haritayla bulunur.
+  - **Gösterir:** Storky'nin yeri, bölge adları, termikler, aktif görevin hedefi, sıradaki ana görevin başlangıç noktası, görülmüş yan görev karakterleri, bulunmuş mini oyunlar, bölge başına bulunan kartpostal sayısı (ör. 2/4).
+  - **Göstermez:** Kartpostalların yerini ve bulunmamış mini oyunları; bunlar keşfederek bulunur.
+  - Gidilmemiş keşif adasının adı "?" görünür.
+- **Minimap yok.**
 
-### 15. Teslimat panosu (tekrar oynanabilir)
+### 17. Teslimat panosu (tekrar oynanabilir)
 
-- M3'ten sonra Cargo Yard'daki pano açılır. Gündüz panodan iş alınır; teslimat o gece yapılır (bölüm 2'deki akış).
-- Hedef rastgele bir Villamar evi; bebek The Daisy'den alınır; süreli.
+- Ana görevlerden ayrıdır; M3'ten sonra Cargo Yard'da açılır.
+- Panoyla etkileşince hemen başlar: "That night…" → fabrikadan kundak → rastgele bir Villamar evine süreli teslimat → rapor → sabah.
 - Sonuç "On time" veya "Late"; panoda toplam teslimat sayısı görünür.
 - Zorunlu değildir. Villamar'da ~20 ev teslim noktası olarak hazırlanır.
 
@@ -391,9 +407,9 @@ Tek ek parça: **dönen pervane** (Mill Run'daki gerçek çarpışmalı değirme
 
 ## F · Yan içerik
 
-### 16. Yan görevler: 20
+### 18. Yan görevler: 20
 
-- İsteğe bağlı, kısa (2–5 dk), basit ve **gündüz**.
+- İsteğe bağlı, kısa (2–5 dk), basit ve **gündüz**. Nasıl alındıkları bölüm 14'te.
 - Hiçbiri eşya taşıtmaz ve hiçbiri insanlara StorkWorks'ün sırrını açmaz.
 - Bitince veren karakter Storky'yi farklı selamlar (GDD'deki "sosyal sonuç") ve evdeki panoya bir teşekkür notu asılır.
 - **Türler:** **Mesaj** (konuş, uç, konuş) · **Bulma** (bul, kon, konuş; bulunan kendisi eve döner) · **Keşif** (git, kon, bak, dönüp anlat) · **Toplama** (içinden geç) · **Parkur** (süreli halkalar).
@@ -433,13 +449,13 @@ Tek ek parça: **dönen pervane** (Mill Run'daki gerçek çarpışmalı değirme
 | 19 | *Message in a Bottle* (Şişedeki mesaj) | Sunny Lagoon | Kumdaki şişeden çıkan harita 3 noktayı gösterir; her birinde bir kartpostal var. | Bulma |
 | 20 | *The Miller's Flags* (Değirmencinin bayrakları) | Windmill Knoll | Değirmenci kuşun tepedeki 4 bayrak halkasından geç. | Toplama |
 
-### 17. Mini oyunlar: Pip's Pastimes (8)
+### 19. Mini oyunlar: Pip's Pastimes (8)
 
-- **Sayı ve dağılım:** Featherby 2, Villamar 2, her keşif adasında 1.
-- **Basit ve temalı:** Her biri tek bir fikir; bulunduğu yerin havasından doğar (fabrika bacası, sazlık, çamaşır ipi, çan kulesi, kale, kanyon, lagün, değirmen).
+- **Sayı ve dağılım:** Featherby 2, Villamar 2, her keşif adasında 1. Yapım sırasında değişebilir.
+- **Basit ve temalı:** Her biri tek bir fikir; bulunduğu yerin havasından doğar.
 - **Bulma:** Yerleri çizgili, yıldızlı bir **Pip bayrağıyla** işaretli. Bayrak ~100 m'den görünür ama ana yolun dışındadır (avlunun içi, çatının arkası, kayanın ardı). Çok gizli değil; meraklı bakan bulur. Bulununca "New Pastime found! (3/8)" (Yeni oyun bulundu!) yazar ve haritaya eklenir.
 - **Oynama:** Gündüz; bayrağın yanında Pip'le konuşunca başlar; bitince hemen tekrar oynanabilir.
-- **Liderlik tablosu:** Her oyunun kendi çevrimdışı tablosu vardır. Tabloda karakterlerin hazır skorları (Pip, Gale, Hector, Doris, Quill) ve oyuncunun en iyi skoru yer alır. En üstte Pip'in rekoru durur.
+- **Liderlik tablosu:** Her oyunun kendi çevrimdışı tablosu vardır: karakterlerin hazır skorları (Pip, Gale, Hector, Doris, Quill) ve oyuncunun en iyi skoru. En üstte Pip'in rekoru durur.
 - **Hedef:** Pip'i geçip birinci olmak. Birinci olunca evdeki panoya Pip madalyası asılır; 8 madalyanın hepsinde Pip'in kupası gelir.
 
 | # | Ad | Yer · nasıl gizli | Nasıl oynanır | Pip'in rekoru (başlangıç) |
@@ -449,13 +465,11 @@ Tek ek parça: **dönen pervane** (Mill Run'daki gerçek çarpışmalı değirme
 | 3 | *Laundry Limbo* (Çamaşır ipi limbosu) | Old Town · dar arka sokak | Alçaktan, çamaşır iplerinin altından hızla geç. İpe değmek +2 sn. | 18 sn |
 | 4 | *Bell Tower Spiral* (Çan kulesi helezonu) | Bell Tower Hill · kulenin arkası | Kulenin çevresinde helezon halkalarla tırman. Yalnızca 6 kanat vuruşu, termik yok. | 40 sn |
 | 5 | *Arch Dash* (Kemer koşusu) | Rookstone Fort · yıkık surların içi | Daracık kemerlerden Air Roll ile geç; süreye karşı. | 35 sn |
-| 6 | *Canyon Rally* (Kanyon rallisi) | Twisty Canyon · kanyonun girişi | Kıvrımlı kanyonda Gale'e karşı yarış (M4'ten sonra Gale burada antrenman yapar). | Gale'i geç |
+| 6 | *Canyon Rally* (Kanyon rallisi) | Twisty Canyon · kanyonun girişi | Kıvrımlı kanyonda Gale'e karşı yarış (M4'ten sonra Gale burada antrenman yapar). Tablonun tepesinde Gale durur. | Gale'i geç |
 | 7 | *Balloon Bonanza* (Balon bolluğu) | Sunny Lagoon · kumsalın ucu | 60 sn'de balonlardan geç; bazıları termikte yüksekte, bazıları suyun hemen üstünde. | 30 balon |
-| 8 | *Mill Run* (Değirmen geçidi) | Windmill Knoll · büyük değirmen | Dönen kanatların arasından geç; her geçiş bir puan, çarpma turu bitirir. | 8 geçiş |
+| 8 | *Mill Run* (Değirmen geçidi) | Windmill Knoll · büyük değirmen | Dönen kanatların arasından geç; her geçiş bir puan. Kanada çarpmak normal kazadır ve turu bitirir. | 8 geçiş |
 
-Canyon Rally'de tablonun tepesinde Pip yerine Gale durur.
-
-### 18. Keşif adaları
+### 20. Keşif adaları
 
 Dört ada da aynı kalıpta: uzaktan görünen bir **simge**, bir küçük **termik** (~50 m), bir **mini oyun**, bir **yan görev** ve **3 kartpostal**. Hiçbirinde insan yaşamaz. Adalara M3'ten sonra uçulabilir.
 
@@ -466,16 +480,16 @@ Dört ada da aynı kalıpta: uzaktan görünen bir **simge**, bir küçük **ter
 | **Sunny Lagoon** | Turkuaz lagün ve kumsal | Tek palmiye ve iskele | Balloon Bonanza | Message in a Bottle |
 | **Windmill Knoll** | Yel değirmenli yeşil tepe | Büyük değirmen | Mill Run | The Miller's Flags |
 
-### 19. Kartpostallar ve pano
+### 21. Kartpostallar ve pano
 
-- **Kartpostallar (20):** Dünyaya dağılmış parlak kartpostallar; içinden geçince toplanır. Her biri bulunduğu yerin resmidir. Dağılım: her keşif adasında 3 (12), Featherby'de 4, Villamar'da 4.
+- **Kartpostallar (20):** Dünyaya dağılmış parlak kartpostallar; içinden geçince toplanır. Her biri bulunduğu yerin resmidir. Yerleri işaretli değildir; keşfederek bulunur. Dağılım: her keşif adasında 3 (12), Featherby'de 4, Villamar'da 4.
 - **Storky's Corkboard** (Storky'nin panosu): Evdeki panoda kartpostallar, yan görev teşekkür notları ve Pip madalyaları durur. Duraklatma ekranından (Corkboard) veya evde etkileşimle bakılır.
 
 ---
 
 ## G · Üretim
 
-### 20. Süre
+### 22. Süre
 
 | Bölüm | Süre |
 | --- | --- |
@@ -485,27 +499,28 @@ Dört ada da aynı kalıpta: uzaktan görünen bir **simge**, bir küçük **ter
 | Keşif ve kartpostallar | ~20 dk |
 | **Toplam (hepsi)** | **~3 saat** |
 
-### 21. Üretim notları
+### 23. Üretim notları
 
-- **Ortak leylek iskeleti:** Adlı karakterlerin hepsi (Pip hariç) leylek olduğu için Storky'nin iskeleti ve animasyonları hepsinde kullanılır. Türler baş, gaga, boyun, bacak boyu ve renk hücresiyle ayrılır. Dişi ve erkek aynı gövde.
+- **Ortak leylek iskeleti:** Adlı karakterlerin hepsi (Pip hariç) Storky'nin iskeletini ve animasyonlarını kullanır ([MODEL_STANDARDI](MODEL_STANDARDI.md)). Türler baş, gaga, boyun, bacak boyu ve renk hücresiyle ayrılır.
+- **Şapka ve altın tüy:** Şapka ve altın tüy, başa bağlanan küçük ayrı parçalardır. Storky modeli değişmez; şapka M1'de, altın tüy finalde açılır.
 - **Gece:** İkinci bir ışık ayarı (ay ışığı, gece göğü, efekt profili) ve pencere/lamba parlaması (`Dunya_Parlak`). Gerçek nokta ışık kullanılmaz veya çok az kullanılır. Şafak ışığı yalnızca final sayfalarının çekimi için.
 - **Çizgi roman sayfaları:** ~20 sayfa, 70–80 panel; ~10 pozluk kütüphane. Gerekirse görev bitiş sayfaları tek panele indirilir.
-- **Altın tüy rozeti:** Şapkaya takılan küçük, ayrı bir parça. Storky modeli değişmez; finalden sonra açılır.
 - **Harita:** Tek bir el çizimi 2D resim; üstüne simgeler konur.
 - **Teslim noktası:** Ayrı model yok; konma halkası yapı taşı kullanılır.
+- **Yengeç (M3):** Tek model, tek animasyon; isteğe bağlı.
 
-### 22. Öncelik
+### 24. Öncelik
 
 Takvim sıkı; bir şey yetişmezse en alttan kesilir.
 
 | Öncelik | İçerik | Hedef |
 | --- | --- | --- |
-| **A** | M1–M2, Featherby'nin görev bölgeleri, konma ve halka yapı taşları, çizgi roman göstericisi, açılış sayfası, duraklatma ekranı | 15 Aralık (ilk oynanabilir) |
-| **A** | M3–M9 ve sayfaları, gece ışığı, teslimat ve adres fişi, Villamar, Stepping Stones, harita, teslimat panosu | 8 Ocak (yayın adayı) |
+| **A** | M1–M2, Featherby'nin görev bölgeleri, fabrika içi, konma ve halka yapı taşları, yerde konuşma, çizgi roman göstericisi, açılış sayfası, duraklatma ekranı | 15 Aralık (ilk oynanabilir) |
+| **A** | M3–M9 ve sayfaları, gece ışığı, teslimat ve adres fişi, Villamar, Stepping Stones, The Daisy, harita, teslimat panosu | 8 Ocak (yayın adayı) |
 | **B** | Featherby ve Villamar'daki 4 mini oyun ve liderlik tabloları, 8 yan görev (her ana adada 4), ev panosu | 8 Ocak'a sığarsa |
-| **C** | Keşif adalarındaki 4 mini oyun, kalan 12 yan görev, kartpostallar, altın tüy rozeti | Zaman kalırsa |
+| **C** | Keşif adalarındaki 4 mini oyun, kalan 12 yan görev, kartpostallar, altın tüy, M3 yengeci | Zaman kalırsa |
 
-### 23. Açık sorular
+### 25. Sonra bakılacaklar
 
-1. **Storky'nin şapkası:** KARARLAR'da "Storky'nin tek aksesuarı şirket şapkası" yazıyor; Safa "Storky'nin şapkası yok" dedi. Şapka kalırsa rozet şapkaya takılır. Şapka kalkarsa rozet başın arkasına iliştirilmiş küçük altın bir tüy olur; iki durumda da model değişmez.
-2. **Keşif adası temaları** (KARARLAR'da açık konu): Kale, kanyon, lagün ve değirmen olsun mu?
+- **Ev numaraları:** Her bölgede evlere sırayla numara. Rakamlar dile göre değişmediği için "modelde yazı yok" kuralına istisna olabilir; adres "Old Town, No. 12" gibi basitleşebilir. Rafa kaldırıldı.
+- **Mini oyunlar:** Liste kabul edildi; yapım sırasında değişebilir.

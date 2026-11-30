@@ -1,15 +1,14 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 8](oturumlar/Oturum-08.md) · Model standardı ve araç düzeni
+**Son oturum:** [Oturum 9](oturumlar/Oturum-09.md) · Hikâye, görevler ve karakterler
 
-**Aşama:** Boş Unity projesi (yalnızca URP ayarları). Kod, sahne ve oyun modeli yok. Model standardı hazır.
+**Aşama:** Boş Unity projesi (yalnızca URP ayarları ve `Palet_Dunya`). Kod, sahne ve oyun modeli yok. Model standardı ve hikâye hazır.
 
 ## Sıradaki
 
-1. Hikâye ve görevler: taslak sürüm 3 [HIKAYE](HIKAYE.md)'de (gece teslimatları, adres fişiyle teslimat, 9 ana görev, 20 yan görev, 8 mini oyun, 4 keşif adası). Safa okuyup düzenleyecek; onaylanan kısımlar KARARLAR'a işlenecek.
-2. Uçuş çekirdeği.
-3. Adalar (çıplak arazi).
-4. Kahraman leylek modeli.
+1. Uçuş çekirdeği.
+2. Adalar (çıplak arazi).
+3. Kahraman leylek modeli.
 
 ## Alınacak kararlar
 
@@ -19,8 +18,9 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Dünya ölçeği (Safa'nın hissi: ağaç leyleğe göre büyük):** Uçuş çekirdeğinde oyun kamerasıyla test edilecek; leylek 1,1 m sabit, ağaç 5 / 7 / 9 m ve bir ev yan yana konup uçarak bakılacak. Karar sonrası standarttaki ağaç ölçüsü ve deneme ağacı güncellenir.
 - **Animasyon listesi ve bebek taşıma (Carry) katmanı:** Baştan karar verilecek.
 - **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri.
-- **Storky'nin şapkası:** KARARLAR'da "tek aksesuarı şirket şapkası"; Safa "şapkası yok" dedi. Netleşecek (finaldeki altın tüy rozeti buna bağlı).
-- **Açık konular:** Keşif adalarının içeriği ve teması (Safa belirleyecek), termiklerin kesin yerleşimi, dalga uyarısının biçimi, kapaklanma animasyonunun ayrıntısı, parkur görevleri ve parkur checkpoint'leri.
+- **Açık konular:** Termiklerin kesin yerleşimi, dalga uyarısının biçimi, kapaklanma animasyonunun ayrıntısı, parkur görevleri ve parkur checkpoint'leri.
+- **Ev numaraları (rafa kaldırıldı):** Bölgelerde evlere sırayla numara; rakamlar "modelde yazı yok" kuralına istisna olabilir. Ayrıntı [HIKAYE](HIKAYE.md) bölüm 25.
+- **Mini oyunlar:** 8 mini oyun şimdilik kabul; yapım sırasında değişebilir.
 
 ## Bekleyen testler
 
@@ -36,4 +36,4 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Belgeler
 
-[KARARLAR](KARARLAR.md) · [GDD](Storky_GDD.pdf) · [Model standardı](MODEL_STANDARDI.md) · [Hikâye (taslak)](HIKAYE.md) · [Oturumlar](oturumlar/)
+[KARARLAR](KARARLAR.md) · [GDD](Storky_GDD.pdf) · [Model standardı](MODEL_STANDARDI.md) · [Hikâye](HIKAYE.md) · [Oturumlar](oturumlar/)

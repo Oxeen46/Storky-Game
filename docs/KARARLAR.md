@@ -17,7 +17,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Gün saati | İki sabit ışık ayarı, saat akmaz. **Gündüz:** öğleden sonra, sıcak, hafif altın ışık; serbest dolaşım, yan görevler, mini oyunlar ve gündüz görevleri. **Gece:** yalnızca bebek teslim edilen görevler; parlak mavi ay ışığı, koyu lacivert gök, ay ve yıldızlar; zifiri karanlık değil, her şey net görünür; pencereler, sokak lambaları ve fener parlar. | Gün döngüsü yok. Geçiş çizgi roman karesi veya kararma arkasında olur. Lambalar parlayan yüzeydir (`Dunya_Parlak` + parıltı), gerçek ışık kaynağı değil. |
 | Gökyüzü | Sade gök rengi ve birkaç 3D low poly bulut. | |
 | Ada renk kimliği | Kuş Adası sıcak turuncu-yeşil; İnsan Adası kiremit-krem-mavi. | |
-| Karakter görünüşü | Biraz abartılı oranlar: büyük baş ve gaga, ince uzun bacaklar. Storky'nin tek aksesuarı şirket şapkası. Kuş NPC'lerde tam kıyafet yok, basit aksesuar (atkı, gözlük, şapka). Yüzde yalnızca göz kırpma ve gaga açma. | |
+| Karakter görünüşü | Biraz abartılı oranlar: büyük baş ve gaga, ince uzun bacaklar. Storky oyuna şapkasız başlar, M1'de şirket şapkasını alır (tek aksesuarı); finalde şapkaya altın tüy eklenir. Şapka ve tüy başa bağlanan ayrı küçük parçalardır. Kuş NPC'lerde tam kıyafet yok, basit aksesuar (atkı, gözlük, şapka). Yüzde yalnızca göz kırpma ve gaga açma. | |
 | Grafik ayarları | Yüksek, Orta ve Düşük; oyun Yüksek'te açılır. Ayrı ayar yok; içerikleri [MODEL_STANDARDI](MODEL_STANDARDI.md)'nda. Düşük'te %67 çizim + FXAA + FSR 1 Kalite. | Yüksek, ana görsel hedeftir. Zamansal büyütücü (FSR 2/3, DLSS, STP) kullanılmaz. |
 | Test donanımı | Yüksek: RTX 4060 Laptop. En düşük: RX 560 4 GB, 1080p Orta'da 60 FPS. | |
 | Geniş ekran | 21:9 desteklenir; arayüz buna göre yerleşir. | |
@@ -50,8 +50,13 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Storky | Genç, ilk işi bu. Hevesli, biraz sakar, kendini kanıtlamaya çalışır. Hikâye boyunca "her şeyi tek başıma yaparım"dan ekibine güvenen birine dönüşür. | |
 | Rakipler | Terfi yarışındaki rakipler şirket içindeki iş arkadaşlarıdır; dışarıdan rakip firma yok. | GDD ile aynı. |
 | Masal gerçek | Çocuklara söylenen "seni leylekler getirdi" sözü gerçektir. Bebek fabrikasında leylekler çalışır. İnsanlar, yetişkinler dahil, bunu bilmez; gizli bilgidir. Açılış sahnesi bunu anlatır. | |
-| Gece görevi akışı | Görev gündüz alınır → "That night…" karesi → teslimat → fabrikaya dönüp rapor noktasına konma → siyah ekran → Storky sabah evinde horoz sesiyle uyanır, yine gündüz. | Final görevi şafakla, final sayfalarıyla biter. |
-| Teslimat | Bebek hedef evin kapı önündeki teslim noktasına (konma halkası) bırakılır; sepet yok. Hedef haritada ve ekranda gösterilmez; adres fişindeki bölge adı ve sembollerle (kapı rengi, çatı rengi, ayırt edici eşya) bulunur. Halka eve yaklaşınca görünür. | Konunca kısa kararma, kundak kapı önünde, "DELIVERED!" damgası, yumuşak ses. |
+| Gece görevi akışı | Görev başlangıç noktasında başlatılır → "That night…" karesi, hemen gece → fabrikadan kundak → teslimat → fabrikaya dönüp rapor noktasına konma → siyah ekran → Storky sabah evinde horoz sesiyle uyanır, yine gündüz. | Final görevi şafakla, final sayfalarıyla biter. |
+| Teslimat | Bebek hedef evin kapı önündeki teslim noktasına (konma halkası) bırakılır; sepet yok. Aktif hedef haritada işaretlidir; ekranda hedefin üstünde mesafesiyle küçük bir işaret görünür. Adres fişi (bölge adı ve semboller) duraklatma ekranında bilgi olarak durur. | Konunca kısa kararma, kundak kapı önünde, "DELIVERED!" damgası, yumuşak ses. Bebekler fabrikadan alınır. |
+| The Daisy | Villamar limanında bağlı, balıkçı teknesi kılığında StorkWorks teknesi; yalnızca çok yoğun gecelerde kundak deposu olur. Yalnızca M6'da kullanılır. | |
+| Görev başlatma | Ana görev: haritada işaretli başlangıç noktasında etkileşimle hemen başlar. Yan görev: veren karakterin başında ~50 m'den görünen simge; görülen karakter haritaya eklenir. Teslimat panosu: Cargo Yard'da, ana görevlerden ayrı, tekrar oynanabilir. | Yan görevler Featherby'de M2'den, Villamar ve keşif adalarında M3'ten sonra açılır. |
+| Yerde konuşma | Etkileşim tuşu → karakter Storky'ye döner → kamera ikisini gösteren yakın açıya geçer → ekranın altında ad ve altyazı, gibberish ses → her basışta sonraki satır. Seçmeli cevap yok. | Konuşma balonu yalnızca çizgi roman sayfalarında. Uçarken telsizle konuşma yok. |
+| Kontrollerin açılması | Bütün kontroller baştan açık; görevler mekanik açmaz. İpucu her hareketin ilk kullanımında bir kez görünür. | |
+| Hikâye | Hikâye, karakterler ve görevler [HIKAYE](HIKAYE.md)'deki gibidir (onaylı sürüm, Oturum 9). | |
 | Görev geçişi | Görev başında ve sonunda siyah ekran geçişi. | Bebek alma ve bırakma animasyonu yapılmaz. |
 | Kendi ev | Storky'nin kendi evi var, Koru mahallesinde; oyun orada başlar. | İlk iş görevi Kargo avlusunda başlar. |
 | Karakterler | Adlar ve türler [HIKAYE](HIKAYE.md)'deki gibi: Storky (beyaz leylek), Pemberton (marabu), Doris (boyalı leylek), Hector (açık gagalı leylek), Gale (kara leylek), Quill (eyer gagalı leylek), Woodley (orman leyleği), Pip (serçe). StorkWorks'te yalnızca leylekler çalışır. | Dişi ve erkek leylek aynı gövde; fark ses tonu, aksesuar ve isteğe bağlı kirpik. Doris, Gale ve Woodley dişi. |
@@ -65,21 +70,21 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Ana adalar | ~1.500 × 1.200 m, organik kıyılı. Kuş Adası batıda, İnsan Adası doğuda; aralarında ~3,9 km deniz. | Dünya ~10 × 6 km. |
 | Konma adacıkları | Ana adalar arasında ~650 m arayla 5 adacık. | |
 | Kayalıklar | Denizde seyrek, iki tür: büyük kayalık (üstünde termik, konulabilir) ve küçük kayalık (yalnızca konmak için). | |
-| Yerleşim | Kuş Adası ~%60, İnsan Adası ~%70; hektar başına ~5–8 yapı. | Evler havadan okunur, aralarına konulabilir. |
+| Yerleşim | Kuş Adası ~%60, hektar başına ~5–8 yapı. İnsan Adası ~%70, banliyö düzeninde daha seyrek; Old Town merkezi daha sık. | Evler havadan okunur, aralarına konulabilir. |
 | Açık alanlar | Nehir, park, meydan ve ana caddeler binasız. | Uçuş koridoru ve yön bulma çizgisi. |
 | Üretim | Modüler kit ve GPU instancing. | İnsan Adası için 12–15 ev tipi + simge yapılar. |
 | Kuşlar | Müstakil, bahçeli evlerde yaşar; yuva yok. Kuş Adası'nda ~250–300 ev. Kuş Adası'nda insan yok. | Kuşlar ve insanlar gibberish konuşur ve birbirini anlar. |
 | Kuş Adası bölgeleri | Fabrika kompleksi (görev merkezi), Kargo avlusu (ilk iş görevi), Kalkış kulesi, Kuş Meydanı · Meclis, Koru mahallesi, Uçurum evleri, Güney bahçeleri, Liman, Deniz feneri, Sazlık. | |
-| İnsan Adası | ~400–500 bina; basık, 1–2 katlı, kiremit çatılı; giriş zemindeki kapıdan; çitli küçük bahçeler; taş, sıva, kiremit; sık sokak ağı. | |
+| İnsan Adası | ~250–300 bina. Görünüş Ege-Akdeniz: basık, 1–2 katlı, kiremit çatı, taş ve sıva; giriş zemindeki kapıdan. Düzen Amerikan banliyösü gibi: müstakil evler, önde bahçe, geniş aralar. Yalnızca küçük eski merkez (Old Town) sık ve dar sokaklı. | |
 | Konma | Su dışındaki her sabit yüzeye konulabilir; hareketli objeler hariç. | Ayrı "Konulabilir" katmanı yok. |
 | Kuş Adası ölçeği | Kuş evleri insan evlerinin ~0,63 katı: insan evinin insana oranı, leylek boyuna (~1,1 m) uygulanır. Bütün kuşlar bu tek ölçekteki evlerde yaşar. Sokaklar, meydanlar ve diğer yapılar da bu ölçekte; Kuş Adası kasabası sıkı ve küçük ölçeklidir. | |
 | Kuş Adası evleri | 8–10 ev tipi; kuşa özgü mimari (yuvarlak hatlar, saz çatı, kuş evi ve yuva esintisi). | |
 | İlham | Ege ve Akdeniz kıyı kasabası; çam, zeytin, selvi. | |
 | Fabrika | Masalsı: borular, bacalar, renkli bantlar. | |
-| Keşif adaları | 4 ada, her biri ~100–300 m. | İçerik ve tema açık konu. |
+| Keşif adaları | 4 ada, her biri ~100–300 m: Rookstone Fort (kale harabesi), Twisty Canyon (kanyon), Sunny Lagoon (lagün ve kumsal), Windmill Knoll (yel değirmenli tepe). Her birinde simge, küçük termik, bir mini oyun, bir yan görev ve 3 kartpostal. | |
 | Araçlar | Limanda tekneler var; araba yok. | |
 | Hareketli süsler | Az sayıda yel değirmeni, bayrak, çamaşır ipi; hareket shader ile. | |
-| İç mekânlar | Açık dünyadaki modellerin içi yok. Girilebilen yerde etkileşim → siyah ekran → ayrı iç mekân sahnesi. Şimdilik kendi ev ve fabrika içi (amirin ofisi); sonradan eklemek kolaydır. | |
+| İç mekânlar | Açık dünyadaki modellerin içi yok. Girilebilen yerde etkileşim → siyah ekran → ayrı iç mekân sahnesi. Kendi ev ve fabrika içi (Cradle Line salonu, müdür ofisi); gerekirse sonra eklenir. | |
 | İç mekânda | Yürüme, konuşma ve etkileşim; uçma yok. Kişiselleştirme yok; hikâyeye göre değişen birkaç nesne. | |
 | Pencereden dışarısı | Evin gerçek konumundan alınmış 360° görüntü pencerelerin arkasına konur. | |
 | Dalgalar | Yalnızca deniz üstünde uçarken, rastgele aralıklarla önde engel olarak belirir; bunun dışında dalga yok. Dalgaya çarpmak yanmadır. | Dalga tepesinden su sıyırma yok. |
@@ -128,7 +133,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Y ekseni | Ayarlarda "Y eksenini ters çevir". | |
 | Kamera | Yerde serbest yörünge kamerası. Havada sert takip: yön ve dönüşe kilitli, kalkışta ~0,5 sn geçiş, asla ters dönmez. | |
 | Air Roll kamerası | Kamera yatışı varsayılan olarak leyleğin yarısı. | Ayarlarda 0°–45° kaydırıcı. |
-| Hız hissi | Hız arttıkça FOV genişler, kamera biraz geride kalır. | |
+| Hız hissi | Hız arttıkça FOV genişler, kamera biraz geride kalır. ~16 m/s üstünde kanat uçlarından ince iz çizgileri ve ekran kenarında rüzgâr çizgileri. | R2'ye özel efekt yok; efekt hıza bağlı. |
 
 ## Yerde hareket
 
@@ -155,8 +160,8 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Duraklatma ekranı | Oyun durur ve arkada görünür. Ekran üçe bölünür: solda menü seçenekleri; ortada (~%60) seçilen şeyin içeriği (harita, ayar listesi; boşken oyun görünür); sağda alınmış görevlerin listesi ve seçili görevin detayı (adres fişi, hedef, ne isteniyor). | Ayarlarda bir ayarın üstündeyken sağ panel o ayarın açıklamasını gösterir. |
-| Harita | El çizimi tarzında 2D harita, duraklatma ekranında. Storky'nin yeri, bölge adları, termikler, bulunmuş mini oyunlar ve kartpostal sayıları görünür. | Görev hedefi ve teslim noktası gösterilmez. Gidilmemiş keşif adası "?" görünür. |
-| Minimap | Yok. Ekranda hedef oku da yok. | |
+| Harita | El çizimi tarzında 2D harita, duraklatma ekranında. Storky'nin yeri, bölge adları, termikler, aktif görev hedefi, sıradaki ana görevin başlangıcı, görülmüş yan görev karakterleri, bulunmuş mini oyunlar ve bölge başına kartpostal sayısı görünür. | Kartpostalların yeri ve bulunmamış mini oyunlar gösterilmez; keşfederek bulunur. Gidilmemiş keşif adası "?" görünür. |
+| Minimap | Yok. | |
 
 ## Ses ve uyarı
 
@@ -193,9 +198,11 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Termikte daire çizme zorunluluğu | |
 | Süzülme menzili ipucu | |
 | Hızlı yolculuk | |
-| Minimap ve hedef oku | Hedef adres fişiyle bulunur. |
+| Minimap | |
 | Çevrimiçi liderlik tablosu | Sunucu ve bakım gerektirir. |
 | Teslim sepeti | Teslim noktası konma halkasıdır. |
+| Uçarken telsizle konuşma | Konuşmalar yerde veya çizgi roman sayfasında. |
+| Kuş Adası'na insanların gitmemesi için açıklama (koruma alanı vb.) | Gerek yok; kuş adasında kuşlar, insan adasında insanlar yaşar. |
 | Kargoyu ayakta taşımak | |
 | Bebek alma / bırakma animasyonu | |
 | Ayrı stall animasyonu | |
