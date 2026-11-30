@@ -1,0 +1,59 @@
+---
+name: model-hatti
+description: Storky için bir 3D model (çevre, bina, dekor, karakter, hayvan) üretilecek, Meshy'den model alınacak, Blender'da temizlenecek, iskelet veya animasyon yapılacak ya da bir model Unity'ye aktarılacakken kullan.
+---
+
+# Model hattı
+
+Her model bu sırayla üretilir. Adım atlanmaz.
+
+## 0. Hazırlık
+1. [MODEL_STANDARDI](../../../docs/MODEL_STANDARDI.md)'nı baştan sona oku. Karakterse [HIKAYE](../../../docs/HIKAYE.md) bölüm 4 ve 23'ü, KARARLAR'da "Karakter görünüşü"nü de oku.
+2. Bütçeyi (bölüm 4), ölçüyü (bölüm 3) ve palet satırını (bölüm 7) belirle.
+3. Varlık klasörü: `Documents/Others/Storky/Varliklar/<VarlikAdi>/`. Bu varlığın bütün ham dosyaları (konsept, Meshy çıktısı, `.blend`, `.fbx`, önizleme) bu klasörde, alt klasör açmadan, OKUBENI'deki adlandırmayla durur.
+
+## 1. Yol kararı
+Safa'ya tek satır yaz: "Yol: …, çünkü …". Sırayla bak:
+
+| Yol | Ne zaman |
+| --- | --- |
+| A · Hazır model | Standarda uyan CC0 model varsa (Blender MCP `search_assets`: Poly Pizza, Poly Haven). CC-BY ise önce Safa'ya sor. Kullanılan her hazır model [CREDITS](../../../CREDITS.md)'e yazılır. |
+| B · Blender'da elle | Basit geometrik parçalar: duvar, çit, kaya, arazi, modüler bina kiti, bulut, iskele, basit dekor. Bunlar Meshy'ye gönderilmez. |
+| C · Meshy | Karakterler, organik biçimler, simge yapılar ve elle yapılması uzun sürecek karmaşık modeller. |
+
+## 2. Konsept (yalnızca C yolunda)
+- `gorsel-istek` tarifiyle Safa'dan konsept iste. Karakterde önden, yandan ve arkadan görünüm; insan T-pozunda, kuş kanatları açık.
+- Safa seçim sayfasından seçer; seçilen dosyanın adına `_SECILDI` eklenir.
+
+## 3. Meshy (yalnızca C yolunda)
+- `meshy_image_to_3d`, `file_path` ile seçilen konsept. `model_type: smart-topology`; dekor ve yapı `meshy-t2`, karakter `meshy-t2.5`; `target_polycount` bütçenin üst sınırı; `should_texture: false` (5 kredi). İnsan karakterde `pose_mode: t-pose`.
+- Harcama eşiği (KARARLAR, Çalışma düzeni): eşiğin altında sormadan, üstünde Safa'ya sorarak.
+- Hata veya zaman aşımında yeni görev açmadan önce `meshy_list_tasks` ile eski görevi kontrol et.
+- Çıktıyı `meshy_download_model` ile `save_to` vererek varlık klasörüne GLB olarak indir: `<tarih>_<VarlikAdi>_Meshy_Ham.glb`.
+
+## 4. Blender
+- Blender bağlı değilse Safa'dan Blender'ı açıp eklentide Connect'e basmasını iste.
+- Sırayla: içe aktar → ölçek, yön, pivot (bölüm 3) → temizlik (bölüm 6) → bütçeye indir (bölüm 4) → karakterde eklem kenar halkaları (bölüm 6) → renkleri palete bağla (bölüm 7) → çarpışma mesh'i (bölüm 10).
+- Kaydetmeden önce kontrol için kurulan kamera, ışık, zemin ve ölçü silüetini sil. `.blend` dosyasında yalnızca model ve çarpışma mesh'i kalır.
+- FBX'i bölüm 11'deki ayarla dışa aktar. Önizleme görselini ayrı PNG olarak kaydet.
+
+## 5. İskelet ve animasyon (gerekiyorsa)
+
+| Tür | İskelet | Animasyon |
+| --- | --- | --- |
+| Kuşlar (Storky, leylekler, Pip, kuş NPC'ler) | Blender'da elle, bölüm 8. Adlı leylekler Storky'nin iskeletini paylaşır. | Blender'da elle; dönerken yatma gibi katmanlar Unity'de kodla. |
+| İnsanlar | Blender'da palete boyanmış modeli GLB olarak Meshy'ye ver (`meshy_rig`); Meshy iskeletini kurar. Rig'den sonra mesh değiştirilmez. | Meshy hazır kütüphanesi (`meshy_list_animations` → `meshy_animate`); bir kez yapılır, bütün insanlar paylaşır. |
+| Hayvanlar | Blender'da basit iskelet. | Birkaç kısa döngü, Blender'da. |
+| Hareketli dekor (değirmen, bayrak) | Yok. | Unity'de shader veya kodla. |
+
+- Rig ve animasyon dosyaları link olarak gelir; varlık klasörüne indir.
+- Her animasyonun kısa önizleme videosunu çıkar.
+
+## 6. Safa'nın onayı
+Önizleme görselini (ve varsa animasyon videolarını) seçim sayfasıyla göster. Onay gelmeden Unity'ye geçme.
+
+## 7. Unity ve teslim
+1. FBX → `UnityProject/Assets/_Game/Models/<Tur>/`; `.blend` → repo kökünde `Kaynak/Blender/`.
+2. İçe aktarma ayarları bölüm 11'deki tabloya göre; materyal projedeki `Dunya` veya `Karakter`.
+3. Bölüm 12'deki kabul listesini tek tek kontrol et; oyun kamerasından ekran görüntüsü al.
+4. Commit at.

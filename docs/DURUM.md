@@ -30,8 +30,8 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 ## Sonraki oturum için notlar
 
 - **Unity temizliği:** Uçuş çekirdeğine başlarken Unity projesi gerekirse sıfırlanır; şablondan kalan mobil ayarlar (`Mobile_RPAsset`, `Mobile_Renderer`) silinir, Yüksek / Orta / Düşük grafik ayarları [MODEL_STANDARDI](MODEL_STANDARDI.md)'na göre kurulur. Safa yetki verdi.
-- **Deneme ağacı:** `Others/Storky/Modeller/Dogal/FistikCami01` içinde; oyunda kullanılmayacak, standart denemesi. Yeni `Palet_Dunya`'ya göre yeniden boyandı (gövde satır 3, taç satır 2); Codex paketindeki örnek de güncel.
-- **Codex paketi:** `Others/Storky/CodexPaketi`; standart veya palet değişince buradaki kopyalar da güncellenir.
+- **Deneme ağacı:** `Others/Storky/Varliklar/FistikCami01` içinde; oyunda kullanılmayacak, standart denemesi. Yeni `Palet_Dunya`'ya göre yeniden boyandı (gövde satır 3, taç satır 2).
+- **Codex paketi:** `Others/Storky/CodexPaketi`; Safa yönetir, ajanlar dokunmaz.
 - **GDD:** Bilerek yüzeysel; Safa söylemeden değiştirilmez.
 
 ## Belgeler

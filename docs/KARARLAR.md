@@ -23,8 +23,8 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Geniş ekran | 21:9 desteklenir; arayüz buna göre yerleşir. | |
 | Oyun boyutu | Sabit üst sınır yok; çapına göre optimize. | |
 | Hazır modeller | Önce CC0. CC-BY de kullanılabilir: Claude modeli inceler (kalite, standarda uygunluk, ne için kullanılacağı), kararını verir ve kullanmadan önce Safa'ya sorar. Kullanılan her hazır model [CREDITS](../CREDITS.md)'e yazılır; CC-BY'de yapanın adı oyundaki emeği geçenler ekranında da yer alır. | CC-BY-SA, CC-BY-ND ve CC-BY-NC kullanılmaz. |
-| Meshy | 830 kredi: 680 aylık (her ayın 12'sinde yenilenir) + 150 kalıcı; gerekirse ek kredi alınabilir. | |
-| Others klasörü | `Documents/Others/Storky`: referanslar, konseptler ve ham çıktılar repo dışında, düzenli klasör ve adlarla tutulur. Referansları Claude toplar, Safa seçer. | |
+| Meshy | Pro: 830 kredi: 680 aylık (her ayın 12'sinde yenilenir) + 150 kalıcı; gerekirse ek kredi alınabilir. Aylık kredi yenilenmeden önce kullanılır. | Meshy'nin web'deki Agent kredisi ajanlarca kullanılamaz. |
+| Others klasörü | `Documents/Others/Storky`: referanslar, konseptler ve ham çıktılar repo dışında, düzenli klasör ve adlarla tutulur. Her varlığın bütün ham dosyaları tek klasörde: `Varliklar/<VarlikAdi>/`. Görsel istek dosyaları `Istekler/`. Referansları Claude toplar, Safa seçer. | Düzen `Others/Storky/OKUBENI.md`'de. |
 | Ölçek | 1 Unity birimi = 1 m. Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylekle uyumlu). Ağaçlar ~6–10 m, gerçeğinden biraz küçük. | Leylek dünyada kaybolmasın, ağaçlar konma noktası olarak okunsun. |
 | Model teslimi | Her model tek parça teslim edilir; uzakta sadeleşmeyi Unity'nin Mesh LOD'u otomatik yapar. `.blend` dosyasında yalnızca model ve çarpışma mesh'i bulunur. | Otomatik sonuç kötüyse yalnızca o model için elle sade hâl yapılır. |
 | Oyun dili | Ana dil İngilizce: menüler, arayüz, diyalog yazıları, karakter ve yer adları. Türkçe sonradan ikinci dil olarak eklenebilir. | Oyundaki bütün metinler baştan bir metin tablosunda tutulur, koda gömülmez. Dosya, klasör ve kod adları Türkçe kalır; oyuncu görmez. |
@@ -37,8 +37,18 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Git | Yalnızca main; commit Claude, push Safa. | |
-| İletişim | Safa yalnızca Claude Code ile konuşur; Opus ana ajan. | |
-| Antigravity | Yalnızca Hydrogen. | Neon çok nadir. |
+| Repo | GitHub'da public. | Ders projesi; hoca görebilmeli. |
+| İletişim | Safa yalnızca Claude Code ile konuşur; Opus ana ajan. Safa oturumları yüksek düşünme seviyesinde açar. | |
+| Abonelikler | Claude Pro, Google AI Pro, Meshy Pro, fal (kullandıkça öde). | Gerekirse Safa ek bütçe ayırır. |
+| Ajanlar | Opus: plan, Blender, Unity sahne ve prefab, Meshy, oyun hissini belirleyen kod (uçuş, kamera), kontrol, commit. `kodcu` (Sonnet): tarifli C# kodu. `kasif` (Haiku): salt okuma araştırma. | Tanımlar `.claude/agents/`, iş akışları `.claude/skills/`. |
+| Antigravity ve Gemini | Ajanlar Antigravity'yi ve Gemini CLI'ı hiçbir biçimde çalıştırmaz; ayar dosyasında engellidir. Safa bunları yalnızca elle kullanır: Hydrogen; Neon çok nadir; Antigravity'deki Claude modelleri kullanılmaz. | Google'ın tüketici planı kuralları, `agy`'nin başka bir ajan içinden çalıştırılmasını desteklemiyor; hesap riski. |
+| Görsel üretimi | Konsept, referans, ikon ve harita görsellerini Safa Antigravity uygulamasında üretir; kota dolarsa Gemini uygulamasında. Claude istek dosyasını (`Others/Storky/Istekler/`) yazar. | Akış `gorsel-istek` tarifinde. |
+| Seçim | Safa görsel, model önizlemesi ve animasyon videosu seçimlerini seçim sayfasında yapar; seçim klasöre kaydedilir, Claude oradan okur. | |
+| Ses üretimi | Ses efekti, müzik ve gibberish konuşma sesleri fal ile. | |
+| Model üretimi | Sıra: standarda uyan hazır CC0 model → basit parça Blender'da elle → karmaşık ve organik model Meshy'den. Safa model işinde model standardını hatırlatır. | Akış `model-hatti` tarifinde. |
+| Kuş animasyonu | Kuş ve hayvan iskeleti ve animasyonları Blender'da elle; dönerken yatma gibi katmanlar Unity'de kodla. İnsanların iskeleti ve animasyonları Meshy'den. | Meshy yalnızca insansı modeli iskeletlendirir. |
+| Harcama | Meshy: tek işlem 20 krediye, aynı varlıkta toplam 40 krediye kadar sormadan; üstü ve bakiye 150'nin altındayken her harcama Safa'ya sorulur. fal: tek iş 0,30 $'a, günde 2 $'a kadar sormadan; üstü ve video her zaman sorulur. | 150 kalıcı Meshy kredisi yedektir. |
+| Claude limiti | Limit dolunca kod başka araca kaydırılmaz; Safa test eder, limit yenilenince devam edilir. | Sık takılırsa Claude Max 5x düşünülür. |
 | İsimlendirme | Dosya, klasör ve kod adları Türkçe, Türkçe karakter yok. | |
 
 ## Oyun ve görevler
@@ -182,6 +192,9 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | --- | --- |
 | Terminal tabanlı çoklu ajan orkestrası, dalga sistemi, PR ve çoklu dal akışı | |
 | Antigravity Orchestrator | |
+| Ajanların Antigravity veya Gemini CLI çalıştırması | Google kuralları; hesap riski. |
+| fal ile konsept veya referans görsel | Görseller Google AI Pro ile, Safa elle. |
+| Bütün modellerin önceden varlık listesine yazılması | Yol kararı her model için ayrı verilir. |
 | Önceki setup'ta üretilen kod, sahne ve modeller | |
 | Termikte özel stamina dolumu | |
 | Leylek yuvaları | Kuşlar müstakil evlerde yaşar. |

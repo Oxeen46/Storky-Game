@@ -2,12 +2,45 @@
 
 Storky: Windows PC için stilize low poly 3D leylek uçuş ve keşif oyunu. Unity 6000.3.27f1, URP 17.3, Input System. Ölçek: 1 Unity birimi = 1 m.
 
+Bu dosya repoya giren her ajanın ilk okuduğu yerdir. Önce aşağıdaki kuralları, sonra yapacağın işe göre "İşe göre okunacaklar" tablosundaki belgeleri oku. Tablodaki belgeleri okumadan işe başlama; kimse hatırlatmasa da bu zorunludur.
+
+## Kurallar
+
 - Kaynak sırası: Safa'nın son talimatı, sonra [docs/Storky_GDD.pdf](docs/Storky_GDD.pdf) (genel tanım), sonra [docs/KARARLAR.md](docs/KARARLAR.md) (ayrıntılı kararlar). [docs/DURUM.md](docs/DURUM.md) içindeki "Alınacak kararlar" karar değildir. Çelişki görürsen uygulamadan önce yaz.
 - Yalnızca sana verilen işi yap. Sana verilen klasör ve dosyalar dışında hiçbir şeyi değiştirme, silme veya "düzeltme". Fark ettiğin başka sorunları yalnızca raporla.
 - `_Legacy/` klasörünü okuma ve referans alma.
 - Git komutu çalıştırma; commit'i yalnızca ana ajan atar.
-- İsimlendirme: dosya, klasör, sahne, prefab, script, sınıf ve değişken adları Türkçe kelimelerle ama Türkçe karakter olmadan (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u). Dosya ve sınıf adları PascalCase (`LeylekUcus.cs`), değişkenler camelCase. Belge içleri normal Türkçe.
+- Antigravity (`agy`) ve Gemini CLI'ı (`gemini`) hiçbir biçimde çalıştırma.
+- İsimlendirme: dosya, klasör, sahne, prefab, script, sınıf ve değişken adları Türkçe kelimelerle ama Türkçe karakter olmadan (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u). Dosya ve sınıf adları PascalCase (`LeylekUcus.cs`), değişkenler camelCase. Belge içleri normal Türkçe; oyunda görünen metinler İngilizce ve metin tablosundadır.
 - Gruplama ölçülü olsun: bir klasör ancak içinde birden çok ilişkili dosya olacaksa açılır; tek dosyalık klasör ve derin iç içe yapı kurma. Oyun varlıkları `UnityProject/Assets/_Game/` altında türe göre (Scripts, Prefabs, Scenes, Models, Materials...) toplanır.
 - Unity varlıklarını `.meta` dosyalarıyla birlikte taşı. `.blend` ve `.fbx` Git LFS'tedir. Library, Temp, Logs ve `.blend1` depoya girmez.
 - Kod: sınıf alanlarını ve metotları sorumluluğa göre grupla; her grubun başına kısa Türkçe yorum başlığı koy, gruplar arasında boş satır bırak.
 - Bitince kısa Türkçe özet yaz: ne değişti (dosya listesi), nasıl kontrol edildi, ne kaldı.
+
+## İşe göre okunacaklar
+
+Her işte: bu dosya ve [DURUM](docs/DURUM.md). Belgeler uzunsa yalnızca tabloda adı geçen bölümleri oku.
+
+| İş | Okunacaklar |
+| --- | --- |
+| 3D model, doku, palet, iskelet, animasyon | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) (tamamı) · [KARARLAR](docs/KARARLAR.md): Genel (görsel yön, renk paleti, ölçek, karakter görünüşü, hazır modeller, model teslimi) ve Dünya · Karakterse [HIKAYE](docs/HIKAYE.md) bölüm 4 ve 23 |
+| Uçuş, yerde hareket, kamera, kontroller | [KARARLAR](docs/KARARLAR.md): Uçuş, Stamina ve termik, Kontroller ve kamera, Yerde hareket, Başarısızlık ve kayıt, Reddedilenler |
+| Görev, diyalog, hikâye, mini oyun | [HIKAYE](docs/HIKAYE.md) ilgili bölüm ve bölüm 13 (yapı taşları) · [KARARLAR](docs/KARARLAR.md): Oyun ve görevler |
+| Arayüz, menü, harita | [KARARLAR](docs/KARARLAR.md): Arayüz, Genel (oyun dili, geniş ekran) · [HIKAYE](docs/HIKAYE.md) bölüm 15–16 |
+| Dünya, ada, yerleşim, arazi | [KARARLAR](docs/KARARLAR.md): Dünya · [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 3, 4, 9, 10 · [HIKAYE](docs/HIKAYE.md) bölüm 3 ve 20 |
+| Işık, son işlem, grafik ayarları, performans | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 2, 5, 14 · [KARARLAR](docs/KARARLAR.md): Genel (gün saati, grafik ayarları, test donanımı) |
+| Ses ve müzik | [KARARLAR](docs/KARARLAR.md): Ses ve uyarı · [GDD](docs/Storky_GDD.pdf) bölüm 10 |
+| Çizgi roman sayfaları | [HIKAYE](docs/HIKAYE.md) bölüm 6 ve ilgili görev · [KARARLAR](docs/KARARLAR.md): Genel (anlatım) |
+| Konsept ve referans görsel | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 2 · [KARARLAR](docs/KARARLAR.md): Genel (görsel yön, ada renk kimliği, karakter görünüşü) |
+| Çalışma düzeni, araçlar, harcama | [KARARLAR](docs/KARARLAR.md): Çalışma düzeni |
+
+## Belgelerin görevi
+
+| Belge | Ne içerir |
+| --- | --- |
+| [DURUM](docs/DURUM.md) | Şu anki aşama, sıradaki işler, henüz karar olmayan konular |
+| [KARARLAR](docs/KARARLAR.md) | Onaylı bütün oyun ve çalışma kararları, konulara göre; sonunda reddedilenler |
+| [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) | Her 3D varlığın nasıl üretilip teslim edileceği |
+| [HIKAYE](docs/HIKAYE.md) | Hikâye, karakterler, görevler, yan içerik |
+| [GDD](docs/Storky_GDD.pdf) | Oyunun genel tanımı (bilerek yüzeysel) |
+| [oturumlar](docs/oturumlar/) | Her oturumda ne yapıldığı |

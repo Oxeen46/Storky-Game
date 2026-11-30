@@ -7,7 +7,11 @@
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
       "Bash(git reset --hard:*)",
-      "Bash(git rebase:*)"
+      "Bash(git rebase:*)",
+      "Bash(agy *)",
+      "Bash(gemini *)",
+      "PowerShell(agy *)",
+      "PowerShell(gemini *)"
     ],
     "ask": [
       "Bash(git push:*)"

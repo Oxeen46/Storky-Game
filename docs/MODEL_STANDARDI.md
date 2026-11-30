@@ -130,7 +130,7 @@ Satır ve sütun 0'dan başlar; satır 0 en üstte. Hücre merkezinin UV'si: `u 
 
 | Konu | Kural |
 | --- | --- |
-| Rig türü | Leylek ve kuş NPC'ler Generic rig (Blender'da elle kurulur; Meshy kuşu iskeletlendiremez). İnsanlar Humanoid rig (Meshy auto-rig); animasyonlar bütün insanlar arasında paylaşılır. |
+| Rig türü | Leylek ve kuş NPC'ler Generic rig (Blender'da elle kurulur; Meshy kuşu iskeletlendiremez). İnsanlar Humanoid rig (temizlik ve paletten sonra Meshy auto-rig); animasyonlar bütün insanlar arasında paylaşılır. Hayvanlar Generic rig, Blender'da. |
 | Leylek iskeleti | ~30–40 kemik: kök, kalça, 2 omurga, 3 boyun, baş, alt ve üst gaga, 3 kuyruk, her bacakta 4, her kanatta 4–6 (omuz, üst kol, ön kol, el, uç tüy grupları). Dinlenme pozu kanatlar açık. |
 | Leylek karakterler | Adı olan bütün leylek karakterler (Storky dahil) Storky'nin iskeletini ve animasyonlarını paylaşır: aynı kemik yapısı ve adları. Tür farkı baş, gaga, boyun, bacak boyu ve renk hücresiyle; boy ve oran farkı kemik ölçeğiyle verilir. Dişi ve erkek aynı gövde. |
 | Kuş NPC'leri | 3–4 gövde tipi (küçük ötücü, orta, uzun bacaklı, iri). Aynı gövde tipindeki türler aynı iskeleti ve animasyonları paylaşır; fark baş, gaga, kuyruk ve renk hücresiyle verilir. |
@@ -199,14 +199,15 @@ Bir varlık repoya girmeden önce:
 7. Karakterde yürüme, kalkış, kanat vuruşu, süzülme, fren ve konmanın uç pozlarında kanat kökü hacmini koruyor, ayak zeminde kaymıyor; süzülme ve fren pozu arkadan ayırt ediliyor.
 8. Oyun kamerasında, yoğun bir rotada, kopyalarıyla ve gölgeleriyle birlikte bakıldı.
 
-## 13. Yapay zekâ ile üretim hattı
+## 13. Üretim yolları
 
-1. **Konsept:** Antigravity'de görsel; 429 alınırsa fal (aynı model). Karakterde önden, yandan ve arkadan görünüm; kanatlar açık. Ham görseller `Others`'ta kalır.
-2. **Meshy:** Oyun varlığı için akıllı topoloji (meshy-t2.5 karakter, meshy-t2 dekor), hedef üçgen sayısı bütçeye göre verilir, dokusuz veya en ucuz doku. Meshy dokusu kullanılmaz.
-3. **Blender temizliği (zorunlu):** ölçek ve yön, gizli yüzlerin silinmesi, bütçeye indirme, karakterde eklem kenar halkaları, UV'lerin palete yerleştirilmesi, çarpışma mesh'i.
-4. **İskelet:** Kuşlar Blender'da, insanlar Meshy auto-rig + Blender'da kontrol.
-5. **Kabul:** Bölüm 12'deki liste; ardından FBX dışa aktarma ve Unity'de oyun kamerasıyla son bakış.
-6. **Yedek:** Meshy sonucu kötüyse model konsepte bakılarak Blender'da elle yapılır. Basit çevre parçaları (duvar, çit, kaya, arazi) doğrudan Blender'da elle yapılır; Meshy'ye gönderilmez.
+1. **Yol sırası:** Önce standarda uyan hazır CC0 model. Yoksa basit çevre parçaları (duvar, çit, kaya, arazi, bina kiti) Blender'da elle yapılır; Meshy'ye gönderilmez. Karmaşık ve organik modeller (karakter, simge yapı) Meshy'den gelir.
+2. **Konsept görseli:** Karakterde önden, yandan ve arkadan görünüm; insan T-pozunda, kuş kanatları açık. Ham görseller `Others`'ta kalır.
+3. **Meshy:** Akıllı topoloji (meshy-t2.5 karakter, meshy-t2 dekor ve yapı), hedef üçgen sayısı bütçenin üst sınırı, dokusuz. Meshy dokusu kullanılmaz.
+4. **Blender temizliği (zorunlu):** ölçek ve yön, gizli yüzlerin silinmesi, bütçeye indirme, karakterde eklem kenar halkaları, UV'lerin palete yerleştirilmesi, çarpışma mesh'i.
+5. **İskelet:** Kuşlar ve hayvanlar Blender'da elle. İnsanlar önce Blender'da temizlenip palete boyanır, sonra Meshy auto-rig ile iskeletlendirilir ve Blender'da kontrol edilir; iskeletten sonra mesh değiştirilmez.
+6. **Kabul:** Bölüm 12'deki liste; ardından FBX dışa aktarma ve Unity'de oyun kamerasıyla son bakış.
+7. **Yedek:** Meshy sonucu kötüyse model konsepte bakılarak Blender'da elle yapılır.
 
 ## 14. Performans ve boyut hedefleri
 

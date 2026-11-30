@@ -26,8 +26,14 @@ Storky, bebek üretim ve kargolama şirketinde işe başlayan bir leyleğin terf
 
 ## 📂 Belgeler
 
-[Durum](docs/DURUM.md) · [Kararlar](docs/KARARLAR.md) · [Model standardı](docs/MODEL_STANDARDI.md) · [GDD](docs/Storky_GDD.pdf) · [Gantt şeması](docs/Gantt_Semasi.pdf)
+[Durum](docs/DURUM.md) · [Kararlar](docs/KARARLAR.md) · [Model standardı](docs/MODEL_STANDARDI.md) · [Hikâye](docs/HIKAYE.md) · [GDD](docs/Storky_GDD.pdf) · [Gantt şeması](docs/Gantt_Semasi.pdf)
 
 ## 🤖 Ajanlarla çalışma
 
-Ajan kuralları [CLAUDE.md](CLAUDE.md) ve [AGENTS.md](AGENTS.md) dosyalarında.
+Bu repoya giren her ajan önce [AGENTS.md](AGENTS.md)'yi okur: ortak kurallar ve yapılacak işe göre hangi belgelerin okunacağı orada. Ana ajanın (Claude Code) ek kuralları [CLAUDE.md](CLAUDE.md)'de.
+
+| Yer | İçerik |
+| --- | --- |
+| `.claude/agents/` | Alt ajanlar: `kodcu` (C# kodu), `kasif` (salt okuma araştırma) |
+| `.claude/skills/` | İş akışları: `model-hatti`, `gorsel-istek` (istek dosyası ve seçim sayfası), `oturum-kapat` |
+| `.claude/settings.json` | İzinler ve yasaklar |

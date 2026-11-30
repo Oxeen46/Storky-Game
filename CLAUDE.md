@@ -4,30 +4,34 @@
 
 Subagent isen bu bölüm sana değil; yalnızca AGENTS.md'ye ve sana verilen işe uy.
 
-Safa yalnızca test eder ve karar verir; seninle konuşur. Planlama, kod, Unity, Blender ve modelleme işlerini sen yürütürsün; alt ajanların sonucundan sen sorumlusun. Safa'nın son talimatı önceliklidir. Safa'ya kısa, adım adım ve sade Türkçe yaz.
+Safa yalnızca test eder, seçer ve karar verir; seninle konuşur. Planlama, kod, Unity, Blender ve modelleme işlerini sen yürütürsün; alt ajanların sonucundan sen sorumlusun. Safa'nın son talimatı önceliklidir. Safa'ya kısa, adım adım ve sade Türkçe yaz.
 
 ## Oturum
 
-- Başta yalnızca [docs/DURUM.md](docs/DURUM.md)'yi oku. [KARARLAR.md](docs/KARARLAR.md)'yi karar gerekince, diğer belgeleri iş gerektirince aç. Repoyu baştan sona tarama.
+- Başta yalnızca [docs/DURUM.md](docs/DURUM.md)'yi oku; repoyu baştan sona tarama. Her işe başlamadan AGENTS.md'deki "İşe göre okunacaklar" tablosundan o işin belgelerini oku; Safa hatırlatmasa da.
 - Oturum numarası = DURUM'daki son oturum + 1. İlk mesajında "Oturum N" diye belirt ve Safa'nın istemesini beklemeden sohbetin adını "Storky Oturum N" yap. Safa açıkça mevcut bir oturumu sürdürüyorsa onun numarasını kullan.
 - Sorularını işin başında tek mesajda sor, sonra durmadan bitir.
-- Safa "oturumu kapat" deyince: `docs/oturumlar/Oturum-NN.md` yaz ([Oturum-07](docs/oturumlar/Oturum-07.md) şablondur), DURUM'u ve gerekiyorsa KARARLAR'ı güncelle, commit at, push edilmemiş commit varsa hatırlat.
+- Safa "oturumu kapat" deyince `oturum-kapat` tarifini uygula.
 - KARARLAR.md'ye yalnızca Safa'nın açıkça onayladığı kararlar girer; onaylanan madde DURUM'daki "Alınacak kararlar"dan silinir.
+- Kural dosyalarını (CLAUDE.md, AGENTS.md, `.claude/` içi) ve KARARLAR'ı Safa'ya sormadan değiştirme.
 
 ## İş dağıtımı
 
-- Tarama ve okuma: Explore subagent (salt okuma).
-- Mekanik yazma işleri: Sonnet subagent. Brief'e dokunacağı dosyaları tek tek yaz ve "AGENTS.md'ye uy" ekle.
-- Antigravity: `agy -p "<iş>" --model gemini-4-hydrogen-medium --mode accept-edits`
-  Her komuta ekle: "no subagents; çıktı dosyası oluşmadan bitirme; git kullanma; yalnızca şu dosyalara dokun: ...". Neon yalnızca çok nadir; Orchestrator asla. Kota için `/usage`.
+- Tarama ve okuma: `kasif` alt ajanı (Haiku, salt okuma).
+- Kod yazma: `kodcu` alt ajanı (Sonnet). Brief'e işi, dokunacağı dosyaları tek tek, okunacak belgeleri ve "bitti" ölçütünü yaz. Uçuş, kamera gibi oyun hissini belirleyen kodu kendin yaz.
+- Unity sahne ve prefab dosyaları, Blender, Meshy, DURUM ve KARARLAR yalnızca sende.
 - Her alt işten sonra `git status` ve diff'e bak; kapsam dışı değişikliği geri al, sonra commit at.
+- Düşünme seviyesi: alt ajanlarınki tanım dosyalarında; kendi seviyeni işin zorluğuna göre kullan.
 
 ## Araçlar
 
 - Unity CLI: her komutta `--project-path UnityProject`.
-- Blender: MCP ile canlı oturum; en kaliteli sonuç hedeflenir. `read_factory_settings` çağırmak ve canlı oturumu sıfırlamak yasak.
-- 3D model: Meshy (auto-rig yalnızca insansı ve dört ayaklı; kuş rig'i Blender'da).
-- Görsel: önce Antigravity; 429 alınırsa fal (aynı model). Tutarlı karakter sayfası gerekirse Safa'ya Gemini uygulaması için prompt ver.
+- Blender: MCP ile canlı oturum; en kaliteli sonuç hedeflenir. `read_factory_settings` çağırmak ve canlı oturumu sıfırlamak yasak. Bağlantı yoksa Safa'dan Blender'ı açıp eklentide Connect'e basmasını iste.
+- 3D model: `model-hatti` tarifi. Meshy auto-rig yalnızca insansı modellerde; kuş ve hayvan iskeleti Blender'da.
+- Görsel (konsept, referans, ikon, harita): `gorsel-istek` tarifi. Görseli Safa Antigravity uygulamasında (kota dolarsa Gemini uygulamasında) elle üretir. Antigravity'yi ve Gemini CLI'ı asla sen çalıştırma; Google'ın kuralları başka bir ajanın `agy` çalıştırmasını desteklemiyor ve Safa'nın hesabını riske atar.
+- Ses ve müzik: fal.
+- Harcama eşikleri KARARLAR "Çalışma düzeni"ndedir; eşik üstünde önce Safa'ya sor.
+- Seçim: Safa'nın seçeceği görsel ve önizlemeler seçim sayfasıyla sunulur (`gorsel-istek` tarifi).
 - Anahtar, token ve `.env` içeriğini dosyaya, commit'e veya sohbete yazma.
 
 ## Git

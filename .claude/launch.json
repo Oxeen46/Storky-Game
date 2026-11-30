@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "secim",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [".claude/skills/gorsel-istek/SecimSunucu.mjs"],
+      "port": 8765
+    }
+  ]
+}
