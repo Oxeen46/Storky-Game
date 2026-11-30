@@ -1,0 +1,1046 @@
+{
+  "aciklama": "Storky dünya planı. Birim metre. x doğu, z kuzey; (0,0) dünyanın ortası. Ada içindeki konumlar ada merkezine göre. Yükseklik deniz seviyesinden. Bölgeler: 'tohum' noktası ve 'agirlik' ile adayı paylaşan alanlar (ağırlık büyüdükçe alan büyür). 'yogunluk' ev/hektar; 0 ise ev yok.",
+  "dunya": {
+    "genislik": 10000,
+    "derinlik": 6000,
+    "sisBasla": 1000,
+    "parcaBoyu": 250
+  },
+  "evOlcusu": {
+    "Featherby Isle": [
+      6.5,
+      5.5
+    ],
+    "Villamar": [
+      11,
+      9
+    ]
+  },
+  "adalar": [
+    {
+      "ad": "Featherby Isle",
+      "tr": "Kuş Adası",
+      "tur": "ana",
+      "merkez": [
+        -2700,
+        0
+      ],
+      "yaricap": [
+        700,
+        600
+      ],
+      "tohum": 7,
+      "dalga": 0.09,
+      "sekil": [
+        {
+          "aci": -40,
+          "genislik": 15,
+          "miktar": -0.45,
+          "not": "liman koyu"
+        },
+        {
+          "aci": 8,
+          "genislik": 10,
+          "miktar": 0.16,
+          "not": "fener burnu"
+        },
+        {
+          "aci": 60,
+          "genislik": 30,
+          "miktar": -0.12,
+          "not": "sazlık girintisi"
+        },
+        {
+          "aci": 175,
+          "genislik": 50,
+          "miktar": 0.05,
+          "not": "uçurum kıyısı"
+        },
+        {
+          "aci": 245,
+          "genislik": 25,
+          "miktar": -0.1,
+          "not": "güney koy"
+        }
+      ],
+      "bolgeler": [
+        {
+          "ad": "Cliffside",
+          "tr": "Uçurum evleri",
+          "tip": "yerlesim",
+          "tohum": [
+            -470,
+            200
+          ],
+          "agirlik": 1.15,
+          "yogunluk": 3.5,
+          "aci": 20,
+          "yukseklik": 45
+        },
+        {
+          "ad": "Highland Meadow",
+          "tr": "Yayla çayırı (doğa)",
+          "tip": "doga",
+          "tohum": [
+            -560,
+            -170
+          ],
+          "agirlik": 0.95,
+          "yogunluk": 0,
+          "yukseklik": 40
+        },
+        {
+          "ad": "Pinewood",
+          "tr": "Çam ormanı (doğa)",
+          "tip": "doga",
+          "tohum": [
+            -430,
+            460
+          ],
+          "agirlik": 0.6,
+          "yogunluk": 0,
+          "yukseklik": 30
+        },
+        {
+          "ad": "The Grove",
+          "tr": "Koru mahallesi",
+          "tip": "yerlesim",
+          "tohum": [
+            -230,
+            350
+          ],
+          "agirlik": 1.05,
+          "yogunluk": 3,
+          "aci": -10,
+          "yukseklik": 22
+        },
+        {
+          "ad": "StorkWorks",
+          "tr": "Fabrika",
+          "tip": "simge",
+          "tohum": [
+            60,
+            360
+          ],
+          "agirlik": 0.95,
+          "yogunluk": 0,
+          "yukseklik": 12
+        },
+        {
+          "ad": "Cargo Yard",
+          "tr": "Kargo avlusu",
+          "tip": "simge",
+          "tohum": [
+            250,
+            230
+          ],
+          "agirlik": 0.6,
+          "yogunluk": 0,
+          "yukseklik": 10
+        },
+        {
+          "ad": "Reedmarsh",
+          "tr": "Sazlık",
+          "tip": "sazlik",
+          "tohum": [
+            440,
+            420
+          ],
+          "agirlik": 0.8,
+          "yogunluk": 1.5,
+          "aci": 30,
+          "yukseklik": 1
+        },
+        {
+          "ad": "Old Featherby",
+          "tr": "Kasaba merkezi",
+          "tip": "yerlesim",
+          "tohum": [
+            -140,
+            90
+          ],
+          "agirlik": 1.05,
+          "yogunluk": 5,
+          "aci": 0,
+          "yukseklik": 10
+        },
+        {
+          "ad": "Plume Square",
+          "tr": "Kuş Meydanı · Meclis",
+          "tip": "meydan",
+          "tohum": [
+            -110,
+            -60
+          ],
+          "agirlik": 0.32,
+          "yogunluk": 0,
+          "yukseklik": 10
+        },
+        {
+          "ad": "Launch Tower",
+          "tr": "Kalkış kulesi",
+          "tip": "simge",
+          "tohum": [
+            190,
+            30
+          ],
+          "agirlik": 0.45,
+          "yogunluk": 0,
+          "yukseklik": 25
+        },
+        {
+          "ad": "Eastridge",
+          "tr": "Doğu sırtı mahallesi",
+          "tip": "yerlesim",
+          "tohum": [
+            470,
+            -40
+          ],
+          "agirlik": 0.9,
+          "yogunluk": 3.5,
+          "aci": 15,
+          "yukseklik": 18
+        },
+        {
+          "ad": "The Lighthouse",
+          "tr": "Deniz feneri",
+          "tip": "simge",
+          "tohum": [
+            770,
+            70
+          ],
+          "agirlik": 0.28,
+          "yogunluk": 0,
+          "yukseklik": 18
+        },
+        {
+          "ad": "South Gardens",
+          "tr": "Güney bahçeleri",
+          "tip": "yerlesim",
+          "tohum": [
+            -280,
+            -360
+          ],
+          "agirlik": 1.15,
+          "yogunluk": 3,
+          "aci": -15,
+          "yukseklik": 6
+        },
+        {
+          "ad": "Riverside",
+          "tr": "Nehir kıyısı mahallesi",
+          "tip": "yerlesim",
+          "tohum": [
+            80,
+            -230
+          ],
+          "agirlik": 0.85,
+          "yogunluk": 4,
+          "aci": -10,
+          "yukseklik": 5
+        },
+        {
+          "ad": "Featherby Harbor",
+          "tr": "Liman",
+          "tip": "liman",
+          "tohum": [
+            380,
+            -340
+          ],
+          "agirlik": 0.7,
+          "yogunluk": 4,
+          "aci": 40,
+          "yukseklik": 2
+        }
+      ],
+      "yollar": [
+        {
+          "ad": "Ana cadde",
+          "noktalar": [
+            [
+              350,
+              -330
+            ],
+            [
+              200,
+              -230
+            ],
+            [
+              20,
+              -120
+            ],
+            [
+              -110,
+              -60
+            ],
+            [
+              -150,
+              100
+            ],
+            [
+              -200,
+              260
+            ],
+            [
+              -260,
+              420
+            ]
+          ]
+        },
+        {
+          "ad": "Fabrika yolu",
+          "noktalar": [
+            [
+              -110,
+              -60
+            ],
+            [
+              60,
+              40
+            ],
+            [
+              130,
+              200
+            ],
+            [
+              100,
+              330
+            ]
+          ]
+        },
+        {
+          "ad": "Yayla yolu",
+          "noktalar": [
+            [
+              -150,
+              100
+            ],
+            [
+              -330,
+              140
+            ],
+            [
+              -500,
+              180
+            ],
+            [
+              -620,
+              230
+            ]
+          ]
+        },
+        {
+          "ad": "Fener yolu",
+          "noktalar": [
+            [
+              60,
+              40
+            ],
+            [
+              300,
+              0
+            ],
+            [
+              500,
+              -30
+            ],
+            [
+              760,
+              70
+            ]
+          ]
+        },
+        {
+          "ad": "Bahçe yolu",
+          "noktalar": [
+            [
+              -110,
+              -60
+            ],
+            [
+              -220,
+              -200
+            ],
+            [
+              -300,
+              -360
+            ],
+            [
+              -330,
+              -470
+            ]
+          ]
+        }
+      ],
+      "tepeler": [
+        {
+          "konum": [
+            -610,
+            130
+          ],
+          "yukseklik": 55,
+          "yaricap": 330,
+          "not": "batı yaylası; batıda uçurum"
+        },
+        {
+          "konum": [
+            180,
+            20
+          ],
+          "yukseklik": 25,
+          "yaricap": 120,
+          "not": "kule tepesi"
+        },
+        {
+          "konum": [
+            500,
+            -80
+          ],
+          "yukseklik": 18,
+          "yaricap": 150,
+          "not": "fener sırtı"
+        }
+      ],
+      "nehir": [
+        [
+          -470,
+          -120
+        ],
+        [
+          -300,
+          -200
+        ],
+        [
+          -60,
+          -230
+        ],
+        [
+          160,
+          -250
+        ],
+        [
+          330,
+          -320
+        ]
+      ],
+      "termik": {
+        "konum": [
+          240,
+          40
+        ],
+        "yukseklik": 90,
+        "cap": 20
+      },
+      "kumsal": [
+        {
+          "aci": 245,
+          "genislik": 35
+        },
+        {
+          "aci": -75,
+          "genislik": 25
+        }
+      ],
+      "ucurum": [
+        {
+          "aci": 175,
+          "genislik": 70
+        }
+      ]
+    },
+    {
+      "ad": "Villamar",
+      "tr": "İnsan Adası",
+      "tur": "ana",
+      "merkez": [
+        2660,
+        0
+      ],
+      "yaricap": [
+        750,
+        600
+      ],
+      "tohum": 23,
+      "dalga": 0.09,
+      "sekil": [
+        {
+          "aci": 185,
+          "genislik": 15,
+          "miktar": -0.42,
+          "not": "liman koyu"
+        },
+        {
+          "aci": 150,
+          "genislik": 14,
+          "miktar": 0.1,
+          "not": "kuzey mendirek burnu"
+        },
+        {
+          "aci": 40,
+          "genislik": 30,
+          "miktar": 0.08,
+          "not": "kule tepesi omzu"
+        },
+        {
+          "aci": 285,
+          "genislik": 35,
+          "miktar": -0.1,
+          "not": "güney kumsal koyu"
+        }
+      ],
+      "bolgeler": [
+        {
+          "ad": "Villamar Harbor",
+          "tr": "Liman",
+          "tip": "liman",
+          "tohum": [
+            -560,
+            -90
+          ],
+          "agirlik": 0.8,
+          "yogunluk": 5,
+          "aci": 0,
+          "yukseklik": 2
+        },
+        {
+          "ad": "Old Town",
+          "tr": "Eski merkez",
+          "tip": "yerlesim",
+          "tohum": [
+            -400,
+            80
+          ],
+          "agirlik": 0.8,
+          "yogunluk": 9,
+          "aci": 10,
+          "yukseklik": 12
+        },
+        {
+          "ad": "Fountain Square",
+          "tr": "Çeşmeli meydan",
+          "tip": "meydan",
+          "tohum": [
+            -60,
+            0
+          ],
+          "agirlik": 0.32,
+          "yogunluk": 0,
+          "yukseklik": 16
+        },
+        {
+          "ad": "North Villas",
+          "tr": "Kuzey banliyösü",
+          "tip": "yerlesim",
+          "tohum": [
+            -170,
+            330
+          ],
+          "agirlik": 1.1,
+          "yogunluk": 2,
+          "aci": -5,
+          "yukseklik": 20
+        },
+        {
+          "ad": "Central Villas",
+          "tr": "Orta banliyö",
+          "tip": "yerlesim",
+          "tohum": [
+            150,
+            -70
+          ],
+          "agirlik": 0.95,
+          "yogunluk": 2.2,
+          "aci": 0,
+          "yukseklik": 20
+        },
+        {
+          "ad": "South Villas",
+          "tr": "Güney banliyösü",
+          "tip": "yerlesim",
+          "tohum": [
+            -200,
+            -340
+          ],
+          "agirlik": 1.1,
+          "yogunluk": 2,
+          "aci": 5,
+          "yukseklik": 8
+        },
+        {
+          "ad": "East Villas",
+          "tr": "Doğu banliyösü",
+          "tip": "yerlesim",
+          "tohum": [
+            600,
+            60
+          ],
+          "agirlik": 0.9,
+          "yogunluk": 1.8,
+          "aci": -20,
+          "yukseklik": 25
+        },
+        {
+          "ad": "Bell Tower Hill",
+          "tr": "Çan kulesi tepesi",
+          "tip": "simge",
+          "tohum": [
+            330,
+            290
+          ],
+          "agirlik": 0.75,
+          "yogunluk": 1,
+          "aci": 0,
+          "yukseklik": 65
+        },
+        {
+          "ad": "Olive Groves",
+          "tr": "Zeytinlikler",
+          "tip": "zeytinlik",
+          "tohum": [
+            430,
+            -330
+          ],
+          "agirlik": 1.05,
+          "yogunluk": 0.8,
+          "aci": 30,
+          "yukseklik": 25
+        },
+        {
+          "ad": "South Beach",
+          "tr": "Güney kumsalı",
+          "tip": "doga",
+          "tohum": [
+            90,
+            -560
+          ],
+          "agirlik": 0.65,
+          "yogunluk": 0,
+          "yukseklik": 2
+        },
+        {
+          "ad": "Pine Ridge",
+          "tr": "Çamlık sırt (doğa)",
+          "tip": "doga",
+          "tohum": [
+            580,
+            400
+          ],
+          "agirlik": 0.6,
+          "yogunluk": 0,
+          "yukseklik": 45
+        }
+      ],
+      "yollar": [
+        {
+          "ad": "Market Street",
+          "noktalar": [
+            [
+              -560,
+              -40
+            ],
+            [
+              -420,
+              0
+            ],
+            [
+              -260,
+              10
+            ],
+            [
+              -60,
+              0
+            ]
+          ]
+        },
+        {
+          "ad": "Kuzey caddesi",
+          "noktalar": [
+            [
+              -60,
+              0
+            ],
+            [
+              -80,
+              180
+            ],
+            [
+              -140,
+              380
+            ],
+            [
+              -180,
+              520
+            ]
+          ]
+        },
+        {
+          "ad": "Güney caddesi",
+          "noktalar": [
+            [
+              -60,
+              0
+            ],
+            [
+              -120,
+              -200
+            ],
+            [
+              -200,
+              -380
+            ],
+            [
+              -240,
+              -520
+            ]
+          ]
+        },
+        {
+          "ad": "Doğu caddesi",
+          "noktalar": [
+            [
+              -60,
+              0
+            ],
+            [
+              200,
+              -30
+            ],
+            [
+              420,
+              20
+            ],
+            [
+              650,
+              60
+            ]
+          ]
+        },
+        {
+          "ad": "Kule yolu",
+          "noktalar": [
+            [
+              200,
+              -30
+            ],
+            [
+              260,
+              120
+            ],
+            [
+              330,
+              260
+            ]
+          ]
+        },
+        {
+          "ad": "Zeytin yolu",
+          "noktalar": [
+            [
+              200,
+              -30
+            ],
+            [
+              320,
+              -200
+            ],
+            [
+              450,
+              -360
+            ]
+          ]
+        }
+      ],
+      "tepeler": [
+        {
+          "konum": [
+            330,
+            260
+          ],
+          "yukseklik": 65,
+          "yaricap": 300,
+          "not": "Bell Tower Hill"
+        },
+        {
+          "konum": [
+            430,
+            -320
+          ],
+          "yukseklik": 28,
+          "yaricap": 220,
+          "not": "zeytin yamaçları"
+        }
+      ],
+      "nehir": [
+        [
+          160,
+          120
+        ],
+        [
+          100,
+          -80
+        ],
+        [
+          80,
+          -300
+        ],
+        [
+          60,
+          -560
+        ]
+      ],
+      "termik": {
+        "konum": [
+          240,
+          330
+        ],
+        "yukseklik": 90,
+        "cap": 20
+      },
+      "kumsal": [
+        {
+          "aci": 285,
+          "genislik": 40
+        }
+      ],
+      "ucurum": [
+        {
+          "aci": 50,
+          "genislik": 40
+        }
+      ]
+    },
+    {
+      "ad": "Stone 1",
+      "tr": "Adacık 1",
+      "tur": "adacik",
+      "merkez": [
+        -1300,
+        150
+      ],
+      "yaricap": [
+        45,
+        35
+      ],
+      "tohum": 101,
+      "dalga": 0.12,
+      "yukseklik": 9
+    },
+    {
+      "ad": "Stone 2",
+      "tr": "Adacık 2",
+      "tur": "adacik",
+      "merkez": [
+        -650,
+        -110
+      ],
+      "yaricap": [
+        50,
+        38
+      ],
+      "tohum": 102,
+      "dalga": 0.12,
+      "yukseklik": 12
+    },
+    {
+      "ad": "Stone 3",
+      "tr": "Adacık 3",
+      "tur": "adacik",
+      "merkez": [
+        0,
+        180
+      ],
+      "yaricap": [
+        60,
+        45
+      ],
+      "tohum": 103,
+      "dalga": 0.12,
+      "yukseklik": 14
+    },
+    {
+      "ad": "Stone 4",
+      "tr": "Adacık 4",
+      "tur": "adacik",
+      "merkez": [
+        650,
+        -140
+      ],
+      "yaricap": [
+        50,
+        38
+      ],
+      "tohum": 104,
+      "dalga": 0.12,
+      "yukseklik": 10
+    },
+    {
+      "ad": "Stone 5",
+      "tr": "Adacık 5",
+      "tur": "adacik",
+      "merkez": [
+        1340,
+        120
+      ],
+      "yaricap": [
+        45,
+        35
+      ],
+      "tohum": 105,
+      "dalga": 0.12,
+      "yukseklik": 8
+    },
+    {
+      "ad": "Rookstone Fort",
+      "tr": "Kale harabesi",
+      "tur": "kesif",
+      "merkez": [
+        -1750,
+        1020
+      ],
+      "yaricap": [
+        95,
+        80
+      ],
+      "tohum": 201,
+      "dalga": 0.1,
+      "yukseklik": 22,
+      "simge": "Yıkık kule"
+    },
+    {
+      "ad": "Twisty Canyon",
+      "tr": "Kanyon",
+      "tur": "kesif",
+      "merkez": [
+        -3130,
+        -1190
+      ],
+      "yaricap": [
+        150,
+        120
+      ],
+      "tohum": 202,
+      "dalga": 0.1,
+      "yukseklik": 45,
+      "simge": "Kemer kaya"
+    },
+    {
+      "ad": "Sunny Lagoon",
+      "tr": "Lagün",
+      "tur": "kesif",
+      "merkez": [
+        620,
+        -800
+      ],
+      "yaricap": [
+        130,
+        100
+      ],
+      "tohum": 203,
+      "dalga": 0.08,
+      "yukseklik": 6,
+      "simge": "Tek palmiye ve iskele"
+    },
+    {
+      "ad": "Windmill Knoll",
+      "tr": "Değirmen tepesi",
+      "tur": "kesif",
+      "merkez": [
+        2350,
+        1180
+      ],
+      "yaricap": [
+        120,
+        100
+      ],
+      "tohum": 204,
+      "dalga": 0.08,
+      "yukseklik": 30,
+      "simge": "Büyük değirmen"
+    }
+  ],
+  "kayaliklar": [
+    {
+      "tur": "buyuk",
+      "konum": [
+        -950,
+        800
+      ],
+      "yaricap": 25,
+      "yukseklik": 18,
+      "termik": 40
+    },
+    {
+      "tur": "buyuk",
+      "konum": [
+        1640,
+        -650
+      ],
+      "yaricap": 25,
+      "yukseklik": 18,
+      "termik": 40
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        -350,
+        900
+      ],
+      "yaricap": 10,
+      "yukseklik": 6
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        -1980,
+        680
+      ],
+      "yaricap": 8,
+      "yukseklik": 5
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        -2350,
+        -800
+      ],
+      "yaricap": 9,
+      "yukseklik": 5
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        100,
+        -480
+      ],
+      "yaricap": 10,
+      "yukseklik": 6
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        1950,
+        720
+      ],
+      "yaricap": 8,
+      "yukseklik": 5
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        -3600,
+        400
+      ],
+      "yaricap": 9,
+      "yukseklik": 7
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        3550,
+        -450
+      ],
+      "yaricap": 9,
+      "yukseklik": 6
+    }
+  ]
+}

@@ -1,0 +1,647 @@
+# Storky çıplak arazi üretici (Blender 5.x içinde çalışır).
+# Girdi: DunyaPlani.json ve DunyaPlani_Kiyi.json (PlanCiz.mjs üretir).
+# Çıktı: "Arazi" koleksiyonunda düz gölgeli, Palet_Dunya'ya UV'lenmiş arazi mesh'leri ve _Carpisma mesh'leri.
+# Eksen: plan x (doğu) -> Blender X, plan z (kuzey) -> Blender Y, yükseklik -> Blender Z.
+# Çalıştırma (Blender Python): exec(open(r"<repo>/Kaynak/Dunya/AraziUret.py", encoding="utf-8").read())
+
+import bpy
+import json
+import math
+import os
+import numpy as np
+
+# ---------- Ayarlar ----------
+
+KOK = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else r"C:\Users\SafaMaras\Documents\GitHub\Storky-Game\Kaynak\Dunya"
+PALET = os.path.join(KOK, "..", "..", "UnityProject", "Assets", "_Game", "Textures", "Palet_Dunya.png")
+PARCA = 250.0          # ana ada parça boyu (m)
+ADIM_ANA = 5.0         # ana ada üçgen ağı aralığı (m)
+SIG_SINIR = -14.0      # bu derinliğin altında kalan üçgen atılır
+CARPISMA_SINIR = -1.5  # çarpışmaya bu yüksekliğin üstüne çıkan üçgenler girer
+OYNATMA = 1.2          # köşe noktalarının yatay rastgele kayması (faset görünümü)
+
+plan = json.load(open(os.path.join(KOK, "DunyaPlani.json"), encoding="utf-8"))
+kiyiVeri = json.load(open(os.path.join(KOK, "DunyaPlani_Kiyi.json"), encoding="utf-8"))
+karaKiyi = {k["ad"]: np.array(k["kiyi"], dtype=np.float64) for k in kiyiVeri["karalar"]}
+bolgeHaritasi = {b["ada"]: b for b in kiyiVeri["bolgeHaritalari"]}
+
+# ---------- Matematik yardımcıları ----------
+
+def yumusak(e0, e1, x):
+    t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+def karistir(ix, iz, tohum):
+    a = np.asarray(ix, dtype=np.int64).astype(np.uint64)
+    b = np.asarray(iz, dtype=np.int64).astype(np.uint64)
+    with np.errstate(over="ignore"):
+        h = a * np.uint64(0x9E3779B97F4A7C15) ^ b * np.uint64(0xC2B2AE3D27D4EB4F) ^ np.uint64((tohum * 0x165667B1 + 7) & 0xFFFFFFFF)
+        h ^= h >> np.uint64(29)
+        h *= np.uint64(0xBF58476D1CE4E5B9)
+        h ^= h >> np.uint64(32)
+    return (h >> np.uint64(40)).astype(np.float64) / float(1 << 24)
+
+def degerGurultu(x, z, hucre, tohum):
+    gx, gz = x / hucre, z / hucre
+    ix, iz = np.floor(gx), np.floor(gz)
+    fx, fz = gx - ix, gz - iz
+    u, v = fx * fx * (3 - 2 * fx), fz * fz * (3 - 2 * fz)
+    a, b = karistir(ix, iz, tohum), karistir(ix + 1, iz, tohum)
+    c, d = karistir(ix, iz + 1, tohum), karistir(ix + 1, iz + 1, tohum)
+    return ((a + (b - a) * u) * (1 - v) + (c + (d - c) * u) * v) * 2.0 - 1.0
+
+def fbm(x, z, hucre, tohum, kat=3):
+    t, g, top = 0.0, 1.0, 0.0
+    for k in range(kat):
+        t = t + degerGurultu(x, z, hucre / (2 ** k), tohum + 17 * k) * g
+        top += g
+        g *= 0.5
+    return t / top
+
+def isaretliMesafe(px, pz, poly):
+    """Kıyıya işaretli mesafe: kara içi +, deniz -."""
+    d2 = np.full(px.shape, np.inf)
+    ic = np.zeros(px.shape, dtype=bool)
+    n = len(poly)
+    for i in range(n):
+        ax, az = poly[i]
+        bx, bz = poly[(i + 1) % n]
+        dx, dz = bx - ax, bz - az
+        t = np.clip(((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz), 0.0, 1.0)
+        qx, qz = ax + t * dx - px, az + t * dz - pz
+        d2 = np.minimum(d2, qx * qx + qz * qz)
+        kes = ((az > pz) != (bz > pz))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            xk = (bx - ax) * (pz - az) / (bz - az) + ax
+        ic ^= kes & (px < xk)
+    d = np.sqrt(d2)
+    return np.where(ic, d, -d)
+
+def cizgiMesafe(px, pz, cizgi):
+    d = np.full(px.shape, np.inf)
+    for i in range(len(cizgi) - 1):
+        ax, az = cizgi[i]
+        bx, bz = cizgi[i + 1]
+        dx, dz = bx - ax, bz - az
+        t = np.clip(((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz), 0.0, 1.0)
+        d = np.minimum(d, np.hypot(ax + t * dx - px, az + t * dz - pz))
+    return d
+
+def aciPenceresi(px, pz, merkez, yaylar):
+    """Kıyı yayları (kumsal, uçurum) için 0..1 ağırlık."""
+    if not yaylar:
+        return np.zeros(px.shape)
+    aci = np.degrees(np.arctan2(pz - merkez[1], px - merkez[0]))
+    w = np.zeros(px.shape)
+    for y in yaylar:
+        fark = np.abs((aci - y["aci"] + 540.0) % 360.0 - 180.0)
+        w = np.maximum(w, 1.0 - yumusak(y["genislik"] * 0.35, y["genislik"] * 0.5, fark))
+    return w
+
+def bulanik(a, r):
+    """Ayrılabilir kutu bulanıklığı (yarıçap r hücre)."""
+    def tek(b, eksen):
+        b = np.moveaxis(b, eksen, 0)
+        p = np.concatenate([np.repeat(b[:1], r, 0), b, np.repeat(b[-1:], r, 0)], 0)
+        c = np.cumsum(np.concatenate([np.zeros((1,) + b.shape[1:]), p], 0), 0)
+        out = (c[2 * r + 1:] - c[:-2 * r - 1]) / (2 * r + 1)
+        return np.moveaxis(out, 0, eksen)
+    return tek(tek(a, 0), 1)
+
+# ---------- Bölge alanları (ana adalar) ----------
+
+GURULTU_GENLIK = {"doga": 3.0, "sazlik": 0.35, "zeytinlik": 2.0, "yerlesim": 1.1, "liman": 0.3, "meydan": 0.15, "simge": 0.3}
+
+class BolgeAlani:
+    def __init__(self, ada):
+        h = bolgeHaritasi[ada["ad"]]
+        self.x0, self.z0, self.n, self.nx, self.nz = h["x0"], h["z0"], h["hucre"], h["nx"], h["nz"]
+        iz = np.array(h["izgara"], dtype=np.int32).reshape(self.nz, self.nx)
+        self.izgara = iz
+        tipler = [b["tip"] for b in h["bolgeler"]]
+        self.tipler = tipler
+        genlik = np.ones(iz.shape)
+        liman = np.zeros(iz.shape)
+        sazlik = np.zeros(iz.shape)
+        for bi, t in enumerate(tipler):
+            genlik[iz == bi] = GURULTU_GENLIK.get(t, 1.0)
+            if t == "liman": liman[iz == bi] = 1.0
+            if t == "sazlik": sazlik[iz == bi] = 1.0
+        self.genlik = bulanik(genlik, 5)
+        self.liman = bulanik(liman, 4)
+        self.sazlik = bulanik(sazlik, 4)
+
+    def ornekle(self, alan, px, pz):
+        fx = np.clip((px - self.x0) / self.n - 0.5, 0, self.nx - 1.001)
+        fz = np.clip((pz - self.z0) / self.n - 0.5, 0, self.nz - 1.001)
+        i, j = np.floor(fx).astype(int), np.floor(fz).astype(int)
+        u, v = fx - i, fz - j
+        a = alan[j, i] * (1 - u) + alan[j, i + 1] * u
+        b = alan[j + 1, i] * (1 - u) + alan[j + 1, i + 1] * u
+        return a * (1 - v) + b * v
+
+    def tip(self, px, pz):
+        i = np.clip(((px - self.x0) // self.n).astype(int), 0, self.nx - 1)
+        j = np.clip(((pz - self.z0) // self.n).astype(int), 0, self.nz - 1)
+        r = self.izgara[j, i]
+        out = np.full(px.shape, "", dtype=object)
+        for bi, t in enumerate(self.tipler):
+            out[r == bi] = t
+        return out
+
+# ---------- Tepeler ----------
+
+def tepeYuksekligi(px, pz, merkez, tepeler):
+    h = np.zeros(px.shape)
+    for ti, t in enumerate(tepeler):
+        # alan bükme: tepe kenarı daire değil, doğal kıvrımlı hat
+        bukme = t["yaricap"] * 0.22
+        wx = px + bukme * fbm(px, pz, t["yaricap"] * 0.6, 500 + ti)
+        wz = pz + bukme * fbm(px, pz, t["yaricap"] * 0.6, 600 + ti)
+        d = np.hypot(wx - (merkez[0] + t["konum"][0]), wz - (merkez[1] + t["konum"][1]))
+        r, H = t["yaricap"], t["yukseklik"]
+        if t.get("bicim", "kubbe") == "yayla":
+            h += H * (1.0 - yumusak(0.55 * r, r, d))
+        else:
+            h += H * 0.5 * (1.0 + np.cos(np.pi * np.minimum(d / r, 1.0)))
+    return h
+
+# ---------- Kara profilleri ----------
+# Her kara parçasının yükseklik ve renk davranışı.
+
+ANA_TEPE_EKI = {
+    "Featherby Isle": [{"konum": [-50, 40], "yukseklik": 9, "yaricap": 650, "bicim": "kubbe"}],
+    "Villamar": [{"konum": [0, 0], "yukseklik": 16, "yaricap": 700, "bicim": "kubbe"}],
+}
+ANA_TEPE_BICIM = {"batı yaylası; batıda uçurum": "yayla"}
+ANA_TEPE_YUKSEKLIK = {"Bell Tower Hill": 50}
+
+def anaProfil(ada):
+    tepeler = []
+    for t in ada["tepeler"]:
+        t2 = dict(t)
+        t2["bicim"] = ANA_TEPE_BICIM.get(t.get("not", ""), "kubbe")
+        if t.get("not") in ANA_TEPE_YUKSEKLIK: t2["yukseklik"] = ANA_TEPE_YUKSEKLIK[t["not"]]
+        tepeler.append(t2)
+    tepeler += ANA_TEPE_EKI.get(ada["ad"], [])
+    pr = {
+        "tur": "ana", "tepeler": tepeler, "kumsal": ada.get("kumsal", []), "ucurum": ada.get("ucurum", []),
+        "nehir": [[ada["merkez"][0] + p[0], ada["merkez"][1] + p[1]] for p in ada["nehir"]],
+        "bolge": BolgeAlani(ada), "rafGenislik": 150.0, "tepeKiyi": 70.0, "ucurumKiyi": 6.0,
+        "kuru": ada["ad"] == "Villamar", "nehirProfil": None,
+    }
+    pr["nehirProfil"] = nehirProfili(ada, pr)
+    return pr
+
+def nehirOrnekle(cizgi, aralik=4.0):
+    cizgi = np.array(cizgi, dtype=np.float64)
+    noktalar = [cizgi[0]]
+    for i in range(len(cizgi) - 1):
+        a, b = cizgi[i], cizgi[i + 1]
+        n = max(1, int(np.hypot(*(b - a)) / aralik))
+        for k in range(1, n + 1):
+            noktalar.append(a + (b - a) * k / n)
+    return np.array(noktalar)
+
+def nehirProfili(ada, pr):
+    """Nehir boyunca su seviyesi: oyulmamış arazinin 1,5 m altı, akış yönünde hiç yükselmez, en az 0,2 m."""
+    p = nehirOrnekle(pr["nehir"])
+    h0, _, _, _ = yukseklik(p[:, 0], p[:, 1], karaKiyi[ada["ad"]], ada["merkez"], pr, 0)
+    su = h0 - 1.5
+    for i in range(1, len(su)):
+        su[i] = min(su[i], su[i - 1])
+    return p, np.maximum(su, 0.2)
+
+def kucukProfil(ada):
+    R = max(ada["yaricap"])
+    ad, H = ada["ad"], ada["yukseklik"]
+    p = {"tur": ada["tur"], "kumsal": [], "ucurum": [], "nehir": None, "bolge": None, "kuru": False,
+         "rafGenislik": 60.0, "sigSinir": -10.0, "tepeKiyi": 10.0, "ucurumKiyi": 6.0, "kanyon": False, "lagun": False, "kizil": False, "cicek": False}
+    if ad == "Twisty Canyon":
+        p.update(tepeler=[{"konum": [0, 0], "yukseklik": H, "yaricap": R * 1.25, "bicim": "yayla"}], tepeKiyi=7.0, kanyon=True, kizil=True)
+    elif ad == "Sunny Lagoon":
+        p.update(tepeler=[{"konum": [0, 0], "yukseklik": H, "yaricap": R * 0.95, "bicim": "kubbe"}], tepeKiyi=40.0, lagun=True, tumKumsal=True)
+    elif ad == "Windmill Knoll":
+        p.update(tepeler=[{"konum": [10, 5], "yukseklik": H, "yaricap": R * 1.05, "bicim": "kubbe"}], tepeKiyi=35.0, cicek=True)
+    elif ad == "Rookstone Fort":
+        p.update(tepeler=[{"konum": [0, 0], "yukseklik": H, "yaricap": R * 1.2, "bicim": "yayla"}], tepeKiyi=8.0)
+    else:  # adacık
+        p.update(tepeler=[{"konum": [0, 0], "yukseklik": H, "yaricap": R * 1.1, "bicim": "yayla"}], tepeKiyi=7.0, rafGenislik=40.0, sigSinir=-8.0)
+    return p
+
+def kayaProfil(k):
+    return {"tur": "kaya", "kumsal": [], "ucurum": [], "nehir": None, "bolge": None, "kuru": False,
+            "tepeler": [{"konum": [0, 0], "yukseklik": k["yukseklik"], "yaricap": k["yaricap"] * 1.15, "bicim": "kubbe"}],
+            "rafGenislik": 14.0, "sigSinir": -4.0, "tepeKiyi": 3.0, "ucurumKiyi": 3.0}
+
+# ---------- Yükseklik ----------
+
+def yukseklik(px, pz, poly, merkez, pr, tohum):
+    s = isaretliMesafe(px, pz, poly)
+    ucurum = aciPenceresi(px, pz, merkez, pr["ucurum"])
+    kumsal = np.ones(px.shape) if pr.get("tumKumsal") else aciPenceresi(px, pz, merkez, pr["kumsal"])
+
+    # deniz tarafı: kıyıdan açığa doğru yavaşça derinleşen sığlık
+    raf = pr["rafGenislik"] * (1 - kumsal) * (1 - ucurum) + pr["rafGenislik"] * 1.5 * kumsal + 45.0 * ucurum
+    deniz = -0.6 - 15.0 * yumusak(0.0, raf, -s) - 2.5 * ucurum * yumusak(0.0, 6.0, -s)
+
+    # kara tarafı
+    yukselis = (1.0 + 2.5 * yumusak(0.0, 110.0, s)) * (1 - kumsal) + (0.5 + 1.5 * yumusak(0.0, 90.0, s)) * kumsal
+    tepeK = pr["tepeKiyi"] * (1 - ucurum) + pr["ucurumKiyi"] * ucurum
+    tepe = tepeYuksekligi(px, pz, merkez, pr["tepeler"]) * yumusak(0.0, tepeK, s)
+    kara = yukselis + tepe
+
+    genlik = np.full(px.shape, 4.0 if pr.get("kizil") else 1.6)
+    if pr["bolge"] is not None:
+        b = pr["bolge"]
+        genlik = b.ornekle(b.genlik, px, pz)
+        liman = b.ornekle(b.liman, px, pz)
+        sazlik = b.ornekle(b.sazlik, px, pz)
+        kara = kara + (1.6 - kara) * 0.85 * liman
+        kara = kara + (0.7 - kara) * 0.8 * sazlik
+    gurultu = (fbm(px, pz, 90.0, tohum) + 0.35 * fbm(px, pz, 22.0, tohum + 5)) * genlik * yumusak(0.0, 45.0, s)
+    if pr["tur"] == "kaya":
+        gurultu = fbm(px, pz, 7.0, tohum) * 1.5 * yumusak(0.0, 4.0, s)
+    kara = kara + gurultu
+
+    # nehir yatağı: akış yönünde hiç yükselmeyen su seviyesinin 1,2 m altına oyulur
+    if pr.get("nehirProfil") is not None:
+        np_, su = pr["nehirProfil"]
+        dx = px[:, None] - np_[None, :, 0]
+        dz = pz[:, None] - np_[None, :, 1]
+        d2 = dx * dx + dz * dz
+        en = np.argmin(d2, axis=1)
+        dr = np.sqrt(d2[np.arange(len(px)), en])
+        yatak = su[en] - 1.2
+        w = 1.0 - yumusak(6.0, 16.0, dr)
+        kara = kara * (1 - w) + np.minimum(kara, yatak) * w
+
+    # kanyon: adayı kıvrılarak geçen dar yarık
+    if pr.get("kanyon"):
+        lx, lz = px - merkez[0], pz - merkez[1]
+        kz = 38.0 * np.sin(lx / 42.0) + 12.0 * np.sin(lx / 17.0)
+        dk = np.abs(lz - kz)
+        kara = np.minimum(kara, 3.0 + (kara - 3.0) * yumusak(9.0, 24.0, dk))
+
+    # lagün: içte deniz suyuyla dolan çukur, güneye açılan ağız
+    if pr.get("lagun"):
+        lx, lz = px - merkez[0], pz - merkez[1]
+        dn = np.hypot(lx / 1.15, lz)
+        ic = 1.0 - yumusak(40.0, 62.0, dn)
+        agiz = (1.0 - yumusak(8.0, 16.0, np.abs(lx - 10.0))) * (lz < 0)
+        cukur = np.maximum(ic, agiz)
+        kara = kara * (1 - cukur) + (-2.5) * cukur
+
+    h = np.where(s > 0, kara, deniz)
+    return h, s, kumsal, ucurum
+
+# ---------- Renk (palet hücresi) ----------
+
+def hucreUV(satir, sutun):
+    return (sutun * 16 + 8) / 256.0, 1.0 - (satir * 16 + 8) / 256.0
+
+def sec(secenekler, r):
+    """secenekler: [(satir, sutun, agirlik)], r: 0..1 dizi -> (satir, sutun)."""
+    w = np.array([s[2] for s in secenekler], dtype=np.float64)
+    sinir = np.cumsum(w) / w.sum()
+    idx = np.searchsorted(sinir, r, side="right").clip(0, len(secenekler) - 1)
+    satir = np.array([s[0] for s in secenekler])[idx]
+    sutun = np.array([s[1] for s in secenekler])[idx]
+    return satir, sutun
+
+def renkle(pr, hc, egim, sc, kumsal, tip, drn, cx, cz, tohum):
+    n = hc.shape[0]
+    # ton seçimi: büyük lekeler (35 m gürültü) + az miktar üçgen başı serpinti
+    tek = karistir(np.round(cx * 3).astype(np.int64), np.round(cz * 3).astype(np.int64), tohum + 99)
+    leke = fbm(cx, cz, 35.0, tohum + 41, 2)
+    r = np.clip(0.5 + 0.75 * leke + 0.3 * (tek - 0.5), 0.0, 0.999)
+    r2 = karistir(np.round(cx * 2).astype(np.int64), np.round(cz * 5).astype(np.int64), tohum + 7)
+    cicekLeke = fbm(cx, cz, 18.0, tohum + 77, 2)
+    satir = np.zeros(n, dtype=int)
+    sutun = np.zeros(n, dtype=int)
+
+    def ata(maske, secenekler):
+        s1, s2 = sec(secenekler, r)
+        satir[maske] = s1[maske]
+        sutun[maske] = s2[maske]
+
+    cimen = [(0, 2, 3), (0, 3, 4), (0, 4, 2)]
+    if pr["kuru"]:
+        cimen = [(0, 3, 4), (0, 4, 4), (0, 5, 2)]
+    if pr.get("cicek"):
+        cimen = [(0, 3, 3), (0, 4, 4), (0, 5, 2)]
+    ata(np.ones(n, dtype=bool), cimen)
+
+    if tip is not None:
+        ata(tip == "doga", [(0, 1, 1), (0, 2, 3), (0, 3, 3), (0, 4, 1)])
+        ata(tip == "sazlik", [(0, 1, 3), (0, 2, 2), (2, 3, 1)])
+        ata(tip == "zeytinlik", [(4, 3, 2), (4, 4, 3), (0, 4, 2)])
+
+    # çiçek noktaları (yalnızca çimende, seyrek)
+    cimenMi = satir == 0
+    cicekOran = 0.05 if pr.get("cicek") else 0.03
+    cicek = cimenMi & (r2 < cicekOran) & (egim < 20) & (cicekLeke > 0.35)
+    s1, s2 = sec([(12, 0, 3), (12, 1, 2), (12, 3, 2), (12, 4, 1), (12, 5, 3), (12, 6, 1)], r2 / cicekOran % 1.0)
+    satir[cicek], sutun[cicek] = s1[cicek], s2[cicek]
+
+    # kumsal ve kıyı
+    ata((kumsal > 0.4) & (sc < 35) & (hc < 3.5), [(5, 4, 3), (5, 5, 2), (5, 3, 1)])
+    ata((hc < 0.9) & (hc >= -2.5), [(5, 3, 3), (5, 4, 2)])
+    ata((hc < -2.5) & (hc >= -8.0), [(5, 2, 2), (5, 3, 2)])
+    ata(hc < -8.0, [(5, 1, 2), (6, 2, 1)])
+
+    # nehir yatağı
+    if drn is not None:
+        ata((drn < 10.0) & (hc > -1.0), [(5, 2, 2), (5, 1, 1)])
+
+    # eğim: yamaç ve uçurum
+    kizil = pr.get("kizil")
+    yamac = (egim > 27) & (egim <= 40) & (hc > 0.3)
+    ucurumM = (egim > 40) & (hc > -1.0)
+    if kizil:
+        ata(yamac, [(8, 2, 2), (4, 2, 1)])
+        ata(ucurumM, [(8, 1, 2), (8, 2, 2), (8, 3, 1)])
+        ust = (egim <= 27) & (hc > 8)
+        ata(ust, [(4, 4, 3), (4, 3, 2), (0, 4, 1)])
+    else:
+        ata(yamac, [(4, 2, 2), (4, 3, 2)])
+        ata(ucurumM, [(6, 2, 2), (6, 3, 3), (6, 4, 1)])
+
+    if pr["tur"] == "kaya":
+        ata(hc > -1.0, [(6, 2, 2), (6, 3, 3), (6, 4, 1)])
+    if (pr["tur"] == "adacik" or pr["tur"] == "kesif") and not kizil:
+        # kıyı kayalık bant
+        ata((sc < 9) & (hc > 0.5) & ~((kumsal > 0.4)), [(6, 3, 2), (6, 4, 1)])
+
+    return hucreUV(satir, sutun)
+
+# ---------- Mesh kurulumu ----------
+
+def malzeme():
+    m = bpy.data.materials.get("Dunya")
+    if m is None:
+        m = bpy.data.materials.new("Dunya")
+        m.use_nodes = True
+        nt = m.node_tree
+        bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        img = bpy.data.images.load(os.path.abspath(PALET), check_existing=True)
+        tex.image = img
+        tex.interpolation = "Closest"
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = 0.9
+    return m
+
+def koleksiyon(ad, ust=None):
+    c = bpy.data.collections.get(ad)
+    if c is None:
+        c = bpy.data.collections.new(ad)
+        (ust or bpy.context.scene.collection).children.link(c)
+    return c
+
+def nesneKur(ad, kol, verts, tris, uv, konum):
+    eski = bpy.data.objects.get(ad)
+    if eski is not None:
+        me = eski.data
+        bpy.data.objects.remove(eski)
+        if me.users == 0: bpy.data.meshes.remove(me)
+    me = bpy.data.meshes.new(ad)
+    me.from_pydata(verts.tolist(), [], tris.tolist())
+    me.update()
+    if uv is not None:
+        lay = me.uv_layers.new(name="UVMap")
+        # her üçgenin 3 köşesi aynı hücre merkezine
+        u, v = uv
+        dizi = np.repeat(np.stack([u, v], 1), 3, axis=0).astype(np.float32).ravel()
+        lay.data.foreach_set("uv", dizi)
+        me.materials.append(malzeme())
+    me.polygons.foreach_set("use_smooth", np.zeros(len(me.polygons), dtype=bool))
+    me.update()
+    o = bpy.data.objects.new(ad, me)
+    o.location = (konum[0], konum[1], 0.0)
+    kol.objects.link(o)
+    return o
+
+def izgaraMesh(xs, zs, poly, merkez, pr, tohum, kenarSabit):
+    """xs, zs: 1B koordinat dizileri. Dönüş: köşe dizisi (N,3) dünya, üçgen dizisi, üçgen bilgileri."""
+    X, Z = np.meshgrid(xs, zs)
+    nx, nz = len(xs), len(zs)
+    # faset görünümü için iç köşelere tohumlu yatay kayma
+    gx = np.round(X / 0.5).astype(np.int64)
+    gz = np.round(Z / 0.5).astype(np.int64)
+    jx = (karistir(gx, gz, 11) - 0.5) * 2 * OYNATMA
+    jz = (karistir(gx, gz, 23) - 0.5) * 2 * OYNATMA
+    if kenarSabit:
+        kenarX = np.isclose(np.mod(X, PARCA), 0.0) | np.isclose(np.mod(X, PARCA), PARCA)
+        kenarZ = np.isclose(np.mod(Z, PARCA), 0.0) | np.isclose(np.mod(Z, PARCA), PARCA)
+        jx = np.where(kenarX, 0.0, jx)
+        jz = np.where(kenarZ, 0.0, jz)
+        jz = np.where(kenarX, 0.0, jz) * 1.0
+        jx = np.where(kenarZ, 0.0, jx) * 1.0
+    else:
+        kenar = np.zeros(X.shape, dtype=bool)
+        kenar[0, :] = kenar[-1, :] = True
+        kenar[:, 0] = kenar[:, -1] = True
+        jx = np.where(kenar, 0.0, jx)
+        jz = np.where(kenar, 0.0, jz)
+    PX, PZ = (X + jx).ravel(), (Z + jz).ravel()
+    H, S, KUM, UC = yukseklik(PX, PZ, poly, merkez, pr, tohum)
+    verts = np.stack([PX, PZ, H], 1)
+
+    idx = np.arange(nx * nz).reshape(nz, nx)
+    a, b = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel()
+    c, d = idx[1:, :-1].ravel(), idx[1:, 1:].ravel()
+    # köşegen: yükseklik farkı küçük olanı seç (daha düzgün yüzey)
+    k1 = np.abs(H[a] - H[d]) <= np.abs(H[b] - H[c])
+    t1 = np.where(k1[:, None], np.stack([a, b, d], 1), np.stack([a, b, c], 1))
+    t2 = np.where(k1[:, None], np.stack([a, d, c], 1), np.stack([b, d, c], 1))
+    tris = np.concatenate([t1, t2], 0)
+    return verts, tris, H, S, KUM
+
+def ucgenBilgi(verts, tris, H, S, KUM, pr):
+    p0, p1, p2 = verts[tris[:, 0]], verts[tris[:, 1]], verts[tris[:, 2]]
+    nrm = np.cross(p1 - p0, p2 - p0)
+    egim = np.degrees(np.arccos(np.clip(np.abs(nrm[:, 2]) / np.linalg.norm(nrm, axis=1), 0, 1)))
+    hc = (H[tris[:, 0]] + H[tris[:, 1]] + H[tris[:, 2]]) / 3.0
+    hmax = np.maximum(np.maximum(H[tris[:, 0]], H[tris[:, 1]]), H[tris[:, 2]])
+    sc = (S[tris[:, 0]] + S[tris[:, 1]] + S[tris[:, 2]]) / 3.0
+    kc = (KUM[tris[:, 0]] + KUM[tris[:, 1]] + KUM[tris[:, 2]]) / 3.0
+    cx = (p0[:, 0] + p1[:, 0] + p2[:, 0]) / 3.0
+    cz = (p0[:, 1] + p1[:, 1] + p2[:, 1]) / 3.0
+    return egim, hc, hmax, sc, kc, cx, cz
+
+def parcaYaz(ad, kol, kolC, verts, tris, H, S, KUM, pr, tohum, konum):
+    egim, hc, hmax, sc, kc, cx, cz = ucgenBilgi(verts, tris, H, S, KUM, pr)
+    tut = hmax > pr.get("sigSinir", SIG_SINIR)
+    if not tut.any():
+        return 0
+    tip = pr["bolge"].tip(cx, cz) if pr["bolge"] is not None else None
+    drn = cizgiMesafe(cx, cz, pr["nehir"]) if pr["nehir"] is not None else None
+    uv = renkle(pr, hc, egim, sc, kc, tip, drn, cx, cz, tohum)
+
+    def sikistir(maske):
+        tr = tris[maske]
+        kullan = np.unique(tr)
+        yeni = np.full(len(verts), -1, dtype=np.int64)
+        yeni[kullan] = np.arange(len(kullan))
+        v = verts[kullan].copy()
+        v[:, 0] -= konum[0]
+        v[:, 1] -= konum[1]
+        return v, yeni[tr]
+
+    v, t = sikistir(tut)
+    nesneKur(ad, kol, v, t, (uv[0][tut], uv[1][tut]), konum)
+    ct = hmax > CARPISMA_SINIR
+    if ct.any():
+        v2, t2 = sikistir(ct)
+        o = nesneKur(ad + "_Carpisma", kolC, v2, t2, None, konum)
+        o.display_type = "WIRE"
+    return int(tut.sum())
+
+# ---------- Ana akış ----------
+
+def uret(sadece=None):
+    kok = koleksiyon("Arazi")
+    rapor = []
+    tohum = 1
+    for ada in plan["adalar"]:
+        tohum += 1
+        if sadece and ada["ad"] not in sadece:
+            continue
+        poly = karaKiyi[ada["ad"]]
+        merkez = ada["merkez"]
+        adSade = ada["ad"].replace(" Isle", "").replace(" ", "")
+        if ada["tur"] == "ana":
+            pr = anaProfil(ada)
+            kol = koleksiyon("Arazi_" + adSade, kok)
+            kolC = koleksiyon("Arazi_" + adSade + "_Carpisma", kok)
+            x0, z0, x1, z1 = poly[:, 0].min() - 180, poly[:, 1].min() - 180, poly[:, 0].max() + 180, poly[:, 1].max() + 180
+            c0, c1 = int(math.floor(x0 / PARCA)), int(math.ceil(x1 / PARCA))
+            r0, r1 = int(math.floor(z0 / PARCA)), int(math.ceil(z1 / PARCA))
+            toplam, sayi = 0, 0
+            for ci in range(c0, c1):
+                for ri in range(r0, r1):
+                    xs = ci * PARCA + np.arange(0, PARCA + 0.01, ADIM_ANA)
+                    zs = ri * PARCA + np.arange(0, PARCA + 0.01, ADIM_ANA)
+                    verts, tris, H, S, KUM = izgaraMesh(xs, zs, poly, merkez, pr, tohum, True)
+                    ad = f"Arazi_{adSade}_{ci - c0:02d}_{ri - r0:02d}"
+                    n = parcaYaz(ad, kol, kolC, verts, tris, H, S, KUM, pr, tohum, (ci * PARCA, ri * PARCA))
+                    if n:
+                        toplam += n
+                        sayi += 1
+            rapor.append(f"{ada['ad']}: {sayi} parça, {toplam} üçgen")
+        else:
+            pr = kucukProfil(ada)
+            kol = koleksiyon("Arazi_Kucuk", kok)
+            kolC = koleksiyon("Arazi_Kucuk_Carpisma", kok)
+            adim = 5.0 if ada["tur"] == "kesif" else 4.0
+            pay = pr["rafGenislik"] + 10
+            x0, z0, x1, z1 = poly[:, 0].min() - pay, poly[:, 1].min() - pay, poly[:, 0].max() + pay, poly[:, 1].max() + pay
+            xs = np.arange(x0, x1 + 0.01, adim)
+            zs = np.arange(z0, z1 + 0.01, adim)
+            verts, tris, H, S, KUM = izgaraMesh(xs, zs, poly, merkez, pr, tohum, False)
+            n = parcaYaz("Arazi_" + adSade, kol, kolC, verts, tris, H, S, KUM, pr, tohum, merkez)
+            rapor.append(f"{ada['ad']}: {n} üçgen")
+    for i, k in enumerate(plan["kayaliklar"]):
+        if sadece and "Kayalik" not in sadece:
+            continue
+        ad = f"Arazi_Kayalik{'Buyuk' if k['tur'] == 'buyuk' else 'Kucuk'}{i + 1:02d}"
+        kiyi = next(x for x in kiyiVeri["karalar"] if x["ad"].endswith(f" {i + 1}") and x["tur"].startswith("kaya"))
+        poly = np.array(kiyi["kiyi"], dtype=np.float64)
+        pr = kayaProfil(k)
+        kol = koleksiyon("Arazi_Kucuk", kok)
+        kolC = koleksiyon("Arazi_Kucuk_Carpisma", kok)
+        pay = pr["rafGenislik"] + 6
+        adim = 4.0 if k["tur"] == "buyuk" else 3.0
+        xs = np.arange(poly[:, 0].min() - pay, poly[:, 0].max() + pay + 0.01, adim)
+        zs = np.arange(poly[:, 1].min() - pay, poly[:, 1].max() + pay + 0.01, adim)
+        verts, tris, H, S, KUM = izgaraMesh(xs, zs, poly, k["konum"], pr, 300 + i, False)
+        n = parcaYaz(ad, kol, kolC, verts, tris, H, S, KUM, pr, 300 + i, k["konum"])
+        rapor.append(f"{ad}: {n} üçgen")
+    if not sadece or "Nehir" in sadece:
+        for ada in plan["adalar"]:
+            if ada["tur"] == "ana":
+                rapor.append(nehirSuyu(ada, koleksiyon("Arazi_Su", kok)))
+    return rapor
+
+
+def nehirSuyu(ada, kol):
+    """Nehir yatağının üstünde akan su şeridi; Unity'de su malzemesi alır."""
+    pr = anaProfil(ada)
+    p, su = pr["nehirProfil"]
+    yon = np.gradient(p, axis=0)
+    yon /= np.linalg.norm(yon, axis=1)[:, None]
+    dik = np.stack([-yon[:, 1], yon[:, 0]], 1)
+    yari = 8.0
+    sol, sag = p + dik * yari, p - dik * yari
+    verts = []
+    for i in range(len(p)):
+        verts.append([sol[i, 0], sol[i, 1], su[i]])
+        verts.append([sag[i, 0], sag[i, 1], su[i]])
+    verts = np.array(verts)
+    tris = []
+    for i in range(len(p) - 1):
+        a, b, c, d = 2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 3
+        tris += [[a, b, d], [a, d, c]]
+    tris = np.array(tris)
+    # yüzler yukarı baksın
+    v0, v1, v2 = verts[tris[:, 0]], verts[tris[:, 1]], verts[tris[:, 2]]
+    ters = np.cross(v1 - v0, v2 - v0)[:, 2] < 0
+    tris[ters] = tris[ters][:, [0, 2, 1]]
+    adSade = ada["ad"].replace(" Isle", "").replace(" ", "")
+    merkez = ada["merkez"]
+    verts[:, 0] -= merkez[0]
+    verts[:, 1] -= merkez[1]
+    nesneKur("Nehir_" + adSade, kol, verts, tris, None, merkez)
+    return f"Nehir_{adSade}: {len(tris)} üçgen, su {su.max():.1f} -> {su.min():.1f} m"
+
+
+# ---------- Dışa aktarma ----------
+
+FBX_HEDEF = os.path.join(KOK, "..", "..", "UnityProject", "Assets", "_Game", "Models", "Arazi")
+
+def fbxYaz(nesneler, dosya):
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    for o in nesneler:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = nesneler[0]
+    bpy.ops.export_scene.fbx(
+        filepath=dosya, use_selection=True, object_types={"MESH"},
+        apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y", bake_space_transform=True,
+        add_leaf_bones=False, mesh_smooth_type="FACE", use_mesh_modifiers=True,
+        use_custom_props=False, path_mode="AUTO", embed_textures=False)
+
+def disaAktar():
+    """Model standardı bölüm 11: her FBX tek varlık ve onun çarpışma mesh'i."""
+    hedef = os.path.abspath(FBX_HEDEF)
+    os.makedirs(hedef, exist_ok=True)
+    # dışlanmış koleksiyonlar seçilemez; hepsini görünür yap
+    def ac(lc):
+        lc.exclude = False
+        lc.hide_viewport = False
+        for c in lc.children:
+            ac(c)
+    ac(bpy.context.view_layer.layer_collection.children["Arazi"])
+    yazilan = []
+    for ada in plan["adalar"]:
+        adSade = ada["ad"].replace(" Isle", "").replace(" ", "")
+        if ada["tur"] == "ana":
+            nes = list(bpy.data.collections["Arazi_" + adSade].objects) + list(bpy.data.collections["Arazi_" + adSade + "_Carpisma"].objects)
+            dosya = os.path.join(hedef, f"Arazi_{adSade}.fbx")
+        else:
+            ana = bpy.data.objects["Arazi_" + adSade]
+            nes = [ana] + ([bpy.data.objects[ana.name + "_Carpisma"]] if bpy.data.objects.get(ana.name + "_Carpisma") else [])
+            dosya = os.path.join(hedef, f"Arazi_{adSade}.fbx")
+        fbxYaz(nes, dosya)
+        yazilan.append(os.path.basename(dosya))
+    for o in bpy.data.collections["Arazi_Kucuk"].objects:
+        if not o.name.startswith("Arazi_Kayalik"):
+            continue
+        nes = [o] + ([bpy.data.objects[o.name + "_Carpisma"]] if bpy.data.objects.get(o.name + "_Carpisma") else [])
+        fbxYaz(nes, os.path.join(hedef, o.name + ".fbx"))
+        yazilan.append(o.name + ".fbx")
+    for o in bpy.data.collections["Arazi_Su"].objects:
+        fbxYaz([o], os.path.join(hedef, o.name + ".fbx"))
+        yazilan.append(o.name + ".fbx")
+    return yazilan

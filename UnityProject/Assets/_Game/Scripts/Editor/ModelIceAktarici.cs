@@ -1,0 +1,131 @@
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Storky.Editor
+{
+    // Statik modellerin (arazi, bina, dogal, dekor) standart ice aktarma ayarlarini kurar
+    // ve _Carpisma mesh'lerini collider'a cevirir. Karakterler klasoru kapsam disidir.
+    public class ModelIceAktarici : AssetPostprocessor
+    {
+        // Yollar
+        const string statikOnek = "Assets/_Game/Models/";
+        const string haricOnek = "Assets/_Game/Models/Karakterler/";
+
+        // Adlandirma
+        const string carpismaSonEki = "_Carpisma";
+        const string nehirOnEki = "Nehir_";
+
+        // Materyal yollari
+        const string dunyaMateryalYolu = "Assets/_Game/Materials/Dunya.mat";
+        const string suMateryalYolu = "Assets/_Game/Materials/Su.mat";
+
+        // Ayar degerleri
+        // MODEL_STANDARDI bolum 11: Unity Bake Axis Conversion acik; Blender tarafinda da bake_space_transform acik (ikisi birlikte dogru sonuc verir, Oturum 11 denemesi).
+        const bool eksenDonusumuPisir = true;
+        const bool meshLodUret = true;
+
+        // Surum: ayarlar degisince artirilir, modeller yeniden ice aktarilir
+        const uint surum = 2;
+
+        public override uint GetVersion()
+        {
+            return surum;
+        }
+
+        // Kapsam kontrolu
+        bool StatikModelMi()
+        {
+            return assetPath.StartsWith(statikOnek) && !assetPath.StartsWith(haricOnek);
+        }
+
+        // Ice aktarma ayarlari
+        void OnPreprocessModel()
+        {
+            if (!StatikModelMi()) return;
+
+            ModelImporter importer = (ModelImporter)assetImporter;
+
+            importer.meshCompression = ModelImporterMeshCompression.Off;
+            importer.isReadable = false;
+            importer.importNormals = ModelImporterNormals.Import;
+            importer.importTangents = ModelImporterTangents.None;
+            importer.importBlendShapes = false;
+            importer.importCameras = false;
+            importer.importLights = false;
+            importer.importVisibility = false;
+            importer.materialImportMode = ModelImporterMaterialImportMode.None;
+            importer.generateSecondaryUV = false;
+            importer.animationType = ModelImporterAnimationType.None;
+            importer.importAnimation = false;
+            importer.bakeAxisConversion = eksenDonusumuPisir;
+
+            // Unity 6.2+ Mesh LOD uretimi
+            importer.generateMeshLods = meshLodUret;
+
+            // Materyal sonradan olusturulur veya degisirse model yeniden ice aktarilsin
+            context.DependsOnSourceAsset(dunyaMateryalYolu);
+            context.DependsOnSourceAsset(suMateryalYolu);
+        }
+
+        // Ice aktarma sonrasi duzenleme
+        void OnPostprocessModel(GameObject kok)
+        {
+            if (!StatikModelMi()) return;
+
+            Material dunyaMateryali = AssetDatabase.LoadAssetAtPath<Material>(dunyaMateryalYolu);
+            Material suMateryali = AssetDatabase.LoadAssetAtPath<Material>(suMateryalYolu);
+
+            Transform[] hepsi = kok.GetComponentsInChildren<Transform>(true);
+            foreach (Transform t in hepsi)
+            {
+                if (t.name.EndsWith(carpismaSonEki))
+                {
+                    CarpismayaCevir(t.gameObject);
+                    continue;
+                }
+
+                MeshRenderer renderer = t.GetComponent<MeshRenderer>();
+                if (renderer == null) continue;
+
+                if (t.name.StartsWith(nehirOnEki))
+                {
+                    if (suMateryali != null)
+                    {
+                        MateryalAta(renderer, suMateryali);
+                        renderer.shadowCastingMode = ShadowCastingMode.Off;
+                    }
+                }
+                else if (dunyaMateryali != null)
+                {
+                    MateryalAta(renderer, dunyaMateryali);
+                }
+            }
+        }
+
+        // Yardimcilar
+        static void CarpismayaCevir(GameObject nesne)
+        {
+            MeshFilter filtre = nesne.GetComponent<MeshFilter>();
+            if (filtre == null || filtre.sharedMesh == null) return;
+
+            MeshCollider collider = nesne.GetComponent<MeshCollider>();
+            if (collider == null) collider = nesne.AddComponent<MeshCollider>();
+            collider.sharedMesh = filtre.sharedMesh;
+
+            MeshRenderer renderer = nesne.GetComponent<MeshRenderer>();
+            if (renderer != null) Object.DestroyImmediate(renderer);
+            Object.DestroyImmediate(filtre);
+        }
+
+        static void MateryalAta(MeshRenderer renderer, Material materyal)
+        {
+            int slotSayisi = renderer.sharedMaterials.Length;
+            if (slotSayisi < 1) slotSayisi = 1;
+
+            Material[] yeni = new Material[slotSayisi];
+            for (int i = 0; i < slotSayisi; i++) yeni[i] = materyal;
+            renderer.sharedMaterials = yeni;
+        }
+    }
+}
