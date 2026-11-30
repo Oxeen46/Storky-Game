@@ -6,7 +6,7 @@
 
 ## Sıradaki
 
-1. Hikâye ve görevler: taslak sürüm 2 [HIKAYE](HIKAYE.md)'de (leylek fabrikası ve sır, çizgi roman anlatım, 9 ana görev, 20 yan görev, 13 mini oyun, 4 keşif adası, karakterler). Safa okuyup düzenleyecek; onaylanan kısımlar KARARLAR'a işlenecek.
+1. Hikâye ve görevler: taslak sürüm 3 [HIKAYE](HIKAYE.md)'de (gece teslimatları, adres fişiyle teslimat, 9 ana görev, 20 yan görev, 8 mini oyun, 4 keşif adası). Safa okuyup düzenleyecek; onaylanan kısımlar KARARLAR'a işlenecek.
 2. Uçuş çekirdeği.
 3. Adalar (çıplak arazi).
 4. Kahraman leylek modeli.
@@ -18,7 +18,8 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Yavaş uçuş:** L2 basılıyken hız sıfıra inince paraşüt pozu ve yavaş alçalma; L2 basılı değilken çok yavaşlayınca burun kendiliğinden düşer, leylek hız kazanıp süzülmeye döner (frensiz havada asılı kalınmaz).
 - **Dünya ölçeği (Safa'nın hissi: ağaç leyleğe göre büyük):** Uçuş çekirdeğinde oyun kamerasıyla test edilecek; leylek 1,1 m sabit, ağaç 5 / 7 / 9 m ve bir ev yan yana konup uçarak bakılacak. Karar sonrası standarttaki ağaç ölçüsü ve deneme ağacı güncellenir.
 - **Animasyon listesi ve bebek taşıma (Carry) katmanı:** Baştan karar verilecek.
-- **Karakterler (öneri HIKAYE'de):** Adı olan karakterler ve leylek türleri, leylek karakterlerin Storky iskeletini paylaşması, ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri.
+- **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri.
+- **Storky'nin şapkası:** KARARLAR'da "tek aksesuarı şirket şapkası"; Safa "şapkası yok" dedi. Netleşecek (finaldeki altın tüy rozeti buna bağlı).
 - **Açık konular:** Keşif adalarının içeriği ve teması (Safa belirleyecek), termiklerin kesin yerleşimi, dalga uyarısının biçimi, kapaklanma animasyonunun ayrıntısı, parkur görevleri ve parkur checkpoint'leri.
 
 ## Bekleyen testler

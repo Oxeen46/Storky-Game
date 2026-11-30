@@ -14,7 +14,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Görsel yön | Sıcak, stilize low poly. Ayrıntılı kurallar [MODEL_STANDARDI](MODEL_STANDARDI.md)'nda. | Palet ve low poly hissi için referans: ISLANDERS, Poly Skies, The Tree, Impossible Pizza Delivery; kopyalanmaz. |
 | Renk paleti | Çevre tek palet dokusuyla boyanır: `Palet_Dunya`, 16 satır, her satır bir renk ailesi. Kare yerleri sabittir: bir karenin tonu değişebilir, boş kareye veya boş satıra yeni renk eklenebilir; var olan bir kare yer değiştirmez. | Satır düzeni [MODEL_STANDARDI](MODEL_STANDARDI.md) bölüm 7'de. Yer değişirse o kareyi kullanan bütün modeller yanlış renge döner. |
 | Gölgeleme ve ışık | Çevre düz gölgeli (faset), karakterler yumuşak gölgeli. Kontur çizgisi yok. Işık hafif kademeli. | |
-| Gün saati | Sabit: öğleden sonra, sıcak, hafif altın ışık. | Gün döngüsü yok. |
+| Gün saati | İki sabit ışık ayarı, saat akmaz. **Gündüz:** öğleden sonra, sıcak, hafif altın ışık; serbest dolaşım, yan görevler, mini oyunlar ve gündüz görevleri. **Gece:** yalnızca bebek teslim edilen görevler; parlak mavi ay ışığı, koyu lacivert gök, ay ve yıldızlar; zifiri karanlık değil, her şey net görünür; pencereler, sokak lambaları ve fener parlar. | Gün döngüsü yok. Geçiş çizgi roman karesi veya kararma arkasında olur. Lambalar parlayan yüzeydir (`Dunya_Parlak` + parıltı), gerçek ışık kaynağı değil. |
 | Gökyüzü | Sade gök rengi ve birkaç 3D low poly bulut. | |
 | Ada renk kimliği | Kuş Adası sıcak turuncu-yeşil; İnsan Adası kiremit-krem-mavi. | |
 | Karakter görünüşü | Biraz abartılı oranlar: büyük baş ve gaga, ince uzun bacaklar. Storky'nin tek aksesuarı şirket şapkası. Kuş NPC'lerde tam kıyafet yok, basit aksesuar (atkı, gözlük, şapka). Yüzde yalnızca göz kırpma ve gaga açma. | |
@@ -50,8 +50,12 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Storky | Genç, ilk işi bu. Hevesli, biraz sakar, kendini kanıtlamaya çalışır. Hikâye boyunca "her şeyi tek başıma yaparım"dan ekibine güvenen birine dönüşür. | |
 | Rakipler | Terfi yarışındaki rakipler şirket içindeki iş arkadaşlarıdır; dışarıdan rakip firma yok. | GDD ile aynı. |
 | Masal gerçek | Çocuklara söylenen "seni leylekler getirdi" sözü gerçektir. Bebek fabrikasında leylekler çalışır. İnsanlar, yetişkinler dahil, bunu bilmez; gizli bilgidir. Açılış sahnesi bunu anlatır. | |
+| Gece görevi akışı | Görev gündüz alınır → "That night…" karesi → teslimat → fabrikaya dönüp rapor noktasına konma → siyah ekran → Storky sabah evinde horoz sesiyle uyanır, yine gündüz. | Final görevi şafakla, final sayfalarıyla biter. |
+| Teslimat | Bebek hedef evin kapı önündeki teslim noktasına (konma halkası) bırakılır; sepet yok. Hedef haritada ve ekranda gösterilmez; adres fişindeki bölge adı ve sembollerle (kapı rengi, çatı rengi, ayırt edici eşya) bulunur. Halka eve yaklaşınca görünür. | Konunca kısa kararma, kundak kapı önünde, "DELIVERED!" damgası, yumuşak ses. |
 | Görev geçişi | Görev başında ve sonunda siyah ekran geçişi. | Bebek alma ve bırakma animasyonu yapılmaz. |
 | Kendi ev | Storky'nin kendi evi var, Koru mahallesinde; oyun orada başlar. | İlk iş görevi Kargo avlusunda başlar. |
+| Karakterler | Adlar ve türler [HIKAYE](HIKAYE.md)'deki gibi: Storky (beyaz leylek), Pemberton (marabu), Doris (boyalı leylek), Hector (açık gagalı leylek), Gale (kara leylek), Quill (eyer gagalı leylek), Woodley (orman leyleği), Pip (serçe). StorkWorks'te yalnızca leylekler çalışır. | Dişi ve erkek leylek aynı gövde; fark ses tonu, aksesuar ve isteğe bağlı kirpik. Doris, Gale ve Woodley dişi. |
+| Mini oyunlar | 8 tane: Kuş Adası 2, İnsan Adası 2, her keşif adasında 1. Basit, tek fikirli ve bulunduğu yerin temasına bağlı. Gündüz oynanır. | Her birinde çevrimdışı liderlik tablosu (karakterlerin hazır skorları + oyuncunun en iyisi); hedef en üstteki Pip'i geçmek. |
 | Air Roll kullanımı | Yoğun kullanım parkurlarda. | Açık dünyada keskin dönüş için. |
 
 ## Dünya
@@ -146,6 +150,14 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Checkpoint | Leylek su dışındaki sabit bir yüzeyde 1 sn durunca konumu kaydedilir; termiğe girince de kaydedilir; hareketli objeler sayılmaz. Tek konum tutulur, ek maliyet yok. | Dönüşte kısa kararma, stamina dolu, taşınan bebek geri gelir. |
 | Konma aralığı | Açık dünyada iki konma noktası arası en fazla ~650 m / ~50 sn uçuş. | |
 
+## Arayüz
+
+| Konu | Karar | Not |
+| --- | --- | --- |
+| Duraklatma ekranı | Oyun durur ve arkada görünür. Ekran üçe bölünür: solda menü seçenekleri; ortada (~%60) seçilen şeyin içeriği (harita, ayar listesi; boşken oyun görünür); sağda alınmış görevlerin listesi ve seçili görevin detayı (adres fişi, hedef, ne isteniyor). | Ayarlarda bir ayarın üstündeyken sağ panel o ayarın açıklamasını gösterir. |
+| Harita | El çizimi tarzında 2D harita, duraklatma ekranında. Storky'nin yeri, bölge adları, termikler, bulunmuş mini oyunlar ve kartpostal sayıları görünür. | Görev hedefi ve teslim noktası gösterilmez. Gidilmemiş keşif adası "?" görünür. |
+| Minimap | Yok. Ekranda hedef oku da yok. | |
+
 ## Ses ve uyarı
 
 | Konu | Karar | Not |
@@ -181,11 +193,13 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Termikte daire çizme zorunluluğu | |
 | Süzülme menzili ipucu | |
 | Hızlı yolculuk | |
+| Minimap ve hedef oku | Hedef adres fişiyle bulunur. |
+| Çevrimiçi liderlik tablosu | Sunucu ve bakım gerektirir. |
+| Teslim sepeti | Teslim noktası konma halkasıdır. |
 | Kargoyu ayakta taşımak | |
 | Bebek alma / bırakma animasyonu | |
 | Ayrı stall animasyonu | |
 | Karada sığ temasın affedilmesi | |
-| Gece görevi | Gün döngüsü yok. |
 | Çocuk taşıma görevi | Leylek yalnızca kundaktaki bebeği taşır. |
 | Avcı ve silah temalı görev | Ton ve yaş kitlesine aykırı. |
 | Eski hikâye ve görev taslağı (ilk GDD'ye göre) | Kaynak olarak kullanılmaz; hikâye ve görevler sıfırdan yazılır. Yarış, enerji içeceği, müfettiş parkuru ve fırtına fikirleri yeniden ele alınabilir. |
