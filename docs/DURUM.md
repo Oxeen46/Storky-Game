@@ -1,8 +1,8 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 7](oturumlar/Oturum-07.md) · Temiz başlangıç
+**Son oturum:** [Oturum 8](oturumlar/Oturum-08.md) · Model standardı ve araç düzeni
 
-**Aşama:** Boş Unity projesi (yalnızca URP ayarları). Kod, sahne ve model yok.
+**Aşama:** Boş Unity projesi (yalnızca URP ayarları). Kod, sahne ve oyun modeli yok. Model standardı hazır.
 
 ## Sıradaki
 
