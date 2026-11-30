@@ -191,15 +191,25 @@ Bir varlık repoya girmeden önce:
 
 ### Grafik ayarları
 
-Oyun Yüksek'te açılır; Yüksek ana görsel hedeftir. Orta yalnızca zayıf sistemler içindir. Oyuncu menüde yalnızca Orta veya Yüksek'i seçer; aşağıdaki ayarlar tek tek değiştirilemez, ikisi de bu oyun için en uygun değerlerle sabittir. Bloom ve renk ayarı ucuz olduğu için ikisinde de açıktır; Orta'da yalnızca pahalı ayarlar bir kademe düşer.
+Menüde yalnızca üç seçenek var: **Yüksek**, **Orta**, **Düşük**. Oyun Yüksek'te açılır; Yüksek ana görsel hedeftir. Aşağıdaki ayarlar tek tek değiştirilemez. Her kademe bir öncekinden belirgin biçimde hafifler; dünyanın kendisi (adalar, binalar, görüş mesafesi, su) üçünde de aynıdır.
 
-| Ayar | Yüksek | Orta |
-| --- | --- | --- |
-| Kenar yumuşatma | MSAA 4x | MSAA 2x |
-| Gölge mesafesi / kademe | 300 m / 4 | 180 m / 2 |
-| Gölge çözünürlüğü | 2048 | 1024 |
-| SSAO | Açık | Kapalı |
-| Bloom ve renk ayarı | Açık | Açık |
-| LOD eşikleri | Bölüm 5'teki gibi | %30 daha erken geçiş |
-| Küçük dekor görünme mesafesi | Tam | Daha erken gizlenir |
-| Çözünürlük | Ekranın kendi çözünürlüğü; 16:9 ve 21:9 | Aynı |
+| Ayar | Yüksek | Orta | Düşük |
+| --- | --- | --- | --- |
+| Kimin için | RTX 4060 Laptop ve üstü | RX 560 gibi eski kartlar | Daha eski ve dahili ekran kartları |
+| Çizim çözünürlüğü | %100 | %100 | %67, FSR 1 Kalite ile büyütülür |
+| Kenar yumuşatma | MSAA 4x | MSAA 2x | FXAA |
+| Gölge mesafesi | 300 m | 180 m | 100 m |
+| Gölge kalitesi | 2048, 4 kademe, yumuşak kenar | 1024, 2 kademe, yumuşak kenar | 1024, 1 kademe, sert kenar |
+| SSAO | Tam kalite | Yarım çözünürlük | Kapalı |
+| Bloom | Açık | Açık | Kapalı |
+| Renk ayarı ve ton eşleme | Açık | Açık | Açık |
+| LOD eşikleri | Bölüm 5'teki gibi | %30 daha erken | %50 daha erken |
+| Küçük dekor | Tam mesafe | Daha erken gizlenir | Çok daha erken gizlenir, çiçekler azalır |
+| Parçacıklar | %100 | %70 | %40 |
+| Görüş mesafesi | 6 km | 6 km | 6 km |
+| Su (derinlik rengi, kıyı köpüğü) | Açık | Açık | Açık |
+| Hedef | 120 FPS ve üstü | 60 FPS | 60 FPS hedeflenir |
+
+Ekran oranı 16:9 ve 21:9; çözünürlük ekranın kendi çözünürlüğüdür. Arayüz her ayarda tam çözünürlükte çizilir.
+
+**FSR ve kenar yumuşatma.** Unity'nin bu sürümündeki FSR, FSR 1'dir: yalnızca o anki kareyi büyütüp keskinleştirir, kendi kenar yumuşatması yoktur. Bu yüzden Düşük'te sıra şöyledir: %67 çizim → FXAA → FSR 1 büyütme. Zamansal yöntemler (FSR 2/3, DLSS, Unity STP) hızlı uçuşta iz bırakabildiği için kullanılmaz. FSR'ın Dengeli ve daha düşük modları fasetli kenarları bulanıklaştırdığı için kullanılmaz.
