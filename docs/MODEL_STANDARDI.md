@@ -191,7 +191,7 @@ Bir varlık repoya girmeden önce:
 
 ### Grafik ayarları
 
-Oyun Yüksek'te açılır; Yüksek ana görsel hedeftir. Orta yalnızca zayıf sistemler içindir.
+Oyun Yüksek'te açılır; Yüksek ana görsel hedeftir. Orta yalnızca zayıf sistemler içindir. Oyuncu menüde yalnızca Orta veya Yüksek'i seçer; aşağıdaki ayarlar tek tek değiştirilemez, ikisi de bu oyun için en uygun değerlerle sabittir. Bloom ve renk ayarı ucuz olduğu için ikisinde de açıktır; Orta'da yalnızca pahalı ayarlar bir kademe düşer.
 
 | Ayar | Yüksek | Orta |
 | --- | --- | --- |

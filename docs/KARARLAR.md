@@ -17,7 +17,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Gökyüzü | Sade gök rengi ve birkaç 3D low poly bulut. | |
 | Ada renk kimliği | Kuş Adası sıcak turuncu-yeşil; İnsan Adası kiremit-krem-mavi. | |
 | Karakter görünüşü | Biraz abartılı oranlar: büyük baş ve gaga, ince uzun bacaklar. Storky'nin tek aksesuarı şirket şapkası. Kuş NPC'lerde tam kıyafet yok, basit aksesuar (atkı, gözlük, şapka). Yüzde yalnızca göz kırpma ve gaga açma. | |
-| Grafik ayarları | Orta ve Yüksek; oyun Yüksek'te açılır. | Yüksek, ana görsel hedeftir. |
+| Grafik ayarları | Yalnızca Orta ve Yüksek; oyun Yüksek'te açılır. Kenar yumuşatma, gölge, bloom gibi ayrı ayarlar yok; değerleri Claude belirler. | Yüksek, ana görsel hedeftir. |
 | Test donanımı | Yüksek: RTX 4060 Laptop. En düşük: RX 560 4 GB, 1080p Orta'da 60 FPS. | |
 | Geniş ekran | 21:9 desteklenir; arayüz buna göre yerleşir. | |
 | Oyun boyutu | Sabit üst sınır yok; çapına göre optimize. | |
