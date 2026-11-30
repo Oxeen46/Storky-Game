@@ -6,7 +6,7 @@
 
 ## Sıradaki
 
-1. Model standardını elden geçir ([MODEL_STANDARDI](MODEL_STANDARDI.md)).
+1. Hikâye, görev ve karakter taslağı: Safa eski taslağı getirecek, yeni GDD'ye göre düzenlenecek.
 2. Uçuş çekirdeği.
 3. Adalar (çıplak arazi).
 4. Kahraman leylek modeli.
@@ -17,7 +17,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 - **Yavaş uçuş:** L2 basılıyken hız sıfıra inince paraşüt pozu ve yavaş alçalma; L2 basılı değilken çok yavaşlayınca burun kendiliğinden düşer, leylek hız kazanıp süzülmeye döner (frensiz havada asılı kalınmaz).
 - **Animasyon listesi ve bebek taşıma (Carry) katmanı:** Baştan karar verilecek.
-- **Model ve dünya üretimi:** Model standardıyla birlikte yeniden düşünülecek.
+- **Karakterler (askıda, hikâye taslağından sonra):** Adı olan karakterler ve sayısı, rakiplerin kuş türleri, adlı karakterlerin modellenme biçimi, Storky'nin kişiliği ve yaşı, bebeğin yüzü, ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri.
 - **Açık konular:** Keşif adalarının içeriği ve teması (Safa belirleyecek), termiklerin kesin yerleşimi, dalga uyarısının biçimi, kapaklanma animasyonunun ayrıntısı, parkur görevleri ve parkur checkpoint'leri.
 
 ## Bekleyen testler

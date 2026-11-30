@@ -11,7 +11,19 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Platform | Windows PC; dağıtım Microsoft Store. | |
 | Motor | Unity 6000.3.27f1, URP, Input System. | |
 | Unity proje ayarı | Force Text serileştirme, Visible Meta Files. | |
-| Görsel yön | Sıcak, stilize low poly. | Nihai biçim ve oranlar oyun kamerası ve oynanış ihtiyacına göre. |
+| Görsel yön | Sıcak, stilize low poly. Ayrıntılı kurallar [MODEL_STANDARDI](MODEL_STANDARDI.md)'nda. | Palet ve low poly hissi için referans: ISLANDERS, Poly Skies, The Tree, Impossible Pizza Delivery; kopyalanmaz. |
+| Gölgeleme ve ışık | Çevre düz gölgeli (faset), karakterler yumuşak gölgeli. Kontur çizgisi yok. Işık hafif kademeli. | |
+| Gün saati | Sabit: öğleden sonra, sıcak, hafif altın ışık. | Gün döngüsü yok. |
+| Gökyüzü | Sade gök rengi ve birkaç 3D low poly bulut. | |
+| Ada renk kimliği | Kuş Adası sıcak turuncu-yeşil; İnsan Adası kiremit-krem-mavi. | |
+| Karakter görünüşü | Biraz abartılı oranlar: büyük baş ve gaga, ince uzun bacaklar. Storky'nin tek aksesuarı şirket şapkası. Kuş NPC'lerde tam kıyafet yok, basit aksesuar (atkı, gözlük, şapka). Yüzde yalnızca göz kırpma ve gaga açma. | |
+| Grafik ayarları | Orta ve Yüksek; oyun Yüksek'te açılır. | Yüksek, ana görsel hedeftir. |
+| Test donanımı | Yüksek: RTX 4060 Laptop. En düşük: RX 560 4 GB, 1080p Orta'da 60 FPS. | |
+| Geniş ekran | 21:9 desteklenir; arayüz buna göre yerleşir. | |
+| Oyun boyutu | Sabit üst sınır yok; çapına göre optimize. | |
+| Hazır modeller | CC0 lisanslı hazır modeller stile uyarsa kullanılır; [CREDITS](../CREDITS.md)'e yazılır. | |
+| Meshy | ~900–1.000 kredi var; gerekirse ek kredi alınabilir. | |
+| Others klasörü | `Documents/Others/Storky`: referanslar, konseptler ve ham çıktılar repo dışında, düzenli klasör ve adlarla tutulur. Referansları Claude toplar, Safa seçer. | |
 | Ölçek | 1 Unity birimi = 1 m. Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m. | |
 | Takvim | Gantt bağlayıcı değil; hedef, oyunu final tarihinden (22 Ocak 2027) önce yayınlamak. | |
 
@@ -30,6 +42,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | --- | --- | --- |
 | Taşınan yük | Leylek yalnızca bebek taşır (kundakta), gagasında. | Her zaman bebek taşımaz; gagası çoğu zaman boştur. |
 | Görev geçişi | Görev başında ve sonunda siyah ekran geçişi. | Bebek alma ve bırakma animasyonu yapılmaz. |
+| Kendi ev | Storky'nin kendi evi var, Koru mahallesinde; oyun orada başlar. | İlk iş görevi Kargo avlusunda başlar. |
 | Air Roll kullanımı | Yoğun kullanım parkurlarda. | Açık dünyada keskin dönüş için. |
 
 ## Dünya
@@ -43,9 +56,19 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Açık alanlar | Nehir, park, meydan ve ana caddeler binasız. | Uçuş koridoru ve yön bulma çizgisi. |
 | Üretim | Modüler kit ve GPU instancing. | İnsan Adası için 12–15 ev tipi + simge yapılar. |
 | Kuşlar | Müstakil, bahçeli evlerde yaşar; yuva yok. Kuş Adası'nda ~250–300 ev. | Kuşlar ve insanlar gibberish konuşur ve birbirini anlar. |
-| Kuş Adası bölgeleri | Fabrika kompleksi (görev merkezi), Kargo avlusu (başlangıç), Kalkış kulesi, Kuş Meydanı · Meclis, Koru mahallesi, Uçurum evleri, Güney bahçeleri, Liman, Deniz feneri, Sazlık. | |
+| Kuş Adası bölgeleri | Fabrika kompleksi (görev merkezi), Kargo avlusu (ilk iş görevi), Kalkış kulesi, Kuş Meydanı · Meclis, Koru mahallesi, Uçurum evleri, Güney bahçeleri, Liman, Deniz feneri, Sazlık. | |
 | İnsan Adası | ~400–500 bina; basık, 1–2 katlı, kiremit çatılı; giriş zemindeki kapıdan; çitli küçük bahçeler; taş, sıva, kiremit; sık sokak ağı. | |
 | Konma | Su dışındaki her sabit yüzeye konulabilir; hareketli objeler hariç. | Ayrı "Konulabilir" katmanı yok. |
+| Kuş Adası ölçeği | Kuş evleri insan evlerinin ~0,63 katı: insan evinin insana oranı, leylek boyuna (~1,1 m) uygulanır. Bütün kuşlar bu tek ölçekteki evlerde yaşar. | |
+| Kuş Adası evleri | 8–10 ev tipi; kuşa özgü mimari (yuvarlak hatlar, saz çatı, kuş evi ve yuva esintisi). | |
+| İlham | Ege ve Akdeniz kıyı kasabası; çam, zeytin, selvi. | |
+| Fabrika | Masalsı: borular, bacalar, renkli bantlar. | |
+| Keşif adaları | 4 ada, her biri ~100–300 m. | İçerik ve tema açık konu. |
+| Araçlar | Limanda tekneler var; araba yok. | |
+| Hareketli süsler | Az sayıda yel değirmeni, bayrak, çamaşır ipi; hareket shader ile. | |
+| İç mekânlar | Açık dünyadaki modellerin içi yok. Girilebilen yerde etkileşim → siyah ekran → ayrı iç mekân sahnesi. Şimdilik kendi ev ve fabrika içi (amirin ofisi); sonradan eklemek kolaydır. | |
+| İç mekânda | Yürüme, konuşma ve etkileşim; uçma yok. Kişiselleştirme yok; hikâyeye göre değişen birkaç nesne. | |
+| Pencereden dışarısı | Evin gerçek konumundan alınmış 360° görüntü pencerelerin arkasına konur. | |
 | Dalgalar | Yalnızca deniz üstünde uçarken, rastgele aralıklarla önde engel olarak belirir; bunun dışında dalga yok. Dalgaya çarpmak yanmadır. | Dalga tepesinden su sıyırma yok. |
 
 ## Uçuş
