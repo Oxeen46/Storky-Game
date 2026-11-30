@@ -1,8 +1,8 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 9](oturumlar/Oturum-09.md) · Hikâye, görevler ve karakterler
+**Son oturum:** [Oturum 10](oturumlar/Oturum-10.md) · Yapay zekâ çalışma sistemi
 
-**Aşama:** Boş Unity projesi (yalnızca URP ayarları ve `Palet_Dunya`). Kod, sahne ve oyun modeli yok. Model standardı ve hikâye hazır.
+**Aşama:** Boş Unity projesi (yalnızca URP ayarları ve `Palet_Dunya`). Kod, sahne ve oyun modeli yok. Model standardı, hikâye ve ajan sistemi hazır.
 
 ## Sıradaki
 
@@ -26,6 +26,8 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 - Unity Console temiz mi? Oturum 7'de Unity Editor kapalıydı; Safa açıp kontrol edecek.
 - `Palet_Dunya.png` içe aktarma ayarları (.meta elle yazıldı): Unity açılınca Point filtre, mipmap kapalı, Clamp, sıkıştırma yok olduğu doğrulanacak.
+- `kodcu` ve `kasif` alt ajanları ilk gerçek işte denenecek.
+- Görsel kotası: ilk görsel işinde Antigravity'nin kaçıncı görselde sınıra takıldığı not edilecek.
 
 ## Sonraki oturum için notlar
 
