@@ -22,6 +22,7 @@ Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu s
 | Işık | Gerçek zamanlı tek güneş ışığı, sabit öğleden sonra açısı; hafif kademeli geçiş. Ortam ışığı gök renginden. Lightmap yok (boyutu şişirir; gün döngüsü olmadığı için de gerek yok). |
 | Atmosfer | Uzaklık arttıkça renkler gök rengine karışır (yükseklik ve mesafe sisi). Adalar uzaktan yumuşak, yakından canlı görünür. |
 | Son işlem | Hafif renk ayarı ve ton eşleme, düşük bloom, hafif kenar kararması. Yüksek ayarda ekran alanı ortam kapatması (SSAO): köşeler ve ağaç altları hafif kararır. Uçuşta alan derinliği (bulanıklık) yok. |
+| Yazı | Modellerde okunur yazı yok. Tabela, afiş ve dükkân işaretleri sembol, şekil ve renkle anlatılır; oyun dili değişse de model değişmez. |
 | Saydamlık | Mümkün olduğunca yok. Yapraklar, çitler ve camlar katı mesh'tir. Alpha yalnızca VFX, su ve arayüzde. |
 | Kenar yumuşatma | Fasetli dünyada kenarlar çok göze çarpar; kenar yumuşatma şart (bölüm 14). |
 
@@ -56,7 +57,7 @@ Sayılar Unity'ye giren tam ayrıntılı modelin üçgenleridir. Alt sınır hed
 | Oyuncu leyleği | 3.000–5.000 (hedef ~4.000) | Yok | Kamera hep yakın. |
 | Kuş NPC | 800–1.800 | Mesh LOD | |
 | İnsan NPC | 1.000–2.000 | Mesh LOD | |
-| Kundaktaki bebek | 150–400 | Yok | |
+| Kundaktaki bebek | 150–400 | Yok | Yalnızca kundak (bohça); yüz yok. |
 | Standart ev (tüm dış kabuk) | 300–1.200 | Mesh LOD | İç mekân yok. |
 | Simge yapı (fabrika, fener, kule, meclis) | 1.500–5.000 | Mesh LOD | |
 | Ağaç | 150–600 | Mesh LOD | |
