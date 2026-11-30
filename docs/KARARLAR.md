@@ -21,7 +21,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Test donanımı | Yüksek: RTX 4060 Laptop. En düşük: RX 560 4 GB, 1080p Orta'da 60 FPS. | |
 | Geniş ekran | 21:9 desteklenir; arayüz buna göre yerleşir. | |
 | Oyun boyutu | Sabit üst sınır yok; çapına göre optimize. | |
-| Hazır modeller | CC0 lisanslı hazır modeller stile uyarsa kullanılır; [CREDITS](../CREDITS.md)'e yazılır. | |
+| Hazır modeller | Önce CC0. CC-BY de kullanılabilir: Claude modeli inceler (kalite, standarda uygunluk, ne için kullanılacağı), kararını verir ve kullanmadan önce Safa'ya sorar. Kullanılan her hazır model [CREDITS](../CREDITS.md)'e yazılır; CC-BY'de yapanın adı oyundaki emeği geçenler ekranında da yer alır. | CC-BY-SA, CC-BY-ND ve CC-BY-NC kullanılmaz. |
 | Meshy | ~900–1.000 kredi var; gerekirse ek kredi alınabilir. | |
 | Others klasörü | `Documents/Others/Storky`: referanslar, konseptler ve ham çıktılar repo dışında, düzenli klasör ve adlarla tutulur. Referansları Claude toplar, Safa seçer. | |
 | Ölçek | 1 Unity birimi = 1 m. Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m. | |
