@@ -6388,7 +6388,7 @@ MonoBehaviour:
   vurusMaliyeti: 10
   itmeMaliyeti: 12
   yuksekHizItmeMaliyeti: 30
-  suzulmeDolumu: 2
+  suzulmeDolumu: 1.5
   konmaDolumSuresi: 2
 --- !u!114 &2125955766
 MonoBehaviour:
