@@ -203,14 +203,66 @@ def nehirOrnekle(cizgi, aralik=4.0):
             noktalar.append(a + (b - a) * k / n)
     return np.array(noktalar)
 
+NEHIR_KAYNAK = 1.5     # kaynakta suyun yarı genişliği (m)
+NEHIR_YARI = 8.0       # akarken yarı genişlik (m)
+NEHIR_AGIZ = 6.0       # ağızda eklenen genişlik (m)
+NEHIR_DENIZ = -0.25    # ağızda su seviyesi: deniz yüzeyinin hafif altı, deniz eklemi örter
+
 def nehirProfili(ada, pr):
-    """Nehir boyunca su seviyesi: oyulmamış arazinin 1,5 m altı, akış yönünde hiç yükselmez, en az 0,2 m."""
-    p = nehirOrnekle(pr["nehir"])
-    h0, _, _, _ = yukseklik(p[:, 0], p[:, 1], karaKiyi[ada["ad"]], ada["merkez"], pr, 0)
-    su = h0 - 1.5
+    """Nehir boyunca örnek noktalar, su seviyesi ve yarı genişlik.
+    Kaynakta dar bir dere olarak başlar, akış boyunca genişler; ağızda genişleyip deniz seviyesinin altına iner.
+    Su seviyesi oyulmamış arazinin 1,5 m altıdır ve akış yönünde hiç yükselmez."""
+    poly = karaKiyi[ada["ad"]]
+    cizgi = np.array(pr["nehir"], dtype=np.float64)
+    # ağız denize ulaşmıyorsa son doğrultuda denize uzat
+    yon = cizgi[-1] - cizgi[-2]
+    yon /= np.linalg.norm(yon)
+    for _ in range(40):
+        s = isaretliMesafe(cizgi[-1:, 0], cizgi[-1:, 1], poly)[0]
+        if s < -20.0:
+            break
+        cizgi = np.vstack([cizgi, cizgi[-1] + yon * 10.0])
+    p = nehirOrnekle(cizgi)
+    s = isaretliMesafe(p[:, 0], p[:, 1], poly)
+    # denizde 25 m'den sonrası gereksiz
+    son = np.argmax(s < -25.0) if (s < -25.0).any() else len(p)
+    p, s = p[:son + 1], s[:son + 1]
+    t = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+
+    yari = NEHIR_KAYNAK + (NEHIR_YARI - NEHIR_KAYNAK) * yumusak(0.0, 160.0, t) + NEHIR_AGIZ * (1.0 - yumusak(0.0, 60.0, s))
+    # genişlik akış boyunca hafifçe dalgalanır: kıyı çizgisi cetvelle çizilmiş gibi durmaz
+    yari = yari * (1.0 + 0.22 * fbm(t, np.zeros_like(t), 60.0, 7))
+
+    # su seviyesi ortadaki ve iki yakadaki oyulmamış arazinin en alçağına göre: yamaçta su yana taşmaz
+    pr["nehirProfil"] = None
+    yon = np.gradient(p, axis=0)
+    yon /= np.linalg.norm(yon, axis=1)[:, None]
+    dik = np.stack([-yon[:, 1], yon[:, 0]], 1)
+    hs = []
+    for k in (0.0, 1.0, -1.0):
+        q = p + dik * (yari + 6.0)[:, None] * k
+        hs.append(yukseklik(q[:, 0], q[:, 1], poly, ada["merkez"], pr, 0)[0])
+    su = np.minimum(hs[0] - 1.5, np.minimum(hs[1], hs[2]) - 0.8)
+    # kıyıya yaklaşırken deniz seviyesine in (metre başına 4 cm eğim sınırı)
+    su = np.minimum(su, NEHIR_DENIZ + 0.04 * np.maximum(s, 0.0))
+    su = np.maximum(su, NEHIR_DENIZ)
     for i in range(1, len(su)):
         su[i] = min(su[i], su[i - 1])
-    return p, np.maximum(su, 0.2)
+    return p, su, yari
+
+def nehirYakin(px, pz, profil):
+    """Her nokta için nehrin en yakın örneğine uzaklık, oradaki su seviyesi ve yarı genişlik."""
+    p, su, yari = profil
+    dr = np.empty(px.shape)
+    en = np.empty(px.shape, dtype=np.int64)
+    for i in range(0, len(px), 4096):
+        dx = px[i:i + 4096, None] - p[None, :, 0]
+        dz = pz[i:i + 4096, None] - p[None, :, 1]
+        d2 = dx * dx + dz * dz
+        e = np.argmin(d2, axis=1)
+        en[i:i + 4096] = e
+        dr[i:i + 4096] = np.sqrt(d2[np.arange(len(e)), e])
+    return dr, su[en], yari[en]
 
 def kucukProfil(ada):
     R = max(ada["yaricap"])
@@ -220,9 +272,9 @@ def kucukProfil(ada):
     if ad == "Twisty Canyon":
         p.update(tepeler=[{"konum": [0, 0], "yukseklik": H, "yaricap": R * 1.25, "bicim": "yayla"}], tepeKiyi=7.0, kanyon=True, kizil=True)
     elif ad == "Sunny Lagoon":
-        p.update(tepeler=[{"konum": [0, 0], "yukseklik": H, "yaricap": R * 0.95, "bicim": "kubbe"}], tepeKiyi=40.0, lagun=True, tumKumsal=True)
+        p.update(tepeler=[{"konum": [0, 0], "yukseklik": H, "yaricap": R * 0.95, "bicim": "kubbe"}], tepeKiyi=80.0, lagun=True, tumKumsal=True)
     elif ad == "Windmill Knoll":
-        p.update(tepeler=[{"konum": [10, 5], "yukseklik": H, "yaricap": R * 1.05, "bicim": "kubbe"}], tepeKiyi=35.0, cicek=True)
+        p.update(tepeler=[{"konum": [20, 10], "yukseklik": H, "yaricap": R * 1.05, "bicim": "kubbe"}], tepeKiyi=70.0, cicek=True)
     elif ad == "Rookstone Fort":
         p.update(tepeler=[{"konum": [0, 0], "yukseklik": H, "yaricap": R * 1.2, "bicim": "yayla"}], tepeKiyi=8.0)
     else:  # adacık
@@ -264,31 +316,30 @@ def yukseklik(px, pz, poly, merkez, pr, tohum):
         gurultu = fbm(px, pz, 7.0, tohum) * 1.5 * yumusak(0.0, 4.0, s)
     kara = kara + gurultu
 
-    # nehir yatağı: akış yönünde hiç yükselmeyen su seviyesinin 1,2 m altına oyulur
+    # nehir yatağı: su seviyesinin altına oyulur; düz taban yarı genişliğin 1 m içinde biter,
+    # şev suyun kenarından 7 m dışarıda araziye kavuşur. Su şeridi şevin içine gömülür, kenarı görünmez.
     if pr.get("nehirProfil") is not None:
-        np_, su = pr["nehirProfil"]
-        dx = px[:, None] - np_[None, :, 0]
-        dz = pz[:, None] - np_[None, :, 1]
-        d2 = dx * dx + dz * dz
-        en = np.argmin(d2, axis=1)
-        dr = np.sqrt(d2[np.arange(len(px)), en])
-        yatak = su[en] - 1.2
-        w = 1.0 - yumusak(6.0, 16.0, dr)
-        kara = kara * (1 - w) + np.minimum(kara, yatak) * w
+        dr, su, yari = nehirYakin(px, pz, pr["nehirProfil"])
+        yatak = su - 1.2 * np.clip(yari / 4.0, 0.35, 1.0)
+        w = 1.0 - yumusak(yari - 1.0, yari + 7.0, dr)
+        oyulmus = kara * (1 - w) + np.minimum(kara, yatak) * w
+        # suyun kenarından dışarısı su yüzeyinin altına inmez (alçak kıyıda şerit kenarı açıkta kalmasın)
+        kiyi = np.minimum(kara, su + 0.3)
+        kara = np.where(dr > yari + 1.0, np.maximum(oyulmus, kiyi), oyulmus)
 
     # kanyon: adayı kıvrılarak geçen dar yarık
     if pr.get("kanyon"):
         lx, lz = px - merkez[0], pz - merkez[1]
-        kz = 38.0 * np.sin(lx / 42.0) + 12.0 * np.sin(lx / 17.0)
+        kz = 76.0 * np.sin(lx / 84.0) + 24.0 * np.sin(lx / 34.0)
         dk = np.abs(lz - kz)
-        kara = np.minimum(kara, 3.0 + (kara - 3.0) * yumusak(9.0, 24.0, dk))
+        kara = np.minimum(kara, 3.0 + (kara - 3.0) * yumusak(14.0, 36.0, dk))
 
     # lagün: içte deniz suyuyla dolan çukur, güneye açılan ağız
     if pr.get("lagun"):
         lx, lz = px - merkez[0], pz - merkez[1]
         dn = np.hypot(lx / 1.15, lz)
-        ic = 1.0 - yumusak(40.0, 62.0, dn)
-        agiz = (1.0 - yumusak(8.0, 16.0, np.abs(lx - 10.0))) * (lz < 0)
+        ic = 1.0 - yumusak(80.0, 124.0, dn)
+        agiz = (1.0 - yumusak(16.0, 32.0, np.abs(lx - 20.0))) * (lz < 0)
         cukur = np.maximum(ic, agiz)
         kara = kara * (1 - cukur) + (-2.5) * cukur
 
@@ -367,10 +418,11 @@ def renkle(pr, hc, egim, sc, kumsal, tip, drn, cx, cz, tohum):
         koy((sc < 9) & (hc > 0.5) & ~(kumsal > 0.4), 6, 3)
 
     # nehir yatağı en son: yatak ıslak kum, kenar kum, oyulmuş şev açık toprak (yamaç kuralının üstüne yazar)
+    # drn: su kenarına göre uzaklık (eksi = suyun altı)
     if drn is not None:
-        koy((drn < 15.0) & (hc > -1.0), 4, 4)
-        koy((drn < 11.0) & (hc > -1.0), 5, 3)
-        koy((drn < 6.5) & (hc > -1.0), 5, 2)
+        koy((drn < 7.0) & (hc > -1.0), 4, 4)
+        koy((drn < 3.0) & (hc > -1.0), 5, 3)
+        koy((drn < -1.5) & (hc > -1.0), 5, 2)
 
     return hucreUV(satir, sutun)
 
@@ -482,7 +534,10 @@ def parcaYaz(ad, kol, kolC, verts, tris, H, S, KUM, pr, tohum, konum):
     if not tut.any():
         return 0
     tip = pr["bolge"].tip(cx, cz) if pr["bolge"] is not None else None
-    drn = cizgiMesafe(cx, cz, pr["nehir"]) if pr["nehir"] is not None else None
+    drn = None
+    if pr.get("nehirProfil") is not None:
+        dr, _, yari = nehirYakin(cx, cz, pr["nehirProfil"])
+        drn = dr - yari
     uv = renkle(pr, hc, egim, sc, kc, tip, drn, cx, cz, tohum)
 
     def sikistir(maske):
@@ -574,21 +629,35 @@ def uret(sadece=None):
 def nehirSuyu(ada, kol):
     """Nehir yatağının üstünde akan su şeridi; Unity'de su malzemesi alır."""
     pr = anaProfil(ada)
-    p, su = pr["nehirProfil"]
+    p, su, yariSu = pr["nehirProfil"]
     yon = np.gradient(p, axis=0)
     yon /= np.linalg.norm(yon, axis=1)[:, None]
     dik = np.stack([-yon[:, 1], yon[:, 0]], 1)
-    yari = 8.0
+    # şerit suyun görünen kenarından 4 m geniş: kenarları şevin içinde kalır, kıyı çizgisini arazi çizer
+    # kaynakta pay küçük: dar derede şerit ucu yamaçtan dışarı taşmasın
+    t = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+    yari = (yariSu + 1.0 + 3.0 * yumusak(0.0, 40.0, t))[:, None]
     sol, sag = p + dik * yari, p - dik * yari
     verts = []
     for i in range(len(p)):
         verts.append([sol[i, 0], sol[i, 1], su[i]])
         verts.append([sag[i, 0], sag[i, 1], su[i]])
-    verts = np.array(verts)
     tris = []
     for i in range(len(p) - 1):
         a, b, c, d = 2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 3
         tris += [[a, b, d], [a, d, c]]
+    # kaynakta yuvarlak uç: yarım daire yelpaze (kare kesik görünmez)
+    merkezI = len(verts)
+    verts.append([p[0, 0], p[0, 1], su[0]])
+    onceki = 0
+    for k in range(1, 8):
+        aci = math.pi * k / 8
+        q = p[0] + (dik[0] * math.cos(aci) - yon[0] * math.sin(aci)) * yari[0, 0]
+        verts.append([q[0], q[1], su[0]])
+        tris.append([merkezI, onceki, len(verts) - 1])
+        onceki = len(verts) - 1
+    tris.append([merkezI, onceki, 1])
+    verts = np.array(verts)
     tris = np.array(tris)
     # yüzler yukarı baksın
     v0, v1, v2 = verts[tris[:, 0]], verts[tris[:, 1]], verts[tris[:, 2]]

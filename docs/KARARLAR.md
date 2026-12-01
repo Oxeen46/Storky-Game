@@ -92,7 +92,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Kuş Adası evleri | 8–10 ev tipi; kuşa özgü mimari (yuvarlak hatlar, saz çatı, kuş evi ve yuva esintisi). | |
 | İlham | Ege ve Akdeniz kıyı kasabası; çam, zeytin, selvi. | |
 | Fabrika | Masalsı: borular, bacalar, renkli bantlar. | |
-| Keşif adaları | 4 ada, her biri ~100–300 m: Rookstone Fort (kale harabesi), Twisty Canyon (kanyon), Sunny Lagoon (lagün ve kumsal), Windmill Knoll (yel değirmenli tepe). Her birinde simge, küçük termik, bir mini oyun, bir yan görev ve 3 kartpostal. | |
+| Keşif adaları | 4 ada, her biri ~200–600 m: Rookstone Fort (kale harabesi, ~380 × 320 m), Twisty Canyon (kanyon, ~600 × 480 m), Sunny Lagoon (lagün ve kumsal, ~520 × 400 m), Windmill Knoll (yel değirmenli tepe, ~480 × 400 m). Her birinde simge, küçük termik, bir mini oyun, bir yan görev ve 3 kartpostal. | Oturum 13'te 2 katına çıkarıldı: eski boyda adanın üstü 10–20 saniyede geçiliyordu ve mini oyunlara (özellikle Canyon Rally) yer kalmıyordu. Yükseklikler aynı kaldı. |
 | Araçlar | Limanda tekneler var; araba yok. | |
 | Hareketli süsler | Az sayıda yel değirmeni, bayrak, çamaşır ipi; hareket shader ile. | |
 | İç mekânlar | Açık dünyadaki modellerin içi yok. Girilebilen yerde etkileşim → siyah ekran → ayrı iç mekân sahnesi. Kendi ev ve fabrika içi (Cradle Line salonu, müdür ofisi); gerekirse sonra eklenir. | |
