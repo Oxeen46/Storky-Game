@@ -20,6 +20,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri.
 - **Açık konular:** Termiklerin kesin yerleşimi (dünya planında öneri yerler var: Featherby'de kule yanı, Villamar'da Bell Tower Hill yanı, 2 büyük kayalık, her keşif adası), dalga uyarısının biçimi, kapaklanma animasyonunun ayrıntısı, parkur görevleri ve parkur checkpoint'leri.
 - **Ev numaraları (rafa kaldırıldı):** Bölgelerde evlere sırayla numara; rakamlar "modelde yazı yok" kuralına istisna olabilir. Ayrıntı [HIKAYE](HIKAYE.md) bölüm 25.
+- **Antigravity'yi ajanın çalıştırması:** Şartlar 1 Aralık 2026'da izin verecek şekilde değişti, SSS hâlâ çelişiyor. Birkaç gün sonra SSS'ye yeniden bakılacak; uygunsa KARARLAR'daki yasak ve `settings.json`'daki `agy` engeli kaldırılır.
 - **Mini oyunlar:** 8 mini oyun şimdilik kabul; yapım sırasında değişebilir.
 - **Düşünme seviyesi (öneri):** Varsayılan orta, zor işlerde (uçuş, kamera, zor hata) yüksek; her büyük iş için yeni oturum. Onaylanırsa KARARLAR "Çalışma düzeni"ndeki "oturumlar yüksek düşünme seviyesinde" satırı değişir.
 
@@ -29,7 +30,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - Mesh LOD geçişleri normal uçuş hızında (12–18 m/s) izlenecek; arazi parça sınırlarında çatlak olmadığına bakılacak.
 - Düşük ayarda bloom kapalı olmalı (standart); grafik ayarları menüsü yapılınca bağlanacak.
 - Orta ve Düşük ayarda deniz, sis ve faset görünümü RX 560'ta denenecek.
-- `kasif` alt ajanı ilk gerçek işte denenecek (`kodcu` Oturum 11'de çalıştı).
+- `kasif` ve `usta` alt ajanları ilk gerçek işte denenecek (`kodcu` Oturum 11'de çalıştı). `usta`nın Opus'a göre limit tasarrufu ilk Unity ve Blender işlerinde gözlenecek.
 - Görsel kotası: ilk görsel işinde Antigravity'nin kaçıncı görselde sınıra takıldığı not edilecek.
 
 ## Sonraki oturum için notlar

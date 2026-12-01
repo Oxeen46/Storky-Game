@@ -34,6 +34,6 @@ Bu repoya giren her ajan önce [AGENTS.md](AGENTS.md)'yi okur: ortak kurallar ve
 
 | Yer | İçerik |
 | --- | --- |
-| `.claude/agents/` | Alt ajanlar: `kodcu` (C# kodu), `kasif` (salt okuma araştırma) |
+| `.claude/agents/` | Alt ajanlar: `usta` (rutin Unity ve Blender işleri), `kodcu` (C# kodu), `kasif` (salt okuma araştırma) |
 | `.claude/skills/` | İş akışları: `model-hatti`, `gorsel-istek` (istek dosyası ve seçim sayfası), `oturum-kapat` |
 | `.claude/settings.json` | İzinler ve yasaklar |
