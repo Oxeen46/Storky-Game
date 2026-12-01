@@ -37,6 +37,14 @@ public class LeylekKamera : MonoBehaviour
     public float takipSertligi = 14f;
     public float gecisSuresi = 0.5f;
 
+    // Frende (Safa, Oturum 15): konma yeri görünsün diye kamera geri çekilir ve daha yukarıdan bakar
+    [Header("Frende")]
+    public float frenEkMesafe = 2f;
+    [Tooltip("Frende kameranın ek aşağı bakışı (derece).")]
+    public float frenEkPitch = 20f;
+    [Tooltip("Fren kamerasına geçiş ve dönüş süresi (sn).")]
+    public float frenKameraSuresi = 1f;
+
     // Etrafa bakma (havada)
     [Header("Havada etrafa bakma")]
     public float bakisEnFazlaYaw = 120f;
@@ -69,7 +77,7 @@ public class LeylekKamera : MonoBehaviour
     float yorungeYaw, yorungePitch;
     float bakisYaw, bakisPitch, sonBakisZamani;
     float bakisYawHizi, bakisPitchHizi;
-    float havaAgirlik;
+    float havaAgirlik, frenAgirlik;
     Quaternion havaRot;
     bool serbestMod;
 
@@ -149,7 +157,9 @@ public class LeylekKamera : MonoBehaviour
         }
 
         float hizOran = Mathf.InverseLerp(hizYavas, hizHizli, leylek.Hiz);
-        float hPitch = Mathf.Clamp(-leylek.Pitch * havaPitchOrani + havaEkPitch + bakisPitch, -80f, 80f);
+        frenAgirlik = Mathf.MoveTowards(frenAgirlik, havada && leylek.Frenliyor ? 1f : 0f, dt / Mathf.Max(0.01f, frenKameraSuresi));
+        float frenW = Mathf.SmoothStep(0f, 1f, frenAgirlik);
+        float hPitch = Mathf.Clamp(-leylek.Pitch * havaPitchOrani + havaEkPitch + frenEkPitch * frenW + bakisPitch, -80f, 80f);
         float hYaw = leylek.Yaw + bakisYaw;
         float hRoll = Mathf.Clamp(-leylek.Yatis * yatisOrani, -enFazlaKameraYatisi, enFazlaKameraYatisi);
         Quaternion hedefHava = Quaternion.Euler(hPitch, hYaw, hRoll);
@@ -173,7 +183,7 @@ public class LeylekKamera : MonoBehaviour
         // Birleştir
         float w = Mathf.SmoothStep(0f, 1f, havaAgirlik);
         Quaternion rot = Quaternion.Slerp(yerRot, havaRot, w);
-        float mesafe = Mathf.Lerp(yerMesafe, Mathf.Lerp(havaMesafeYavas, havaMesafeHizli, hizOran), w);
+        float mesafe = Mathf.Lerp(yerMesafe, Mathf.Lerp(havaMesafeYavas, havaMesafeHizli, hizOran) + frenEkMesafe * frenW, w);
         Vector3 pivot = leylek.transform.position + Vector3.up * Mathf.Lerp(yerPivotYuksekligi, havaPivotYuksekligi, w);
 
         Vector3 geri = rot * Vector3.back;

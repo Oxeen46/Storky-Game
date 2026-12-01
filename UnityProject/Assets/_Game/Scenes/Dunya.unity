@@ -2495,6 +2495,9 @@ MonoBehaviour:
   enFazlaKameraYatisi: 45
   takipSertligi: 14
   gecisSuresi: 0.5
+  frenEkMesafe: 2
+  frenEkPitch: 20
+  frenKameraSuresi: 1
   bakisEnFazlaYaw: 120
   bakisEnFazlaPitch: 50
   bakisDonusSuresi: 1.2
@@ -7979,10 +7982,7 @@ MonoBehaviour:
   checkpointBekleme: 1
   kalkisSuresi: 1
   durustanYukseklik: 6
-  durustanHiz: 0
-  yuruyerekHiz: 9
   kosarakYukseklik: 4
-  kosarakHiz: 14
   kanatAcmaYuksekligi: 3
   yercekimi: 6
   pitchHizi: 70
@@ -8002,8 +8002,8 @@ MonoBehaviour:
   rahatHiz: 15
   tabanSuruklenme: 0.03
   frenIvmesi: 3
-  frenEkAlcalma: 3
-  frenGecisSuresi: 2.5
+  frenAlcalmaTavani: 5
+  frenGecisSuresi: 2
   frenDonusHizi: 90
   frenIleriHiz: 6
   frenGeriHiz: 6
@@ -8103,9 +8103,8 @@ MonoBehaviour:
   irtifaSiniriSon: 150
   yerEtkisiMesafesi: 4
   yerEtkisiDolumCarpani: 3
-  frenKonmaMesafesi: 3
-  frenKonmaAlcalmasi: 1.2
   guvenliKonmaHizi: 10
+  guvenliDusmeYuksekligi: 10
   dikCarpmaAcisi: 35
   suSiyirmaOrani: 0.5
   suYaklasmaOrani: 0.75
