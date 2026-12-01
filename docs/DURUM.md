@@ -31,6 +31,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 - Zıplama tamponu (Oturum 16'da 2 katı): çift zıplama hissi, istemeden uçuşa geçmeme. Ağaçtan kendini bırakma. Önceki ayarlardan kalanlar: duruştan kalkış hissi, karada alçak uçuş, kanatla tırmanma hissi, R2'ye karşı kanadın değeri.
 - Yeni bulutlar oyunda uçarak görülecek (boy, yükseklik, sıklık).
+- **Uzak ayrıntı fazla mı? (Safa, Oturum 16):** Çok uzaktaki bulutlar bile çiziliyor, çok uzaktaki nesneler de fazla ayrıntılı geliyor gibi. Bakılacaklar: Mesh LOD eşikleri (arazi), uzak ada vekilleri (henüz yok), bulutların görünme mesafesi (şu an 6 km görüş mesafesinin tamamı, LOD yok), kamera uzak düzlemi. Performans ölçümüyle birlikte karar verilecek.
 - Kayalık yüzeylerine konma ve su sıyırma elle denenecek; su damlacıkları ajan tarafından görülemedi (kamera görüntüsü arayüzü içermiyor), yalnızca hatasız çalıştığı ölçüldü.
 - Klavyedeki takılma (sonraya): Safa build alıp deneyecek; bilgi yazısındaki (F2) kare süresi satırı yardımcı olur.
 - Mesh LOD geçişleri normal uçuş hızında (12–18 m/s) izlenecek; arazi parça sınırlarında çatlak olmadığına bakılacak.
