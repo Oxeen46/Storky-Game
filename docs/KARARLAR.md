@@ -106,16 +106,16 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | --- | --- | --- |
 | Dalış | Yok; ayrı tuş veya hareket değil. Burnu aşağı vermek yüksekliği hıza, kaldırmak hızı yüksekliğe çevirir. | Uçuş hareketleri: kanat çırpma, süzülme, fren, Air Roll. |
 | Süzülme | Varsayılan durum; Air Roll sırasında da sürer. | |
-| Burun açısı | Otomatik süzülme açısı ve otomatik hız ayarı yok; çubuk bırakılınca burun o anki açısını korur. | İleri hız kazandıran tek tuş R2. |
-| Enerji modeli | Toplam enerji = hız + yükseklik; hava direnci alçalma eğrisinin içindedir; hiçbir hareket bedava hız eklemez. Enerji yalnızca termik, yer etkisi ve stamina (A, R2) ile kazanılır. | Test: dalıp çıkan leylek düz süzülenden verimli olamaz. |
-| Alçalma eğrisi | Hız → alçalma: 0 → ~3,0 m/s; 6 → ~2,0; 9 → ~1,4; 12–14 → ~1,0–1,2 (en verimli); 18 → ~1,5; 25 → ~2,5. | |
-| Kanat çırpma (A) | Yalnızca yükseklik; tek, derin vuruş (~0,8–1,0 sn), vuruş bitmeden yenisi yok; vuruş başına ~4 m. | Kuvvet animasyonla senkron. |
-| İleri itme (R2) | Havada R2 basılı: en fazla ~18 m/s; stamina saniye başına. | L2 ve R2 birlikte basılırsa fren kazanır. |
-| Hız tavanları | R2 ~18 m/s, yer etkisi ~22 m/s, burun aşağı ~25 m/s. | |
+| Burun açısı | Çubuk bırakılınca burun yavaşça düz süzülmeye döner. Çok yavaşlayınca (fren basılı değilken) burun kısa süre düşer, leylek hız alıp toparlanır. Yana itilen çubuktaki küçük aşağı-yukarı burnu oynatmaz. | İleri hız kazandıran tuşlar R2 ve (az) A. |
+| Enerji modeli | Toplam enerji = hız + yükseklik; hiçbir hareket bedava hız eklemez. Düz süzülmede hız çok yavaş azalır (sürüklenme), yüksek hızda daha belirgin. Enerji yalnızca termik, yer etkisi ve stamina (A, R2) ile kazanılır. | Test: dalıp çıkan leylek düz süzülenden verimli olamaz. |
+| Alçalma eğrisi | Eğrinin biçimi korunur: en verimli hız 12–14 m/s, yavaşta ve hızlıda alçalma artar. Değerler denemeyle ayarlanır. | Güncel ayar DURUM'da. |
+| Kanat çırpma (A) | Tek, derin vuruş (~0,8–1,0 sn), vuruş bitmeden yenisi yok. Yükseklik ve az ileri hız verir: yavaşken daha çok hız, hızlıyken daha az yükseklik; her vuruş en az belirli bir hız artışı verir. Tam vuruş maliyeti yoksa çırpılmaz. | Kuvvet animasyonla senkron. |
+| İleri itme (R2) | Havada R2 basılı tutuldukça her hızda iter. ~18 m/s'ye kadar tam güç; üstünde gücü azalır, stamina maliyeti artar. En yüksek hıza R2 ile çıkılabilir ama pahalıdır. | L2 ve R2 birlikte basılırsa fren kazanır. |
+| Hız tavanı | En yüksek hız ~30 m/s (R2 veya dalış). | |
 | Tetikler | L2 ve R2 dijital. | |
-| Fren (L2) | Basılıyken kademeli, ~5 m/s², sıfıra kadar; yavaşladıkça daha hızlı alçalınır. Gövde dik, bacaklar aşağı, kuyruk yelpaze. | Konma noktasına yakınken otomatik ters çırpma ve yumuşak iniş; stamina harcamaz. |
-| Air Roll | L1 sol, R1 sağ, ~180°/sn, en fazla 45°, ters dönme yok; bırakınca açı korunur. | 5° altında 1 sn sonra kendiliğinden düzelir. |
-| Yatış ve dönüş | Yatış dönüş yaratır: 45°'de ~90°/sn; çubuk tek başına ~45°/sn; ters çubuk dönüşü azaltır; çubukla dönerken ~20° görsel eğilme. | Air Roll ek alçalma getirmez, her hızda açık. |
+| Fren (L2) | Basılıyken kademeli, ~5 m/s², sıfıra kadar; alçalmayı belirgin artırır; basılıyken A ve R2 kilitli. Gövde dik, bacaklar aşağı, kuyruk yelpaze. | Konma noktasına yakınken otomatik ters çırpma ve yumuşak iniş; stamina harcamaz. |
+| Air Roll | L1 sol, R1 sağ, ~180°/sn, en fazla 45°, ters dönme yok; bırakınca açı korunur. Düze yakınsa mıknatıs gibi düze oturur ve bunu görsel olarak hissettirir. | Hızlı ve hızı koruyan manevralar ve Air Roll'a özel parkur bölümleri için. |
+| Yatış ve dönüş | Yatış tek başına döndürmez. Çubuk döndürür (~45°/sn); yatıkken aynı yöne çubuk, yatış açısıyla kademeli olarak daha hızlı döndürür; ters yöne çubuk yavaşlatır. Dönüş hız kaybettirir; yatıkken kayıp açıya göre kademeli azalır. Çubukla dönerken ~20° görsel eğilme. | Air Roll ek alçalma getirmez, her hızda açık. |
 | Kontrol ekseni | Kontroller dünyaya göredir, gövdeye göre değil. | Tuşların anlamı yatışla değişmez. |
 | Yer etkisi | Zemine veya suya ~2 m'den yakınken (su ve düz açık alanlar) hız kaybı %60 azalır. | Net hız kazanılmaz. |
 
@@ -124,8 +124,8 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Harcama | Havada yalnızca A ve R2 harcar. | Yerden kalkış ve fren stamina harcamaz. |
-| Değerler | Havuz 100. A vuruş başına 10. R2 saniye başına 20. | |
-| Dolum | Konunca 2 sn'de tam; süzülürken saniyede 1. | Termikte özel kural yok (normal süzülme dolumu). |
+| Değerler | Havuz 100. A vuruş başına sabit maliyet. R2 saniye başına; ~18 m/s üstünde daha pahalı. | Güncel ayar DURUM'da. |
+| Dolum | Konunca 2 sn'de tam; süzülürken yavaşça dolar; R2 basılıyken dolmaz. | Termikte özel kural yok (normal süzülme dolumu). |
 | Stamina barı | Zelda BotW tarzı; yeşil, 25 altında sarı, 10 altında kırmızı. | Düşük stamina sesi yok. |
 | Rüzgâr ve zaman | Genel rüzgâr sistemi yok. Gün döngüsü yok. | |
 | Dünya sınırı | 120 m'den sonra A'nın verdiği yükseklik azalır, 150 m'de sıfır; termikler 120 m'yi geçmez. Harita kenarında, adalardan ~1 km uzakta yoğunlaşan sis; leylek nazikçe geri çevrilir. | Görünmez duvar yok. |
@@ -151,7 +151,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Yerde | Durma, yürüme, R2 ile koşma, A ile zıplama. | Etkileşim yalnızca yerde. |
-| Kalkış | A → zıplama; havadayken tekrar A → kalkış (2–3 güçlü vuruş) → uçuş. Kalkış bedava: duruştan ~6 m ve ~9 m/s, koşarak ~4 m ve ~12 m/s. | Çatıdan düşerken A kanat açar. |
+| Kalkış | A → zıplama; havadayken tekrar A → kalkış (2–3 güçlü vuruş) → uçuş. Kalkış bedava: duruştan ~6 m ve ~9 m/s, koşarak ~4 m ve koşma hızından yavaş olmayan bir hız. | Çatıdan düşerken A kanat açar. |
 | İniş | L2 → fren → iniş. | |
 | Fizik ve animasyon | Hareketi fizik sürer, animasyon değil (root motion kapalı). | Vuruş kuvveti animasyon olayıyla senkron. |
 | Animasyon kapsamı | Air Roll ve stall için ayrı animasyon yok. | Air Roll'u kod döndürür; stall pitch pozlarıyla. |
