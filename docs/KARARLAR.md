@@ -25,7 +25,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Hazır modeller | Önce CC0. CC-BY de kullanılabilir: Claude modeli inceler (kalite, standarda uygunluk, ne için kullanılacağı), kararını verir ve kullanmadan önce Safa'ya sorar. Kullanılan her hazır model [CREDITS](../CREDITS.md)'e yazılır; CC-BY'de yapanın adı oyundaki emeği geçenler ekranında da yer alır. | CC-BY-SA, CC-BY-ND ve CC-BY-NC kullanılmaz. |
 | Meshy | Pro: 830 kredi: 680 aylık (her ayın 12'sinde yenilenir) + 150 kalıcı; gerekirse ek kredi alınabilir. Aylık kredi yenilenmeden önce kullanılır. | Meshy'nin web'deki Agent kredisi ajanlarca kullanılamaz. |
 | Others klasörü | `Documents/Others/Storky-Others`: referanslar, konseptler ve ham çıktılar repo dışında, düzenli klasör ve adlarla tutulur. Her varlığın bütün ham dosyaları tek klasörde: `Varliklar/<VarlikAdi>/`. Görsel istek dosyaları `Istekler/`. Referansları Claude toplar, Safa seçer. | Düzen `Others/Storky-Others/OKUBENI.md`'de. |
-| Ölçek | 1 Unity birimi = 1 m. Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylekle uyumlu). Ağaçlar ~6–10 m, gerçeğinden biraz küçük. | Leylek dünyada kaybolmasın, ağaçlar konma noktası olarak okunsun. |
+| Ölçek | 1 Unity birimi = 1 m. Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylekle uyumlu). Ağaçlar türe göre: küçük 4–6 m (zeytin, meyve, çalımsı), orta 7–10 m (meşe, fıstık çamı), büyük 11–14 m (çınar, selvi, kavak); gerçeğinden biraz küçük. İki katlı ev mahyası ~8 m. | Leylek dünyada kaybolmasın, ağaçlar konma noktası olarak okunsun. |
 | Model teslimi | Her model tek parça teslim edilir; uzakta sadeleşmeyi Unity'nin Mesh LOD'u otomatik yapar. `.blend` dosyasında yalnızca model ve çarpışma mesh'i bulunur. | Otomatik sonuç kötüyse yalnızca o model için elle sade hâl yapılır. |
 | Oyun dili | Ana dil İngilizce: menüler, arayüz, diyalog yazıları, karakter ve yer adları. Türkçe sonradan ikinci dil olarak eklenebilir. | Oyundaki bütün metinler baştan bir metin tablosunda tutulur, koda gömülmez. Dosya, klasör ve kod adları Türkçe kalır; oyuncu görmez. |
 | Ton ve yaş kitlesi | Her yaşa uygun, sıcak iş yeri komedisi. Küfür, şiddet, silah, avcı, bayıltma ve yaralanma yok. Tek tehlike uçuşun kendisi: çarpma ve suya düşme. | Mizah: iş yeri rekabeti, bürokrasi, yanlış anlaşılmalar, insanlardan gizli fabrika. |
@@ -113,9 +113,9 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | İleri itme (R2) | Havada R2 basılı tutuldukça her hızda iter. ~18 m/s'ye kadar tam güç; üstünde gücü azalır, stamina maliyeti artar. En yüksek hıza R2 ile çıkılabilir ama pahalıdır. | L2 ve R2 birlikte basılırsa fren kazanır. |
 | Hız tavanı | En yüksek hız ~30 m/s (R2 veya dalış). | |
 | Tetikler | L2 ve R2 dijital. | |
-| Fren (L2) | Basılıyken kademeli, ~5 m/s², sıfıra kadar; alçalmayı belirgin artırır; basılıyken A ve R2 kilitli. Gövde dik, bacaklar aşağı, kuyruk yelpaze. | Konma noktasına yakınken otomatik ters çırpma ve yumuşak iniş; stamina harcamaz. |
+| Fren (L2) | Basılıyken kademeli, ~3 m/s², sıfıra kadar; alçalmayı biraz artırır (kademeli devreye girer); basılıyken A, R2 ve Air Roll kilitli. Frende sol çubuk burnu oynatmaz: sağ/sol hızdan bağımsız rahat döndürür (~90°/sn); ileri itince yavaşça ileri süzülür (~4 m/s), geri çekince geri gider (~2 m/s), bırakınca durur. Gövde dik, bacaklar aşağı, kuyruk yelpaze. | Konma noktasına yakınken otomatik ters çırpma ve yumuşak iniş; stamina harcamaz. Konmayı kolaylaştırmak için (Safa, Oturum 15). |
 | Air Roll | L1 sol, R1 sağ, ~180°/sn, en fazla 45°, ters dönme yok; bırakınca açı korunur. Düze yakınsa mıknatıs gibi düze oturur ve bunu görsel olarak hissettirir. | Hızlı ve hızı koruyan manevralar ve Air Roll'a özel parkur bölümleri için. |
-| Yatış ve dönüş | Yatış tek başına döndürmez. Çubuk döndürür (~45°/sn); yatıkken aynı yöne çubuk, yatış açısıyla kademeli olarak daha hızlı döndürür; ters yöne çubuk yavaşlatır. Dönüş hız kaybettirir; yatıkken kayıp açıya göre kademeli azalır. Çubukla dönerken ~20° görsel eğilme. | Air Roll ek alçalma getirmez, her hızda açık. |
+| Yatış ve dönüş | Yatış tek başına döndürmez. Çubuk döndürür (~60°/sn; 45° yatıkken ~120°/sn); yatıkken aynı yöne çubuk, yatış açısıyla kademeli olarak daha hızlı döndürür; ters yöne çubuk yavaşlatır. Dönüş hız kaybettirir; yatıkken kayıp açıya göre kademeli azalır. Çubukla dönerken ~20° görsel eğilme. | Air Roll ek alçalma getirmez, her hızda açık. |
 | Kontrol ekseni | Kontroller dünyaya göredir, gövdeye göre değil. | Tuşların anlamı yatışla değişmez. |
 | Yer etkisi | Zemine veya suya ~2 m'den yakınken (su ve düz açık alanlar) hız kaybı %60 azalır. | Net hız kazanılmaz. |
 
@@ -129,7 +129,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Stamina barı | Zelda BotW tarzı; yeşil, 25 altında sarı, 10 altında kırmızı. | Düşük stamina sesi yok. |
 | Rüzgâr ve zaman | Genel rüzgâr sistemi yok. Gün döngüsü yok. | |
 | Dünya sınırı | 120 m'den sonra A'nın verdiği yükseklik azalır, 150 m'de sıfır; termikler 120 m'yi geçmez. Harita kenarında, adalardan ~1 km uzakta yoğunlaşan sis; leylek nazikçe geri çevrilir. | Görünmez duvar yok. |
-| Termik | Dikey silindir, çapı 5–20 m; adalarda ve denizdeki büyük kayalıklarda, açık denizde yok. İçinde yavaşça tepeye yükselinir (asılıyken net ~2 m/s), itme son ~10 m'de söner. | L2 ile paraşüt pozunda yerinde yükselinir; daire çizmek gerekmez. |
+| Termik | Dikey silindir, çapı 5–20 m; adalarda ve denizdeki büyük kayalıklarda, açık denizde yok. İçinde tepeye yükselinir (asılıyken net ~10 m/s), itme son ~10 m'de söner. Termik yalnızca yükseklik verir; leyleğin hızına dokunmaz, hızı kontrol etmek oyuncuya aittir. | L2 ile paraşüt pozunda yerinde yükselinir; daire çizmek gerekmez. |
 | Termik ve checkpoint | Termik aynı zamanda checkpoint'tir. | |
 | Termik yükseklikleri | Kayalık ~40 m, keşif adası ~50 m, ana ada ~90 m. | |
 | Termik sayısı | Her ana adada 1 büyük, her keşif adasında 1 küçük; ayrıca büyük kayalıklarda. | |
@@ -160,8 +160,8 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 
 | Konu | Karar | Not |
 | --- | --- | --- |
-| Çarpma | Kasaba dahil her yerde: 10 m/s altında konma normal; 10 m/s üstünde yere değme → komik kapaklanma (~1 sn) → yanma → checkpoint. Duvar, kayalık veya direğe dik çarpma yanmadır (sıyırmak değil). | Suya dalma ve suya yavaş inme yanmadır. |
-| Su sıyırma | Suya hafif temas (açı < 20°, hız > 10 m/s): su sıyırma, sürtünme sesi, hızın üçte biri kaybolur. | Dalgaya her temas yanmadır. |
+| Çarpma | Kasaba dahil her yerde: konulabilir zemine 10 m/s ve altında değince konulur; 10 m/s üstünde yere değme → komik kapaklanma (~1 sn) → yanma → checkpoint. Konulamayan dik yüzeye (duvar, kayalık, direk) 10 m/s ve altında değmek hiçbir şey yapmaz: hız kaybı yok, leylek yüzey boyunca kayar. 10 m/s üstünde dik çarpma (~35°'den dik) yanmadır; daha yatık temas hız kaybı olmadan sıyırır. | Suya dalma ve suya yavaş inme yanmadır. |
+| Su sıyırma | Suya hafif temas (açı < 20°, hız > 10 m/s): su sıyırma, sürtünme sesi; hız kaybı yok. Uyarı: suya değerken ekranın alt kenarında su damlacıkları ve hafif gamepad titreşimi; sudan çıkınca damlacıklar ~1,5 sn'de yavaşça kaybolur. | Dalgaya her temas yanmadır. |
 | Karada sığ temas | Yanmadır. | |
 | Checkpoint | Leylek su dışındaki sabit bir yüzeyde 1 sn durunca konumu kaydedilir; termiğe girince de kaydedilir; hareketli objeler sayılmaz. Tek konum tutulur, ek maliyet yok. | Dönüşte kısa kararma, stamina dolu, taşınan bebek geri gelir. |
 | Konma aralığı | Açık dünyada iki konma noktası arası en fazla ~650 m / ~50 sn uçuş. | |

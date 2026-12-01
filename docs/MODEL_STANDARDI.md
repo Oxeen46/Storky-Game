@@ -31,7 +31,7 @@ Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu s
 | Konu | Kural |
 | --- | --- |
 | Birim | 1 Unity birimi = 1 m. Blender'da Metric, Unit Scale 1,0, uzunluk metre. |
-| Referans ölçüler | Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylek: boy 1,0–1,25 m, kanat 1,55–2,15 m). İnsan ~1,75 m. Kapı 2,1 × 0,9 m. Kat yüksekliği 3,0 m. Ağaç ~6–10 m (gerçeğinden biraz küçük; leylek dünyada kaybolmaz). |
+| Referans ölçüler | Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylek: boy 1,0–1,25 m, kanat 1,55–2,15 m). İnsan ~1,75 m. Kapı 2,1 × 0,9 m. Kat yüksekliği 3,0 m. Ağaç türe göre üç boy: küçük 4–6 m (zeytin, meyve, çalımsı), orta 7–10 m (meşe, fıstık çamı), büyük 11–14 m (çınar, selvi, kavak); gerçeğinden biraz küçük, leylek dünyada kaybolmaz. İki katlı ev mahyası ~8 m (Oturum 15 ölçek denemesi). |
 | Ölçü kontrolü | Modelleme sırasında yanına 1,1 m'lik basit bir leylek silüeti konur; işi bitince silinir. |
 | Yön | Model Unity'de +Z'ye bakar; bunun için Blender'da +Y'ye bakar (Blender'ın arka görünümünden yüzü görünür). Eksen eşleşmesi: Blender X → Unity X, Blender Y → Unity Z, Blender Z → Unity Y (Oturum 11 denemesi). Unity'ye gelince rotasyon 0/0/0, ölçek 1/1/1 olmalı. |
 | Pivot | Zemindeki tabanın ortasında. Karakterde iki ayağın arası. Kapı ve kapakta menteşe. Modüler parçalarda ızgara köşesi. |
@@ -147,7 +147,7 @@ Satır ve sütun 0'dan başlar; satır 0 en üstte. Hücre merkezinin UV'si: `u 
 | Arazi | Unity Terrain değil, Blender'da üretilen düz gölgeli mesh. Ada 250 × 250 m parçalara bölünür; parça kenarlarındaki vertex'ler komşusuyla birebir hizalıdır. |
 | Konma yüzeyi | Çatı, kaya ve arazi eğimi modelde neyse çarpışmada da odur; çatı eğimi ile konma yüzeyi örtüşür. |
 | Modüler bina kiti | Duvar, çatı, kapı, pencere, baca ve çit parçaları Blender'da kit olarak üretilir. Her ev tipi bu parçalardan kurulup tek mesh olarak birleştirilerek dışa aktarılır (12–15 ev tipi × 2–3 renk sürümü). |
-| Bitki örtüsü | Ağaçlar ~6–10 m. Her ağaç türünden 3–5 silüet. Çimen öbekleri yalnızca yakından görülen yerlerde ve az; geniş çimen alanı arazi rengiyle verilir. |
+| Bitki örtüsü | Ağaçlar türe göre küçük 4–6, orta 7–10, büyük 11–14 m (bölüm 3). Her ağaç türünden 3–5 silüet. Çimen öbekleri yalnızca yakından görülen yerlerde ve az; geniş çimen alanı arazi rengiyle verilir. |
 | Deniz | Kameraya göre hareket eden düz gölgeli ızgara mesh ve deniz shader'ı; derinliğe göre renk ve kıyıda köpük şeridi. Engel dalgaları ayrı mesh ve ayrı çarpışmadır. |
 | Gökyüzü ve bulut | Gök rengi geçişi shader'la; bulutlar birkaç fasetli 3D model (50–200 üçgen), gölge düşürmez. |
 | Yön bulma | Simge yapılar havadan, uçuş rotasından ayırt edilebilir silüete sahiptir. |

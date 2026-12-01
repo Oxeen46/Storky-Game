@@ -12,8 +12,8 @@ public class Termik : MonoBehaviour
     [Range(5f, 20f)] public float cap = 16f;
     [Tooltip("Tabandan tepeye yükseklik (m). Ana ada ~90, keşif adası ~50, kayalık ~40.")]
     public float yukseklik = 90f;
-    [Tooltip("İçinde asılıyken net yükselme (m/s).")]
-    public float guc = 2f;
+    [Tooltip("İçinde asılıyken net yükselme (m/s). Yalnızca yükseklik verir; leyleğin hızına dokunmaz.")]
+    public float guc = 10f;
     [Tooltip("İtme tepedeki bu kadar metrede kademeli söner (m).")]
     public float sonmeMesafesi = 10f;
     [Tooltip("Kenarda gücün kalan oranı (merkezde 1).")]

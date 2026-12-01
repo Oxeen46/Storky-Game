@@ -64,9 +64,9 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Çubuk bırakılınca burnun düz süzülmeye dönme hızı (derece/sn).")]
     public float pitchDuzelmeHizi = 35f;
     [Tooltip("Çubuğun düz uçarken verdiği dönüş (derece/sn).")]
-    public float cubukDonusHizi = 45f;
-    [Tooltip("Tam yatıkken aynı yöne çubuğun ek dönüşü (derece/sn): 45 + 90 = 135°/sn. Yatış tek başına döndürmez.")]
-    public float yatisDonusEki = 90f;
+    public float cubukDonusHizi = 60f;
+    [Tooltip("Tam yatıkken aynı yöne çubuğun ek dönüşü (derece/sn): 60 + 60 = 120°/sn. Yatış tek başına döndürmez.")]
+    public float yatisDonusEki = 60f;
     [Tooltip("Tam yatıkken ters yöne çubuğun dönüşü bu oranda azalır.")]
     [Range(0f, 1f)] public float tersCubukAzalmasi = 0.6f;
     public float rollHizi = 180f;
@@ -85,9 +85,22 @@ public class LeylekHareket : MonoBehaviour
     public float rahatHiz = 15f;
     [Tooltip("Her hızdaki çok küçük sabit hız kaybı (m/s²); düz süzülmede hız çok yavaş azalır.")]
     public float tabanSuruklenme = 0.03f;
-    public float frenIvmesi = 5f;
-    [Tooltip("Fren basılıyken eklenen alçalma (m/s).")]
-    public float frenEkAlcalma = 3f;
+    // Fren (paraşüt hali): hız çubuğun istediği hıza kademeli iner; burun ve Air Roll kilitli
+    [Header("Fren")]
+    [Tooltip("Frende hızın değişme ivmesi (m/s²).")]
+    public float frenIvmesi = 3f;
+    [Tooltip("Fren basılıyken eklenen alçalma (m/s); kademeli devreye girer.")]
+    public float frenEkAlcalma = 1f;
+    [Tooltip("Fren ek alçalmasının tam devreye girme süresi (sn).")]
+    public float frenGecisSuresi = 0.7f;
+    [Tooltip("Frende çubuğun sağ/sol dönüşü (derece/sn), hızdan bağımsız.")]
+    public float frenDonusHizi = 90f;
+    [Tooltip("Frende çubuk ileri itilince süzülme hızı (m/s).")]
+    public float frenIleriHiz = 4f;
+    [Tooltip("Frende çubuk geri çekilince geri gitme hızı (m/s).")]
+    public float frenGeriHiz = 2f;
+
+    [Header("Uçuş (devam)")]
     public float hizTavani = 30f;
     [Tooltip("Fren basılı değilken bu hızın altında burun kendiliğinden düşer.")]
     public float stallHizi = 3f;
@@ -150,6 +163,8 @@ public class LeylekHareket : MonoBehaviour
     public bool Itiyor { get; private set; }
     public float DikeyHiz { get; private set; }
     public float TermikOrani { get; private set; }
+    [Tooltip("Son su sıyırma temasının zamanı (Time.time); damlacık ve titreşim okur.")]
+    public float SonSuTemasi { get; private set; } = -10f;
     public float KanatVurusIlerleme => kanatT >= 0f ? kanatT / kanatVurusSuresi : -1f;
     public float KalkisIlerleme => durum == Durum.Kalkis ? durumT / kalkisSuresi : -1f;
     public float KapaklanmaSuresiGecen => durum == Durum.Kapaklanma ? durumT : 0f;
@@ -178,6 +193,7 @@ public class LeylekHareket : MonoBehaviour
     Vector3 kapaklanmaHizi;
     bool isinlandi;
     Termik oncekiTermik;
+    float frenOrani;
 
     // Checkpoint
     Vector3 checkpointKonum;
@@ -436,12 +452,14 @@ public class LeylekHareket : MonoBehaviour
         bool itme = giris.Itme && !fren;
         Frenliyor = fren;
         CubukDonus = g.x;
+        frenOrani = fren ? Mathf.MoveTowards(frenOrani, 1f, dt / Mathf.Max(0.01f, frenGecisSuresi)) : 0f;
 
-        // Burun açısı: çubuk bırakılınca yavaşça düz süzülmeye döner.
+        // Burun açısı: çubuk bırakılınca yavaşça düz süzülmeye döner. Frende çubuk burnu oynatmaz.
         // Çubuk yana itilirken parmağın verdiği küçük aşağı-yukarı burnu oynatmasın: eşik yana itme oranında büyür.
         float pitchHam = giris.pitchTers ? g.y : -g.y;
         float pitchEsigi = pitchOluBolge + pitchYanEsigi * Mathf.Abs(g.x);
         float pitchGirdi = Mathf.Sign(pitchHam) * Mathf.Max(0f, Mathf.Abs(pitchHam) - pitchEsigi) / Mathf.Max(0.01f, 1f - pitchEsigi);
+        if (fren) pitchGirdi = 0f;
         if (pitchGirdi != 0f)
             pitch = Mathf.Clamp(pitch + pitchGirdi * pitchHizi * dt, -enFazlaPitch, enFazlaPitch);
         else if (fren || hiz >= stallHizi)
@@ -451,29 +469,31 @@ public class LeylekHareket : MonoBehaviour
         if (!fren && hiz < stallHizi)
             pitch = Mathf.MoveTowards(pitch, stallPitch, stallDususHizi * dt);
 
-        // Air Roll: bırakınca açı korunur; düze yakınsa mıknatıs gibi düze oturur
-        bool rollBasili = giris.RollSol || giris.RollSag;
-        if (giris.RollSol) yatis -= rollHizi * dt;
-        if (giris.RollSag) yatis += rollHizi * dt;
+        // Air Roll: bırakınca açı korunur; düze yakınsa mıknatıs gibi düze oturur. Frende kilitli, yumuşakça düze döner.
+        bool rollBasili = !fren && (giris.RollSol || giris.RollSag);
+        if (!fren && giris.RollSol) yatis -= rollHizi * dt;
+        if (!fren && giris.RollSag) yatis += rollHizi * dt;
         yatis = Mathf.Clamp(yatis, -enFazlaYatis, enFazlaYatis);
-        if (!rollBasili && yatis != 0f && Mathf.Abs(yatis) < yatisMiknatisAcisi)
+        if (!rollBasili && yatis != 0f && (fren || Mathf.Abs(yatis) < yatisMiknatisAcisi))
         {
             yatis = Mathf.MoveTowards(yatis, 0f, yatisMiknatisHizi * dt);
             if (yatis == 0f) DuzeOturmaZamani = Time.time;
         }
 
-        // Dönüş: çubuk döndürür; yatış aynı yöndeki çubuğu hızlandırır, ters yöndekini yavaşlatır (kontroller dünyaya göre)
+        // Dönüş: çubuk döndürür; yatış aynı yöndeki çubuğu hızlandırır, ters yöndekini yavaşlatır (kontroller dünyaya göre).
+        // Frende hızdan bağımsız sabit dönüş, hız kaybı yok.
         float yatisOrani = yatis / Mathf.Max(1f, enFazlaYatis);
-        float donusHizi = g.x * yatisOrani >= 0f
-            ? cubukDonusHizi + yatisDonusEki * Mathf.Abs(yatisOrani)
-            : cubukDonusHizi * (1f - tersCubukAzalmasi * Mathf.Abs(yatisOrani));
+        float donusHizi = fren ? frenDonusHizi
+            : g.x * yatisOrani >= 0f
+                ? cubukDonusHizi + yatisDonusEki * Mathf.Abs(yatisOrani)
+                : cubukDonusHizi * (1f - tersCubukAzalmasi * Mathf.Abs(yatisOrani));
         yaw += g.x * donusHizi * dt;
 
         // Hız: burun açısı, dönüş, itme, fren
         float sinP = Mathf.Sin(pitch * Mathf.Deg2Rad);
         hiz -= yercekimi * sinP * dt;
         // Dönüş hız kaybettirir; yatıkken (Air Roll) daha az: 0° → tam, 45° → 0,3
-        hiz -= donusHizKaybi * Mathf.Abs(g.x) * Mathf.Lerp(1f, yatikDonusKayipOrani, Mathf.Abs(yatisOrani)) * dt;
+        if (!fren) hiz -= donusHizKaybi * Mathf.Abs(g.x) * Mathf.Lerp(1f, yatikDonusKayipOrani, Mathf.Abs(yatisOrani)) * dt;
         // R2: tavana kadar tam güç; tavanın üstünde güç azalır, maliyet artar (en yüksek hıza R2 ile çıkılabilir ama pahalı)
         float yuksekHiz = Mathf.InverseLerp(itmeTavani, hizTavani, hiz);
         if (itme && hiz < hizTavani && stamina.ItmeHarca(dt, yuksekHiz))
@@ -483,15 +503,20 @@ public class LeylekHareket : MonoBehaviour
         }
         // Sürüklenme: düz süzülmede hız çok yavaş azalır, rahat hızın üstünde belirgin
         float fazla = Mathf.Max(0f, hiz - rahatHiz);
-        hiz -= (tabanSuruklenme + suruklenmeKatsayisi * fazla * fazla) * dt;
-        if (fren) hiz = Mathf.Max(0f, hiz - frenIvmesi * dt);
-        hiz = Mathf.Clamp(hiz, 0f, hizTavani);
+        if (hiz > 0f) hiz = Mathf.Max(0f, hiz - (tabanSuruklenme + suruklenmeKatsayisi * fazla * fazla) * dt);
+        // Fren: hız kademeli olarak çubuğun istediği hıza iner (ileri itince yavaş süzülme, geri çekince geri, bırakınca durma)
+        if (fren)
+        {
+            float hedefHiz = g.y >= 0f ? frenIleriHiz * g.y : frenGeriHiz * g.y;
+            hiz = Mathf.MoveTowards(hiz, hedefHiz, frenIvmesi * dt);
+        }
+        hiz = Mathf.Clamp(hiz, fren ? -frenGeriHiz : 0f, hizTavani);
 
         // Alçalma
-        float alcalma = alcalmaEgrisi.Evaluate(hiz);
+        float alcalma = alcalmaEgrisi.Evaluate(Mathf.Abs(hiz));
         bool yerEtkisi = YerUstu < yerEtkisiMesafesi;
         if (yerEtkisi) alcalma *= yerEtkisiOrani;
-        if (fren) alcalma += frenEkAlcalma;
+        if (fren) alcalma += frenEkAlcalma * frenOrani;
         if (fren && YerUstu < frenKonmaMesafesi)
         {
             // yumuşak iniş (otomatik ters çırpma)
@@ -544,17 +569,18 @@ public class LeylekHareket : MonoBehaviour
             if (SuMu(hit.collider)) { SuTemas(hiz3, hit.point.y); return; }
             if (hit.normal.y >= egimCos)
             {
-                if (hiz3.magnitude < guvenliKonmaHizi) Kon();
+                // konulabilir zemin: konma hızı ve altında konulur, üstünde kapaklanma
+                if (hiz3.magnitude <= guvenliKonmaHizi) Kon();
                 else Kapaklan(false);
                 return;
             }
-            // duvar: dik gelince yanma, yatık gelince sıyırma
+            // Duvar (konulamayan dik yüzey): yalnızca konma hızının üstünde dik çarpma yanmadır.
+            // Diğer her temasta leylek yüzey boyunca kayar; hız kaybı yok.
             float aci = Mathf.Asin(Mathf.Clamp01(Vector3.Dot(hiz3.normalized, -hit.normal))) * Mathf.Rad2Deg;
-            if (aci > dikCarpmaAcisi && hiz3.magnitude > 3f) { Kapaklan(false); return; }
+            if (aci > dikCarpmaAcisi && hiz3.magnitude > guvenliKonmaHizi) { Kapaklan(false); return; }
             Vector3 n = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
             Vector3 kay = Vector3.ProjectOnPlane(Yon(yaw, 0f), n);
             if (kay.sqrMagnitude > 0.01f) yaw = Mathf.Atan2(kay.x, kay.z) * Mathf.Rad2Deg;
-            hiz *= Mathf.Cos(aci * Mathf.Deg2Rad);
         }
 
         // Ayak teması: gövde küresi ayaktan yukarıda olduğu için zemin ve deniz ayrıca denetlenir
@@ -563,19 +589,20 @@ public class LeylekHareket : MonoBehaviour
         {
             if (SuMu(ayak.collider)) { SuTemas(hiz3, ayak.point.y); return; }
             if (ayak.normal.y < egimCos) return;
-            if (hiz3.magnitude < guvenliKonmaHizi) Kon();
+            if (hiz3.magnitude <= guvenliKonmaHizi) Kon();
             else Kapaklan(false);
         }
     }
 
-    // Su teması: hafif açı ve yeterli hızda sıyırma, değilse yanma
+    // Su teması: hafif açı ve yeterli hızda sıyırma (hız kaybı yok; uyarı damlacık ve titreşimle), değilse yanma.
+    // Sıyırırken leylek su yüzeyinde tutulur ve burun en az düze gelir; hız düşerse ya da dik inilirse yanılır.
     void SuTemas(Vector3 hiz3, float suY)
     {
         float aci = Mathf.Asin(Mathf.Clamp(-hiz3.normalized.y, -1f, 1f)) * Mathf.Rad2Deg;
         if (durum == Durum.Ucus && aci < suSiyirmaAcisi && hiz3.magnitude > suSiyirmaHizi)
         {
-            hiz *= 2f / 3f;
-            pitch = Mathf.Max(pitch, 8f);
+            SonSuTemasi = Time.time;
+            pitch = Mathf.Max(pitch, 0f);
             Vector3 p = transform.position;
             p.y = Mathf.Max(p.y, suY + 0.05f);
             transform.position = p;

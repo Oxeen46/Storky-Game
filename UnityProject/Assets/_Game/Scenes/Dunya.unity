@@ -3161,7 +3161,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 16
   yukseklik: 90
-  guc: 2
+  guc: 10
   sonmeMesafesi: 10
   kenarOrani: 0.6
   halkalariGoster: 1
@@ -7404,6 +7404,7 @@ GameObject:
   - component: {fileID: 2125955764}
   - component: {fileID: 2125955763}
   - component: {fileID: 2125955762}
+  - component: {fileID: 2125955768}
   m_Layer: 0
   m_Name: Leylek
   m_TagString: Untagged
@@ -7496,8 +7497,8 @@ MonoBehaviour:
   pitchHizi: 70
   enFazlaPitch: 70
   pitchDuzelmeHizi: 35
-  cubukDonusHizi: 45
-  yatisDonusEki: 90
+  cubukDonusHizi: 60
+  yatisDonusEki: 60
   tersCubukAzalmasi: 0.6
   rollHizi: 180
   enFazlaYatis: 45
@@ -7509,8 +7510,12 @@ MonoBehaviour:
   suruklenmeKatsayisi: 0.0025
   rahatHiz: 15
   tabanSuruklenme: 0.03
-  frenIvmesi: 5
-  frenEkAlcalma: 3
+  frenIvmesi: 3
+  frenEkAlcalma: 1
+  frenGecisSuresi: 0.7
+  frenDonusHizi: 90
+  frenIleriHiz: 4
+  frenGeriHiz: 2
   hizTavani: 30
   stallHizi: 3
   stallPitch: -20
@@ -7666,6 +7671,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2125955768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1f9055583cfd0943978b629b2bce6a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeylekSuUyarisi
+  leylek: {fileID: 2125955764}
+  damlaSayisi: 16
+  seritOrani: 0.28
+  boyut: {x: 18, y: 54}
+  sonmeSuresi: 1.5
+  kayma: 40
+  dusukMotor: 0.12
+  yuksekMotor: 0.3
 --- !u!1001 &2145391808
 PrefabInstance:
   m_ObjectHideFlags: 0
