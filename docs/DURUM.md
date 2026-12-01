@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 12](oturumlar/Oturum-12.md) · Deniz, gökyüzü, sis ve arazi boyaması
+**Son oturum:** [Oturum 13](oturumlar/Oturum-13.md) · Bağlam tasarrufu, usta alt ajanı, nehirler ve büyük keşif adaları
 
 **Aşama:** `Dunya` sahnesinde boyanmış çıplak dünya (iki ana ada, 5 adacık, 4 keşif adası, 9 kayalık, 2 nehir), deniz, nehir suyu, gökyüzü, 64 bulut, sis, harita kenarı sisi ve son işlem hazır. Play'de serbest kamerayla gezilir. Uçuş, karakter, bitki ve bina yok.
 
@@ -8,7 +8,7 @@
 
 ## Sıradaki
 
-1. Uçuş çekirdeği (ölçek denemesi de bunun içinde).
+1. Uçuş çekirdeği (ölçek denemesi de bunun içinde). Önce basit bir yer tutucu leylekle (1,1 m, kutulardan, kanatlar kodla açılıp kapanır); kahraman model, uçuşun ihtiyaçları belli olunca yapılır.
 2. Kahraman leylek modeli.
 3. Doğal süs: ağaç, kaya, çalı, çimen öbeği ve çiçek nesneleri (arazi yakından ancak bunlarla zenginleşir).
 
@@ -32,12 +32,14 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - Mesh LOD geçişleri normal uçuş hızında (12–18 m/s) izlenecek; arazi parça sınırlarında çatlak olmadığına bakılacak.
 - Düşük ayarda bloom kapalı olmalı (standart); grafik ayarları menüsü yapılınca bağlanacak.
 - Orta ve Düşük ayarda deniz, sis ve faset görünümü RX 560'ta denenecek.
-- `kasif` ve `usta` alt ajanları ilk gerçek işte denenecek (`kodcu` Oturum 11'de çalıştı). `usta`nın Opus'a göre limit tasarrufu ilk Unity ve Blender işlerinde gözlenecek.
+- Nehirler ve 2 katına çıkan keşif adaları oyunda uçarak görülecek.
+- `kasif` ilk gerçek işte denenecek (`kodcu` Oturum 11'de, `usta` Oturum 13'te çalıştı).
 - Görsel kotası: ilk görsel işinde Antigravity'nin kaçıncı görselde sınıra takıldığı not edilecek.
 
 ## Sonraki oturum için notlar
 
-- **Arazi yeniden üretimi:** Plan değişirse `Kaynak/Dunya/PlanCiz.mjs` (node) çalıştırılır, ardından Blender'da `AraziUret.py` içindeki `uret()` ve `disaAktar()` çağrılır (Arazi.blend açıkken). FBX'ler `Assets/_Game/Models/Arazi/` altına yazılır. Renk kuralları `renkle()` içinde.
+- **Arazi yeniden üretimi:** Plan değişirse `Kaynak/Dunya/PlanCiz.mjs` (node) çalıştırılır (plan sayfasını da yeniler; `onizleme.png` Edge headless ile sayfadan yeniden alınır), ardından Blender'da `AraziUret.py` içindeki `uret()` ve `disaAktar()` çağrılır (Arazi.blend açıkken; dosyayı ajan MCP ile kendisi açabilir). FBX'ler `Assets/_Game/Models/Arazi/` altına yazılır. Renk kuralları `renkle()` içinde.
+- **Unity'ye aktarırken:** Editor Play modundaysa yeni FBX sahnede görünmez; önce Play modundan çıkılır, sonra `ImportAsset(ForceUpdate)`.
 - **Palet (Oturum 12):** `Palet_Dunya` satır 0, sütun 6–15 arazi için 10 yakın çim tonu. Diğer satırların 6–15. sütunları hâlâ boş (magenta). Yeni ton gerekirse boş hücreye eklenir, var olan hücre yer değiştirmez.
 - **Atmosfer ayarı:** Gök renkleri, sis yoğunluğu ve harita kenarı sahnedeki `Atmosfer` nesnesinden; deniz ve nehir görünümü `Deniz.mat` ve `Su.mat` materyallerinden ayarlanır. Bulut kaynağı `Kaynak/Blender/Bulutlar.blend`.
 - **Nehirler (Oturum 13):** Kaynakta dar dere olarak başlar, genişler, ağızda genişleyip deniz yüzeyinin 0,25 m altına iner; su şeridinin kenarları kıyı şevine gömülüdür. Ayarlar `AraziUret.py` başındaki `NEHIR_*` sabitlerinde. Arazi ağı 5 m olduğu için kaynaktaki en dar kısım birkaç metreden ince olamaz.
