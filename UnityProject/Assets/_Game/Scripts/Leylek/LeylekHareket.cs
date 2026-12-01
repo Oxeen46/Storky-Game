@@ -138,6 +138,10 @@ public class LeylekHareket : MonoBehaviour
     public float vurusYukseklikHizi = 14f;
     [Tooltip("En yüksek hızda vuruşun kattığı yükseklik (m).")]
     public float hizliVurusYuksekligi = 5f;
+    [Tooltip("Vuruş bittikten sonra doğal alçalmanın olmadığı süre (sn); vuruş boyunca da yoktur (Oturum 16).")]
+    public float kanatSonrasiMuafiyet = 0.5f;
+    [Tooltip("Muafiyetten sonra alçalmanın yumuşakça geri gelme süresi (sn).")]
+    public float kanatAlcalmaDonusu = 0.3f;
     [Tooltip("Yükselişin yumuşaklığı (sn): yükseliş bu sürede en hızlıya çıkar, sonra yumuşakça söner; art arda vuruşlar üst üste biner.")]
     public float kanatYumusakligi = 0.35f;
 
@@ -218,6 +222,7 @@ public class LeylekHareket : MonoBehaviour
     bool ziplandi;
     float kanatT = -1f;
     float kanatItki, kanatYukselis;   // vuruş itkisi ve ondan doğan yumuşak yükselme (iki aşamalı sönüm)
+    float kanatBitisSuresi = 10f;     // son kanat vuruşu biteli geçen süre (alçalma muafiyeti için)
 
     float durmaSayaci;
     float kalkisYukseklik, kalkisHedefHiz, kalkisBaslangicHiz;
@@ -284,9 +289,12 @@ public class LeylekHareket : MonoBehaviour
 
     void Gec(Durum yeni)
     {
+        Durum durumOnce = durum;
         durum = yeni;
         durumT = 0f;
-        if (yeni != Durum.Ucus) { kanatT = -1f; kanatItki = kanatYukselis = 0f; }
+        if (yeni != Durum.Ucus) { kanatT = -1f; kanatItki = kanatYukselis = 0f; kanatBitisSuresi = 10f; }
+        // kalkışın bitişi bir kanat vuruşunun bitişi sayılır: hemen ardından alçalma yok (Oturum 16)
+        else if (durumOnce == Durum.Kalkis) kanatBitisSuresi = 0f;
         if (yeni == Durum.Havada) dususTepeY = transform.position.y;
     }
 
@@ -589,6 +597,12 @@ public class LeylekHareket : MonoBehaviour
             float yakinlik = Mathf.InverseLerp(frenYakinMesafe + 1f, frenYakinMesafe, YerUstu);
             alcalma = Mathf.Lerp(alcalma, Mathf.Min(alcalma, frenYakinAlcalma), yakinlik);
         }
+
+        // Kanat vuruşu sırasında ve bittikten sonra kanatSonrasiMuafiyet boyunca doğal alçalma yok (Safa, Oturum 16);
+        // ardından kanatAlcalmaDonusu içinde yumuşakça geri gelir. Vuruşun yükselişi böylece tam hissedilir.
+        if (kanatT >= 0f) kanatBitisSuresi = 0f;
+        else kanatBitisSuresi += dt;
+        alcalma *= Mathf.Clamp01((kanatBitisSuresi - kanatSonrasiMuafiyet) / Mathf.Max(0.01f, kanatAlcalmaDonusu));
 
         // Termik: alçalmayı karşılar ve net "güç" kadar yükseltir; tepede söner (leylek tepeye yakın asılı kalır).
         // L2 ile durunca da yerinde yükselinir (fren alçalması da karşılanır). Girişte taban checkpoint olur.
