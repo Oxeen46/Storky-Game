@@ -19,7 +19,9 @@ Safa yalnızca test eder, seçer ve karar verir; seninle konuşur. Planlama, kod
 
 - Tarama ve okuma: `kasif` alt ajanı (Haiku, salt okuma).
 - Kod yazma: `kodcu` alt ajanı (Sonnet). Brief'e işi, dokunacağı dosyaları tek tek, okunacak belgeleri ve "bitti" ölçütünü yaz. Uçuş, kamera gibi oyun hissini belirleyen kodu kendin yaz.
-- Unity sahne ve prefab dosyaları, Blender, Meshy, DURUM ve KARARLAR yalnızca sende.
+- Rutin Unity ve Blender işleri: `usta` alt ajanı (Sonnet). Tarifi belli işler (yerleştirme, materyal, içe aktarma, basit model, temizlik, UV, boyama, dışa aktarma) ona gider; brief'i `kodcu`daki gibi yaz, sonucu küçük bir görüntüyle kendin kontrol et. Uçuş ve kamera, kahraman leylek modeli, kuş iskeleti ve animasyon, görsel kalite kararı ve zor hatalar sende kalır.
+- Meshy ve diğer ücretli üretim, DURUM ve KARARLAR yalnızca sende.
+- Bağlamı koru: ekran görüntülerini küçük al, ayrıntı gerekirse yalnızca o bölgeye bak.
 - Her alt işten sonra `git status` ve diff'e bak; kapsam dışı değişikliği geri al, sonra commit at.
 - Düşünme seviyesi: alt ajanlarınki tanım dosyalarında; kendi seviyeni işin zorluğuna göre kullan.
 
