@@ -11,15 +11,13 @@
 1. **Havada serbest kamera (Safa, Oturum 16; KARARLAR'a girdi):** Kamera kuşa kilitlenmez; sağ çubukla çevrilince bırakıldığı yerde kalır, R3 yeniden leyleğin arkasına alır. Şimdi `LeylekKamera`'da havada bakış en fazla 120° ve bırakınca 2 sn sonra arkaya dönüyor (ilk uçuş kodundan beri böyle). Dikkat (Oturum 15'te ajanın kaygısı): çubuk dünyaya göre burnu ve dönüşü sürdüğü için kamera yana bakarken yönler karışabilir; denemede bakılacak.
 2. **Derinlik algısı (Safa, Oturum 16):** Zeminde ve suda derinlik algısı düzeltilmeli (yükseklik ve uzaklık zor seziliyor). Olası yollar: leyleğin yere ve suya düşen gölgesi / iniş noktası işareti, su derinlik renginin ve kıyı köpüğünün belirginleşmesi, mesafe sisi ve SSAO ayarı, zeminde ayrıntı nesneleri. Safa ile seçilecek.
 3. **Uçuş ayarı 12'yi Safa dener (Oturum 16; KARARLAR'a işlendi):** Air Roll basılıyken 45°, bırakınca düz; dönüş 45 / 135°/sn; stall ve yavaş süzülme (asılı kalma yok); hız kaybı yarıya; kanat vuruşunda ve sonraki 0,5 sn'de alçalma yok; zıplama tamponu 2 katı. Ayrıntı ve sayılar aşağıdaki "Uçuş ayarı 12" notunda. Beğenilmeyen KARARLAR'da düzeltilir.
-4. Kahraman leylek modeli.
+4. Kahraman leylek modeli (Oturum 17'de bütün model ve animasyon kararları KARARLAR Genel'e girdi). Sıradaki adım: `gorsel-istek` ile konsept isteği (önden, yandan, arkadan, kanatlar açık; şapkalı ve şapkasız), sonra Meshy + Blender.
 5. Doğal süs: ağaç, kaya, çalı, çimen öbeği ve çiçek nesneleri (arazi yakından ancak bunlarla zenginleşir). Öncesinde uzak ada vekilleri önerildi (bekleyen testlerdeki uzak ayrıntı notu).
 
 ## Alınacak kararlar
 
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
-- **Yavaş uçuş:** L2 basılıyken hız sıfıra inince paraşüt pozu. (Fren artık alçalmayı artırıyor; burun düşmesi KARARLAR'a girdi.)
-- **Animasyon listesi ve bebek taşıma (Carry) katmanı:** Baştan karar verilecek.
 - **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri.
 - **Açık konular:** Termiklerin kesin yerleşimi (dünya planında öneri yerler var: Featherby'de kule yanı, Villamar'da Bell Tower Hill yanı, 2 büyük kayalık, her keşif adası), dalga uyarısının biçimi, kapaklanma animasyonunun ayrıntısı, parkur görevleri ve parkur checkpoint'leri.
 - **Kuş Adası kapı ve ev oranı gözden geçirilecek (Safa, Oturum 15):** KARARLAR "Kuş Adası ölçeği" ve standart bölüm 3: kuş evleri insan evlerinin ~0,63 katı (kapı ~1,3 × 0,6 m, insan kapısı 2,1 × 0,9 m). İnsan evi Amerikan tarzı bahçeli ev boyunda (taban ~14 × 11 m, iki kat, mahya ~8 m); 0,63 ile kuş evi ~8,8 × 6,9 m taban, mahya ~5 m olur. Oranın ve kapı ölçülerinin hâlâ istenen gibi olup olmadığı birlikte yeniden bakılacak.

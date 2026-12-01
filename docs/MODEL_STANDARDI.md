@@ -138,7 +138,7 @@ Satır ve sütun 0'dan başlar; satır 0 en üstte. Hücre merkezinin UV'si: `u 
 | İnsan NPC'leri | 2–3 temel gövde; saç, şapka ve giysi parçası değişir. |
 | Kemik etkisi | Vertex başına en fazla 4 kemik (NPC'lerde 2 yeterliyse 2). |
 | Animasyon | 30 kare/sn, root motion kapalı, Unity'de anahtar kare sıkıştırması "Optimal". Döngüler başta ve sonda birebir eşleşir. |
-| Klip adları | Türkçe, PascalCase: `Yurume`, `Kosma`, `KanatVurus`, `Suzulme`, `Fren`, `Konma`... Liste [DURUM](DURUM.md)'daki açık kararla belirlenir. |
+| Klip adları | Türkçe, PascalCase: `Yurume`, `Kosma`, `KanatVurus`, `Suzulme`, `Fren`, `Konma`... Leylek listesi [KARARLAR](KARARLAR.md) Genel "Leylek animasyonları"nda. |
 | Performans | NPC Animator'larında ekran dışında güncelleme kapalı (Cull Update Transforms); uzak NPC'ler gizlenir. |
 
 ## 9. Dünya ve arazi
