@@ -85,11 +85,17 @@ public class LeylekHareket : MonoBehaviour
     public float itmeTavani = 18f;
     [Tooltip("En yüksek hızda R2 gücünün kalan oranı.")]
     [Range(0f, 1f)] public float tavandaItmeOrani = 0.35f;
-    [Tooltip("Sürüklenme bu hızın üstünde artar: kayıp = katsayı × (hız − rahat hız)² (m/s²). 30 m/s'de ~0,56.")]
-    public float suruklenmeKatsayisi = 0.0025f;
+    [Tooltip("Sürüklenme bu hızın üstünde artar: kayıp = katsayı × (hız − rahat hız)² (m/s²). 30 m/s'de ~0,28 (Oturum 16'da yarıya indi).")]
+    public float suruklenmeKatsayisi = 0.00125f;
     public float rahatHiz = 15f;
     [Tooltip("Her hızdaki çok küçük sabit hız kaybı (m/s²); düz süzülmede hız çok yavaş azalır.")]
-    public float tabanSuruklenme = 0.03f;
+    public float tabanSuruklenme = 0.015f;
+    [Tooltip("Fren basılı değilken bu hızın altında süzülme 'yavaş' sayılır: burun hafifçe iner, alçalma artar (Oturum 16).")]
+    public float yavasHiz = 10f;
+    [Tooltip("Çubuk bırakılmışken stall hızında burnun indiği açı; yavasHiz'de 0°.")]
+    public float yavasBurunAcisi = -15f;
+    [Tooltip("Yavaş süzülmede alçalma (m/s): 0, 3 ve 6 m/s'deki değerler; yavasHiz'de normal eğriye bağlanır.")]
+    public Vector3 yavasAlcalma = new Vector3(4.5f, 4f, 2.5f);
     // Fren (paraşüt hali): hız çubuğun istediği hıza kademeli iner; burun ve Air Roll kilitli
     [Header("Fren")]
     [Tooltip("Frende hızın değişme ivmesi (m/s²).")]
@@ -137,7 +143,7 @@ public class LeylekHareket : MonoBehaviour
 
     // Dönüş ve çubuk
     [Tooltip("Yatışsız tam çubukla dönüşün saniyede hız kaybı (m/s²).")]
-    public float donusHizKaybi = 1f;
+    public float donusHizKaybi = 0.5f;
     [Tooltip("45° yatıkken dönüş hız kaybının kalan oranı.")]
     [Range(0f, 1f)] public float yatikDonusKayipOrani = 0.3f;
     [Tooltip("Burun için çubuk ölü bölgesi.")]
@@ -504,7 +510,11 @@ public class LeylekHareket : MonoBehaviour
         if (pitchGirdi != 0f)
             pitch = Mathf.Clamp(pitch + pitchGirdi * pitchHizi * dt, -enFazlaPitch, enFazlaPitch);
         else if (fren || hiz >= stallHizi)
-            pitch = Mathf.MoveTowards(pitch, 0f, pitchDuzelmeHizi * dt);
+        {
+            // yavaş süzülmede burun hafifçe aşağı iner, leylek kendiliğinden hız alır (Safa, Oturum 16)
+            float burunHedef = fren ? 0f : Mathf.Lerp(yavasBurunAcisi, 0f, Mathf.InverseLerp(stallHizi, yavasHiz, hiz));
+            pitch = Mathf.MoveTowards(pitch, burunHedef, pitchDuzelmeHizi * dt);
+        }
 
         // Çok yavaşlayınca burun düşer (fren basılıyken değil)
         // Burun yukarıdaysa daha hızlı düşer (70° → 0° ~0,8 sn), düzün altında eski yumuşak hızla
@@ -555,6 +565,14 @@ public class LeylekHareket : MonoBehaviour
 
         // Alçalma
         float alcalma = alcalmaEgrisi.Evaluate(Mathf.Abs(hiz));
+        // Yavaş süzülme (Safa, Oturum 16): düşük hızda leylek asılı kalmasın; frende değil
+        if (!fren && hiz < yavasHiz)
+        {
+            float yavas = hiz <= 3f ? Mathf.Lerp(yavasAlcalma.x, yavasAlcalma.y, hiz / 3f)
+                : hiz <= 6f ? Mathf.Lerp(yavasAlcalma.y, yavasAlcalma.z, (hiz - 3f) / 3f)
+                : Mathf.Lerp(yavasAlcalma.z, alcalmaEgrisi.Evaluate(yavasHiz), (hiz - 6f) / Mathf.Max(0.01f, yavasHiz - 6f));
+            alcalma = Mathf.Max(alcalma, yavas);
+        }
         // Stall'da burun yukarıdayken leylek tutunamaz, belirgin düşer (hız azaldıkça ve burun kalktıkça artar)
         if (stall && pitch > stallAlcalmaPitch)
         {

@@ -7998,9 +7998,12 @@ MonoBehaviour:
   itmeIvmesi: 8
   itmeTavani: 18
   tavandaItmeOrani: 0.35
-  suruklenmeKatsayisi: 0.0025
+  suruklenmeKatsayisi: 0.00125
   rahatHiz: 15
-  tabanSuruklenme: 0.03
+  tabanSuruklenme: 0.015
+  yavasHiz: 10
+  yavasBurunAcisi: -15
+  yavasAlcalma: {x: 4.5, y: 4, z: 2.5}
   frenIvmesi: 3
   frenAlcalmaTavani: 5
   frenGecisSuresi: 2
@@ -8014,6 +8017,9 @@ MonoBehaviour:
   stallHizi: 3
   stallPitch: -20
   stallDususHizi: 30
+  stallUstDususHizi: 90
+  stallAlcalma: 5
+  stallAlcalmaPitch: 30
   alcalmaEgrisi:
     serializedVersion: 2
     m_Curve:
@@ -8097,7 +8103,7 @@ MonoBehaviour:
   vurusYukseklikHizi: 14
   hizliVurusYuksekligi: 5
   kanatYumusakligi: 0.35
-  donusHizKaybi: 1
+  donusHizKaybi: 0.5
   yatikDonusKayipOrani: 0.3
   pitchOluBolge: 0.1
   pitchYanEsigi: 0.35
