@@ -2056,7 +2056,7 @@ MonoBehaviour:
   carpismaYaricapi: 0.25
   carpismaKatmanlari:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 819
   denizUstuEnAz: 0.4
 --- !u!1001 &437440735
 PrefabInstance:
@@ -6359,7 +6359,15 @@ MonoBehaviour:
     m_RotationOrder: 4
   kanatVurusSuresi: 0.9
   kanatVurusYuksekligi: 4
+  vurusYukseklikHizi: 14
+  hizliVurusYuksekligi: 2.5
   kanatVurusHizi: 0.8
+  yavasVurusHizi: 2
+  vurusHizEsigi: 12
+  donusHizKaybi: 1
+  yatikDonusKayipOrani: 0.3
+  pitchOluBolge: 0.1
+  pitchYanEsigi: 0.35
   irtifaSiniriBaslangic: 120
   irtifaSiniriSon: 150
   yerEtkisiMesafesi: 2

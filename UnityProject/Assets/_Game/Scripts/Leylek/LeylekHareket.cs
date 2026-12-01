@@ -91,9 +91,27 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Hız (m/s) → alçalma (m/s).")]
     public AnimationCurve alcalmaEgrisi;
     public float kanatVurusSuresi = 0.9f;
+    [Tooltip("Kanat vuruşunun yavaş ve orta hızda verdiği yükseklik (m).")]
     public float kanatVurusYuksekligi = 4f;
-    [Tooltip("Kanat vuruşu başına ileri hız (m/s); itme tavanını geçmez.")]
+    [Tooltip("Bu hıza kadar vuruş tam yükseklik verir; üstünde en yüksek hıza doğru azalır.")]
+    public float vurusYukseklikHizi = 14f;
+    [Tooltip("En yüksek hızda vuruşun verdiği yükseklik (m).")]
+    public float hizliVurusYuksekligi = 2.5f;
+    [Tooltip("Vuruşun en az ileri hız artışı (m/s); her hızda verilir.")]
     public float kanatVurusHizi = 0.8f;
+    [Tooltip("Dururken vuruşun ileri hız artışı (m/s); eşik hıza doğru en aza iner.")]
+    public float yavasVurusHizi = 2f;
+    public float vurusHizEsigi = 12f;
+
+    // Dönüş ve çubuk
+    [Tooltip("Yatışsız tam çubukla dönüşün saniyede hız kaybı (m/s²).")]
+    public float donusHizKaybi = 1f;
+    [Tooltip("45° yatıkken dönüş hız kaybının kalan oranı.")]
+    [Range(0f, 1f)] public float yatikDonusKayipOrani = 0.3f;
+    [Tooltip("Burun için çubuk ölü bölgesi.")]
+    public float pitchOluBolge = 0.1f;
+    [Tooltip("Çubuk tam yana itilince burun eşiğine eklenen pay (yana itişte burun oynamaz).")]
+    public float pitchYanEsigi = 0.35f;
     [Tooltip("Bu yükseklikten sonra kanat vuruşunun verdiği yükseklik azalır.")]
     public float irtifaSiniriBaslangic = 120f;
     [Tooltip("Bu yükseklikte kanat vuruşu yükseltmez.")]
@@ -147,6 +165,7 @@ public class LeylekHareket : MonoBehaviour
     float dikeyHiz;
     bool ziplandi;
     float kanatT = -1f;
+    float vurusYuksekligi, vurusHizArtisi;
 
     float durmaSayaci;
     float kalkisYukseklik, kalkisHedefHiz, kalkisBaslangicHiz;
@@ -410,9 +429,12 @@ public class LeylekHareket : MonoBehaviour
         Frenliyor = fren;
         CubukDonus = g.x;
 
-        // Burun açısı: çubuk bırakılınca yavaşça düz süzülmeye döner
-        float pitchGirdi = giris.pitchTers ? g.y : -g.y;
-        if (Mathf.Abs(pitchGirdi) > 0.1f)
+        // Burun açısı: çubuk bırakılınca yavaşça düz süzülmeye döner.
+        // Çubuk yana itilirken parmağın verdiği küçük aşağı-yukarı burnu oynatmasın: eşik yana itme oranında büyür.
+        float pitchHam = giris.pitchTers ? g.y : -g.y;
+        float pitchEsigi = pitchOluBolge + pitchYanEsigi * Mathf.Abs(g.x);
+        float pitchGirdi = Mathf.Sign(pitchHam) * Mathf.Max(0f, Mathf.Abs(pitchHam) - pitchEsigi) / Mathf.Max(0.01f, 1f - pitchEsigi);
+        if (pitchGirdi != 0f)
             pitch = Mathf.Clamp(pitch + pitchGirdi * pitchHizi * dt, -enFazlaPitch, enFazlaPitch);
         else if (fren || hiz >= stallHizi)
             pitch = Mathf.MoveTowards(pitch, 0f, pitchDuzelmeHizi * dt);
@@ -439,9 +461,11 @@ public class LeylekHareket : MonoBehaviour
             : cubukDonusHizi * (1f - tersCubukAzalmasi * Mathf.Abs(yatisOrani));
         yaw += g.x * donusHizi * dt;
 
-        // Hız: burun açısı, itme, fren
+        // Hız: burun açısı, dönüş, itme, fren
         float sinP = Mathf.Sin(pitch * Mathf.Deg2Rad);
         hiz -= yercekimi * sinP * dt;
+        // Dönüş hız kaybettirir; yatıkken (Air Roll) daha az: 0° → tam, 45° → 0,3
+        hiz -= donusHizKaybi * Mathf.Abs(g.x) * Mathf.Lerp(1f, yatikDonusKayipOrani, Mathf.Abs(yatisOrani)) * dt;
         // R2: tavana kadar tam güç; tavanın üstünde güç azalır, maliyet artar (en yüksek hıza R2 ile çıkılabilir ama pahalı)
         float yuksekHiz = Mathf.InverseLerp(itmeTavani, hizTavani, hiz);
         if (itme && hiz < hizTavani && stamina.ItmeHarca(dt, yuksekHiz))
@@ -467,15 +491,21 @@ public class LeylekHareket : MonoBehaviour
         }
 
         // Kanat vuruşu: tek, derin vuruş; bitmeden yenisi yok; fren basılıyken kilitli
-        if (giris.ZiplamaTuket() && !fren && kanatT < 0f && stamina.VurusHarca()) kanatT = 0f;
+        // Yavaşken: tam yükseklik ve daha çok hız; hızlıyken: daha az yükseklik, en az hız artışı
+        if (giris.ZiplamaTuket() && !fren && kanatT < 0f && stamina.VurusHarca())
+        {
+            kanatT = 0f;
+            float irtifaCarpani = Mathf.InverseLerp(irtifaSiniriSon, irtifaSiniriBaslangic, transform.position.y);
+            vurusYuksekligi = Mathf.Lerp(kanatVurusYuksekligi, hizliVurusYuksekligi, Mathf.InverseLerp(vurusYukseklikHizi, hizTavani, hiz)) * irtifaCarpani;
+            vurusHizArtisi = Mathf.Lerp(yavasVurusHizi, kanatVurusHizi, Mathf.InverseLerp(0f, vurusHizEsigi, hiz));
+        }
         float kanatDikey = 0f;
         if (kanatT >= 0f)
         {
             float u = kanatT / kanatVurusSuresi;
             float s = Mathf.Sin(Mathf.PI * u);
-            float irtifaCarpani = Mathf.InverseLerp(irtifaSiniriSon, irtifaSiniriBaslangic, transform.position.y);
-            kanatDikey = (kanatVurusYuksekligi * irtifaCarpani / kanatVurusSuresi + alcalma) * 2f * s * s;
-            if (hiz < itmeTavani) hiz = Mathf.Min(itmeTavani, hiz + kanatVurusHizi / kanatVurusSuresi * 2f * s * s * dt);
+            kanatDikey = (vurusYuksekligi / kanatVurusSuresi + alcalma) * 2f * s * s;
+            hiz += vurusHizArtisi / kanatVurusSuresi * 2f * s * s * dt;
             kanatT += dt;
             if (kanatT >= kanatVurusSuresi) kanatT = -1f;
         }
