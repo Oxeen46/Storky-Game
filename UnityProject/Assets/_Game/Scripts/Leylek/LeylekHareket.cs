@@ -39,6 +39,10 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Zıplamada düşerken yer çekimi (daha yumuşak iniş).")]
     public float dusmeYercekimi = 12f;
     public float ziplamaHizi = 7f;
+    [Tooltip("Zıplamadan inerken ayak yere bu kadar yakınsa (m) A uçuşa geçirmez; konunca yeniden zıplatır.")]
+    public float ziplamaTamponYuksekligi = 0.6f;
+    [Tooltip("Tampondaki zıplamanın geçerli kaldığı süre (sn).")]
+    public float ziplamaTamponSuresi = 0.25f;
     public float havadaKontrol = 15f;
     [Tooltip("Yürürken çıkılabilen / inilebilen en büyük basamak (m).")]
     public float basamak = 0.5f;
@@ -96,6 +100,9 @@ public class LeylekHareket : MonoBehaviour
     public float frenAlcalmaTavani = 5f;
     [Tooltip("Fren alçalmasının tavana yumuşakça çıkma süresi (sn).")]
     public float frenGecisSuresi = 2f;
+    [Tooltip("Frende yere bu kadar kala (m) alçalma en fazla frenYakinAlcalma olur; bir metre yukarıdan yumuşakça azalır.")]
+    public float frenYakinMesafe = 2f;
+    public float frenYakinAlcalma = 2f;
     [Tooltip("Frende çubuğun sağ/sol dönüşü (derece/sn), hızdan bağımsız.")]
     public float frenDonusHizi = 90f;
     [Tooltip("Frende çubuk ileri itilince süzülme hızı (m/s).")]
@@ -146,7 +153,8 @@ public class LeylekHareket : MonoBehaviour
 
     // Çarpma
     [Header("Çarpma")]
-    public float guvenliKonmaHizi = 10f;
+    [Tooltip("Konma ve yanma sınırı (m/s): bu hız ve altında konulur, üstünde yere değmek ve duvara dik çarpmak yanmadır.")]
+    public float guvenliKonmaHizi = 13.5f;
     [Tooltip("Kanatsız düşüşte (zıplama, kenardan düşme) bu yükseklikten alçaktan düşmek güvenlidir (m); daha yükseği kapaklanma.")]
     public float guvenliDusmeYuksekligi = 10f;
     [Tooltip("Duvara bu açıdan dik gelinirse yanma; daha yatıksa sıyırır (derece).")]
@@ -209,6 +217,7 @@ public class LeylekHareket : MonoBehaviour
     Termik oncekiTermik;
     float frenOrani;
     float dususTepeY;
+    float ziplamaTamponZamani = -10f;
 
     // Checkpoint
     Vector3 checkpointKonum;
@@ -299,7 +308,10 @@ public class LeylekHareket : MonoBehaviour
         }
         else durmaSayaci = 0f;
 
-        if (giris.ZiplamaTuket())
+        // inişten hemen önce basılmış zıplama (tampon) konunca hemen zıplatır
+        bool tampon = Time.time - ziplamaTamponZamani < ziplamaTamponSuresi;
+        ziplamaTamponZamani = -10f;
+        if (giris.ZiplamaTuket() || tampon)
         {
             dikeyHiz = ziplamaHizi;
             ziplandi = true;
@@ -380,9 +392,12 @@ public class LeylekHareket : MonoBehaviour
 
         if (giris.ZiplamaTuket())
         {
-            if (!ziplandi && YerUstu > kanatAcmaYuksekligi) KanatAc();
-            else KalkisBaslat();
-            return;
+            // Zıplama tamponu (Safa, Oturum 15): inerken yere çok yakınsa A uçuşa geçirmez, konunca yeniden zıplatır.
+            // Pay küçüktür; havadaki sürenin büyük kısmında A kalkış yapar.
+            if (dikeyHiz < 0f && YerUstu < ziplamaTamponYuksekligi)
+                ziplamaTamponZamani = Time.time;
+            else if (!ziplandi && YerUstu > kanatAcmaYuksekligi) { KanatAc(); return; }
+            else { KalkisBaslat(); return; }
         }
 
         dikeyHiz -= (dikeyHiz > 0f ? yerCekimi : dusmeYercekimi) * dt;
@@ -539,8 +554,13 @@ public class LeylekHareket : MonoBehaviour
         // yer etkisi yalnızca konma hızının üstünde (yanma riski olan hızda) geçerli
         YerEtkisinde = YerUstu < yerEtkisiMesafesi && hiz > guvenliKonmaHizi;
         // Fren (Safa, Oturum 15): alçalma o anki doğal alçalmayla başlar, frenGecisSuresi içinde yumuşakça
-        // frenAlcalmaTavani'na çıkar; yere yakınken yavaşlatma yok.
-        if (fren) alcalma = Mathf.Lerp(alcalma, Mathf.Max(alcalma, frenAlcalmaTavani), Mathf.SmoothStep(0f, 1f, frenOrani));
+        // frenAlcalmaTavani'na çıkar; yere frenYakinMesafe kala en fazla frenYakinAlcalma olur (1 m yukarıdan yumuşakça azalır).
+        if (fren)
+        {
+            alcalma = Mathf.Lerp(alcalma, Mathf.Max(alcalma, frenAlcalmaTavani), Mathf.SmoothStep(0f, 1f, frenOrani));
+            float yakinlik = Mathf.InverseLerp(frenYakinMesafe + 1f, frenYakinMesafe, YerUstu);
+            alcalma = Mathf.Lerp(alcalma, Mathf.Min(alcalma, frenYakinAlcalma), yakinlik);
+        }
 
         // Termik: alçalmayı karşılar ve net "güç" kadar yükseltir; tepede söner (leylek tepeye yakın asılı kalır).
         // L2 ile durunca da yerinde yükselinir (fren alçalması da karşılanır). Girişte taban checkpoint olur.

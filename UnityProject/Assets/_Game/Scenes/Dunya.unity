@@ -7976,6 +7976,8 @@ MonoBehaviour:
   yerCekimi: 20
   dusmeYercekimi: 12
   ziplamaHizi: 7
+  ziplamaTamponYuksekligi: 0.6
+  ziplamaTamponSuresi: 0.25
   havadaKontrol: 15
   basamak: 0.5
   enDikEgim: 50
@@ -8004,6 +8006,8 @@ MonoBehaviour:
   frenIvmesi: 3
   frenAlcalmaTavani: 5
   frenGecisSuresi: 2
+  frenYakinMesafe: 2
+  frenYakinAlcalma: 2
   frenDonusHizi: 90
   frenIleriHiz: 6
   frenGeriHiz: 6
@@ -8103,7 +8107,7 @@ MonoBehaviour:
   irtifaSiniriSon: 150
   yerEtkisiMesafesi: 4
   yerEtkisiDolumCarpani: 3
-  guvenliKonmaHizi: 10
+  guvenliKonmaHizi: 13.5
   guvenliDusmeYuksekligi: 10
   dikCarpmaAcisi: 35
   suSiyirmaOrani: 0.5
