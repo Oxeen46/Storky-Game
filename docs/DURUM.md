@@ -1,14 +1,14 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 14](oturumlar/Oturum-14.md) · Uçuş çekirdeği
+**Son oturum:** [Oturum 15](oturumlar/Oturum-15.md) · Uçuş ayarı, termik ve ölçek
 
-**Aşama:** `Dunya` sahnesinde boyanmış çıplak dünya (iki ana ada, 5 adacık, 4 keşif adası, 9 kayalık, 2 nehir), deniz, nehir suyu, gökyüzü, 64 bulut, sis, harita kenarı sisi ve son işlem hazır. Play'de yer tutucu leylekle (1,1 m, kutulardan) yürünür, uçulur ve konulur; F1 serbest kamera. Karakter modeli, bitki, bina ve termik yok.
+**Aşama:** `Dunya` sahnesinde boyanmış çıplak dünya (iki ana ada, 5 adacık, 4 keşif adası, 9 kayalık, 2 nehir), deniz, nehir suyu, gökyüzü, 64 bulut, sis, harita kenarı sisi ve son işlem hazır. Play'de yer tutucu leylekle (1,1 m, kutulardan) yürünür, uçulur ve konulur; F1 serbest kamera. Uçuş ayarı 11, bir termik prototipi ve ölçek denemesi (ağaçlar, ev) var. Karakter modeli, bitki ve gerçek bina yok.
 
 **Dünya bir temeldir, son hali değil (Safa, Oturum 13):** İleride kayalıklar, yeni adacıklar ve başka ayrıntılar eklenecek. Yeni bir yer eklemek `DunyaPlani.json`'a girdi eklemek ve araziyi yeniden üretmektir.
 
 ## Sıradaki
 
-1. **Uçuş ayarı 11'i Safa dener (Oturum 15).** Ayar 11: zıplama tamponu (inerken yere 0,6 m'den yakınken A uçuşa geçirmez, konunca yeniden zıplatır), konma/yanma hızı 13,5 m/s (yer etkisi de 13,5 üstünde), frende yere 2 m kala alçalma en çok 2 m/sn. Ayar 10: kalkışta havaya o anki hızla çıkılır (0 / 4,5 / 13,5), frende alçalma doğal alçalmadan 2 sn'de yumuşakça 5 m/sn'ye çıkar ve yere yakın yavaşlatma yok, frende kamera 2 m geri ve 20° yukarıdan, kanatsız düşüşte 10 m'ye kadar güvenli. Ayar 9: yer etkisi 4 m ve yalnızca 10 m/s üstünde, kara teması modelin en alt noktasıyla (önceden ayak noktasıyla ölçüldüğü için yere ~0,4 m kala yanılıyordu; baştan beri vardı). Ayar 8: kanat yalnızca yükseklik verir (vuruş 0,55 sn, +7 m, yumuşak yükseliş), fren ileri/geri 6 m/s, su sıyırma bölgesi modelin %75 üstü ile %50 içi arası (kendi hâlinde ~0,9 sn; Safa önce böyle deneyecek, burun dengesi ve taş sekmesi önerileri bekliyor), çırpınarak batma. Yer etkisi değişti: 3 m altında stamina 3 kat dolar, alçalmaya dokunmaz; süzülme dolumu 1/sn. Havada sağ çubuk bırakılınca kamera 2 sn bekler, ~1,2 sn'de yumuşakça öne döner. R2 şimdilik aynı. Ayar 6: tırmanış daha verimli (g 9,81 → 6), sürüklenme yalnızca 15 m/s üstünde, kanat güçlendi, süzülme dolumu 2/sn. Ayar 7 (Safa'nın seçimleri): 10 m/s altı duvar teması zararsız, su sıyırmada hız kaybı yok (damlacık ve titreşim uyarısı), yeni fren (paraşüt hali), termik 10 m/s, dönüş 60 / 120°/sn. Ölçek denemesi ve bir termik leyleğin önünde duruyor.
+1. **Uçuş ayarı 11'i Safa dener (Oturum 15).** Ayrıntılar KARARLAR "Uçuş", "Başarısızlık ve kayıt" ve aşağıdaki güncel ayar notunda; değişiklik listesi [Oturum 15](oturumlar/Oturum-15.md). Su sıyırma için burun dengesi ve taş sekmesi önerileri gerekirse bekliyor.
 2. Kahraman leylek modeli.
 3. Doğal süs: ağaç, kaya, çalı, çimen öbeği ve çiçek nesneleri (arazi yakından ancak bunlarla zenginleşir).
 
