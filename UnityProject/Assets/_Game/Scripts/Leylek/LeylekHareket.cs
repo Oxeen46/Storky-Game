@@ -116,6 +116,11 @@ public class LeylekHareket : MonoBehaviour
     public float stallHizi = 3f;
     public float stallPitch = -20f;
     public float stallDususHizi = 30f;
+    [Tooltip("Stall'da burun düzün üstündeyken düşme hızı (derece/sn).")]
+    public float stallUstDususHizi = 90f;
+    [Tooltip("Stall'da burun yukarıdayken alçalma (m/s); stallAlcalmaPitch'ten 60°'ye kademeli artar.")]
+    public float stallAlcalma = 5f;
+    public float stallAlcalmaPitch = 30f;
     [Tooltip("Hız (m/s) → alçalma (m/s).")]
     public AnimationCurve alcalmaEgrisi;
     // Kanat vuruşu (A): yalnızca yükseklik verir, hıza dokunmaz (Safa, Oturum 15)
@@ -493,14 +498,18 @@ public class LeylekHareket : MonoBehaviour
         float pitchEsigi = pitchOluBolge + pitchYanEsigi * Mathf.Abs(g.x);
         float pitchGirdi = Mathf.Sign(pitchHam) * Mathf.Max(0f, Mathf.Abs(pitchHam) - pitchEsigi) / Mathf.Max(0.01f, 1f - pitchEsigi);
         if (fren) pitchGirdi = 0f;
+        // Stall (Safa, Oturum 16): çok yavaşken çubuk burnu kaldıramaz (asılı kalınmasın); aşağı vermek serbest
+        bool stall = !fren && hiz < stallHizi;
+        if (stall) pitchGirdi = Mathf.Min(pitchGirdi, 0f);
         if (pitchGirdi != 0f)
             pitch = Mathf.Clamp(pitch + pitchGirdi * pitchHizi * dt, -enFazlaPitch, enFazlaPitch);
         else if (fren || hiz >= stallHizi)
             pitch = Mathf.MoveTowards(pitch, 0f, pitchDuzelmeHizi * dt);
 
         // Çok yavaşlayınca burun düşer (fren basılıyken değil)
-        if (!fren && hiz < stallHizi)
-            pitch = Mathf.MoveTowards(pitch, stallPitch, stallDususHizi * dt);
+        // Burun yukarıdaysa daha hızlı düşer (70° → 0° ~0,8 sn), düzün altında eski yumuşak hızla
+        if (stall)
+            pitch = Mathf.MoveTowards(pitch, stallPitch, (pitch > 0f ? stallUstDususHizi : stallDususHizi) * dt);
 
         // Air Roll (Safa, Oturum 16): basılıyken tam yatış (45°), bırakınca düze döner; ara açı yok.
         // İkisi birden basılıysa ve frende düz. Düze varınca görünüş kısa bir "oturma" sallantısı yapar.
@@ -546,6 +555,12 @@ public class LeylekHareket : MonoBehaviour
 
         // Alçalma
         float alcalma = alcalmaEgrisi.Evaluate(Mathf.Abs(hiz));
+        // Stall'da burun yukarıdayken leylek tutunamaz, belirgin düşer (hız azaldıkça ve burun kalktıkça artar)
+        if (stall && pitch > stallAlcalmaPitch)
+        {
+            float t = Mathf.InverseLerp(stallHizi, 0f, hiz) * Mathf.InverseLerp(stallAlcalmaPitch, 60f, pitch);
+            alcalma = Mathf.Lerp(alcalma, Mathf.Max(alcalma, stallAlcalma), t);
+        }
         // yer etkisi yalnızca konma hızının üstünde (yanma riski olan hızda) geçerli
         YerEtkisinde = YerUstu < yerEtkisiMesafesi && hiz > guvenliKonmaHizi;
         // Fren (Safa, Oturum 15): alçalma o anki doğal alçalmayla başlar, frenGecisSuresi içinde yumuşakça

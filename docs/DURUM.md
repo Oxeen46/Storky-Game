@@ -9,7 +9,7 @@
 ## Sıradaki
 
 1. **Uçuş ayarı 11 denendi (Safa, Oturum 16):** 13,5 m/s konma sınırı, frende yere yakın yavaşlama (ev, çatı ve ağaç üstünde de çalışıyor), kalkış, çatıdan düşme, termik, su sıyırma ve batma onaylandı. Zıplama tamponu 2 katına çıkarıldı (yükseklik 0,6 → 1,0 m, süre 0,25 → 0,5 sn; zıplamanın tepesinden inişte A'nın uçuşa geçirmediği pencere ~0,13 → ~0,26 sn); yeniden denenecek. Su sıyırma için burun dengesi ve taş sekmesi önerileri gerekirse bekliyor.
-2. **Dönüş ve Air Roll değişti (Safa, Oturum 16), Safa dener:** düz dönüş 60 → 45°/sn, Air Roll'la 45° yatıkta 120 → 135°/sn. L1/R1 artık kademeli değil: basılıyken 45° yatık, bırakınca ~0,25 sn'de düze döner (düze oturma sallantısıyla). Onaylanınca KARARLAR "Air Roll" ve "Yatış ve dönüş" satırları güncellenir (şimdi "bırakınca açı korunur" ve ~60/120°/sn yazıyor).
+2. **Dönüş ve Air Roll değişti (Safa, Oturum 16), Safa dener:** düz dönüş 60 → 45°/sn, Air Roll'la 45° yatıkta 120 → 135°/sn. L1/R1 artık kademeli değil: basılıyken 45° yatık, bırakınca ~0,25 sn'de düze döner (düze oturma sallantısıyla). Onaylanınca KARARLAR "Air Roll" ve "Yatış ve dönüş" satırları güncellenir (şimdi "bırakınca açı korunur" ve ~60/120°/sn yazıyor). **Stall da değişti:** 3 m/s altında (fren hariç) çubuk burnu kaldıramaz (aşağı vermek serbest); burun düzün üstündeyse 90°/sn ile (70° → 0° ~0,8 sn), altında eskisi gibi 30°/sn ile −20°'ye iner; burun 30°'nin üstündeyken alçalma hız düştükçe ve burun kalktıkça 2,25'ten 5 m/sn'ye çıkar. Önceden çubuk stall'ı bastırıyordu, burun yukarıda tutulunca leylek 2,25 m/sn ile asılı kalıyordu. Hız ↔ yükseklik takası (3 m/s üstü) değişmedi.
 3. Kahraman leylek modeli.
 4. Doğal süs: ağaç, kaya, çalı, çimen öbeği ve çiçek nesneleri (arazi yakından ancak bunlarla zenginleşir).
 
