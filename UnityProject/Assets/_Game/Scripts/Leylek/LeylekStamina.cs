@@ -27,8 +27,9 @@ public class LeylekStamina : MonoBehaviour
     // Harcama
     public bool VurusHarca()
     {
-        if (Deger <= 0f) return false;
-        Deger = Mathf.Max(0f, Deger - vurusMaliyeti);
+        // vuruş ancak tam maliyeti karşılanırsa yapılır
+        if (Deger < vurusMaliyeti) return false;
+        Deger -= vurusMaliyeti;
         return true;
     }
 

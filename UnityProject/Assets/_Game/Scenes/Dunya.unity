@@ -6241,8 +6241,8 @@ MonoBehaviour:
     m_Bits: 4294967291
   suKatmani: 4
   denizSeviyesi: 0
-  yurumeHizi: 3.5
-  kosmaHizi: 9
+  yurumeHizi: 4.5
+  kosmaHizi: 13.5
   yerIvmesi: 20
   donmeHizi: 540
   yerCekimi: 20
@@ -6267,7 +6267,7 @@ MonoBehaviour:
   tersCubukAzalmasi: 0.6
   rollHizi: 180
   enFazlaYatis: 45
-  yatisMiknatisAcisi: 12
+  yatisMiknatisAcisi: 18
   yatisMiknatisHizi: 150
   itmeIvmesi: 8
   itmeTavani: 18

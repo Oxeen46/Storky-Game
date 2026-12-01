@@ -26,8 +26,8 @@ public class LeylekHareket : MonoBehaviour
 
     // Yerde
     [Header("Yerde")]
-    public float yurumeHizi = 3.5f;
-    public float kosmaHizi = 9f;
+    public float yurumeHizi = 4.5f;
+    public float kosmaHizi = 13.5f;
     public float yerIvmesi = 20f;
     public float donmeHizi = 540f;
     [Tooltip("Zıplamada yükselirken yer çekimi.")]
@@ -70,7 +70,7 @@ public class LeylekHareket : MonoBehaviour
     public float rollHizi = 180f;
     public float enFazlaYatis = 45f;
     [Tooltip("L1/R1 bırakılınca yatış bu açının altındaysa mıknatıs gibi düze çekilir (derece).")]
-    public float yatisMiknatisAcisi = 12f;
+    public float yatisMiknatisAcisi = 18f;
     public float yatisMiknatisHizi = 150f;
     public float itmeIvmesi = 8f;
     public float itmeTavani = 18f;
@@ -474,7 +474,8 @@ public class LeylekHareket : MonoBehaviour
         }
 
         // Stamina: süzülürken dolar
-        if (!Itiyor && kanatT < 0f) stamina.SuzulurkenDoldur(dt);
+        // R2 basılı tutulurken dolmaz (yoksa stamina bitince itme açılıp kapanır)
+        if (!giris.Itme && kanatT < 0f) stamina.SuzulurkenDoldur(dt);
 
         float dikey = hiz * sinP - alcalma + kanatDikey;
         Vector3 hiz3 = Yon(yaw, 0f) * (hiz * Mathf.Cos(pitch * Mathf.Deg2Rad)) + Vector3.up * dikey;
