@@ -65,6 +65,7 @@ Sayılar Unity'ye giren tam ayrıntılı modelin üçgenleridir. Alt sınır hed
 | Küçük dekor (çit, tabela, fıçı, bank) | 12–250 | Yok | Uzakta tamamen gizlenir. |
 | Arazi parçası (250 × 250 m) | 3.000–6.000 | Mesh LOD | Kenar uzunluğu ~4–6 m. |
 | Uzak ada vekili (adanın tamamı) | 2.000–5.000 | — | Yalnızca uzaktan görünür. |
+| Gök bulutu | Küçük ~100, orta ~160, büyük ~240, çok büyük ~320 | Yok | Boy 30 / 60 / 115 / 205 m; büyükler yakından görüldüğü için daha çok üçgen alır (Oturum 16). |
 | Termik bulutu | 50–200 | Yok | |
 
 **Bir karede görünen toplam:** en fazla ~1,5 milyon üçgen (gölge geçişleri dahil). Hesap yapılırken aynı kareye girecek kopya sayısı da sayılır: 400 ev × 800 üçgen = 320.000 üçgen.
@@ -149,7 +150,7 @@ Satır ve sütun 0'dan başlar; satır 0 en üstte. Hücre merkezinin UV'si: `u 
 | Modüler bina kiti | Duvar, çatı, kapı, pencere, baca ve çit parçaları Blender'da kit olarak üretilir. Her ev tipi bu parçalardan kurulup tek mesh olarak birleştirilerek dışa aktarılır (12–15 ev tipi × 2–3 renk sürümü). |
 | Bitki örtüsü | Ağaçlar türe göre küçük 4–6, orta 7–10, büyük 11–14 m (bölüm 3). Her ağaç türünden 3–5 silüet. Çimen öbekleri yalnızca yakından görülen yerlerde ve az; geniş çimen alanı arazi rengiyle verilir. |
 | Deniz | Kameraya göre hareket eden düz gölgeli ızgara mesh ve deniz shader'ı; derinliğe göre renk ve kıyıda köpük şeridi. Engel dalgaları ayrı mesh ve ayrı çarpışmadır. |
-| Gökyüzü ve bulut | Gök rengi geçişi shader'la; bulutlar birkaç fasetli 3D model (50–200 üçgen), gölge düşürmez. |
+| Gökyüzü ve bulut | Gök rengi geçişi shader'la; bulutlar fasetli 3D model (4 boy × 2 şekil, her şekil bir prefab; üçgenler bölüm 4'te), gölge düşürmez. |
 | Yön bulma | Simge yapılar havadan, uçuş rotasından ayırt edilebilir silüete sahiptir. |
 
 ## 10. Çarpışma (collider)
