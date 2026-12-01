@@ -2052,7 +2052,7 @@ MonoBehaviour:
   fovYavas: 60
   fovHizli: 75
   hizYavas: 9
-  hizHizli: 25
+  hizHizli: 30
   carpismaYaricapi: 0.25
   carpismaKatmanlari:
     serializedVersion: 2
@@ -6256,7 +6256,7 @@ MonoBehaviour:
   durustanYukseklik: 6
   durustanHiz: 9
   kosarakYukseklik: 4
-  kosarakHiz: 12
+  kosarakHiz: 14
   kanatAcmaYuksekligi: 3
   yercekimi: 9.81
   pitchHizi: 70
@@ -6271,10 +6271,11 @@ MonoBehaviour:
   yatisMiknatisHizi: 150
   itmeIvmesi: 8
   itmeTavani: 18
-  asiriHizKaybi: 1.5
+  tavandaItmeOrani: 0.35
+  suruklenmeKatsayisi: 0.0006
   frenIvmesi: 5
   frenEkAlcalma: 3
-  hizTavani: 25
+  hizTavani: 30
   stallHizi: 3
   stallPitch: -20
   stallDususHizi: 30
@@ -6338,8 +6339,17 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 25
       value: 1.88
-      inSlope: 0.10714286
-      outSlope: 0.10714286
+      inSlope: 0.12057142
+      outSlope: 0.12057142
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 30
+      value: 2.55
+      inSlope: 0.13399999
+      outSlope: 0.13399999
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -6377,6 +6387,7 @@ MonoBehaviour:
   havuz: 100
   vurusMaliyeti: 10
   itmeMaliyeti: 12
+  yuksekHizItmeMaliyeti: 30
   suzulmeDolumu: 2
   konmaDolumSuresi: 2
 --- !u!114 &2125955766

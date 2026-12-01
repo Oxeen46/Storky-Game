@@ -9,6 +9,8 @@ public class LeylekStamina : MonoBehaviour
     public float vurusMaliyeti = 10f;
     [Tooltip("İleri itmenin saniye başına maliyeti.")]
     public float itmeMaliyeti = 12f;
+    [Tooltip("İtme tavanının (18 m/s) üstünde ileri itmenin saniye başına maliyeti.")]
+    public float yuksekHizItmeMaliyeti = 30f;
     [Tooltip("Süzülürken saniye başına dolum.")]
     public float suzulmeDolumu = 2f;
     [Tooltip("Konunca boştan doluya geçen süre (sn).")]
@@ -33,10 +35,12 @@ public class LeylekStamina : MonoBehaviour
         return true;
     }
 
-    public bool ItmeHarca(float dt)
+    // yuksekHizOrani: 0 = itme tavanı ve altı, 1 = en yüksek hız
+    public bool ItmeHarca(float dt, float yuksekHizOrani)
     {
         if (Deger <= 0f) return false;
-        Deger = Mathf.Max(0f, Deger - itmeMaliyeti * dt);
+        float maliyet = yuksekHizOrani > 0f ? yuksekHizItmeMaliyeti : itmeMaliyeti;
+        Deger = Mathf.Max(0f, Deger - maliyet * dt);
         return true;
     }
 

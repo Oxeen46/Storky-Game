@@ -50,7 +50,7 @@ public class LeylekKamera : MonoBehaviour
     public float fovYavas = 60f;
     public float fovHizli = 75f;
     public float hizYavas = 9f;
-    public float hizHizli = 25f;
+    public float hizHizli = 30f;
 
     // Çarpışma
     [Header("Çarpışma")]

@@ -49,7 +49,7 @@ public class LeylekHareket : MonoBehaviour
     public float durustanYukseklik = 6f;
     public float durustanHiz = 9f;
     public float kosarakYukseklik = 4f;
-    public float kosarakHiz = 12f;
+    public float kosarakHiz = 14f;
     [Tooltip("Zıplamadan düşerken yer bu kadar uzaksa A kanat açar (m).")]
     public float kanatAcmaYuksekligi = 3f;
 
@@ -72,14 +72,18 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("L1/R1 bırakılınca yatış bu açının altındaysa mıknatıs gibi düze çekilir (derece).")]
     public float yatisMiknatisAcisi = 18f;
     public float yatisMiknatisHizi = 150f;
+    [Tooltip("R2'nin tam güçteki ivmesi (m/s²).")]
     public float itmeIvmesi = 8f;
+    [Tooltip("Bu hıza kadar R2 tam güçtedir; üstünde gücü azalır ve stamina maliyeti artar.")]
     public float itmeTavani = 18f;
-    [Tooltip("İtme tavanının üstündeki hızın saniyede azalması (dalışla kazanılan hız yavaşça söner).")]
-    public float asiriHizKaybi = 1.5f;
+    [Tooltip("En yüksek hızda R2 gücünün kalan oranı.")]
+    [Range(0f, 1f)] public float tavandaItmeOrani = 0.35f;
+    [Tooltip("Sürüklenme: hız kaybı = katsayı × hız² (m/s²). 13 m/s'de ~0,1; 30 m/s'de ~0,54.")]
+    public float suruklenmeKatsayisi = 0.0006f;
     public float frenIvmesi = 5f;
     [Tooltip("Fren basılıyken eklenen alçalma (m/s).")]
     public float frenEkAlcalma = 3f;
-    public float hizTavani = 25f;
+    public float hizTavani = 30f;
     [Tooltip("Fren basılı değilken bu hızın altında burun kendiliğinden düşer.")]
     public float stallHizi = 3f;
     public float stallPitch = -20f;
@@ -438,12 +442,15 @@ public class LeylekHareket : MonoBehaviour
         // Hız: burun açısı, itme, fren
         float sinP = Mathf.Sin(pitch * Mathf.Deg2Rad);
         hiz -= yercekimi * sinP * dt;
-        if (itme && hiz < itmeTavani && stamina.ItmeHarca(dt))
+        // R2: tavana kadar tam güç; tavanın üstünde güç azalır, maliyet artar (en yüksek hıza R2 ile çıkılabilir ama pahalı)
+        float yuksekHiz = Mathf.InverseLerp(itmeTavani, hizTavani, hiz);
+        if (itme && hiz < hizTavani && stamina.ItmeHarca(dt, yuksekHiz))
         {
-            hiz = Mathf.Min(itmeTavani, hiz + itmeIvmesi * dt);
+            hiz += itmeIvmesi * Mathf.Lerp(1f, tavandaItmeOrani, yuksekHiz) * dt;
             Itiyor = true;
         }
-        if (hiz > itmeTavani) hiz = Mathf.MoveTowards(hiz, itmeTavani, asiriHizKaybi * dt);
+        // Sürüklenme: düz süzülmede hız çok yavaş azalır, yüksek hızda daha belirgin
+        hiz -= suruklenmeKatsayisi * hiz * hiz * dt;
         if (fren) hiz = Mathf.Max(0f, hiz - frenIvmesi * dt);
         hiz = Mathf.Clamp(hiz, 0f, hizTavani);
 
@@ -641,7 +648,7 @@ public class LeylekHareket : MonoBehaviour
         // KARARLAR "Alçalma eğrisi" %25 azaltılmış (Safa, Oturum 14)
         var e = new AnimationCurve(
             new Keyframe(0f, 2.25f), new Keyframe(6f, 1.5f), new Keyframe(9f, 1.05f),
-            new Keyframe(12f, 0.83f), new Keyframe(14f, 0.86f), new Keyframe(18f, 1.13f), new Keyframe(25f, 1.88f));
+            new Keyframe(12f, 0.83f), new Keyframe(14f, 0.86f), new Keyframe(18f, 1.13f), new Keyframe(25f, 1.88f), new Keyframe(30f, 2.55f));
         for (int i = 0; i < e.length; i++) e.SmoothTangents(i, 0f);
         return e;
     }
