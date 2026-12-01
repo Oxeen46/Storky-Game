@@ -41,9 +41,10 @@ public class LeylekKamera : MonoBehaviour
     [Header("Havada etrafa bakma")]
     public float bakisEnFazlaYaw = 120f;
     public float bakisEnFazlaPitch = 50f;
-    [Tooltip("Giriş bırakılınca bakışın öne dönme hızı.")]
-    public float bakisDonusHizi = 4f;
-    public float bakisBeklemesi = 0.3f;
+    [Tooltip("Giriş bırakılınca bakışın öne dönüşünün yaklaşık süresi (sn); yavaş başlar, yavaş biter.")]
+    public float bakisDonusSuresi = 1.2f;
+    [Tooltip("Giriş bırakıldıktan sonra kamera bu kadar süre bırakıldığı yerde kalır (sn).")]
+    public float bakisBeklemesi = 2f;
 
     // Hız hissi
     [Header("Hız hissi")]
@@ -67,6 +68,7 @@ public class LeylekKamera : MonoBehaviour
     // Durum
     float yorungeYaw, yorungePitch;
     float bakisYaw, bakisPitch, sonBakisZamani;
+    float bakisYawHizi, bakisPitchHizi;
     float havaAgirlik;
     Quaternion havaRot;
     bool serbestMod;
@@ -136,13 +138,14 @@ public class LeylekKamera : MonoBehaviour
         {
             bakisYaw = Mathf.Clamp(bakisYaw + delta.x, -bakisEnFazlaYaw, bakisEnFazlaYaw);
             bakisPitch = Mathf.Clamp(bakisPitch - delta.y, -bakisEnFazlaPitch, bakisEnFazlaPitch);
-            if (girisVar) sonBakisZamani = Time.time;
+            if (girisVar) { sonBakisZamani = Time.time; bakisYawHizi = bakisPitchHizi = 0f; }
         }
+        // Bırakılan yerde bekler, sonra yumuşakça öne döner
         if (!havada || Time.time - sonBakisZamani > bakisBeklemesi)
         {
-            float k = 1f - Mathf.Exp(-bakisDonusHizi * dt);
-            bakisYaw = Mathf.Lerp(bakisYaw, 0f, k);
-            bakisPitch = Mathf.Lerp(bakisPitch, 0f, k);
+            float sure = Mathf.Max(0.05f, bakisDonusSuresi) * 0.5f;
+            bakisYaw = Mathf.SmoothDamp(bakisYaw, 0f, ref bakisYawHizi, sure, Mathf.Infinity, dt);
+            bakisPitch = Mathf.SmoothDamp(bakisPitch, 0f, ref bakisPitchHizi, sure, Mathf.Infinity, dt);
         }
 
         float hizOran = Mathf.InverseLerp(hizYavas, hizHizli, leylek.Hiz);

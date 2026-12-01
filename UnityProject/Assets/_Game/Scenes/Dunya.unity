@@ -2161,8 +2161,8 @@ MonoBehaviour:
   gecisSuresi: 0.5
   bakisEnFazlaYaw: 120
   bakisEnFazlaPitch: 50
-  bakisDonusHizi: 4
-  bakisBeklemesi: 0.3
+  bakisDonusSuresi: 1.2
+  bakisBeklemesi: 2
   fovYavas: 60
   fovHizli: 75
   hizYavas: 9
@@ -7618,7 +7618,8 @@ MonoBehaviour:
   frenKonmaAlcalmasi: 1.2
   guvenliKonmaHizi: 10
   dikCarpmaAcisi: 35
-  suSiyirmaOrani: 0.15
+  suSiyirmaOrani: 0.2
+  suYaklasmaOrani: 0.2
   suSiyirmaHizi: 10
   suKaplamasi: []
   batmaHizi: 1.2

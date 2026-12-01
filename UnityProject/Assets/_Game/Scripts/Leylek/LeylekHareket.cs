@@ -148,7 +148,9 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Duvara bu açıdan dik gelinirse yanma; daha yatıksa sıyırır (derece).")]
     public float dikCarpmaAcisi = 35f;
     [Tooltip("Modelin dikey boyunun bu oranı ve azı su altındayken sıyırma; daha derini batma.")]
-    [Range(0f, 1f)] public float suSiyirmaOrani = 0.15f;
+    [Range(0f, 1f)] public float suSiyirmaOrani = 0.2f;
+    [Tooltip("Modelin alt noktası suya boyunun bu oranı kadar yaklaşınca, henüz değmeden sıyırma başlar.")]
+    [Range(0f, 1f)] public float suYaklasmaOrani = 0.2f;
     [Tooltip("Bu hızın altında suya değmek batmadır (m/s).")]
     public float suSiyirmaHizi = 10f;
     [Tooltip("Su ölçümüne giren model parçaları (kanatlar hariç). Yer tutucu modelde LeylekGorunus doldurur.")]
@@ -606,16 +608,19 @@ public class LeylekHareket : MonoBehaviour
     }
 
     // Su (Safa, Oturum 15): modelin o anki pozundaki dikey kaplaması ölçülür (kanatlar hariç; açıya göre değişir).
-    // Modelin en alttaki %15'i ve azı su altındaysa sıyırma (hız kaybı yok, süre yok, yüzeyde tutma yok);
-    // daha derindeyse ya da hız sıyırma hızının altındaysa leylek çırpınarak batar. Sıyırmayı sürdürmek oyuncunun işidir.
+    // Sıyırma bölgesi: modelin alt noktası suya boyunun %20'si kadar yaklaşınca başlar (henüz değmeden),
+    // modelin %20'si su altına girene kadar sürer (hız kaybı yok, süre yok, yüzeyde tutma yok).
+    // Daha derine inerse ya da suya sıyırma hızının altında değerse leylek çırpınarak batar. Sıyırmayı sürdürmek oyuncunun işidir.
     bool SuDenetle(Vector3 hiz3)
     {
         if (!SuYuzeyi(out float suY)) return false;
         Kaplama(out float alt, out float ust);
         float gomulme = suY - alt;
-        if (gomulme <= 0f) return false;
         float boy = Mathf.Max(0.1f, ust - alt);
-        if (gomulme <= boy * suSiyirmaOrani && hiz3.magnitude > suSiyirmaHizi)
+        if (gomulme < -boy * suYaklasmaOrani) return false;
+        bool hizli = hiz3.magnitude > suSiyirmaHizi;
+        if (gomulme <= 0f && !hizli) return false;   // yavaşken suyun üstündeki bölge bir şey yapmaz
+        if (gomulme <= boy * suSiyirmaOrani && hizli)
         {
             SonSuTemasi = Time.time;
             return false;
