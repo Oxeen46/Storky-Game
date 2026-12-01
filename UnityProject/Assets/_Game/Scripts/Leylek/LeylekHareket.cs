@@ -96,9 +96,11 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Frende çubuğun sağ/sol dönüşü (derece/sn), hızdan bağımsız.")]
     public float frenDonusHizi = 90f;
     [Tooltip("Frende çubuk ileri itilince süzülme hızı (m/s).")]
-    public float frenIleriHiz = 4f;
+    public float frenIleriHiz = 6f;
     [Tooltip("Frende çubuk geri çekilince geri gitme hızı (m/s).")]
-    public float frenGeriHiz = 2f;
+    public float frenGeriHiz = 6f;
+    [Tooltip("Frende çubukla ileri/geri hızlanma ivmesi (m/s²); frenin kendi yavaşlaması frenIvmesi'dir.")]
+    public float frenSurusIvmesi = 6f;
 
     [Header("Uçuş (devam)")]
     public float hizTavani = 30f;
@@ -108,18 +110,17 @@ public class LeylekHareket : MonoBehaviour
     public float stallDususHizi = 30f;
     [Tooltip("Hız (m/s) → alçalma (m/s).")]
     public AnimationCurve alcalmaEgrisi;
-    public float kanatVurusSuresi = 0.9f;
-    [Tooltip("Kanat vuruşunun yavaş ve orta hızda verdiği yükseklik (m).")]
-    public float kanatVurusYuksekligi = 5f;
+    // Kanat vuruşu (A): yalnızca yükseklik verir, hıza dokunmaz (Safa, Oturum 15)
+    [Tooltip("İki vuruş arasındaki en kısa süre ve vuruş animasyonunun süresi (sn).")]
+    public float kanatVurusSuresi = 0.55f;
+    [Tooltip("Bir vuruşun yavaş ve orta hızda süzülme yolunun üstüne kattığı yükseklik (m).")]
+    public float kanatVurusYuksekligi = 7f;
     [Tooltip("Bu hıza kadar vuruş tam yükseklik verir; üstünde en yüksek hıza doğru azalır.")]
     public float vurusYukseklikHizi = 14f;
-    [Tooltip("En yüksek hızda vuruşun verdiği yükseklik (m).")]
-    public float hizliVurusYuksekligi = 3.5f;
-    [Tooltip("Vuruşun en az ileri hız artışı (m/s); her hızda verilir.")]
-    public float kanatVurusHizi = 1.5f;
-    [Tooltip("Dururken vuruşun ileri hız artışı (m/s); eşik hıza doğru en aza iner.")]
-    public float yavasVurusHizi = 3f;
-    public float vurusHizEsigi = 12f;
+    [Tooltip("En yüksek hızda vuruşun kattığı yükseklik (m).")]
+    public float hizliVurusYuksekligi = 5f;
+    [Tooltip("Yükselişin yumuşaklığı (sn): yükseliş bu sürede en hızlıya çıkar, sonra yumuşakça söner; art arda vuruşlar üst üste biner.")]
+    public float kanatYumusakligi = 0.35f;
 
     // Dönüş ve çubuk
     [Tooltip("Yatışsız tam çubukla dönüşün saniyede hız kaybı (m/s²).")]
@@ -146,8 +147,14 @@ public class LeylekHareket : MonoBehaviour
     public float guvenliKonmaHizi = 10f;
     [Tooltip("Duvara bu açıdan dik gelinirse yanma; daha yatıksa sıyırır (derece).")]
     public float dikCarpmaAcisi = 35f;
-    public float suSiyirmaAcisi = 20f;
+    [Tooltip("Modelin dikey boyunun bu oranı ve azı su altındayken sıyırma; daha derini batma.")]
+    [Range(0f, 1f)] public float suSiyirmaOrani = 0.15f;
+    [Tooltip("Bu hızın altında suya değmek batmadır (m/s).")]
     public float suSiyirmaHizi = 10f;
+    [Tooltip("Su ölçümüne giren model parçaları (kanatlar hariç). Yer tutucu modelde LeylekGorunus doldurur.")]
+    public Renderer[] suKaplamasi;
+    [Tooltip("Batarken suya gömülme hızı (m/s).")]
+    public float batmaHizi = 1.2f;
     public float kapaklanmaSuresi = 1f;
     public float karartmaSuresi = 0.35f;
 
@@ -165,6 +172,7 @@ public class LeylekHareket : MonoBehaviour
     public float TermikOrani { get; private set; }
     [Tooltip("Son su sıyırma temasının zamanı (Time.time); damlacık ve titreşim okur.")]
     public float SonSuTemasi { get; private set; } = -10f;
+    public bool SudaBatiyor { get; private set; }
     public float KanatVurusIlerleme => kanatT >= 0f ? kanatT / kanatVurusSuresi : -1f;
     public float KalkisIlerleme => durum == Durum.Kalkis ? durumT / kalkisSuresi : -1f;
     public float KapaklanmaSuresiGecen => durum == Durum.Kapaklanma ? durumT : 0f;
@@ -186,7 +194,7 @@ public class LeylekHareket : MonoBehaviour
     float dikeyHiz;
     bool ziplandi;
     float kanatT = -1f;
-    float vurusYuksekligi, vurusHizArtisi;
+    float kanatItki, kanatYukselis;   // vuruş itkisi ve ondan doğan yumuşak yükselme (iki aşamalı sönüm)
 
     float durmaSayaci;
     float kalkisYukseklik, kalkisHedefHiz, kalkisBaslangicHiz;
@@ -253,7 +261,7 @@ public class LeylekHareket : MonoBehaviour
     {
         durum = yeni;
         durumT = 0f;
-        if (yeni != Durum.Ucus) kanatT = -1f;
+        if (yeni != Durum.Ucus) { kanatT = -1f; kanatItki = kanatYukselis = 0f; }
     }
 
     // Yerde
@@ -508,7 +516,9 @@ public class LeylekHareket : MonoBehaviour
         if (fren)
         {
             float hedefHiz = g.y >= 0f ? frenIleriHiz * g.y : frenGeriHiz * g.y;
-            hiz = Mathf.MoveTowards(hiz, hedefHiz, frenIvmesi * dt);
+            // aynı yönde hedefe doğru yavaşlamak frenin kendisidir (yumuşak); hızlanmak ve yön değiştirmek çubuğun işidir (çevik)
+            bool yalnizYavaslama = hiz * hedefHiz >= 0f && Mathf.Abs(hedefHiz) < Mathf.Abs(hiz);
+            hiz = Mathf.MoveTowards(hiz, hedefHiz, (yalnizYavaslama ? frenIvmesi : frenSurusIvmesi) * dt);
         }
         hiz = Mathf.Clamp(hiz, fren ? -frenGeriHiz : 0f, hizTavani);
 
@@ -536,25 +546,25 @@ public class LeylekHareket : MonoBehaviour
         }
         oncekiTermik = termik;
 
-        // Kanat vuruşu: tek, derin vuruş; bitmeden yenisi yok; fren basılıyken kilitli
-        // Yavaşken: tam yükseklik ve daha çok hız; hızlıyken: daha az yükseklik, en az hız artışı
+        // Kanat vuruşu: yalnızca yükseklik; bitmeden yenisi yok; fren basılıyken kilitli. Hızlıyken daha az yükseklik.
+        // Yükseliş yumuşaktır: itki iki aşamada söner, yükselme hızı ~kanatYumusakligi sürede tepe yapar ve yavaşça azalır.
+        // Bir vuruşun süzülme yolunun üstüne kattığı toplam yükseklik tam olarak vuruş yüksekliğidir.
         if (giris.ZiplamaTuket() && !fren && kanatT < 0f && stamina.VurusHarca())
         {
             kanatT = 0f;
             float irtifaCarpani = Mathf.InverseLerp(irtifaSiniriSon, irtifaSiniriBaslangic, transform.position.y);
-            vurusYuksekligi = Mathf.Lerp(kanatVurusYuksekligi, hizliVurusYuksekligi, Mathf.InverseLerp(vurusYukseklikHizi, hizTavani, hiz)) * irtifaCarpani;
-            vurusHizArtisi = Mathf.Lerp(yavasVurusHizi, kanatVurusHizi, Mathf.InverseLerp(0f, vurusHizEsigi, hiz));
+            kanatItki += Mathf.Lerp(kanatVurusYuksekligi, hizliVurusYuksekligi, Mathf.InverseLerp(vurusYukseklikHizi, hizTavani, hiz)) * irtifaCarpani;
         }
-        float kanatDikey = 0f;
         if (kanatT >= 0f)
         {
-            float u = kanatT / kanatVurusSuresi;
-            float s = Mathf.Sin(Mathf.PI * u);
-            kanatDikey = (vurusYuksekligi / kanatVurusSuresi + alcalma) * 2f * s * s;
-            hiz += vurusHizArtisi / kanatVurusSuresi * 2f * s * s * dt;
             kanatT += dt;
             if (kanatT >= kanatVurusSuresi) kanatT = -1f;
         }
+        float tau = Mathf.Max(0.05f, kanatYumusakligi);
+        float sonum = 1f - Mathf.Exp(-dt / tau);
+        kanatItki -= kanatItki * sonum;
+        kanatYukselis += (kanatItki - kanatYukselis) * sonum;
+        float kanatDikey = kanatYukselis / tau;
 
         // Stamina: süzülürken dolar
         // R2 basılı tutulurken dolmaz (yoksa stamina bitince itme açılıp kapanır)
@@ -564,9 +574,9 @@ public class LeylekHareket : MonoBehaviour
         Vector3 hiz3 = Yon(yaw, 0f) * (hiz * Mathf.Cos(pitch * Mathf.Deg2Rad)) + Vector3.up * dikey;
         DikeyHiz = dikey;
 
-        if (Tasi(hiz3 * dt, out RaycastHit hit))
+        // Su, çarpışmayla değil modelin suya gömülme oranıyla denetlenir (SuDenetle)
+        if (Tasi(hiz3 * dt, out RaycastHit hit, false))
         {
-            if (SuMu(hit.collider)) { SuTemas(hiz3, hit.point.y); return; }
             if (hit.normal.y >= egimCos)
             {
                 // konulabilir zemin: konma hızı ve altında konulur, üstünde kapaklanma
@@ -583,32 +593,65 @@ public class LeylekHareket : MonoBehaviour
             if (kay.sqrMagnitude > 0.01f) yaw = Mathf.Atan2(kay.x, kay.z) * Mathf.Rad2Deg;
         }
 
-        // Ayak teması: gövde küresi ayaktan yukarıda olduğu için zemin ve deniz ayrıca denetlenir
-        if (transform.position.y <= denizSeviyesi) { SuTemas(hiz3, denizSeviyesi); return; }
+        if (SuDenetle(hiz3)) return;
+
+        // Ayak teması: gövde küresi ayaktan yukarıda olduğu için zemin ayrıca denetlenir
         if (hiz3.y <= 0f && ZeminBul(transform.position, 0.05f, out RaycastHit ayak) && ayak.point.y >= transform.position.y - 0.05f)
         {
-            if (SuMu(ayak.collider)) { SuTemas(hiz3, ayak.point.y); return; }
+            if (SuMu(ayak.collider)) return;
             if (ayak.normal.y < egimCos) return;
             if (hiz3.magnitude <= guvenliKonmaHizi) Kon();
             else Kapaklan(false);
         }
     }
 
-    // Su teması: hafif açı ve yeterli hızda sıyırma (hız kaybı yok; uyarı damlacık ve titreşimle), değilse yanma.
-    // Sıyırırken leylek su yüzeyinde tutulur ve burun en az düze gelir; hız düşerse ya da dik inilirse yanılır.
-    void SuTemas(Vector3 hiz3, float suY)
+    // Su (Safa, Oturum 15): modelin o anki pozundaki dikey kaplaması ölçülür (kanatlar hariç; açıya göre değişir).
+    // Modelin en alttaki %15'i ve azı su altındaysa sıyırma (hız kaybı yok, süre yok, yüzeyde tutma yok);
+    // daha derindeyse ya da hız sıyırma hızının altındaysa leylek çırpınarak batar. Sıyırmayı sürdürmek oyuncunun işidir.
+    bool SuDenetle(Vector3 hiz3)
     {
-        float aci = Mathf.Asin(Mathf.Clamp(-hiz3.normalized.y, -1f, 1f)) * Mathf.Rad2Deg;
-        if (durum == Durum.Ucus && aci < suSiyirmaAcisi && hiz3.magnitude > suSiyirmaHizi)
+        if (!SuYuzeyi(out float suY)) return false;
+        Kaplama(out float alt, out float ust);
+        float gomulme = suY - alt;
+        if (gomulme <= 0f) return false;
+        float boy = Mathf.Max(0.1f, ust - alt);
+        if (gomulme <= boy * suSiyirmaOrani && hiz3.magnitude > suSiyirmaHizi)
         {
             SonSuTemasi = Time.time;
-            pitch = Mathf.Max(pitch, 0f);
-            Vector3 p = transform.position;
-            p.y = Mathf.Max(p.y, suY + 0.05f);
-            transform.position = p;
-            return;
+            return false;
         }
         Kapaklan(true);
+        return true;
+    }
+
+    // Leyleğin altındaki su yüzeyi: deniz (denizSeviyesi) ya da nehir çarpıştırıcısının üstü
+    bool SuYuzeyi(out float suY)
+    {
+        suY = denizSeviyesi;
+        Vector3 p = transform.position;
+        if (Physics.Raycast(p + Vector3.up * 3f, Vector3.down, out RaycastHit h, 6f, 1 << suKatmani, QueryTriggerInteraction.Ignore))
+            suY = Mathf.Max(suY, h.point.y);
+        return true;
+    }
+
+    // Modelin dünyadaki en alt ve en üst noktası; ölçülecek parça yoksa ayak tabanı ve 1,1 m boy
+    void Kaplama(out float alt, out float ust)
+    {
+        alt = float.MaxValue;
+        ust = float.MinValue;
+        if (suKaplamasi != null)
+            foreach (var r in suKaplamasi)
+            {
+                if (r == null) continue;
+                Bounds b = r.bounds;
+                alt = Mathf.Min(alt, b.min.y);
+                ust = Mathf.Max(ust, b.max.y);
+            }
+        if (alt > ust)
+        {
+            alt = transform.position.y;
+            ust = alt + 1.1f;
+        }
     }
 
     // Konma
@@ -628,11 +671,13 @@ public class LeylekHareket : MonoBehaviour
     }
 
     // Kapaklanma → kararma → checkpoint
+    // Suda: leylek hızla yavaşlayıp çırpınarak suya gömülür (görünüş SudaBatiyor'u okur)
     void Kapaklan(bool su)
     {
-        kapaklanmaHizi = su ? Vector3.zero : new Vector3(yerHizi.x, 0f, yerHizi.z) * 0.3f;
+        kapaklanmaHizi = new Vector3(yerHizi.x, 0f, yerHizi.z) * 0.3f;
         if (durum == Durum.Ucus || durum == Durum.Kalkis)
-            kapaklanmaHizi = su ? Vector3.zero : Yon(yaw, 0f) * hiz * 0.3f;
+            kapaklanmaHizi = Yon(yaw, 0f) * hiz * 0.3f;
+        SudaBatiyor = su;
         isinlandi = false;
         Gec(Durum.Kapaklanma);
     }
@@ -640,8 +685,10 @@ public class LeylekHareket : MonoBehaviour
     void KapaklanmaGuncelle(float dt)
     {
         durumT += dt;
-        kapaklanmaHizi = Vector3.MoveTowards(kapaklanmaHizi, Vector3.zero, 8f * dt);
-        if (!isinlandi && kapaklanmaHizi.sqrMagnitude > 0.01f) Tasi(kapaklanmaHizi * dt, out _);
+        kapaklanmaHizi = Vector3.MoveTowards(kapaklanmaHizi, Vector3.zero, (SudaBatiyor ? 12f : 8f) * dt);
+        if (!isinlandi && SudaBatiyor)
+            transform.position += kapaklanmaHizi * dt + Vector3.down * batmaHizi * Mathf.Clamp01(durumT * 1.5f) * dt;
+        else if (!isinlandi && kapaklanmaHizi.sqrMagnitude > 0.01f) Tasi(kapaklanmaHizi * dt, out _);
 
         float kararmaBas = kapaklanmaSuresi;
         if (!isinlandi)
@@ -649,6 +696,7 @@ public class LeylekHareket : MonoBehaviour
             Karartma = Mathf.Clamp01((durumT - kararmaBas) / karartmaSuresi);
             if (Karartma >= 1f)
             {
+                SudaBatiyor = false;
                 CheckpointeDon();
                 isinlandi = true;
                 durumT = kararmaBas + karartmaSuresi;
@@ -681,12 +729,13 @@ public class LeylekHareket : MonoBehaviour
     }
 
     // Yardımcılar
-    bool Tasi(Vector3 hareket, out RaycastHit hit)
+    bool Tasi(Vector3 hareket, out RaycastHit hit, bool suyuSay = true)
     {
         float mes = hareket.magnitude;
         if (mes < 1e-6f) { hit = default; return false; }
         Vector3 yon = hareket / mes;
-        if (Physics.SphereCast(Merkez, yaricap, yon, out hit, mes + deri, carpismaKatmanlari, QueryTriggerInteraction.Ignore))
+        int maske = suyuSay ? carpismaKatmanlari : carpismaKatmanlari & ~(1 << suKatmani);
+        if (Physics.SphereCast(Merkez, yaricap, yon, out hit, mes + deri, maske, QueryTriggerInteraction.Ignore))
         {
             transform.position += yon * Mathf.Max(0f, hit.distance - deri);
             return true;

@@ -25,6 +25,9 @@ public class LeylekGorunus : MonoBehaviour
     [Tooltip("Air Roll düze oturunca sallantının açısı (derece) ve süresi (sn).")]
     public float oturmaGenligi = 6f;
     public float oturmaSuresi = 0.35f;
+    [Tooltip("Suda batarken başın kalkması (derece) ve kanat çırpınma sıklığı (vuruş/sn).")]
+    public float batmaDiklesmesi = 35f;
+    public float batmaCirpinmaSikligi = 5f;
 
     // Kanat ucu izleri (KARARLAR: ~16 m/s üstünde ince iz çizgileri)
     [Header("Kanat ucu izleri")]
@@ -52,6 +55,7 @@ public class LeylekGorunus : MonoBehaviour
         float k = 1f - Mathf.Exp(-yumusaklik * dt);
         var durum = hareket.AnlikDurum;
         bool ucuyor = durum == LeylekHareket.Durum.Ucus || durum == LeylekHareket.Durum.Kalkis;
+        bool batiyor = durum == LeylekHareket.Durum.Kapaklanma && hareket.SudaBatiyor;
 
         // Gövde açıları
         float hedefPitch = 0f, hedefRoll = 0f;
@@ -60,10 +64,16 @@ public class LeylekGorunus : MonoBehaviour
             hedefPitch = hareket.Pitch + (hareket.Frenliyor ? frenDiklesmesi : 0f);
             hedefRoll = hareket.Yatis + hareket.CubukDonus * donusEgilmesi;
         }
+        else if (batiyor)
+        {
+            // çırpınarak batma: baş yukarıda, gövde iki yana sallanır
+            hedefPitch = batmaDiklesmesi;
+            hedefRoll = 12f * Mathf.Sin(Time.time * 14f);
+        }
         gorselPitch = Mathf.Lerp(gorselPitch, hedefPitch, k);
         gorselRoll = Mathf.Lerp(gorselRoll, hedefRoll, k);
 
-        if (durum == LeylekHareket.Durum.Kapaklanma) takla += 540f * dt * Mathf.Clamp01(1.2f - hareket.KapaklanmaSuresiGecen);
+        if (durum == LeylekHareket.Durum.Kapaklanma && !batiyor) takla += 540f * dt * Mathf.Clamp01(1.2f - hareket.KapaklanmaSuresiGecen);
         else takla = Mathf.Lerp(takla, 0f, k);
 
         // Düze oturma: kısa, sönümlü bir sallantı ("tık" diye yerine oturur)
@@ -93,8 +103,13 @@ public class LeylekGorunus : MonoBehaviour
             yana = 60f;
             yukari = 10f;
         }
+        else if (batiyor)
+        {
+            yana = 10f;
+            yukari = 20f + 45f * Mathf.Sin(Time.time * Mathf.PI * 2f * batmaCirpinmaSikligi);
+        }
         kanatYana = Mathf.Lerp(kanatYana, yana, k);
-        kanatYukari = VurusSuruyor(durum) ? yukari : Mathf.Lerp(kanatYukari, yukari, k);
+        kanatYukari = VurusSuruyor(durum) || batiyor ? yukari : Mathf.Lerp(kanatYukari, yukari, k);
         kanatIleri = Mathf.Lerp(kanatIleri, ileri, k);
         kanatSag.localRotation = Quaternion.Euler(0f, kanatYana - kanatIleri, kanatYukari);
         kanatSol.localRotation = Quaternion.Euler(0f, -kanatYana + kanatIleri, -kanatYukari);
@@ -145,6 +160,12 @@ public class LeylekGorunus : MonoBehaviour
 
         izSag = Iz(kanatSag, new Vector3(0.9f, 0f, -0.05f));
         izSol = Iz(kanatSol, new Vector3(-0.9f, 0f, -0.05f));
+
+        // Su ölçümü: gövde, boyun, baş ve bacaklar (kanatlar vuruşta aşağı indiği için hariç)
+        var parcalar = new System.Collections.Generic.List<Renderer>();
+        foreach (var r in model.GetComponentsInChildren<MeshRenderer>())
+            if (!r.transform.IsChildOf(kanatSag) && !r.transform.IsChildOf(kanatSol)) parcalar.Add(r);
+        hareket.suKaplamasi = parcalar.ToArray();
     }
 
     TrailRenderer Iz(Transform ebeveyn, Vector3 konum)

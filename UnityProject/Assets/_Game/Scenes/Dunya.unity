@@ -7453,6 +7453,8 @@ MonoBehaviour:
   yumusaklik: 12
   oturmaGenligi: 6
   oturmaSuresi: 0.35
+  batmaDiklesmesi: 35
+  batmaCirpinmaSikligi: 5
   izHizi: 16
   izSuresi: 0.35
   izGenisligi: 0.035
@@ -7514,8 +7516,9 @@ MonoBehaviour:
   frenEkAlcalma: 1
   frenGecisSuresi: 0.7
   frenDonusHizi: 90
-  frenIleriHiz: 4
-  frenGeriHiz: 2
+  frenIleriHiz: 6
+  frenGeriHiz: 6
+  frenSurusIvmesi: 6
   hizTavani: 30
   stallHizi: 3
   stallPitch: -20
@@ -7598,13 +7601,11 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  kanatVurusSuresi: 0.9
-  kanatVurusYuksekligi: 5
+  kanatVurusSuresi: 0.55
+  kanatVurusYuksekligi: 7
   vurusYukseklikHizi: 14
-  hizliVurusYuksekligi: 3.5
-  kanatVurusHizi: 1.5
-  yavasVurusHizi: 3
-  vurusHizEsigi: 12
+  hizliVurusYuksekligi: 5
+  kanatYumusakligi: 0.35
   donusHizKaybi: 1
   yatikDonusKayipOrani: 0.3
   pitchOluBolge: 0.1
@@ -7617,8 +7618,10 @@ MonoBehaviour:
   frenKonmaAlcalmasi: 1.2
   guvenliKonmaHizi: 10
   dikCarpmaAcisi: 35
-  suSiyirmaAcisi: 20
+  suSiyirmaOrani: 0.15
   suSiyirmaHizi: 10
+  suKaplamasi: []
+  batmaHizi: 1.2
   kapaklanmaSuresi: 1
   karartmaSuresi: 0.35
 --- !u!114 &2125955765
