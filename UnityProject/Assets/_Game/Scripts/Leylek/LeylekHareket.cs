@@ -71,16 +71,14 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Çubuk bırakılınca burnun düz süzülmeye dönme hızı (derece/sn).")]
     public float pitchDuzelmeHizi = 35f;
     [Tooltip("Çubuğun düz uçarken verdiği dönüş (derece/sn).")]
-    public float cubukDonusHizi = 60f;
-    [Tooltip("Tam yatıkken aynı yöne çubuğun ek dönüşü (derece/sn): 60 + 60 = 120°/sn. Yatış tek başına döndürmez.")]
-    public float yatisDonusEki = 60f;
+    public float cubukDonusHizi = 45f;
+    [Tooltip("Tam yatıkken aynı yöne çubuğun ek dönüşü (derece/sn): 45 + 90 = 135°/sn. Yatış tek başına döndürmez.")]
+    public float yatisDonusEki = 90f;
     [Tooltip("Tam yatıkken ters yöne çubuğun dönüşü bu oranda azalır.")]
     [Range(0f, 1f)] public float tersCubukAzalmasi = 0.6f;
+    [Tooltip("Air Roll'da yatma ve düze dönme hızı (derece/sn): 180 ile 45°'ye ~0,25 sn.")]
     public float rollHizi = 180f;
     public float enFazlaYatis = 45f;
-    [Tooltip("L1/R1 bırakılınca yatış bu açının altındaysa mıknatıs gibi düze çekilir (derece).")]
-    public float yatisMiknatisAcisi = 18f;
-    public float yatisMiknatisHizi = 150f;
     [Tooltip("R2'nin tam güçteki ivmesi (m/s²).")]
     public float itmeIvmesi = 8f;
     [Tooltip("Bu hıza kadar R2 tam güçtedir; üstünde gücü azalır ve stamina maliyeti artar.")]
@@ -504,16 +502,13 @@ public class LeylekHareket : MonoBehaviour
         if (!fren && hiz < stallHizi)
             pitch = Mathf.MoveTowards(pitch, stallPitch, stallDususHizi * dt);
 
-        // Air Roll: bırakınca açı korunur; düze yakınsa mıknatıs gibi düze oturur. Frende kilitli, yumuşakça düze döner.
-        bool rollBasili = !fren && (giris.RollSol || giris.RollSag);
-        if (!fren && giris.RollSol) yatis -= rollHizi * dt;
-        if (!fren && giris.RollSag) yatis += rollHizi * dt;
-        yatis = Mathf.Clamp(yatis, -enFazlaYatis, enFazlaYatis);
-        if (!rollBasili && yatis != 0f && (fren || Mathf.Abs(yatis) < yatisMiknatisAcisi))
-        {
-            yatis = Mathf.MoveTowards(yatis, 0f, yatisMiknatisHizi * dt);
-            if (yatis == 0f) DuzeOturmaZamani = Time.time;
-        }
+        // Air Roll (Safa, Oturum 16): basılıyken tam yatış (45°), bırakınca düze döner; ara açı yok.
+        // İkisi birden basılıysa ve frende düz. Düze varınca görünüş kısa bir "oturma" sallantısı yapar.
+        float hedefYatis = 0f;
+        if (!fren && giris.RollSol != giris.RollSag) hedefYatis = giris.RollSag ? enFazlaYatis : -enFazlaYatis;
+        float oncekiYatis = yatis;
+        yatis = Mathf.MoveTowards(yatis, hedefYatis, rollHizi * dt);
+        if (oncekiYatis != 0f && yatis == 0f) DuzeOturmaZamani = Time.time;
 
         // Dönüş: çubuk döndürür; yatış aynı yöndeki çubuğu hızlandırır, ters yöndekini yavaşlatır (kontroller dünyaya göre).
         // Frende hızdan bağımsız sabit dönüş, hız kaybı yok.

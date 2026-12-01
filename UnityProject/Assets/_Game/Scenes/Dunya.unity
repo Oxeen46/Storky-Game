@@ -7990,13 +7990,11 @@ MonoBehaviour:
   pitchHizi: 70
   enFazlaPitch: 70
   pitchDuzelmeHizi: 35
-  cubukDonusHizi: 60
-  yatisDonusEki: 60
+  cubukDonusHizi: 45
+  yatisDonusEki: 90
   tersCubukAzalmasi: 0.6
   rollHizi: 180
   enFazlaYatis: 45
-  yatisMiknatisAcisi: 18
-  yatisMiknatisHizi: 150
   itmeIvmesi: 8
   itmeTavani: 18
   tavandaItmeOrani: 0.35
