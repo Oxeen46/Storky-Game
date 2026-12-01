@@ -178,7 +178,7 @@ public class LeylekHareket : MonoBehaviour
     [Range(0f, 1f)] public float suYaklasmaOrani = 0.75f;
     [Tooltip("Bu hızın altında suya değmek batmadır (m/s).")]
     public float suSiyirmaHizi = 10f;
-    [Tooltip("Su ölçümüne giren model parçaları (kanatlar hariç). Yer tutucu modelde LeylekGorunus doldurur.")]
+    [Tooltip("Su ölçümüne giren model parçaları (kanatlar hariç). LeylekModel (yer tutucuda LeylekGorunus) doldurur.")]
     public Renderer[] suKaplamasi;
     [Tooltip("Batarken suya gömülme hızı (m/s).")]
     public float batmaHizi = 1.2f;

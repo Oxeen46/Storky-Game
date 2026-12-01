@@ -611,6 +611,130 @@ def agirlik_ver(ob, ia, O):
         for a, x in ws:
             gruplar[a].add([v.index], x, 'REPLACE')
 
+# ---------------------------------------------------------------- Eşyalar (şapka, altın tüy, kundak)
+# Her biri ayrı nesnedir ve tek kemiğe tam bağlıdır; Unity'de görünürlüğü açılıp kapatılır.
+def _esya_bitir(y, ad, kemik, ia):
+    bm = y.bm
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    uv = bm.loops.layers.uv.new("UVMap")
+    for f in bm.faces:
+        c = hucre_uv(*RENK_ESYA[y.renkAdlari[f[y.renk]]])
+        for l in f.loops:
+            l[uv].uv = c
+        f.smooth = True
+    for e in bm.edges:
+        if len(e.link_faces) == 2 and e.calc_face_angle(0) > math.radians(55):
+            e.smooth = False
+    me = bpy.data.meshes.get(ad) or bpy.data.meshes.new(ad)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.get(ad) or bpy.data.objects.new(ad, me)
+    if ob.name not in bpy.context.scene.collection.objects:
+        bpy.context.scene.collection.objects.link(ob)
+    ob.data = me
+    me.materials.clear()
+    me.materials.append(bpy.data.materials["Karakter"])
+    ob.parent = ia
+    ob.modifiers.clear()
+    m = ob.modifiers.new("Iskelet", 'ARMATURE')
+    m.object = ia
+    ob.vertex_groups.clear()
+    ob.vertex_groups.new(name=kemik).add(list(range(len(me.vertices))), 1.0, 'REPLACE')
+    print(ad, "üçgen", sum(len(p.vertices) - 2 for p in me.polygons))
+    return ob
+
+
+RENK_ESYA = {"lacivert": (4, 0), "lacivertAcik": (4, 1), "kirmizi": (4, 2), "altin": (4, 4), "altinAcik": (4, 5),
+             "kundak": (5, 1), "kundakKoyu": (5, 0), "kurdele": (5, 3)}
+
+
+def _yapici_esya():
+    y = Yapici()
+    y.renkAdlari = list(RENK_ESYA.keys())
+    return y
+
+
+def sapka(O, ia):
+    """Şirket şapkası: lacivert, kırmızı bantlı kurye kasketi; başın tepesine hafif geriye yatık oturur."""
+    ks = O["govdeKutupSon"]
+    taban = Vector((0, ks[0] - 0.004, ks[1] - 0.030))
+    egim = Matrix.Rotation(math.radians(-10), 3, 'X')
+    y = _yapici_esya()
+    n = 16
+    def halka(z, r, ry=None):
+        ry = ry or r
+        return [taban + egim @ Vector((r * math.cos(2 * math.pi * i / n), ry * math.sin(2 * math.pi * i / n), z)) for i in range(n)]
+    govde_h = [halka(0.0, 0.070, 0.074), halka(0.016, 0.071, 0.075), halka(0.018, 0.069, 0.073), halka(0.050, 0.072, 0.077)]
+    y.loft(govde_h, "sapka", ["kirmizi", "lacivert", "lacivertAcik"], taban + egim @ Vector((0, 0, -0.005)),
+           taban + egim @ Vector((0, 0.004, 0.056)))
+    # siper: önde yarım ay, aşağı eğik
+    siper = []
+    for t in (0.0, 1.0):
+        h = []
+        for i in range(9):
+            a = math.pi * (0.1 + 0.8 * i / 8)
+            r = 0.072 + 0.045 * t * math.sin(a)
+            z = 0.004 - 0.018 * t * math.sin(a)
+            h.append(taban + egim @ Vector((r * math.cos(a) * (1 - 0.0 * t), r * math.sin(a), z)))
+        siper.append(h)
+    ust = [p + egim @ Vector((0, 0, 0.004)) for p in siper[0]] + [p + egim @ Vector((0, 0, 0.004)) for p in reversed(siper[1])]
+    alt = [p for p in siper[0]] + [p for p in reversed(siper[1])]
+    bm = y.bm
+    vu = [bm.verts.new(p) for p in ust]
+    va = [bm.verts.new(p) for p in alt]
+    m = len(vu)
+    for i in range(m):
+        j = (i + 1) % m
+        y.yuz((va[i], va[j], vu[j], vu[i]), "sapka", "lacivert")
+    # üst ve alt yüzey: şeritler
+    for i in range(8):
+        a, b, c, d = 0 + i, 1 + i, m - 2 - i, m - 1 - i
+        y.yuz((vu[a], vu[b], vu[c], vu[d]), "sapka", "lacivert")
+        y.yuz((va[d], va[c], va[b], va[a]), "sapka", "lacivert")
+    return _esya_bitir(y, "Sapka", "Bas", ia)
+
+
+def altin_tuy(O, ia):
+    """Finalde şapkanın sağ yanına takılan altın tüy."""
+    ks = O["govdeKutupSon"]
+    kok = Vector((0.062, ks[0] - 0.02, ks[1] - 0.012))
+    y = _yapici_esya()
+    yon = Vector((0.25, -0.55, 1.0)).normalized()
+    ust = Vector((1, 0, 0))
+    halkalar = []
+    for t, en in ((0.0, 0.006), (0.3, 0.028), (0.7, 0.026), (0.92, 0.012)):
+        c = kok + yon * (0.13 * t) + Vector((0, -0.025 * t * t, 0))
+        yan = yon.cross(ust).normalized()
+        halkalar.append([c + yan * en, c + ust * 0.003, c - yan * en, c - ust * 0.003])
+    y.loft(halkalar, "tuy", ["altin", "altinAcik", "altin"], kok - yon * 0.01, kok + yon * 0.14 + Vector((0, -0.03, 0)))
+    return _esya_bitir(y, "AltinTuy", "Bas", ia)
+
+
+def kundak(O, ia):
+    """Kundak (bohça): gagadaki düğümden sarkan krem bez; yüz görünmez. Kökü gaga bağlantı noktası."""
+    g0 = O["gaga"][0]
+    gy = (O["gagaKok"] + O["gagaUstUc"][0]) / 2 + 0.03
+    dugum = Vector((0, gy, g0[4] - 0.004))
+    y = _yapici_esya()
+    n = 12
+    profil = [(-0.015, 0.016, "kundakKoyu"), (-0.050, 0.020, "kurdele"), (-0.070, 0.050, "kundak"), (-0.110, 0.095, "kundak"),
+              (-0.170, 0.118, "kundak"), (-0.230, 0.115, "kundak"), (-0.280, 0.090, "kundak"), (-0.315, 0.050, "kundak")]
+    halkalar, renkler = [], []
+    for z, r, renk in profil:
+        halkalar.append([dugum + Vector((r * 0.9 * math.cos(2 * math.pi * i / n), r * 1.15 * math.sin(2 * math.pi * i / n), z)) for i in range(n)])
+        renkler.append(renk)
+    y.loft(halkalar, "kundak", renkler[1:], dugum + Vector((0, 0, 0.005)), dugum + Vector((0, 0, -0.33)))
+    # düğüm kulakları: iki küçük bez ucu
+    for s in (1, -1):
+        y.kure(dugum + Vector((s * 0.022, 0.0, -0.002)), 0.014, "kundak", "kundakKoyu", basik=0.6, u=6, v=4)
+    return _esya_bitir(y, "Kundak", "GagaUst", ia)
+
+
+def esyalari_uret(O=None):
+    O = O or OLCU
+    ia = bpy.data.objects[ISKELET_ADI]
+    return [sapka(O, ia), altin_tuy(O, ia), kundak(O, ia)]
+
 # ---------------------------------------------------------------- Üret
 def uret(ad="Storky", O=None, paletYolu=None, iskelet=True):
     O = O or OLCU

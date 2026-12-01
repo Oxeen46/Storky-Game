@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Maske_Kanat
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 0
+  - m_Path: AltinTuy
+    m_Weight: 0
+  - m_Path: Iskelet
+    m_Weight: 0
+  - m_Path: Iskelet/Kok
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Kuyruk
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Kuyruk/Kuyruk_L
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Kuyruk/Kuyruk_R
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Boyun1
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Boyun1/Boyun2
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Boyun1/Boyun2/Boyun3
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Boyun1/Boyun2/Boyun3/Bas
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Boyun1/Boyun2/Boyun3/Bas/GagaAlt
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Boyun1/Boyun2/Boyun3/Bas/GagaUst
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Boyun1/Boyun2/Boyun3/Bas/GagaUst/Soket_Gaga
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Boyun1/Boyun2/Boyun3/Bas/GozKapagi_L
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Boyun1/Boyun2/Boyun3/Bas/GozKapagi_R
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Boyun1/Boyun2/Boyun3/Bas/Soket_Bas
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_L
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_L/UstKol_L
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_L/UstKol_L/OnKol_L
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_L/UstKol_L/OnKol_L/El_L
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_L/UstKol_L/OnKol_L/El_L/UcTuylerDis_L
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_L/UstKol_L/OnKol_L/El_L/UcTuylerIc_L
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_R
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_R/UstKol_R
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_R/UstKol_R/OnKol_R
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_R/UstKol_R/OnKol_R/El_R
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_R/UstKol_R/OnKol_R/El_R/UcTuylerDis_R
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Omurga1/Omurga2/Omuz_R/UstKol_R/OnKol_R/El_R/UcTuylerIc_R
+    m_Weight: 1
+  - m_Path: Iskelet/Kok/Kalca/Uyluk_L
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Uyluk_L/Incik_L
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Uyluk_L/Incik_L/Tarsus_L
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Uyluk_L/Incik_L/Tarsus_L/Parmak_L
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Uyluk_R
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Uyluk_R/Incik_R
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Uyluk_R/Incik_R/Tarsus_R
+    m_Weight: 0
+  - m_Path: Iskelet/Kok/Kalca/Uyluk_R/Incik_R/Tarsus_R/Parmak_R
+    m_Weight: 0
+  - m_Path: Kundak
+    m_Weight: 0
+  - m_Path: Sapka
+    m_Weight: 0
+  - m_Path: Storky
+    m_Weight: 0

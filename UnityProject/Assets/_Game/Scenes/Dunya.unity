@@ -7890,9 +7890,9 @@ GameObject:
   - component: {fileID: 2125955766}
   - component: {fileID: 2125955765}
   - component: {fileID: 2125955764}
-  - component: {fileID: 2125955763}
   - component: {fileID: 2125955762}
   - component: {fileID: 2125955768}
+  - component: {fileID: 2125955769}
   m_Layer: 0
   m_Name: Leylek
   m_TagString: Untagged
@@ -7920,34 +7920,6 @@ MonoBehaviour:
   doluGizlemeSuresi: 1.5
   okRengi: {r: 0.6, g: 1, b: 0.55, a: 1}
   bilgiGoster: 1
---- !u!114 &2125955763
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2125955761}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b51b6b21e9189c42ac10a2170228c34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LeylekGorunus
-  beyaz: {r: 0.93, g: 0.92, b: 0.88, a: 1}
-  siyah: {r: 0.08, g: 0.08, b: 0.09, a: 1}
-  kirmizi: {r: 0.86, g: 0.25, b: 0.14, a: 1}
-  yedekMateryal: {fileID: 0}
-  donusEgilmesi: 20
-  frenDiklesmesi: 50
-  kanatVurusGenligi: 40
-  yumusaklik: 12
-  oturmaGenligi: 6
-  oturmaSuresi: 0.35
-  batmaDiklesmesi: 35
-  batmaCirpinmaSikligi: 5
-  izHizi: 16
-  izSuresi: 0.35
-  izGenisligi: 0.035
-  izRengi: {r: 1, g: 1, b: 1, a: 0.55}
 --- !u!114 &2125955764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8102,6 +8074,8 @@ MonoBehaviour:
   kanatVurusYuksekligi: 7
   vurusYukseklikHizi: 14
   hizliVurusYuksekligi: 5
+  kanatSonrasiMuafiyet: 0.5
+  kanatAlcalmaDonusu: 0.3
   kanatYumusakligi: 0.35
   donusHizKaybi: 0.5
   yatikDonusKayipOrani: 0.3
@@ -8191,6 +8165,36 @@ MonoBehaviour:
   kayma: 40
   dusukMotor: 0.12
   yuksekMotor: 0.3
+--- !u!114 &2125955769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b01b1f7b5951ed1438ab877cfbf96bfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeylekModel
+  modelKalibi: {fileID: 765776389856849438, guid: 29a77008e43d737439ae5486b0b5b7cb, type: 3}
+  gecisSuresi: 0.15
+  sapka: 0
+  altinTuy: 0
+  kundak: 0
+  donusEgilmesi: 20
+  frenDiklesmesi: 50
+  yumusaklik: 12
+  oturmaGenligi: 6
+  oturmaSuresi: 0.35
+  batmaDiklesmesi: 35
+  burunPozAcisi: 35
+  hizliPozAraligi: {x: 18, y: 28}
+  kirpmaAraligi: {x: 2, y: 6}
+  izHizi: 16
+  izSuresi: 0.35
+  izGenisligi: 0.035
+  izRengi: {r: 1, g: 1, b: 1, a: 0.55}
 --- !u!1001 &2132291335
 PrefabInstance:
   m_ObjectHideFlags: 0

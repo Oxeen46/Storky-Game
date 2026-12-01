@@ -1,0 +1,389 @@
+# Storky · Leylek animasyonları (A grubu)
+#
+# Blender'da, LeylekUret.py ile kurulmuş "Iskelet" açıkken çalıştırılır:
+#   exec(open(r"...\Kaynak\Blender\LeylekUret.py").read())
+#   exec(open(r"...\Kaynak\Blender\LeylekAnimasyon.py").read()); hepsini_uret()
+# Her klip ayrı bir Action'dır; 30 kare/sn, root motion yok (hareketi oyun kodu sürer).
+# Pozlar dünya eksenleriyle yazılır (kemiğin dinlenme duruşuna göre):
+#   X: burun yukarı / öne eğilme (−), Y: sağ kanat ucu aşağı (+), Z: sola dönme (+).
+# Sağ (_R) için yazılan dönüş, sol (_L) kemiğe aynalanarak uygulanır.
+
+import bpy, math
+from mathutils import Vector, Quaternion, Euler
+
+FPS = 30
+
+# ---------------------------------------------------------------- Poz yardımcıları
+def _ia():
+    return bpy.data.objects[ISKELET_ADI]
+
+
+def _yerel_eksen(kemik, eksen):
+    R = _ia().data.bones[kemik].matrix_local.to_3x3()
+    return (R.transposed() @ Vector(eksen)).normalized()
+
+
+def q(kemik, *donusler):
+    """Dünya eksenli dönüşleri (eksen, derece) kemiğin yerel quaternion'una çevirir."""
+    sonuc = Quaternion()
+    for eksen, derece in donusler:
+        e = {"X": (1, 0, 0), "Y": (0, 1, 0), "Z": (0, 0, 1)}[eksen] if isinstance(eksen, str) else eksen
+        e = Vector(e)
+        if kemik.endswith("_L"):
+            e = Vector((e.x, -e.y, -e.z))
+        sonuc = sonuc @ Quaternion(_yerel_eksen(kemik, e), math.radians(derece))
+    return sonuc
+
+
+def iki(ad, *donusler):
+    """Sağ ve sol kemik için aynalı dönüş."""
+    return {ad + "_R": q(ad + "_R", *donusler), ad + "_L": q(ad + "_L", *donusler)}
+
+
+def katli():
+    p = {}
+    for ad, (x, yy, z) in KATLI_KANAT.items():
+        for s, k in (("R", 1), ("L", -1)):
+            p[ad + "_" + s] = Euler((math.radians(x), math.radians(yy * k), math.radians(z * k)), 'XYZ').to_quaternion()
+    return p
+
+
+def karistir(a, b, t):
+    """İki pozu (kemik → quaternion) t oranında karıştırır."""
+    p = {}
+    for k in set(a) | set(b):
+        qa, qb = a.get(k, Quaternion()), b.get(k, Quaternion())
+        p[k] = qa.slerp(qb, t)
+    return p
+
+
+def birlestir(*pozlar):
+    """Pozları üst üste koyar; aynı kemikte dönüşler çarpılır."""
+    p = {}
+    for poz in pozlar:
+        for k, v in poz.items():
+            if k.startswith("@"):
+                p[k] = v
+            else:
+                p[k] = p.get(k, Quaternion()) @ v
+    return p
+
+
+def konum(dz=0.0, dy=0.0):
+    """Kalça konum kayması (dünya ekseninde metre)."""
+    return {"@Kalca": Vector((0, dy, dz))}
+
+# ---------------------------------------------------------------- Temel pozlar
+def boyun_ucus():
+    return {
+        "Omurga2": q("Omurga2", ("X", -25)),
+        "Boyun1": q("Boyun1", ("X", -35)),
+        "Boyun2": q("Boyun2", ("X", -20)),
+        "Boyun3": q("Boyun3", ("X", -5)),
+        "Bas": q("Bas", ("X", 75)),
+    }
+
+
+def bacak_geride():
+    p = {}
+    p.update(iki("Uyluk", ("X", -78)))
+    p.update(iki("Tarsus", ("X", 8)))
+    p.update(iki("Parmak", ("X", -40)))
+    return p
+
+
+def ucus():
+    return birlestir(boyun_ucus(), bacak_geride())
+
+
+def kanat(asagi=0.0, ileri=0.0, burgu=0.0, dirsek=0.0, bilek=0.0, uc=0.0, yelpaze=0.0):
+    """Açık kanat ayarı. asagi: uç aşağı (+); ileri: süpürme öne (+); burgu: ön kenar yukarı (+);
+    dirsek / bilek: dış parçanın ek aşağı açısı; uc: uç tüyler aşağı; yelpaze: uç tüyleri aç (+) / topla (−)."""
+    p = {}
+    p.update(iki("UstKol", ("Y", asagi), ("Z", ileri), ("X", burgu)))
+    p.update(iki("OnKol", ("Y", dirsek)))
+    p.update(iki("El", ("Y", bilek)))
+    p.update(iki("UcTuylerIc", ("Y", uc), ("Z", yelpaze)))
+    p.update(iki("UcTuylerDis", ("Y", uc), ("Z", -yelpaze * 0.4)))
+    return p
+
+
+def yari_acik(t=0.4):
+    return karistir(katli(), {}, t)
+
+
+def kuyruk(asagi=0.0, yelpaze=0.0):
+    p = {"Kuyruk": q("Kuyruk", ("X", asagi))}
+    p.update({"Kuyruk_R": q("Kuyruk_R", ("Z", yelpaze)), "Kuyruk_L": q("Kuyruk_L", ("Z", yelpaze))})
+    return p
+
+
+def bacak(s, uyluk=0.0, incik=0.0, tarsus=0.0, parmak=0.0):
+    return {
+        "Uyluk_" + s: q("Uyluk_" + s, ("X", uyluk)),
+        "Incik_" + s: q("Incik_" + s, ("X", incik)),
+        "Tarsus_" + s: q("Tarsus_" + s, ("X", tarsus)),
+        "Parmak_" + s: q("Parmak_" + s, ("X", parmak)),
+    }
+
+
+def govde(egilme=0.0, boyun=0.0, bas=0.0, yana=0.0):
+    """egilme: gövde burnu yukarı (+); boyun: öne eğilme (−); bas: baş burnu yukarı (+); yana: baş yana dönme."""
+    return {
+        "Kalca": q("Kalca", ("X", egilme)),
+        "Boyun1": q("Boyun1", ("X", boyun)),
+        "Boyun2": q("Boyun2", ("X", boyun * 0.6)),
+        "Bas": q("Bas", ("X", bas), ("Z", yana)),
+    }
+
+# ---------------------------------------------------------------- Klip yazımı
+def klip(ad, kareler, dongu=False):
+    """kareler: [(kare, poz), ...]. Poz, kemik → quaternion (+ "@Kalca" konumu)."""
+    ia = _ia()
+    act = bpy.data.actions.get(ad)
+    if act:
+        bpy.data.actions.remove(act)
+    act = bpy.data.actions.new(ad)
+    act.use_fake_user = True
+    ia.animation_data_create()
+    ia.animation_data.action = act
+    kemikler = [b.name for b in ia.data.bones]
+    onceki = {}
+    for kare, poz in kareler:
+        for pb in ia.pose.bones:
+            pb.rotation_mode = 'QUATERNION'
+            qq = poz.get(pb.name, Quaternion()).normalized()
+            # quaternion yön sürekliliği
+            if pb.name in onceki and onceki[pb.name].dot(qq) < 0:
+                qq = -qq
+            onceki[pb.name] = qq
+            pb.rotation_quaternion = qq
+            pb.location = (0, 0, 0)
+            pb.scale = (1, 1, 1)
+            if pb.name == "Kalca" and "@Kalca" in poz:
+                R = ia.data.bones["Kalca"].matrix_local.to_3x3()
+                pb.location = R.transposed() @ poz["@Kalca"]
+            pb.keyframe_insert("rotation_quaternion", frame=kare, group=pb.name)
+            pb.keyframe_insert("location", frame=kare, group=pb.name)
+    act.frame_range = (kareler[0][0], kareler[-1][0])
+    act.use_frame_range = True
+    act.use_cyclic = dongu
+    act["dongu"] = dongu
+    return act
+
+
+def dongu_ekle(kareler, son):
+    """Döngünün son karesi ilk kareyle birebir aynı."""
+    return kareler + [(son, kareler[0][1])]
+
+# ---------------------------------------------------------------- Klipler
+def bekleme():
+    k = []
+    for f, s in ((0, 0.0), (15, 1.0), (30, 0.0), (45, -1.0)):
+        k.append((f, birlestir(katli(), govde(egilme=1.5 * s, bas=-2 * s, yana=5 * s), konum(dz=0.004 * s),
+                               kuyruk(asagi=2 * s))))
+    return klip("Bekleme", dongu_ekle(k, 60), True)
+
+
+def yurume():
+    # 20 kare: sağ bacak 0'da önde yere basar, sol 10 kare geriden
+    def adim(f):
+        t = (f % 20) / 20.0
+        ust = 22 * math.cos(2 * math.pi * t)                 # önde +, arkada −
+        kalk = max(0.0, math.sin(2 * math.pi * (t - 0.5)))    # salınım evresinde bükülme
+        return dict(uyluk=ust + 8 * kalk, incik=45 * kalk, tarsus=-80 * kalk, parmak=-25 * kalk)
+    k = []
+    for f in range(0, 20, 5):
+        sallan = math.sin(2 * math.pi * f / 10)
+        k.append((f, birlestir(katli(), bacak("R", **adim(f)), bacak("L", **adim(f + 10)),
+                               govde(egilme=-4, boyun=-6 * sallan, bas=6 * sallan),
+                               konum(dz=-0.012 + 0.008 * abs(math.cos(2 * math.pi * f / 20)))),
+                  ))
+    return klip("Yurume", dongu_ekle(k, 20), True)
+
+
+def kosma():
+    def adim(f):
+        t = (f % 12) / 12.0
+        ust = 35 * math.cos(2 * math.pi * t)
+        kalk = max(0.0, math.sin(2 * math.pi * (t - 0.5)))
+        return dict(uyluk=ust + 10 * kalk, incik=60 * kalk, tarsus=-100 * kalk, parmak=-30 * kalk)
+    k = []
+    for f in range(0, 12, 3):
+        cirp = math.sin(2 * math.pi * f / 6)
+        k.append((f, birlestir(yari_acik(0.45), kanat(asagi=-8 * cirp),
+                               bacak("R", **adim(f)), bacak("L", **adim(f + 6)),
+                               govde(egilme=-14, boyun=-18, bas=20), konum(dz=-0.02 + 0.015 * abs(cirp)))))
+    return klip("Kosma", dongu_ekle(k, 12), True)
+
+
+def zipla():
+    comel = birlestir(katli(), bacak("R", uyluk=20, incik=45, tarsus=-70), bacak("L", uyluk=20, incik=45, tarsus=-70),
+                      govde(egilme=-8, boyun=-10, bas=10), konum(dz=-0.07))
+    uzan = birlestir(yari_acik(0.5), bacak("R", uyluk=-12, tarsus=10, parmak=20), bacak("L", uyluk=-12, tarsus=10, parmak=20),
+                     govde(egilme=5, boyun=-4, bas=4), kanat(asagi=-15))
+    havada = birlestir(yari_acik(0.6), bacak("R", uyluk=-5), bacak("L", uyluk=-5), kanat(asagi=10))
+    return klip("Zipla", [(0, comel), (4, uzan), (10, havada)])
+
+
+def havada_dusme():
+    k = []
+    for f, s in ((0, 1.0), (5, 0.0), (10, -1.0), (15, 0.0)):
+        k.append((f, birlestir(yari_acik(0.75), kanat(asagi=18 * s, dirsek=8 * s, bilek=8 * s),
+                               bacak("R", uyluk=12, incik=8), bacak("L", uyluk=12, incik=8),
+                               govde(egilme=6, boyun=-5, bas=-3))))
+    return klip("HavadaDusme", dongu_ekle(k, 20), True)
+
+
+def yere_inis():
+    a = birlestir(yari_acik(0.7), kanat(asagi=-20), bacak("R", uyluk=18), bacak("L", uyluk=18), govde(egilme=8))
+    b = birlestir(yari_acik(0.4), bacak("R", uyluk=22, incik=40, tarsus=-62), bacak("L", uyluk=22, incik=40, tarsus=-62),
+                  govde(egilme=-10, boyun=-12, bas=12), konum(dz=-0.06))
+    c = birlestir(katli(), govde(egilme=-2), konum(dz=-0.01))
+    return klip("YereInis", [(0, a), (3, b), (12, c)])
+
+
+def suzulme():
+    k = []
+    for f, s in ((0, 0.0), (15, 1.0), (30, 0.0), (45, -1.0)):
+        k.append((f, birlestir(ucus(), kanat(asagi=-3 + 2.5 * s, burgu=1.5 * s, uc=-2 * s), kuyruk(yelpaze=3 + 2 * s))))
+    return klip("Suzulme", dongu_ekle(k, 60), True)
+
+
+def kanat_vurus_karesi(evre, genlik=1.0):
+    """evre: 0 başlangıç, 'yukari', 'asagi'. Dış parçalar gecikmeli izler."""
+    if evre == "yukari":
+        return kanat(asagi=-42 * genlik, ileri=-6, burgu=-6, dirsek=18 * genlik, bilek=22 * genlik, uc=15, yelpaze=-10)
+    if evre == "asagi":
+        return kanat(asagi=48 * genlik, ileri=10, burgu=8, dirsek=-12 * genlik, bilek=-14 * genlik, uc=-12, yelpaze=12)
+    return kanat()
+
+
+def kanat_vurus():
+    # 0,55 sn ≈ 17 kare: hazırlık (yukarı), güçlü aşağı vuruş (yükselişin en hızlı anı ~0,35 sn), dönüş
+    k = [(0, birlestir(ucus(), kanat_vurus_karesi(0))),
+         (4, birlestir(ucus(), kanat_vurus_karesi("yukari"))),
+         (11, birlestir(ucus(), kanat_vurus_karesi("asagi"), kuyruk(yelpaze=10))),
+         (17, birlestir(ucus(), kanat_vurus_karesi(0)))]
+    return klip("KanatVurus", k)
+
+
+def itme():
+    k = [(0, birlestir(ucus(), kanat(ileri=-10, asagi=-18, dirsek=10, bilek=12, uc=8, yelpaze=-8))),
+         (5, birlestir(ucus(), kanat(ileri=-10, asagi=26, dirsek=-8, bilek=-8, uc=-8, yelpaze=-4)))]
+    return klip("Itme", dongu_ekle(k, 10), True)
+
+
+def fren_pozu(cirp=0.0, yukseklik=0.0):
+    return birlestir(
+        kanat(asagi=-15 - yukseklik + 10 * cirp, ileri=28, burgu=22, dirsek=12, bilek=15, uc=18 + 5 * cirp, yelpaze=14),
+        kuyruk(asagi=25, yelpaze=28),
+        bacak("R", uyluk=15, incik=12, tarsus=-10, parmak=10), bacak("L", uyluk=15, incik=12, tarsus=-10, parmak=10),
+        {"Omurga2": q("Omurga2", ("X", -15)), "Boyun1": q("Boyun1", ("X", -30)), "Boyun2": q("Boyun2", ("X", -15)),
+         "Bas": q("Bas", ("X", -10))})
+
+
+def fren():
+    k = [(0, fren_pozu(-1)), (5, fren_pozu(1)), (10, fren_pozu(-1)), (15, fren_pozu(1)), (20, fren_pozu(-1)), (25, fren_pozu(1))]
+    return klip("Fren", dongu_ekle(k, 30), True)
+
+
+def parasut():
+    # Fren'de hız sıfırken ve termikte L2 ile: kanatlar yukarıda, hızlı tutunma çırpması
+    k = [(0, fren_pozu(-1.5, 22)), (4, fren_pozu(1.5, 22))]
+    return klip("Parasut", dongu_ekle(k, 8), True)
+
+
+def kanat_acma():
+    a = birlestir(katli(), bacak("R", uyluk=-5), bacak("L", uyluk=-5))
+    b = birlestir(yari_acik(0.85), kanat(asagi=-25), bacak("R", uyluk=-20), bacak("L", uyluk=-20))
+    c = birlestir(ucus(), kanat(asagi=15))
+    return klip("KanatAcma", [(0, a), (4, b), (8, c)])
+
+
+def kalkis():
+    # 1 sn = 30 kare, 3 güçlü vuruş; bacaklar sarkıktan geriye, boyun yavaşça öne
+    k = []
+    for i in range(3):
+        f = i * 10
+        t = i / 2.0
+        govde_t = karistir(birlestir(bacak("R", uyluk=10), bacak("L", uyluk=10), govde(egilme=10)), ucus(), t)
+        k.append((f, birlestir(govde_t, kanat_vurus_karesi("yukari", 1.15))))
+        k.append((f + 5, birlestir(govde_t, kanat_vurus_karesi("asagi", 1.2), kuyruk(asagi=10, yelpaze=18))))
+    k.append((30, birlestir(ucus(), kanat())))
+    return klip("Kalkis", k)
+
+
+def konma():
+    a = birlestir(fren_pozu(0), govde(egilme=0))
+    b = birlestir(yari_acik(0.6), kanat(asagi=-25, ileri=15), bacak("R", uyluk=25, incik=45, tarsus=-70),
+                  bacak("L", uyluk=25, incik=45, tarsus=-70), govde(egilme=-12, boyun=-15, bas=15), konum(dz=-0.07), kuyruk(asagi=15, yelpaze=15))
+    c = birlestir(yari_acik(0.25), govde(egilme=-3), konum(dz=-0.01))
+    d = birlestir(katli())
+    return klip("Konma", [(0, a), (5, b), (12, c), (18, d)])
+
+
+def kapaklanma():
+    k = []
+    for f, s in ((0, 1), (4, -1), (8, 1), (12, -1), (16, 1), (20, -1), (24, 1)):
+        k.append((f, birlestir(kanat(asagi=55 * s, ileri=20 * s, dirsek=-25 * s, bilek=30 * s),
+                               bacak("R", uyluk=40 * s, incik=30, tarsus=-40), bacak("L", uyluk=-40 * s, incik=30, tarsus=-40),
+                               govde(boyun=-20 * s, bas=25 * s, yana=20 * s), kuyruk(yelpaze=25),
+                               {"GagaAlt": q("GagaAlt", ("X", -22))})))
+    k.append((30, birlestir(yari_acik(0.5), {"GagaAlt": q("GagaAlt", ("X", -15))})))
+    return klip("Kapaklanma", k)
+
+
+def batma():
+    k = []
+    for f, s in ((0, 1), (3, -1)):
+        k.append((f, birlestir(kanat(asagi=-50 * s, dirsek=20 * s, bilek=25 * s, ileri=10),
+                               govde(egilme=15, boyun=10, bas=30, yana=8 * s),
+                               {"GagaAlt": q("GagaAlt", ("X", -25))})))
+    return klip("Batma", dongu_ekle(k, 6), True)
+
+
+def pozlar():
+    # Tek pozluk klipler (Unity'de süzülmeyle karıştırılır)
+    def tek(ad, p):
+        return klip(ad, [(0, p), (1, p)], True)
+    tek("BurunYukari", birlestir(ucus(), kanat(ileri=10, burgu=10, uc=10, yelpaze=10), kuyruk(asagi=20, yelpaze=20),
+                                 bacak("R", uyluk=-55), bacak("L", uyluk=-55)))
+    tek("BurunAsagi", birlestir(ucus(), kanat(ileri=-12, asagi=-6, uc=-6, yelpaze=-10), kuyruk(asagi=-10)))
+    tek("HizliSuzulme", birlestir(ucus(), kanat(ileri=-22, asagi=-4, dirsek=6, bilek=10, uc=-4, yelpaze=-25),
+                                  kuyruk(yelpaze=-5)))
+
+
+def tasima():
+    # Kundak taşıma katmanı (Unity'de boyun-baş-gaga maskesiyle): gaga kapalı, baş hafif yukarı, boyun biraz geride
+    p = {"Boyun1": q("Boyun1", ("X", 6)), "Boyun2": q("Boyun2", ("X", 4)), "Boyun3": q("Boyun3", ("X", 2)),
+         "Bas": q("Bas", ("X", 8)), "GagaAlt": q("GagaAlt", ("X", 1))}
+    return klip("Tasima", [(0, p), (1, p)], True)
+
+
+def goz_kirpma():
+    # Göz kapakları kendi yan ekseninde öne-aşağı kapanır (Unity'de göz maskesiyle, kod rastgele tetikler)
+    kapali = {}
+    for s, k in (("R", 1), ("L", -1)):
+        gc, d = goz_konumu(OLCU, k)
+        up = (Vector((0, 0, 1)) - d * d.z).normalized()
+        lat = up.cross(d).normalized()
+        ad = "GozKapagi_" + s
+        R = _ia().data.bones[ad].matrix_local.to_3x3()
+        kapali[ad] = Quaternion((R.transposed() @ lat).normalized(), math.radians(OLCU["gozKapakAcisi"] + 45))
+    return klip("GozKirpma", [(0, {}), (2, kapali), (3, kapali), (6, {})])
+
+
+KLIPLER = [tasima, goz_kirpma, bekleme, yurume, kosma, zipla, havada_dusme, yere_inis, kalkis, konma, suzulme, kanat_vurus, itme,
+           fren, parasut, kanat_acma, kapaklanma, batma, pozlar]
+
+
+def hepsini_uret():
+    for f in KLIPLER:
+        f()
+    ia = _ia()
+    ia.animation_data.action = None
+    for pb in ia.pose.bones:
+        pb.rotation_quaternion = Quaternion()
+        pb.location = (0, 0, 0)
+    print("klip", len([a for a in bpy.data.actions if a.use_fake_user]))
