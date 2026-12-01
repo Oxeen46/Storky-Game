@@ -2036,8 +2036,8 @@ MonoBehaviour:
   yerEnAzPitch: -30
   yerEnFazlaPitch: 65
   yerBaslangicPitch: 15
-  havaMesafeYavas: 5
-  havaMesafeHizli: 7.5
+  havaMesafeYavas: 4
+  havaMesafeHizli: 5.5
   havaPivotYuksekligi: 0.7
   havaPitchOrani: 0.5
   havaEkPitch: 10
@@ -6216,6 +6216,12 @@ MonoBehaviour:
   frenDiklesmesi: 50
   kanatVurusGenligi: 40
   yumusaklik: 12
+  oturmaGenligi: 6
+  oturmaSuresi: 0.35
+  izHizi: 16
+  izSuresi: 0.35
+  izGenisligi: 0.035
+  izRengi: {r: 1, g: 1, b: 1, a: 0.55}
 --- !u!114 &2125955764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6240,6 +6246,7 @@ MonoBehaviour:
   yerIvmesi: 20
   donmeHizi: 540
   yerCekimi: 20
+  dusmeYercekimi: 12
   ziplamaHizi: 7
   havadaKontrol: 15
   basamak: 0.5
@@ -6260,12 +6267,13 @@ MonoBehaviour:
   tersCubukAzalmasi: 0.6
   rollHizi: 180
   enFazlaYatis: 45
-  yatisDuzelmeEsigi: 5
-  yatisDuzelmeBekleme: 1
-  yatisDuzelmeHizi: 30
-  itmeIvmesi: 7
+  yatisMiknatisAcisi: 12
+  yatisMiknatisHizi: 150
+  itmeIvmesi: 8
   itmeTavani: 18
+  asiriHizKaybi: 1.5
   frenIvmesi: 5
+  frenEkAlcalma: 3
   hizTavani: 25
   stallHizi: 3
   stallPitch: -20
@@ -6275,63 +6283,63 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1.8
-      inSlope: -0.09999999
-      outSlope: -0.09999999
+      value: 2.25
+      inSlope: -0.125
+      outSlope: -0.125
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 6
-      value: 1.2
-      inSlope: -0.11000001
-      outSlope: -0.11000001
+      value: 1.5
+      inSlope: -0.13750002
+      outSlope: -0.13750002
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 9
-      value: 0.84
-      inSlope: -0.09
-      outSlope: -0.09
+      value: 1.05
+      inSlope: -0.11166667
+      outSlope: -0.11166667
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 12
-      value: 0.66
-      inSlope: -0.022499999
-      outSlope: -0.022499999
+      value: 0.83
+      inSlope: -0.029166654
+      outSlope: -0.029166654
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 14
-      value: 0.69
-      inSlope: 0.03374999
-      outSlope: 0.03374999
+      value: 0.86
+      inSlope: 0.041250005
+      outSlope: 0.041250005
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 18
-      value: 0.9
-      inSlope: 0.069107145
-      outSlope: 0.069107145
+      value: 1.13
+      inSlope: 0.08732143
+      outSlope: 0.08732143
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 25
-      value: 1.5
-      inSlope: 0.08571429
-      outSlope: 0.08571429
+      value: 1.88
+      inSlope: 0.10714286
+      outSlope: 0.10714286
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334

@@ -23,8 +23,8 @@ public class LeylekKamera : MonoBehaviour
 
     // Havada
     [Header("Havada")]
-    public float havaMesafeYavas = 5f;
-    public float havaMesafeHizli = 7.5f;
+    public float havaMesafeYavas = 4f;
+    public float havaMesafeHizli = 5.5f;
     public float havaPivotYuksekligi = 0.7f;
     [Tooltip("Kameranın leyleğin burun açısını izleme oranı.")]
     public float havaPitchOrani = 0.5f;

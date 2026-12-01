@@ -30,7 +30,10 @@ public class LeylekHareket : MonoBehaviour
     public float kosmaHizi = 9f;
     public float yerIvmesi = 20f;
     public float donmeHizi = 540f;
+    [Tooltip("Zıplamada yükselirken yer çekimi.")]
     public float yerCekimi = 20f;
+    [Tooltip("Zıplamada düşerken yer çekimi (daha yumuşak iniş).")]
+    public float dusmeYercekimi = 12f;
     public float ziplamaHizi = 7f;
     public float havadaKontrol = 15f;
     [Tooltip("Yürürken çıkılabilen / inilebilen en büyük basamak (m).")]
@@ -66,12 +69,16 @@ public class LeylekHareket : MonoBehaviour
     [Range(0f, 1f)] public float tersCubukAzalmasi = 0.6f;
     public float rollHizi = 180f;
     public float enFazlaYatis = 45f;
-    public float yatisDuzelmeEsigi = 5f;
-    public float yatisDuzelmeBekleme = 1f;
-    public float yatisDuzelmeHizi = 30f;
-    public float itmeIvmesi = 7f;
+    [Tooltip("L1/R1 bırakılınca yatış bu açının altındaysa mıknatıs gibi düze çekilir (derece).")]
+    public float yatisMiknatisAcisi = 12f;
+    public float yatisMiknatisHizi = 150f;
+    public float itmeIvmesi = 8f;
     public float itmeTavani = 18f;
+    [Tooltip("İtme tavanının üstündeki hızın saniyede azalması (dalışla kazanılan hız yavaşça söner).")]
+    public float asiriHizKaybi = 1.5f;
     public float frenIvmesi = 5f;
+    [Tooltip("Fren basılıyken eklenen alçalma (m/s).")]
+    public float frenEkAlcalma = 3f;
     public float hizTavani = 25f;
     [Tooltip("Fren basılı değilken bu hızın altında burun kendiliğinden düşer.")]
     public float stallHizi = 3f;
@@ -112,6 +119,7 @@ public class LeylekHareket : MonoBehaviour
     public float Yatis => yatis;
     public float CubukDonus { get; private set; }
     public bool Frenliyor { get; private set; }
+    public float DuzeOturmaZamani { get; private set; } = -10f;
     public bool Itiyor { get; private set; }
     public float DikeyHiz { get; private set; }
     public float KanatVurusIlerleme => kanatT >= 0f ? kanatT / kanatVurusSuresi : -1f;
@@ -135,7 +143,7 @@ public class LeylekHareket : MonoBehaviour
     float dikeyHiz;
     bool ziplandi;
     float kanatT = -1f;
-    float duzelmeSayaci;
+
     float durmaSayaci;
     float kalkisYukseklik, kalkisHedefHiz, kalkisBaslangicHiz;
     Vector3 kapaklanmaHizi;
@@ -314,7 +322,7 @@ public class LeylekHareket : MonoBehaviour
             return;
         }
 
-        dikeyHiz -= yerCekimi * dt;
+        dikeyHiz -= (dikeyHiz > 0f ? yerCekimi : dusmeYercekimi) * dt;
         DikeyHiz = dikeyHiz;
         Vector3 hiz3 = yerHizi + Vector3.up * dikeyHiz;
 
@@ -409,17 +417,16 @@ public class LeylekHareket : MonoBehaviour
         if (!fren && hiz < stallHizi)
             pitch = Mathf.MoveTowards(pitch, stallPitch, stallDususHizi * dt);
 
-        // Air Roll: bırakınca açı korunur; 5° altı 1 sn sonra düzelir
+        // Air Roll: bırakınca açı korunur; düze yakınsa mıknatıs gibi düze oturur
         bool rollBasili = giris.RollSol || giris.RollSag;
         if (giris.RollSol) yatis -= rollHizi * dt;
         if (giris.RollSag) yatis += rollHizi * dt;
         yatis = Mathf.Clamp(yatis, -enFazlaYatis, enFazlaYatis);
-        if (!rollBasili && Mathf.Abs(yatis) < yatisDuzelmeEsigi)
+        if (!rollBasili && yatis != 0f && Mathf.Abs(yatis) < yatisMiknatisAcisi)
         {
-            duzelmeSayaci += dt;
-            if (duzelmeSayaci >= yatisDuzelmeBekleme) yatis = Mathf.MoveTowards(yatis, 0f, yatisDuzelmeHizi * dt);
+            yatis = Mathf.MoveTowards(yatis, 0f, yatisMiknatisHizi * dt);
+            if (yatis == 0f) DuzeOturmaZamani = Time.time;
         }
-        else duzelmeSayaci = 0f;
 
         // Dönüş: çubuk döndürür; yatış aynı yöndeki çubuğu hızlandırır, ters yöndekini yavaşlatır (kontroller dünyaya göre)
         float yatisOrani = yatis / Mathf.Max(1f, enFazlaYatis);
@@ -436,6 +443,7 @@ public class LeylekHareket : MonoBehaviour
             hiz = Mathf.Min(itmeTavani, hiz + itmeIvmesi * dt);
             Itiyor = true;
         }
+        if (hiz > itmeTavani) hiz = Mathf.MoveTowards(hiz, itmeTavani, asiriHizKaybi * dt);
         if (fren) hiz = Mathf.Max(0f, hiz - frenIvmesi * dt);
         hiz = Mathf.Clamp(hiz, 0f, hizTavani);
 
@@ -443,6 +451,7 @@ public class LeylekHareket : MonoBehaviour
         float alcalma = alcalmaEgrisi.Evaluate(hiz);
         bool yerEtkisi = YerUstu < yerEtkisiMesafesi;
         if (yerEtkisi) alcalma *= yerEtkisiOrani;
+        if (fren) alcalma += frenEkAlcalma;
         if (fren && YerUstu < frenKonmaMesafesi)
         {
             // yumuşak iniş (otomatik ters çırpma)
@@ -450,8 +459,8 @@ public class LeylekHareket : MonoBehaviour
             pitch = Mathf.MoveTowards(pitch, 0f, 90f * dt);
         }
 
-        // Kanat vuruşu: tek, derin vuruş; bitmeden yenisi yok
-        if (giris.ZiplamaTuket() && kanatT < 0f && stamina.VurusHarca()) kanatT = 0f;
+        // Kanat vuruşu: tek, derin vuruş; bitmeden yenisi yok; fren basılıyken kilitli
+        if (giris.ZiplamaTuket() && !fren && kanatT < 0f && stamina.VurusHarca()) kanatT = 0f;
         float kanatDikey = 0f;
         if (kanatT >= 0f)
         {
@@ -628,10 +637,10 @@ public class LeylekHareket : MonoBehaviour
 
     static AnimationCurve VarsayilanAlcalma()
     {
-        // KARARLAR "Alçalma eğrisi" %40 azaltılmış (Safa, Oturum 14)
+        // KARARLAR "Alçalma eğrisi" %25 azaltılmış (Safa, Oturum 14)
         var e = new AnimationCurve(
-            new Keyframe(0f, 1.8f), new Keyframe(6f, 1.2f), new Keyframe(9f, 0.84f),
-            new Keyframe(12f, 0.66f), new Keyframe(14f, 0.69f), new Keyframe(18f, 0.9f), new Keyframe(25f, 1.5f));
+            new Keyframe(0f, 2.25f), new Keyframe(6f, 1.5f), new Keyframe(9f, 1.05f),
+            new Keyframe(12f, 0.83f), new Keyframe(14f, 0.86f), new Keyframe(18f, 1.13f), new Keyframe(25f, 1.88f));
         for (int i = 0; i < e.length; i++) e.SmoothTangents(i, 0f);
         return e;
     }

@@ -22,10 +22,21 @@ public class LeylekGorunus : MonoBehaviour
     public float frenDiklesmesi = 50f;
     public float kanatVurusGenligi = 40f;
     public float yumusaklik = 12f;
+    [Tooltip("Air Roll düze oturunca sallantının açısı (derece) ve süresi (sn).")]
+    public float oturmaGenligi = 6f;
+    public float oturmaSuresi = 0.35f;
+
+    // Kanat ucu izleri (KARARLAR: ~16 m/s üstünde ince iz çizgileri)
+    [Header("Kanat ucu izleri")]
+    public float izHizi = 16f;
+    public float izSuresi = 0.35f;
+    public float izGenisligi = 0.035f;
+    public Color izRengi = new Color(1f, 1f, 1f, 0.55f);
 
     // Parçalar
     LeylekHareket hareket;
     Transform model, kanatSol, kanatSag, bacaklar, boyun;
+    TrailRenderer izSol, izSag;
     float gorselPitch, gorselRoll, kanatYana, kanatYukari, kanatIleri, bacakAci, takla;
 
     // Yaşam döngüsü
@@ -54,7 +65,16 @@ public class LeylekGorunus : MonoBehaviour
 
         if (durum == LeylekHareket.Durum.Kapaklanma) takla += 540f * dt * Mathf.Clamp01(1.2f - hareket.KapaklanmaSuresiGecen);
         else takla = Mathf.Lerp(takla, 0f, k);
-        model.localRotation = Quaternion.Euler(-gorselPitch + takla, 0f, -gorselRoll);
+
+        // Düze oturma: kısa, sönümlü bir sallantı ("tık" diye yerine oturur)
+        float oturmaT = Time.time - hareket.DuzeOturmaZamani;
+        float oturma = oturmaT < oturmaSuresi ? oturmaGenligi * Mathf.Sin(oturmaT / oturmaSuresi * Mathf.PI * 3f) * (1f - oturmaT / oturmaSuresi) : 0f;
+        model.localRotation = Quaternion.Euler(-gorselPitch + takla, 0f, -gorselRoll + oturma);
+
+        // Kanat ucu izleri: hız eşiğinin üstünde
+        bool izAcik = ucuyor && hareket.Hiz > izHizi;
+        izSol.emitting = izAcik;
+        izSag.emitting = izAcik;
 
         // Kanatlar: kapalı (yerde), açık (süzülme), vuruş, fren
         float yana = 85f, yukari = 0f, ileri = 0f;
@@ -122,6 +142,30 @@ public class LeylekGorunus : MonoBehaviour
         kanatSol = Bos("KanatSol", model, new Vector3(-0.14f, 0.24f, 0.08f));
         Kutu("Ust", kanatSol, new Vector3(-0.45f, 0f, 0.03f), new Vector3(0.9f, 0.03f, 0.17f), mBeyaz);
         Kutu("Ucluk", kanatSol, new Vector3(-0.47f, -0.002f, -0.12f), new Vector3(0.94f, 0.028f, 0.16f), mSiyah);
+
+        izSag = Iz(kanatSag, new Vector3(0.9f, 0f, -0.05f));
+        izSol = Iz(kanatSol, new Vector3(-0.9f, 0f, -0.05f));
+    }
+
+    TrailRenderer Iz(Transform ebeveyn, Vector3 konum)
+    {
+        Transform t = Bos("Iz", ebeveyn, konum);
+        var iz = t.gameObject.AddComponent<TrailRenderer>();
+        iz.time = izSuresi;
+        iz.widthMultiplier = izGenisligi;
+        iz.widthCurve = AnimationCurve.Linear(0f, 1f, 1f, 0f);
+        iz.minVertexDistance = 0.2f;
+        iz.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        iz.receiveShadows = false;
+        var renk = new Gradient();
+        renk.SetKeys(
+            new[] { new GradientColorKey(izRengi, 0f), new GradientColorKey(izRengi, 1f) },
+            new[] { new GradientAlphaKey(izRengi.a, 0f), new GradientAlphaKey(0f, 1f) });
+        iz.colorGradient = renk;
+        Shader s = Shader.Find("Sprites/Default");
+        if (s != null) iz.sharedMaterial = new Material(s);
+        iz.emitting = false;
+        return iz;
     }
 
     static Transform Bos(string ad, Transform ebeveyn, Vector3 konum)
