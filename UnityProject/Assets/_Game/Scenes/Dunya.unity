@@ -7959,6 +7959,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeylekHareket
   merkezYuksekligi: 0.55
   yaricap: 0.3
+  ucusMerkezEki: 0.15
+  ucusYaricapi: 0.25
   carpismaKatmanlari:
     serializedVersion: 2
     m_Bits: 4294967291
@@ -7977,7 +7979,8 @@ MonoBehaviour:
   checkpointBekleme: 1
   kalkisSuresi: 1
   durustanYukseklik: 6
-  durustanHiz: 9
+  durustanHiz: 0
+  yuruyerekHiz: 9
   kosarakYukseklik: 4
   kosarakHiz: 14
   kanatAcmaYuksekligi: 3
@@ -7999,8 +8002,8 @@ MonoBehaviour:
   rahatHiz: 15
   tabanSuruklenme: 0.03
   frenIvmesi: 3
-  frenEkAlcalma: 1
-  frenGecisSuresi: 0.7
+  frenEkAlcalma: 3
+  frenGecisSuresi: 2.5
   frenDonusHizi: 90
   frenIleriHiz: 6
   frenGeriHiz: 6
@@ -8098,7 +8101,7 @@ MonoBehaviour:
   pitchYanEsigi: 0.35
   irtifaSiniriBaslangic: 120
   irtifaSiniriSon: 150
-  yerEtkisiMesafesi: 3
+  yerEtkisiMesafesi: 4
   yerEtkisiDolumCarpani: 3
   frenKonmaMesafesi: 3
   frenKonmaAlcalmasi: 1.2

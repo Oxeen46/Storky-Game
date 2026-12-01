@@ -20,6 +20,9 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Gövde merkezinin ayak tabanından yüksekliği (m). Leylek 1,1 m.")]
     public float merkezYuksekligi = 0.55f;
     public float yaricap = 0.3f;
+    [Tooltip("Uçarken çarpışma küresinin merkeze göre yukarı kayması (m) ve yarıçapı; uçuş pozundaki gövdeye oturur.")]
+    public float ucusMerkezEki = 0.15f;
+    public float ucusYaricapi = 0.25f;
     public LayerMask carpismaKatmanlari = ~(1 << 2);
     [Tooltip("Su sayılan katman (nehirler).")]
     public int suKatmani = 4;
@@ -48,7 +51,10 @@ public class LeylekHareket : MonoBehaviour
     [Header("Kalkış")]
     public float kalkisSuresi = 1f;
     public float durustanYukseklik = 6f;
-    public float durustanHiz = 9f;
+    [Tooltip("Dururken kalkınca uçuşa geçilen hız (m/s); Safa, Oturum 15: yerinde havalanılır.")]
+    public float durustanHiz = 0f;
+    [Tooltip("Yürürken kalkınca uçuşa geçilen hız (m/s).")]
+    public float yuruyerekHiz = 9f;
     public float kosarakYukseklik = 4f;
     public float kosarakHiz = 14f;
     [Tooltip("Zıplamadan düşerken yer bu kadar uzaksa A kanat açar (m).")]
@@ -89,10 +95,10 @@ public class LeylekHareket : MonoBehaviour
     [Header("Fren")]
     [Tooltip("Frende hızın değişme ivmesi (m/s²).")]
     public float frenIvmesi = 3f;
-    [Tooltip("Fren basılıyken eklenen alçalma (m/s); kademeli devreye girer.")]
-    public float frenEkAlcalma = 1f;
-    [Tooltip("Fren ek alçalmasının tam devreye girme süresi (sn).")]
-    public float frenGecisSuresi = 0.7f;
+    [Tooltip("Fren basılı tutuldukça alçalmaya eklenen en fazla değer (m/s); fren normal alçalmayla başlar, giderek bu tavana çıkar.")]
+    public float frenEkAlcalma = 3f;
+    [Tooltip("Fren ek alçalmasının tavana çıkma süresi (sn).")]
+    public float frenGecisSuresi = 2.5f;
     [Tooltip("Frende çubuğun sağ/sol dönüşü (derece/sn), hızdan bağımsız.")]
     public float frenDonusHizi = 90f;
     [Tooltip("Frende çubuk ileri itilince süzülme hızı (m/s).")]
@@ -135,8 +141,8 @@ public class LeylekHareket : MonoBehaviour
     public float irtifaSiniriBaslangic = 120f;
     [Tooltip("Bu yükseklikte kanat vuruşu yükseltmez.")]
     public float irtifaSiniriSon = 150f;
-    [Tooltip("Yer etkisi (Safa, Oturum 15): yüzeye (kara veya su) bu kadar yakın uçarken stamina daha hızlı dolar (m). Alçalmaya dokunmaz.")]
-    public float yerEtkisiMesafesi = 3f;
+    [Tooltip("Yer etkisi (Safa, Oturum 15): yüzeye (kara veya su) bu kadar yakın ve konma hızının üstünde uçarken stamina daha hızlı dolar (m). Alçalmaya dokunmaz.")]
+    public float yerEtkisiMesafesi = 4f;
     [Tooltip("Yer etkisinde süzülme dolumunun katı.")]
     public float yerEtkisiDolumCarpani = 3f;
     public bool YerEtkisinde { get; private set; }
@@ -416,8 +422,9 @@ public class LeylekHareket : MonoBehaviour
     {
         Vector3 yatay = new Vector3(yerHizi.x, 0f, yerHizi.z);
         bool kosarak = yatay.magnitude > yurumeHizi + 0.5f;
+        bool durgun = yatay.magnitude < 0.5f;
         kalkisYukseklik = kosarak ? kosarakYukseklik : durustanYukseklik;
-        kalkisHedefHiz = kosarak ? kosarakHiz : durustanHiz;
+        kalkisHedefHiz = kosarak ? kosarakHiz : durgun ? durustanHiz : yuruyerekHiz;
         kalkisBaslangicHiz = yatay.magnitude;
         if (yatay.sqrMagnitude > 0.25f) yaw = Mathf.Atan2(yatay.x, yatay.z) * Mathf.Rad2Deg;
         pitch = 0f;
@@ -528,8 +535,9 @@ public class LeylekHareket : MonoBehaviour
 
         // Alçalma
         float alcalma = alcalmaEgrisi.Evaluate(Mathf.Abs(hiz));
-        YerEtkisinde = YerUstu < yerEtkisiMesafesi;
-        if (fren) alcalma += frenEkAlcalma * frenOrani;
+        // yer etkisi yalnızca konma hızının üstünde (yanma riski olan hızda) geçerli
+        YerEtkisinde = YerUstu < yerEtkisiMesafesi && hiz > guvenliKonmaHizi;
+        if (fren) alcalma += frenEkAlcalma * frenOrani * frenOrani;   // önce normal, giderek hızlanan alçalma, tavanı frenEkAlcalma
         if (fren && YerUstu < frenKonmaMesafesi)
         {
             // yumuşak iniş (otomatik ters çırpma)
@@ -598,8 +606,12 @@ public class LeylekHareket : MonoBehaviour
 
         if (SuDenetle(hiz3)) return;
 
-        // Ayak teması: gövde küresi ayaktan yukarıda olduğu için zemin ayrıca denetlenir
-        if (hiz3.y <= 0f && ZeminBul(transform.position, 0.05f, out RaycastHit ayak) && ayak.point.y >= transform.position.y - 0.05f)
+        // Yer teması: suda olduğu gibi modelin o anki pozdaki en alt noktasıyla ölçülür (uçarken bacaklar geride,
+        // model ayak noktasının ~0,4 m üstündedir; ayak noktasıyla ölçmek yere değmeden yanmaya yol açıyordu)
+        Kaplama(out float modelAlt, out _);
+        Vector3 olcum = new Vector3(transform.position.x, modelAlt + 1f, transform.position.z);
+        if (hiz3.y <= 0f && Physics.Raycast(olcum, Vector3.down, out RaycastHit ayak, 1.05f, carpismaKatmanlari & ~(1 << suKatmani), QueryTriggerInteraction.Ignore)
+            && ayak.point.y >= modelAlt - 0.05f)
         {
             if (SuMu(ayak.collider)) return;
             if (ayak.normal.y < egimCos) return;
@@ -741,7 +753,11 @@ public class LeylekHareket : MonoBehaviour
         if (mes < 1e-6f) { hit = default; return false; }
         Vector3 yon = hareket / mes;
         int maske = suyuSay ? carpismaKatmanlari : carpismaKatmanlari & ~(1 << suKatmani);
-        if (Physics.SphereCast(Merkez, yaricap, yon, out hit, mes + deri, maske, QueryTriggerInteraction.Ignore))
+        // uçarken gövde küresi modelin uçuş pozuna oturur (aşağı taşmaz)
+        bool ucus = durum == Durum.Ucus;
+        Vector3 merkez = ucus ? Merkez + Vector3.up * ucusMerkezEki : Merkez;
+        float r = ucus ? ucusYaricapi : yaricap;
+        if (Physics.SphereCast(merkez, r, yon, out hit, mes + deri, maske, QueryTriggerInteraction.Ignore))
         {
             transform.position += yon * Mathf.Max(0f, hit.distance - deri);
             return true;
