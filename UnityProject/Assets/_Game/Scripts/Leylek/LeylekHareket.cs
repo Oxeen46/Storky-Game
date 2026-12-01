@@ -150,9 +150,9 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Duvara bu açıdan dik gelinirse yanma; daha yatıksa sıyırır (derece).")]
     public float dikCarpmaAcisi = 35f;
     [Tooltip("Modelin dikey boyunun bu oranı ve azı su altındayken sıyırma; daha derini batma.")]
-    [Range(0f, 1f)] public float suSiyirmaOrani = 0.3f;
+    [Range(0f, 1f)] public float suSiyirmaOrani = 0.5f;
     [Tooltip("Modelin alt noktası suya boyunun bu oranı kadar yaklaşınca, henüz değmeden sıyırma başlar.")]
-    [Range(0f, 1f)] public float suYaklasmaOrani = 0.7f;
+    [Range(0f, 1f)] public float suYaklasmaOrani = 0.75f;
     [Tooltip("Bu hızın altında suya değmek batmadır (m/s).")]
     public float suSiyirmaHizi = 10f;
     [Tooltip("Su ölçümüne giren model parçaları (kanatlar hariç). Yer tutucu modelde LeylekGorunus doldurur.")]
@@ -609,8 +609,8 @@ public class LeylekHareket : MonoBehaviour
     }
 
     // Su (Safa, Oturum 15): modelin o anki pozundaki dikey kaplaması ölçülür (kanatlar hariç; açıya göre değişir).
-    // Sıyırma bölgesi: modelin alt noktası suya boyunun %70'i kadar yaklaşınca başlar (henüz değmeden),
-    // modelin %30'u su altına girene kadar sürer (hız kaybı yok, süre yok, yüzeyde tutma yok).
+    // Sıyırma bölgesi: modelin alt noktası suya boyunun %75'i kadar yaklaşınca başlar (henüz değmeden),
+    // modelin %50'si su altına girene kadar sürer (hız kaybı yok, süre yok, yüzeyde tutma yok).
     // Daha derine inerse ya da suya sıyırma hızının altında değerse leylek çırpınarak batar. Sıyırmayı sürdürmek oyuncunun işidir.
     bool SuDenetle(Vector3 hiz3)
     {

@@ -15,6 +15,9 @@ public class LeylekHud : MonoBehaviour
     public Color sari = new Color(0.95f, 0.8f, 0.2f);
     public Color kirmizi = new Color(0.9f, 0.25f, 0.2f);
     public float doluGizlemeSuresi = 1.5f;
+    [Tooltip("Yer etkisi (yere yakın hızlı dolum) oklarının rengi.")]
+    public Color okRengi = new Color(0.6f, 1f, 0.55f);
+    Texture2D okDoku;
 
     // Geliştirme bilgisi
     [Header("Geliştirme")]
@@ -69,8 +72,9 @@ public class LeylekHud : MonoBehaviour
         if (leylek == null) return;
         float olcek = Screen.height / 1080f;
 
-        // Stamina barı
-        if (stamina != null && doluSure < doluGizlemeSuresi)
+        // Stamina barı; yer etkisinde (hızlı dolum) dolu olsa da görünür ve yanında iki yukarı ok
+        bool yerEtkisi = leylek.YerEtkisinde && leylek.AnlikDurum == LeylekHareket.Durum.Ucus;
+        if (stamina != null && (doluSure < doluGizlemeSuresi || yerEtkisi))
         {
             float g = 260f * olcek, y = 14f * olcek;
             Rect arka = new Rect((Screen.width - g) * 0.5f, Screen.height - 90f * olcek, g, y);
@@ -78,6 +82,7 @@ public class LeylekHud : MonoBehaviour
             float oran = stamina.Oran;
             Color renk = stamina.Deger < 10f ? kirmizi : stamina.Deger < 25f ? sari : yesil;
             Ciz(new Rect(arka.x + 2f, arka.y + 2f, (arka.width - 4f) * oran, arka.height - 4f), renk);
+            if (yerEtkisi) DolumOklari(arka, olcek);
         }
 
         // Geliştirme bilgisi
@@ -102,6 +107,43 @@ public class LeylekHud : MonoBehaviour
 
         // Kararma
         if (leylek.Karartma > 0f) Ciz(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, leylek.Karartma));
+    }
+
+    // Yer etkisi işareti: barın sağında üst üste iki yukarı ok; aşağıdan yukarı sırayla nabız gibi parlar
+    void DolumOklari(Rect bar, float olcek)
+    {
+        if (okDoku == null) okDoku = OkDokusuYap(32);
+        float b = 16f * olcek;
+        float x = bar.xMax + 8f * olcek;
+        float yAlt = bar.center.y - b * 0.15f;
+        Color eski = GUI.color;
+        for (int i = 0; i < 2; i++)
+        {
+            float faz = Time.time * 4f - i * 1.2f;
+            float parlak = 0.45f + 0.55f * Mathf.Clamp01(Mathf.Sin(faz) * 0.5f + 0.5f);
+            GUI.color = new Color(okRengi.r, okRengi.g, okRengi.b, parlak);
+            GUI.DrawTexture(new Rect(x, yAlt - b * 0.55f * i - b * 0.5f, b, b), okDoku);
+        }
+        GUI.color = eski;
+    }
+
+    static Texture2D OkDokusuYap(int n)
+    {
+        var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        var p = new Color[n * n];
+        for (int y = 0; y < n; y++)
+        for (int x = 0; x < n; x++)
+        {
+            float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
+            // ters V (yukarı ok): tepe üstte, kollar aşağı açılır
+            float hat = 0.35f - Mathf.Abs(u) * 0.75f;
+            float uzaklik = Mathf.Abs(v - hat);
+            float a = Mathf.Clamp01((0.2f - uzaklik) / 0.06f) * Mathf.Clamp01((0.9f - Mathf.Abs(u)) / 0.06f);
+            p[y * n + x] = new Color(1f, 1f, 1f, a);
+        }
+        t.SetPixels(p);
+        t.Apply();
+        return t;
     }
 
     void Ciz(Rect r, Color c)

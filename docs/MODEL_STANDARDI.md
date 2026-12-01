@@ -31,7 +31,7 @@ Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu s
 | Konu | Kural |
 | --- | --- |
 | Birim | 1 Unity birimi = 1 m. Blender'da Metric, Unit Scale 1,0, uzunluk metre. |
-| Referans ölçüler | Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylek: boy 1,0–1,25 m, kanat 1,55–2,15 m). İnsan ~1,75 m. Kapı 2,1 × 0,9 m. Kat yüksekliği 3,0 m. Ağaç türe göre üç boy: küçük 4–6 m (zeytin, meyve, çalımsı), orta 7–10 m (meşe, fıstık çamı), büyük 11–14 m (çınar, selvi, kavak); gerçeğinden biraz küçük, leylek dünyada kaybolmaz. İki katlı ev mahyası ~8 m (Oturum 15 ölçek denemesi). |
+| Referans ölçüler | Leylek boyu ~1,1 m, kanat açıklığı ~2,0 m (gerçek beyaz leylek: boy 1,0–1,25 m, kanat 1,55–2,15 m). İnsan ~1,75 m. Kapı 2,1 × 0,9 m. Kat yüksekliği 3,0 m. Ağaç türe göre üç boy: küçük 4–6 m (zeytin, meyve, çalımsı), orta 7–10 m (meşe, fıstık çamı), büyük 11–14 m (çınar, selvi, kavak); gerçeğinden biraz küçük, leylek dünyada kaybolmaz. İnsan evi Amerikan tarzı bahçeli ev boyunda: taban ~14 × 11 m, iki kat, mahya ~8 m (Oturum 15 ölçek denemesi). |
 | Ölçü kontrolü | Modelleme sırasında yanına 1,1 m'lik basit bir leylek silüeti konur; işi bitince silinir. |
 | Yön | Model Unity'de +Z'ye bakar; bunun için Blender'da +Y'ye bakar (Blender'ın arka görünümünden yüzü görünür). Eksen eşleşmesi: Blender X → Unity X, Blender Y → Unity Z, Blender Z → Unity Y (Oturum 11 denemesi). Unity'ye gelince rotasyon 0/0/0, ölçek 1/1/1 olmalı. |
 | Pivot | Zemindeki tabanın ortasında. Karakterde iki ayağın arası. Kapı ve kapakta menteşe. Modüler parçalarda ızgara köşesi. |
