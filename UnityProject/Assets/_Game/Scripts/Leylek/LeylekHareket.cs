@@ -40,9 +40,9 @@ public class LeylekHareket : MonoBehaviour
     public float dusmeYercekimi = 12f;
     public float ziplamaHizi = 7f;
     [Tooltip("Zıplamadan inerken ayak yere bu kadar yakınsa (m) A uçuşa geçirmez; konunca yeniden zıplatır.")]
-    public float ziplamaTamponYuksekligi = 0.6f;
+    public float ziplamaTamponYuksekligi = 1.0f;
     [Tooltip("Tampondaki zıplamanın geçerli kaldığı süre (sn).")]
-    public float ziplamaTamponSuresi = 0.25f;
+    public float ziplamaTamponSuresi = 0.5f;
     public float havadaKontrol = 15f;
     [Tooltip("Yürürken çıkılabilen / inilebilen en büyük basamak (m).")]
     public float basamak = 0.5f;

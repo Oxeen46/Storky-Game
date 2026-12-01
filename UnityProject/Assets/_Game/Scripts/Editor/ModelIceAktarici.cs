@@ -66,7 +66,9 @@ namespace Storky.Editor
             importer.bakeAxisConversion = eksenDonusumuPisir;
 
             // Unity 6.2+ Mesh LOD uretimi
-            importer.generateMeshLods = meshLodUret;
+            // bulutlarda kapalı: üçgen sayısı zaten çok az, uzakta silüet bozulmasın (Oturum 16)
+            bool bulut = System.IO.Path.GetFileName(assetPath).StartsWith(bulutOnEki);
+            importer.generateMeshLods = meshLodUret && !bulut;
 
             // Materyal sonradan olusturulur veya degisirse model yeniden ice aktarilsin
             context.DependsOnSourceAsset(dunyaMateryalYolu);
