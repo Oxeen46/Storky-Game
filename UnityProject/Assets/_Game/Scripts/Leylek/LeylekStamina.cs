@@ -12,7 +12,7 @@ public class LeylekStamina : MonoBehaviour
     [Tooltip("İtme tavanının (18 m/s) üstünde ileri itmenin saniye başına maliyeti.")]
     public float yuksekHizItmeMaliyeti = 30f;
     [Tooltip("Süzülürken saniye başına dolum.")]
-    public float suzulmeDolumu = 1.5f;
+    public float suzulmeDolumu = 2f;
     [Tooltip("Konunca boştan doluya geçen süre (sn).")]
     public float konmaDolumSuresi = 2f;
 

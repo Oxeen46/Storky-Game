@@ -6,9 +6,10 @@ using UnityEngine;
 //
 // Uçuş modeli (enerji = hız + yükseklik):
 //   hız değişimi  = -g · sin(burun açısı)         (burun aşağı hız kazandırır, yukarı hız harcar)
-//   dikey hız     = hız · sin(burun açısı) - alçalma(hız)
-// Böylece enerji kaybı yalnızca alçalma eğrisinden gelir; düz süzülmede hız korunur, leylek eğri kadar alçalır.
-// Dalıp çıkmak düz süzülmekten verimli olamaz (yüksek hızda alçalma daha fazla).
+//   dikey hız     = hız · sin(burun açısı) - alçalma(hız) + termik
+// g oyun için 9,81'den düşüktür: aynı hız farkı daha çok yüksekliğe denk gelir (tırmanış verimli, dalış daha yumuşak).
+// Süzülmenin enerji kaybı alçalma eğrisidir; sürüklenme yalnızca rahat hızın üstünde belirgindir (hız tavanını tutar).
+// Dalıp çıkmak düz süzülmekten verimli olamaz (iki yönde aynı g; yüksek hızda alçalma ve sürüklenme daha fazla).
 [RequireComponent(typeof(LeylekGiris), typeof(LeylekStamina))]
 public class LeylekHareket : MonoBehaviour
 {
@@ -55,7 +56,8 @@ public class LeylekHareket : MonoBehaviour
 
     // Uçuş
     [Header("Uçuş")]
-    public float yercekimi = 9.81f;
+    [Tooltip("Burun yukarı/aşağıdayken hız ↔ yükseklik dönüşümündeki yer çekimi (m/s²). Düşük değer: 18 → 12 m/s yavaşlarken 180 / (2 × g) m yükselir (6'da 15 m).")]
+    public float yercekimi = 6f;
     [Tooltip("Çubuk tam itildiğinde burun açısının değişme hızı (derece/sn).")]
     public float pitchHizi = 70f;
     public float enFazlaPitch = 70f;
@@ -78,8 +80,11 @@ public class LeylekHareket : MonoBehaviour
     public float itmeTavani = 18f;
     [Tooltip("En yüksek hızda R2 gücünün kalan oranı.")]
     [Range(0f, 1f)] public float tavandaItmeOrani = 0.35f;
-    [Tooltip("Sürüklenme: hız kaybı = katsayı × hız² (m/s²). 13 m/s'de ~0,1; 30 m/s'de ~0,54.")]
-    public float suruklenmeKatsayisi = 0.0006f;
+    [Tooltip("Sürüklenme bu hızın üstünde artar: kayıp = katsayı × (hız − rahat hız)² (m/s²). 30 m/s'de ~0,56.")]
+    public float suruklenmeKatsayisi = 0.0025f;
+    public float rahatHiz = 15f;
+    [Tooltip("Her hızdaki çok küçük sabit hız kaybı (m/s²); düz süzülmede hız çok yavaş azalır.")]
+    public float tabanSuruklenme = 0.03f;
     public float frenIvmesi = 5f;
     [Tooltip("Fren basılıyken eklenen alçalma (m/s).")]
     public float frenEkAlcalma = 3f;
@@ -92,15 +97,15 @@ public class LeylekHareket : MonoBehaviour
     public AnimationCurve alcalmaEgrisi;
     public float kanatVurusSuresi = 0.9f;
     [Tooltip("Kanat vuruşunun yavaş ve orta hızda verdiği yükseklik (m).")]
-    public float kanatVurusYuksekligi = 4f;
+    public float kanatVurusYuksekligi = 5f;
     [Tooltip("Bu hıza kadar vuruş tam yükseklik verir; üstünde en yüksek hıza doğru azalır.")]
     public float vurusYukseklikHizi = 14f;
     [Tooltip("En yüksek hızda vuruşun verdiği yükseklik (m).")]
-    public float hizliVurusYuksekligi = 2.5f;
+    public float hizliVurusYuksekligi = 3.5f;
     [Tooltip("Vuruşun en az ileri hız artışı (m/s); her hızda verilir.")]
-    public float kanatVurusHizi = 0.8f;
+    public float kanatVurusHizi = 1.5f;
     [Tooltip("Dururken vuruşun ileri hız artışı (m/s); eşik hıza doğru en aza iner.")]
-    public float yavasVurusHizi = 2f;
+    public float yavasVurusHizi = 3f;
     public float vurusHizEsigi = 12f;
 
     // Dönüş ve çubuk
@@ -144,6 +149,7 @@ public class LeylekHareket : MonoBehaviour
     public float DuzeOturmaZamani { get; private set; } = -10f;
     public bool Itiyor { get; private set; }
     public float DikeyHiz { get; private set; }
+    public float TermikOrani { get; private set; }
     public float KanatVurusIlerleme => kanatT >= 0f ? kanatT / kanatVurusSuresi : -1f;
     public float KalkisIlerleme => durum == Durum.Kalkis ? durumT / kalkisSuresi : -1f;
     public float KapaklanmaSuresiGecen => durum == Durum.Kapaklanma ? durumT : 0f;
@@ -171,6 +177,7 @@ public class LeylekHareket : MonoBehaviour
     float kalkisYukseklik, kalkisHedefHiz, kalkisBaslangicHiz;
     Vector3 kapaklanmaHizi;
     bool isinlandi;
+    Termik oncekiTermik;
 
     // Checkpoint
     Vector3 checkpointKonum;
@@ -212,6 +219,7 @@ public class LeylekHareket : MonoBehaviour
         Frenliyor = false;
         Itiyor = false;
         CubukDonus = 0f;
+        TermikOrani = 0f;
 
         switch (durum)
         {
@@ -473,8 +481,9 @@ public class LeylekHareket : MonoBehaviour
             hiz += itmeIvmesi * Mathf.Lerp(1f, tavandaItmeOrani, yuksekHiz) * dt;
             Itiyor = true;
         }
-        // Sürüklenme: düz süzülmede hız çok yavaş azalır, yüksek hızda daha belirgin
-        hiz -= suruklenmeKatsayisi * hiz * hiz * dt;
+        // Sürüklenme: düz süzülmede hız çok yavaş azalır, rahat hızın üstünde belirgin
+        float fazla = Mathf.Max(0f, hiz - rahatHiz);
+        hiz -= (tabanSuruklenme + suruklenmeKatsayisi * fazla * fazla) * dt;
         if (fren) hiz = Mathf.Max(0f, hiz - frenIvmesi * dt);
         hiz = Mathf.Clamp(hiz, 0f, hizTavani);
 
@@ -489,6 +498,18 @@ public class LeylekHareket : MonoBehaviour
             alcalma = Mathf.Min(alcalma, frenKonmaAlcalmasi);
             pitch = Mathf.MoveTowards(pitch, 0f, 90f * dt);
         }
+
+        // Termik: alçalmayı karşılar ve net "güç" kadar yükseltir; tepede söner (leylek tepeye yakın asılı kalır).
+        // L2 ile durunca da yerinde yükselinir (fren alçalması da karşılanır). Girişte taban checkpoint olur.
+        Termik termik = Termik.Bul(transform.position, out float termikOran);
+        float termikDikey = termik != null ? (termik.guc + alcalma) * termikOran : 0f;
+        TermikOrani = termikOran;
+        if (termik != null && termik != oncekiTermik)
+        {
+            checkpointKonum = termik.Taban;
+            checkpointYaw = yaw;
+        }
+        oncekiTermik = termik;
 
         // Kanat vuruşu: tek, derin vuruş; bitmeden yenisi yok; fren basılıyken kilitli
         // Yavaşken: tam yükseklik ve daha çok hız; hızlıyken: daha az yükseklik, en az hız artışı
@@ -514,7 +535,7 @@ public class LeylekHareket : MonoBehaviour
         // R2 basılı tutulurken dolmaz (yoksa stamina bitince itme açılıp kapanır)
         if (!giris.Itme && kanatT < 0f) stamina.SuzulurkenDoldur(dt);
 
-        float dikey = hiz * sinP - alcalma + kanatDikey;
+        float dikey = hiz * sinP - alcalma + kanatDikey + termikDikey;
         Vector3 hiz3 = Yon(yaw, 0f) * (hiz * Mathf.Cos(pitch * Mathf.Deg2Rad)) + Vector3.up * dikey;
         DikeyHiz = dikey;
 

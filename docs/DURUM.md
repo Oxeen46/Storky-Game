@@ -8,10 +8,9 @@
 
 ## Sıradaki
 
-1. **Uçuş mekaniği ve fiziğine devam (Safa, Oturum 14): şu an çok da eğlenceli değil.** Uçuş eğlenceli olana kadar ayar; termik ondan sonra. Ölçek denemesi (ağaç ve ev kutuları) da bu işin içinde.
-2. Termik prototipi (görselsiz, ayarlanabilir).
-3. Kahraman leylek modeli.
-4. Doğal süs: ağaç, kaya, çalı, çimen öbeği ve çiçek nesneleri (arazi yakından ancak bunlarla zenginleşir).
+1. **Uçuş ayarı 6'yı Safa dener (Oturum 15).** Safa'nın şikâyeti: yukarıda kalmak zor, hız korunmuyor, kanat etkisiz, burnu kaldırınca hız çok düşüp az yükseklik kazanılıyor. Yapılan: tırmanış daha verimli (g 9,81 → 6), sürüklenme yalnızca 15 m/s üstünde, kanat güçlendi, süzülme dolumu 2/sn. Ölçek denemesi (5 / 7 / 9 m ağaç ve ev) ve bir termik leyleğin önünde duruyor.
+2. Kahraman leylek modeli.
+3. Doğal süs: ağaç, kaya, çalı, çimen öbeği ve çiçek nesneleri (arazi yakından ancak bunlarla zenginleşir).
 
 ## Alınacak kararlar
 
@@ -29,9 +28,9 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Bekleyen testler
 
-- Air Roll mıknatısı (düze oturma) elle denenecek.
-- Klavyedeki takılma: Safa build alıp deneyecek; bilgi yazısındaki (F2) kare süresi satırı yardımcı olur.
+- Uçuş ayarı 6, ölçek denemesi (ağaçlar ve ev leyleğin ~30 m önünde) ve termik (leyleğin ~120 m önünde, 90 m, sarı halkalar).
 - Kayalık yüzeylerine konma ve su sıyırma elle denenecek (Featherby arazisinde konma ve çarpma çalışıyor).
+- Klavyedeki takılma (sonraya): Safa build alıp deneyecek; bilgi yazısındaki (F2) kare süresi satırı yardımcı olur.
 - Mesh LOD geçişleri normal uçuş hızında (12–18 m/s) izlenecek; arazi parça sınırlarında çatlak olmadığına bakılacak.
 - Düşük ayarda bloom kapalı olmalı (standart); grafik ayarları menüsü yapılınca bağlanacak.
 - Orta ve Düşük ayarda deniz, sis ve faset görünümü RX 560'ta denenecek.
@@ -41,7 +40,9 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Sonraki oturum için notlar
 
-- **Uçuş güncel ayarı (Oturum 14 sonu):** yürüme 4,5, koşma 13,5 m/s; zıplama yükselirken 20, düşerken 12 m/s² yer çekimi; kalkış duruştan 6 m / 9 m/s, koşarak 4 m / 14 m/s. Alçalma: 0 → 2,25; 6 → 1,5; 9 → 1,05; 12 → 0,83; 14 → 0,86; 18 → 1,13; 25 → 1,88; 30 → 2,55 m/s. Sürüklenme 0,0006 × hız². En yüksek hız 30. R2: 8 m/s² (18 üstünde 30'da 0,35 katına iner), 12 stamina/sn, 18 üstünde 30/sn. Kanat: 10 stamina; 14 m/s'ye kadar 4 m, 30'da 2,5 m; hız +2 (dururken) → en az +0,8. Süzülme dolumu 1,5/sn. Burun düzelmesi 35°/sn; 3 m/s altında burun −20°'ye düşer. Dönüş: çubuk 45°/sn, 45° yatıkta aynı yöne +90°/sn; hız kaybı 1 m/s² (45° yatıkta 0,3 katı). Air Roll mıknatısı 18°. Fren 5 m/s² ve +3 m/s alçalma. Havada kamera 4–5,5 m. Hepsi Inspector'da `Leylek` nesnesindeki bileşenlerde.
+- **Uçuş güncel ayarı (Oturum 15, ayar 6):** yürüme 4,5, koşma 13,5 m/s; zıplama yükselirken 20, düşerken 12 m/s² yer çekimi; kalkış duruştan 6 m / 9 m/s, koşarak 4 m / 14 m/s. Alçalma: 0 → 2,25; 6 → 1,5; 9 → 1,05; 12 → 0,83; 14 → 0,86; 18 → 1,13; 25 → 1,88; 30 → 2,55 m/s. Burun açısında hız ↔ yükseklik için g = 6 (18 → 12 m/s yavaşlarken ~13 m kazanılır; eskiden 8 m). Sürüklenme 0,03 + 0,0025 × (hız − 15)² (15 altında hız neredeyse korunur). En yüksek hız 30. R2: 8 m/s² (18 üstünde 30'da 0,35 katına iner), 12 stamina/sn, 18 üstünde 30/sn. Kanat: 10 stamina; 14 m/s'ye kadar 5 m, 30'da 3,5 m; hız +3 (dururken) → en az +1,5. Süzülme dolumu 2/sn (dolumla çırparak yükseklik aşağı yukarı korunur, hız artar).
+- **Termik (Oturum 15):** `Termik` bileşeni (çap, yükseklik, güç, sönme mesafesi, kenar oranı); konumu taban. İçinde alçalma karşılanır, net 2 m/s yükselinir, son 10 m'de söner (tepeden ~7 m aşağıda dengelenir). L2 ile yerinde yükselinir. Girişte taban checkpoint olur. Görseli yok, deneme için sarı halkalar. F2 bilgisinde "Termik %" görünür. Uçuşu ajan nasıl test eder: aşağıdaki yöntem yerine, Play'de bileşenler kapatılıp `UcusGuncelle` yansıma ile sabit adımla döngüde çağrılabilir (gecikmesiz, tekrarlanabilir ölçüm).
+- **Ölçek denemesi (Oturum 15):** `OlcekDenemesi` nesnesi (ağaçlar 5 / 7 / 9 m, ev 6 × 8 m taban, mahya 8 m, 2,1 m kapı) ve materyalleri `Materials/OlcekDeneme/`; karar sonrası silinecek. Burun düzelmesi 35°/sn; 3 m/s altında burun −20°'ye düşer. Dönüş: çubuk 45°/sn, 45° yatıkta aynı yöne +90°/sn; hız kaybı 1 m/s² (45° yatıkta 0,3 katı). Air Roll mıknatısı 18°. Fren 5 m/s² ve +3 m/s alçalma. Havada kamera 4–5,5 m. Hepsi Inspector'da `Leylek` nesnesindeki bileşenlerde.
 - **Ayar değişince:** Kod varsayılanı değişirse sahnedeki bileşen eski değeri tutar; sahnedeki değer de güncellenmeli (Oturum 14'te geçici bir nesnenin bileşeni `CopySerialized` ile kopyalandı).
 - **Uçuşu ajan nasıl test eder:** Play'de `script eval` ile sanal gamepad eklenip (`InputSystem.AddDevice<Gamepad>`) durum olayı gönderilir. Tetikler `leftTrigger`/`rightTrigger` değeriyle verilmeli; `WithButton(RightTrigger)` konsola "Expected button < 32" yazar. Komutlar arası gecikme ~0,5 sn olduğu için kısa basışlar (zıplama aralığı, kısa Air Roll) böyle denenemez; kalkış yansıma ile `KalkisBaslat` çağrılarak başlatılır. Bitince sanal gamepad silinir ve Run In Background geri kapatılır.
 - **Unity satır sonu gürültüsü:** `EditorPipelineConfig.json` ve `ProjectSettings.asset` yalnızca satır sonu farkıyla değişmiş görünebilir; içerik farkı yoksa commit'e alınmaz.
