@@ -7612,14 +7612,14 @@ MonoBehaviour:
   pitchYanEsigi: 0.35
   irtifaSiniriBaslangic: 120
   irtifaSiniriSon: 150
-  yerEtkisiMesafesi: 2
-  yerEtkisiOrani: 0.4
+  yerEtkisiMesafesi: 3
+  yerEtkisiDolumCarpani: 3
   frenKonmaMesafesi: 3
   frenKonmaAlcalmasi: 1.2
   guvenliKonmaHizi: 10
   dikCarpmaAcisi: 35
-  suSiyirmaOrani: 0.2
-  suYaklasmaOrani: 0.2
+  suSiyirmaOrani: 0.3
+  suYaklasmaOrani: 0.7
   suSiyirmaHizi: 10
   suKaplamasi: []
   batmaHizi: 1.2
@@ -7641,7 +7641,7 @@ MonoBehaviour:
   vurusMaliyeti: 10
   itmeMaliyeti: 12
   yuksekHizItmeMaliyeti: 30
-  suzulmeDolumu: 2
+  suzulmeDolumu: 1
   konmaDolumSuresi: 2
 --- !u!114 &2125955766
 MonoBehaviour:

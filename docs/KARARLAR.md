@@ -107,7 +107,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Dalış | Yok; ayrı tuş veya hareket değil. Burnu aşağı vermek yüksekliği hıza, kaldırmak hızı yüksekliğe çevirir. | Uçuş hareketleri: kanat çırpma, süzülme, fren, Air Roll. |
 | Süzülme | Varsayılan durum; Air Roll sırasında da sürer. | |
 | Burun açısı | Çubuk bırakılınca burun yavaşça düz süzülmeye döner. Çok yavaşlayınca (fren basılı değilken) burun kısa süre düşer, leylek hız alıp toparlanır. Yana itilen çubuktaki küçük aşağı-yukarı burnu oynatmaz. | İleri hız kazandıran tuşlar R2 ve (az) A. |
-| Enerji modeli | Toplam enerji = hız + yükseklik; hiçbir hareket bedava hız eklemez. Düz süzülmede hız çok yavaş azalır (sürüklenme), yüksek hızda daha belirgin. Enerji yalnızca termik, yer etkisi ve stamina (A, R2) ile kazanılır. | Test: dalıp çıkan leylek düz süzülenden verimli olamaz. |
+| Enerji modeli | Toplam enerji = hız + yükseklik; hiçbir hareket bedava hız eklemez. Düz süzülmede hız çok yavaş azalır (sürüklenme), yüksek hızda daha belirgin. Enerji yalnızca termik ve stamina (A, R2) ile kazanılır. | Test: dalıp çıkan leylek düz süzülenden verimli olamaz. |
 | Alçalma eğrisi | Eğrinin biçimi korunur: en verimli hız 12–14 m/s, yavaşta ve hızlıda alçalma artar. Değerler denemeyle ayarlanır. | Güncel ayar DURUM'da. |
 | Kanat çırpma (A) | Tek vuruş (~0,55 sn), vuruş bitmeden yenisi yok. Yalnızca yükseklik verir, hıza dokunmaz; hızlıyken biraz daha az yükseklik. Yükseliş yumuşaktır: kısa sürede en hızlıya çıkar, sonra yavaşça söner; art arda vuruşlar üst üste biner. Tam vuruş maliyeti yoksa çırpılmaz. | Kuvvet animasyonla senkron. Roller ayrı (Safa, Oturum 15): kanat = yükseklik, R2 = hız; aynı staminayla kanat, R2 ile hızlanıp burnu kaldırmaktan belirgin daha çok yükseltir. |
 | İleri itme (R2) | Havada R2 basılı tutuldukça her hızda iter. ~18 m/s'ye kadar tam güç; üstünde gücü azalır, stamina maliyeti artar. En yüksek hıza R2 ile çıkılabilir ama pahalıdır. | L2 ve R2 birlikte basılırsa fren kazanır. |
@@ -117,7 +117,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Air Roll | L1 sol, R1 sağ, ~180°/sn, en fazla 45°, ters dönme yok; bırakınca açı korunur. Düze yakınsa mıknatıs gibi düze oturur ve bunu görsel olarak hissettirir. | Hızlı ve hızı koruyan manevralar ve Air Roll'a özel parkur bölümleri için. |
 | Yatış ve dönüş | Yatış tek başına döndürmez. Çubuk döndürür (~60°/sn; 45° yatıkken ~120°/sn); yatıkken aynı yöne çubuk, yatış açısıyla kademeli olarak daha hızlı döndürür; ters yöne çubuk yavaşlatır. Dönüş hız kaybettirir; yatıkken kayıp açıya göre kademeli azalır. Çubukla dönerken ~20° görsel eğilme. | Air Roll ek alçalma getirmez, her hızda açık. |
 | Kontrol ekseni | Kontroller dünyaya göredir, gövdeye göre değil. | Tuşların anlamı yatışla değişmez. |
-| Yer etkisi | Zemine veya suya ~2 m'den yakınken (su ve düz açık alanlar) hız kaybı %60 azalır. | Net hız kazanılmaz. |
+| Yer etkisi | Zemine veya suya ~3 m'den yakın uçarken stamina 3 kat hızlı dolar (adrenalin). Alçalmaya ve hıza dokunmaz. | Safa, Oturum 15; eski "hız kaybı %60 azalır" kaldırıldı. |
 
 ## Stamina ve termik
 
@@ -125,7 +125,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | --- | --- | --- |
 | Harcama | Havada yalnızca A ve R2 harcar. | Yerden kalkış ve fren stamina harcamaz. |
 | Değerler | Havuz 100. A vuruş başına sabit maliyet. R2 saniye başına; ~18 m/s üstünde daha pahalı. | Güncel ayar DURUM'da. |
-| Dolum | Konunca 2 sn'de tam; süzülürken yavaşça dolar; R2 basılıyken dolmaz. | Termikte özel kural yok (normal süzülme dolumu). |
+| Dolum | Konunca 2 sn'de tam; süzülürken yavaşça dolar, yüzeye ~3 m'den yakınken 3 kat hızlı (yer etkisi); R2 basılıyken dolmaz. | Termikte özel kural yok (normal süzülme dolumu). |
 | Stamina barı | Zelda BotW tarzı; yeşil, 25 altında sarı, 10 altında kırmızı. | Düşük stamina sesi yok. |
 | Rüzgâr ve zaman | Genel rüzgâr sistemi yok. Gün döngüsü yok. | |
 | Dünya sınırı | 120 m'den sonra A'nın verdiği yükseklik azalır, 150 m'de sıfır; termikler 120 m'yi geçmez. Harita kenarında, adalardan ~1 km uzakta yoğunlaşan sis; leylek nazikçe geri çevrilir. | Görünmez duvar yok. |
@@ -161,7 +161,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Çarpma | Kasaba dahil her yerde: konulabilir zemine 10 m/s ve altında değince konulur; 10 m/s üstünde yere değme → komik kapaklanma (~1 sn) → yanma → checkpoint. Konulamayan dik yüzeye (duvar, kayalık, direk) 10 m/s ve altında değmek hiçbir şey yapmaz: hız kaybı yok, leylek yüzey boyunca kayar. 10 m/s üstünde dik çarpma (~35°'den dik) yanmadır; daha yatık temas hız kaybı olmadan sıyırır. | Suya dalma ve suya yavaş inme yanmadır. |
-| Su sıyırma | Modelin o anki pozundaki boyunun ~%20'si kadar suya yaklaşınca (henüz değmeden) başlar, modelin ~%20'si su altına girene kadar sürer (hız > 10 m/s): su sıyırma, sürtünme sesi; hız kaybı yok, süre sınırı yok, leylek yüzeyde tutulmaz (sıyırmayı sürdürmek oyuncunun işi). Daha derin gömülme veya yavaş temas: leylek çırpınarak batar (~1 sn) → checkpoint. Deniz yüzeyi y = 0, nehirde yüzey çarpıştırıcının üstü; kanatlar ölçüme girmez. Uyarı: suya değerken ekranın alt kenarında su damlacıkları ve hafif gamepad titreşimi; sudan çıkınca damlacıklar ~1,5 sn'de yavaşça kaybolur. | Dalgaya her temas yanmadır. |
+| Su sıyırma | Modelin o anki pozundaki boyunun ~%70'i kadar suya yaklaşınca (henüz değmeden) başlar, modelin ~%30'u su altına girene kadar sürer (hız > 10 m/s): su sıyırma, sürtünme sesi; hız kaybı yok, süre sınırı yok, leylek yüzeyde tutulmaz (sıyırmayı sürdürmek oyuncunun işi). Daha derin gömülme veya yavaş temas: leylek çırpınarak batar (~1 sn) → checkpoint. Deniz yüzeyi y = 0, nehirde yüzey çarpıştırıcının üstü; kanatlar ölçüme girmez. Uyarı: suya değerken ekranın alt kenarında su damlacıkları ve hafif gamepad titreşimi; sudan çıkınca damlacıklar ~1,5 sn'de yavaşça kaybolur. | Dalgaya her temas yanmadır. |
 | Karada sığ temas | Yanmadır. | |
 | Checkpoint | Leylek su dışındaki sabit bir yüzeyde 1 sn durunca konumu kaydedilir; termiğe girince de kaydedilir; hareketli objeler sayılmaz. Tek konum tutulur, ek maliyet yok. | Dönüşte kısa kararma, stamina dolu, taşınan bebek geri gelir. |
 | Konma aralığı | Açık dünyada iki konma noktası arası en fazla ~650 m / ~50 sn uçuş. | |

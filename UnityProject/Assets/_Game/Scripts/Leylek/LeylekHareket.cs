@@ -135,9 +135,11 @@ public class LeylekHareket : MonoBehaviour
     public float irtifaSiniriBaslangic = 120f;
     [Tooltip("Bu yükseklikte kanat vuruşu yükseltmez.")]
     public float irtifaSiniriSon = 150f;
-    public float yerEtkisiMesafesi = 2f;
-    [Tooltip("Yer etkisinde alçalmanın kalan oranı (%60 azalma → 0,4).")]
-    public float yerEtkisiOrani = 0.4f;
+    [Tooltip("Yer etkisi (Safa, Oturum 15): yüzeye (kara veya su) bu kadar yakın uçarken stamina daha hızlı dolar (m). Alçalmaya dokunmaz.")]
+    public float yerEtkisiMesafesi = 3f;
+    [Tooltip("Yer etkisinde süzülme dolumunun katı.")]
+    public float yerEtkisiDolumCarpani = 3f;
+    public bool YerEtkisinde { get; private set; }
     [Tooltip("Fren basılıyken yere bu kadar yakınsa yumuşak iniş başlar (m).")]
     public float frenKonmaMesafesi = 3f;
     public float frenKonmaAlcalmasi = 1.2f;
@@ -148,9 +150,9 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Duvara bu açıdan dik gelinirse yanma; daha yatıksa sıyırır (derece).")]
     public float dikCarpmaAcisi = 35f;
     [Tooltip("Modelin dikey boyunun bu oranı ve azı su altındayken sıyırma; daha derini batma.")]
-    [Range(0f, 1f)] public float suSiyirmaOrani = 0.2f;
+    [Range(0f, 1f)] public float suSiyirmaOrani = 0.3f;
     [Tooltip("Modelin alt noktası suya boyunun bu oranı kadar yaklaşınca, henüz değmeden sıyırma başlar.")]
-    [Range(0f, 1f)] public float suYaklasmaOrani = 0.2f;
+    [Range(0f, 1f)] public float suYaklasmaOrani = 0.7f;
     [Tooltip("Bu hızın altında suya değmek batmadır (m/s).")]
     public float suSiyirmaHizi = 10f;
     [Tooltip("Su ölçümüne giren model parçaları (kanatlar hariç). Yer tutucu modelde LeylekGorunus doldurur.")]
@@ -526,8 +528,7 @@ public class LeylekHareket : MonoBehaviour
 
         // Alçalma
         float alcalma = alcalmaEgrisi.Evaluate(Mathf.Abs(hiz));
-        bool yerEtkisi = YerUstu < yerEtkisiMesafesi;
-        if (yerEtkisi) alcalma *= yerEtkisiOrani;
+        YerEtkisinde = YerUstu < yerEtkisiMesafesi;
         if (fren) alcalma += frenEkAlcalma * frenOrani;
         if (fren && YerUstu < frenKonmaMesafesi)
         {
@@ -568,9 +569,9 @@ public class LeylekHareket : MonoBehaviour
         kanatYukselis += (kanatItki - kanatYukselis) * sonum;
         float kanatDikey = kanatYukselis / tau;
 
-        // Stamina: süzülürken dolar
+        // Stamina: süzülürken dolar; yere yakın uçarken (yer etkisi, adrenalin) daha hızlı
         // R2 basılı tutulurken dolmaz (yoksa stamina bitince itme açılıp kapanır)
-        if (!giris.Itme && kanatT < 0f) stamina.SuzulurkenDoldur(dt);
+        if (!giris.Itme && kanatT < 0f) stamina.SuzulurkenDoldur(dt * (YerEtkisinde ? yerEtkisiDolumCarpani : 1f));
 
         float dikey = hiz * sinP - alcalma + kanatDikey + termikDikey;
         Vector3 hiz3 = Yon(yaw, 0f) * (hiz * Mathf.Cos(pitch * Mathf.Deg2Rad)) + Vector3.up * dikey;
@@ -608,8 +609,8 @@ public class LeylekHareket : MonoBehaviour
     }
 
     // Su (Safa, Oturum 15): modelin o anki pozundaki dikey kaplaması ölçülür (kanatlar hariç; açıya göre değişir).
-    // Sıyırma bölgesi: modelin alt noktası suya boyunun %20'si kadar yaklaşınca başlar (henüz değmeden),
-    // modelin %20'si su altına girene kadar sürer (hız kaybı yok, süre yok, yüzeyde tutma yok).
+    // Sıyırma bölgesi: modelin alt noktası suya boyunun %70'i kadar yaklaşınca başlar (henüz değmeden),
+    // modelin %30'u su altına girene kadar sürer (hız kaybı yok, süre yok, yüzeyde tutma yok).
     // Daha derine inerse ya da suya sıyırma hızının altında değerse leylek çırpınarak batar. Sıyırmayı sürdürmek oyuncunun işidir.
     bool SuDenetle(Vector3 hiz3)
     {
