@@ -1,0 +1,87 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+// Geçici gösterge: stamina barı, kapaklanma kararması ve geliştirme bilgisi (F2 açar/kapar).
+// Gerçek arayüz yapılınca yerini o alır.
+public class LeylekHud : MonoBehaviour
+{
+    // Bağlantılar
+    public LeylekHareket leylek;
+    public LeylekStamina stamina;
+
+    // Stamina barı (KARARLAR: yeşil, 25 altı sarı, 10 altı kırmızı)
+    [Header("Stamina barı")]
+    public Color yesil = new Color(0.45f, 0.85f, 0.35f);
+    public Color sari = new Color(0.95f, 0.8f, 0.2f);
+    public Color kirmizi = new Color(0.9f, 0.25f, 0.2f);
+    public float doluGizlemeSuresi = 1.5f;
+
+    // Geliştirme bilgisi
+    [Header("Geliştirme")]
+    public bool bilgiGoster = true;
+
+    Texture2D beyazDoku;
+    float doluSure;
+    GUIStyle yaziStili;
+
+    void Awake()
+    {
+        if (leylek == null) leylek = FindAnyObjectByType<LeylekHareket>();
+        if (stamina == null && leylek != null) stamina = leylek.GetComponent<LeylekStamina>();
+        beyazDoku = Texture2D.whiteTexture;
+    }
+
+    void Update()
+    {
+        var kb = Keyboard.current;
+        if (kb != null && kb.f2Key.wasPressedThisFrame) bilgiGoster = !bilgiGoster;
+        if (stamina != null) doluSure = stamina.Oran >= 1f ? doluSure + Time.deltaTime : 0f;
+    }
+
+    void OnGUI()
+    {
+        if (leylek == null) return;
+        float olcek = Screen.height / 1080f;
+
+        // Stamina barı
+        if (stamina != null && doluSure < doluGizlemeSuresi)
+        {
+            float g = 260f * olcek, y = 14f * olcek;
+            Rect arka = new Rect((Screen.width - g) * 0.5f, Screen.height - 90f * olcek, g, y);
+            Ciz(arka, new Color(0f, 0f, 0f, 0.45f));
+            float oran = stamina.Oran;
+            Color renk = stamina.Deger < 10f ? kirmizi : stamina.Deger < 25f ? sari : yesil;
+            Ciz(new Rect(arka.x + 2f, arka.y + 2f, (arka.width - 4f) * oran, arka.height - 4f), renk);
+        }
+
+        // Geliştirme bilgisi
+        if (bilgiGoster)
+        {
+            if (yaziStili == null) yaziStili = new GUIStyle(GUI.skin.label) { richText = true };
+            yaziStili.fontSize = Mathf.RoundToInt(18f * olcek);
+            string metin =
+                $"<b>{leylek.AnlikDurum}</b>\n" +
+                $"Hız {leylek.Hiz:0.0} m/s   Dikey {leylek.DikeyHiz:+0.0;-0.0} m/s\n" +
+                $"Yükseklik {leylek.transform.position.y:0} m   Yer üstü {leylek.YerUstu:0.0} m\n" +
+                $"Burun {leylek.Pitch:0}°   Yatış {leylek.Yatis:0}°\n" +
+                $"Stamina {(stamina != null ? stamina.Deger : 0f):0}\n" +
+                "F1 serbest kamera · F2 bilgi · Esc imleç";
+            Rect r = new Rect(16f * olcek, 16f * olcek, 520f * olcek, 200f * olcek);
+            GUI.color = new Color(0f, 0f, 0f, 0.6f);
+            GUI.Label(new Rect(r.x + 1.5f, r.y + 1.5f, r.width, r.height), metin, yaziStili);
+            GUI.color = Color.white;
+            GUI.Label(r, metin, yaziStili);
+        }
+
+        // Kararma
+        if (leylek.Karartma > 0f) Ciz(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, leylek.Karartma));
+    }
+
+    void Ciz(Rect r, Color c)
+    {
+        Color eski = GUI.color;
+        GUI.color = c;
+        GUI.DrawTexture(r, beyazDoku);
+        GUI.color = eski;
+    }
+}

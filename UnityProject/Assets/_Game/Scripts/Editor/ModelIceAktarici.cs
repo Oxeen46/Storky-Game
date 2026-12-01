@@ -28,7 +28,10 @@ namespace Storky.Editor
         const bool meshLodUret = true;
 
         // Surum: ayarlar degisince artirilir, modeller yeniden ice aktarilir
-        const uint surum = 3;
+        const uint surum = 4;
+
+        // Katmanlar
+        const int suKatmani = 4; // Water
 
         public override uint GetVersion()
         {
@@ -98,6 +101,15 @@ namespace Storky.Editor
                     {
                         MateryalAta(renderer, suMateryali);
                         renderer.shadowCastingMode = ShadowCastingMode.Off;
+                    }
+                    // nehir yüzeyi Water katmanında çarpışır; leylek bunu su sayar
+                    t.gameObject.layer = suKatmani;
+                    MeshFilter nehirFiltre = t.GetComponent<MeshFilter>();
+                    if (nehirFiltre != null && nehirFiltre.sharedMesh != null)
+                    {
+                        MeshCollider nehirCollider = t.GetComponent<MeshCollider>();
+                        if (nehirCollider == null) nehirCollider = t.gameObject.AddComponent<MeshCollider>();
+                        nehirCollider.sharedMesh = nehirFiltre.sharedMesh;
                     }
                 }
                 else if (t.name.StartsWith(bulutOnEki))

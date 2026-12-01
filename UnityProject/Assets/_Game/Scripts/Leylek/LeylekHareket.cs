@@ -1,0 +1,624 @@
+using UnityEngine;
+
+// Leyleğin hareketi: yerde yürüme, koşma, zıplama; kalkış; uçuş; konma; kapaklanma ve checkpoint'e dönüş.
+// Hareketi kod sürer (root motion yok). Çarpışma küre taramasıyla yapılır; Rigidbody kullanılmaz.
+// Değerler KARARLAR "Uçuş", "Stamina ve termik", "Yerde hareket", "Başarısızlık ve kayıt" bölümlerinden.
+//
+// Uçuş modeli (enerji = hız + yükseklik):
+//   hız değişimi  = -g · sin(burun açısı)         (burun aşağı hız kazandırır, yukarı hız harcar)
+//   dikey hız     = hız · sin(burun açısı) - alçalma(hız)
+// Böylece enerji kaybı yalnızca alçalma eğrisinden gelir; düz süzülmede hız korunur, leylek eğri kadar alçalır.
+// Dalıp çıkmak düz süzülmekten verimli olamaz (yüksek hızda alçalma daha fazla).
+[RequireComponent(typeof(LeylekGiris), typeof(LeylekStamina))]
+public class LeylekHareket : MonoBehaviour
+{
+    public enum Durum { Yerde, Havada, Kalkis, Ucus, Kapaklanma }
+
+    // Gövde ve çarpışma
+    [Header("Gövde ve çarpışma")]
+    [Tooltip("Gövde merkezinin ayak tabanından yüksekliği (m). Leylek 1,1 m.")]
+    public float merkezYuksekligi = 0.55f;
+    public float yaricap = 0.3f;
+    public LayerMask carpismaKatmanlari = ~(1 << 2);
+    [Tooltip("Su sayılan katman (nehirler).")]
+    public int suKatmani = 4;
+    public float denizSeviyesi = 0f;
+
+    // Yerde
+    [Header("Yerde")]
+    public float yurumeHizi = 2.5f;
+    public float kosmaHizi = 6f;
+    public float yerIvmesi = 20f;
+    public float donmeHizi = 540f;
+    public float yerCekimi = 20f;
+    public float ziplamaHizi = 5.5f;
+    public float havadaKontrol = 6f;
+    [Tooltip("Yürürken çıkılabilen / inilebilen en büyük basamak (m).")]
+    public float basamak = 0.5f;
+    [Tooltip("Yürünebilen en dik eğim (derece).")]
+    public float enDikEgim = 50f;
+    [Tooltip("Bu kadar süre durunca konum checkpoint olur (sn).")]
+    public float checkpointBekleme = 1f;
+
+    // Kalkış
+    [Header("Kalkış")]
+    public float kalkisSuresi = 1f;
+    public float durustanYukseklik = 6f;
+    public float durustanHiz = 9f;
+    public float kosarakYukseklik = 4f;
+    public float kosarakHiz = 12f;
+    [Tooltip("Zıplamadan düşerken yer bu kadar uzaksa A kanat açar (m).")]
+    public float kanatAcmaYuksekligi = 3f;
+
+    // Uçuş
+    [Header("Uçuş")]
+    public float yercekimi = 9.81f;
+    [Tooltip("Çubuk tam itildiğinde burun açısının değişme hızı (derece/sn).")]
+    public float pitchHizi = 70f;
+    public float enFazlaPitch = 70f;
+    [Tooltip("Çubuğun tek başına verdiği dönüş (derece/sn).")]
+    public float cubukDonusHizi = 45f;
+    [Tooltip("Yatış başına dönüş: 45° yatış × 2 = 90°/sn.")]
+    public float yatisDonusCarpani = 2f;
+    public float rollHizi = 180f;
+    public float enFazlaYatis = 45f;
+    public float yatisDuzelmeEsigi = 5f;
+    public float yatisDuzelmeBekleme = 1f;
+    public float yatisDuzelmeHizi = 30f;
+    public float itmeIvmesi = 4f;
+    public float itmeTavani = 18f;
+    public float frenIvmesi = 5f;
+    public float hizTavani = 25f;
+    [Tooltip("Fren basılı değilken bu hızın altında burun kendiliğinden düşer.")]
+    public float stallHizi = 4f;
+    public float stallPitch = -35f;
+    public float stallDususHizi = 60f;
+    [Tooltip("Hız (m/s) → alçalma (m/s).")]
+    public AnimationCurve alcalmaEgrisi;
+    public float kanatVurusSuresi = 0.9f;
+    public float kanatVurusYuksekligi = 4f;
+    [Tooltip("Bu yükseklikten sonra kanat vuruşunun verdiği yükseklik azalır.")]
+    public float irtifaSiniriBaslangic = 120f;
+    [Tooltip("Bu yükseklikte kanat vuruşu yükseltmez.")]
+    public float irtifaSiniriSon = 150f;
+    public float yerEtkisiMesafesi = 2f;
+    [Tooltip("Yer etkisinde alçalmanın kalan oranı (%60 azalma → 0,4).")]
+    public float yerEtkisiOrani = 0.4f;
+    [Tooltip("Fren basılıyken yere bu kadar yakınsa yumuşak iniş başlar (m).")]
+    public float frenKonmaMesafesi = 3f;
+    public float frenKonmaAlcalmasi = 1.2f;
+
+    // Çarpma
+    [Header("Çarpma")]
+    public float guvenliKonmaHizi = 10f;
+    [Tooltip("Duvara bu açıdan dik gelinirse yanma; daha yatıksa sıyırır (derece).")]
+    public float dikCarpmaAcisi = 35f;
+    public float suSiyirmaAcisi = 20f;
+    public float suSiyirmaHizi = 10f;
+    public float kapaklanmaSuresi = 1f;
+    public float karartmaSuresi = 0.35f;
+
+    // Dışa açık durum (kamera, görünüş, arayüz okur)
+    public Durum AnlikDurum => durum;
+    public float Hiz => durum == Durum.Ucus || durum == Durum.Kalkis ? hiz : yerHizi.magnitude;
+    public float Yaw => yaw;
+    public float Pitch => pitch;
+    public float Yatis => yatis;
+    public float CubukDonus { get; private set; }
+    public bool Frenliyor { get; private set; }
+    public bool Itiyor { get; private set; }
+    public float DikeyHiz { get; private set; }
+    public float KanatVurusIlerleme => kanatT >= 0f ? kanatT / kanatVurusSuresi : -1f;
+    public float KalkisIlerleme => durum == Durum.Kalkis ? durumT / kalkisSuresi : -1f;
+    public float KapaklanmaSuresiGecen => durum == Durum.Kapaklanma ? durumT : 0f;
+    public float Karartma { get; private set; }
+    public float YerUstu { get; private set; }
+    public float YerUstuMesafe => YerUstu;
+    public Vector3 Merkez => transform.position + Vector3.up * merkezYuksekligi;
+
+    // Bileşenler
+    LeylekGiris giris;
+    LeylekStamina stamina;
+
+    // Durum değişkenleri
+    Durum durum;
+    float durumT;
+    float yaw, pitch, yatis;
+    float hiz;
+    Vector3 yerHizi;
+    float dikeyHiz;
+    bool ziplandi;
+    float kanatT = -1f;
+    float duzelmeSayaci;
+    float durmaSayaci;
+    float kalkisYukseklik, kalkisHedefHiz, kalkisBaslangicHiz;
+    Vector3 kapaklanmaHizi;
+    bool isinlandi;
+
+    // Checkpoint
+    Vector3 checkpointKonum;
+    float checkpointYaw;
+
+    const float deri = 0.02f;
+    float egimCos;
+
+    // Yaşam döngüsü
+    void Reset()
+    {
+        alcalmaEgrisi = VarsayilanAlcalma();
+    }
+
+    void Awake()
+    {
+        giris = GetComponent<LeylekGiris>();
+        stamina = GetComponent<LeylekStamina>();
+        if (alcalmaEgrisi == null || alcalmaEgrisi.length == 0) alcalmaEgrisi = VarsayilanAlcalma();
+        yaw = transform.eulerAngles.y;
+    }
+
+    void Start()
+    {
+        egimCos = Mathf.Cos(enDikEgim * Mathf.Deg2Rad);
+        if (ZeminBul(transform.position, 50f, out RaycastHit zemin))
+            transform.position = new Vector3(transform.position.x, zemin.point.y, transform.position.z);
+        CheckpointKaydet();
+        Gec(Durum.Yerde);
+    }
+
+    void Update()
+    {
+        float dt = Mathf.Min(Time.deltaTime, 0.05f);
+        if (dt <= 0f) return;
+        egimCos = Mathf.Cos(enDikEgim * Mathf.Deg2Rad);
+
+        YerUstu = YerMesafesi(60f);
+        Frenliyor = false;
+        Itiyor = false;
+        CubukDonus = 0f;
+
+        switch (durum)
+        {
+            case Durum.Yerde: YerdeGuncelle(dt); break;
+            case Durum.Havada: HavadaGuncelle(dt); break;
+            case Durum.Kalkis: KalkisGuncelle(dt); break;
+            case Durum.Ucus: UcusGuncelle(dt); break;
+            case Durum.Kapaklanma: KapaklanmaGuncelle(dt); break;
+        }
+
+        transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+    }
+
+    void Gec(Durum yeni)
+    {
+        durum = yeni;
+        durumT = 0f;
+        if (yeni != Durum.Ucus) kanatT = -1f;
+    }
+
+    // Yerde
+    void YerdeGuncelle(float dt)
+    {
+        durumT += dt;
+        Vector2 g = giris.Hareket;
+        Vector3 ileri = KameraIleri();
+        Vector3 sag = new Vector3(ileri.z, 0f, -ileri.x);
+        Vector3 istek = sag * g.x + ileri * g.y;
+        if (istek.sqrMagnitude > 1f) istek.Normalize();
+
+        Vector3 hedef = istek * (giris.Itme ? kosmaHizi : yurumeHizi);
+        yerHizi = Vector3.MoveTowards(yerHizi, hedef, yerIvmesi * dt);
+        if (istek.sqrMagnitude > 0.01f)
+            yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(istek.x, istek.z) * Mathf.Rad2Deg, donmeHizi * dt);
+
+        stamina.YerdeDoldur(dt);
+
+        if (!YerdeIlerle(yerHizi * dt)) return;
+
+        // Checkpoint: sabit yüzeyde 1 sn durunca
+        if (yerHizi.sqrMagnitude < 0.01f)
+        {
+            durmaSayaci += dt;
+            if (durmaSayaci >= checkpointBekleme) CheckpointKaydet();
+        }
+        else durmaSayaci = 0f;
+
+        if (giris.ZiplamaTuket())
+        {
+            dikeyHiz = ziplamaHizi;
+            ziplandi = true;
+            Gec(Durum.Havada);
+        }
+    }
+
+    // Yatay adım atar, zemine oturtur. Yer biterse düşmeye geçer ve false döner.
+    bool YerdeIlerle(Vector3 adim)
+    {
+        Vector3 konum = transform.position;
+
+        if (adim.sqrMagnitude > 1e-10f)
+        {
+            float mes = adim.magnitude;
+            Vector3 yon = adim / mes;
+            if (Physics.SphereCast(konum + Vector3.up * merkezYuksekligi, yaricap, yon, out RaycastHit duvar, mes + deri, carpismaKatmanlari, QueryTriggerInteraction.Ignore)
+                && duvar.normal.y < egimCos)
+            {
+                Vector3 duvarYatay = new Vector3(duvar.normal.x, 0f, duvar.normal.z).normalized;
+                adim = Vector3.ProjectOnPlane(adim, duvarYatay);
+                yerHizi = Vector3.ProjectOnPlane(yerHizi, duvarYatay);
+            }
+        }
+
+        Vector3 yeni = konum + adim;
+        if (!ZeminBul(yeni, basamak + 1f, out RaycastHit zemin))
+        {
+            if (yeni.y <= denizSeviyesi + 0.05f) { yerHizi = Vector3.zero; return true; }
+            transform.position = yeni;
+            DusmeyeGec();
+            return false;
+        }
+
+        float fark = zemin.point.y - konum.y;
+        bool su = SuMu(zemin.collider) || zemin.point.y < denizSeviyesi + 0.05f;
+        bool dik = zemin.normal.y < egimCos;
+
+        if (su || fark > basamak || (dik && fark > 0f))
+        {
+            // suya veya dik yokuşa girilmez
+            yerHizi = Vector3.zero;
+            return true;
+        }
+        if (fark < -basamak)
+        {
+            transform.position = yeni;
+            DusmeyeGec();
+            return false;
+        }
+
+        yeni.y = zemin.point.y;
+        transform.position = yeni;
+        return true;
+    }
+
+    void DusmeyeGec()
+    {
+        dikeyHiz = 0f;
+        ziplandi = false;
+        Gec(Durum.Havada);
+    }
+
+    // Havada (zıplama veya düşme; kanatlar kapalı)
+    void HavadaGuncelle(float dt)
+    {
+        durumT += dt;
+        Vector2 g = giris.Hareket;
+        Vector3 ileri = KameraIleri();
+        Vector3 sag = new Vector3(ileri.z, 0f, -ileri.x);
+        Vector3 istek = sag * g.x + ileri * g.y;
+        if (istek.sqrMagnitude > 1f) istek.Normalize();
+
+        float yatayHiz = Mathf.Max(yerHizi.magnitude, giris.Itme ? kosmaHizi : yurumeHizi);
+        yerHizi = Vector3.MoveTowards(yerHizi, istek * yatayHiz, havadaKontrol * dt);
+        if (istek.sqrMagnitude > 0.01f)
+            yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(istek.x, istek.z) * Mathf.Rad2Deg, donmeHizi * dt);
+
+        if (giris.ZiplamaTuket())
+        {
+            if (!ziplandi && YerUstu > kanatAcmaYuksekligi) KanatAc();
+            else KalkisBaslat();
+            return;
+        }
+
+        dikeyHiz -= yerCekimi * dt;
+        DikeyHiz = dikeyHiz;
+        Vector3 hiz3 = yerHizi + Vector3.up * dikeyHiz;
+
+        if (Tasi(hiz3 * dt, out RaycastHit hit))
+        {
+            if (hit.normal.y >= egimCos || SuMu(hit.collider))
+            {
+                if (SuMu(hit.collider) || -dikeyHiz > guvenliKonmaHizi) Kapaklan(SuMu(hit.collider));
+                else Kon();
+                return;
+            }
+            Vector3 n = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
+            yerHizi = Vector3.ProjectOnPlane(yerHizi, n);
+            if (hit.normal.y < -0.5f && dikeyHiz > 0f) dikeyHiz = 0f;
+        }
+
+        if (transform.position.y < denizSeviyesi) Kapaklan(true);
+    }
+
+    void KanatAc()
+    {
+        Vector3 yatay = new Vector3(yerHizi.x, 0f, yerHizi.z);
+        hiz = Mathf.Max(yatay.magnitude, 6f);
+        if (yatay.sqrMagnitude > 0.25f) yaw = Mathf.Atan2(yatay.x, yatay.z) * Mathf.Rad2Deg;
+        pitch = -15f;
+        yatis = 0f;
+        Gec(Durum.Ucus);
+    }
+
+    // Kalkış (2–3 güçlü vuruş; stamina harcamaz)
+    void KalkisBaslat()
+    {
+        Vector3 yatay = new Vector3(yerHizi.x, 0f, yerHizi.z);
+        bool kosarak = yatay.magnitude > yurumeHizi + 0.5f;
+        kalkisYukseklik = kosarak ? kosarakYukseklik : durustanYukseklik;
+        kalkisHedefHiz = kosarak ? kosarakHiz : durustanHiz;
+        kalkisBaslangicHiz = yatay.magnitude;
+        if (yatay.sqrMagnitude > 0.25f) yaw = Mathf.Atan2(yatay.x, yatay.z) * Mathf.Rad2Deg;
+        pitch = 0f;
+        yatis = 0f;
+        hiz = kalkisBaslangicHiz;
+        Gec(Durum.Kalkis);
+    }
+
+    void KalkisGuncelle(float dt)
+    {
+        durumT += dt;
+        float u = Mathf.Clamp01(durumT / kalkisSuresi);
+
+        yaw += giris.Hareket.x * cubukDonusHizi * dt;
+        CubukDonus = giris.Hareket.x;
+
+        hiz = Mathf.Lerp(kalkisBaslangicHiz, kalkisHedefHiz, Mathf.SmoothStep(0f, 1f, u));
+        float s = Mathf.Sin(Mathf.PI * u);
+        float dikey = kalkisYukseklik / kalkisSuresi * 2f * s * s;
+        DikeyHiz = dikey;
+
+        Vector3 hiz3 = Yon(yaw, 0f) * hiz + Vector3.up * dikey;
+        if (Tasi(hiz3 * dt, out RaycastHit hit) && hit.normal.y < egimCos && !SuMu(hit.collider))
+        {
+            // kalkışta duvara sürtünme: yana kay
+            Vector3 n = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
+            Vector3 kay = Vector3.ProjectOnPlane(Yon(yaw, 0f), n);
+            if (kay.sqrMagnitude > 0.01f) yaw = Mathf.Atan2(kay.x, kay.z) * Mathf.Rad2Deg;
+        }
+
+        if (u >= 1f)
+        {
+            hiz = kalkisHedefHiz;
+            Gec(Durum.Ucus);
+        }
+    }
+
+    // Uçuş
+    void UcusGuncelle(float dt)
+    {
+        durumT += dt;
+        Vector2 g = giris.Hareket;
+        bool fren = giris.Fren;
+        bool itme = giris.Itme && !fren;
+        Frenliyor = fren;
+        CubukDonus = g.x;
+
+        // Burun açısı: çubuk bırakılınca korunur
+        float pitchGirdi = giris.pitchTers ? g.y : -g.y;
+        pitch = Mathf.Clamp(pitch + pitchGirdi * pitchHizi * dt, -enFazlaPitch, enFazlaPitch);
+
+        // Çok yavaşlayınca burun düşer (fren basılıyken değil)
+        if (!fren && hiz < stallHizi)
+            pitch = Mathf.MoveTowards(pitch, stallPitch, stallDususHizi * dt);
+
+        // Air Roll: bırakınca açı korunur; 5° altı 1 sn sonra düzelir
+        bool rollBasili = giris.RollSol || giris.RollSag;
+        if (giris.RollSol) yatis -= rollHizi * dt;
+        if (giris.RollSag) yatis += rollHizi * dt;
+        yatis = Mathf.Clamp(yatis, -enFazlaYatis, enFazlaYatis);
+        if (!rollBasili && Mathf.Abs(yatis) < yatisDuzelmeEsigi)
+        {
+            duzelmeSayaci += dt;
+            if (duzelmeSayaci >= yatisDuzelmeBekleme) yatis = Mathf.MoveTowards(yatis, 0f, yatisDuzelmeHizi * dt);
+        }
+        else duzelmeSayaci = 0f;
+
+        // Dönüş: çubuk + yatış (kontroller dünyaya göre)
+        yaw += (g.x * cubukDonusHizi + yatis * yatisDonusCarpani) * dt;
+
+        // Hız: burun açısı, itme, fren
+        float sinP = Mathf.Sin(pitch * Mathf.Deg2Rad);
+        hiz -= yercekimi * sinP * dt;
+        if (itme && hiz < itmeTavani && stamina.ItmeHarca(dt))
+        {
+            hiz = Mathf.Min(itmeTavani, hiz + itmeIvmesi * dt);
+            Itiyor = true;
+        }
+        if (fren) hiz = Mathf.Max(0f, hiz - frenIvmesi * dt);
+        hiz = Mathf.Clamp(hiz, 0f, hizTavani);
+
+        // Alçalma
+        float alcalma = alcalmaEgrisi.Evaluate(hiz);
+        bool yerEtkisi = YerUstu < yerEtkisiMesafesi;
+        if (yerEtkisi) alcalma *= yerEtkisiOrani;
+        if (fren && YerUstu < frenKonmaMesafesi)
+        {
+            // yumuşak iniş (otomatik ters çırpma)
+            alcalma = Mathf.Min(alcalma, frenKonmaAlcalmasi);
+            pitch = Mathf.MoveTowards(pitch, 0f, 90f * dt);
+        }
+
+        // Kanat vuruşu: tek, derin vuruş; bitmeden yenisi yok
+        if (giris.ZiplamaTuket() && kanatT < 0f && stamina.VurusHarca()) kanatT = 0f;
+        float kanatDikey = 0f;
+        if (kanatT >= 0f)
+        {
+            float u = kanatT / kanatVurusSuresi;
+            float s = Mathf.Sin(Mathf.PI * u);
+            float irtifaCarpani = Mathf.InverseLerp(irtifaSiniriSon, irtifaSiniriBaslangic, transform.position.y);
+            kanatDikey = (kanatVurusYuksekligi * irtifaCarpani / kanatVurusSuresi + alcalma) * 2f * s * s;
+            kanatT += dt;
+            if (kanatT >= kanatVurusSuresi) kanatT = -1f;
+        }
+
+        // Stamina: süzülürken dolar
+        if (!Itiyor && kanatT < 0f) stamina.SuzulurkenDoldur(dt);
+
+        float dikey = hiz * sinP - alcalma + kanatDikey;
+        Vector3 hiz3 = Yon(yaw, 0f) * (hiz * Mathf.Cos(pitch * Mathf.Deg2Rad)) + Vector3.up * dikey;
+        DikeyHiz = dikey;
+
+        if (Tasi(hiz3 * dt, out RaycastHit hit))
+        {
+            if (SuMu(hit.collider)) { SuTemas(hiz3, hit.point.y); return; }
+            if (hit.normal.y >= egimCos)
+            {
+                if (hiz3.magnitude < guvenliKonmaHizi) Kon();
+                else Kapaklan(false);
+                return;
+            }
+            // duvar: dik gelince yanma, yatık gelince sıyırma
+            float aci = Mathf.Asin(Mathf.Clamp01(Vector3.Dot(hiz3.normalized, -hit.normal))) * Mathf.Rad2Deg;
+            if (aci > dikCarpmaAcisi && hiz3.magnitude > 3f) { Kapaklan(false); return; }
+            Vector3 n = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
+            Vector3 kay = Vector3.ProjectOnPlane(Yon(yaw, 0f), n);
+            if (kay.sqrMagnitude > 0.01f) yaw = Mathf.Atan2(kay.x, kay.z) * Mathf.Rad2Deg;
+            hiz *= Mathf.Cos(aci * Mathf.Deg2Rad);
+        }
+
+        // Ayak teması: gövde küresi ayaktan yukarıda olduğu için zemin ve deniz ayrıca denetlenir
+        if (transform.position.y <= denizSeviyesi) { SuTemas(hiz3, denizSeviyesi); return; }
+        if (hiz3.y <= 0f && ZeminBul(transform.position, 0.05f, out RaycastHit ayak) && ayak.point.y >= transform.position.y - 0.05f)
+        {
+            if (SuMu(ayak.collider)) { SuTemas(hiz3, ayak.point.y); return; }
+            if (ayak.normal.y < egimCos) return;
+            if (hiz3.magnitude < guvenliKonmaHizi) Kon();
+            else Kapaklan(false);
+        }
+    }
+
+    // Su teması: hafif açı ve yeterli hızda sıyırma, değilse yanma
+    void SuTemas(Vector3 hiz3, float suY)
+    {
+        float aci = Mathf.Asin(Mathf.Clamp(-hiz3.normalized.y, -1f, 1f)) * Mathf.Rad2Deg;
+        if (durum == Durum.Ucus && aci < suSiyirmaAcisi && hiz3.magnitude > suSiyirmaHizi)
+        {
+            hiz *= 2f / 3f;
+            pitch = Mathf.Max(pitch, 8f);
+            Vector3 p = transform.position;
+            p.y = Mathf.Max(p.y, suY + 0.05f);
+            transform.position = p;
+            return;
+        }
+        Kapaklan(true);
+    }
+
+    // Konma
+    void Kon()
+    {
+        Vector3 yatay = durum == Durum.Ucus ? Yon(yaw, 0f) * hiz * Mathf.Cos(pitch * Mathf.Deg2Rad) : yerHizi;
+        yatay.y = 0f;
+        yerHizi = Vector3.ClampMagnitude(yatay, kosmaHizi);
+        if (ZeminBul(transform.position, 3f, out RaycastHit zemin))
+            transform.position = new Vector3(transform.position.x, zemin.point.y, transform.position.z);
+        pitch = 0f;
+        yatis = 0f;
+        hiz = 0f;
+        dikeyHiz = 0f;
+        durmaSayaci = 0f;
+        Gec(Durum.Yerde);
+    }
+
+    // Kapaklanma → kararma → checkpoint
+    void Kapaklan(bool su)
+    {
+        kapaklanmaHizi = su ? Vector3.zero : new Vector3(yerHizi.x, 0f, yerHizi.z) * 0.3f;
+        if (durum == Durum.Ucus || durum == Durum.Kalkis)
+            kapaklanmaHizi = su ? Vector3.zero : Yon(yaw, 0f) * hiz * 0.3f;
+        isinlandi = false;
+        Gec(Durum.Kapaklanma);
+    }
+
+    void KapaklanmaGuncelle(float dt)
+    {
+        durumT += dt;
+        kapaklanmaHizi = Vector3.MoveTowards(kapaklanmaHizi, Vector3.zero, 8f * dt);
+        if (!isinlandi && kapaklanmaHizi.sqrMagnitude > 0.01f) Tasi(kapaklanmaHizi * dt, out _);
+
+        float kararmaBas = kapaklanmaSuresi;
+        if (!isinlandi)
+        {
+            Karartma = Mathf.Clamp01((durumT - kararmaBas) / karartmaSuresi);
+            if (Karartma >= 1f)
+            {
+                CheckpointeDon();
+                isinlandi = true;
+                durumT = kararmaBas + karartmaSuresi;
+            }
+        }
+        else
+        {
+            Karartma = Mathf.Clamp01(1f - (durumT - kararmaBas - karartmaSuresi) / karartmaSuresi);
+            if (Karartma <= 0f) Gec(Durum.Yerde);
+        }
+    }
+
+    // Checkpoint (tek konum)
+    void CheckpointKaydet()
+    {
+        checkpointKonum = transform.position;
+        checkpointYaw = yaw;
+    }
+
+    void CheckpointeDon()
+    {
+        transform.position = checkpointKonum;
+        yaw = checkpointYaw;
+        pitch = 0f;
+        yatis = 0f;
+        hiz = 0f;
+        yerHizi = Vector3.zero;
+        dikeyHiz = 0f;
+        stamina.Doldur();
+    }
+
+    // Yardımcılar
+    bool Tasi(Vector3 hareket, out RaycastHit hit)
+    {
+        float mes = hareket.magnitude;
+        if (mes < 1e-6f) { hit = default; return false; }
+        Vector3 yon = hareket / mes;
+        if (Physics.SphereCast(Merkez, yaricap, yon, out hit, mes + deri, carpismaKatmanlari, QueryTriggerInteraction.Ignore))
+        {
+            transform.position += yon * Mathf.Max(0f, hit.distance - deri);
+            return true;
+        }
+        transform.position += hareket;
+        return false;
+    }
+
+    bool ZeminBul(Vector3 ayak, float asagiMesafe, out RaycastHit hit)
+    {
+        float yukari = basamak + 0.5f;
+        return Physics.Raycast(ayak + Vector3.up * yukari, Vector3.down, out hit, yukari + asagiMesafe, carpismaKatmanlari, QueryTriggerInteraction.Ignore);
+    }
+
+    float YerMesafesi(float enFazla)
+    {
+        float denize = transform.position.y - denizSeviyesi;
+        if (Physics.Raycast(Merkez, Vector3.down, out RaycastHit hit, enFazla, carpismaKatmanlari, QueryTriggerInteraction.Ignore))
+            return Mathf.Min(hit.distance - merkezYuksekligi, denize);
+        return Mathf.Min(enFazla, denize);
+    }
+
+    bool SuMu(Collider c) => c != null && c.gameObject.layer == suKatmani;
+
+    static Vector3 Yon(float yawDerece, float pitchDerece) => Quaternion.Euler(-pitchDerece, yawDerece, 0f) * Vector3.forward;
+
+    Vector3 KameraIleri()
+    {
+        Camera kam = Camera.main;
+        Vector3 f = kam != null ? kam.transform.forward : transform.forward;
+        f.y = 0f;
+        return f.sqrMagnitude > 1e-4f ? f.normalized : transform.forward;
+    }
+
+    static AnimationCurve VarsayilanAlcalma()
+    {
+        // KARARLAR "Alçalma eğrisi"
+        var e = new AnimationCurve(
+            new Keyframe(0f, 3.0f), new Keyframe(6f, 2.0f), new Keyframe(9f, 1.4f),
+            new Keyframe(12f, 1.1f), new Keyframe(14f, 1.15f), new Keyframe(18f, 1.5f), new Keyframe(25f, 2.5f));
+        for (int i = 0; i < e.length; i++) e.SmoothTangents(i, 0f);
+        return e;
+    }
+}

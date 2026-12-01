@@ -1881,6 +1881,7 @@ GameObject:
   - component: {fileID: 393630931}
   - component: {fileID: 393630934}
   - component: {fileID: 393630933}
+  - component: {fileID: 393630935}
   m_Layer: 0
   m_Name: Kamera
   m_TagString: MainCamera
@@ -2005,7 +2006,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 393630930}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4e91741fead72c4889595df5bc22dc4, type: 3}
   m_Name: 
@@ -2017,6 +2018,46 @@ MonoBehaviour:
   yumusaklik: 6
   fareHassasiyeti: 0.12
   gamepadHassasiyeti: 120
+--- !u!114 &393630935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 393630930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef7835a8b62ca194f8d5e8b2b0b3a67f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeylekKamera
+  leylek: {fileID: 2125955764}
+  yerMesafe: 4.5
+  yerPivotYuksekligi: 0.9
+  yerEnAzPitch: -30
+  yerEnFazlaPitch: 65
+  yerBaslangicPitch: 15
+  havaMesafeYavas: 5
+  havaMesafeHizli: 7.5
+  havaPivotYuksekligi: 0.7
+  havaPitchOrani: 0.5
+  havaEkPitch: 10
+  yatisOrani: 0.5
+  enFazlaKameraYatisi: 45
+  takipSertligi: 14
+  gecisSuresi: 0.5
+  bakisEnFazlaYaw: 120
+  bakisEnFazlaPitch: 50
+  bakisDonusHizi: 4
+  bakisBeklemesi: 0.3
+  fovYavas: 60
+  fovHizli: 75
+  hizYavas: 9
+  hizHizli: 25
+  carpismaYaricapi: 0.25
+  carpismaKatmanlari:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  denizUstuEnAz: 0.4
 --- !u!1001 &437440735
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6115,6 +6156,250 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
   m_PrefabInstance: {fileID: 2121708656}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2125955761
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2125955767}
+  - component: {fileID: 2125955766}
+  - component: {fileID: 2125955765}
+  - component: {fileID: 2125955764}
+  - component: {fileID: 2125955763}
+  - component: {fileID: 2125955762}
+  m_Layer: 0
+  m_Name: Leylek
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2125955762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3de1c3b387da0ce47828e305968ff04d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeylekHud
+  leylek: {fileID: 2125955764}
+  stamina: {fileID: 2125955765}
+  yesil: {r: 0.45, g: 0.85, b: 0.35, a: 1}
+  sari: {r: 0.95, g: 0.8, b: 0.2, a: 1}
+  kirmizi: {r: 0.9, g: 0.25, b: 0.2, a: 1}
+  doluGizlemeSuresi: 1.5
+  bilgiGoster: 1
+--- !u!114 &2125955763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b51b6b21e9189c42ac10a2170228c34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeylekGorunus
+  beyaz: {r: 0.93, g: 0.92, b: 0.88, a: 1}
+  siyah: {r: 0.08, g: 0.08, b: 0.09, a: 1}
+  kirmizi: {r: 0.86, g: 0.25, b: 0.14, a: 1}
+  yedekMateryal: {fileID: 0}
+  donusEgilmesi: 20
+  frenDiklesmesi: 50
+  kanatVurusGenligi: 40
+  yumusaklik: 12
+--- !u!114 &2125955764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0def22871bdc18545b47451fb48c6d4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeylekHareket
+  merkezYuksekligi: 0.55
+  yaricap: 0.3
+  carpismaKatmanlari:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  suKatmani: 4
+  denizSeviyesi: 0
+  yurumeHizi: 2.5
+  kosmaHizi: 6
+  yerIvmesi: 20
+  donmeHizi: 540
+  yerCekimi: 20
+  ziplamaHizi: 5.5
+  havadaKontrol: 6
+  basamak: 0.5
+  enDikEgim: 50
+  checkpointBekleme: 1
+  kalkisSuresi: 1
+  durustanYukseklik: 6
+  durustanHiz: 9
+  kosarakYukseklik: 4
+  kosarakHiz: 12
+  kanatAcmaYuksekligi: 3
+  yercekimi: 9.81
+  pitchHizi: 70
+  enFazlaPitch: 70
+  cubukDonusHizi: 45
+  yatisDonusCarpani: 2
+  rollHizi: 180
+  enFazlaYatis: 45
+  yatisDuzelmeEsigi: 5
+  yatisDuzelmeBekleme: 1
+  yatisDuzelmeHizi: 30
+  itmeIvmesi: 4
+  itmeTavani: 18
+  frenIvmesi: 5
+  hizTavani: 25
+  stallHizi: 4
+  stallPitch: -35
+  stallDususHizi: 60
+  alcalmaEgrisi:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 3
+      inSlope: -0.16666667
+      outSlope: -0.16666667
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 6
+      value: 2
+      inSlope: -0.18333334
+      outSlope: -0.18333334
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 9
+      value: 1.4
+      inSlope: -0.14999999
+      outSlope: -0.14999999
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 12
+      value: 1.1
+      inSlope: -0.037500005
+      outSlope: -0.037500005
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 14
+      value: 1.15
+      inSlope: 0.05624999
+      outSlope: 0.05624999
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 18
+      value: 1.5
+      inSlope: 0.11517858
+      outSlope: 0.11517858
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 25
+      value: 2.5
+      inSlope: 0.14285715
+      outSlope: 0.14285715
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  kanatVurusSuresi: 0.9
+  kanatVurusYuksekligi: 4
+  irtifaSiniriBaslangic: 120
+  irtifaSiniriSon: 150
+  yerEtkisiMesafesi: 2
+  yerEtkisiOrani: 0.4
+  frenKonmaMesafesi: 3
+  frenKonmaAlcalmasi: 1.2
+  guvenliKonmaHizi: 10
+  dikCarpmaAcisi: 35
+  suSiyirmaAcisi: 20
+  suSiyirmaHizi: 10
+  kapaklanmaSuresi: 1
+  karartmaSuresi: 0.35
+--- !u!114 &2125955765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b31d41aa43160341b1c4129b0f83a26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeylekStamina
+  havuz: 100
+  vurusMaliyeti: 10
+  itmeMaliyeti: 20
+  suzulmeDolumu: 1
+  konmaDolumSuresi: 2
+--- !u!114 &2125955766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb0fea7936161d4d82273e38b8b460d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeylekGiris
+  kameraYTers: 0
+  pitchTers: 0
+  fareHassasiyeti: 0.08
+  gamepadKameraHizi: 160
+  etkin: 1
+--- !u!4 &2125955767
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -2800, y: 12.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2145391808
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6188,3 +6473,4 @@ SceneRoots:
   - {fileID: 1615661008}
   - {fileID: 15928007}
   - {fileID: 1979955818}
+  - {fileID: 2125955767}
