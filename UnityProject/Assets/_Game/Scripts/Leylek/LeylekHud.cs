@@ -36,6 +36,32 @@ public class LeylekHud : MonoBehaviour
         var kb = Keyboard.current;
         if (kb != null && kb.f2Key.wasPressedThisFrame) bilgiGoster = !bilgiGoster;
         if (stamina != null) doluSure = stamina.Oran >= 1f ? doluSure + Time.deltaTime : 0f;
+        KareOlc();
+    }
+
+    // Kare süresi ölçümü (takılma arama): her saniye ortalama ve en kötü kare
+    float kareToplam, kareEnKotu, kareSayac;
+    int kareAdet;
+    float sonOrtalamaMs, sonEnKotuMs;
+    int sonTakilma;
+    int takilmaAdet;
+
+    void KareOlc()
+    {
+        float dt = Time.unscaledDeltaTime;
+        kareToplam += dt;
+        kareAdet++;
+        kareEnKotu = Mathf.Max(kareEnKotu, dt);
+        if (kareAdet > 5 && dt > 2.5f * (kareToplam / kareAdet)) takilmaAdet++;
+        kareSayac += dt;
+        if (kareSayac >= 1f)
+        {
+            sonOrtalamaMs = kareToplam / kareAdet * 1000f;
+            sonEnKotuMs = kareEnKotu * 1000f;
+            sonTakilma = takilmaAdet;
+            kareToplam = kareEnKotu = kareSayac = 0f;
+            kareAdet = takilmaAdet = 0;
+        }
     }
 
     void OnGUI()
@@ -65,6 +91,7 @@ public class LeylekHud : MonoBehaviour
                 $"Yükseklik {leylek.transform.position.y:0} m   Yer üstü {leylek.YerUstu:0.0} m\n" +
                 $"Burun {leylek.Pitch:0}°   Yatış {leylek.Yatis:0}°\n" +
                 $"Stamina {(stamina != null ? stamina.Deger : 0f):0}\n" +
+                $"Kare ort {sonOrtalamaMs:0.0} ms   en kötü {sonEnKotuMs:0.0} ms   takılma {sonTakilma}\n" +
                 "F1 serbest kamera · F2 bilgi · Esc imleç";
             Rect r = new Rect(16f * olcek, 16f * olcek, 520f * olcek, 200f * olcek);
             GUI.color = new Color(0f, 0f, 0f, 0.6f);

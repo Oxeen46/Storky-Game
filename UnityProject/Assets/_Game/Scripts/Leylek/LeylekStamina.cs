@@ -8,9 +8,9 @@ public class LeylekStamina : MonoBehaviour
     public float havuz = 100f;
     public float vurusMaliyeti = 10f;
     [Tooltip("İleri itmenin saniye başına maliyeti.")]
-    public float itmeMaliyeti = 20f;
+    public float itmeMaliyeti = 12f;
     [Tooltip("Süzülürken saniye başına dolum.")]
-    public float suzulmeDolumu = 1f;
+    public float suzulmeDolumu = 2f;
     [Tooltip("Konunca boştan doluya geçen süre (sn).")]
     public float konmaDolumSuresi = 2f;
 

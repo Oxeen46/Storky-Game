@@ -6235,13 +6235,13 @@ MonoBehaviour:
     m_Bits: 4294967291
   suKatmani: 4
   denizSeviyesi: 0
-  yurumeHizi: 2.5
-  kosmaHizi: 6
+  yurumeHizi: 3.5
+  kosmaHizi: 9
   yerIvmesi: 20
   donmeHizi: 540
   yerCekimi: 20
-  ziplamaHizi: 5.5
-  havadaKontrol: 6
+  ziplamaHizi: 7
+  havadaKontrol: 15
   basamak: 0.5
   enDikEgim: 50
   checkpointBekleme: 1
@@ -6254,82 +6254,84 @@ MonoBehaviour:
   yercekimi: 9.81
   pitchHizi: 70
   enFazlaPitch: 70
+  pitchDuzelmeHizi: 35
   cubukDonusHizi: 45
-  yatisDonusCarpani: 2
+  yatisDonusEki: 90
+  tersCubukAzalmasi: 0.6
   rollHizi: 180
   enFazlaYatis: 45
   yatisDuzelmeEsigi: 5
   yatisDuzelmeBekleme: 1
   yatisDuzelmeHizi: 30
-  itmeIvmesi: 4
+  itmeIvmesi: 7
   itmeTavani: 18
   frenIvmesi: 5
   hizTavani: 25
-  stallHizi: 4
-  stallPitch: -35
-  stallDususHizi: 60
+  stallHizi: 3
+  stallPitch: -20
+  stallDususHizi: 30
   alcalmaEgrisi:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 3
-      inSlope: -0.16666667
-      outSlope: -0.16666667
+      value: 1.8
+      inSlope: -0.09999999
+      outSlope: -0.09999999
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 6
-      value: 2
-      inSlope: -0.18333334
-      outSlope: -0.18333334
+      value: 1.2
+      inSlope: -0.11000001
+      outSlope: -0.11000001
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 9
-      value: 1.4
-      inSlope: -0.14999999
-      outSlope: -0.14999999
+      value: 0.84
+      inSlope: -0.09
+      outSlope: -0.09
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 12
-      value: 1.1
-      inSlope: -0.037500005
-      outSlope: -0.037500005
+      value: 0.66
+      inSlope: -0.022499999
+      outSlope: -0.022499999
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 14
-      value: 1.15
-      inSlope: 0.05624999
-      outSlope: 0.05624999
+      value: 0.69
+      inSlope: 0.03374999
+      outSlope: 0.03374999
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 18
-      value: 1.5
-      inSlope: 0.11517858
-      outSlope: 0.11517858
+      value: 0.9
+      inSlope: 0.069107145
+      outSlope: 0.069107145
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 25
-      value: 2.5
-      inSlope: 0.14285715
-      outSlope: 0.14285715
+      value: 1.5
+      inSlope: 0.08571429
+      outSlope: 0.08571429
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -6339,6 +6341,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   kanatVurusSuresi: 0.9
   kanatVurusYuksekligi: 4
+  kanatVurusHizi: 0.8
   irtifaSiniriBaslangic: 120
   irtifaSiniriSon: 150
   yerEtkisiMesafesi: 2
@@ -6365,8 +6368,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeylekStamina
   havuz: 100
   vurusMaliyeti: 10
-  itmeMaliyeti: 20
-  suzulmeDolumu: 1
+  itmeMaliyeti: 12
+  suzulmeDolumu: 2
   konmaDolumSuresi: 2
 --- !u!114 &2125955766
 MonoBehaviour:
