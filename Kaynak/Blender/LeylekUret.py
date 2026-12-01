@@ -258,7 +258,7 @@ def gaga(y, O):
 def gozler(y, O):
     hc = Vector(O["basMerkez"])
     ya, da = math.radians(O["gozYatay"]), math.radians(O["gozDikey"])
-    for s, ad in ((1, "L"), (-1, "R")):
+    for s, ad in ((1, "R"), (-1, "L")):
         d = Vector((s * math.sin(ya) * math.cos(da), math.cos(ya) * math.cos(da), math.sin(da))).normalized()
         gc = hc + d * O["gozUzaklik"]
         r = O["gozYaricap"]
@@ -283,7 +283,7 @@ def gozler(y, O):
 
 
 def bacaklar(y, O):
-    for s, ad in ((1, "L"), (-1, "R")):
+    for s, ad in ((1, "R"), (-1, "L")):
         pts = [Vector((s * x, yy, z)) for (x, yy, z, r) in O["bacak"]]
         rs = [r for (x, yy, z, r) in O["bacak"]]
         halkalar = tup_halkalari(pts, rs, 8)
@@ -308,7 +308,7 @@ def bacaklar(y, O):
 
 def kanatlar(y, O):
     st = O["kanat"]
-    for s, ad in ((1, "L"), (-1, "R")):
+    for s, ad in ((1, "R"), (-1, "L")):
         def z0(x):
             return O["kanatZ"] + O["kanatDihedral"] * (x - st[0][0])
 
@@ -333,15 +333,24 @@ def kanatlar(y, O):
                Vector((s * (ic[0] - 0.02), (ic[1] + ic[2]) / 2, z0(ic[0]))),
                Vector((s * (dis[0] + 0.02), (dis[1] + dis[2]) / 2, z0(dis[0]))))
         ust = Vector((0, 0, 1))
-        # İkincil tüyler (iç kanadın arka kenarı, siyah)
-        n = O["ikincilSayi"]
+        # İkincil tüyler: iç kanadın arka kenarında tek siyah şerit; arka kenarı zikzak (tüy uçları).
+        # Kanatla birlikte katlanır; ayrı kemik gerekmez.
+        n = O["ikincilSayi"] * 2 + 1
+        halk = []
         for i in range(n):
             x = O["ikincilBas"] + (O["ikincilSon"] - O["ikincilBas"]) * i / (n - 1)
-            a = math.radians(3.0 * i) * s
-            yon = Vector((math.sin(a), -math.cos(a), -0.05))
-            kok = Vector((s * x, te(x) + 0.04, z0(x) - 0.002 - 0.0015 * i))
-            h, kb, ku = tuy_halkalari(kok, yon, ust, O["ikincilBoy"], O["ikincilEn"], O["ikincilEn"] * 0.82, 0.008)
-            y.loft(h, "ikincil" + ad, "siyah", kb, ku)
+            on = te(x) + 0.03
+            boy = O["ikincilBoy"] * (1.0 if i % 2 else 0.78)
+            zc = z0(x) - 0.003
+            h = [Vector((s * x, on, zc + 0.004)), Vector((s * x, on - boy, zc + 0.002)),
+                 Vector((s * x, on - boy, zc - 0.002)), Vector((s * x, on, zc - 0.004))]
+            if s < 0:
+                h.reverse()
+            halk.append(h)
+        x0, x1 = O["ikincilBas"], O["ikincilSon"]
+        y.loft(halk, "ikincil" + ad, "siyah",
+               Vector((s * (x0 - 0.01), te(x0) - 0.04, z0(x0) - 0.003)),
+               Vector((s * (x1 + 0.01), te(x1) - 0.04, z0(x1) - 0.003)))
         # Birincil tüyler (el, siyah parmaklar)
         boylar = O["birincilBoy"]
         n = len(boylar)
@@ -354,7 +363,7 @@ def kanatlar(y, O):
             yon = Vector((s * math.cos(a), math.sin(a), 0.0))
             kok = Vector((s * x, yy, z0(x) + 0.002 * i))
             h, kb, ku = tuy_halkalari(kok, yon, ust, boylar[i], O["birincilEn"], O["birincilEn"] * 0.7, 0.009)
-            y.loft(h, "birincil" + ad, "siyah", kb, ku)
+            y.loft(h, "birincil" + str(i) + ad, "siyah", kb, ku)
 
 
 def kuyruk(y, O):
@@ -366,7 +375,7 @@ def kuyruk(y, O):
         yon = Vector((math.sin(a), -math.cos(a), -0.25))
         kok = Vector((0.0, ky, kz + 0.002 * abs(k)))
         h, kb, ku = tuy_halkalari(kok, yon, Vector((0, 0, 1)), O["kuyrukBoy"], O["kuyrukEn"], O["kuyrukEn"] * 0.85, 0.012)
-        ad = "kuyruk" if k == 0 else ("kuyrukL" if k > 0 else "kuyrukR")
+        ad = "kuyruk" if k == 0 else ("kuyrukR" if k > 0 else "kuyrukL")
         y.loft(h, ad, "tuy", kb, ku)
 
 # ---------------------------------------------------------------- Palet dokusu ve materyal
@@ -402,8 +411,208 @@ def karakter_materyali(img):
     bsdf.inputs['Roughness'].default_value = 0.8
     return m
 
+# ---------------------------------------------------------------- İskelet
+# Bütün leylekler aynı kemik adlarını ve hiyerarşiyi kullanır; konumlar ölçülerden türetilir.
+# Karakter +Y'ye bakar; sağı +X'tir (_R), solu −X (_L).
+ISKELET_ADI = "Iskelet"
+
+# Kanat katlı poz (yerde): sağ kanat için XYZ Euler derece; sol kanatta Y ve Z işaret değiştirir.
+# Oturum 17'de hedef yöne arama ile bulundu; animasyonlarda başlangıç pozu olarak kullanılır.
+KATLI_KANAT = {
+    "UstKol": (0, -90, -80),
+    "OnKol": (0, 0, 170),
+    "El": (0, 0, -150),
+    "UcTuylerIc": (0, 0, 60),
+    "UcTuylerDis": (0, 0, -20),
+}
+
+
+def katli_kanat_pozu(ia):
+    for ad, (x, yy, z) in KATLI_KANAT.items():
+        for s, k in (("R", 1), ("L", -1)):
+            pb = ia.pose.bones[ad + "_" + s]
+            pb.rotation_mode = 'XYZ'
+            pb.rotation_euler = (math.radians(x), math.radians(yy * k), math.radians(z * k))
+
+
+def kanat_z(O, x):
+    st = O["kanat"]
+    return O["kanatZ"] + O["kanatDihedral"] * (x - st[0][0])
+
+
+def kanat_arka(O, x):
+    st = O["kanat"]
+    for i in range(len(st) - 1):
+        if st[i][0] <= x <= st[i + 1][0]:
+            t = (x - st[i][0]) / (st[i + 1][0] - st[i][0])
+            return st[i][2] + (st[i + 1][2] - st[i][2]) * t
+    return st[-1][2]
+
+
+def goz_konumu(O, s):
+    hc = Vector(O["basMerkez"])
+    ya, da = math.radians(O["gozYatay"]), math.radians(O["gozDikey"])
+    d = Vector((s * math.sin(ya) * math.cos(da), math.cos(ya) * math.cos(da), math.sin(da))).normalized()
+    return hc + d * O["gozUzaklik"], d
+
+
+def kemik_listesi(O):
+    """(ad, baş, kuyruk, ebeveyn, deform) listesi."""
+    def V(y, z, x=0.0):
+        return Vector((x, y, z))
+    g, ks = O["govde"], O["govdeKutupSon"]
+    K = [("Kok", V(0, 0), V(0.12, 0), None, False)]
+    # Gövde, boyun, baş
+    zincir = ["Kalca", "Omurga1", "Omurga2", "Boyun1", "Boyun2", "Boyun3"]
+    for i, ad in enumerate(zincir):
+        K.append((ad, V(g[i + 2][0], g[i + 2][1]), V(g[i + 3][0], g[i + 3][1]), "Kok" if i == 0 else zincir[i - 1], True))
+    K.append(("Bas", V(g[8][0], g[8][1]), V(ks[0], ks[1]), "Boyun3", True))
+    # Gaga
+    g0, uu, au = O["gaga"][0], O["gagaUstUc"], O["gagaAltUc"]
+    K.append(("GagaUst", V(O["gagaKok"], g0[4] + 0.004), V(uu[0], uu[1]), "Bas", True))
+    K.append(("GagaAlt", V(O["gagaKok"], g0[4] - 0.004), V(au[0], au[1]), "Bas", True))
+    # Göz kapakları
+    for s, ad in ((1, "R"), (-1, "L")):
+        gc, d = goz_konumu(O, s)
+        K.append(("GozKapagi_" + ad, gc, gc + d * 0.03, "Bas", True))
+    # Kuyruk
+    ky, kz = O["kuyrukKok"]
+    K.append(("Kuyruk", V(ky + 0.03, kz + 0.005), V(ky - 0.07, kz - 0.015), "Kalca", True))
+    a = math.radians(O["kuyrukAci"] * 1.5)
+    for s, ad in ((1, "R"), (-1, "L")):
+        yon = Vector((s * math.sin(a), -math.cos(a), -0.25)).normalized()
+        K.append(("Kuyruk_" + ad, V(ky, kz), V(ky, kz) + yon * O["kuyrukBoy"] * 0.8, "Kuyruk", True))
+    # Bacaklar
+    for s, ad in ((1, "R"), (-1, "L")):
+        p = [Vector((s * x, yy, z)) for (x, yy, z, r) in O["bacak"]]
+        x = p[-1].x
+        K.append(("Uyluk_" + ad, p[0], p[2], "Kalca", True))
+        K.append(("Incik_" + ad, p[2], p[5], "Uyluk_" + ad, True))
+        K.append(("Tarsus_" + ad, p[5], Vector((x, 0.0, 0.022)), "Incik_" + ad, True))
+        K.append(("Parmak_" + ad, Vector((x, 0.0, 0.012)), Vector((x, O["parmakBoy"], 0.006)), "Tarsus_" + ad, True))
+    # Kanatlar
+    st = O["kanat"]
+    for s, ad in ((1, "R"), (-1, "L")):
+        def J(i):
+            return Vector((s * st[i][0], st[i][1] - 0.03, kanat_z(O, st[i][0])))
+        K.append(("Omuz_" + ad, Vector((s * 0.02, st[1][1] - 0.03, kanat_z(O, st[0][0]) - 0.01)), J(1), "Omurga2", True))
+        K.append(("UstKol_" + ad, J(1), J(3), "Omuz_" + ad, True))
+        K.append(("OnKol_" + ad, J(3), J(5), "UstKol_" + ad, True))
+        K.append(("El_" + ad, J(5), J(7), "OnKol_" + ad, True))
+        # Uç tüyler iki kemik: iç ve dış; aradaki tüyler ikisi arasında paylaşılır (yelpaze açılır, kapanır)
+        k0, k1 = O["birincilKokBas"], O["birincilKokSon"]
+        for kad, kok, aci, boy in (("UcTuylerIc_", k0, O["birincilAciBas"], O["birincilBoy"][0]),
+                                   ("UcTuylerDis_", k1, O["birincilAciSon"], O["birincilBoy"][-1])):
+            a = math.radians(aci)
+            bas = Vector((s * kok[0], kok[1], kanat_z(O, kok[0])))
+            K.append((kad + ad, bas, bas + Vector((s * math.cos(a), math.sin(a), 0)) * boy * 0.8, "El_" + ad, True))
+    # Bağlantı noktaları (şapka ve altın tüy; kundak)
+    K.append(("Soket_Bas", V(ks[0], ks[1] - 0.005), V(ks[0], ks[1] + 0.05), "Bas", False))
+    gy = (O["gagaKok"] + uu[0]) / 2 + 0.03
+    K.append(("Soket_Gaga", V(gy, g0[4] - 0.01), V(gy, g0[4] - 0.06), "GagaUst", False))
+    return K
+
+
+def iskelet_kur(ob, O):
+    eski = bpy.data.objects.get(ISKELET_ADI)
+    if eski:
+        ad = eski.data
+        bpy.data.objects.remove(eski, do_unlink=True)
+        bpy.data.armatures.remove(ad)
+    arm = bpy.data.armatures.new(ISKELET_ADI)
+    ia = bpy.data.objects.new(ISKELET_ADI, arm)
+    bpy.context.scene.collection.objects.link(ia)
+    arm.display_type = 'STICK'
+    ia.show_in_front = True
+    onceki = bpy.context.view_layer.objects.active
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    bpy.context.view_layer.objects.active = ia
+    bpy.ops.object.mode_set(mode='EDIT')
+    for (ad, bas, kuy, ebe, deform) in kemik_listesi(O):
+        eb = arm.edit_bones.new(ad)
+        eb.head, eb.tail = bas, kuy
+        eb.use_deform = deform
+        yon = (kuy - bas).normalized()
+        eb.align_roll(Vector((0, 1, 0)) if abs(yon.z) > 0.7 else Vector((0, 0, 1)))
+        if ebe:
+            eb.parent = arm.edit_bones[ebe]
+            eb.use_connect = (eb.parent.tail - bas).length < 1e-4
+    bpy.ops.object.mode_set(mode='OBJECT')
+    ob.parent = ia
+    ob.modifiers.clear()
+    m = ob.modifiers.new("Iskelet", 'ARMATURE')
+    m.object = ia
+    agirlik_ver(ob, ia, O)
+    if onceki:
+        bpy.context.view_layer.objects.active = onceki
+    return ia
+
+
+def agirlik_ver(ob, ia, O):
+    """Ağırlıklar parçaya göre: tüpler kemik segmentlerine uzaklıkla yumuşak, sert parçalar tek kemiğe."""
+    from mathutils.geometry import intersect_point_line
+    me = ob.data
+    adlar = list(me["parcaAdlari"])
+    pa = me.attributes["parca"].data
+    parca = [None] * len(me.vertices)
+    for p in me.polygons:
+        for vi in p.vertices:
+            parca[vi] = adlar[pa[p.index].value]
+    kem = {b.name: (b.head_local.copy(), b.tail_local.copy()) for b in ia.data.bones}
+    ob.vertex_groups.clear()
+    gruplar = {b.name: ob.vertex_groups.new(name=b.name) for b in ia.data.bones if b.use_deform}
+
+    def uzaklik(p, ad):
+        a, b = kem[ad]
+        c, t = intersect_point_line(p, a, b)
+        t = min(max(t, 0.0), 1.0)
+        return (p - a.lerp(b, t)).length
+
+    def yumusak(p, adlar_, en_cok=3):
+        w = sorted(((1.0 / (uzaklik(p, a) + 0.005) ** 4, a) for a in adlar_), reverse=True)[:en_cok]
+        top = sum(x for x, _ in w)
+        return [(a, x / top) for x, a in w if x / top > 0.02]
+
+    omurga = ["Kalca", "Omurga1", "Omurga2", "Boyun1", "Boyun2", "Boyun3", "Bas"]
+    for v in me.vertices:
+        p, pr = v.co, parca[v.index]
+        if pr is None:
+            continue
+        yan = pr[-1] if pr[-1] in "RL" and pr not in ("kuyruk",) else ""
+        if pr == "govde":
+            ws = yumusak(p, omurga)
+        elif pr in ("gagaUst", "gagaAlt"):
+            ws = [("GagaUst" if pr == "gagaUst" else "GagaAlt", 1.0)]
+        elif pr.startswith("gozKapak"):
+            ws = [("GozKapagi_" + yan, 1.0)]
+        elif pr.startswith("goz"):
+            ws = [("Bas", 1.0)]
+        elif pr.startswith("bacak"):
+            ws = yumusak(p, ["Uyluk_" + yan, "Incik_" + yan, "Tarsus_" + yan], 2)
+        elif pr.startswith("ayak"):
+            yatay = Vector((p.x - kem["Tarsus_" + yan][1].x, p.y, 0)).length
+            ws = [("Parmak_" + yan, 1.0)] if yatay > 0.016 else [("Tarsus_" + yan, 1.0)]
+        elif pr.startswith("kanat"):
+            ws = yumusak(p, ["Omuz_" + yan, "UstKol_" + yan, "OnKol_" + yan, "El_" + yan])
+        elif pr.startswith("ikincil"):
+            # şerit, aynı x'teki kanat arka kenarını izler
+            q = Vector((p.x, kanat_arka(O, abs(p.x)), kanat_z(O, abs(p.x))))
+            ws = yumusak(q, ["Omuz_" + yan, "UstKol_" + yan, "OnKol_" + yan, "El_" + yan])
+        elif pr.startswith("birincil"):
+            t = int(pr[len("birincil"):-1]) / (len(O["birincilBoy"]) - 1)
+            ws = [(a, x) for a, x in (("UcTuylerIc_" + yan, 1 - t), ("UcTuylerDis_" + yan, t)) if x > 0.001]
+        elif pr == "kuyruk":
+            ws = [("Kuyruk", 1.0)]
+        elif pr.startswith("kuyruk"):
+            ws = [("Kuyruk_" + pr[-1], 1.0)]
+        else:
+            ws = [("Kalca", 1.0)]
+        for a, x in ws:
+            gruplar[a].add([v.index], x, 'REPLACE')
+
 # ---------------------------------------------------------------- Üret
-def uret(ad="Storky", O=None, paletYolu=None):
+def uret(ad="Storky", O=None, paletYolu=None, iskelet=True):
     O = O or OLCU
     y = Yapici()
     govde(y, O)
@@ -438,6 +647,9 @@ def uret(ad="Storky", O=None, paletYolu=None):
     img = palet_dokusu(paletYolu)
     me.materials.clear()
     me.materials.append(karakter_materyali(img))
+    if iskelet:
+        ia = iskelet_kur(ob, O)
+        print("kemik", len(ia.data.bones), "deform", sum(1 for b in ia.data.bones if b.use_deform))
     ucgen = sum(len(p.vertices) - 2 for p in me.polygons)
     print(ad, "üçgen", ucgen, "vertex", len(me.vertices), "parça", len(y.parcaAdlari))
     return ob
