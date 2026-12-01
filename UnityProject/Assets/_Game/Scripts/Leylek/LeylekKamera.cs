@@ -166,14 +166,15 @@ public class LeylekKamera : MonoBehaviour
         havaRot = Quaternion.Slerp(havaRot, hedefHava, 1f - Mathf.Exp(-takipSertligi * dt));
 
         // Yerde pozu
-        if (!havada && havaAgirlik < 1f)
+        if (!havada)
         {
             yorungeYaw += delta.x;
             yorungePitch = Mathf.Clamp(yorungePitch - delta.y, yerEnAzPitch, yerEnFazlaPitch);
         }
-        else
+        else if (havaAgirlik >= 1f)
         {
-            // havadayken yörünge kamerayı izler; inişte kesintisiz geçilir
+            // tam havadayken yörünge kamerayı izler; inişte kesintisiz geçilir.
+            // Kalkış geçişi sürerken yörünge açısı donmuş kalır, yoksa geçiş tek karede atlar (kamera kesmesi).
             Vector3 e = havaRot.eulerAngles;
             yorungeYaw = e.y;
             yorungePitch = Mathf.Clamp(Mathf.DeltaAngle(0f, e.x), yerEnAzPitch, yerEnFazlaPitch);
