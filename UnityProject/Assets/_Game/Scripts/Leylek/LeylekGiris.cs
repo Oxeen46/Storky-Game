@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Leyleğin oyuncu girişi. Gamepad ve klavye/fare birlikte okunur (KARARLAR "Kontroller ve kamera").
-// Gamepad: sol çubuk hareket, sağ çubuk kamera, A zıplama/kanat, R2 koşma/itme, L2 fren, L1/R1 Air Roll, X etkileşim.
-// Klavye/fare: WASD, Q/E Air Roll, sol tık zıplama/kanat, Sol Shift koşma/itme, sağ tık fren, F etkileşim, fare kamera.
+// Gamepad: sol çubuk hareket, sağ çubuk kamera, A zıplama/kanat, R2 koşma/itme, L2 fren, L1/R1 Air Roll, X etkileşim, R3 kamerayı arkaya al.
+// Klavye/fare: WASD, Q/E Air Roll, sol tık zıplama/kanat, Sol Shift koşma/itme, sağ tık fren, F etkileşim, fare kamera, orta tık kamerayı arkaya al.
 [DefaultExecutionOrder(-50)]
 public class LeylekGiris : MonoBehaviour
 {
@@ -28,7 +28,7 @@ public class LeylekGiris : MonoBehaviour
     public bool RollSol { get; private set; }
     public bool RollSag { get; private set; }
 
-    bool ziplamaBekliyor, etkilesimBekliyor;
+    bool ziplamaBekliyor, etkilesimBekliyor, kameraArkayaBekliyor;
 
     // Okuma
     void Update()
@@ -57,6 +57,7 @@ public class LeylekGiris : MonoBehaviour
                 if (Cursor.lockState == CursorLockMode.Locked) kamera += fare.delta.ReadValue() * fareHassasiyeti;
                 if (fare.leftButton.wasPressedThisFrame) ziplamaBekliyor = true;
                 fren |= fare.rightButton.isPressed;
+                if (fare.middleButton.wasPressedThisFrame) kameraArkayaBekliyor = true;
             }
 
             var pad = Gamepad.current;
@@ -66,6 +67,7 @@ public class LeylekGiris : MonoBehaviour
                 kamera += pad.rightStick.ReadValue() * gamepadKameraHizi * Time.unscaledDeltaTime;
                 if (pad.buttonSouth.wasPressedThisFrame) ziplamaBekliyor = true;
                 if (pad.buttonWest.wasPressedThisFrame) etkilesimBekliyor = true;
+                if (pad.rightStickButton.wasPressedThisFrame) kameraArkayaBekliyor = true;
                 itme |= pad.rightTrigger.isPressed;
                 fren |= pad.leftTrigger.isPressed;
                 rollSol |= pad.leftShoulder.isPressed;
@@ -90,6 +92,14 @@ public class LeylekGiris : MonoBehaviour
     {
         bool b = ziplamaBekliyor;
         ziplamaBekliyor = false;
+        return b;
+    }
+
+    // R3 (klavyede farenin orta tuşu): havada kamerayı leyleğin arkasına alır
+    public bool KameraArkayaTuket()
+    {
+        bool b = kameraArkayaBekliyor;
+        kameraArkayaBekliyor = false;
         return b;
     }
 

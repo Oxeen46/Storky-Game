@@ -36,6 +36,16 @@ public class LeylekModel : MonoBehaviour
     [Tooltip("Yüksek hız pozu bu hızlar arasında devreye girer (m/s).")]
     public Vector2 hizliPozAraligi = new Vector2(18f, 28f);
 
+    // Adım eşlemesi: ayak yere basarken kaymasın diye adım hızı gerçek hıza bölünür.
+    // Doğal hız = klibin 1x oynarken ayağın geri kayma hızı (LeylekAnimasyon.py ADIM, dogal_hiz).
+    [Header("Adımlar")]
+    [Tooltip("Yürüme klibinin doğal hızı (m/s, 1x oynatmada).")]
+    public float yurumeDogalHiz = 1.28f;
+    [Tooltip("Koşma klibinin doğal hızı (m/s, 1x oynatmada).")]
+    public float kosmaDogalHiz = 4.38f;
+    [Tooltip("Animator'daki Yer karışımının yürüme ve koşma eşikleri (m/s; LeylekAnimatorKurucu ile aynı).")]
+    public Vector2 yerEsikleri = new Vector2(4.5f, 13.5f);
+
     // Göz kırpma
     [Header("Göz kırpma")]
     public Vector2 kirpmaAraligi = new Vector2(2f, 6f);
@@ -174,10 +184,21 @@ public class LeylekModel : MonoBehaviour
         // Parametreler
         float hiz = hareket.Hiz;
         anim.SetFloat(pYerHiz, hiz);
-        anim.SetFloat(pAdimHizi, Mathf.Lerp(0.8f, 1.5f, Mathf.InverseLerp(0f, 13.5f, hiz)));
+        anim.SetFloat(pAdimHizi, AdimHizi(hiz));
         anim.SetFloat(pBurun, Mathf.Clamp(hareket.Pitch / burunPozAcisi, -1f, 1f), 0.1f, Time.deltaTime);
         anim.SetFloat(pHizli, Mathf.InverseLerp(hizliPozAraligi.x, hizliPozAraligi.y, hiz), 0.15f, Time.deltaTime);
         anim.SetFloat(pFrenHiz, hiz);
+    }
+
+    // Karışımdaki ayak hızı gerçek hıza eşit olsun: Bekleme–Yürüme arasında ayak hızı ağırlıkla orantılı,
+    // Yürüme–Koşma arasında iki doğal hızın karışımı.
+    float AdimHizi(float hiz)
+    {
+        if (hiz < 0.2f) return 1f;
+        float ayak = hiz < yerEsikleri.x
+            ? hiz / yerEsikleri.x * yurumeDogalHiz
+            : Mathf.Lerp(yurumeDogalHiz, kosmaDogalHiz, Mathf.InverseLerp(yerEsikleri.x, yerEsikleri.y, hiz));
+        return hiz / Mathf.Max(0.01f, ayak);
     }
 
     string GecisKlibi(LeylekHareket.Durum eski, LeylekHareket.Durum yeni)

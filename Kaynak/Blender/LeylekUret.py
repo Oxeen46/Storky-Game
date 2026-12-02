@@ -90,20 +90,20 @@ OLCU = dict(
     parmakBoy=0.075, parmakArkaBoy=0.030, parmakAci=28.0, parmakYaricap=0.0085,
     # Kanat: istasyonlar (x, ön kenar y, arka kenar y, kalınlık)
     kanat=[
-        (0.04, 0.110, -0.020, 0.050),
-        (0.11, 0.105, -0.080, 0.045),
-        (0.20, 0.100, -0.100, 0.040),
-        (0.33, 0.095, -0.095, 0.035),
-        (0.46, 0.085, -0.085, 0.030),
-        (0.58, 0.070, -0.070, 0.028),
-        (0.66, 0.050, -0.050, 0.022),
-        (0.74, 0.030, -0.025, 0.016),
+        (0.04, 0.110, -0.020, 0.070),
+        (0.11, 0.105, -0.080, 0.064),
+        (0.20, 0.100, -0.100, 0.058),
+        (0.33, 0.095, -0.095, 0.052),
+        (0.46, 0.085, -0.085, 0.046),
+        (0.58, 0.070, -0.070, 0.042),
+        (0.66, 0.050, -0.050, 0.034),
+        (0.74, 0.030, -0.025, 0.026),
     ],
     kanatZ=0.640, kanatDihedral=0.03,
-    ikincilSayi=7, ikincilBas=0.12, ikincilSon=0.60, ikincilBoy=0.20, ikincilEn=0.090,
+    ikincilSayi=7, ikincilBas=0.12, ikincilSon=0.60, ikincilBoy=0.20, ikincilEn=0.090, ikincilKalin=0.011,
     birincilBoy=[0.24, 0.27, 0.30, 0.32, 0.33, 0.32, 0.29],
     birincilKokBas=(0.60, -0.05), birincilKokSon=(0.73, 0.0),
-    birincilAciBas=-70.0, birincilAciSon=5.0, birincilEn=0.060,
+    birincilAciBas=-70.0, birincilAciSon=5.0, birincilEn=0.060, birincilKalin=0.020,
     # Kuyruk
     kuyrukKok=(-0.190, 0.480), kuyrukSayi=5, kuyrukAci=14.0, kuyrukBoy=0.12, kuyrukEn=0.050,
 )
@@ -322,8 +322,8 @@ def kanatlar(y, O):
         for (x, le, tr, t) in st:
             c = le - tr
             zc = z0(x)
-            prof = [(le, 0.0), (le - 0.15 * c, 0.5 * t), (le - 0.45 * c, 0.45 * t), (le - 0.8 * c, 0.15 * t),
-                    (tr, -0.05 * t), (le - 0.8 * c, -0.10 * t), (le - 0.45 * c, -0.25 * t), (le - 0.15 * c, -0.40 * t)]
+            prof = [(le, 0.0), (le - 0.15 * c, 0.5 * t), (le - 0.45 * c, 0.45 * t), (le - 0.8 * c, 0.25 * t),
+                    (tr, -0.02 * t), (le - 0.8 * c, -0.18 * t), (le - 0.45 * c, -0.25 * t), (le - 0.15 * c, -0.40 * t)]
             h = [Vector((s * x, py, zc + max(abs(pz), 0.003) * (1 if pz >= 0 else -1))) for (py, pz) in prof]
             if s < 0:
                 h.reverse()
@@ -342,8 +342,8 @@ def kanatlar(y, O):
             on = te(x) + 0.03
             boy = O["ikincilBoy"] * (1.0 if i % 2 else 0.78)
             zc = z0(x) - 0.003
-            h = [Vector((s * x, on, zc + 0.004)), Vector((s * x, on - boy, zc + 0.002)),
-                 Vector((s * x, on - boy, zc - 0.002)), Vector((s * x, on, zc - 0.004))]
+            h = [Vector((s * x, on, zc + O["ikincilKalin"])), Vector((s * x, on - boy, zc + O["ikincilKalin"] * 0.5)),
+                 Vector((s * x, on - boy, zc - O["ikincilKalin"] * 0.5)), Vector((s * x, on, zc - O["ikincilKalin"]))]
             if s < 0:
                 h.reverse()
             halk.append(h)
@@ -362,7 +362,7 @@ def kanatlar(y, O):
             a = math.radians(O["birincilAciBas"] + (O["birincilAciSon"] - O["birincilAciBas"]) * t)
             yon = Vector((s * math.cos(a), math.sin(a), 0.0))
             kok = Vector((s * x, yy, z0(x) + 0.002 * i))
-            h, kb, ku = tuy_halkalari(kok, yon, ust, boylar[i], O["birincilEn"], O["birincilEn"] * 0.7, 0.009)
+            h, kb, ku = tuy_halkalari(kok, yon, ust, boylar[i], O["birincilEn"], O["birincilEn"] * 0.7, O["birincilKalin"])
             y.loft(h, "birincil" + str(i) + ad, "siyah", kb, ku)
 
 

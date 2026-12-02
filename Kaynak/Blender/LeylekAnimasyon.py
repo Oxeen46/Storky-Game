@@ -9,7 +9,7 @@
 # Sağ (_R) için yazılan dönüş, sol (_L) kemiğe aynalanarak uygulanır.
 
 import bpy, math
-from mathutils import Vector, Quaternion, Euler
+from mathutils import Vector, Quaternion, Euler, Matrix
 
 FPS = 30
 
@@ -185,36 +185,142 @@ def bekleme():
     return klip("Bekleme", dongu_ekle(k, 60), True)
 
 
+# ---------------------------------------------------------------- Adım klipleri (IK ile, kaymasız)
+# Ayak yolu tasarlanır: yerdeyken sabit hızla geriye, havadayken kavisle öne. Incik ve Tarsus IK ile çözülür,
+# kemik dönüşleri her kareye yazılır, sonra IK kaldırılır. Klibin "doğal hızı" (m/sn, oynatma hızı 1'de)
+# = adim / (durus * kare / FPS). Unity'de LeylekModel adım hızını gerçek hıza böler; ayak yere sabit kalır.
+ADIM = {
+    # kare: döngü uzunluğu; adim: yerdeyken ayağın geri kaydığı yol (m); durus: döngünün yerde geçen oranı;
+    # kaldir: havadaki ayağın en yüksek kalkışı (m); cokme: kalçanın inişi (m); sekme: adım başına kalça sekmesi (m)
+    "Yurume": dict(kare=24, adim=0.46, durus=0.45, kaldir=0.10, cokme=0.06, sekme=0.015, uyluk=0.40),
+    "Kosma": dict(kare=24, adim=0.56, durus=0.16, kaldir=0.15, cokme=0.08, sekme=0.035, uyluk=0.50),
+}
+
+
+def dogal_hiz(ad):
+    a = ADIM[ad]
+    return a["adim"] / (a["durus"] * a["kare"] / FPS)
+
+
+def katli_oran(t):
+    """Katlı kanat pozunun t oranı (Euler ölçekli; t=0 açık, 1 katlı)."""
+    p = {}
+    for ad, (x, yy, z) in KATLI_KANAT.items():
+        for s, k in (("R", 1), ("L", -1)):
+            p[ad + "_" + s] = Euler((math.radians(x * t), math.radians(yy * k * t), math.radians(z * k * t)), 'XYZ').to_quaternion()
+    return p
+
+
+def _ayak(a, u):
+    """u: döngü evresi (0–1, 0'da ayak önde yere basar). Dönüş: (y, z kalkış, yerde mi, salınım ilerlemesi)."""
+    d, s = a["adim"], a["durus"]
+    if u < s:
+        return d / 2 - d * u / s, 0.0, True, 0.0
+    p = (u - s) / (1 - s)
+    e = p * p * (3 - 2 * p)
+    return -d / 2 + d * e, a["kaldir"] * math.sin(math.pi * p), False, p
+
+
+def adim_klibi(ad, ust):
+    """ust(f, u): bacak dışındaki poz (kanat, gövde, kuyruk; konum verilmez)."""
+    a = ADIM[ad]
+    n = a["kare"]
+    ia = _ia()
+    sahne = bpy.context.scene
+    # kalça sekmesi: her ayak basışında en alçak (iki kez / döngü)
+    def kalca_z(u):
+        return -a["cokme"] - a["sekme"] * 0.5 * (1 + math.cos(4 * math.pi * (u - a["durus"] * 0.5)))
+    kareler = []
+    for f in range(n + 1):
+        u = f / n
+        p = ust(f, u)
+        for s, faz in (("R", 0.0), ("L", 0.5)):
+            yy, _, _, _ = _ayak(a, (u + faz) % 1.0)
+            p = birlestir(p, {"Uyluk_" + s: q("Uyluk_" + s, ("X", math.degrees(math.asin(max(-1, min(1, yy * a["uyluk"] / 0.095))))))})
+        p["@Kalca"] = Vector((0, 0, kalca_z(u)))
+        kareler.append((f, p))
+    act = klip(ad, kareler, True)
+
+    # IK hedefleri
+    hedefler, kisitlar = {}, []
+    for s, x in (("R", 1), ("L", -1)):
+        h = bpy.data.objects.new("IKHedef_" + s, None)
+        sahne.collection.objects.link(h)
+        kut = bpy.data.objects.new("IKKutup_" + s, None)
+        sahne.collection.objects.link(kut)
+        kut.location = (x * 0.064, -0.6, 0.25)          # topuk (incik-tarsus eklemi) geriye bükülür
+        c = ia.pose.bones["Tarsus_" + s].constraints.new('IK')
+        c.target, c.pole_target, c.chain_count, c.pole_angle = h, kut, 2, math.radians(-90)
+        hedefler[s] = h
+        kisitlar.append((s, c, h, kut))
+
+    ayak_z = ia.data.bones["Tarsus_R"].tail_local.z
+    sonuc = {}
+    for f in range(n + 1):
+        sahne.frame_set(f)
+        u = f / n
+        bilgi = {}
+        for s, x in (("R", 1), ("L", -1)):
+            faz = 0.0 if s == "R" else 0.5
+            yy, zz, yerde, p = _ayak(a, (u + faz) % 1.0)
+            hedefler[s].location = (x * 0.064, yy, ayak_z + zz)
+            bilgi[s] = (yerde, p)
+        bpy.context.view_layer.update()
+        kare = {}
+        for s in ("R", "L"):
+            for k in ("Incik_", "Tarsus_"):
+                pb = ia.pose.bones[k + s]
+                kare[pb.name] = ia.convert_space(pose_bone=pb, matrix=pb.matrix, from_space='POSE', to_space='LOCAL').to_quaternion()
+        sonuc[f] = (kare, bilgi)
+    for s, c, h, kut in kisitlar:
+        ia.pose.bones["Tarsus_" + s].constraints.remove(c)
+        bpy.data.objects.remove(h)
+        bpy.data.objects.remove(kut)
+
+    # çözülen açıları yaz; parmaklar yerdeyken düz, havada kıvrık
+    onceki = {}
+    for f in range(n + 1):
+        kare, bilgi = sonuc[f]
+        for ad_k, qq in kare.items():
+            pb = ia.pose.bones[ad_k]
+            if ad_k in onceki and onceki[ad_k].dot(qq) < 0:
+                qq = -qq
+            onceki[ad_k] = qq
+            pb.rotation_quaternion = qq
+            pb.keyframe_insert("rotation_quaternion", frame=f, group=ad_k)
+        sahne.frame_set(f)
+        bpy.context.view_layer.update()
+        for s in ("R", "L"):
+            pb = ia.pose.bones["Parmak_" + s]
+            yerde, p = bilgi[s]
+            # dünyada düz: dinlenme yönü; havada kıvrık
+            M = Matrix.Translation(pb.head) @ ia.data.bones[pb.name].matrix_local.to_3x3().to_4x4()
+            qq = ia.convert_space(pose_bone=pb, matrix=M, from_space='POSE', to_space='LOCAL').to_quaternion()
+            if not yerde:
+                qq = qq @ q(pb.name, ("X", -45 * math.sin(math.pi * p)))
+            pb.rotation_quaternion = qq
+            pb.keyframe_insert("rotation_quaternion", frame=f, group=pb.name)
+    act["dogalHiz"] = dogal_hiz(ad)
+    return act
+
+
 def yurume():
-    # 20 kare: sağ bacak 0'da önde yere basar, sol 10 kare geriden
-    def adim(f):
-        t = (f % 20) / 20.0
-        ust = 22 * math.cos(2 * math.pi * t)                 # önde +, arkada −
-        kalk = max(0.0, math.sin(2 * math.pi * (t - 0.5)))    # salınım evresinde bükülme
-        return dict(uyluk=ust + 8 * kalk, incik=45 * kalk, tarsus=-80 * kalk, parmak=-25 * kalk)
-    k = []
-    for f in range(0, 20, 5):
-        sallan = math.sin(2 * math.pi * f / 10)
-        k.append((f, birlestir(katli(), bacak("R", **adim(f)), bacak("L", **adim(f + 10)),
-                               govde(egilme=-4, boyun=-6 * sallan, bas=6 * sallan),
-                               konum(dz=-0.012 + 0.008 * abs(math.cos(2 * math.pi * f / 20)))),
-                  ))
-    return klip("Yurume", dongu_ekle(k, 20), True)
+    # Sağ ayak 0'da önde yere basar; kanatlar katlı, boyun adımla ileri-geri sallanır
+    def ust(f, u):
+        s = math.sin(4 * math.pi * u)
+        return birlestir(katli(), govde(egilme=-4, boyun=-6 - 5 * s, bas=6 + 5 * s), kuyruk(asagi=2 * s))
+    return adim_klibi("Yurume", ust)
 
 
 def kosma():
-    def adim(f):
-        t = (f % 12) / 12.0
-        ust = 35 * math.cos(2 * math.pi * t)
-        kalk = max(0.0, math.sin(2 * math.pi * (t - 0.5)))
-        return dict(uyluk=ust + 10 * kalk, incik=60 * kalk, tarsus=-100 * kalk, parmak=-30 * kalk)
-    k = []
-    for f in range(0, 12, 3):
-        cirp = math.sin(2 * math.pi * f / 6)
-        k.append((f, birlestir(yari_acik(0.45), kanat(asagi=-8 * cirp),
-                               bacak("R", **adim(f)), bacak("L", **adim(f + 6)),
-                               govde(egilme=-14, boyun=-18, bas=20), konum(dz=-0.02 + 0.015 * abs(cirp)))))
-    return klip("Kosma", dongu_ekle(k, 12), True)
+    # Kanatlar yarı açık ve her döngüde bir kez çırpar (iç kanat önde, uç gecikmeli); gövde öne eğik
+    def ust(f, u):
+        c = math.cos(2 * math.pi * u)
+        c2 = math.cos(2 * math.pi * (u - 0.06))
+        return birlestir(katli_oran(0.35),
+                         kanat(asagi=26 * c, ileri=4 * c, dirsek=-10 * c2, bilek=-12 * c2, uc=-10 * c2, yelpaze=6 * c),
+                         govde(egilme=-14, boyun=-18 - 4 * c, bas=20 + 4 * c), kuyruk(asagi=4 * c, yelpaze=10))
+    return adim_klibi("Kosma", ust)
 
 
 def zipla():

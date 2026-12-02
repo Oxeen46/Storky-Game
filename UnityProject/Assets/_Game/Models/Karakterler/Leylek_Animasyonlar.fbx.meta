@@ -442,7 +442,7 @@ ModelImporter:
       takeName: Iskelet|Kosma
       internalID: -4530498184062420779
       firstFrame: 0
-      lastFrame: 12
+      lastFrame: 24
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -587,7 +587,7 @@ ModelImporter:
       takeName: Iskelet|Yurume
       internalID: 8289779675399711648
       firstFrame: 0
-      lastFrame: 20
+      lastFrame: 24
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

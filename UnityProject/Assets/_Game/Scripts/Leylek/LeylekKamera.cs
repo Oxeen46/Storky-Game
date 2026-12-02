@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Oyun kamerası (KARARLAR "Kontroller ve kamera").
-// Yerde: serbest yörünge kamerası. Havada: yön ve dönüşe kilitli sert takip, kalkışta ~0,5 sn geçiş, asla ters dönmez.
+// Yerde: serbest yörünge kamerası. Havada: dokunulmadıkça leyleğin arkasından sert takip; sağ çubukla çevrilince
+// kuşa kilitlenmez, bırakıldığı yönde kalır (Safa, Oturum 16); R3 yeniden arkaya alır. Kalkışta ~0,5 sn geçiş, asla ters dönmez.
 // Air Roll'da kamera leyleğin yatışının yarısı kadar yatar. Hız arttıkça FOV genişler, kamera biraz geride kalır.
 // Geliştirme: F1 serbest kamerayla değiştirir. Esc imleci bırakır, tıklayınca yeniden kilitlenir.
 [RequireComponent(typeof(Camera))]
@@ -45,14 +46,15 @@ public class LeylekKamera : MonoBehaviour
     [Tooltip("Fren kamerasına geçiş ve dönüş süresi (sn).")]
     public float frenKameraSuresi = 1f;
 
-    // Etrafa bakma (havada)
-    [Header("Havada etrafa bakma")]
-    public float bakisEnFazlaYaw = 120f;
-    public float bakisEnFazlaPitch = 50f;
-    [Tooltip("Giriş bırakılınca bakışın öne dönüşünün yaklaşık süresi (sn); yavaş başlar, yavaş biter.")]
-    public float bakisDonusSuresi = 1.2f;
-    [Tooltip("Giriş bırakıldıktan sonra kamera bu kadar süre bırakıldığı yerde kalır (sn).")]
-    public float bakisBeklemesi = 2f;
+    // Serbest bakış (havada)
+    [Header("Havada serbest kamera")]
+    [Tooltip("Serbest kameranın aşağı ve yukarı bakış sınırı (derece).")]
+    public float serbestEnAzPitch = -60f;
+    public float serbestEnFazlaPitch = 80f;
+    [Tooltip("Serbest kamerada leyleğin yatışının kameraya geçme oranı.")]
+    [Range(0f, 1f)] public float serbestYatisOrani = 0.25f;
+    [Tooltip("R3 ile arkaya dönüşün sertliği (küçüldükçe daha yavaş).")]
+    public float arkayaDonusSertligi = 5f;
 
     // Hız hissi
     [Header("Hız hissi")]
@@ -75,8 +77,9 @@ public class LeylekKamera : MonoBehaviour
 
     // Durum
     float yorungeYaw, yorungePitch;
-    float bakisYaw, bakisPitch, sonBakisZamani;
-    float bakisYawHizi, bakisPitchHizi;
+    bool havaSerbest;
+    float serbestYaw, serbestPitch;
+    float arkayaDonusBitis;
     float havaAgirlik, frenAgirlik;
     Quaternion havaRot;
     bool serbestMod;
@@ -141,29 +144,44 @@ public class LeylekKamera : MonoBehaviour
         Vector2 delta = giris != null ? giris.KameraDelta : Vector2.zero;
         bool girisVar = giris != null && giris.KameraGirisiVar;
 
-        // Havada pozu
-        if (havada)
+        // Havada serbest kamera: ilk dokunuşta o anki bakıştan devralır, sonra bırakıldığı yönde kalır
+        bool arkayaAl = giris != null && giris.KameraArkayaTuket();
+        if (havada && havaAgirlik >= 1f && girisVar)
         {
-            bakisYaw = Mathf.Clamp(bakisYaw + delta.x, -bakisEnFazlaYaw, bakisEnFazlaYaw);
-            bakisPitch = Mathf.Clamp(bakisPitch - delta.y, -bakisEnFazlaPitch, bakisEnFazlaPitch);
-            if (girisVar) { sonBakisZamani = Time.time; bakisYawHizi = bakisPitchHizi = 0f; }
+            if (!havaSerbest)
+            {
+                Vector3 e = havaRot.eulerAngles;
+                serbestYaw = e.y;
+                serbestPitch = Mathf.DeltaAngle(0f, e.x);
+                havaSerbest = true;
+            }
+            serbestYaw += delta.x;
+            serbestPitch = Mathf.Clamp(serbestPitch - delta.y, serbestEnAzPitch, serbestEnFazlaPitch);
         }
-        // Bırakılan yerde bekler, sonra yumuşakça öne döner
-        if (!havada || Time.time - sonBakisZamani > bakisBeklemesi)
+        if (!havada || arkayaAl)
         {
-            float sure = Mathf.Max(0.05f, bakisDonusSuresi) * 0.5f;
-            bakisYaw = Mathf.SmoothDamp(bakisYaw, 0f, ref bakisYawHizi, sure, Mathf.Infinity, dt);
-            bakisPitch = Mathf.SmoothDamp(bakisPitch, 0f, ref bakisPitchHizi, sure, Mathf.Infinity, dt);
+            if (havaSerbest && arkayaAl) arkayaDonusBitis = Time.time + 1f;
+            havaSerbest = false;
         }
 
         float hizOran = Mathf.InverseLerp(hizYavas, hizHizli, leylek.Hiz);
         frenAgirlik = Mathf.MoveTowards(frenAgirlik, havada && leylek.Frenliyor ? 1f : 0f, dt / Mathf.Max(0.01f, frenKameraSuresi));
         float frenW = Mathf.SmoothStep(0f, 1f, frenAgirlik);
-        float hPitch = Mathf.Clamp(-leylek.Pitch * havaPitchOrani + havaEkPitch + frenEkPitch * frenW + bakisPitch, -80f, 80f);
-        float hYaw = leylek.Yaw + bakisYaw;
-        float hRoll = Mathf.Clamp(-leylek.Yatis * yatisOrani, -enFazlaKameraYatisi, enFazlaKameraYatisi);
-        Quaternion hedefHava = Quaternion.Euler(hPitch, hYaw, hRoll);
-        havaRot = Quaternion.Slerp(havaRot, hedefHava, 1f - Mathf.Exp(-takipSertligi * dt));
+        Quaternion hedefHava;
+        float sertlik = Time.time < arkayaDonusBitis ? arkayaDonusSertligi : takipSertligi;
+        if (havaSerbest)
+        {
+            float sRoll = Mathf.Clamp(-leylek.Yatis * serbestYatisOrani, -enFazlaKameraYatisi, enFazlaKameraYatisi);
+            hedefHava = Quaternion.Euler(Mathf.Clamp(serbestPitch + frenEkPitch * frenW, -80f, 80f), serbestYaw, sRoll);
+            sertlik = takipSertligi;
+        }
+        else
+        {
+            float hPitch = Mathf.Clamp(-leylek.Pitch * havaPitchOrani + havaEkPitch + frenEkPitch * frenW, -80f, 80f);
+            float hRoll = Mathf.Clamp(-leylek.Yatis * yatisOrani, -enFazlaKameraYatisi, enFazlaKameraYatisi);
+            hedefHava = Quaternion.Euler(hPitch, leylek.Yaw, hRoll);
+        }
+        havaRot = Quaternion.Slerp(havaRot, hedefHava, 1f - Mathf.Exp(-sertlik * dt));
 
         // Yerde pozu
         if (!havada)
