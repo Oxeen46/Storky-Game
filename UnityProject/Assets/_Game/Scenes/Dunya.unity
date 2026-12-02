@@ -8196,10 +8196,9 @@ MonoBehaviour:
   yurumeDogalHiz: 1.94
   kosmaDogalHiz: 4.38
   yerEsikleri: {x: 3.5, y: 13.5}
+  inisAtlamaHizi: 1
   taklaHizi: 600
-  yigilmaYuksekligi: 0.18
-  yigilmaYatisi: -90
-  yigilmaSuresi: 0.3
+  yigilmaDonmeOrani: 0.6
   kirpmaAraligi: {x: 2, y: 6}
   izHizi: 16
   izSuresi: 0.35

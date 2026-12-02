@@ -212,6 +212,7 @@ public class LeylekHareket : MonoBehaviour
     // Kapaklanınca leylek yere (ya da suya) değdi mi; kararmadan sonra checkpoint'e ışınlandı mı (görünüş sıfırlanır)
     public bool KapaklanmaYerde => durum == Durum.Kapaklanma && kapaklanmaYereDegme >= 0f;
     public bool Isinlandi => durum == Durum.Kapaklanma && isinlandi;
+    public Vector3 KapaklanmaHizi => kapaklanmaHizi + Vector3.up * kapaklanmaDikey;
     public float Karartma { get; private set; }
     public float YerUstu { get; private set; }
     public float YerUstuMesafe => YerUstu;
