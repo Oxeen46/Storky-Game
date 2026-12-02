@@ -19,11 +19,11 @@ namespace Storky.Editor
         static readonly HashSet<string> donguKlipleri = new HashSet<string>
         {
             "Bekleme", "Yurume", "Kosma", "HavadaDusme", "Suzulme", "Itme", "Fren", "Parasut", "Batma",
-            "BurunYukari", "BurunAsagi", "HizliSuzulme", "Tasima"
+            "BurunYukari", "BurunAsagi", "HizliSuzulme", "Tasima", "Kapaklanma", "Yigilma"
         };
 
         // Surum: ayarlar degisince artirilir
-        const uint surum = 1;
+        const uint surum = 2;
 
         public override uint GetVersion()
         {

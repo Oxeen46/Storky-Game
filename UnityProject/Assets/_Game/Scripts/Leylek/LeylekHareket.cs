@@ -182,11 +182,11 @@ public class LeylekHareket : MonoBehaviour
     public Renderer[] suKaplamasi;
     [Tooltip("Batarken suya gömülme hızı (m/s).")]
     public float batmaHizi = 1.2f;
-    public float kapaklanmaSuresi = 1f;
+    public float kapaklanmaSuresi = 1.5f;
     [Tooltip("Kapaklanınca hızın ne kadarıyla yuvarlanılır; duvara çarpınca bu oranla geri sekilir.")]
     public float kapaklanmaSekmesi = 0.3f;
     [Tooltip("Kapaklanıp yere değdikten sonra kararma başlamadan önceki bekleme (sn).")]
-    public float kapaklanmaYerdeBekleme = 0.5f;
+    public float kapaklanmaYerdeBekleme = 1.2f;
     [Tooltip("Yere değmese de (çok yüksekten düşüş) kararmanın en geç başladığı an (sn).")]
     public float kapaklanmaEnUzun = 5f;
     public float karartmaSuresi = 0.35f;
@@ -209,6 +209,9 @@ public class LeylekHareket : MonoBehaviour
     public float KanatVurusIlerleme => kanatT >= 0f ? kanatT / kanatVurusSuresi : -1f;
     public float KalkisIlerleme => durum == Durum.Kalkis ? durumT / kalkisSuresi : -1f;
     public float KapaklanmaSuresiGecen => durum == Durum.Kapaklanma ? durumT : 0f;
+    // Kapaklanınca leylek yere (ya da suya) değdi mi; kararmadan sonra checkpoint'e ışınlandı mı (görünüş sıfırlanır)
+    public bool KapaklanmaYerde => durum == Durum.Kapaklanma && kapaklanmaYereDegme >= 0f;
+    public bool Isinlandi => durum == Durum.Kapaklanma && isinlandi;
     public float Karartma { get; private set; }
     public float YerUstu { get; private set; }
     public float YerUstuMesafe => YerUstu;

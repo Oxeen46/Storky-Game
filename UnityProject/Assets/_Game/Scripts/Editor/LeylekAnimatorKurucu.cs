@@ -68,7 +68,7 @@ namespace Storky.Editor
             fren.AddChild(Klip("Fren"), 4f);
             govde.AddState("Fren").motion = fren;
 
-            foreach (var ad in new[] { "Zipla", "HavadaDusme", "YereInis", "Kalkis", "KanatAcma", "Konma", "Itme", "Kapaklanma", "Batma" })
+            foreach (var ad in new[] { "Zipla", "HavadaDusme", "YereInis", "Kalkis", "KanatAcma", "Konma", "Itme", "Kapaklanma", "Yigilma", "Batma" })
                 govde.AddState(ad).motion = Klip(ad);
 
             // Üst katmanlar: ağırlıkları kod açar ve kapatır

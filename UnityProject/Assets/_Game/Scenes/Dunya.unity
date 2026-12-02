@@ -8093,8 +8093,10 @@ MonoBehaviour:
   suSiyirmaHizi: 10
   suKaplamasi: []
   batmaHizi: 1.2
-  kapaklanmaSuresi: 1
+  kapaklanmaSuresi: 1.5
   kapaklanmaSekmesi: 0.3
+  kapaklanmaYerdeBekleme: 1.2
+  kapaklanmaEnUzun: 5
   karartmaSuresi: 0.35
 --- !u!114 &2125955765
 MonoBehaviour:
@@ -8194,6 +8196,10 @@ MonoBehaviour:
   yurumeDogalHiz: 1.94
   kosmaDogalHiz: 4.38
   yerEsikleri: {x: 3.5, y: 13.5}
+  taklaHizi: 600
+  yigilmaYuksekligi: 0.18
+  yigilmaYatisi: -90
+  yigilmaSuresi: 0.3
   kirpmaAraligi: {x: 2, y: 6}
   izHizi: 16
   izSuresi: 0.35

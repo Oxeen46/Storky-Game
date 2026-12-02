@@ -46,6 +46,17 @@ public class LeylekModel : MonoBehaviour
     [Tooltip("Animator'daki Yer karışımının yürüme ve koşma eşikleri (m/s; LeylekAnimatorKurucu ile aynı).")]
     public Vector2 yerEsikleri = new Vector2(3.5f, 13.5f);
 
+    // Kapaklanma (Safa, Oturum 17): takla atar, yere değince taklayı tamamlayıp sağ yanına yığılır;
+    // checkpoint'e ışınlanınca görünüş anında düzelir.
+    [Header("Kapaklanma")]
+    [Tooltip("Takla dönüş hızı (derece/sn).")]
+    public float taklaHizi = 600f;
+    [Tooltip("Yığılınca gövde merkezinin yerden yüksekliği (m).")]
+    public float yigilmaYuksekligi = 0.18f;
+    [Tooltip("Yan yatma açısı (derece; eksi sağ yanına).")]
+    public float yigilmaYatisi = -90f;
+    public float yigilmaSuresi = 0.3f;
+
     // Göz kırpma
     [Header("Göz kırpma")]
     public Vector2 kirpmaAraligi = new Vector2(2f, 6f);
@@ -66,7 +77,8 @@ public class LeylekModel : MonoBehaviour
     int katmanVurus, katmanTasima, katmanGoz;
 
     // Durum
-    float gorselPitch, gorselRoll, takla;
+    float gorselPitch, gorselRoll, takla, yigilma;
+    bool isinlanmaGoruldu;
     LeylekHareket.Durum oncekiDurum;
     string anlikDurum = "";
     string tekSeferlik;
@@ -150,12 +162,38 @@ public class LeylekModel : MonoBehaviour
         gorselPitch = Mathf.Lerp(gorselPitch, hedefPitch, k);
         gorselRoll = Mathf.Lerp(gorselRoll, hedefRoll, k);
 
-        if (durum == LeylekHareket.Durum.Kapaklanma && !batiyor) takla += 540f * dt * Mathf.Clamp01(1.2f - hareket.KapaklanmaSuresiGecen);
-        else takla = Mathf.Lerp(takla, 0f, k);
+        // Işınlanma anı: yığılmış poz ekran açılırken görünmesin diye her şey anında sıfırlanır
+        if (hareket.Isinlandi)
+        {
+            if (!isinlanmaGoruldu) GorunusuSifirla();
+            isinlanmaGoruldu = true;
+        }
+        else
+        {
+            isinlanmaGoruldu = false;
+            if (durum == LeylekHareket.Durum.Kapaklanma && !batiyor)
+            {
+                // en az bir tam takla; yere değince sıradaki tam tura tamamlanır, sonra yığılır
+                if (!hareket.KapaklanmaYerde || takla < 360f) takla += taklaHizi * dt;
+                else
+                {
+                    float hedefTur = Mathf.Max(360f, Mathf.Ceil((takla - 45f) / 360f) * 360f);   // turu az geçtiyse geri oturur
+                    takla = Mathf.MoveTowards(takla, hedefTur, taklaHizi * dt);
+                    if (Mathf.Approximately(takla, hedefTur)) yigilma = Mathf.MoveTowards(yigilma, 1f, dt / Mathf.Max(0.01f, yigilmaSuresi));
+                }
+            }
+            else
+            {
+                takla = Mathf.Lerp(takla, 0f, k);
+                yigilma = Mathf.MoveTowards(yigilma, 0f, dt / Mathf.Max(0.01f, yigilmaSuresi));
+            }
+        }
+        float y = Mathf.SmoothStep(0f, 1f, yigilma);
+        pivot.localPosition = new Vector3(0f, Mathf.Lerp(hareket.merkezYuksekligi, yigilmaYuksekligi, y), 0f);
 
         float oturmaT = Time.time - hareket.DuzeOturmaZamani;
         float oturma = oturmaT < oturmaSuresi ? oturmaGenligi * Mathf.Sin(oturmaT / oturmaSuresi * Mathf.PI * 3f) * (1f - oturmaT / oturmaSuresi) : 0f;
-        pivot.localRotation = Quaternion.Euler(-gorselPitch + takla, 0f, -gorselRoll + oturma);
+        pivot.localRotation = Quaternion.Euler(-gorselPitch + takla, 0f, -gorselRoll + oturma + yigilmaYatisi * y);
 
         bool izAcik = ucuyor && hareket.Hiz > izHizi;
         if (izSag) izSag.emitting = izAcik;
@@ -201,6 +239,18 @@ public class LeylekModel : MonoBehaviour
         return hiz / Mathf.Max(0.01f, ayak);
     }
 
+    void GorunusuSifirla()
+    {
+        takla = 0f;
+        yigilma = 0f;
+        gorselPitch = gorselRoll = 0f;
+        pivot.localPosition = new Vector3(0f, hareket.merkezYuksekligi, 0f);
+        tekSeferlik = null;
+        anlikDurum = "Yer";
+        anim.Play("Yer", 0, 0f);
+        anim.Update(0f);
+    }
+
     string GecisKlibi(LeylekHareket.Durum eski, LeylekHareket.Durum yeni)
     {
         switch (yeni)
@@ -225,7 +275,10 @@ public class LeylekModel : MonoBehaviour
             case LeylekHareket.Durum.Yerde: return "Yer";
             case LeylekHareket.Durum.Havada: return "HavadaDusme";
             case LeylekHareket.Durum.Kalkis: return "Kalkis";
-            case LeylekHareket.Durum.Kapaklanma: return hareket.SudaBatiyor ? "Batma" : "Kapaklanma";
+            case LeylekHareket.Durum.Kapaklanma:
+                if (hareket.Isinlandi) return "Yer";
+                if (hareket.SudaBatiyor) return "Batma";
+                return yigilma > 0f ? "Yigilma" : "Kapaklanma";
             default:
                 if (hareket.Frenliyor) return "Fren";
                 if (hareket.Itiyor) return "Itme";

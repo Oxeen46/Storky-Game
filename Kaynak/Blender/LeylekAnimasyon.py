@@ -430,14 +430,41 @@ def konma():
 
 
 def kapaklanma():
+    # Takla atarken çırpınma (döngü). Taklayı ve yere yığılmayı LeylekModel kodla yapar.
     k = []
-    for f, s in ((0, 1), (4, -1), (8, 1), (12, -1), (16, 1), (20, -1), (24, 1)):
+    for f, s in ((0, 1), (4, -1), (8, 1), (12, -1), (16, 1), (20, -1)):
         k.append((f, birlestir(kanat(asagi=55 * s, ileri=20 * s, dirsek=-25 * s, bilek=30 * s),
                                bacak("R", uyluk=40 * s, incik=30, tarsus=-40), bacak("L", uyluk=-40 * s, incik=30, tarsus=-40),
                                govde(boyun=-20 * s, bas=25 * s, yana=20 * s), kuyruk(yelpaze=25),
                                {"GagaAlt": q("GagaAlt", ("X", -22))})))
-    k.append((30, birlestir(yari_acik(0.5), {"GagaAlt": q("GagaAlt", ("X", -15))})))
-    return klip("Kapaklanma", k)
+    return klip("Kapaklanma", dongu_ekle(k, 24), True)
+
+
+def yigilma():
+    # Kapaklanmanın sonu: sağ yanına yığılmış, sersem leylek (kod gövdeyi sağ yanına yatırır ve yere indirir).
+    # Kod gövde merkezini yerden 0,18 m'ye indirir (alttaki kanat ve baş zemine değer).
+    # Alttaki sağ kanat katlı, üstteki sol kanat gövdenin üstünden sarkık; bacaklar dimdik öne; boyun yere sarkık;
+    # gaga açık, gözler kapalı.
+    kapali = {}
+    for s_, k_ in (("R", 1), ("L", -1)):
+        gc, d = goz_konumu(OLCU, k_)
+        up = (Vector((0, 0, 1)) - d * d.z).normalized()
+        lat = up.cross(d).normalized()
+        ad = "GozKapagi_" + s_
+        R = _ia().data.bones[ad].matrix_local.to_3x3()
+        kapali[ad] = Quaternion((R.transposed() @ lat).normalized(), math.radians(OLCU["gozKapakAcisi"] + 45))
+    kanatlar = katli()
+    sol = birlestir(katli_oran(0.3), kanat(asagi=-120, ileri=-20, dirsek=30, bilek=30, yelpaze=15))
+    for k_ in list(sol):
+        if k_.endswith("_L"):
+            kanatlar[k_] = sol[k_]
+    poz = birlestir(kanatlar,
+                    bacak("R", uyluk=45, incik=-5, tarsus=5, parmak=-35), bacak("L", uyluk=30, incik=-5, tarsus=5, parmak=-35),
+                    {"Boyun1": q("Boyun1", ("Y", 10), ("X", -10)), "Boyun2": q("Boyun2", ("Y", 8)),
+                     "Boyun3": q("Boyun3", ("Y", 5)), "Bas": q("Bas", ("Y", 7), ("X", -15)),
+                     "GagaAlt": q("GagaAlt", ("X", -25))},
+                    kuyruk(yelpaze=25), kapali)
+    return klip("Yigilma", [(0, poz), (1, poz)], True)
 
 
 def batma():
@@ -481,7 +508,7 @@ def goz_kirpma():
 
 
 KLIPLER = [tasima, goz_kirpma, bekleme, yurume, kosma, zipla, havada_dusme, yere_inis, kalkis, konma, suzulme, kanat_vurus, itme,
-           fren, parasut, kanat_acma, kapaklanma, batma, pozlar]
+           fren, parasut, kanat_acma, kapaklanma, yigilma, batma, pozlar]
 
 
 def hepsini_uret():
