@@ -158,8 +158,8 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 
 | Konu | Karar | Not |
 | --- | --- | --- |
-| Yerde | Durma, yürüme, R2 ile koşma, A ile zıplama. | Etkileşim yalnızca yerde. |
-| Kalkış | A → zıplama; havadayken tekrar A → kalkış (2–3 güçlü vuruş) → uçuş. Kalkış bedava: duruştan ve yürürken ~6 m, koşarak ~4 m yükselinir; havaya o anki hızla çıkılır (dururken 0, yürürken ~4,5, koşarken ~13,5 m/s; Safa, Oturum 15). Zıplama tamponu: zıplamadan inerken yere çok yakınken (son ~0,26 sn, ~1 m; Oturum 16'da 2 katı) A uçuşa geçirmez, konunca yeniden zıplatır. | Çatıdan düşerken A kanat açar. |
+| Yerde | Durma, yürüme (3,5 m/s; Safa, Oturum 17), R2 ile koşma (13,5 m/s), A ile zıplama. Yürüme ve koşmada ayak yere basarken kaymaz. | Etkileşim yalnızca yerde. |
+| Kalkış | A → zıplama; havadayken tekrar A → kalkış (2–3 güçlü vuruş) → uçuş. Kalkış bedava: duruştan ve yürürken ~6 m, koşarak ~4 m yükselinir; havaya o anki hızla çıkılır (dururken 0, yürürken ~3,5, koşarken ~13,5 m/s; Safa, Oturum 15; yürüme Oturum 17'de 4,5'ten 3,5'e indi). Zıplama tamponu: zıplamadan inerken yere çok yakınken (son ~0,26 sn, ~1 m; Oturum 16'da 2 katı) A uçuşa geçirmez, konunca yeniden zıplatır. | Çatıdan düşerken A kanat açar. |
 | İniş | L2 → fren → iniş. | |
 | Fizik ve animasyon | Hareketi fizik sürer, animasyon değil (root motion kapalı). | Vuruş kuvveti animasyon olayıyla senkron. |
 | Animasyon kapsamı | Air Roll ve stall için ayrı animasyon yok. | Air Roll'u kod döndürür; stall pitch pozlarıyla. |
@@ -168,7 +168,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 
 | Konu | Karar | Not |
 | --- | --- | --- |
-| Çarpma | Kasaba dahil her yerde: konulabilir zemine 13,5 m/s ve altında değince konulur; 13,5 m/s üstünde yere değme → komik kapaklanma (~1 sn) → yanma → checkpoint. Konulamayan dik yüzeye (duvar, kayalık, direk) 13,5 m/s ve altında değmek hiçbir şey yapmaz: hız kaybı yok, leylek yüzey boyunca kayar. 13,5 m/s üstünde dik çarpma (~35°'den dik) yanmadır; daha yatık temas hız kaybı olmadan sıyırır. Kanatsız düşüşte (zıplama, kenardan düşme) ölçü yüksekliktir: ~10 m'den alçaktan düşmek güvenli, daha yükseği kapaklanma; düşerken A ile kanat açmak kurtarır. | Suya dalma ve suya yavaş inme yanmadır. |
+| Çarpma | Kasaba dahil her yerde: konulabilir zemine 13,5 m/s ve altında değince konulur; 13,5 m/s üstünde yere değme → komik kapaklanma (~1 sn) → yanma → checkpoint. Kapaklanan leylek yer çekimiyle zemine düşer, hızının bir kısmıyla yuvarlanır, duvardan geri seker; kararma yere değince başlar (Safa, Oturum 17). Konulamayan dik yüzeye (duvar, kayalık, direk) 13,5 m/s ve altında değmek hiçbir şey yapmaz: hız kaybı yok, leylek yüzey boyunca kayar. 13,5 m/s üstünde dik çarpma (~35°'den dik) yanmadır; daha yatık temas hız kaybı olmadan sıyırır. Kanatsız düşüşte (zıplama, kenardan düşme) ölçü yüksekliktir: ~10 m'den alçaktan düşmek güvenli, daha yükseği kapaklanma; düşerken A ile kanat açmak kurtarır. | Suya dalma ve suya yavaş inme yanmadır. |
 | Su sıyırma | Modelin o anki pozundaki boyunun ~%75'i kadar suya yaklaşınca (henüz değmeden) başlar, modelin ~%50'si su altına girene kadar sürer (hız > 10 m/s): su sıyırma, sürtünme sesi; hız kaybı yok, süre sınırı yok, leylek yüzeyde tutulmaz (sıyırmayı sürdürmek oyuncunun işi). Daha derin gömülme veya yavaş temas: leylek çırpınarak batar (~1 sn) → checkpoint. Deniz yüzeyi y = 0, nehirde yüzey çarpıştırıcının üstü; kanatlar ölçüme girmez. Uyarı: suya değerken ekranın alt kenarında su damlacıkları ve hafif gamepad titreşimi; sudan çıkınca damlacıklar ~1,5 sn'de yavaşça kaybolur. | Dalgaya her temas yanmadır. |
 | Karada sığ temas | Yanmadır. | |
 | Checkpoint | Leylek su dışındaki sabit bir yüzeyde 1 sn durunca konumu kaydedilir; termiğe girince de kaydedilir; hareketli objeler sayılmaz. Tek konum tutulur, ek maliyet yok. | Dönüşte kısa kararma, stamina dolu, taşınan bebek geri gelir. |

@@ -45,7 +45,7 @@ namespace Storky.Editor
             // Yerde: bekleme, yürüme, koşma (hız m/s)
             var yer = YeniAgac(ac, "Yer", "YerHiz");
             yer.AddChild(Klip("Bekleme"), 0f);
-            yer.AddChild(Klip("Yurume"), 4.5f);
+            yer.AddChild(Klip("Yurume"), 3.5f);
             yer.AddChild(Klip("Kosma"), 13.5f);
             var yerDurum = govde.AddState("Yer");
             yerDurum.motion = yer;

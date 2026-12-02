@@ -40,11 +40,11 @@ public class LeylekModel : MonoBehaviour
     // Doğal hız = klibin 1x oynarken ayağın geri kayma hızı (LeylekAnimasyon.py ADIM, dogal_hiz).
     [Header("Adımlar")]
     [Tooltip("Yürüme klibinin doğal hızı (m/s, 1x oynatmada).")]
-    public float yurumeDogalHiz = 1.28f;
+    public float yurumeDogalHiz = 1.94f;
     [Tooltip("Koşma klibinin doğal hızı (m/s, 1x oynatmada).")]
     public float kosmaDogalHiz = 4.38f;
     [Tooltip("Animator'daki Yer karışımının yürüme ve koşma eşikleri (m/s; LeylekAnimatorKurucu ile aynı).")]
-    public Vector2 yerEsikleri = new Vector2(4.5f, 13.5f);
+    public Vector2 yerEsikleri = new Vector2(3.5f, 13.5f);
 
     // Göz kırpma
     [Header("Göz kırpma")]

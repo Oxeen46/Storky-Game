@@ -192,7 +192,7 @@ def bekleme():
 ADIM = {
     # kare: döngü uzunluğu; adim: yerdeyken ayağın geri kaydığı yol (m); durus: döngünün yerde geçen oranı;
     # kaldir: havadaki ayağın en yüksek kalkışı (m); cokme: kalçanın inişi (m); sekme: adım başına kalça sekmesi (m)
-    "Yurume": dict(kare=24, adim=0.46, durus=0.45, kaldir=0.10, cokme=0.06, sekme=0.015, uyluk=0.40),
+    "Yurume": dict(kare=24, adim=0.56, durus=0.36, kaldir=0.09, cokme=0.10, sekme=0.012, uyluk=0.60),
     "Kosma": dict(kare=24, adim=0.56, durus=0.16, kaldir=0.15, cokme=0.08, sekme=0.035, uyluk=0.50),
 }
 
@@ -305,10 +305,10 @@ def adim_klibi(ad, ust):
 
 
 def yurume():
-    # Sağ ayak 0'da önde yere basar; kanatlar katlı, boyun adımla ileri-geri sallanır
+    # Sağ ayak 0'da önde yere basar; kanatlar katlı, boyun döngüde bir kez hafifçe sallanır
     def ust(f, u):
-        s = math.sin(4 * math.pi * u)
-        return birlestir(katli(), govde(egilme=-4, boyun=-6 - 5 * s, bas=6 + 5 * s), kuyruk(asagi=2 * s))
+        s = math.sin(2 * math.pi * u)
+        return birlestir(katli(), govde(egilme=-4, boyun=-6 - 2.5 * s, bas=6 + 2.5 * s), kuyruk(asagi=1.5 * s))
     return adim_klibi("Yurume", ust)
 
 

@@ -30,7 +30,7 @@ public class LeylekHareket : MonoBehaviour
 
     // Yerde
     [Header("Yerde")]
-    public float yurumeHizi = 4.5f;
+    public float yurumeHizi = 3.5f;
     public float kosmaHizi = 13.5f;
     public float yerIvmesi = 20f;
     public float donmeHizi = 540f;
@@ -183,6 +183,12 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Batarken suya gömülme hızı (m/s).")]
     public float batmaHizi = 1.2f;
     public float kapaklanmaSuresi = 1f;
+    [Tooltip("Kapaklanınca hızın ne kadarıyla yuvarlanılır; duvara çarpınca bu oranla geri sekilir.")]
+    public float kapaklanmaSekmesi = 0.3f;
+    [Tooltip("Kapaklanıp yere değdikten sonra kararma başlamadan önceki bekleme (sn).")]
+    public float kapaklanmaYerdeBekleme = 0.5f;
+    [Tooltip("Yere değmese de (çok yüksekten düşüş) kararmanın en geç başladığı an (sn).")]
+    public float kapaklanmaEnUzun = 5f;
     public float karartmaSuresi = 0.35f;
 
     // Dışa açık durum (kamera, görünüş, arayüz okur)
@@ -227,7 +233,14 @@ public class LeylekHareket : MonoBehaviour
     float durmaSayaci;
     float kalkisYukseklik, kalkisHedefHiz, kalkisBaslangicHiz;
     Vector3 kapaklanmaHizi;
+    float kapaklanmaDikey;
+    float kapaklanmaYereDegme, isinlanmaBas;
     bool isinlandi;
+
+    // İçe girme önleme: küre zaten bir yüzeyin içindeyken tarama o yüzeyi görmez; önce dışarı itilir.
+    // Ölçü küresi Ignore Raycast katmanında bir tetiktir (kendi ışınlarımız ve başka hiçbir şey onu görmez).
+    SphereCollider olcuKuresi;
+    readonly Collider[] ortusenler = new Collider[16];
     Termik oncekiTermik;
     float frenOrani;
     float dususTepeY;
@@ -252,6 +265,11 @@ public class LeylekHareket : MonoBehaviour
         stamina = GetComponent<LeylekStamina>();
         if (alcalmaEgrisi == null || alcalmaEgrisi.length == 0) alcalmaEgrisi = VarsayilanAlcalma();
         yaw = transform.eulerAngles.y;
+
+        var olcu = new GameObject("CarpismaOlcusu") { layer = 2 };
+        olcu.transform.SetParent(transform, false);
+        olcuKuresi = olcu.AddComponent<SphereCollider>();
+        olcuKuresi.isTrigger = true;
     }
 
     void Start()
@@ -657,7 +675,7 @@ public class LeylekHareket : MonoBehaviour
             // Duvar (konulamayan dik yüzey): yalnızca konma hızının üstünde dik çarpma yanmadır.
             // Diğer her temasta leylek yüzey boyunca kayar; hız kaybı yok.
             float aci = Mathf.Asin(Mathf.Clamp01(Vector3.Dot(hiz3.normalized, -hit.normal))) * Mathf.Rad2Deg;
-            if (aci > dikCarpmaAcisi && hiz3.magnitude > guvenliKonmaHizi) { Kapaklan(false); return; }
+            if (aci > dikCarpmaAcisi && hiz3.magnitude > guvenliKonmaHizi) { Kapaklan(false, hit.normal); return; }
             Vector3 n = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
             Vector3 kay = Vector3.ProjectOnPlane(Yon(yaw, 0f), n);
             if (kay.sqrMagnitude > 0.01f) yaw = Mathf.Atan2(kay.x, kay.z) * Mathf.Rad2Deg;
@@ -748,15 +766,22 @@ public class LeylekHareket : MonoBehaviour
     }
 
     // Kapaklanma → kararma → checkpoint
+    // Karada: leylek yer çekimiyle zemine düşer, hızının bir kısmıyla yuvarlanır; duvardan geri seker (Safa, Oturum 17).
     // Suda: leylek hızla yavaşlayıp çırpınarak suya gömülür (görünüş SudaBatiyor'u okur)
-    void Kapaklan(bool su)
+    void Kapaklan(bool su, Vector3 duvarNormali = default)
     {
-        kapaklanmaHizi = new Vector3(yerHizi.x, 0f, yerHizi.z) * 0.3f;
-        if (durum == Durum.Ucus || durum == Durum.Kalkis)
-            kapaklanmaHizi = Yon(yaw, 0f) * hiz * 0.3f;
+        bool ucarken = durum == Durum.Ucus || durum == Durum.Kalkis;
+        Vector3 v = ucarken ? Yon(yaw, 0f) * hiz : new Vector3(yerHizi.x, 0f, yerHizi.z);
+        Vector3 n = new Vector3(duvarNormali.x, 0f, duvarNormali.z);
+        if (n.sqrMagnitude > 1e-4f && Vector3.Dot(v, n) < 0f) v = Vector3.Reflect(v, n.normalized);
+        kapaklanmaHizi = v * kapaklanmaSekmesi;
+        kapaklanmaDikey = durum == Durum.Havada ? Mathf.Min(dikeyHiz, 0f) * 0.3f : 0f;
         SudaBatiyor = su;
         isinlandi = false;
+        kapaklanmaYereDegme = -1f;
         Gec(Durum.Kapaklanma);
+        // uçuş küresinden yer küresine geçince küre yüzeye taşabilir
+        DisariIt(Merkez, yaricap, carpismaKatmanlari & ~(1 << suKatmani));
     }
 
     void KapaklanmaGuncelle(float dt)
@@ -765,9 +790,14 @@ public class LeylekHareket : MonoBehaviour
         kapaklanmaHizi = Vector3.MoveTowards(kapaklanmaHizi, Vector3.zero, (SudaBatiyor ? 12f : 8f) * dt);
         if (!isinlandi && SudaBatiyor)
             transform.position += kapaklanmaHizi * dt + Vector3.down * batmaHizi * Mathf.Clamp01(durumT * 1.5f) * dt;
-        else if (!isinlandi && kapaklanmaHizi.sqrMagnitude > 0.01f) Tasi(kapaklanmaHizi * dt, out _);
+        else if (!isinlandi) KapaklanmaDus(dt);
 
-        float kararmaBas = kapaklanmaSuresi;
+        // Kararma yere (ya da suya) değdikten sonra başlar; yüksekten düşerken en geç kapaklanmaEnUzun sn'de
+        if (!isinlandi && kapaklanmaYereDegme < 0f && SudaBatiyor) kapaklanmaYereDegme = durumT;
+        float kararmaBas = kapaklanmaYereDegme >= 0f
+            ? Mathf.Max(kapaklanmaSuresi, kapaklanmaYereDegme + kapaklanmaYerdeBekleme)
+            : kapaklanmaEnUzun;
+        if (isinlandi) kararmaBas = isinlanmaBas;
         if (!isinlandi)
         {
             Karartma = Mathf.Clamp01((durumT - kararmaBas) / karartmaSuresi);
@@ -776,6 +806,7 @@ public class LeylekHareket : MonoBehaviour
                 SudaBatiyor = false;
                 CheckpointeDon();
                 isinlandi = true;
+                isinlanmaBas = kararmaBas;
                 durumT = kararmaBas + karartmaSuresi;
             }
         }
@@ -784,6 +815,32 @@ public class LeylekHareket : MonoBehaviour
             Karartma = Mathf.Clamp01(1f - (durumT - kararmaBas - karartmaSuresi) / karartmaSuresi);
             if (Karartma <= 0f) Gec(Durum.Yerde);
         }
+    }
+
+    // Kapaklanınca karada: yatayda kayar ve duvardan seker, dikeyde zemine kadar düşer
+    void KapaklanmaDus(float dt)
+    {
+        if (kapaklanmaHizi.sqrMagnitude > 1e-4f && Tasi(kapaklanmaHizi * dt, out RaycastHit duvar, false))
+        {
+            Vector3 n = new Vector3(duvar.normal.x, 0f, duvar.normal.z);
+            if (n.sqrMagnitude > 1e-4f && Vector3.Dot(kapaklanmaHizi, n) < 0f)
+                kapaklanmaHizi = Vector3.Reflect(kapaklanmaHizi, n.normalized) * 0.5f;
+        }
+
+        kapaklanmaDikey -= dusmeYercekimi * dt;
+        float dy = kapaklanmaDikey * dt;
+        Vector3 bas = transform.position + Vector3.up * 0.5f;
+        if (Physics.Raycast(bas, Vector3.down, out RaycastHit zemin, 0.5f + Mathf.Max(0f, -dy) + 0.05f, carpismaKatmanlari, QueryTriggerInteraction.Ignore)
+            && transform.position.y + dy <= zemin.point.y)
+        {
+            transform.position = new Vector3(transform.position.x, zemin.point.y, transform.position.z);
+            kapaklanmaDikey = 0f;
+            if (kapaklanmaYereDegme < 0f) kapaklanmaYereDegme = durumT;
+            if (SuMu(zemin.collider)) SudaBatiyor = true;
+        }
+        else transform.position += Vector3.up * dy;
+
+        if (transform.position.y < denizSeviyesi) SudaBatiyor = true;
     }
 
     // Checkpoint (tek konum)
@@ -814,8 +871,9 @@ public class LeylekHareket : MonoBehaviour
         int maske = suyuSay ? carpismaKatmanlari : carpismaKatmanlari & ~(1 << suKatmani);
         // uçarken gövde küresi modelin uçuş pozuna oturur (aşağı taşmaz)
         bool ucus = durum == Durum.Ucus;
-        Vector3 merkez = ucus ? Merkez + Vector3.up * ucusMerkezEki : Merkez;
         float r = ucus ? ucusYaricapi : yaricap;
+        DisariIt(ucus ? Merkez + Vector3.up * ucusMerkezEki : Merkez, r, maske & ~(1 << suKatmani));
+        Vector3 merkez = ucus ? Merkez + Vector3.up * ucusMerkezEki : Merkez;
         if (Physics.SphereCast(merkez, r, yon, out hit, mes + deri, maske, QueryTriggerInteraction.Ignore))
         {
             transform.position += yon * Mathf.Max(0f, hit.distance - deri);
@@ -823,6 +881,23 @@ public class LeylekHareket : MonoBehaviour
         }
         transform.position += hareket;
         return false;
+    }
+
+    // Küre bir yüzeyin içindeyse leyleği en kısa yoldan dışarı iter
+    void DisariIt(Vector3 merkez, float r, int maske)
+    {
+        if (olcuKuresi == null) return;
+        olcuKuresi.radius = r;
+        int sayi = Physics.OverlapSphereNonAlloc(merkez, r, ortusenler, maske, QueryTriggerInteraction.Ignore);
+        Vector3 toplam = Vector3.zero;
+        for (int i = 0; i < sayi; i++)
+        {
+            Collider c = ortusenler[i];
+            if (c == olcuKuresi) continue;
+            if (Physics.ComputePenetration(olcuKuresi, merkez + toplam, Quaternion.identity, c, c.transform.position, c.transform.rotation, out Vector3 yon, out float mesafe))
+                toplam += yon * (mesafe + 0.005f);
+        }
+        transform.position += toplam;
     }
 
     bool ZeminBul(Vector3 ayak, float asagiMesafe, out RaycastHit hit)
