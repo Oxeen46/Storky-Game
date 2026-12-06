@@ -34,6 +34,20 @@ public class LeylekHareket : MonoBehaviour
     public float kosmaHizi = 13.5f;
     public float yerIvmesi = 20f;
     public float donmeHizi = 540f;
+    [Tooltip("Tam koşuda dönüş hızı (derece/sn); yürümede ve dururken donmeHizi. Hızlandıkça dönüş yavaşlar, leylek ark çizer.")]
+    public float kosarkenDonmeHizi = 170f;
+    [Tooltip("Kamera dönüşünün hareket yönüne yansıma gecikmesi (sn), yürürken. Çubuk yönü değişimi gecikmesizdir (Zelda hissi, Safa Oturum 18).")]
+    public float kameraGecikmeYuruyus = 0.1f;
+    [Tooltip("Aynı gecikme tam koşuda (sn); hızla yürüme değeri arasında karışır.")]
+    public float kameraGecikmeKosma = 0.3f;
+    [Tooltip("Keskin dönüş (BotW tarzı, Safa Oturum 18): hareket yönü ile basılan yön arası bu açıyı geçerse (derece) kısa fren, sonra dön ve hızlan.")]
+    public float keskinDonusAcisi = 120f;
+    [Tooltip("Keskin dönüşün başlaması için en düşük hız (m/s).")]
+    public float keskinDonusHizi = 5f;
+    [Tooltip("Keskin dönüşteki fren ivmesi (m/s²); 13,5 m/s'den yaklaşık 0,25 sn.")]
+    public float keskinFrenIvmesi = 55f;
+    [Tooltip("Keskin dönüş, hız bu değerin altına inince biter (m/s).")]
+    public float keskinDonusBitisHizi = 0.5f;
     [Tooltip("Zıplamada yükselirken yer çekimi.")]
     public float yerCekimi = 20f;
     [Tooltip("Zıplamada düşerken yer çekimi (daha yumuşak iniş).")]
@@ -201,6 +215,7 @@ public class LeylekHareket : MonoBehaviour
     public bool Frenliyor { get; private set; }
     public float DuzeOturmaZamani { get; private set; } = -10f;
     public bool Itiyor { get; private set; }
+    public bool KeskinDonus => durum == Durum.Yerde && keskinDonuyor;
     public float DikeyHiz { get; private set; }
     public float TermikOrani { get; private set; }
     [Tooltip("Son su sıyırma temasının zamanı (Time.time); damlacık ve titreşim okur.")]
@@ -228,6 +243,9 @@ public class LeylekHareket : MonoBehaviour
     float yaw, pitch, yatis;
     float hiz;
     Vector3 yerHizi;
+    bool keskinDonuyor;
+    float kameraYawYumusak;
+    bool kameraYawHazir;
     float dikeyHiz;
     bool ziplandi;
     float kanatT = -1f;
@@ -314,6 +332,8 @@ public class LeylekHareket : MonoBehaviour
         Durum durumOnce = durum;
         durum = yeni;
         durumT = 0f;
+        keskinDonuyor = false;
+        kameraYawHazir = false;
         if (yeni != Durum.Ucus) { kanatT = -1f; kanatItki = kanatYukselis = 0f; kanatBitisSuresi = 10f; }
         // kalkışın bitişi bir kanat vuruşunun bitişi sayılır: hemen ardından alçalma yok (Oturum 16)
         else if (durumOnce == Durum.Kalkis) kanatBitisSuresi = 0f;
@@ -325,15 +345,56 @@ public class LeylekHareket : MonoBehaviour
     {
         durumT += dt;
         Vector2 g = giris.Hareket;
-        Vector3 ileri = KameraIleri();
+
+        // Kamera dönüşü hareket yönüne hıza bağlı gecikmeyle yansır (Zelda hissi, Safa Oturum 18):
+        // koşarken kamera çevrilince leylek kameraya yay çizerek döner; çubuk yönü değişimi gecikmesizdir
+        Vector3 hamIleri = KameraIleri();
+        float kameraYaw = Mathf.Atan2(hamIleri.x, hamIleri.z) * Mathf.Rad2Deg;
+        if (!kameraYawHazir) { kameraYawYumusak = kameraYaw; kameraYawHazir = true; }
+        float onHiz = new Vector2(yerHizi.x, yerHizi.z).magnitude;
+        float gecikme = Mathf.Lerp(kameraGecikmeYuruyus, kameraGecikmeKosma, Mathf.InverseLerp(yurumeHizi, kosmaHizi, onHiz));
+        kameraYawYumusak = Mathf.LerpAngle(kameraYawYumusak, kameraYaw, 1f - Mathf.Exp(-dt / Mathf.Max(gecikme, 0.001f)));
+        Vector3 ileri = Yon(kameraYawYumusak, 0f);
         Vector3 sag = new Vector3(ileri.z, 0f, -ileri.x);
         Vector3 istek = sag * g.x + ileri * g.y;
         if (istek.sqrMagnitude > 1f) istek.Normalize();
 
-        Vector3 hedef = istek * (giris.Itme ? kosmaHizi : yurumeHizi);
-        yerHizi = Vector3.MoveTowards(yerHizi, hedef, yerIvmesi * dt);
-        if (istek.sqrMagnitude > 0.01f)
-            yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(istek.x, istek.z) * Mathf.Rad2Deg, donmeHizi * dt);
+        // Hareket ve dönüş (Safa, Oturum 18): hız yüzün baktığı yönü izler (yana kayma yok), koştukça dönüş yavaşlar;
+        // hızlıyken ters yöne basılırsa BotW gibi kısa fren yapılır, sonra bastığı yöne dönüp hızlanır
+        bool girisVar = istek.sqrMagnitude > 0.01f;
+        Vector3 yatayHiz = new Vector3(yerHizi.x, 0f, yerHizi.z);
+        float hizDegeri = yatayHiz.magnitude;
+        float aciFarki = girisVar && hizDegeri > 0.01f ? Vector3.Angle(yatayHiz, istek) : 0f;
+
+        if (keskinDonuyor)
+        {
+            if (!girisVar || hizDegeri < keskinDonusBitisHizi || aciFarki < 90f) keskinDonuyor = false;
+        }
+        else if (girisVar && hizDegeri > keskinDonusHizi && aciFarki > keskinDonusAcisi)
+            keskinDonuyor = true;
+
+        if (keskinDonuyor)
+        {
+            // fren: yön değişmez, yüz eski yöne bakmaya devam eder
+            yerHizi = Vector3.MoveTowards(yerHizi, Vector3.zero, keskinFrenIvmesi * dt);
+        }
+        else if (!girisVar)
+        {
+            yerHizi = Vector3.MoveTowards(yerHizi, Vector3.zero, yerIvmesi * dt);
+        }
+        else
+        {
+            float donme = Mathf.Lerp(donmeHizi, kosarkenDonmeHizi, Mathf.InverseLerp(yurumeHizi, kosmaHizi, hizDegeri));
+            yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(istek.x, istek.z) * Mathf.Rad2Deg, donme * dt);
+
+            // yüz henüz basılan yöne dönmediyse hız düşük tutulur
+            Vector3 yon = Yon(yaw, 0f);
+            float hedefHiz = istek.magnitude * (giris.Itme ? kosmaHizi : yurumeHizi);
+            hedefHiz *= Mathf.Lerp(0.4f, 1f, Mathf.Clamp01(Vector3.Dot(yon, istek.normalized)));
+            Vector3 hedef = yon * hedefHiz;
+            if (hizDegeri < 0.01f) yerHizi = Vector3.MoveTowards(yerHizi, hedef, yerIvmesi * dt);
+            else yerHizi = Vector3.RotateTowards(yerHizi, hedef, 900f * Mathf.Deg2Rad * dt, yerIvmesi * dt);
+        }
 
         stamina.YerdeDoldur(dt);
 

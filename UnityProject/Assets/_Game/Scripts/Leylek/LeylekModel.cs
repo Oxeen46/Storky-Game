@@ -29,6 +29,8 @@ public class LeylekModel : MonoBehaviour
     [Tooltip("Air Roll düze oturunca sallantının açısı (derece) ve süresi (sn).")]
     public float oturmaGenligi = 6f;
     public float oturmaSuresi = 0.35f;
+    [Tooltip("Keskin dönüşte (koşarken ters yöne basınca) fren sırasında gövdenin geriye yaslanması (derece).")]
+    public float keskinEgilme = 12f;
     [Tooltip("Suda batarken başın kalkması (derece).")]
     public float batmaDiklesmesi = 35f;
     [Tooltip("Burun açısı karışımı: bu açıda (derece) burun pozu tam uygulanır.")]
@@ -156,6 +158,10 @@ public class LeylekModel : MonoBehaviour
         {
             hedefPitch = hareket.Pitch + (hareket.Frenliyor ? frenDiklesmesi : 0f);
             hedefRoll = hareket.Yatis + hareket.CubukDonus * donusEgilmesi;
+        }
+        else if (hareket.KeskinDonus)
+        {
+            hedefPitch = keskinEgilme;
         }
         else if (batiyor)
         {
