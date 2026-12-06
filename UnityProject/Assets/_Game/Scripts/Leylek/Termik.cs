@@ -8,16 +8,16 @@ public class Termik : MonoBehaviour
 {
     // Ayarlar
     [Header("Ayarlar")]
-    [Tooltip("Silindirin çapı (m).")]
-    [Range(5f, 20f)] public float cap = 16f;
+    [Tooltip("Silindirin çapı (m). En küçük termik 32 m (Safa, Oturum 18).")]
+    [Range(32f, 80f)] public float cap = 32f;
     [Tooltip("Tabandan tepeye yükseklik (m). Ana ada ~90, keşif adası ~50, kayalık ~40.")]
     public float yukseklik = 90f;
     [Tooltip("İçinde asılıyken net yükselme (m/s). Yalnızca yükseklik verir; leyleğin hızına dokunmaz.")]
-    public float guc = 10f;
+    public float guc = 15f;
     [Tooltip("İtme tepedeki bu kadar metrede kademeli söner (m).")]
     public float sonmeMesafesi = 10f;
-    [Tooltip("Kenarda gücün kalan oranı (merkezde 1).")]
-    [Range(0f, 1f)] public float kenarOrani = 0.6f;
+    [Tooltip("Kenarda gücün kalan oranı (merkezde 1). 1: kenarda da merkezle aynı güç.")]
+    [Range(0f, 1f)] public float kenarOrani = 1f;
 
     // Deneme görünüşü
     [Header("Deneme görünüşü")]

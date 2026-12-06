@@ -3216,11 +3216,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3845d308adf82a49bdd7ee27e98bc3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
-  cap: 16
+  cap: 32
   yukseklik: 90
-  guc: 10
+  guc: 15
   sonmeMesafesi: 10
-  kenarOrani: 0.6
+  kenarOrani: 1
   halkalariGoster: 1
   halkaRengi: {r: 1, g: 0.85, b: 0.3, a: 0.7}
   halkaSayisi: 6

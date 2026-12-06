@@ -48,6 +48,11 @@ public class LeylekHareket : MonoBehaviour
     public float keskinFrenIvmesi = 55f;
     [Tooltip("Keskin dönüş, hız bu değerin altına inince biter (m/s).")]
     public float keskinDonusBitisHizi = 0.5f;
+    [Tooltip("Dik yüzeyde (enDikEgim üstü) yokuş aşağı kayma ivmesi (m/s²) ve en yüksek kayma hızı (m/s). Safa, Oturum 18.")]
+    public float kaymaIvmesi = 25f;
+    public float kaymaEnFazlaHiz = 12f;
+    [Tooltip("Zemin eğimi ayağın çevresinden 5 noktayla ölçülür: örnek noktaların ayaktan uzaklığı (m).")]
+    public float zeminOrnekUzakligi = 0.25f;
     [Tooltip("Zıplamada yükselirken yer çekimi.")]
     public float yerCekimi = 20f;
     [Tooltip("Zıplamada düşerken yer çekimi (daha yumuşak iniş).")]
@@ -216,6 +221,8 @@ public class LeylekHareket : MonoBehaviour
     public float DuzeOturmaZamani { get; private set; } = -10f;
     public bool Itiyor { get; private set; }
     public bool KeskinDonus => durum == Durum.Yerde && keskinDonuyor;
+    public float ZeminAcisi => zeminAcisi;
+    public bool Kayiyor => durum == Durum.Yerde && zeminDik;
     public float DikeyHiz { get; private set; }
     public float TermikOrani { get; private set; }
     [Tooltip("Son su sıyırma temasının zamanı (Time.time); damlacık ve titreşim okur.")]
@@ -244,6 +251,9 @@ public class LeylekHareket : MonoBehaviour
     float hiz;
     Vector3 yerHizi;
     bool keskinDonuyor;
+    Vector3 kaymaHizi, zeminYokus;
+    bool zeminDik;
+    float zeminAcisi;
     float kameraYawYumusak;
     bool kameraYawHazir;
     float dikeyHiz;
@@ -334,6 +344,7 @@ public class LeylekHareket : MonoBehaviour
         durumT = 0f;
         keskinDonuyor = false;
         kameraYawHazir = false;
+        if (yeni == Durum.Yerde) { kaymaHizi = Vector3.zero; zeminDik = false; }
         if (yeni != Durum.Ucus) { kanatT = -1f; kanatItki = kanatYukselis = 0f; kanatBitisSuresi = 10f; }
         // kalkışın bitişi bir kanat vuruşunun bitişi sayılır: hemen ardından alçalma yok (Oturum 16)
         else if (durumOnce == Durum.Kalkis) kanatBitisSuresi = 0f;
@@ -398,10 +409,14 @@ public class LeylekHareket : MonoBehaviour
 
         stamina.YerdeDoldur(dt);
 
-        if (!YerdeIlerle(yerHizi * dt)) return;
+        // Dik yüzeyde (enDikEgim üstü) yokuş aşağı kayılır; sıkışma yok, zıplama açık (Safa, Oturum 18)
+        if (zeminDik) kaymaHizi = Vector3.MoveTowards(kaymaHizi, zeminYokus * kaymaEnFazlaHiz, kaymaIvmesi * dt);
+        else kaymaHizi = Vector3.MoveTowards(kaymaHizi, Vector3.zero, 3f * kaymaIvmesi * dt);
+
+        if (!YerdeIlerle((yerHizi + kaymaHizi) * dt)) return;
 
         // Checkpoint: sabit yüzeyde 1 sn durunca
-        if (yerHizi.sqrMagnitude < 0.01f)
+        if (yerHizi.sqrMagnitude < 0.01f && !zeminDik)
         {
             durmaSayaci += dt;
             if (durmaSayaci >= checkpointBekleme) CheckpointKaydet();
@@ -415,6 +430,8 @@ public class LeylekHareket : MonoBehaviour
         {
             dikeyHiz = ziplamaHizi;
             ziplandi = true;
+            yerHizi += kaymaHizi;
+            kaymaHizi = Vector3.zero;
             Gec(Durum.Havada);
         }
     }
@@ -448,12 +465,24 @@ public class LeylekHareket : MonoBehaviour
 
         float fark = zemin.point.y - konum.y;
         bool su = SuMu(zemin.collider) || zemin.point.y < denizSeviyesi + 0.05f;
-        bool dik = zemin.normal.y < egimCos;
 
-        if (su || fark > basamak || (dik && fark > 0f))
+        // Eğim ayağın çevresinden ölçülür (tek üçgenin dikliği yanıltmasın; Safa, Oturum 18)
+        Vector3 zn = ZeminNormali(yeni, zemin);
+        zeminAcisi = Vector3.Angle(zn, Vector3.up);
+        bool dik = zn.y < egimCos && !su;
+        zeminDik = dik;
+        if (dik) zeminYokus = new Vector3(zn.x, 0f, zn.z).normalized;   // yokuş aşağı yön
+
+        if (su || fark > basamak)
         {
-            // suya veya dik yokuşa girilmez
+            // suya veya yüksek basamağa girilmez
             yerHizi = Vector3.zero;
+            return true;
+        }
+        if (dik && fark > 0f)
+        {
+            // dik yokuşa çıkılmaz: yokuş yukarı hız atılır, yana gidilebilir; kayma YerdeGuncelle'de aşağı taşır
+            if (Vector3.Dot(adim, zeminYokus) < 0f) yerHizi = Vector3.ProjectOnPlane(yerHizi, zeminYokus);
             return true;
         }
         if (fark < -basamak)
@@ -470,6 +499,8 @@ public class LeylekHareket : MonoBehaviour
 
     void DusmeyeGec()
     {
+        yerHizi += kaymaHizi;
+        kaymaHizi = Vector3.zero;
         dikeyHiz = 0f;
         ziplandi = false;
         Gec(Durum.Havada);
@@ -969,6 +1000,21 @@ public class LeylekHareket : MonoBehaviour
     {
         float yukari = basamak + 0.5f;
         return Physics.Raycast(ayak + Vector3.up * yukari, Vector3.down, out hit, yukari + asagiMesafe, carpismaKatmanlari, QueryTriggerInteraction.Ignore);
+    }
+
+    // Zemin normali: merkez ışın ve ayağın çevresindeki 4 ışının ortalaması (low poly yüzlerin tek tek dikliği yanıltmasın)
+    Vector3 ZeminNormali(Vector3 ayak, RaycastHit merkez)
+    {
+        Vector3 toplam = merkez.normal;
+        float yukari = basamak + 0.5f;
+        for (int i = 0; i < 4; i++)
+        {
+            Vector3 ofset = Quaternion.Euler(0f, i * 90f, 0f) * Vector3.forward * zeminOrnekUzakligi;
+            if (Physics.Raycast(ayak + ofset + Vector3.up * yukari, Vector3.down, out RaycastHit h, yukari + basamak + 1f, carpismaKatmanlari, QueryTriggerInteraction.Ignore)
+                && !SuMu(h.collider) && Mathf.Abs(h.point.y - merkez.point.y) < 1f)
+                toplam += h.normal;
+        }
+        return toplam.normalized;
     }
 
     float YerMesafesi(float enFazla)

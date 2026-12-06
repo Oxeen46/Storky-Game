@@ -137,7 +137,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Stamina barı | Zelda BotW tarzı; yeşil, 25 altında sarı, 10 altında kırmızı. | Düşük stamina sesi yok. |
 | Rüzgâr ve zaman | Genel rüzgâr sistemi yok. Gün döngüsü yok. | |
 | Dünya sınırı | 120 m'den sonra A'nın verdiği yükseklik azalır, 150 m'de sıfır; termikler 120 m'yi geçmez. Harita kenarında, adalardan ~1 km uzakta yoğunlaşan sis; leylek nazikçe geri çevrilir. | Görünmez duvar yok. |
-| Termik | Dikey silindir, çapı 5–20 m; adalarda ve denizdeki büyük kayalıklarda, açık denizde yok. İçinde tepeye yükselinir (asılıyken net ~10 m/s), itme son ~10 m'de söner. Termik yalnızca yükseklik verir; leyleğin hızına dokunmaz, hızı kontrol etmek oyuncuya aittir. | L2 ile paraşüt pozunda yerinde yükselinir; daire çizmek gerekmez. |
+| Termik | Dikey silindir, çapı en az 32 m (en küçük termik prototipin boyutu); adalarda ve denizdeki büyük kayalıklarda, açık denizde yok. İçinde tepeye yükselinir (asılıyken net 15 m/s, merkezde ve kenarda aynı), itme son ~10 m'de söner. Termik yalnızca yükseklik verir; leyleğin hızına dokunmaz, hızı kontrol etmek oyuncuya aittir. | L2 ile paraşüt pozunda yerinde yükselinir; daire çizmek gerekmez. Safa, Oturum 18: çap 16 → 32 m, güç 10 → 15 m/s, kenarda azalma kaldırıldı. Daha büyük termik sınıfları (orta, büyük) sonra kararlaştırılacak. |
 | Termik ve checkpoint | Termik aynı zamanda checkpoint'tir. | |
 | Termik yükseklikleri | Kayalık ~40 m, keşif adası ~50 m, ana ada ~90 m. | |
 | Termik sayısı | Her ana adada 1 büyük, her keşif adasında 1 küçük; ayrıca büyük kayalıklarda. | |
@@ -159,6 +159,8 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Yerde | Durma, yürüme (3,5 m/s; Safa, Oturum 17), R2 ile koşma (13,5 m/s), A ile zıplama. Yürüme ve koşmada ayak yere basarken kaymaz. | Etkileşim yalnızca yerde. |
+| Yerde dönüş | Hız yüzün baktığı yönü izler (yana kayma yok); koştukça dönüş yavaşlar (yürümede 540°/sn, tam koşuda 170°/sn), koşarken yay çizerek dönülür. Hızlıyken (5 m/s üstü) hareket yönüne 120°'den fazla ters yöne basılırsa BotW gibi kısa fren yapılır (~0,25 sn, gövde ~12° geriye yaslanır), sonra bastığı yöne dönüp hızlanır. Dönüş için özel animasyon klibi yok, kodla verilir. | Safa, Oturum 18; BotW tarzı. |
+| Kamera ve yürüme yönü | Kamera çevrilince hareket yönü kameraya hıza bağlı gecikmeyle yetişir (yürürken ~0,1 sn, tam koşuda ~0,3 sn); çubuk yönü değişimi gecikmesizdir. | Safa, Oturum 18; Zelda hissi. |
 | Kalkış | A → zıplama; havadayken tekrar A → kalkış (2–3 güçlü vuruş) → uçuş. Kalkış bedava: duruştan ve yürürken ~6 m, koşarak ~4 m yükselinir; havaya o anki hızla çıkılır (dururken 0, yürürken ~3,5, koşarken ~13,5 m/s; Safa, Oturum 15; yürüme Oturum 17'de 4,5'ten 3,5'e indi). Zıplama tamponu: zıplamadan inerken yere çok yakınken (son ~0,26 sn, ~1 m; Oturum 16'da 2 katı) A uçuşa geçirmez, konunca yeniden zıplatır. | Çatıdan düşerken A kanat açar. |
 | İniş | L2 → fren → iniş. | |
 | Fizik ve animasyon | Hareketi fizik sürer, animasyon değil (root motion kapalı). | Vuruş kuvveti animasyon olayıyla senkron. |
