@@ -19,11 +19,19 @@ public class Termik : MonoBehaviour
     [Tooltip("Kenarda gücün kalan oranı (merkezde 1). 1: kenarda da merkezle aynı güç.")]
     [Range(0f, 1f)] public float kenarOrani = 1f;
 
-    // Deneme görünüşü
-    [Header("Deneme görünüşü")]
-    public bool halkalariGoster = true;
-    public Color halkaRengi = new Color(1f, 0.85f, 0.3f, 0.7f);
-    public int halkaSayisi = 6;
+    // Görünüş: Zelda tarzı yukarı hava akımı; yukarı süzülen ince rüzgâr çizgileri, sınır çizgisi yok (Safa, Oturum 18)
+    [Header("Görünüş")]
+    public bool gorunusGoster = true;
+    public Color cizgiRengi = new Color(1f, 1f, 1f, 0.35f);
+    [Tooltip("Saniyede doğan rüzgâr çizgisi sayısı.")]
+    public float cizgiSayisi = 60f;
+    [Tooltip("Çizgilerin yukarı süzülme hızı (m/s).")]
+    public float cizgiYukselmeHizi = 12f;
+    [Tooltip("Çizgilerin termik ekseni çevresinde dönme hızı (radyan/sn); spiral için.")]
+    public float cizgiDonmeHizi = 0.4f;
+    [Tooltip("Çizgi kalınlığı aralığı (m) ve uzunluğunun kalınlığa oranı.")]
+    public Vector2 cizgiKalinligi = new Vector2(0.05f, 0.1f);
+    public float cizgiUzunlukOrani = 35f;
 
     // Bütün termikler (leylek buradan sorar)
     static readonly List<Termik> hepsi = new List<Termik>();
@@ -35,7 +43,7 @@ public class Termik : MonoBehaviour
 
     void Start()
     {
-        if (halkalariGoster) HalkalariKur();
+        if (gorunusGoster) GorunusuKur();
     }
 
     // İtme oranı: 0 dışarıda, 1 merkezde ve tepeden uzakta
@@ -65,36 +73,70 @@ public class Termik : MonoBehaviour
         return enIyi;
     }
 
-    // Deneme halkaları (oyunda kalmayacak)
-    void HalkalariKur()
+    // Yukarı hava akımı: tabanda doğan ince beyaz çizgiler spiral çizerek tepeye süzülür, başta ve sonda silikleşir
+    void GorunusuKur()
     {
-        var mat = new Material(Shader.Find("Sprites/Default"));
-        int adim = 40;
-        float r = cap * 0.5f;
-        for (int h = 0; h <= halkaSayisi; h++)
-        {
-            float y = yukseklik * h / Mathf.Max(1, halkaSayisi);
-            var go = new GameObject("Halka" + h);
-            go.transform.SetParent(transform, false);
-            var lr = go.AddComponent<LineRenderer>();
-            lr.sharedMaterial = mat;
-            lr.useWorldSpace = false;
-            lr.loop = true;
-            lr.widthMultiplier = 0.15f;
-            lr.startColor = lr.endColor = halkaRengi;
-            lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            lr.positionCount = adim;
-            for (int i = 0; i < adim; i++)
-            {
-                float a = i * Mathf.PI * 2f / adim;
-                lr.SetPosition(i, new Vector3(Mathf.Cos(a) * r, y, Mathf.Sin(a) * r));
-            }
-        }
+        var go = new GameObject("RuzgarCizgileri");
+        go.transform.SetParent(transform, false);
+        var ps = go.AddComponent<ParticleSystem>();
+        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+        float omur = yukseklik / Mathf.Max(0.1f, cizgiYukselmeHizi);
+        var ana = ps.main;
+        ana.loop = true;
+        ana.prewarm = true;
+        ana.simulationSpace = ParticleSystemSimulationSpace.Local;
+        ana.startLifetime = omur;
+        ana.startSpeed = 0f;
+        ana.startSize = new ParticleSystem.MinMaxCurve(cizgiKalinligi.x, cizgiKalinligi.y);
+        ana.startColor = cizgiRengi;
+        ana.gravityModifier = 0f;
+        ana.maxParticles = Mathf.CeilToInt(cizgiSayisi * omur * 1.3f) + 10;
+
+        var salim = ps.emission;
+        salim.rateOverTime = cizgiSayisi;
+
+        // Taban dairesi: XZ düzleminde, çapın içinde rastgele
+        var sekil = ps.shape;
+        sekil.enabled = true;
+        sekil.shapeType = ParticleSystemShapeType.Circle;
+        sekil.radius = cap * 0.5f * 0.95f;
+        sekil.radiusThickness = 1f;
+        sekil.rotation = new Vector3(-90f, 0f, 0f);
+
+        // Yukarı süzülme ve eksen çevresinde dönme (spiral)
+        var hiz = ps.velocityOverLifetime;
+        hiz.enabled = true;
+        hiz.space = ParticleSystemSimulationSpace.Local;
+        hiz.x = new ParticleSystem.MinMaxCurve(0f);
+        hiz.y = new ParticleSystem.MinMaxCurve(cizgiYukselmeHizi);
+        hiz.z = new ParticleSystem.MinMaxCurve(0f);
+        hiz.orbitalY = new ParticleSystem.MinMaxCurve(cizgiDonmeHizi);
+
+        // Ömür boyunca yumuşak belirip silinir
+        var renk = ps.colorOverLifetime;
+        renk.enabled = true;
+        var g = new Gradient();
+        g.SetKeys(
+            new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+            new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.12f), new GradientAlphaKey(1f, 0.75f), new GradientAlphaKey(0f, 1f) });
+        renk.color = g;
+
+        // Çizgi: hız yönünde uzayan düz şerit
+        var r = go.GetComponent<ParticleSystemRenderer>();
+        r.renderMode = ParticleSystemRenderMode.Stretch;
+        r.lengthScale = cizgiUzunlukOrani;
+        r.velocityScale = 0f;
+        r.sharedMaterial = new Material(Shader.Find("Sprites/Default"));
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+
+        ps.Play();
     }
 
-    void OnDrawGizmos()
+    void OnDrawGizmosSelected()
     {
-        Gizmos.color = halkaRengi;
+        Gizmos.color = new Color(1f, 0.85f, 0.3f, 0.7f);
         Vector3 t = Taban;
         float r = cap * 0.5f;
         for (int i = 0; i < 4; i++)

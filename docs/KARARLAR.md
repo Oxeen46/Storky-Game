@@ -141,7 +141,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Termik ve checkpoint | Termik aynı zamanda checkpoint'tir. | |
 | Termik yükseklikleri | Kayalık ~40 m, keşif adası ~50 m, ana ada ~90 m. | |
 | Termik sayısı | Her ana adada 1 büyük, her keşif adasında 1 küçük; ayrıca büyük kayalıklarda. | |
-| Termik görünüşü | Tepede küçük low poly bulut, spiral yükselen tüy, yaprak ve toz parçacıkları, hafif ısı dalgalanması, içeride yumuşak rüzgâr sesi. | Hep açık ve sabit; ayarlanabilir Termik prefab'ı (çap, yükseklik, güç). |
+| Termik görünüşü | Zelda tarzı yukarı hava akımı: tabandan tepeye spiral çizerek süzülen ince beyaz rüzgâr çizgileri; sınır çizgisi yok. Sonradan eklenecekler (henüz kararlaştırılmadı): tepede küçük low poly bulut, yükselen tüy ve yaprak, taban tozu, hafif ısı dalgalanması, içeride yumuşak rüzgâr sesi. | Hep açık ve sabit; ayarlanabilir Termik prefab'ı (çap, yükseklik, güç). Safa, Oturum 18: yalnızca rüzgâr çizgileri yapıldı. |
 
 ## Kontroller ve kamera
 
@@ -160,6 +160,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | --- | --- | --- |
 | Yerde | Durma, yürüme (3,5 m/s; Safa, Oturum 17), R2 ile koşma (13,5 m/s), A ile zıplama. Yürüme ve koşmada ayak yere basarken kaymaz. | Etkileşim yalnızca yerde. |
 | Yerde dönüş | Hız yüzün baktığı yönü izler (yana kayma yok); koştukça dönüş yavaşlar (yürümede 540°/sn, tam koşuda 170°/sn), koşarken yay çizerek dönülür. Hızlıyken (5 m/s üstü) hareket yönüne 120°'den fazla ters yöne basılırsa BotW gibi kısa fren yapılır (~0,25 sn, gövde ~12° geriye yaslanır), sonra bastığı yöne dönüp hızlanır. Dönüş için özel animasyon klibi yok, kodla verilir. | Safa, Oturum 18; BotW tarzı. |
+| Eğim | Yürünebilir eğim sınırı 50°; zemin eğimi ayağın çevresinden 5 noktayla ölçülür (low poly yüzlerin tek tek dikliği yanıltmaz). Sınırın üstündeki yüzeyde yürüyerek çıkılmaz, leylek yokuş aşağı kayar (ivme 25 m/s², en çok 12 m/s); kayarken zıplanabilir, sıkışma olmaz. | Safa, Oturum 18; oyunlardaki standart (yürünebilir sınır + kayma + geniş zemin ölçümü). |
 | Kamera ve yürüme yönü | Kamera çevrilince hareket yönü kameraya hıza bağlı gecikmeyle yetişir (yürürken ~0,1 sn, tam koşuda ~0,3 sn); çubuk yönü değişimi gecikmesizdir. | Safa, Oturum 18; Zelda hissi. |
 | Kalkış | A → zıplama; havadayken tekrar A → kalkış (2–3 güçlü vuruş) → uçuş. Kalkış bedava: duruştan ve yürürken ~6 m, koşarak ~4 m yükselinir; havaya o anki hızla çıkılır (dururken 0, yürürken ~3,5, koşarken ~13,5 m/s; Safa, Oturum 15; yürüme Oturum 17'de 4,5'ten 3,5'e indi). Zıplama tamponu: zıplamadan inerken yere çok yakınken (son ~0,26 sn, ~1 m; Oturum 16'da 2 katı) A uçuşa geçirmez, konunca yeniden zıplatır. | Çatıdan düşerken A kanat açar. |
 | İniş | L2 → fren → iniş. | |
