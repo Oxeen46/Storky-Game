@@ -2,7 +2,7 @@
 
 **Son oturum:** [Oturum 19](oturumlar/Oturum-19.md) · Çevre model listesi ve Meshy hazırlığı
 
-**Aşama:** `Dunya` sahnesinde boyanmış çıplak dünya (iki ana ada, 5 adacık, 4 keşif adası, 9 kayalık, 2 nehir), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16), bir termik prototipi (Oturum 18: 32 m çap, 15 m/s, rüzgâr çizgileri) ve ölçek denemesi (ağaçlar, ev) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Bitki ve gerçek bina yok.
+**Aşama:** `Dunya` sahnesinde boyanmış çıplak dünya (iki ana ada, 5 adacık, 4 keşif adası, 9 kayalık, 2 nehir), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16), bir termik prototipi (Oturum 18: 32 m çap, 15 m/s, rüzgâr çizgileri) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Bitki ve gerçek bina yok.
 
 **Dünya bir temeldir, son hali değil (Safa, Oturum 13):** İleride kayalıklar, yeni adacıklar ve başka ayrıntılar eklenecek. Yeni bir yer eklemek `DunyaPlani.json`'a girdi eklemek ve araziyi yeniden üretmektir.
 
@@ -30,6 +30,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Bekleyen testler
 
+- **Modeller hakkında Safa'nın kararı bekleniyor (Oturum 20):** Meshy Liste 1'den 57 boyalı model var. 19'u `Dunya` sahnesinde `Yerlesim` altında (ilk taslak, çarpışmalar geçici). İnceleme için 57'si leyleğin başlangıç noktasının etrafında `Inceleme` grubunda; bu grup ve `Models/Inceleme/` geçicidir, commit edilmedi. Eski ölçek denemesi nesneleri sahneden kaldırıldı. Safa kararını iletecek.
 - **Oturum 18 testleri tamam (Safa, Oturum 19):** yerde hareket, eğim ve kayma, termik. Rüzgâr çizgilerinin ayarı polish olarak sonra. Doğrulanmamış şüphe: termikte ileri hız `yavasBurunAcisi` yüzünden kendiliğinden artıyor olabilir.
 - **Oturum 17 testleri tamam (Safa, Oturum 18); ayrıntılı polish ileride.** Kapaklanma ve ragdoll ayrıntısı aşağıdaki notlarda.
 - Uçuş ayarı 12 (yukarıda madde 3): Air Roll ve dönüş hızları, burnu dik tutup hızı sıfıra indirme (asılı kalmamalı), yavaş süzülmede toparlanma, duruştan kalkış ve ilk vuruş (alçalma artık 4,5 m/sn'den başlıyor ama kalkış ve vuruşta 0,5 sn muaf), vuruş başına kazanılan yükseklik (artık daha fazla; çok güçlüyse vuruş yüksekliği düşürülür), zıplama tamponu (çift zıplama hissi, istemeden uçuşa geçmeme). Önceki ayarlardan kalanlar: ağaçtan kendini bırakma, karada alçak uçuş, R2'ye karşı kanadın değeri.
