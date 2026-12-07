@@ -155,10 +155,23 @@ Satır ve sütun 0'dan başlar; satır 0 en üstte. Hücre merkezinin UV'si: `u 
 
 ## 10. Çarpışma (collider)
 
-- Önce en basit biçim: kutu, küre, kapsül. Bir ev genelde 1 kutu (gövde) + 1–2 kutu veya basit mesh (çatı).
-- Mesh collider yalnızca arazi, çatı ve kaya için; görüntü mesh'inden ayrı, sadeleştirilmiş bir çarpışma mesh'i kullanılır (`_Carpisma` son ekiyle dışa aktarılır). Unity'de bir içe aktarma betiği bu mesh'i otomatik olarak collider yapar ve görüntüsünü kapatır.
+Çarpışma şekli görünüşten sadedir; görüntü mesh'i hiçbir zaman olduğu gibi collider yapılmaz.
+
+| Varlık | Çarpışma |
+| --- | --- |
+| Küçük veya narin eşya (en uzun kenarı yaklaşık 0,5 m'nin altında ya da leyleğin konamayacağı kadar ince) | Yok |
+| Kasa, sepet, balya, mobilya | Tek kutu |
+| İnsan, direk, heykel gibi dikey ve ince nesne | Kapsül |
+| Çuval, küp, ağ yığını gibi yuvarlak veya düzensiz orta boy eşya | Tek dışbükey kabuk (convex hull) |
+| Tezgâh, araba, tekne, kuyu, bina, kemer, kaya | Birkaç kutu, kapsül veya dışbükey kabuk; kemer ve kapının içinden geçilir |
+| Ağaç | Yalnızca gövde; yaprakta çarpışma yok |
+| Arazi | Kendi mesh'i veya sadeleştirilmiş hâli |
+
+- Önce en basit biçim denenir: kutu, küre, kapsül; yetmezse dışbükey kabuk. İçbükey (non-convex) mesh collider yalnızca arazi ve dışbükey parçalarla kurulamayan çatı veya kaya içindir.
+- Karar üçgen sayısına göre değil, boyuta ve oyuncunun konup çarpabilmesine göre verilir.
+- Leyleğin sığmayacağı dar aralık bırakılmaz: aralık ya çarpışmada kapatılır ya da en az 1 m olur.
+- Şekil iki yoldan biriyle kurulur: prefab üzerinde Unity'de, ya da Blender'dan ayrı, sade bir `_Carpisma` mesh'iyle (içe aktarma betiği bu mesh'i otomatik olarak collider yapar ve görüntüsünü kapatır).
 - Arazi parçalarında ve modüler kitte çarpışma kenarları da birebir hizalıdır; leyleğin takılacağı basamak veya aralık kalmaz.
-- Küçük dekorda (12–250 üçgen) çarpışma yalnızca oyuncu ona konabiliyorsa veya çarpabiliyorsa eklenir.
 
 ## 11. Dosyalar, isimler ve dışa aktarma
 
@@ -196,7 +209,7 @@ Bir varlık repoya girmeden önce:
 3. Tek materyal; renkler doğru palet hücrelerinde, hücre kenarına taşmıyor.
 4. Ters normal, delik, gereksiz iç yüz yok; alttan ve yandan bakıldığında boşluk yok.
 5. Uzakta sadeleşme uçuş hızında göze batmıyor; en sade hâlde de silüet tanınıyor.
-6. Collider oynanışa yetiyor, fazlası yok; çatı ve kaya üstüne konulabiliyor.
+6. Collider bölüm 10'a uygun, fazlası yok; Play modunda yanında yürüyüp üstüne zıplayınca leylek takılmıyor, çatı ve kaya üstüne konulabiliyor.
 7. Karakterde yürüme, kalkış, kanat vuruşu, süzülme, fren ve konmanın uç pozlarında kanat kökü hacmini koruyor, ayak zeminde kaymıyor; süzülme ve fren pozu arkadan ayırt ediliyor.
 8. Oyun kamerasında, yoğun bir rotada, kopyalarıyla ve gölgeleriyle birlikte bakıldı.
 
