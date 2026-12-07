@@ -1,12 +1,14 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 18](oturumlar/Oturum-18.md) · Yerde hareket, termik, eğim
+**Son oturum:** [Oturum 19](oturumlar/Oturum-19.md) · Çevre model listesi ve Meshy hazırlığı
 
 **Aşama:** `Dunya` sahnesinde boyanmış çıplak dünya (iki ana ada, 5 adacık, 4 keşif adası, 9 kayalık, 2 nehir), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16), bir termik prototipi (Oturum 18: 32 m çap, 15 m/s, rüzgâr çizgileri) ve ölçek denemesi (ağaçlar, ev) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Bitki ve gerçek bina yok.
 
 **Dünya bir temeldir, son hali değil (Safa, Oturum 13):** İleride kayalıklar, yeni adacıklar ve başka ayrıntılar eklenecek. Yeni bir yer eklemek `DunyaPlani.json`'a girdi eklemek ve araziyi yeniden üretmektir.
 
 ## Sıradaki
+
+**Önce (12 Aralık'tan önce):** Meshy aylık kredisi yenilenmeden Liste 1 üretilecek (yeni oturum; prompt ve liste `Others/Storky-Others/Istekler/2026-12-07_Props_Meshy_Liste1_*`). Ham GLB'ler `Varliklar/<Ad>/` altına iner; sonra Blender temizliği ve palet boyama. Blender'da yapılacaklar `2026-12-07_Props_Blender_Listesi.md`'de.
 
 1. **Storky'de kalan sorunlar (Safa, Oturum 17):** Safa "başka sorunlar da var" dedi; kanat, koşma, yürüme, kamera, kapaklanma ve inişte kayma düzeltildi, Oturum 18'de kapaklanma sonrası bozulma, keskin dönüş ve kamera gecikmesi de düzeltildi; ayrıntılı polish ileride (Safa). Seçim sayfasındaki yürüme ve kapaklanma videoları eski (istenirse yenilenir). Kullanılmayan `LeylekGorunus.cs` istenirse silinir. Sonra B grubu animasyonlar (KARARLAR Genel "Leylek animasyonları").
 2. **Hız ve yükseklik dönüşümü (Safa, Oturum 18):** Hızlıyken burun yukarı kaldırılınca leylek yükseliyor ama aşırı hız kaybediyor; yükseklik kazancı yeterli, sorun hız kaybı. Hız ↔ yükseklik dönüşümü düzeltilecek: hızın tamamı yüksekliğe dönüşmemeli (iyi olmuyor) ve kanat çırpma gereksiz hale gelmemeli. İlgili kod: `LeylekHareket.UcusGuncelle` (`hiz -= yercekimi * sinP`, sürüklenme, yavaş süzülme); eski ölçüm: 18 → 12 m/s yavaşlarken ~13 m kazanılır (g = 6).
@@ -28,9 +30,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Bekleyen testler
 
-- **Yerde hareket (Oturum 18):** Safa denedi, commit edildi; birkaç oyunda daha bakılacak: koşarken ters yöne basınca fren ve dönüş (`keskinDonusAcisi` 120, `keskinFrenIvmesi` 55), kamera çevrilince yay çizerek dönüş (`kameraGecikmeYuruyus` 0,1 / `kameraGecikmeKosma` 0,3, `kosarkenDonmeHizi` 170).
-- **Eğim ve kayma (Oturum 18):** 50° üstünde yokuş aşağı kayma (`kaymaIvmesi` 25, `kaymaEnFazlaHiz` 12), zemin eğimi 5 noktadan ölçülür; F2'de "Zemin açı°" ve KAYIYOR yazar. Eski sıkışma yeniden olursa F2'deki açıyı ve yeri yaz. Doğrulanmayan ihtimal: zemin ışını kayalığın içinden başlayıp yer bulamıyor (yerle havayı sürekli değiştirme).
-- **Termik (Oturum 18):** 32 m çap, 15 m/s, kenarda azalma yok (Dunya'daki tek termik). Rüzgâr çizgilerinin ayarı (yoğunluk, hız, kalınlık) polish olarak sonra; yaprak, tüy, toz, ısı dalgası yapılmadı. Termikte ileri hız artışı şüphesi: yavaş süzülmedeki burun aşağı kuralı (`yavasBurunAcisi`) hızı kendiliğinden artırıyor olabilir; doğrulanmadı.
+- **Oturum 18 testleri tamam (Safa, Oturum 19):** yerde hareket, eğim ve kayma, termik. Rüzgâr çizgilerinin ayarı polish olarak sonra. Doğrulanmamış şüphe: termikte ileri hız `yavasBurunAcisi` yüzünden kendiliğinden artıyor olabilir.
 - **Oturum 17 testleri tamam (Safa, Oturum 18); ayrıntılı polish ileride.** Kapaklanma ve ragdoll ayrıntısı aşağıdaki notlarda.
 - Uçuş ayarı 12 (yukarıda madde 3): Air Roll ve dönüş hızları, burnu dik tutup hızı sıfıra indirme (asılı kalmamalı), yavaş süzülmede toparlanma, duruştan kalkış ve ilk vuruş (alçalma artık 4,5 m/sn'den başlıyor ama kalkış ve vuruşta 0,5 sn muaf), vuruş başına kazanılan yükseklik (artık daha fazla; çok güçlüyse vuruş yüksekliği düşürülür), zıplama tamponu (çift zıplama hissi, istemeden uçuşa geçmeme). Önceki ayarlardan kalanlar: ağaçtan kendini bırakma, karada alçak uçuş, R2'ye karşı kanadın değeri.
 - Yeni bulutlar oyunda uçarak görülecek (boy, yükseklik, sıklık).
