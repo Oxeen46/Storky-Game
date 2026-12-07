@@ -276,6 +276,7 @@ public class LeylekHareket : MonoBehaviour
     Termik oncekiTermik;
     float frenOrani;
     float dususTepeY;
+    float takilmaSuresi;   // havada düşmesi gerekirken yerinde kaldığı süre
     float ziplamaTamponZamani = -10f;
 
     // Checkpoint
@@ -348,7 +349,7 @@ public class LeylekHareket : MonoBehaviour
         if (yeni != Durum.Ucus) { kanatT = -1f; kanatItki = kanatYukselis = 0f; kanatBitisSuresi = 10f; }
         // kalkışın bitişi bir kanat vuruşunun bitişi sayılır: hemen ardından alçalma yok (Oturum 16)
         else if (durumOnce == Durum.Kalkis) kanatBitisSuresi = 0f;
-        if (yeni == Durum.Havada) dususTepeY = transform.position.y;
+        if (yeni == Durum.Havada) { dususTepeY = transform.position.y; takilmaSuresi = 0f; }
     }
 
     // Yerde
@@ -439,19 +440,24 @@ public class LeylekHareket : MonoBehaviour
     // Yatay adım atar, zemine oturtur. Yer biterse düşmeye geçer ve false döner.
     bool YerdeIlerle(Vector3 adim)
     {
+        // küre bir duvarın içinde kaldıysa SphereCast onu görmez: önce yatayda dışarı çıkılır
+        DisariIt(Merkez, yaricap, carpismaKatmanlari & ~(1 << suKatmani), true);
         Vector3 konum = transform.position;
 
-        if (adim.sqrMagnitude > 1e-10f)
+        // duvar boyunca kayılır; kayılan yön de denetlenir, köşede iki duvar arasına girilmez
+        Vector3 ilkDuvar = Vector3.zero;
+        for (int tur = 0; tur < 3 && adim.sqrMagnitude > 1e-10f; tur++)
         {
             float mes = adim.magnitude;
             Vector3 yon = adim / mes;
-            if (Physics.SphereCast(konum + Vector3.up * merkezYuksekligi, yaricap, yon, out RaycastHit duvar, mes + deri, carpismaKatmanlari, QueryTriggerInteraction.Ignore)
-                && duvar.normal.y < egimCos)
-            {
-                Vector3 duvarYatay = new Vector3(duvar.normal.x, 0f, duvar.normal.z).normalized;
-                adim = Vector3.ProjectOnPlane(adim, duvarYatay);
-                yerHizi = Vector3.ProjectOnPlane(yerHizi, duvarYatay);
-            }
+            if (!Physics.SphereCast(konum + Vector3.up * merkezYuksekligi, yaricap, yon, out RaycastHit duvar, mes + deri, carpismaKatmanlari, QueryTriggerInteraction.Ignore)
+                || duvar.normal.y >= egimCos)
+                break;
+            Vector3 duvarYatay = new Vector3(duvar.normal.x, 0f, duvar.normal.z).normalized;
+            adim = Vector3.ProjectOnPlane(adim, duvarYatay);
+            yerHizi = Vector3.ProjectOnPlane(yerHizi, duvarYatay);
+            if (tur == 0) ilkDuvar = duvarYatay;
+            else if (tur == 2 || Vector3.Dot(adim, ilkDuvar) < -1e-6f) adim = Vector3.zero;
         }
 
         Vector3 yeni = konum + adim;
@@ -536,20 +542,37 @@ public class LeylekHareket : MonoBehaviour
         dususTepeY = Mathf.Max(dususTepeY, transform.position.y);
         Vector3 hiz3 = yerHizi + Vector3.up * dikeyHiz;
 
-        if (Tasi(hiz3 * dt, out RaycastHit hit))
+        // çarpılan yüzey zemin değilse adımın kalanı yüzey boyunca kaydırılır (duvara yaslanınca havada asılı kalınmaz)
+        float baslangicY = transform.position.y;
+        Vector3 hareket = hiz3 * dt;
+        for (int tur = 0; tur < 2; tur++)
         {
+            Vector3 once = transform.position;
+            if (!Tasi(hareket, out RaycastHit hit)) break;
+            Vector3 n = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
             if (hit.normal.y >= egimCos || SuMu(hit.collider))
             {
+                // yalnız küre kenara değdiyse ve ayağın altı boşsa konulmaz, kenardan dışarı kayılır
+                if (!SuMu(hit.collider) && !ZeminBul(transform.position, basamak, out _))
+                {
+                    yerHizi = n * Mathf.Max(yerHizi.magnitude, yurumeHizi);
+                    break;
+                }
                 // kanatsız düşüşte ölçü düşülen yüksekliktir (Safa, Oturum 15): güvenli yükseklikten alçaksa konulur
                 bool yuksektenDustu = dususTepeY - transform.position.y > guvenliDusmeYuksekligi;
                 if (SuMu(hit.collider) || yuksektenDustu) Kapaklan(SuMu(hit.collider));
                 else Kon();
                 return;
             }
-            Vector3 n = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
             yerHizi = Vector3.ProjectOnPlane(yerHizi, n);
             if (hit.normal.y < -0.5f && dikeyHiz > 0f) dikeyHiz = 0f;
+            hareket = Vector3.ProjectOnPlane(hareket - (transform.position - once), hit.normal);
         }
+
+        // iki yüzey arasına sıkışıp düşemiyorsa olduğu yere konar
+        bool dusemiyor = dikeyHiz < -2f && baslangicY - transform.position.y < -dikeyHiz * dt * 0.25f;
+        takilmaSuresi = dusemiyor ? takilmaSuresi + dt : 0f;
+        if (takilmaSuresi > 0.25f) { Kon(); return; }
 
         if (transform.position.y < denizSeviyesi) Kapaklan(true);
     }
@@ -979,8 +1002,9 @@ public class LeylekHareket : MonoBehaviour
         return false;
     }
 
-    // Küre bir yüzeyin içindeyse leyleği en kısa yoldan dışarı iter
-    void DisariIt(Vector3 merkez, float r, int maske)
+    // Küre bir yüzeyin içindeyse leyleği en kısa yoldan dışarı iter.
+    // yalnizYatay: yerde yürürken zemin sayılan yüzeyler atlanır, duvarlardan yalnızca yana çıkılır
+    void DisariIt(Vector3 merkez, float r, int maske, bool yalnizYatay = false)
     {
         if (olcuKuresi == null) return;
         olcuKuresi.radius = r;
@@ -991,7 +1015,14 @@ public class LeylekHareket : MonoBehaviour
             Collider c = ortusenler[i];
             if (c == olcuKuresi) continue;
             if (Physics.ComputePenetration(olcuKuresi, merkez + toplam, Quaternion.identity, c, c.transform.position, c.transform.rotation, out Vector3 yon, out float mesafe))
-                toplam += yon * (mesafe + 0.005f);
+            {
+                if (!yalnizYatay) toplam += yon * (mesafe + 0.005f);
+                else if (yon.y < egimCos)
+                {
+                    Vector3 yatay = new Vector3(yon.x, 0f, yon.z);
+                    toplam += yatay.normalized * Mathf.Min((mesafe + 0.005f) / Mathf.Max(yatay.magnitude, 0.3f), r);
+                }
+            }
         }
         transform.position += toplam;
     }
