@@ -93,7 +93,7 @@ function kayaKiyi(k) {
 
 const karalar = [];
 for (const ada of plan.adalar) karalar.push({ ad: ada.ad, tr: ada.tr, tur: ada.tur, kiyi: kiyiUret(ada, ada.tur === "ana" ? 360 : 120), ada });
-plan.kayaliklar.forEach((k, i) => karalar.push({ ad: (k.tur === "buyuk" ? "Büyük kayalık " : "Küçük kayalık ") + (i + 1), tr: "", tur: "kaya_" + k.tur, kiyi: kayaKiyi(k), kaya: k }));
+plan.kayaliklar.forEach((k, i) => karalar.push({ ad: ({ buyuk: "Büyük kayalık ", orta: "Orta kayalık ", kucuk: "Küçük kayalık " }[k.tur]) + (i + 1), tr: "", tur: "kaya_" + k.tur, kiyi: kayaKiyi(k), kaya: k }));
 
 // ---------- Bölge haritası (ana adalar) ----------
 

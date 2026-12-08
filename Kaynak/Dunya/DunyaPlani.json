@@ -962,8 +962,8 @@
     {
       "tur": "buyuk",
       "konum": [
-        -950,
-        800
+        -1445,
+        -720
       ],
       "yaricap": 25,
       "yukseklik": 18,
@@ -972,54 +972,193 @@
     {
       "tur": "buyuk",
       "konum": [
-        1640,
-        -650
+        -720,
+        810
       ],
       "yaricap": 25,
       "yukseklik": 18,
       "termik": 40
     },
     {
-      "tur": "kucuk",
+      "tur": "buyuk",
       "konum": [
-        -350,
-        900
+        -165,
+        -990
       ],
-      "yaricap": 10,
-      "yukseklik": 6
+      "yaricap": 25,
+      "yukseklik": 18,
+      "termik": 40
+    },
+    {
+      "tur": "buyuk",
+      "konum": [
+        650,
+        830
+      ],
+      "yaricap": 25,
+      "yukseklik": 18,
+      "termik": 40
+    },
+    {
+      "tur": "buyuk",
+      "konum": [
+        1560,
+        -885
+      ],
+      "yaricap": 25,
+      "yukseklik": 18,
+      "termik": 40
+    },
+    {
+      "tur": "buyuk",
+      "konum": [
+        1630,
+        815
+      ],
+      "yaricap": 25,
+      "yukseklik": 18,
+      "termik": 40
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        -1815,
+        495
+      ],
+      "yaricap": 17,
+      "yukseklik": 10
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        -1360,
+        -1130
+      ],
+      "yaricap": 14,
+      "yukseklik": 11
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        -915,
+        185
+      ],
+      "yaricap": 17,
+      "yukseklik": 10
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        -450,
+        330
+      ],
+      "yaricap": 14,
+      "yukseklik": 9
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        185,
+        -215
+      ],
+      "yaricap": 17,
+      "yukseklik": 11
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        1215,
+        445
+      ],
+      "yaricap": 17,
+      "yukseklik": 11
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        1430,
+        -400
+      ],
+      "yaricap": 15,
+      "yukseklik": 10
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        1560,
+        300
+      ],
+      "yaricap": 15,
+      "yukseklik": 10
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        2100,
+        740
+      ],
+      "yaricap": 18,
+      "yukseklik": 12
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        2155,
+        -845
+      ],
+      "yaricap": 17,
+      "yukseklik": 10
+    },
+    {
+      "tur": "orta",
+      "konum": [
+        2560,
+        -860
+      ],
+      "yaricap": 16,
+      "yukseklik": 11
     },
     {
       "tur": "kucuk",
       "konum": [
-        -1980,
-        680
+        -2470,
+        -870
       ],
-      "yaricap": 8,
+      "yaricap": 7,
       "yukseklik": 5
     },
     {
       "tur": "kucuk",
       "konum": [
-        -2350,
-        -800
+        -2255,
+        905
       ],
       "yaricap": 9,
-      "yukseklik": 5
+      "yukseklik": 4
     },
     {
       "tur": "kucuk",
       "konum": [
-        100,
-        -480
+        -2000,
+        -920
       ],
-      "yaricap": 10,
+      "yaricap": 9,
       "yukseklik": 6
     },
     {
       "tur": "kucuk",
       "konum": [
-        1950,
-        720
+        -1660,
+        -265
+      ],
+      "yaricap": 9,
+      "yukseklik": 4
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        -1250,
+        585
       ],
       "yaricap": 8,
       "yukseklik": 5
@@ -1027,8 +1166,44 @@
     {
       "tur": "kucuk",
       "konum": [
-        -3600,
-        400
+        -1085,
+        -280
+      ],
+      "yaricap": 7,
+      "yukseklik": 4
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        -920,
+        1160
+      ],
+      "yaricap": 8,
+      "yukseklik": 5
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        -910,
+        -935
+      ],
+      "yaricap": 10,
+      "yukseklik": 5
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        -715,
+        -480
+      ],
+      "yaricap": 8,
+      "yukseklik": 4
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        -425,
+        1115
       ],
       "yaricap": 9,
       "yukseklik": 7
@@ -1036,11 +1211,119 @@
     {
       "tur": "kucuk",
       "konum": [
-        3550,
-        -450
+        -355,
+        -460
+      ],
+      "yaricap": 9,
+      "yukseklik": 7
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        -5,
+        975
       ],
       "yaricap": 9,
       "yukseklik": 6
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        110,
+        -675
+      ],
+      "yaricap": 9,
+      "yukseklik": 4
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        145,
+        555
+      ],
+      "yaricap": 6,
+      "yukseklik": 6
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        385,
+        210
+      ],
+      "yaricap": 8,
+      "yukseklik": 6
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        410,
+        1155
+      ],
+      "yaricap": 8,
+      "yukseklik": 4
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        770,
+        265
+      ],
+      "yaricap": 8,
+      "yukseklik": 6
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        1070,
+        -175
+      ],
+      "yaricap": 9,
+      "yukseklik": 4
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        1145,
+        -1045
+      ],
+      "yaricap": 8,
+      "yukseklik": 5
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        1170,
+        955
+      ],
+      "yaricap": 10,
+      "yukseklik": 7
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        1710,
+        -75
+      ],
+      "yaricap": 10,
+      "yukseklik": 6
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        1825,
+        -460
+      ],
+      "yaricap": 9,
+      "yukseklik": 5
+    },
+    {
+      "tur": "kucuk",
+      "konum": [
+        1840,
+        -1105
+      ],
+      "yaricap": 8,
+      "yukseklik": 7
     }
   ]
 }

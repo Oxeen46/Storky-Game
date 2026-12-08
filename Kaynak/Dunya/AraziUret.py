@@ -606,7 +606,7 @@ def uret(sadece=None):
     for i, k in enumerate(plan["kayaliklar"]):
         if sadece and "Kayalik" not in sadece:
             continue
-        ad = f"Arazi_Kayalik{'Buyuk' if k['tur'] == 'buyuk' else 'Kucuk'}{i + 1:02d}"
+        ad = f"Arazi_Kayalik{ {'buyuk': 'Buyuk', 'orta': 'Orta'}.get(k['tur'], 'Kucuk')}{i + 1:02d}"
         kiyi = next(x for x in kiyiVeri["karalar"] if x["ad"].endswith(f" {i + 1}") and x["tur"].startswith("kaya"))
         poly = np.array(kiyi["kiyi"], dtype=np.float64)
         pr = kayaProfil(k)
