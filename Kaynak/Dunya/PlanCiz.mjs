@@ -1,10 +1,11 @@
 // Storky dünya planı üretici.
-// Girdi: DunyaPlani.json. Çıktı: DunyaPlani_Kiyi.json (Blender'ın okuyacağı kıyı ve bölge verisi) ve DunyaPlani.html (Safa'nın bakacağı plan).
+// Girdi: DunyaPlani.json ve Yerlesim.json. Çıktı: Yerlesim_Uretilen.json (YerlesimUret.mjs), DunyaPlani_Kiyi.json (Blender'ın okuyacağı kıyı ve bölge verisi) ve DunyaPlani.html (Safa'nın bakacağı plan).
 // Çalıştırma: node PlanCiz.mjs (repo: Kaynak/Dunya). Plan sayfası Others/Storky-Others/Konseptler/DunyaPlani altına yazılır.
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { yerlesimKur, adaSembolu, etiketKatmani, desenler, noktaStil, renk as yRenk, kimlik } from "./YerlesimUret.mjs";
 
 const klasor = path.dirname(fileURLToPath(import.meta.url));
 const sayfaKlasoru = (() => { const o = path.resolve(klasor, "../../../../Others/Storky-Others/Konseptler/DunyaPlani"); return fs.existsSync(o) ? o : klasor; })();
@@ -128,48 +129,13 @@ function bolgeHaritasi(kara) {
   return { x0, z0, nx, nz, izgara, bolgeler, bolgeAt };
 }
 
-// ---------- Ev taslağı ----------
-
-function evleriYerlestir(kara, harita) {
-  const ada = kara.ada;
-  const [ew, ed] = plan.evOlcusu[ada.ad];
-  const yolGen = ada.ad === "Villamar" ? 9 : 6;
-  const yollar = ada.yollar.map(y => y.noktalar.map(p => [ada.merkez[0] + p[0], ada.merkez[1] + p[1]]));
-  const nehir = ada.nehir.map(p => [ada.merkez[0] + p[0], ada.merkez[1] + p[1]]);
-  const evler = [];
-  harita.bolgeler.forEach((b, bi) => {
-    b.ev = 0;
-    if (!b.yogunluk) return;
-    const s = 100 / Math.sqrt(b.yogunluk);
-    const a = ((b.aci || 0) * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
-    const rnd = tohumluRastgele(bi * 131 + ada.tohum * 7 + 3);
-    const yari = 1000;
-    for (let v = -yari; v <= yari; v += s) for (let u = -yari; u <= yari; u += s) {
-      const ju = (rnd() - 0.5) * s * 0.35, jv = (rnd() - 0.5) * s * 0.35;
-      const lu = u + ju, lv = v + jv;
-      const p = [b.dunyaTohum[0] + lu * ca - lv * sa, b.dunyaTohum[1] + lu * sa + lv * ca];
-      if (harita.bolgeAt(p) !== bi) continue;
-      // kıyıya çok yakın olmasın
-      let kiyiYakin = false;
-      for (const d of [[12, 0], [-12, 0], [0, 12], [0, -12]]) if (harita.bolgeAt([p[0] + d[0], p[1] + d[1]]) === -1) kiyiYakin = true;
-      if (kiyiYakin) continue;
-      if (cizgiyeUzaklik(p, nehir) < 22) continue;
-      if (yollar.some(y => cizgiyeUzaklik(p, y) < yolGen / 2 + Math.max(ew, ed) * 0.7)) continue;
-      evler.push({ p, a: b.aci || 0, w: ew, d: ed });
-      b.ev++;
-    }
-  });
-  return { evler, yollar, nehir, yolGen };
-}
-
 // ---------- Hesaplar ----------
 
 const anaAdalar = karalar.filter(k => k.tur === "ana").map(k => {
   const harita = bolgeHaritasi(k);
-  const evBilgi = evleriYerlestir(k, harita);
   const karaHa = harita.bolgeler.reduce((t, b) => t + b.alanHa, 0);
   const yerlesimHa = harita.bolgeler.filter(b => yerlesimTipleri.has(b.tip)).reduce((t, b) => t + b.alanHa, 0);
-  return { kara: k, harita, ...evBilgi, karaHa, yerlesimHa };
+  return { kara: k, harita, karaHa, yerlesimHa };
 });
 
 function enYakin(a, b) {
@@ -196,6 +162,10 @@ const kesifBag = karalar.filter(k => k.tur === "kesif").map(k => {
 const tumKutu = sinirKutusu(karalar.flatMap(k => k.kiyi));
 const sis = plan.dunya.sisSiniri || [tumKutu[0] - plan.dunya.sisBasla, tumKutu[1] - plan.dunya.sisBasla, tumKutu[2] + plan.dunya.sisBasla, tumKutu[3] + plan.dunya.sisBasla];
 
+// ---------- Yerleşim ----------
+
+const Y = yerlesimKur({ klasor, plan, karalar, anaAdalar });
+
 // ---------- Blender için çıktı ----------
 
 const yuvarla = p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10];
@@ -215,8 +185,7 @@ fs.writeFileSync(path.join(klasor, "DunyaPlani_Kiyi.json"), JSON.stringify({
 const renk = {
   denizDerin: "#2f7f9e", denizSig: "#5cc3c9", sig2: "#8fdcd3",
   kara: "#9cc46a", karaVillamar: "#b9c779", kum: "#ecd9a0", kaya: "#9a9187", ucurum: "#6b5444",
-  adacik: "#a39a8c", kesif: "#c2b37c", nehir: "#4fa7d6", termik: "#ff8c3a", yazi: "#1f2a30",
-  ev: "#4b2e22", yol: "#fff3d6", yolKenar: "#b49a6a"
+  adacik: "#a39a8c", kesif: "#c2b37c", nehir: "#4fa7d6", termik: "#ff8c3a", yazi: "#1f2a30"
 };
 const tipRenkleri = {
   yerlesim: ["#f4a261", "#f6bd60", "#e9a178", "#f28482", "#f7c59f", "#eeb17a", "#e5989b"],
@@ -227,6 +196,7 @@ function bolgeRengi(bolgeler) {
   const sayac = {};
   return bolgeler.map(b => { const liste = tipRenkleri[b.tip] || ["#bbb"]; const i = sayac[b.tip] = (sayac[b.tip] ?? -1) + 1; return liste[i % liste.length]; });
 }
+const adaZemin = a => a.ad === "Villamar" ? renk.karaVillamar : a.ana ? renk.kara : a.d.zemin === "kizil" ? "#d98a5f" : a.d.zemin === "kum" ? "#efdca8" : "#a8cc78";
 
 // ---------- SVG ----------
 
@@ -243,10 +213,10 @@ function arcNoktalari(ada, kiyi, aci, genislik) {
   });
 }
 
-function bolgeKatmani(a, yakin) {
+// Bölge renkleri ve sınırları (sembolün altına, soluk)
+function bolgeKatmani(a) {
   const h = a.harita, renkler = bolgeRengi(h.bolgeler);
   let s = "";
-  // satır satır birleşik dikdörtgenler
   const gruplar = h.bolgeler.map(() => []);
   for (let j = 0; j < h.nz; j++) {
     let i = 0;
@@ -260,143 +230,209 @@ function bolgeKatmani(a, yakin) {
       i = k + 1;
     }
   }
-  gruplar.forEach((g, r) => {
-    const b = h.bolgeler[r];
-    const desen = b.tip === "simge" ? ` style="filter:none"` : "";
-    s += `<path d="${g.join("")}" fill="${renkler[r]}" fill-opacity="${b.tip === "doga" ? 0.55 : 0.8}" shape-rendering="crispEdges"${desen}/>`;
-  });
-  // sınır çizgileri
+  gruplar.forEach((g, r) => { s += `<path d="${g.join("")}" fill="${renkler[r]}" fill-opacity="0.75" shape-rendering="crispEdges"/>`; });
+  return s;
+}
+
+// Bölge sınır çizgileri; r verilirse yalnızca o bölgenin sınırı
+function sinirCizgisi(a, r) {
+  const h = a.harita;
   let d = "";
   for (let j = 0; j < h.nz; j++) for (let i = 0; i < h.nx; i++) {
-    const r = h.izgara[j * h.nx + i];
-    if (r < 0) continue;
+    const c = h.izgara[j * h.nx + i];
     const x = h.x0 + i * HUCRE, z = h.z0 + j * HUCRE;
-    if (i + 1 < h.nx) { const r2 = h.izgara[j * h.nx + i + 1]; if (r2 >= 0 && r2 !== r) d += `M${x + HUCRE},${-z}v${-HUCRE}`; }
-    if (j + 1 < h.nz) { const r2 = h.izgara[(j + 1) * h.nx + i]; if (r2 >= 0 && r2 !== r) d += `M${x},${-(z + HUCRE)}h${HUCRE}`; }
-  }
-  s += `<path d="${d}" fill="none" stroke="#3b2a20" stroke-width="${yakin ? 3.2 : 9}" stroke-linecap="square" stroke-opacity="0.85"/>`;
-  return s;
-}
-
-function adaAyrintisi(a, yakin) {
-  const ada = a.kara.ada;
-  let s = "";
-  for (const b of ada.kumsal || []) { const p = arcNoktalari(ada, a.kara.kiyi, b.aci, b.genislik); if (p.length) s += `<polyline points="${poly(p)}" fill="none" stroke="${renk.kum}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>`; }
-  s += `<polygon points="${poly(a.kara.kiyi)}" fill="${ada.ad === "Villamar" ? renk.karaVillamar : renk.kara}"/>`;
-  s += bolgeKatmani(a, yakin);
-  for (const u of ada.ucurum || []) { const p = arcNoktalari(ada, a.kara.kiyi, u.aci, u.genislik); if (p.length) s += `<polyline points="${poly(p)}" fill="none" stroke="${renk.ucurum}" stroke-width="${yakin ? 16 : 30}" stroke-linecap="round" stroke-linejoin="round"/>`; }
-  s += `<polygon points="${poly(a.kara.kiyi)}" fill="none" stroke="#4d5a3a" stroke-width="${yakin ? 3 : 6}"/>`;
-  s += `<polyline points="${poly(a.nehir)}" fill="none" stroke="${renk.nehir}" stroke-width="${yakin ? 18 : 26}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  // yollar
-  for (const y of a.yollar) s += `<polyline points="${poly(y)}" fill="none" stroke="${renk.yolKenar}" stroke-width="${a.yolGen + (yakin ? 3 : 8)}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  for (const y of a.yollar) s += `<polyline points="${poly(y)}" fill="none" stroke="${renk.yol}" stroke-width="${yakin ? a.yolGen : a.yolGen + 4}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  // evler
-  if (yakin) {
-    let d = "";
-    for (const e of a.evler) {
-      const rad = (e.a * Math.PI) / 180, c = Math.cos(rad), sn = Math.sin(rad);
-      const k = [[-e.w / 2, -e.d / 2], [e.w / 2, -e.d / 2], [e.w / 2, e.d / 2], [-e.w / 2, e.d / 2]].map(([u, v]) => [e.p[0] + u * c - v * sn, e.p[1] + u * sn + v * c]);
-      d += `M${k.map(q => `${q[0].toFixed(1)},${(-q[1]).toFixed(1)}`).join("L")}Z`;
-    }
-    s += `<path d="${d}" fill="${renk.ev}"/>`;
-  }
-  // tepeler
-  for (const t of ada.tepeler) {
-    const cx = ada.merkez[0] + t.konum[0], cz = ada.merkez[1] + t.konum[1], f = yakin ? 0.6 : 1;
-    s += `<path d="M${cx - 26 * f},${-cz + 18 * f} L${cx},${-cz - 26 * f} L${cx + 26 * f},${-cz + 18 * f} Z" fill="#3e4f2a" stroke="#fff" stroke-width="${3 * f}"/>`;
-    s += `<text x="${cx + 32 * f}" y="${-cz + 12 * f}" font-size="${(yakin ? 26 : 50)}" fill="#2a3618" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="${yakin ? 5 : 9}">${t.yukseklik} m</text>`;
-  }
-  s += termikCiz(ada.merkez[0] + ada.termik.konum[0], ada.merkez[1] + ada.termik.konum[1], ada.termik.yukseklik, yakin ? 0.6 : 1, yakin);
-  // bölge etiketleri
-  for (const b of a.harita.bolgeler) {
-    if (yakin) {
-      const fs1 = 30, fs2 = 20;
-      const alt = `${b.tr} · ${b.alanHa.toFixed(1)} ha${b.yogunluk ? ` · ${b.ev} ev` : ""}`;
-      s += `<text x="${b.merkez[0]}" y="${-b.merkez[1]}" font-size="${fs1}" text-anchor="middle" fill="${renk.yazi}" font-weight="800" paint-order="stroke" stroke="#ffffff" stroke-width="6">${b.ad}</text>`;
-      s += `<text x="${b.merkez[0]}" y="${-b.merkez[1] + fs1}" font-size="${fs2}" text-anchor="middle" fill="${renk.yazi}" paint-order="stroke" stroke="#ffffff" stroke-width="5">${alt}</text>`;
-    } else if (b.alanHa > 4) {
-      s += `<text x="${b.merkez[0]}" y="${-b.merkez[1]}" font-size="40" text-anchor="middle" fill="${renk.yazi}" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="8">${b.ad}</text>`;
+    const sag = i + 1 < h.nx ? h.izgara[j * h.nx + i + 1] : -1;
+    const ust = j + 1 < h.nz ? h.izgara[(j + 1) * h.nx + i] : -1;
+    if (r === undefined) {
+      if (c >= 0 && sag >= 0 && sag !== c) d += `M${x + HUCRE},${-z}v${-HUCRE}`;
+      if (c >= 0 && ust >= 0 && ust !== c) d += `M${x},${-(z + HUCRE)}h${HUCRE}`;
+    } else {
+      if ((c === r) !== (sag === r) && (c >= 0 || sag >= 0)) d += `M${x + HUCRE},${-z}v${-HUCRE}`;
+      if ((c === r) !== (ust === r) && (c >= 0 || ust >= 0)) d += `M${x},${-(z + HUCRE)}h${HUCRE}`;
+      if (i === 0 && c === r) d += `M${x},${-z}v${-HUCRE}`;
+      if (j === 0 && c === r) d += `M${x},${-z}h${HUCRE}`;
     }
   }
-  return s;
+  return d;
 }
 
-function termikCiz(x, z, h, f, yakin) {
+function bolgeMaskesi(a, r, kutu) {
+  const h = a.harita;
+  let d = `M${kutu[0] - 10},${-kutu[3] - 10}H${kutu[2] + 10}V${-kutu[1] + 10}H${kutu[0] - 10}Z`;
+  for (let j = 0; j < h.nz; j++) {
+    let i = 0;
+    while (i < h.nx) {
+      if (h.izgara[j * h.nx + i] !== r) { i++; continue; }
+      let k = i; while (k + 1 < h.nx && h.izgara[j * h.nx + k + 1] === r) k++;
+      d += `M${h.x0 + i * HUCRE},${-(h.z0 + (j + 1) * HUCRE)}h${(k - i + 1) * HUCRE}v${HUCRE}h${-(k - i + 1) * HUCRE}z`;
+      i = k + 1;
+    }
+  }
+  return `<path d="${d}" fill="#ffffff" fill-opacity="0.55" fill-rule="evenodd"/>`;
+}
+
+function termikCiz(x, z, h, f) {
   const r = 34 * f;
   return `<g><circle cx="${x}" cy="${-z}" r="${r}" fill="${renk.termik}" stroke="#ffffff" stroke-width="${6 * f}"/>` +
     `<path d="M${x - r * 0.45},${-z + r * 0.35} q${r * 0.45},${-r * 0.9} ${r * 0.9},${-r * 0.7}" fill="none" stroke="#ffffff" stroke-width="${6 * f}" stroke-linecap="round"/>` +
-    `<text x="${x + r * 1.3}" y="${-z + r * 0.4}" font-size="${yakin ? 24 : 50 * f}" fill="#fff4e8" font-weight="700" paint-order="stroke" stroke="#7a3d10" stroke-width="${yakin ? 5 : 8 * f}">termik ${h} m</text></g>`;
+    `<text x="${x + r * 1.3}" y="${-z + r * 0.4}" font-size="${50 * f}" fill="#fff4e8" font-weight="700" paint-order="stroke" stroke="#7a3d10" stroke-width="${8 * f}">${h} m</text></g>`;
 }
 
-function svgCiz(gorus, yakin) {
-  const [x0, z0, x1, z1] = gorus;
+const kullan = a => `<use href="#ada${kimlik(a.ad)}"/>`;
+
+// Bütün dünya
+function genelCiz() {
+  const [x0, z0, x1, z1] = [-plan.dunya.genislik / 2, -plan.dunya.derinlik / 2, plan.dunya.genislik / 2, plan.dunya.derinlik / 2];
   let s = `<svg viewBox="${x0} ${-z1} ${x1 - x0} ${z1 - z0}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">`;
-  s += `<defs><radialGradient id="deniz${yakin ? 1 : 0}" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="${renk.denizSig}"/><stop offset="1" stop-color="${renk.denizDerin}"/></radialGradient>
+  s += `<defs><radialGradient id="deniz0" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="${renk.denizSig}"/><stop offset="1" stop-color="${renk.denizDerin}"/></radialGradient>
     <pattern id="sisDesen" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="120" height="120" fill="#ffffff" fill-opacity="0.35"/><line x1="0" y1="0" x2="0" y2="120" stroke="#ffffff" stroke-width="30" stroke-opacity="0.5"/></pattern></defs>`;
-  s += `<rect x="${x0}" y="${-z1}" width="${x1 - x0}" height="${z1 - z0}" fill="url(#deniz${yakin ? 1 : 0})"/>`;
-  const adim = yakin ? 100 : 500;
-  for (let x = Math.ceil(x0 / adim) * adim; x <= x1; x += adim) { const k = x % (yakin ? 500 : 1000) === 0; s += `<line x1="${x}" y1="${-z1}" x2="${x}" y2="${-z0}" stroke="#ffffff" stroke-opacity="${k ? 0.25 : 0.1}" stroke-width="${yakin ? (k ? 2.5 : 1.2) : (k ? 6 : 3)}"/>`; }
-  for (let z = Math.ceil(z0 / adim) * adim; z <= z1; z += adim) { const k = z % (yakin ? 500 : 1000) === 0; s += `<line x1="${x0}" y1="${-z}" x2="${x1}" y2="${-z}" stroke="#ffffff" stroke-opacity="${k ? 0.25 : 0.1}" stroke-width="${yakin ? (k ? 2.5 : 1.2) : (k ? 6 : 3)}"/>`; }
-  if (!yakin) {
-    s += `<path fill-rule="evenodd" fill="url(#sisDesen)" d="M${x0 - 10},${-z1 - 10} H${x1 + 10} V${-z0 + 10} H${x0 - 10} Z M${sis[0]},${-sis[3]} H${sis[2]} V${-sis[1]} H${sis[0]} Z"/>`;
-    s += `<rect x="${sis[0]}" y="${-sis[3]}" width="${sis[2] - sis[0]}" height="${sis[3] - sis[1]}" fill="none" stroke="#ffffff" stroke-dasharray="60 40" stroke-width="10" rx="300"/>`;
-    s += `<text x="${sis[0] + 80}" y="${-sis[3] - 60}" font-size="110" fill="#ffffff" font-weight="600">Sis sınırı (karadan ~1 km) · leylek nazikçe geri döner</text>`;
-  }
+  s += `<rect x="${x0}" y="${-z1}" width="${x1 - x0}" height="${z1 - z0}" fill="url(#deniz0)"/>`;
+  for (let x = Math.ceil(x0 / 500) * 500; x <= x1; x += 500) s += `<line x1="${x}" y1="${-z1}" x2="${x}" y2="${-z0}" stroke="#ffffff" stroke-opacity="${x % 1000 === 0 ? 0.25 : 0.1}" stroke-width="${x % 1000 === 0 ? 6 : 3}"/>`;
+  for (let z = Math.ceil(z0 / 500) * 500; z <= z1; z += 500) s += `<line x1="${x0}" y1="${-z}" x2="${x1}" y2="${-z}" stroke="#ffffff" stroke-opacity="${z % 1000 === 0 ? 0.25 : 0.1}" stroke-width="${z % 1000 === 0 ? 6 : 3}"/>`;
+  s += `<path fill-rule="evenodd" fill="url(#sisDesen)" d="M${x0 - 10},${-z1 - 10} H${x1 + 10} V${-z0 + 10} H${x0 - 10} Z M${sis[0]},${-sis[3]} H${sis[2]} V${-sis[1]} H${sis[0]} Z"/>`;
+  s += `<rect x="${sis[0]}" y="${-sis[3]}" width="${sis[2] - sis[0]}" height="${sis[3] - sis[1]}" fill="none" stroke="#ffffff" stroke-dasharray="60 40" stroke-width="10" rx="300"/>`;
+  s += `<text x="${sis[0] + 80}" y="${-sis[3] - 60}" font-size="110" fill="#ffffff" font-weight="600">Sis sınırı · leylek nazikçe geri döner</text>`;
   for (const k of karalar) { const g = k.tur === "ana" ? 220 : k.tur.startsWith("kaya") ? 40 : 90; s += `<polygon points="${poly(k.kiyi)}" fill="${renk.sig2}" stroke="${renk.sig2}" stroke-width="${g}" stroke-linejoin="round" opacity="0.55"/>`; }
   for (const k of karalar) { const g = k.tur === "ana" ? 60 : k.tur.startsWith("kaya") ? 14 : 30; s += `<polygon points="${poly(k.kiyi)}" fill="#ffffff" stroke="#e9fbf7" stroke-width="${g}" stroke-linejoin="round" opacity="0.6"/>`; }
-  for (const k of karalar.filter(k => k.tur !== "ana")) {
-    const dolgu = k.tur === "adacik" ? renk.adacik : k.tur === "kesif" ? renk.kesif : renk.kaya;
-    s += `<polygon points="${poly(k.kiyi)}" fill="${dolgu}" stroke="#5d6b4a" stroke-width="4"/>`;
+  for (const k of karalar.filter(k => k.tur === "adacik" || k.tur.startsWith("kaya"))) s += `<polygon points="${poly(k.kiyi)}" fill="${k.tur === "adacik" ? renk.adacik : renk.kaya}" stroke="#5d6b4a" stroke-width="4"/>`;
+  for (const a of Y.adalar) s += kullan(a);
+  for (const a of anaAdalar) {
+    const ada = a.kara.ada;
+    for (const b of a.harita.bolgeler) if (b.alanHa > 4) s += `<text x="${b.merkez[0]}" y="${-b.merkez[1]}" font-size="34" text-anchor="middle" fill="${renk.yazi}" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="7">${b.ad}</text>`;
+    s += termikCiz(ada.merkez[0] + ada.termik.konum[0], ada.merkez[1] + ada.termik.konum[1], ada.termik.yukseklik, 1);
+    const kutu = sinirKutusu(a.kara.kiyi);
+    s += `<text x="${ada.merkez[0]}" y="${-kutu[3] - 90}" font-size="120" text-anchor="middle" fill="#ffffff" font-weight="800" paint-order="stroke" stroke="${renk.denizDerin}" stroke-width="18">${a.kara.ad} · ${a.kara.tr}</text>`;
   }
-  for (const a of anaAdalar) s += adaAyrintisi(a, yakin);
-  if (!yakin) {
-    for (const a of anaAdalar) { const kutu = sinirKutusu(a.kara.kiyi); s += `<text x="${a.kara.ada.merkez[0]}" y="${-kutu[3] - 90}" font-size="120" text-anchor="middle" fill="#ffffff" font-weight="800" paint-order="stroke" stroke="${renk.denizDerin}" stroke-width="18">${a.kara.ad} · ${a.kara.tr}</text>`; }
-    for (const k of karalar.filter(k => k.tur === "adacik" || k.tur === "kesif")) {
-      const kutu = sinirKutusu(k.kiyi), fs1 = k.tur === "kesif" ? 70 : 55;
-      s += `<text x="${k.ada.merkez[0]}" y="${-kutu[3] - 30}" font-size="${fs1}" text-anchor="middle" fill="#ffffff" font-weight="700" paint-order="stroke" stroke="${renk.denizDerin}" stroke-width="${fs1 * 0.2}">${k.ad}</text>`;
-      const alt = k.tur === "kesif" ? `${k.ada.tr} · ${k.ada.simge} · ~${k.ada.yukseklik} m` : `${k.ada.tr} · ~${k.ada.yukseklik} m`;
-      s += `<text x="${k.ada.merkez[0]}" y="${-kutu[1] + fs1 * 0.9}" font-size="${fs1 * 0.7}" text-anchor="middle" fill="#ffffff" paint-order="stroke" stroke="${renk.denizDerin}" stroke-width="${fs1 * 0.15}">${alt}</text>`;
-      if (k.tur === "kesif") s += termikCiz(k.ada.merkez[0] + 25, k.ada.merkez[1] - 20, 50, 0.7, false);
-    }
-    for (const k of plan.kayaliklar.filter(k => k.tur === "buyuk")) s += termikCiz(k.konum[0], k.konum[1], k.termik, 0.8, false);
-    for (const r of [...rota, ...kesifBag]) {
-      const mx = (r.pa[0] + r.pb[0]) / 2, mz = (r.pa[1] + r.pb[1]) / 2, fazla = r.d > 650;
-      s += `<line x1="${r.pa[0]}" y1="${-r.pa[1]}" x2="${r.pb[0]}" y2="${-r.pb[1]}" stroke="${fazla ? "#ff4d4d" : "#ffffff"}" stroke-width="8" stroke-dasharray="30 20"/>`;
-      s += `<text x="${mx}" y="${-mz - 25}" font-size="60" text-anchor="middle" fill="#ffffff" font-weight="700" paint-order="stroke" stroke="${renk.denizDerin}" stroke-width="12">${Math.round(r.d)} m</text>`;
-    }
-    const bx = x0 + 250, bz = z0 + 250;
-    s += `<rect x="${bx}" y="${-bz - 40}" width="1000" height="40" fill="#ffffff"/><rect x="${bx}" y="${-bz - 40}" width="500" height="40" fill="${renk.yazi}"/>`;
-    s += `<text x="${bx}" y="${-bz - 70}" font-size="90" fill="#ffffff" font-weight="700">0</text><text x="${bx + 1000}" y="${-bz - 70}" font-size="90" fill="#ffffff" font-weight="700" text-anchor="middle">1 km</text>`;
-    const nx = x1 - 300, nz = z1 - 400;
-    s += `<path d="M${nx},${-nz - 160} L${nx + 70},${-nz + 40} L${nx},${-nz} L${nx - 70},${-nz + 40} Z" fill="#ffffff"/><text x="${nx}" y="${-nz + 160}" font-size="110" text-anchor="middle" fill="#ffffff" font-weight="800">K</text>`;
-  } else {
-    const bx = x0 + 60, bz = z0 + 60;
-    s += `<rect x="${bx}" y="${-bz - 14}" width="200" height="14" fill="#ffffff"/><rect x="${bx}" y="${-bz - 14}" width="100" height="14" fill="${renk.yazi}"/>`;
-    s += `<text x="${bx}" y="${-bz - 24}" font-size="26" fill="#ffffff" font-weight="700">0</text><text x="${bx + 200}" y="${-bz - 24}" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">200 m</text>`;
+  for (const a of Y.adalar.filter(a => !a.ana)) { const t = a.noktalar.find(n => n.tur === "termik"); if (t) s += termikCiz(t.m[0], t.m[1], t.yukseklik, 0.8); }
+  for (const k of karalar.filter(k => k.tur === "adacik" || k.tur === "kesif")) {
+    const kutu = sinirKutusu(k.kiyi), fs1 = k.tur === "kesif" ? 70 : 55;
+    s += `<text x="${k.ada.merkez[0]}" y="${-kutu[3] - 30}" font-size="${fs1}" text-anchor="middle" fill="#ffffff" font-weight="700" paint-order="stroke" stroke="${renk.denizDerin}" stroke-width="${fs1 * 0.2}">${k.ad}</text>`;
+    const alt = k.tur === "kesif" ? `${k.ada.tr} · ${k.ada.simge} · ~${k.ada.yukseklik} m` : `${k.ada.tr} · ~${k.ada.yukseklik} m`;
+    s += `<text x="${k.ada.merkez[0]}" y="${-kutu[1] + fs1 * 0.9}" font-size="${fs1 * 0.7}" text-anchor="middle" fill="#ffffff" paint-order="stroke" stroke="${renk.denizDerin}" stroke-width="${fs1 * 0.15}">${alt}</text>`;
   }
+  for (const k of plan.kayaliklar.filter(k => k.tur === "buyuk")) s += termikCiz(k.konum[0], k.konum[1], k.termik, 0.6);
+  for (const n of Y.deniz) { const [c, h] = noktaStil[n.tur]; s += `<circle cx="${n.m[0]}" cy="${-n.m[1]}" r="32" fill="${c}" stroke="#fff" stroke-width="6"/><text x="${n.m[0]}" y="${-n.m[1] + 13}" font-size="38" text-anchor="middle" fill="#fff" font-weight="800">${h}</text>`; }
+  for (const r of [...rota, ...kesifBag]) {
+    const mx = (r.pa[0] + r.pb[0]) / 2, mz = (r.pa[1] + r.pb[1]) / 2, fazla = r.d > 650;
+    s += `<line x1="${r.pa[0]}" y1="${-r.pa[1]}" x2="${r.pb[0]}" y2="${-r.pb[1]}" stroke="${fazla ? "#ff4d4d" : "#ffffff"}" stroke-width="8" stroke-dasharray="30 20"/>`;
+    s += `<text x="${mx}" y="${-mz - 25}" font-size="60" text-anchor="middle" fill="#ffffff" font-weight="700" paint-order="stroke" stroke="${renk.denizDerin}" stroke-width="12">${Math.round(r.d)} m</text>`;
+  }
+  const bx = x0 + 250, bz = z0 + 250;
+  s += `<rect x="${bx}" y="${-bz - 40}" width="1000" height="40" fill="#ffffff"/><rect x="${bx}" y="${-bz - 40}" width="500" height="40" fill="${renk.yazi}"/>`;
+  s += `<text x="${bx}" y="${-bz - 70}" font-size="90" fill="#ffffff" font-weight="700">0</text><text x="${bx + 1000}" y="${-bz - 70}" font-size="90" fill="#ffffff" font-weight="700" text-anchor="middle">1 km</text>`;
+  const nx = x1 - 300, nz = z1 - 400;
+  s += `<path d="M${nx},${-nz - 160} L${nx + 70},${-nz + 40} L${nx},${-nz} L${nx - 70},${-nz + 40} Z" fill="#ffffff"/><text x="${nx}" y="${-nz + 160}" font-size="110" text-anchor="middle" fill="#ffffff" font-weight="800">K</text>`;
   return s + `</svg>`;
+}
+
+// Yakın çizim: gorus = [x0, z0, x1, z1]
+function yakinCiz(a, gorus, secenek = {}) {
+  const [x0, z0, x1, z1] = gorus, w = x1 - x0, f = w / (secenek.bolge ? 42 : 62);
+  let s = `<svg viewBox="${x0} ${-z1} ${w} ${z1 - z0}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">`;
+  s += `<rect x="${x0}" y="${-z1}" width="${w}" height="${z1 - z0}" fill="#4aa7bd"/>`;
+  s += `<polygon points="${poly(a.kara.kiyi)}" fill="${renk.sig2}" stroke="${renk.sig2}" stroke-width="${a.ana ? 90 : 40}" stroke-linejoin="round" opacity="0.6"/>`;
+  for (const b of a.ada.kumsal || []) { const p = arcNoktalari(a.ada, a.kara.kiyi, b.aci, b.genislik); if (p.length) s += `<polyline points="${poly(p)}" fill="none" stroke="${renk.kum}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>`; }
+  s += kullan(a);
+  for (const u of a.ada.ucurum || []) { const p = arcNoktalari(a.ada, a.kara.kiyi, u.aci, u.genislik); if (p.length) s += `<polyline points="${poly(p)}" fill="none" stroke="${renk.ucurum}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`; }
+  const adim = w > 900 ? 100 : 50;
+  for (let x = Math.ceil(x0 / adim) * adim; x <= x1; x += adim) s += `<line x1="${x}" y1="${-z1}" x2="${x}" y2="${-z0}" stroke="#ffffff" stroke-opacity="0.18" stroke-width="${w / 900}"/>`;
+  for (let z = Math.ceil(z0 / adim) * adim; z <= z1; z += adim) s += `<line x1="${x0}" y1="${-z}" x2="${x1}" y2="${-z}" stroke="#ffffff" stroke-opacity="0.18" stroke-width="${w / 900}"/>`;
+  if (a.ana && secenek.bolgeNo === undefined) s += `<path d="${sinirCizgisi(a.ana)}" stroke="#3b2a20" stroke-width="${w / 700}" stroke-dasharray="${w / 150} ${w / 250}" fill="none" opacity="0.6"/>`;
+  if (secenek.bolgeNo !== undefined) {
+    s += bolgeMaskesi(a.ana, secenek.bolgeNo, gorus);
+    s += `<path d="${sinirCizgisi(a.ana, secenek.bolgeNo)}" stroke="#3b2a20" stroke-width="${w / 300}" fill="none"/>`;
+  }
+  // bölge adları önce yer kaplar, diğer etiketler onlardan kaçar
+  const dolu = [];
+  if (a.ana && secenek.bolgeNo === undefined) for (const b of a.ana.harita.bolgeler) { const w = b.ad.length * f * 0.62 * 0.58; dolu.push([b.merkez[0] - w / 2, b.merkez[1] - f * 0.25, b.merkez[0] + w / 2, b.merkez[1] + f * 0.5]); }
+  s += etiketKatmani(a, gorus, f, { ...secenek, dolu });
+  if (a.ana && secenek.bolgeNo === undefined) for (const b of a.ana.harita.bolgeler) s += `<text x="${b.merkez[0]}" y="${-b.merkez[1]}" font-size="${f * 0.62}" text-anchor="middle" fill="#1f2a30" font-weight="800" opacity="0.75" paint-order="stroke" stroke="#ffffff" stroke-width="${f * 0.2}">${b.ad}</text>`;
+  // ölçek
+  const olcek = w > 900 ? 200 : w > 400 ? 100 : 50, bx = x0 + w * 0.03, bz = z0 + (z1 - z0) * 0.04;
+  s += `<rect x="${bx}" y="${-bz - f * 0.3}" width="${olcek}" height="${f * 0.3}" fill="#ffffff"/><rect x="${bx}" y="${-bz - f * 0.3}" width="${olcek / 2}" height="${f * 0.3}" fill="${renk.yazi}"/>`;
+  s += `<text x="${bx + olcek}" y="${-bz - f * 0.5}" font-size="${f * 0.55}" fill="#ffffff" font-weight="700" text-anchor="end">${olcek} m</text>`;
+  return s + `</svg>`;
+}
+
+const pay = (k, p) => [k[0] - p, k[1] - p, k[2] + p, k[3] + p];
+function oranla(k, oran) {
+  let [x0, z0, x1, z1] = k; const w = x1 - x0, h = z1 - z0;
+  if (w / h < oran) { const e = (h * oran - w) / 2; x0 -= e; x1 += e; } else { const e = (w / oran - h) / 2; z0 -= e; z1 += e; }
+  return [x0, z0, x1, z1];
+}
+function bolgeKutusu(a, r) {
+  const h = a.harita; let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
+  for (let j = 0; j < h.nz; j++) for (let i = 0; i < h.nx; i++) if (h.izgara[j * h.nx + i] === r) {
+    x0 = Math.min(x0, h.x0 + i * HUCRE); x1 = Math.max(x1, h.x0 + (i + 1) * HUCRE); z0 = Math.min(z0, h.z0 + j * HUCRE); z1 = Math.max(z1, h.z0 + (j + 1) * HUCRE);
+  }
+  let k = pay([x0, z0, x1, z1], 30);
+  const m = [(k[0] + k[2]) / 2, (k[1] + k[3]) / 2], en = 260;
+  if (k[2] - k[0] < en) { k[0] = m[0] - en / 2; k[2] = m[0] + en / 2; }
+  if (k[3] - k[1] < en * 0.7) { k[1] = m[1] - en * 0.35; k[3] = m[1] + en * 0.35; }
+  return oranla(k, 1.35);
 }
 
 // ---------- Sayfa ----------
 
-const W = plan.dunya.genislik, H = plan.dunya.derinlik;
-const genel = svgCiz([-W / 2, -H / 2, W / 2, H / 2], false);
-const yakinSvg = a => { const k = sinirKutusu(a.kara.kiyi); return svgCiz([k[0] - 90, k[1] - 90, k[2] + 90, k[3] + 90], true); };
-
 const tipAd = { yerlesim: "Yerleşim", simge: "Simge yapı", meydan: "Meydan", liman: "Liman", sazlik: "Sazlık", zeytinlik: "Zeytinlik", doga: "Doğa" };
+const noktaAd = { gorev: "Görev noktası", karakter: "Karakter evi / önemli kişi", yanGorev: "Yan görev", miniOyun: "Mini oyun (Pip bayrağı)", kartpostal: "Kartpostal", teslimat: "Teslimat evi", seyir: "Seyir noktası", avci: "Avcı teknesi (M9)" };
+const say = (a, f) => a.evler.filter(f).length;
+
 function bolgeTablosu(a) {
-  const renkler = bolgeRengi(a.harita.bolgeler);
-  const satirlar = a.harita.bolgeler.map((b, i) => `<tr><td><i style="background:${renkler[i]}"></i>${b.ad}</td><td>${b.tr}</td><td>${tipAd[b.tip]}</td><td>${b.alanHa.toFixed(1)} ha</td><td>${b.yogunluk ? b.yogunluk + " ev/ha" : "—"}</td><td>${b.yogunluk ? b.ev : "—"}</td></tr>`).join("");
-  const toplamEv = a.harita.bolgeler.reduce((t, b) => t + (b.ev || 0), 0);
-  return `<table><tr><th>Bölge</th><th></th><th>Tür</th><th>Alan</th><th>Yoğunluk</th><th>Ev</th></tr>${satirlar}
-  <tr class="toplam"><td>Toplam</td><td></td><td></td><td>${a.karaHa.toFixed(0)} ha</td><td>yerleşik %${Math.round((a.yerlesimHa / a.karaHa) * 100)}</td><td>${toplamEv}</td></tr></table>`;
+  const renkler = bolgeRengi(a.ana.harita.bolgeler);
+  const satirlar = a.ana.harita.bolgeler.map((b, i) => {
+    const yap = a.yapilar.filter(y => a.ana.harita.bolgeAt(y.m) === i && ["simge", "kule", "ozelEv"].includes(y.tur)).map(y => y.ad).join(", ");
+    return `<tr><td><i style="background:${renkler[i]}"></i>${b.ad}</td><td>${b.tr}</td><td>${tipAd[b.tip]}</td><td>${b.alanHa.toFixed(1)} ha</td><td>${a.bolgeEv[b.ad] || "—"}</td><td>${yap || "—"}</td></tr>`;
+  }).join("");
+  return `<table><tr><th>Bölge</th><th></th><th>Tür</th><th>Alan</th><th>Ev</th><th>Simge ve özel yapılar</th></tr>${satirlar}
+  <tr class="toplam"><td>Toplam</td><td></td><td></td><td>${a.ana.karaHa.toFixed(0)} ha</td><td>${a.evler.length}</td><td>${a.yapilar.filter(y => ["simge", "kule", "ozelEv", "yapi"].includes(y.tur)).length} yapı · ${a.agaclar.length} ağaç</td></tr></table>`;
 }
 
-const fbA = anaAdalar[0], vmA = anaAdalar[1];
-const evSay = a => a.harita.bolgeler.reduce((t, b) => t + (b.ev || 0), 0);
+function evOzeti(a) {
+  const setler = {};
+  for (const e of a.evler) setler[e.set] = (setler[e.set] || 0) + 1;
+  return Object.entries(setler).map(([k, v]) => `${Y.tasarim.evSetleri[k].ad}: <b>${v}</b>`).join(" · ");
+}
+
+function adaBolumu(a) {
+  const k = oranla(pay(sinirKutusu(a.kara.kiyi), 50), 1.35);
+  let s = `<div class="kart"><h2>${a.ad} · ${a.ada.tr} · yerleşim planı</h2>${yakinCiz(a, k)}
+  <p class="not">${evOzeti(a)} · toplam <b>${a.evler.length}</b> ev. Ağaç: ${a.agaclar.length}. Izgara 100 m. Kesikli ince çizgiler bölge sınırı.</p>${bolgeTablosu(a)}</div>`;
+  s += `<h3 class="ara">${a.ad} · bölgeler yakından</h3><div class="iki">`;
+  a.ana.harita.bolgeler.forEach((b, i) => {
+    const kutu = bolgeKutusu(a.ana, i);
+    const noktalar = a.noktalar.filter(n => a.ana.harita.bolgeAt(n.m) === i && n.tur !== "teslimat");
+    const teslimat = a.noktalar.filter(n => a.ana.harita.bolgeAt(n.m) === i && n.tur === "teslimat").length;
+    s += `<div class="kart"><h2>${b.ad} <span>· ${b.tr} · ${b.alanHa.toFixed(1)} ha · ${a.bolgeEv[b.ad] || 0} ev</span></h2>${yakinCiz(a, kutu, { bolge: true, bolgeNo: i })}
+    <p class="not">${a.notlar[b.ad] || ""}${noktalar.length ? `<br><b>Oyun noktaları:</b> ${noktalar.map(n => n.ad + (n.oneri ? " (öneri)" : "")).join(" · ")}` : ""}${teslimat ? `<br><b>Teslimat evleri:</b> ${teslimat}` : ""}</p></div>`;
+  });
+  return s + `</div>`;
+}
+
+function kesifKarti(a) {
+  const k = oranla(pay(sinirKutusu(a.kara.kiyi), 40), 1.35);
+  const nok = a.noktalar.filter(n => n.tur !== "termik");
+  return `<div class="kart"><h2>${a.ad} <span>· ${a.ada.tr} · ~${a.ada.yukseklik} m</span></h2>${yakinCiz(a, k, { bolge: true })}
+  <p class="not">${a.kesifNot}<br><b>Oyun noktaları:</b> ${nok.map(n => n.ad).join(" · ")}</p></div>`;
+}
+
+function lejant() {
+  const kutu = (c, t, ek = "") => `<span class="l"><i style="background:${c};${ek}"></i>${t}</span>`;
+  const r = yRenk;
+  return `<div class="kart lejant"><h2>Lejant</h2>
+  <div>${kutu("#c96f4a", "Kuş evi (Featherby)")}${kutu("#c8553d", "Villa (Villamar)")}${kutu("#d8a24a", "Sıra ev (Old Town)")}${kutu("#c24f3d", "Dükkânlı ev")}${kutu("#5d8fb3", "Balıkçı evi")}<span class="l">Evlerin koyu kenarı ön cephe: kapı yola bakar.</span></div>
+  <div>${kutu(r.simge, "Simge yapı")}${kutu(r.kule, "Kule")}${kutu(r.ozelEv, "Karakter evi")}${kutu(r.yapi, "Diğer yapı")}${kutu(r.iskele, "İskele")}${kutu("#ffffff", "Tekne", "border-color:#2d3b45")}${kutu(r.kopru, "Köprü")}${kutu(r.duvar, "Sur")}<span class="l">Kesikli kenar: öneri (belgede yeri tanımsız).</span></div>
+  <div>${kutu(r.yol, "Cadde / sokak", "border-color:#b49a6a")}${kutu(r.aralik, "Dar sokak")}${kutu(r.patika, "Patika")}${kutu(r.meydan, "Meydan")}${kutu(r.avlu, "Avlu")}${kutu(r.rihtim, "Rıhtım")}${kutu(r.park, "Park")}${kutu(r.orman, "Orman")}${kutu(r.koru, "Koru (evler ağaç arasında)")}${kutu(r.cayir, "Çayır")}${kutu(r.cicek, "Çiçek tarlası")}${kutu(r.sazlik, "Sazlık")}${kutu(r.gol, "Göl / lagün")}${kutu(r.kumsal, "Kumsal")}${kutu(r.zeytinlik, "Zeytinlik")}${kutu(r.tarla, "Tarla")}${kutu(r.bahce, "Hobi bahçesi")}${kutu(r.meyve, "Meyve bahçesi")}${kutu(r.kanyon, "Kanyon")}</div>
+  <div>${kutu(r.termik, "Termik (gerçek çap)", "border-radius:50%;opacity:.6")}${Object.entries(noktaStil).map(([k, [c, h]]) => `<span class="l"><b class="n" style="background:${c}">${h}</b>${noktaAd[k]}</span>`).join("")}${kutu(r.rota, "Parkur ve halkalar")}</div></div>`;
+}
+
+const fbA = Y.adalar.find(a => a.ad === "Featherby Isle"), vmA = Y.adalar.find(a => a.ad === "Villamar");
 const rotaSatir = rota.map(r => `<li>${r.a} → ${r.b}: <b>${Math.round(r.d)} m</b>${r.d > 650 ? " ⚠️" : ""}</li>`).join("");
 const kesifSatir = kesifBag.map(r => `<li>${r.a} ← ${r.b}: <b>${Math.round(r.d)} m</b>${r.d > 650 ? " ⚠️" : ""}</li>`).join("");
 const uzak = komsu.filter(k => k.d > 650);
+const termikSay = 2 + Y.adalar.filter(a => !a.ana && a.noktalar.some(n => n.tur === "termik")).length + plan.kayaliklar.filter(k => k.tur === "buyuk").length;
+
+const gizliTanimlar = `<svg width="0" height="0" style="position:absolute"><defs>${desenler()}${Y.adalar.map(a => adaSembolu(a, a.ana ? bolgeKatmani(a.ana) : "", adaZemin(a))).join("")}</defs></svg>`;
 
 const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Storky · Dünya planı</title>
 <style>
@@ -404,40 +440,48 @@ const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>
   header{padding:22px 32px 6px} h1{margin:0;font-size:26px} .alt{color:#5a6670;margin-top:4px}
   main{padding:10px 32px 40px;display:grid;gap:22px}
   .kart{background:#fff;border-radius:14px;box-shadow:0 2px 10px #0001;padding:16px}
-  .kart h2{margin:0 0 10px;font-size:18px}
+  .kart h2{margin:0 0 10px;font-size:18px} .kart h2 span{font-weight:400;color:#5a6670;font-size:15px}
+  h3.ara{margin:14px 0 -8px;font-size:20px}
   svg{width:100%;height:auto;display:block;border-radius:10px}
   .iki{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  table{border-collapse:collapse;font-size:14px;width:100%} td,th{padding:4px 8px;border-bottom:1px solid #eee;text-align:left} th{color:#5a6670;font-weight:600}
+  table{border-collapse:collapse;font-size:14px;width:100%} td,th{padding:4px 8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top} th{color:#5a6670;font-weight:600}
   td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;border:1px solid #0003}
   tr.toplam td{font-weight:700;border-top:2px solid #ccc}
   ul{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.6}
-  .not{font-size:14px;line-height:1.6}
+  .not{font-size:14px;line-height:1.6;margin:10px 2px 4px}
+  .lejant div{margin:4px 0;font-size:13px;line-height:2}
+  .l{display:inline-block;margin-right:16px;white-space:nowrap} .l i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid #0003}
+  .l b.n{display:inline-block;width:18px;height:18px;border-radius:50%;color:#fff;text-align:center;line-height:18px;font-size:11px;margin-right:6px}
   @media (max-width:1100px){.iki{grid-template-columns:1fr}}
-</style></head><body>
-<header><h1>Storky · Dünya planı (taslak 2)</h1><div class="alt">Ölçekli · kuzey yukarıda · bütün sayılar metre · bölgeler adayı paylaşan alanlar, kalın çizgiler bölge sınırı</div></header>
+</style></head><body>${gizliTanimlar}
+<header><h1>Storky · Dünya ve yerleşim planı (taslak 3)</h1><div class="alt">Ölçekli · kuzey yukarıda · bütün sayılar metre · Oturum 22: 40 kayalık, üç termik sınıfı, ada ve bölge yerleşim planları</div></header>
 <main>
-<div class="kart"><h2>Bütün dünya · 10 × 6 km</h2>${genel}</div>
-<div class="kart"><h2>Featherby Isle · Kuş Adası · yerleşim taslağı</h2>${yakinSvg(fbA)}
-<p class="not">Kahverengi küçük kareler ev parseli (kuş evi ~6,5 × 5,5 m). Krem çizgiler ana yollar. Ara sokaklar ev dizerken eklenecek. Izgara 100 m.</p>${bolgeTablosu(fbA)}</div>
-<div class="kart"><h2>Villamar · İnsan Adası · yerleşim taslağı</h2>${yakinSvg(vmA)}
-<p class="not">Kahverengi küçük kareler ev parseli (insan evi ~11 × 9 m). Krem çizgiler ana caddeler; Market Street limandan meydana çıkar. Izgara 100 m.</p>${bolgeTablosu(vmA)}</div>
+<div class="kart"><h2>Bütün dünya · 10 × 6 km · ${termikSay} termik</h2>${genelCiz()}</div>
+${lejant()}
+${adaBolumu(fbA)}
+${adaBolumu(vmA)}
+<h3 class="ara">Keşif adaları</h3>
+<div class="iki">${Y.adalar.filter(a => !a.ana).map(kesifKarti).join("")}</div>
 <div class="iki">
 <div class="kart not"><h2>Kontrol: konma aralığı (en fazla ~650 m)</h2>
 <b>Ana rota (kıyıdan kıyıya):</b><ul>${rotaSatir}</ul>
 <b>Keşif adalarına en yakın konma yeri:</b><ul>${kesifSatir}</ul>
 ${uzak.length ? `<b>650 m'den uzak kalan parça:</b><ul>${uzak.map(u => `<li>${u.ad} (en yakını ${u.komsu}, ${Math.round(u.d)} m)</li>`).join("")}</ul>` : "<b>Her kara parçasının 650 m içinde bir komşusu var. ✓</b>"}
 </div>
-<div class="kart not"><h2>Hedeflerle karşılaştırma</h2><ul>
-<li><b>Featherby:</b> ${evSay(fbA)} ev (hedef ~250–300), yerleşik alan %${Math.round((fbA.yerlesimHa / fbA.karaHa) * 100)} (hedef ~%60).</li>
-<li><b>Villamar:</b> ${evSay(vmA)} ev (hedef ~250–300), yerleşik alan %${Math.round((vmA.yerlesimHa / vmA.karaHa) * 100)} (hedef ~%70).</li>
-<li>Ev sayıları taslaktır; ev dizerken her ev elle veya araçla yeniden yerleşir. Taslak, bölgelerin büyüklüğünü ve yoğunluğunu göstermek için.</li>
+<div class="kart not"><h2>Hedeflerle karşılaştırma ve notlar</h2><ul>
+<li><b>Featherby:</b> ${fbA.evler.length} kuş evi (hedef ~250–300); ev ~8,8 × 6,9 m, 9 tip.</li>
+<li><b>Villamar:</b> ${vmA.evler.length} bina (hedef ~250–300): ${evOzeti(vmA)}.</li>
+<li><b>Termikler:</b> ana ada 120 m / ⌀60, keşif adası 90 m / ⌀45, büyük kayalık 60 m / ⌀30.</li>
+<li><b>Deniz:</b> Stone 3'te yengeç; M9 avcı tekneleri adacıklar arasında (öneri).</li>
+<li><b>Arazi için:</b> Twisty Canyon'un kanyonu, Sunny Lagoon'un lagünü ve Rookstone'un surları arazide henüz yok; arazi üretilirken eklenecek.</li>
+<li>Evlerin konumu, yönü ve tipi <code>Kaynak/Dunya/Yerlesim_Uretilen.json</code> dosyasında; Unity'de bu dosyadan yerleştirilecek.</li>
 </ul></div>
 </div>
 </main></body></html>`;
 
 fs.writeFileSync(path.join(sayfaKlasoru, "DunyaPlani.html"), html);
 console.log("Rota:", rota.map(r => `${Math.round(r.d)}`).join(" "), "| 650 üstü:", uzak.map(u => u.ad).join(",") || "yok");
-for (const a of anaAdalar) {
-  console.log(`${a.kara.ad}: kara ${a.karaHa.toFixed(0)} ha, yerleşik %${Math.round((a.yerlesimHa / a.karaHa) * 100)}, ev ${evSay(a)}`);
-  console.log("  " + a.harita.bolgeler.map(b => `${b.ad} ${b.alanHa.toFixed(1)}ha/${b.ev ?? "-"}`).join(" | "));
+for (const a of Y.adalar) {
+  console.log(`${a.ad}: ev ${a.evler.length}, yapı ${a.yapilar.length}, ağaç ${a.agaclar.length}, köprü ${a.kopruler.length}`);
+  if (a.ana) console.log("  " + a.ana.harita.bolgeler.map(b => `${b.ad} ${a.bolgeEv[b.ad] || 0}`).join(" | "));
 }

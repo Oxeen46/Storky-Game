@@ -1,5 +1,5 @@
 {
-  "aciklama": "Storky dünya planı. Birim metre. x doğu, z kuzey; (0,0) dünyanın ortası. Ada içindeki konumlar ada merkezine göre. Yükseklik deniz seviyesinden. Bölgeler: 'tohum' noktası ve 'agirlik' ile adayı paylaşan alanlar (ağırlık büyüdükçe alan büyür). 'yogunluk' ev/hektar; 0 ise ev yok. sisSiniri sabit oyun alanıdır [batı, güney, doğu, kuzey]; yoksa karaların kutusu + sisBasla kullanılır.",
+  "aciklama": "Storky dünya planı. Birim metre. x doğu, z kuzey; (0,0) dünyanın ortası. Ada içindeki konumlar ada merkezine göre. Yükseklik deniz seviyesinden. Bölgeler: 'tohum' noktası ve 'agirlik' ile adayı paylaşan alanlar (ağırlık büyüdükçe alan büyür). 'yogunluk' ev/hektar; 0 ise ev yok. Yollar, evler ve yapılar Yerlesim.json'dadır. Termik: yükseklik ve çap metre. sisSiniri sabit oyun alanıdır [batı, güney, doğu, kuzey]; yoksa karaların kutusu + sisBasla kullanılır.",
   "dunya": {
     "genislik": 10000,
     "derinlik": 6000,
@@ -11,16 +11,6 @@
       2383
     ],
     "parcaBoyu": 250
-  },
-  "evOlcusu": {
-    "Featherby Isle": [
-      6.5,
-      5.5
-    ],
-    "Villamar": [
-      11,
-      9
-    ]
   },
   "adalar": [
     {
@@ -259,125 +249,6 @@
           "yukseklik": 2
         }
       ],
-      "yollar": [
-        {
-          "ad": "Ana cadde",
-          "noktalar": [
-            [
-              350,
-              -330
-            ],
-            [
-              200,
-              -230
-            ],
-            [
-              20,
-              -120
-            ],
-            [
-              -110,
-              -60
-            ],
-            [
-              -150,
-              100
-            ],
-            [
-              -200,
-              260
-            ],
-            [
-              -260,
-              420
-            ]
-          ]
-        },
-        {
-          "ad": "Fabrika yolu",
-          "noktalar": [
-            [
-              -110,
-              -60
-            ],
-            [
-              60,
-              40
-            ],
-            [
-              130,
-              200
-            ],
-            [
-              100,
-              330
-            ]
-          ]
-        },
-        {
-          "ad": "Yayla yolu",
-          "noktalar": [
-            [
-              -150,
-              100
-            ],
-            [
-              -330,
-              140
-            ],
-            [
-              -500,
-              180
-            ],
-            [
-              -620,
-              230
-            ]
-          ]
-        },
-        {
-          "ad": "Fener yolu",
-          "noktalar": [
-            [
-              60,
-              40
-            ],
-            [
-              300,
-              0
-            ],
-            [
-              500,
-              -30
-            ],
-            [
-              760,
-              70
-            ]
-          ]
-        },
-        {
-          "ad": "Bahçe yolu",
-          "noktalar": [
-            [
-              -110,
-              -60
-            ],
-            [
-              -220,
-              -200
-            ],
-            [
-              -300,
-              -360
-            ],
-            [
-              -330,
-              -470
-            ]
-          ]
-        }
-      ],
       "tepeler": [
         {
           "konum": [
@@ -431,11 +302,11 @@
       ],
       "termik": {
         "konum": [
-          240,
-          40
+          232,
+          4
         ],
-        "yukseklik": 90,
-        "cap": 20
+        "yukseklik": 120,
+        "cap": 60
       },
       "kumsal": [
         {
@@ -513,10 +384,10 @@
           "tr": "Eski merkez",
           "tip": "yerlesim",
           "tohum": [
-            -400,
-            80
+            -350,
+            110
           ],
-          "agirlik": 0.8,
+          "agirlik": 0.85,
           "yogunluk": 9,
           "aci": 10,
           "yukseklik": 12
@@ -636,126 +507,6 @@
           "yukseklik": 45
         }
       ],
-      "yollar": [
-        {
-          "ad": "Market Street",
-          "noktalar": [
-            [
-              -560,
-              -40
-            ],
-            [
-              -420,
-              0
-            ],
-            [
-              -260,
-              10
-            ],
-            [
-              -60,
-              0
-            ]
-          ]
-        },
-        {
-          "ad": "Kuzey caddesi",
-          "noktalar": [
-            [
-              -60,
-              0
-            ],
-            [
-              -80,
-              180
-            ],
-            [
-              -140,
-              380
-            ],
-            [
-              -180,
-              520
-            ]
-          ]
-        },
-        {
-          "ad": "Güney caddesi",
-          "noktalar": [
-            [
-              -60,
-              0
-            ],
-            [
-              -120,
-              -200
-            ],
-            [
-              -200,
-              -380
-            ],
-            [
-              -240,
-              -520
-            ]
-          ]
-        },
-        {
-          "ad": "Doğu caddesi",
-          "noktalar": [
-            [
-              -60,
-              0
-            ],
-            [
-              200,
-              -30
-            ],
-            [
-              420,
-              20
-            ],
-            [
-              650,
-              60
-            ]
-          ]
-        },
-        {
-          "ad": "Kule yolu",
-          "noktalar": [
-            [
-              200,
-              -30
-            ],
-            [
-              260,
-              120
-            ],
-            [
-              330,
-              260
-            ]
-          ]
-        },
-        {
-          "ad": "Zeytin yolu",
-          "noktalar": [
-            [
-              200,
-              -30
-            ],
-            [
-              320,
-              -200
-            ],
-            [
-              450,
-              -360
-            ]
-          ]
-        }
-      ],
       "tepeler": [
         {
           "konum": [
@@ -796,11 +547,11 @@
       ],
       "termik": {
         "konum": [
-          240,
-          330
+          290,
+          318
         ],
-        "yukseklik": 90,
-        "cap": 20
+        "yukseklik": 120,
+        "cap": 60
       },
       "kumsal": [
         {
@@ -973,7 +724,8 @@
       ],
       "yaricap": 25,
       "yukseklik": 18,
-      "termik": 40
+      "termik": 60,
+      "termikCap": 30
     },
     {
       "tur": "buyuk",
@@ -983,7 +735,8 @@
       ],
       "yaricap": 25,
       "yukseklik": 18,
-      "termik": 40
+      "termik": 60,
+      "termikCap": 30
     },
     {
       "tur": "buyuk",
@@ -993,7 +746,8 @@
       ],
       "yaricap": 25,
       "yukseklik": 18,
-      "termik": 40
+      "termik": 60,
+      "termikCap": 30
     },
     {
       "tur": "buyuk",
@@ -1003,7 +757,8 @@
       ],
       "yaricap": 25,
       "yukseklik": 18,
-      "termik": 40
+      "termik": 60,
+      "termikCap": 30
     },
     {
       "tur": "buyuk",
@@ -1013,7 +768,8 @@
       ],
       "yaricap": 25,
       "yukseklik": 18,
-      "termik": 40
+      "termik": 60,
+      "termikCap": 30
     },
     {
       "tur": "buyuk",
@@ -1023,7 +779,8 @@
       ],
       "yaricap": 25,
       "yukseklik": 18,
-      "termik": 40
+      "termik": 60,
+      "termikCap": 30
     },
     {
       "tur": "orta",

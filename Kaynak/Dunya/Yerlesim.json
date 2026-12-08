@@ -1,0 +1,2647 @@
+{
+  "aciklama": "Storky yerleşim tasarımı (Oturum 22). Elle yazılır; YerlesimUret.mjs evleri sokak cephelerine dizer, ağaçları alanlara serper ve Yerlesim_Uretilen.json'u yazar. Koordinatlar ada merkezine göre metre (x doğu, z kuzey). Yollar Catmull-Rom ile yumuşatılır. 'cephe' olan yollarda evler yola bakar: tip ev setidir, adim parsel genişliği, geri yol kenarından ev önüne mesafe, yan iki/sol/sag (yolun gidiş yönüne göre). Alan türleri: meydan, avlu, rihtim, park, orman, koru (evlere engel değil), cayir, cicek, sazlik, gol, kumsal, zeytinlik, tarla, bahce, meyve, kanyon, lagun. Yapı açısı: genişlik ekseninin doğudan saat yönünün tersine açısı. 'oneri': belgede yeri tanımsız, tasarım önerisi.",
+  "yolGenislikleri": {
+    "Featherby Isle": {
+      "cadde": 6,
+      "sokak": 4,
+      "aralik": 3,
+      "patika": 2
+    },
+    "Villamar": {
+      "cadde": 10,
+      "sokak": 7,
+      "aralik": 4,
+      "patika": 3
+    },
+    "kesif": {
+      "cadde": 6,
+      "sokak": 4,
+      "aralik": 3,
+      "patika": 3
+    }
+  },
+  "evSetleri": {
+    "K": {
+      "ad": "Kuş evi (Featherby, 0,63 ölçek)",
+      "tipler": [[8.8, 6.9],
+        [8, 6.5],
+        [9.6, 7],
+        [7.6, 6.4],
+        [10.2, 7.6],
+        [8.4, 8],
+        [9, 6.2],
+        [7.2, 6],
+        [11, 8]
+      ]
+    },
+    "V": {
+      "ad": "Villa (Villamar banliyösü)",
+      "tipler": [[14, 11],
+        [12, 9],
+        [15, 11],
+        [13, 10],
+        [16, 12],
+        [12.5, 10],
+        [14.5, 10.5],
+        [13.5, 11.5],
+        [15.5, 10],
+        [12, 11],
+        [16, 11],
+        [13, 9.5]
+      ]
+    },
+    "E": {
+      "ad": "Sıra ev (Old Town)",
+      "tipler": [[8, 10],
+        [9, 11],
+        [7.5, 10],
+        [10, 11]
+      ],
+      "bosluk": 0.2
+    },
+    "S": {
+      "ad": "Dükkânlı ev (Market Street)",
+      "tipler": [[10, 12],
+        [9, 12],
+        [11, 12]
+      ],
+      "bosluk": 0.2
+    },
+    "B": {
+      "ad": "Balıkçı evi (liman)",
+      "tipler": [[9, 10],
+        [10, 9],
+        [8.5, 9.5]
+      ]
+    },
+    "KS": {
+      "ad": "Kuş sıra evi (Old Featherby)",
+      "tipler": [[7, 8],
+        [8, 8.5],
+        [6.6, 8],
+        [7.6, 9],
+        [8.4, 8.2]
+      ],
+      "bosluk": 0.2
+    }
+  },
+  "adalar": {
+    "Featherby Isle": {
+      "evSeti": "K",
+      "yollar": [
+        {
+          "ad": "Feather Street",
+          "sinif": "cadde",
+          "noktalar": [[248, -300],
+            [212, -262],
+            [150, -222],
+            [60, -160],
+            [-20, -112],
+            [-78, -76],
+            [-112, -60],
+            [-136, -20],
+            [-150, 60],
+            [-165, 150],
+            [-195, 240]
+          ],
+          "cephe": {
+            "adim": 9,
+            "geri": 0.6,
+            "set": "KS",
+            "bosOran": 0.5
+          }
+        },
+        {
+          "ad": "Grove Road",
+          "sinif": "cadde",
+          "noktalar": [[-195, 240],
+            [-230, 330],
+            [-262, 420],
+            [-290, 495]
+          ],
+          "cephe": {
+            "adim": 32,
+            "geri": 3
+          }
+        },
+        {
+          "ad": "Factory Road",
+          "sinif": "cadde",
+          "noktalar": [[-92, -42],
+            [-30, -2],
+            [30, 40],
+            [80, 100],
+            [118, 168],
+            [160, 212],
+            [205, 228]
+          ],
+          "cephe": {
+            "adim": 20,
+            "geri": 2,
+            "bosOran": 0.2
+          }
+        },
+        {
+          "ad": "Works Gate",
+          "sinif": "cadde",
+          "noktalar": [[118, 168],
+            [100, 240],
+            [85, 290]
+          ]
+        },
+        {
+          "ad": "Lighthouse Road",
+          "sinif": "cadde",
+          "noktalar": [[-80, -72],
+            [20, -80],
+            [110, -84],
+            [220, -90],
+            [330, -64],
+            [430, -32],
+            [540, 4],
+            [640, 34],
+            [735, 55]
+          ],
+          "cephe": {
+            "adim": 36,
+            "geri": 2.5,
+            "bosOran": 0.1
+          }
+        },
+        {
+          "ad": "Highland Road",
+          "sinif": "cadde",
+          "noktalar": [[-147, 80],
+            [-230, 110],
+            [-320, 135],
+            [-410, 160],
+            [-500, 185],
+            [-580, 212],
+            [-650, 230]
+          ],
+          "cephe": {
+            "adim": 36,
+            "geri": 2.5,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Garden Lane",
+          "sinif": "cadde",
+          "noktalar": [[-125, -92],
+            [-165, -150],
+            [-205, -210],
+            [-240, -280],
+            [-270, -360],
+            [-300, -440],
+            [-320, -500]
+          ],
+          "cephe": {
+            "adim": 32,
+            "geri": 3
+          }
+        },
+        {
+          "ad": "Wren Lane",
+          "sinif": "sokak",
+          "noktalar": [[-140, -42],
+            [-200, -10],
+            [-258, 30],
+            [-300, 70]
+          ],
+          "cephe": {
+            "adim": 8.5,
+            "geri": 0,
+            "set": "KS",
+            "bosOran": 0.25
+          }
+        },
+        {
+          "ad": "Market Row",
+          "sinif": "sokak",
+          "noktalar": [[-60, -50],
+            [-22, 10],
+            [0, 80],
+            [-10, 150],
+            [-50, 215]
+          ],
+          "cephe": {
+            "adim": 8.5,
+            "geri": 0,
+            "set": "KS",
+            "bosOran": 0.25
+          }
+        },
+        {
+          "ad": "Ring Lane",
+          "sinif": "sokak",
+          "noktalar": [[-258, 30],
+            [-245, 100],
+            [-212, 170],
+            [-140, 205],
+            [-50, 215]
+          ],
+          "cephe": {
+            "adim": 8.5,
+            "geri": 0,
+            "set": "KS",
+            "bosOran": 0.25
+          }
+        },
+        {
+          "ad": "Tinker Lane",
+          "sinif": "sokak",
+          "noktalar": [[-150, 60],
+            [-80, 72],
+            [0, 80],
+            [55, 92]
+          ],
+          "cephe": {
+            "adim": 8.5,
+            "geri": 0,
+            "set": "KS",
+            "bosOran": 0.3
+          }
+        },
+        {
+          "ad": "Perch Lane",
+          "sinif": "sokak",
+          "noktalar": [[-165, 150],
+            [-90, 142],
+            [-10, 150],
+            [48, 165]
+          ],
+          "cephe": {
+            "adim": 8.5,
+            "geri": 0,
+            "set": "KS",
+            "bosOran": 0.3
+          }
+        },
+        {
+          "ad": "Cliff Road",
+          "sinif": "sokak",
+          "noktalar": [[-560, 380],
+            [-610, 310],
+            [-650, 230],
+            [-675, 150],
+            [-685, 70],
+            [-685, -10]
+          ],
+          "cephe": {
+            "adim": 34,
+            "geri": 3
+          }
+        },
+        {
+          "ad": "Sunset Lane",
+          "sinif": "patika",
+          "noktalar": [[-580, 212],
+            [-560, 130],
+            [-580, 50],
+            [-612, 0]
+          ]
+        },
+        {
+          "ad": "Acorn Way",
+          "sinif": "sokak",
+          "noktalar": [[-210, 300],
+            [-140, 330],
+            [-110, 400],
+            [-150, 470],
+            [-215, 500]
+          ],
+          "cephe": {
+            "adim": 30,
+            "geri": 3
+          }
+        },
+        {
+          "ad": "Fern Lane",
+          "sinif": "sokak",
+          "noktalar": [[-230, 330],
+            [-300, 350],
+            [-345, 400]
+          ],
+          "cephe": {
+            "adim": 30,
+            "geri": 3
+          }
+        },
+        {
+          "ad": "Riverside Lane",
+          "sinif": "sokak",
+          "noktalar": [[-170, -172],
+            [-60, -188],
+            [60, -198],
+            [150, -212]
+          ],
+          "cephe": {
+            "adim": 24,
+            "geri": 2,
+            "yan": "sol",
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Willow Lane",
+          "sinif": "sokak",
+          "noktalar": [[-180, -256],
+            [-60, -268],
+            [60, -278],
+            [160, -295],
+            [212, -322]
+          ],
+          "cephe": {
+            "adim": 24,
+            "geri": 2,
+            "yan": "sag",
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Orchard Lane",
+          "sinif": "sokak",
+          "noktalar": [[-240, -280],
+            [-150, -320],
+            [-50, -350],
+            [50, -380],
+            [130, -420],
+            [180, -480]
+          ],
+          "cephe": {
+            "adim": 32,
+            "geri": 3
+          }
+        },
+        {
+          "ad": "Sunflower Lane",
+          "sinif": "patika",
+          "noktalar": [[-270, -360],
+            [-370, -352],
+            [-450, -318]
+          ]
+        },
+        {
+          "ad": "Berry Lane",
+          "sinif": "patika",
+          "noktalar": [[-150, -320],
+            [-132, -420],
+            [-170, -495]
+          ]
+        },
+        {
+          "ad": "Clover Lane",
+          "sinif": "patika",
+          "noktalar": [[-50, -350],
+            [-30, -440],
+            [0, -515],
+            [55, -555]
+          ]
+        },
+        {
+          "ad": "Quay Street",
+          "sinif": "cadde",
+          "noktalar": [[248, -300],
+            [256, -360],
+            [255, -420],
+            [240, -480],
+            [210, -540]
+          ],
+          "cephe": {
+            "adim": 13,
+            "geri": 2,
+            "yan": "sag",
+            "set": "K"
+          }
+        },
+        {
+          "ad": "Ridge Lane",
+          "sinif": "sokak",
+          "noktalar": [[330, -64],
+            [360, -150],
+            [420, -205],
+            [510, -215],
+            [590, -180],
+            [640, -110],
+            [652, -30],
+            [640, 34]
+          ],
+          "cephe": {
+            "adim": 36,
+            "geri": 2.5,
+            "bosOran": 0.1
+          }
+        },
+        {
+          "ad": "Seaview Lane",
+          "sinif": "sokak",
+          "noktalar": [[430, -32],
+            [452, 60],
+            [420, 140],
+            [360, 190]
+          ],
+          "cephe": {
+            "adim": 36,
+            "geri": 2.5,
+            "bosOran": 0.1
+          }
+        },
+        {
+          "ad": "Reed Boardwalk",
+          "sinif": "patika",
+          "noktalar": [[300, 170],
+            [350, 250],
+            [420, 290],
+            [500, 285],
+            [575, 240],
+            [640, 175]
+          ],
+          "cephe": {
+            "adim": 42,
+            "geri": 3
+          }
+        },
+        {
+          "ad": "River Walk",
+          "sinif": "patika",
+          "noktalar": [[-440, -125],
+            [-300, -183],
+            [-150, -205],
+            [-60, -213],
+            [60, -222],
+            [160, -235],
+            [230, -262]
+          ]
+        },
+        {
+          "ad": "Meadow Path",
+          "sinif": "patika",
+          "noktalar": [[-500, 185],
+            [-520, 60],
+            [-560, -60],
+            [-520, -180],
+            [-430, -250],
+            [-330, -230]
+          ]
+        },
+        {
+          "ad": "Tower Steps",
+          "sinif": "patika",
+          "noktalar": [[215, 195],
+            [205, 120],
+            [185, 60],
+            [176, 38]
+          ]
+        },
+        {
+          "ad": "Cape Path",
+          "sinif": "patika",
+          "noktalar": [[735, 55],
+            [762, 66]
+          ]
+        }
+      ],
+      "alanlar": [
+        {
+          "ad": "Plume Square",
+          "tur": "meydan",
+          "noktalar": [[-140, -35],
+            [-110, -25],
+            [-80, -35],
+            [-70, -60],
+            [-80, -86],
+            [-110, -96],
+            [-140, -86],
+            [-150, -60]
+          ]
+        },
+        {
+          "ad": "Cargo Yard",
+          "tur": "avlu",
+          "noktalar": [[198, 188],
+            [300, 182],
+            [318, 262],
+            [214, 280]
+          ]
+        },
+        {
+          "ad": "Factory Yard",
+          "tur": "avlu",
+          "noktalar": [[-25, 292],
+            [205, 292],
+            [238, 345],
+            [228, 488],
+            [30, 505],
+            [-30, 430]
+          ]
+        },
+        {
+          "ad": "Tower Green",
+          "tur": "park",
+          "noktalar": [[138, 52],
+            [190, 72],
+            [248, 58],
+            [275, 10],
+            [255, -42],
+            [190, -58],
+            [140, -38],
+            [124, 8]
+          ]
+        },
+        {
+          "ad": "Pinewood",
+          "tur": "orman",
+          "noktalar": [[-575, 395],
+            [-505, 505],
+            [-420, 560],
+            [-330, 560],
+            [-325, 455],
+            [-380, 380],
+            [-470, 350]
+          ]
+        },
+        {
+          "ad": "Highland Meadow",
+          "tur": "cicek",
+          "noktalar": [[-760, -40],
+            [-600, -22],
+            [-460, -65],
+            [-372, -140],
+            [-385, -262],
+            [-480, -335],
+            [-620, -310],
+            [-760, -190]
+          ]
+        },
+        {
+          "ad": "The Grove",
+          "tur": "koru",
+          "noktalar": [[-390, 245],
+            [-85, 245],
+            [-85, 580],
+            [-390, 580]
+          ]
+        },
+        {
+          "ad": "Reedmarsh",
+          "tur": "sazlik",
+          "noktalar": [[268, 168],
+            [330, 190],
+            [440, 250],
+            [560, 218],
+            [662, 166],
+            [740, 220],
+            [560, 340],
+            [420, 480],
+            [270, 530]
+          ]
+        },
+        {
+          "ad": "Hidden Pond",
+          "tur": "gol",
+          "noktalar": [[372, 352],
+            [412, 386],
+            [460, 382],
+            [476, 346],
+            [436, 320],
+            [386, 326]
+          ]
+        },
+        {
+          "ad": "Allotments West",
+          "tur": "bahce",
+          "noktalar": [[-385, -418],
+            [-305, -402],
+            [-295, -468],
+            [-385, -480]
+          ]
+        },
+        {
+          "ad": "Allotments East",
+          "tur": "bahce",
+          "noktalar": [[62, -448],
+            [118, -456],
+            [110, -515],
+            [52, -505]
+          ]
+        },
+        {
+          "ad": "Old Orchard",
+          "tur": "meyve",
+          "noktalar": [[-112, -432],
+            [-50, -424],
+            [-62, -498],
+            [-122, -505]
+          ]
+        },
+        {
+          "ad": "South Cove",
+          "tur": "kumsal",
+          "noktalar": [[-440, -505],
+            [-100, -515],
+            [-40, -640],
+            [-440, -640]
+          ]
+        },
+        {
+          "ad": "Featherby Quay",
+          "tur": "rihtim",
+          "noktalar": [[264, -262],
+            [304, -246],
+            [306, -492],
+            [264, -492]
+          ]
+        },
+        {
+          "ad": "Harbor Square",
+          "tur": "meydan",
+          "noktalar": [[224, -284],
+            [262, -278],
+            [262, -320],
+            [224, -322]
+          ]
+        },
+        {
+          "ad": "Lighthouse Cape",
+          "tur": "cayir",
+          "noktalar": [[698, -10],
+            [830, 30],
+            [830, 120],
+            [698, 110]
+          ]
+        },
+        {
+          "ad": "Cliff Edge Meadow",
+          "tur": "cayir",
+          "noktalar": [[-770, -20],
+            [-718, -20],
+            [-712, 80],
+            [-706, 190],
+            [-668, 300],
+            [-620, 380],
+            [-660, 380],
+            [-770, 300]
+          ]
+        },
+        {
+          "ad": "Ridge Orchard",
+          "tur": "meyve",
+          "noktalar": [[430, -150],
+            [555, -150],
+            [580, -60],
+            [520, -20],
+            [445, -45]
+          ]
+        },
+        {
+          "ad": "Seed Fields",
+          "tur": "tarla",
+          "noktalar": [[-235, -378],
+            [-150, -366],
+            [-142, -424],
+            [-228, -440]
+          ],
+          "aci": 8
+        },
+        {
+          "ad": "Sunflower Field",
+          "tur": "cicek",
+          "noktalar": [[-440, -360],
+            [-350, -372],
+            [-330, -430],
+            [-430, -440]
+          ]
+        },
+        {
+          "ad": "Cliffside Commons",
+          "tur": "cayir",
+          "noktalar": [[-600, 262],
+            [-470, 252],
+            [-448, 330],
+            [-540, 372],
+            [-610, 330]
+          ]
+        },
+        {
+          "ad": "River Green",
+          "tur": "park",
+          "noktalar": [[-330, -168],
+            [-185, -160],
+            [-185, -192],
+            [-330, -200]
+          ]
+        },
+        {
+          "ad": "Eastridge Woods",
+          "tur": "koru",
+          "noktalar": [[300, -250],
+            [700, -250],
+            [700, 200],
+            [300, 200]
+          ]
+        },
+        {
+          "ad": "Garden Trees",
+          "tur": "koru",
+          "noktalar": [[-470, -560],
+            [230, -560],
+            [230, -240],
+            [-470, -240]
+          ]
+        }
+      ],
+      "yapilar": [
+        {
+          "ad": "Roost Hall",
+          "tur": "simge",
+          "konum": [-110, -8],
+          "boyut": [22, 14],
+          "aci": 0,
+          "not": "Meclis; üç üye ve kâtip kaz (yan görev)"
+        },
+        {
+          "ad": "Feather Fountain",
+          "tur": "heykel",
+          "konum": [-110, -60],
+          "boyut": [8, 8],
+          "aci": 0
+        },
+        {
+          "ad": "Cradle Line Hall",
+          "tur": "simge",
+          "konum": [80, 400],
+          "boyut": [84, 38],
+          "aci": 0,
+          "not": "StorkWorks ana salonu; Cradle Line iç mekânı"
+        },
+        {
+          "ad": "Head Office",
+          "tur": "simge",
+          "konum": [0, 330],
+          "boyut": [30, 18],
+          "aci": 0,
+          "not": "Simoné'nin ofisi (iç mekân)"
+        },
+        {
+          "ad": "Boiler House",
+          "tur": "simge",
+          "konum": [172, 445],
+          "boyut": [34, 24],
+          "aci": 0,
+          "not": "Arka çatıdaki bacalar: Steam Rings"
+        },
+        {
+          "ad": "Swaddle Store",
+          "tur": "yapi",
+          "konum": [192, 395],
+          "boyut": [36, 22],
+          "aci": 0
+        },
+        {
+          "ad": "Staff Lounge",
+          "tur": "yapi",
+          "konum": [8, 455],
+          "boyut": [20, 14],
+          "aci": 0,
+          "not": "Dinlenme alanı"
+        },
+        {
+          "ad": "Cradle Conveyor",
+          "tur": "bant",
+          "konum": [168, 328],
+          "boyut": [148, 4],
+          "aci": -51
+        },
+        {
+          "ad": "Silo",
+          "tur": "kule",
+          "konum": [207, 470],
+          "boyut": [8, 8],
+          "aci": 0
+        },
+        {
+          "ad": "Silo",
+          "tur": "kule",
+          "konum": [216, 452],
+          "boyut": [8, 8],
+          "aci": 0
+        },
+        {
+          "ad": "Pipe Bridge",
+          "tur": "bant",
+          "konum": [138, 428],
+          "boyut": [48, 3],
+          "aci": 47
+        },
+        {
+          "ad": "Depot Shed",
+          "tur": "yapi",
+          "konum": [292, 250],
+          "boyut": [22, 12],
+          "aci": 8
+        },
+        {
+          "ad": "Launch Tower",
+          "tur": "kule",
+          "konum": [175, 32],
+          "boyut": [12, 12],
+          "aci": 0,
+          "not": "Kalkış kulesi, dar platform"
+        },
+        {
+          "ad": "The Lighthouse",
+          "tur": "kule",
+          "konum": [776, 72],
+          "boyut": [9, 9],
+          "aci": 0
+        },
+        {
+          "ad": "Keeper's Cottage",
+          "tur": "ozelEv",
+          "konum": [744, 44],
+          "boyut": [9, 7],
+          "aci": 10,
+          "not": "Cormac (karabatak)"
+        },
+        {
+          "ad": "Fish Market",
+          "tur": "yapi",
+          "konum": [226, -348],
+          "boyut": [18, 12],
+          "aci": 90
+        },
+        {
+          "ad": "Harbor Office",
+          "tur": "yapi",
+          "konum": [226, -402],
+          "boyut": [12, 9],
+          "aci": 90
+        },
+        {
+          "ad": "Net Loft",
+          "tur": "yapi",
+          "konum": [224, -456],
+          "boyut": [20, 12],
+          "aci": 90
+        },
+        {
+          "ad": "Pier 1",
+          "tur": "iskele",
+          "konum": [330, -300],
+          "boyut": [52, 5],
+          "aci": 0
+        },
+        {
+          "ad": "Pier 2",
+          "tur": "iskele",
+          "konum": [330, -372],
+          "boyut": [52, 5],
+          "aci": 0
+        },
+        {
+          "ad": "Pier 3",
+          "tur": "iskele",
+          "konum": [326, -442],
+          "boyut": [42, 5],
+          "aci": 0
+        },
+        {
+          "ad": "Boat",
+          "tur": "tekne",
+          "konum": [338, -290],
+          "boyut": [12, 4],
+          "aci": 0
+        },
+        {
+          "ad": "Boat",
+          "tur": "tekne",
+          "konum": [322, -312],
+          "boyut": [10, 4],
+          "aci": 0
+        },
+        {
+          "ad": "Boat",
+          "tur": "tekne",
+          "konum": [344, -382],
+          "boyut": [12, 4],
+          "aci": 0
+        },
+        {
+          "ad": "Boat",
+          "tur": "tekne",
+          "konum": [318, -432],
+          "boyut": [10, 4],
+          "aci": 0
+        },
+        {
+          "ad": "Boat",
+          "tur": "tekne",
+          "konum": [345, -452],
+          "boyut": [11, 4],
+          "aci": 0
+        },
+        {
+          "ad": "Buoy",
+          "tur": "samandira",
+          "konum": [392, -392],
+          "boyut": [3, 3],
+          "aci": 0
+        },
+        {
+          "ad": "Storky's House",
+          "tur": "ozelEv",
+          "konum": [-232, 472],
+          "boyut": [9.6, 7.6],
+          "aci": -20,
+          "not": "Oyun burada başlar"
+        },
+        {
+          "ad": "Percy's House",
+          "tur": "ozelEv",
+          "konum": [-706, 182],
+          "boyut": [9, 7],
+          "aci": -75
+        },
+        {
+          "ad": "Simoné's Villa",
+          "tur": "ozelEv",
+          "konum": [-712, 96],
+          "boyut": [13, 9],
+          "aci": -88,
+          "oneri": true
+        },
+        {
+          "ad": "Omar's House",
+          "tur": "ozelEv",
+          "konum": [96, -178],
+          "boyut": [9, 7],
+          "aci": -5,
+          "oneri": true
+        },
+        {
+          "ad": "Janice's House",
+          "tur": "ozelEv",
+          "konum": [-48, 118],
+          "boyut": [9, 7],
+          "aci": 0,
+          "oneri": true
+        }
+      ],
+      "agaclar": [
+        {
+          "ad": "Owl Oak",
+          "konum": [-168, 498],
+          "tur": "buyuk"
+        },
+        {
+          "ad": "Tall Tree 1",
+          "konum": [-205, -415],
+          "tur": "buyuk"
+        },
+        {
+          "ad": "Tall Tree 2",
+          "konum": [-62, -462],
+          "tur": "buyuk"
+        },
+        {
+          "ad": "Tall Tree 3",
+          "konum": [-262, -505],
+          "tur": "buyuk"
+        }
+      ],
+      "noktalar": [{ "tur": "termik", "ad": "Launch Tower termiği", "konum": [232, 4],
+          "yukseklik": 120,
+          "cap": 60
+        },
+        {
+          "tur": "gorev",
+          "ad": "Ana görev başlangıcı",
+          "konum": [252, 236]
+        },
+        {
+          "tur": "gorev",
+          "ad": "Teslimat panosu",
+          "konum": [230, 258]
+        },
+        {
+          "tur": "gorev",
+          "ad": "Rapor noktası (konma halkası)",
+          "konum": [282, 210]
+        },
+        {
+          "tur": "gorev",
+          "ad": "Simoné'nin ofisine giriş",
+          "konum": [0, 318]
+        },
+        {
+          "tur": "karakter",
+          "ad": "Storky'nin evi · oyun başlangıcı · Pip",
+          "konum": [-232, 462]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Mrs. Wren",
+          "konum": [-92, -78]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Roost Hall üyeleri",
+          "konum": [-110, -22]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Minik baykuş",
+          "konum": [-168, 498]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Percy · güneşli çatı",
+          "konum": [-706, 182]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Üç ağaç",
+          "konum": [-160, -455]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Ördek yavruları",
+          "konum": [470, 300]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Dede (sazlık)",
+          "konum": [320, 215]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Cormac",
+          "konum": [744, 36]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Liman: beş tekne ve şamandıra",
+          "konum": [270, -380],
+          "oneri": true
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Omar's Dare (90 sn)",
+          "konum": [140, 300]
+        },
+        {
+          "tur": "miniOyun",
+          "ad": "Steam Rings",
+          "konum": [205, 470]
+        },
+        {
+          "tur": "miniOyun",
+          "ad": "Skim King",
+          "konum": [395, 360]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Fener",
+          "konum": [792, 92]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Uçurumlar",
+          "konum": [-738, 150]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "StorkWorks bacaları",
+          "konum": [172, 470]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Gizli göl",
+          "konum": [430, 352]
+        }
+      ],
+      "rotalar": [
+        {
+          "ad": "M8 parkuru (6 çift kapı)",
+          "oneri": true,
+          "noktalar": [[175, 32],
+            [450, -20],
+            [720, 92],
+            [350, 250],
+            [-50, 400],
+            [-640, 210],
+            [-300, 0],
+            [-110, -60]
+          ],
+          "kapilar": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "Villamar": {
+      "evSeti": "V",
+      "yollar": [
+        {
+          "ad": "Market Street",
+          "sinif": "cadde",
+          "noktalar": [[-412, -32],
+            [-330, -14],
+            [-240, -5],
+            [-150, 0],
+            [-86, 4]
+          ],
+          "cephe": {
+            "adim": 10.5,
+            "geri": 0,
+            "set": "S",
+            "bosOran": 0.1
+          }
+        },
+        {
+          "ad": "North Avenue",
+          "sinif": "cadde",
+          "noktalar": [[-40, 44],
+            [-58, 140],
+            [-92, 250],
+            [-130, 360],
+            [-160, 470],
+            [-178, 560]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "East Road",
+          "sinif": "cadde",
+          "noktalar": [[30, -4],
+            [110, -20],
+            [200, -30],
+            [320, -15],
+            [420, 15],
+            [540, 45],
+            [650, 60],
+            [735, 62]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "South Road",
+          "sinif": "cadde",
+          "noktalar": [[-40, -40],
+            [-55, -150],
+            [-50, -270],
+            [-20, -390],
+            [20, -480],
+            [50, -515]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Harbor Road",
+          "sinif": "cadde",
+          "noktalar": [[-418, -52],
+            [-360, -98],
+            [-260, -130],
+            [-150, -142],
+            [-55, -150]
+          ],
+          "cephe": {
+            "adim": 50,
+            "geri": 7,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Bell Tower Road",
+          "sinif": "sokak",
+          "noktalar": [[200, -30],
+            [245, 40],
+            [205, 110],
+            [262, 165],
+            [322, 196],
+            [340, 232]
+          ],
+          "cephe": {
+            "adim": 60,
+            "geri": 8
+          }
+        },
+        {
+          "ad": "Laundry Lane",
+          "sinif": "aralik",
+          "noktalar": [[-404, -22],
+            [-420, 50],
+            [-455, 120],
+            [-510, 170]
+          ],
+          "cephe": {
+            "adim": 9,
+            "geri": 0,
+            "set": "E",
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Cobble Lane",
+          "sinif": "aralik",
+          "noktalar": [[-330, -12],
+            [-340, 70],
+            [-360, 150],
+            [-395, 230]
+          ],
+          "cephe": {
+            "adim": 9,
+            "geri": 0,
+            "set": "E",
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Lantern Alley",
+          "sinif": "aralik",
+          "noktalar": [[-250, -4],
+            [-255, 80],
+            [-275, 160],
+            [-300, 240]
+          ],
+          "cephe": {
+            "adim": 9,
+            "geri": 0,
+            "set": "E",
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Well Alley",
+          "sinif": "aralik",
+          "noktalar": [[-470, 105],
+            [-400, 95],
+            [-332, 86],
+            [-255, 80],
+            [-192, 75]
+          ],
+          "cephe": {
+            "adim": 9,
+            "geri": 0,
+            "set": "E",
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Vine Alley",
+          "sinif": "aralik",
+          "noktalar": [[-500, 170],
+            [-430, 172],
+            [-360, 160],
+            [-280, 165],
+            [-212, 158]
+          ],
+          "cephe": {
+            "adim": 9,
+            "geri": 0,
+            "set": "E",
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Bakers Alley",
+          "sinif": "aralik",
+          "noktalar": [[-170, 4],
+            [-185, 75],
+            [-212, 158],
+            [-240, 235]
+          ],
+          "cephe": {
+            "adim": 9,
+            "geri": 0,
+            "set": "E",
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Seagull Drive",
+          "sinif": "sokak",
+          "noktalar": [[-92, 250],
+            [-200, 285],
+            [-320, 308],
+            [-450, 318],
+            [-570, 298],
+            [-640, 262]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Cypress Drive",
+          "sinif": "sokak",
+          "noktalar": [[-130, 360],
+            [-250, 400],
+            [-380, 420],
+            [-500, 400],
+            [-590, 352]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Hillview Drive",
+          "sinif": "sokak",
+          "noktalar": [[-58, 140],
+            [30, 180],
+            [80, 250],
+            [95, 350],
+            [60, 450],
+            [0, 530],
+            [-80, 580]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Mill Stream Lane",
+          "sinif": "sokak",
+          "noktalar": [[20, -6],
+            [35, -150],
+            [25, -260],
+            [-5, -330]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Chestnut Lane",
+          "sinif": "sokak",
+          "noktalar": [[150, -26],
+            [165, -150],
+            [200, -250],
+            [270, -300]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Sunset Crescent",
+          "sinif": "sokak",
+          "noktalar": [[320, -15],
+            [310, -110],
+            [250, -160],
+            [172, -162]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Seabreeze Drive",
+          "sinif": "sokak",
+          "noktalar": [[-260, -130],
+            [-320, -220],
+            [-410, -290],
+            [-520, -322]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Coral Way",
+          "sinif": "sokak",
+          "noktalar": [[-52, -262],
+            [-180, -282],
+            [-310, -350],
+            [-430, -410]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Sandpiper Lane",
+          "sinif": "sokak",
+          "noktalar": [[-22, -380],
+            [-140, -420],
+            [-260, -478],
+            [-340, -515]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Ridge View Drive",
+          "sinif": "sokak",
+          "noktalar": [[420, 15],
+            [480, 115],
+            [560, 168],
+            [640, 178]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Cliff Lane",
+          "sinif": "sokak",
+          "noktalar": [[540, 45],
+            [612, -40],
+            [655, -120]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Lantern Way",
+          "sinif": "sokak",
+          "noktalar": [[420, 15],
+            [455, -75],
+            [520, -135]
+          ],
+          "cephe": {
+            "adim": 62,
+            "geri": 8,
+            "bosOran": 0.15
+          }
+        },
+        {
+          "ad": "Fisher Lane",
+          "sinif": "sokak",
+          "noktalar": [[-418, -52],
+            [-470, -112],
+            [-522, -172],
+            [-565, -240],
+            [-585, -318]
+          ],
+          "cephe": {
+            "adim": 13,
+            "geri": 2,
+            "yan": "sol",
+            "set": "B"
+          }
+        },
+        {
+          "ad": "Grove Track",
+          "sinif": "patika",
+          "noktalar": [[270, -300],
+            [350, -262],
+            [432, -252],
+            [520, -300],
+            [600, -282]
+          ],
+          "cephe": {
+            "adim": 70,
+            "geri": 10
+          }
+        },
+        {
+          "ad": "Beach Promenade",
+          "sinif": "patika",
+          "noktalar": [[-10, -505],
+            [100, -495],
+            [200, -482],
+            [292, -468]
+          ]
+        },
+        {
+          "ad": "Ridge Trail",
+          "sinif": "patika",
+          "noktalar": [[340, 232],
+            [420, 300],
+            [500, 360],
+            [560, 450]
+          ]
+        },
+        {
+          "ad": "Garden Steps",
+          "sinif": "patika",
+          "noktalar": [[-500, 172],
+            [-520, 220],
+            [-560, 262],
+            [-600, 296]
+          ]
+        }
+      ],
+      "alanlar": [
+        {
+          "ad": "Fountain Square",
+          "tur": "meydan",
+          "noktalar": [[-82, -30],
+            [20, -40],
+            [32, 0],
+            [22, 44],
+            [-75, 46],
+            [-90, 8]
+          ]
+        },
+        {
+          "ad": "Nonna's Corner",
+          "tur": "meydan",
+          "noktalar": [[-352, 96],
+            [-314, 96],
+            [-314, 126],
+            [-352, 126]
+          ]
+        },
+        {
+          "ad": "Harbor Quay",
+          "tur": "rihtim",
+          "noktalar": [[-408, -48],
+            [-445, -84],
+            [-500, -132],
+            [-560, -196],
+            [-600, -262],
+            [-628, -250],
+            [-576, -172],
+            [-516, -104],
+            [-455, -52],
+            [-420, -28]
+          ]
+        },
+        {
+          "ad": "Seagull Park",
+          "tur": "park",
+          "noktalar": [[-384, 336],
+            [-300, 338],
+            [-300, 382],
+            [-386, 378]
+          ]
+        },
+        {
+          "ad": "Riverside Park",
+          "tur": "park",
+          "noktalar": [[58, -175],
+            [100, -178],
+            [104, -322],
+            [56, -322]
+          ]
+        },
+        {
+          "ad": "Bell Tower Meadow",
+          "tur": "cayir",
+          "noktalar": [[228, 232],
+            [296, 352],
+            [420, 362],
+            [442, 252],
+            [382, 182],
+            [282, 170]
+          ]
+        },
+        {
+          "ad": "Olive Groves",
+          "tur": "zeytinlik",
+          "noktalar": [[300, -168],
+            [450, -150],
+            [600, -190],
+            [680, -260],
+            [560, -430],
+            [400, -500],
+            [300, -440],
+            [262, -320]
+          ],
+          "aci": 20
+        },
+        {
+          "ad": "Goat Pen",
+          "tur": "tarla",
+          "noktalar": [[480, -238],
+            [520, -238],
+            [520, -208],
+            [480, -208]
+          ]
+        },
+        {
+          "ad": "Pine Ridge",
+          "tur": "orman",
+          "noktalar": [[470, 215],
+            [600, 275],
+            [700, 340],
+            [660, 460],
+            [560, 580],
+            [460, 600],
+            [440, 420]
+          ]
+        },
+        {
+          "ad": "South Beach",
+          "tur": "kumsal",
+          "noktalar": [[-30, -515],
+            [120, -505],
+            [300, -478],
+            [380, -560],
+            [-30, -660]
+          ]
+        },
+        {
+          "ad": "North Gardens",
+          "tur": "koru",
+          "noktalar": [[-700, 140],
+            [130, 140],
+            [130, 660],
+            [-700, 660]
+          ]
+        },
+        {
+          "ad": "South Gardens",
+          "tur": "koru",
+          "noktalar": [[-650, -620],
+            [80, -620],
+            [80, -120],
+            [-650, -120]
+          ]
+        },
+        {
+          "ad": "East Gardens",
+          "tur": "koru",
+          "noktalar": [[110, -320],
+            [760, -320],
+            [760, 220],
+            [110, 220]
+          ]
+        },
+        {
+          "ad": "Vineyard",
+          "tur": "tarla",
+          "noktalar": [[-560, 420],
+            [-470, 440],
+            [-440, 500],
+            [-530, 470]
+          ],
+          "aci": 30
+        },
+        {
+          "ad": "Lemon Orchard",
+          "tur": "meyve",
+          "noktalar": [[-300, 420],
+            [-200, 435],
+            [-195, 485],
+            [-300, 480]
+          ]
+        },
+        {
+          "ad": "Old Mill Meadow",
+          "tur": "cayir",
+          "noktalar": [[380, -10],
+            [470, 60],
+            [440, 130],
+            [360, 80]
+          ]
+        },
+        {
+          "ad": "Old Town Gardens",
+          "tur": "park",
+          "noktalar": [[-640, 205],
+            [-525, 192],
+            [-440, 212],
+            [-395, 248],
+            [-455, 292],
+            [-575, 292],
+            [-635, 262]
+          ]
+        }
+      ],
+      "yapilar": [
+        {
+          "ad": "Town Hall",
+          "tur": "simge",
+          "konum": [36, 62],
+          "boyut": [30, 20],
+          "aci": 0,
+          "not": "Belediye; çatısı Kids' Dare'de"
+        },
+        {
+          "ad": "Fountain",
+          "tur": "heykel",
+          "konum": [-30, 4],
+          "boyut": [10, 10],
+          "aci": 0
+        },
+        {
+          "ad": "Harbor Arch",
+          "tur": "kemer",
+          "konum": [-410, -36],
+          "boyut": [16, 3],
+          "aci": 75
+        },
+        {
+          "ad": "Harbor Master",
+          "tur": "yapi",
+          "konum": [-452, -150],
+          "boyut": [12, 10],
+          "aci": -40
+        },
+        {
+          "ad": "Fish Hall",
+          "tur": "yapi",
+          "konum": [-505, -205],
+          "boyut": [20, 12],
+          "aci": -50
+        },
+        {
+          "ad": "Pier 1",
+          "tur": "iskele",
+          "konum": [-492, -74],
+          "boyut": [60, 6],
+          "aci": 135
+        },
+        {
+          "ad": "Pier 2",
+          "tur": "iskele",
+          "konum": [-562, -142],
+          "boyut": [60, 6],
+          "aci": 135
+        },
+        {
+          "ad": "The Daisy",
+          "tur": "tekne",
+          "konum": [-482, -56],
+          "boyut": [18, 6],
+          "aci": 135,
+          "not": "StorkWorks teknesi; M7 deposu; üstüne konulur"
+        },
+        {
+          "ad": "Boat",
+          "tur": "tekne",
+          "konum": [-516, -96],
+          "boyut": [11, 4],
+          "aci": 135
+        },
+        {
+          "ad": "Boat",
+          "tur": "tekne",
+          "konum": [-552, -124],
+          "boyut": [12, 4],
+          "aci": 135
+        },
+        {
+          "ad": "Boat",
+          "tur": "tekne",
+          "konum": [-584, -160],
+          "boyut": [10, 4],
+          "aci": 135
+        },
+        {
+          "ad": "Bell Tower",
+          "tur": "kule",
+          "konum": [335, 262],
+          "boyut": [9, 9],
+          "aci": 0,
+          "not": "En yüksek yer; arkasında helezon"
+        },
+        {
+          "ad": "Mayor's House",
+          "tur": "ozelEv",
+          "konum": [368, 232],
+          "boyut": [18, 13],
+          "aci": -20,
+          "not": "Başkan Rosa; M9 teslim noktası"
+        },
+        {
+          "ad": "Olive Farm",
+          "tur": "ozelEv",
+          "konum": [440, -252],
+          "boyut": [16, 11],
+          "aci": 10
+        },
+        {
+          "ad": "Barn",
+          "tur": "yapi",
+          "konum": [466, -282],
+          "boyut": [14, 9],
+          "aci": 10
+        },
+        {
+          "ad": "Beach Kiosk",
+          "tur": "yapi",
+          "konum": [150, -508],
+          "boyut": [8, 6],
+          "aci": 5
+        },
+        {
+          "ad": "Lifeguard Tower",
+          "tur": "kule",
+          "konum": [222, -530],
+          "boyut": [4, 4],
+          "aci": 0
+        },
+        {
+          "ad": "Timmy's House",
+          "tur": "ozelEv",
+          "konum": [-470, -305],
+          "boyut": [14, 11],
+          "aci": 70,
+          "oneri": true
+        },
+        {
+          "ad": "Hammock House",
+          "tur": "ozelEv",
+          "konum": [232, -205],
+          "boyut": [14, 11],
+          "aci": 0,
+          "not": "M3: bahçede hamakta uyuyan baba",
+          "oneri": true
+        }
+      ],
+      "agaclar": [],
+      "noktalar": [{ "tur": "termik", "ad": "Bell Tower Hill termiği", "konum": [290, 318],
+          "yukseklik": 120,
+          "cap": 60
+        },
+        {
+          "tur": "karakter",
+          "ad": "Başkan Rosa · M9 teslimi",
+          "konum": [368, 220]
+        },
+        {
+          "tur": "karakter",
+          "ad": "Timmy'nin evi (M5)",
+          "konum": [-470, -305],
+          "oneri": true
+        },
+        {
+          "tur": "karakter",
+          "ad": "M3 hamaktaki baba",
+          "konum": [232, -205],
+          "oneri": true
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Rossi ve Bianchi",
+          "konum": [-292, 150]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Nonna",
+          "konum": [-333, 111]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Market Street süs ipleri",
+          "konum": [-200, 0]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Balıkçı",
+          "konum": [-520, -150]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Ressam Lucia · sergi",
+          "konum": [-50, -20]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Çiftçi ve keçi",
+          "konum": [440, -268]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Kuledeki kedi",
+          "konum": [335, 274]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Kids' Dare başlangıcı",
+          "konum": [-410, -48]
+        },
+        {
+          "tur": "miniOyun",
+          "ad": "Old Town çamaşır ipleri",
+          "konum": [-430, 70]
+        },
+        {
+          "tur": "miniOyun",
+          "ad": "Çan kulesi helezonu",
+          "konum": [350, 290]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Çan kulesi",
+          "konum": [335, 250]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Liman kemeri",
+          "konum": [-410, -24]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Çeşme",
+          "konum": [-30, 18]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Zeytin tepesi",
+          "konum": [430, -330]
+        },
+        {
+          "tur": "seyir",
+          "ad": "Lucia seyir 1",
+          "konum": [335, 262]
+        },
+        {
+          "tur": "seyir",
+          "ad": "Lucia seyir 2",
+          "konum": [-410, -36]
+        },
+        {
+          "tur": "seyir",
+          "ad": "Lucia seyir 3",
+          "konum": [430, -320]
+        }
+      ],
+      "rotalar": [
+        {
+          "ad": "Kids' Dare",
+          "noktalar": [[-410, -36],
+            [-240, 4],
+            [36, 62],
+            [105, -18]
+          ],
+          "kapilar": [1, 2, 3]
+        }
+      ],
+      "teslimatSayisi": 20
+    },
+    "Rookstone Fort": {
+      "yollar": [
+        {
+          "ad": "Jetty Path",
+          "sinif": "patika",
+          "noktalar": [[0, -160],
+            [10, -125],
+            [30, -98]
+          ]
+        }
+      ],
+      "alanlar": [
+        {
+          "ad": "Fort Courtyard",
+          "tur": "avlu",
+          "noktalar": [[-95, -45],
+            [-25, -115],
+            [85, -80],
+            [105, 40],
+            [15, 110],
+            [-100, 65]
+          ]
+        },
+        {
+          "ad": "Sea Meadow",
+          "tur": "cayir",
+          "noktalar": [[-200, -200],
+            [200, -200],
+            [200, 200],
+            [-200, 200]
+          ],
+          "alta": true
+        }
+      ],
+      "duvarlar": [
+        {
+          "ad": "Curtain Wall",
+          "kalinlik": 5,
+          "kapali": true,
+          "bosluklar": [[0.08, 0.13],
+            [0.43, 0.48],
+            [0.78, 0.82]
+          ],
+          "noktalar": [[-95, -45],
+            [-25, -115],
+            [85, -80],
+            [105, 40],
+            [15, 110],
+            [-100, 65]
+          ]
+        }
+      ],
+      "yapilar": [
+        {
+          "ad": "Rook Tower",
+          "tur": "kule",
+          "konum": [20, 25],
+          "boyut": [16, 16],
+          "aci": 12,
+          "not": "Yıkık kule (simge)"
+        },
+        {
+          "ad": "Bastion",
+          "tur": "harabe",
+          "konum": [-95, -45],
+          "boyut": [14, 14],
+          "aci": 20
+        },
+        {
+          "ad": "Bastion",
+          "tur": "harabe",
+          "konum": [-25, -115],
+          "boyut": [14, 14],
+          "aci": 20
+        },
+        {
+          "ad": "Bastion",
+          "tur": "harabe",
+          "konum": [85, -80],
+          "boyut": [14, 14],
+          "aci": 20
+        },
+        {
+          "ad": "Bastion",
+          "tur": "harabe",
+          "konum": [105, 40],
+          "boyut": [14, 14],
+          "aci": 20
+        },
+        {
+          "ad": "Bastion",
+          "tur": "harabe",
+          "konum": [15, 110],
+          "boyut": [14, 14],
+          "aci": 20
+        },
+        {
+          "ad": "Bastion",
+          "tur": "harabe",
+          "konum": [-100, 65],
+          "boyut": [14, 14],
+          "aci": 20
+        },
+        {
+          "ad": "Inner Arch",
+          "tur": "kemer",
+          "konum": [-10, -35],
+          "boyut": [12, 3],
+          "aci": 30
+        },
+        {
+          "ad": "Jetty",
+          "tur": "iskele",
+          "konum": [0, -172],
+          "boyut": [5, 34],
+          "aci": 0
+        }
+      ],
+      "noktalar": [{ "tur": "termik", "ad": "Avlu termiği", "konum": [-45, 10],
+          "yukseklik": 90,
+          "cap": 45
+        },
+        {
+          "tur": "miniOyun",
+          "ad": "Arch Dash",
+          "konum": [0, -150]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "The Fort Ghost · ses 1",
+          "konum": [-72, -22]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Ses 2",
+          "konum": [64, -46]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Ses 3",
+          "konum": [-18, 84]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Rook Tower",
+          "konum": [20, 42]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "İskele",
+          "konum": [0, -190]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Doğu burcu",
+          "konum": [120, 40]
+        }
+      ],
+      "rotalar": [
+        {
+          "ad": "Arch Dash",
+          "noktalar": [[0, -150],
+            [18, -98],
+            [-10, -35],
+            [60, 0],
+            [102, 22],
+            [60, 92],
+            [-40, 87],
+            [-98, 10],
+            [-150, -20]
+          ],
+          "kapilar": [1, 2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    "Twisty Canyon": {
+      "zemin": "kizil",
+      "yollar": [],
+      "alanlar": [
+        {
+          "ad": "Twisty Canyon",
+          "tur": "kanyon",
+          "cizgi": [[-330, -40],
+            [-220, 30],
+            [-110, -10],
+            [-20, -100],
+            [90, -60],
+            [170, 40],
+            [260, 70],
+            [335, 20]
+          ],
+          "genislik": 34
+        },
+        {
+          "ad": "Desert Scrub",
+          "tur": "koru",
+          "agac": "cali",
+          "ara": 22,
+          "noktalar": [[-340, -260],
+            [340, -260],
+            [340, 260],
+            [-340, 260]
+          ]
+        }
+      ],
+      "yapilar": [
+        {
+          "ad": "Arch Rock",
+          "tur": "kemer",
+          "konum": [-20, -100],
+          "boyut": [54, 10],
+          "aci": 80,
+          "not": "Kemer kaya (simge)"
+        },
+        {
+          "ad": "Echo Rock",
+          "tur": "kaya",
+          "konum": [-200, 150],
+          "boyut": [16, 12],
+          "aci": 10
+        },
+        {
+          "ad": "Echo Rock",
+          "tur": "kaya",
+          "konum": [150, 170],
+          "boyut": [16, 12],
+          "aci": -20
+        },
+        {
+          "ad": "Echo Rock",
+          "tur": "kaya",
+          "konum": [200, -150],
+          "boyut": [16, 12],
+          "aci": 30
+        }
+      ],
+      "noktalar": [{ "tur": "termik", "ad": "Mesa termiği", "konum": [-60, 140],
+          "yukseklik": 90,
+          "cap": 45
+        },
+        {
+          "tur": "miniOyun",
+          "ad": "Canyon Rally",
+          "konum": [-300, -30]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Echo Rocks 1",
+          "konum": [-200, 150]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Echo Rocks 2",
+          "konum": [150, 170]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Echo Rocks 3",
+          "konum": [200, -150]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Kemer kaya",
+          "konum": [-20, -85]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Kanyon ağzı",
+          "konum": [-310, -40]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Mesa",
+          "konum": [100, 180]
+        }
+      ],
+      "rotalar": [
+        {
+          "ad": "Canyon Rally",
+          "noktalar": [[-330, -40],
+            [-220, 30],
+            [-110, -10],
+            [-20, -100],
+            [90, -60],
+            [170, 40],
+            [260, 70],
+            [335, 20]
+          ],
+          "kapilar": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    "Sunny Lagoon": {
+      "zemin": "kum",
+      "yollar": [
+        {
+          "ad": "Dune Path",
+          "sinif": "patika",
+          "noktalar": [[-210, -60],
+            [-170, 60],
+            [-20, 128],
+            [130, 110],
+            [190, 20]
+          ]
+        }
+      ],
+      "alanlar": [
+        {
+          "ad": "The Lagoon",
+          "tur": "lagun",
+          "noktalar": [[-150, -30],
+            [-92, 58],
+            [10, 88],
+            [110, 60],
+            [150, -8],
+            [110, -88],
+            [40, -118],
+            [-40, -110],
+            [-120, -80]
+          ]
+        },
+        {
+          "ad": "Lagoon Channel",
+          "tur": "lagun",
+          "noktalar": [[16, -100],
+            [48, -100],
+            [52, -230],
+            [12, -230]
+          ],
+          "duz": true
+        },
+        {
+          "ad": "Palm Grove",
+          "tur": "koru",
+          "agac": "palmiye",
+          "noktalar": [[-240, 40],
+            [-120, 150],
+            [60, 170],
+            [220, 90],
+            [210, 160],
+            [-60, 230],
+            [-260, 140]
+          ],
+          "ara": 13
+        }
+      ],
+      "yapilar": [
+        {
+          "ad": "Lone Palm",
+          "tur": "agacSimge",
+          "konum": [205, -40],
+          "boyut": [8, 8],
+          "aci": 0,
+          "not": "Tek palmiye (simge)"
+        },
+        {
+          "ad": "Lagoon Pier",
+          "tur": "iskele",
+          "konum": [-20, 78],
+          "boyut": [5, 40],
+          "aci": 0
+        },
+        {
+          "ad": "Bottle",
+          "tur": "isaret",
+          "konum": [-212, -64],
+          "boyut": [2, 2],
+          "aci": 0
+        }
+      ],
+      "noktalar": [{ "tur": "termik", "ad": "Kumsal termiği", "konum": [178, 40],
+          "yukseklik": 90,
+          "cap": 45
+        },
+        {
+          "tur": "miniOyun",
+          "ad": "Balloon Bonanza",
+          "konum": [-20, 120]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Message in a Bottle",
+          "konum": [-212, -64]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Harita 1",
+          "konum": [-150, 120]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Harita 2",
+          "konum": [160, 105]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Harita 3",
+          "konum": [120, -140]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Tek palmiye",
+          "konum": [205, -24]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "İskele",
+          "konum": [-20, 70]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Lagün ağzı",
+          "konum": [32, -170]
+        }
+      ],
+      "balonlar": [[178, 40],
+        [178, 40],
+        [178, 40],
+        [-60, 0],
+        [40, -40],
+        [80, 30],
+        [-100, -40],
+        [0, 60]
+      ],
+      "rotalar": []
+    },
+    "Windmill Knoll": {
+      "yollar": [
+        {
+          "ad": "Mill Track",
+          "sinif": "patika",
+          "noktalar": [[0, -195],
+            [80, -135],
+            [122, -40],
+            [82, 58],
+            [12, 40]
+          ]
+        }
+      ],
+      "alanlar": [
+        {
+          "ad": "Knoll Meadow",
+          "tur": "cayir",
+          "noktalar": [[-260, -230],
+            [260, -230],
+            [260, 230],
+            [-260, 230]
+          ],
+          "alta": true
+        },
+        {
+          "ad": "Wheat Field West",
+          "tur": "tarla",
+          "noktalar": [[-180, -60],
+            [-40, -80],
+            [-30, -170],
+            [-170, -150]
+          ],
+          "aci": 10
+        },
+        {
+          "ad": "Wheat Field East",
+          "tur": "tarla",
+          "noktalar": [[30, -80],
+            [170, -50],
+            [160, -150],
+            [40, -170]
+          ],
+          "aci": -10
+        },
+        {
+          "ad": "Flower Strip",
+          "tur": "cicek",
+          "noktalar": [[-200, 40],
+            [-130, 20],
+            [-120, -30],
+            [-200, -20]
+          ]
+        },
+        {
+          "ad": "Hedgerow Trees",
+          "tur": "koru",
+          "ara": 30,
+          "noktalar": [[-260, -230],
+            [260, -230],
+            [260, 230],
+            [-260, 230]
+          ]
+        }
+      ],
+      "yapilar": [
+        {
+          "ad": "Great Windmill",
+          "tur": "kule",
+          "konum": [0, 30],
+          "boyut": [11, 11],
+          "aci": 0,
+          "not": "Büyük değirmen (simge); kanatları döner"
+        },
+        {
+          "ad": "Miller's House",
+          "tur": "ozelEv",
+          "konum": [-46, 0],
+          "boyut": [12, 9],
+          "aci": 15
+        },
+        {
+          "ad": "Grain Shed",
+          "tur": "yapi",
+          "konum": [-40, -36],
+          "boyut": [10, 7],
+          "aci": 15
+        }
+      ],
+      "noktalar": [{ "tur": "termik", "ad": "Tepe termiği", "konum": [-90, 100],
+          "yukseklik": 90,
+          "cap": 45
+        },
+        {
+          "tur": "miniOyun",
+          "ad": "Mill Run",
+          "konum": [0, -180]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Bayrak 1",
+          "konum": [-160, -100]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Bayrak 2",
+          "konum": [140, 120]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Bayrak 3",
+          "konum": [170, -80]
+        },
+        {
+          "tur": "yanGorev",
+          "ad": "Bayrak 4",
+          "konum": [10, 165]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Değirmen",
+          "konum": [0, 48]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Buğday tarlası",
+          "konum": [100, -120]
+        },
+        {
+          "tur": "kartpostal",
+          "ad": "Kuzey kıyı",
+          "konum": [-40, 175]
+        }
+      ],
+      "rotalar": [
+        {
+          "ad": "Mill Run",
+          "noktalar": [[0, -180],
+            [120, -110],
+            [150, 10],
+            [80, 110],
+            [-40, 120],
+            [-140, 40],
+            [-130, -70],
+            [-30, -120],
+            [0, -180]
+          ],
+          "kapilar": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    }
+  },
+  "deniz": {
+    "noktalar": [{ "tur": "yanGorev", "ad": "Stone 3 yengeci", "konum": [0, 190]
+      },
+      {
+        "tur": "avci",
+        "ad": "Avcı teknesi 1 (M9)",
+        "konum": [-975, 60],
+        "oneri": true
+      },
+      {
+        "tur": "avci",
+        "ad": "Avcı teknesi 2 (M9)",
+        "konum": [-330, -10],
+        "oneri": true
+      },
+      {
+        "tur": "avci",
+        "ad": "Avcı teknesi 3 (M9)",
+        "konum": [330, 60],
+        "oneri": true
+      },
+      {
+        "tur": "avci",
+        "ad": "Avcı teknesi 4 (M9)",
+        "konum": [1000, -40],
+        "oneri": true
+      }
+    ]
+  },
+  "bolgeNotlari": {
+    "Featherby Isle": {
+      "Cliffside": "Batı yaylasının uçurum kenarı. Cliff Road kıyıya paralel; evlerin yarısı yolla uçurum arasında, denize bakar. Percy burada; Simoné'nin villası (öneri) en iyi manzaralı burunda.",
+      "Highland Meadow": "55 m'lik yayla çayırı ve çiçek tarlaları. Nehrin kaynağı burada. Ev yok; Meadow Path yürüyüş yolu ve geniş konma alanı.",
+      "Pinewood": "Kuzeybatıda sık çam ormanı; The Grove'un arka bahçesi.",
+      "The Grove": "Ağaçların arasında seyrek, kıvrımlı sokaklı koru mahallesi. Storky'nin evi Acorn Way'in ucunda, ormana bakar; baykuş meşesi yakında.",
+      "StorkWorks": "Fabrika kompleksi: Cradle Line salonu, Simoné'nin ofisi (Head Office), kazan dairesi ve arka çatıdaki bacalar, depo, dinlenme alanı. Bant Cargo Yard'a iner.",
+      "Cargo Yard": "Görev merkezi: geniş kargo avlusu, teslimat panosu, rapor halkası ve görev başlangıcı. Kuleye Tower Steps ile bağlı.",
+      "Reedmarsh": "Sazlık ve tahta yürüme yolu; birkaç kazıklı ev. Gizli göl Skim King'in yeri.",
+      "Old Featherby": "Kasaba merkezi: Plume Square'den çıkan dar, sık sokaklar. Adanın en yoğun dokusu.",
+      "Plume Square": "Kuş meydanı: ortada çeşme, kuzeyde Roost Hall (meclis). Beş ana yol buradan çıkar.",
+      "Launch Tower": "Kule tepesi (25 m) üstünde kalkış kulesi ve hemen doğusunda büyük termik (120 m, 60 m çap).",
+      "Eastridge": "Fener sırtının iki yamacında manzaralı sokaklar; Lighthouse Road sırtın kuzeyinden fenere gider.",
+      "The Lighthouse": "Doğu burnunda fener ve Cormac'ın evi; çevresi açık çayır.",
+      "South Gardens": "Büyük bahçeli evler, hobi bahçeleri, eski meyve bahçesi ve yan görevdeki üç uzun ağaç. Güneyde South Cove kumsalı.",
+      "Riverside": "Nehrin iki yakasında evler; kuzey yakada River Walk gezinti yolu, iki köprü.",
+      "Featherby Harbor": "Koyun batı kıyısında rıhtım, üç iskele, beş tekne ve şamandıra; balık pazarı ve liman ofisi."
+    },
+    "Villamar": {
+      "Villamar Harbor": "Koyun güney kıyısında rıhtım, iki iskele; The Daisy iskele 1'de bağlı. Balıkçı evleri Fisher Lane boyunca. Market Street girişinde liman kemeri.",
+      "Old Town": "Sıra evli, 4 m'lik dar sokaklar ve çamaşır ipleri; Nonna's Corner küçük meydanı. Adanın tek sık dokusu.",
+      "Fountain Square": "Çeşmeli ana meydan; kuzeydoğusunda belediye (Town Hall). Market Street limandan buraya çıkar.",
+      "North Villas": "Kıvrımlı banliyö sokakları ve çıkmazlar; geniş bahçeli müstakil villalar, Seagull Park.",
+      "Central Villas": "Nehrin iki yakası; East Road nehri eski taş köprüyle geçer. Nehir boyunca park.",
+      "South Villas": "Featherby'ye bakan güneybatı banliyösü; Timmy'nin evi (öneri) batıya bakar.",
+      "East Villas": "Doğu sırtında seyrek villalar; Cliff Lane uçurum kenarına iner.",
+      "Bell Tower Hill": "65 m'lik tepe: çan kulesi, yanında Başkan'ın evi; tepe çayırında büyük termik (120 m, 60 m çap). Bell Tower Road kıvrılarak çıkar.",
+      "Olive Groves": "Yamaçlarda sıra sıra zeytin ağaçları, çiftlik evi, ahır ve keçi ağılı.",
+      "South Beach": "Nehir ağzının iki yanında kumsal, gezinti yolu, büfe ve cankurtaran kulesi.",
+      "Pine Ridge": "Kuzeydoğu uçurumunda çam ormanı; Ridge Trail patikası."
+    },
+    "kesif": {
+      "Rookstone Fort": "Altıgen sur, köşelerde yıkık burçlar, ortada Rook Tower. Arch Dash surdaki gediklerden ve iç kemerden geçer. Termik avluda.",
+      "Twisty Canyon": "Kızıl mesa adayı batıdan doğuya kıvrılarak kesen kanyon; kemer kaya kanyonun üstünde. Canyon Rally kanyonun içinden geçer; termik mesa tepesinde.",
+      "Sunny Lagoon": "Halka ada: ortada lagün, güneyde denize açılan ağız, kuzeyde palmiyelik, iskele lagüne uzanır. Termik doğu kum dilinde; balonların bir kısmı termikte.",
+      "Windmill Knoll": "Yeşil tepe, tepede büyük değirmen ve değirmenci evi, güney yamaçta buğday tarlaları. Mill Run değirmenin çevresinde döner."
+    }
+  }
+}
