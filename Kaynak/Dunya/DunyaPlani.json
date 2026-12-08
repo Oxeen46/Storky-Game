@@ -1,9 +1,15 @@
 {
-  "aciklama": "Storky dünya planı. Birim metre. x doğu, z kuzey; (0,0) dünyanın ortası. Ada içindeki konumlar ada merkezine göre. Yükseklik deniz seviyesinden. Bölgeler: 'tohum' noktası ve 'agirlik' ile adayı paylaşan alanlar (ağırlık büyüdükçe alan büyür). 'yogunluk' ev/hektar; 0 ise ev yok.",
+  "aciklama": "Storky dünya planı. Birim metre. x doğu, z kuzey; (0,0) dünyanın ortası. Ada içindeki konumlar ada merkezine göre. Yükseklik deniz seviyesinden. Bölgeler: 'tohum' noktası ve 'agirlik' ile adayı paylaşan alanlar (ağırlık büyüdükçe alan büyür). 'yogunluk' ev/hektar; 0 ise ev yok. sisSiniri sabit oyun alanıdır [batı, güney, doğu, kuzey]; yoksa karaların kutusu + sisBasla kullanılır.",
   "dunya": {
     "genislik": 10000,
     "derinlik": 6000,
     "sisBasla": 1000,
+    "sisSiniri": [
+      -4610,
+      -2434,
+      4560,
+      2383
+    ],
     "parcaBoyu": 250
   },
   "evOlcusu": {

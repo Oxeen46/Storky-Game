@@ -194,7 +194,7 @@ const kesifBag = karalar.filter(k => k.tur === "kesif").map(k => {
   return en;
 });
 const tumKutu = sinirKutusu(karalar.flatMap(k => k.kiyi));
-const sis = [tumKutu[0] - plan.dunya.sisBasla, tumKutu[1] - plan.dunya.sisBasla, tumKutu[2] + plan.dunya.sisBasla, tumKutu[3] + plan.dunya.sisBasla];
+const sis = plan.dunya.sisSiniri || [tumKutu[0] - plan.dunya.sisBasla, tumKutu[1] - plan.dunya.sisBasla, tumKutu[2] + plan.dunya.sisBasla, tumKutu[3] + plan.dunya.sisBasla];
 
 // ---------- Blender için çıktı ----------
 
