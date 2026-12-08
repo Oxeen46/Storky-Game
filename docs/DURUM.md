@@ -1,8 +1,8 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 20](oturumlar/Oturum-20.md) · Meshy modelleri ve çarpışma
+**Son oturum:** [Oturum 21](oturumlar/Oturum-21.md) · Hikâye revizyonu
 
-**Aşama:** `Dunya` sahnesinde boyanmış çıplak dünya (iki ana ada, 5 adacık, 4 keşif adası, 9 kayalık, 2 nehir), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16), bir termik prototipi (Oturum 18: 32 m çap, 15 m/s, rüzgâr çizgileri) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu.
+**Aşama:** `Dunya` sahnesinde boyanmış çıplak dünya (iki ana ada, 5 adacık, 4 keşif adası, 9 kayalık, 2 nehir), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16), bir termik prototipi (Oturum 18: 32 m çap, 15 m/s, rüzgâr çizgileri) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel.
 
 **Dünya bir temeldir, son hali değil (Safa, Oturum 13):** İleride kayalıklar, yeni adacıklar ve başka ayrıntılar eklenecek. Yeni bir yer eklemek `DunyaPlani.json`'a girdi eklemek ve araziyi yeniden üretmektir.
 
@@ -20,7 +20,8 @@
 
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
-- **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri.
+- **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri. Baby Basket kuryesinin ve müfettişin görünüşü.
+- **Hikâyede açık kalanlar (Oturum 21, HIKAYE'de "❓ Açık"):** M4'te rakip çok uzaklaşırsa ne olur (öneri: az geriden yeniden başla); Canyon Rally'deki rakip (öneri: Baby Basket kuryesi).
 - **Açık konular:** Termiklerin kesin yerleşimi (dünya planında öneri yerler var: Featherby'de kule yanı, Villamar'da Bell Tower Hill yanı, 2 büyük kayalık, her keşif adası), dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
 - **Kuş Adası kapı ve ev oranı gözden geçirilecek (Safa, Oturum 15):** KARARLAR "Kuş Adası ölçeği" ve standart bölüm 3: kuş evleri insan evlerinin ~0,63 katı (kapı ~1,3 × 0,6 m, insan kapısı 2,1 × 0,9 m). İnsan evi Amerikan tarzı bahçeli ev boyunda (taban ~14 × 11 m, iki kat, mahya ~8 m); 0,63 ile kuş evi ~8,8 × 6,9 m taban, mahya ~5 m olur. Oranın ve kapı ölçülerinin hâlâ istenen gibi olup olmadığı birlikte yeniden bakılacak.
 - **Ev numaraları (rafa kaldırıldı):** Bölgelerde evlere sırayla numara; rakamlar "modelde yazı yok" kuralına istisna olabilir. Ayrıntı [HIKAYE](HIKAYE.md) bölüm 25.
@@ -48,6 +49,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Sonraki oturum için notlar
 
+- **Hikâye (Oturum 21):** HIKAYE.md'de düz metin revizyonun kendisidir; "✅ Karar" ile çelişirse karar geçerlidir. PDF kopyası `Others/Storky-Others/Storky_HIKAYE_Oturum21.pdf` (Edge headless ile; HIKAYE değişirse yeniden üretilir). Yeni üretim işleri: şafak ışık ayarı, M9 projektör hüzmesi (yarı saydam koni + "ışıkta mı" kontrolü), final dönüş müziği, Simoné/Janice/Omar aksesuarları (silindir şapka ve monokl, kızıl saç, baret).
 - **Storky nasıl yeniden üretilir (Oturum 17):** Blender'da `Kaynak/Blender/Storky.blend` açıkken `LeylekUret.py` çalıştırılıp `uret()` (gövde + iskelet) ve `esyalari_uret()` çağrılır; sonra `LeylekAnimasyon.py` çalıştırılıp `hepsini_uret()`. Ölçüler `OLCU`, renkler `PALET`/`RENK`, katlı kanat `KATLI_KANAT` içinde. MCP çağrıları arasında Python ad alanı kalıcı değildir; her çağrıda betik yeniden çalıştırılır.
 - **Storky dışa aktarma:** `Storky.fbx` (gövde, iskelet, aksesuarlar) ve `Leylek_Animasyonlar.fbx` (iskelet ve klipler) `Assets/_Game/Models/Karakterler/`'e; ayarlar: Apply Scalings FBX_SCALE_ALL, ileri −Z, yukarı Y, `bake_space_transform`, yaprak kemik yok, üçgen. Animasyon FBX'ine boş bir `AnimKok` nesnesi eklenir; yoksa Unity'de klip yolları `Iskelet/` ile başlamaz ve avatar eşleşmez. Unity tarafı `KarakterIceAktarici` (Generic, avatar Storky.fbx'ten kopya, döngüler, Karakter.mat). Animator ve prefab menüden: Storky > Leylek Animator kur (`LeylekAnimatorKurucu`). Kurduktan sonra prefab'da denetleyici boş görünürse prefab `ImportAsset(ForceUpdate)` ile yenilenir.
 - **Adım klipleri (Oturum 17):** `Yurume` ve `Kosma` IK ile üretilir (`LeylekAnimasyon.py` `ADIM` ve `adim_klibi`): ayak yerdeyken sabit hızla geri gider, havada kavisle öne gelir. Klibin doğal hızı (1x oynatmada ayağın kayma hızı) yürüme 1,94, koşma 4,38 m/s; `LeylekModel` adım hızını gerçek hıza bu değerlerle böler (`yurumeDogalHiz`, `kosmaDogalHiz`). `ADIM` değişirse bu iki alan da güncellenir. Betik sırası: önce `LeylekUret.py` + `uret()` + `esyalari_uret()`, sonra `LeylekAnimasyon.py` + `hepsini_uret()` (iki betikte de `govde` ve `kuyruk` adı var; ters sırada üretici bozulur).
