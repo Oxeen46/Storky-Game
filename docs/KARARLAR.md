@@ -92,7 +92,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Ana adalar | ~1.500 × 1.200 m, organik kıyılı. Kuş Adası batıda, İnsan Adası doğuda; aralarında ~3,9 km deniz. | Dünya ~10 × 6 km. |
 | Dünya planı | Adaların, adacıkların, keşif adalarının, kayalıkların ve bölgelerin yeri ile tepe yükseklikleri [Kaynak/Dunya/DunyaPlani.json](../Kaynak/Dunya/DunyaPlani.json)'daki onaylı plandır (Oturum 11). Featherby'nin batısı ~55 m uçurumlu yayla; Villamar'ın en yükseği Bell Tower Hill. Bölgeler adayı paylaşan alanlardır; plandaki ev parselleri temsilîdir. | Plan sayfası `Others/Storky-Others/Konseptler/DunyaPlani/`. Arazi bu veriden üretilir. |
 | Konma adacıkları | Ana adalar arasında ~650 m arayla 5 adacık. | |
-| Kayalıklar | Denizde seyrek, iki tür: büyük kayalık (üstünde termik, konulabilir) ve küçük kayalık (yalnızca konmak için). | |
+| Kayalıklar | Denizde 40 kayalık, haritaya homojen ama simetrik olmayan biçimde dağılır (komşular arası ~350–600 m); harita kenarlarına ve köşelerine yakın yerde yoktur. Üç boy: 6 büyük (üstünde termik, konulabilir), 11 orta (konulabilir, 8–12 m), 23 küçük (yalnızca konmak için, 4–7 m). | Safa, Oturum 22: eski 9 seyrek kayalığın yerine. |
 | Yerleşim | Kuş Adası ~%60, hektar başına ~5–8 yapı. İnsan Adası ~%70, banliyö düzeninde daha seyrek; Old Town merkezi daha sık. | Evler havadan okunur, aralarına konulabilir. |
 | Açık alanlar | Nehir, park, meydan ve ana caddeler binasız. | Uçuş koridoru ve yön bulma çizgisi. |
 | Üretim | Modüler kit ve GPU instancing. | İnsan Adası için 12–15 ev tipi + simge yapılar. |
