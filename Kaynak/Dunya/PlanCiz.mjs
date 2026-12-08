@@ -481,6 +481,10 @@ ${uzak.length ? `<b>650 m'den uzak kalan parça:</b><ul>${uzak.map(u => `<li>${u
 </main></body></html>`;
 
 fs.writeFileSync(path.join(sayfaKlasoru, "DunyaPlani.html"), html);
+// repodaki kopya (docs/DunyaPlani)
+const repoKlasoru = path.resolve(klasor, "../../docs/DunyaPlani");
+fs.mkdirSync(repoKlasoru, { recursive: true });
+fs.writeFileSync(path.join(repoKlasoru, "DunyaPlani.html"), html);
 console.log("Rota:", rota.map(r => `${Math.round(r.d)}`).join(" "), "| 650 üstü:", uzak.map(u => u.ad).join(",") || "yok");
 for (const a of Y.adalar) {
   console.log(`${a.ad}: ev ${a.evler.length}, yapı ${a.yapilar.length}, ağaç ${a.agaclar.length}, köprü ${a.kopruler.length}`);
