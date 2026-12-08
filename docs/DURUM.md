@@ -8,7 +8,7 @@
 
 ## Sıradaki
 
-**Önce:** Safa modeller hakkında kararını iletecek; ona göre düzeltme ve dünyaya yerleştirme yapılacak. Animasyon ve ek iş gerektiren modeller için Blender listesi: `Others/Storky-Others/Istekler/2026-12-07_Props_Blender_Listesi.md`.
+**Önce:** Safa modellere geri bildirimini verdi (Oturum 23); model model sorunlar `Others/Storky-Others/2026-12-08_Model_Duzeltme_Notlari.md` içinde, inceleme sahnesi `Others/Storky-Others/2026-12-08_Meshy_Liste1_Liste2_Inceleme.blend` (modeller 10 kat büyük, isimli). Sıra: (1) palet genişletmesini Safa ile konuş (aşağıda "Alınacak kararlar"), (2) paleti genişlet, (3) modelleri düzelt: kötü pencereler, içi görünen binalar kapatılır, simge yapılar plandaki tabana göre büyütülür, ortak meyve-sebze seti, insanların boyaması (ten rengi, taşmalar) ve sonra insan modelleri genel elden geçirilir, (4) dünyaya yerleştir. Animasyon ve ek iş gerektiren modeller için Blender listesi: `Others/Storky-Others/Istekler/2026-12-07_Props_Blender_Listesi.md`.
 
 0. **Unity açılınca yapılacaklar (Safa, Oturum 22; kararlar KARARLAR'da):** (a) Termikler üç sınıfa göre kurulacak: ana ada 120 m / 60 m çap, keşif adası 90 / 45, büyük kayalık 60 / 30; yerleri dünya planında. (b) Yükseklik tavanı kaldırılacak: A'nın 120 m'den sonra zayıflaması ve 150 m'de kesilmesi kodda varsa silinecek. (c) Kanadın hızlıyken daha az yükseltmesi kaldırılacak (şimdi 14 m/s'ye kadar +7 m, 30'da +5 m; artık her hızda aynı). (d) Kanat vuruşunun verdiği yükseklik artırılacak; ne kadar olacağı Safa ile denenecek. (e) Dünya planındaki 40 kayalık için arazi yeniden üretilecek (`AraziUret.py`; orta kayalık adı `Arazi_KayalikOrta`). (f) Yerleşim planı Unity'ye aktarılacak: evler, yapılar, yollar, ağaçlar ve oyun noktaları `Kaynak/Dunya/Yerlesim_Uretilen.json`'dan yerleştirilecek; Twisty Canyon kanyonu, Sunny Lagoon lagünü ve Rookstone surları araziye eklenecek.
 1. **Storky'de kalan sorunlar (Safa, Oturum 17):** Safa "başka sorunlar da var" dedi; kanat, koşma, yürüme, kamera, kapaklanma ve inişte kayma düzeltildi, Oturum 18'de kapaklanma sonrası bozulma, keskin dönüş ve kamera gecikmesi de düzeltildi; ayrıntılı polish ileride (Safa). Seçim sayfasındaki yürüme ve kapaklanma videoları eski (istenirse yenilenir). Kullanılmayan `LeylekGorunus.cs` istenirse silinir. Sonra B grubu animasyonlar (KARARLAR Genel "Leylek animasyonları").
@@ -21,6 +21,8 @@
 
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
+- **Palet genişletmesi (Safa, Oturum 23):** Safa daha geniş bir genişletme istiyor; ayrıntı konuşulacak. Şu an `Palet_Karakter`'de yalnızca leylek tonları var (ten rengi yok). Asgari ihtiyaç: ten, saç, giysi, hayvan tüyü ve kürkü; `Palet_Dunya`'ya meyve-sebze, bakır ve pirinç tonları. Model düzeltmeleri bundan sonra başlar.
+- **Canlıların hareketi (Oturum 23, şimdilik ertelendi):** Keçi, ördek, ördek yavrusu, baykuş, ibibik, Pip ve insan modelleri iskelet ve animasyon alacak mı; önce modeller düzelecek.
 - **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri. Baby Basket kuryesinin ve müfettişin görünüşü.
 - **Hikâyede açık kalanlar (Oturum 21, HIKAYE'de "❓ Açık"):** M4'te rakip çok uzaklaşırsa ne olur (öneri: az geriden yeniden başla); Canyon Rally'deki rakip (öneri: Baby Basket kuryesi).
 - **Açık konular:** Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
@@ -32,7 +34,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Bekleyen testler
 
-- **Modeller hakkında Safa'nın kararı bekleniyor (Oturum 20):** Meshy Liste 1'den 57 boyalı model var. İnceleme için modeller leyleğin başlangıç noktasının etrafında `Inceleme` grubunda; bu grup (`Dunya` sahnesindeki kaydedilmiş ama commit edilmemiş değişiklik) ve `Models/Inceleme/` geçicidir, commit edilmez.
+- **Modeller (Oturum 20; geri bildirim Oturum 23'te verildi):** Meshy Liste 1'den 57 boyalı model var. İnceleme için modeller leyleğin başlangıç noktasının etrafında `Inceleme` grubunda; bu grup (`Dunya` sahnesindeki kaydedilmiş ama commit edilmemiş değişiklik) ve `Models/Inceleme/` geçicidir, commit edilmez.
 - **Takılma denemesi (Oturum 20):** Modellerin yanında yürü, üstlerine zıpla. Yeni davranışlar: kenarın ucunda konulmaz, dışarı kayılır; iki yüzey arasında düşemezse olduğu yere konulur. Kodla yapılan deneme yalnızca tam sıkışmayı yakalar.
 - **Oturum 18 testleri tamam (Safa, Oturum 19):** yerde hareket, eğim ve kayma, termik. Rüzgâr çizgilerinin ayarı polish olarak sonra. Doğrulanmamış şüphe: termikte ileri hız `yavasBurunAcisi` yüzünden kendiliğinden artıyor olabilir.
 - **Oturum 17 testleri tamam (Safa, Oturum 18); ayrıntılı polish ileride.** Kapaklanma ve ragdoll ayrıntısı aşağıdaki notlarda.
