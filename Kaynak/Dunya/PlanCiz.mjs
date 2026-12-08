@@ -469,10 +469,11 @@ ${adaBolumu(vmA)}
 ${uzak.length ? `<b>650 m'den uzak kalan parça:</b><ul>${uzak.map(u => `<li>${u.ad} (en yakını ${u.komsu}, ${Math.round(u.d)} m)</li>`).join("")}</ul>` : "<b>Her kara parçasının 650 m içinde bir komşusu var. ✓</b>"}
 </div>
 <div class="kart not"><h2>Hedeflerle karşılaştırma ve notlar</h2><ul>
-<li><b>Featherby:</b> ${fbA.evler.length} kuş evi (hedef ~250–300); ev ~8,8 × 6,9 m, 9 tip.</li>
-<li><b>Villamar:</b> ${vmA.evler.length} bina (hedef ~250–300): ${evOzeti(vmA)}.</li>
+<li><b>Featherby:</b> ${fbA.evler.length} kuş evi (hedef ~480); ev ~8,8 × 6,9 m, 9 tip.</li>
+<li><b>Villamar:</b> ${vmA.evler.length} bina (hedef ~420): ${evOzeti(vmA)}.</li>
+<li><b>M8 parkuru</b> ayrı sahnede olacağı için adada çizilmedi.</li>
 <li><b>Termikler:</b> ana ada 120 m / ⌀60, keşif adası 90 m / ⌀45, büyük kayalık 60 m / ⌀30.</li>
-<li><b>Deniz:</b> Stone 3'te yengeç; M9 avcı tekneleri adacıklar arasında (öneri).</li>
+<li><b>Deniz:</b> Stone 3'te yengeç; M9 avcı tekneleri adacıklar arasında.</li>
 <li><b>Arazi için:</b> Twisty Canyon'un kanyonu, Sunny Lagoon'un lagünü ve Rookstone'un surları arazide henüz yok; arazi üretilirken eklenecek.</li>
 <li>Evlerin konumu, yönü ve tipi <code>Kaynak/Dunya/Yerlesim_Uretilen.json</code> dosyasında; Unity'de bu dosyadan yerleştirilecek.</li>
 </ul></div>

@@ -968,24 +968,21 @@
           "tur": "ozelEv",
           "konum": [-712, 96],
           "boyut": [13, 9],
-          "aci": -88,
-          "oneri": true
+          "aci": -88
         },
         {
           "ad": "Omar's House",
           "tur": "ozelEv",
           "konum": [96, -178],
           "boyut": [9, 7],
-          "aci": -5,
-          "oneri": true
+          "aci": -5
         },
         {
           "ad": "Janice's House",
           "tur": "ozelEv",
           "konum": [-48, 118],
           "boyut": [9, 7],
-          "aci": 0,
-          "oneri": true
+          "aci": 0
         }
       ],
       "agaclar": [
@@ -1082,8 +1079,7 @@
         {
           "tur": "yanGorev",
           "ad": "Liman: beş tekne ve şamandıra",
-          "konum": [270, -380],
-          "oneri": true
+          "konum": [270, -380]
         },
         {
           "tur": "yanGorev",
@@ -1121,22 +1117,7 @@
           "konum": [430, 352]
         }
       ],
-      "rotalar": [
-        {
-          "ad": "M8 parkuru (6 çift kapı)",
-          "oneri": true,
-          "noktalar": [[175, 32],
-            [450, -20],
-            [720, 92],
-            [350, 250],
-            [-50, 400],
-            [-640, 210],
-            [-300, 0],
-            [-110, -60]
-          ],
-          "kapilar": [1, 2, 3, 4, 5, 6]
-        }
-      ]
+      "rotalar": []
     },
     "Villamar": {
       "evSeti": "V",
@@ -1866,8 +1847,7 @@
           "tur": "ozelEv",
           "konum": [-470, -305],
           "boyut": [14, 11],
-          "aci": 70,
-          "oneri": true
+          "aci": 70
         },
         {
           "ad": "Hammock House",
@@ -1875,8 +1855,7 @@
           "konum": [232, -205],
           "boyut": [14, 11],
           "aci": 0,
-          "not": "M3: bahçede hamakta uyuyan baba",
-          "oneri": true
+          "not": "M3: bahçede hamakta uyuyan baba"
         }
       ],
       "agaclar": [],
@@ -1892,14 +1871,12 @@
         {
           "tur": "karakter",
           "ad": "Timmy'nin evi (M5)",
-          "konum": [-470, -305],
-          "oneri": true
+          "konum": [-470, -305]
         },
         {
           "tur": "karakter",
           "ad": "M3 hamaktaki baba",
-          "konum": [232, -205],
-          "oneri": true
+          "konum": [232, -205]
         },
         {
           "tur": "yanGorev",
@@ -2583,32 +2560,28 @@
       {
         "tur": "avci",
         "ad": "Avcı teknesi 1 (M9)",
-        "konum": [-975, 60],
-        "oneri": true
+        "konum": [-975, 60]
       },
       {
         "tur": "avci",
         "ad": "Avcı teknesi 2 (M9)",
-        "konum": [-330, -10],
-        "oneri": true
+        "konum": [-330, -10]
       },
       {
         "tur": "avci",
         "ad": "Avcı teknesi 3 (M9)",
-        "konum": [330, 60],
-        "oneri": true
+        "konum": [330, 60]
       },
       {
         "tur": "avci",
         "ad": "Avcı teknesi 4 (M9)",
-        "konum": [1000, -40],
-        "oneri": true
+        "konum": [1000, -40]
       }
     ]
   },
   "bolgeNotlari": {
     "Featherby Isle": {
-      "Cliffside": "Batı yaylasının uçurum kenarı. Cliff Road kıyıya paralel; evlerin yarısı yolla uçurum arasında, denize bakar. Percy burada; Simoné'nin villası (öneri) en iyi manzaralı burunda.",
+      "Cliffside": "Batı yaylasının uçurum kenarı. Cliff Road kıyıya paralel; evlerin yarısı yolla uçurum arasında, denize bakar. Percy burada; Simoné'nin villası en iyi manzaralı burunda.",
       "Highland Meadow": "55 m'lik yayla çayırı ve çiçek tarlaları. Nehrin kaynağı burada. Ev yok; Meadow Path yürüyüş yolu ve geniş konma alanı.",
       "Pinewood": "Kuzeybatıda sık çam ormanı; The Grove'un arka bahçesi.",
       "The Grove": "Ağaçların arasında seyrek, kıvrımlı sokaklı koru mahallesi. Storky'nin evi Acorn Way'in ucunda, ormana bakar; baykuş meşesi yakında.",
@@ -2630,7 +2603,7 @@
       "Fountain Square": "Çeşmeli ana meydan; kuzeydoğusunda belediye (Town Hall). Market Street limandan buraya çıkar.",
       "North Villas": "Kıvrımlı banliyö sokakları ve çıkmazlar; geniş bahçeli müstakil villalar, Seagull Park.",
       "Central Villas": "Nehrin iki yakası; East Road nehri eski taş köprüyle geçer. Nehir boyunca park.",
-      "South Villas": "Featherby'ye bakan güneybatı banliyösü; Timmy'nin evi (öneri) batıya bakar.",
+      "South Villas": "Featherby'ye bakan güneybatı banliyösü; Timmy'nin evi batıya bakar.",
       "East Villas": "Doğu sırtında seyrek villalar; Cliff Lane uçurum kenarına iner.",
       "Bell Tower Hill": "65 m'lik tepe: çan kulesi, yanında Başkan'ın evi; tepe çayırında büyük termik (120 m, 60 m çap). Bell Tower Road kıvrılarak çıkar.",
       "Olive Groves": "Yamaçlarda sıra sıra zeytin ağaçları, çiftlik evi, ahır ve keçi ağılı.",
