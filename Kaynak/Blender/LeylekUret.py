@@ -5,7 +5,7 @@
 # Böylece hepsi aynı parça düzenini, kemik adlarını ve animasyonları paylaşır.
 # Model +Y'ye bakar, ayakların ortası (0, 0, 0). Ölçüler metre.
 
-import bpy, bmesh, math
+import bpy, bmesh, math, os
 from mathutils import Vector, Matrix
 
 # ---------------------------------------------------------------- Palet
@@ -24,7 +24,7 @@ PALET = [
     # 5 Kundak: koyu krem, krem, açık krem, mavi kurdele, pembe kurdele, beyaz
     ["C9B79A", "E3D5BC", "F5ECDD", "9FC7E8", "F2A8B8", "FFFFFF"],
 ]
-# 6–15. satırlar diğer türlere ayrılmıştır (boş = magenta).
+# Paletin tamamı (6–15. satırlar: ten, yüz, saç, giysi, hayvan...) PaletUret.py'dedir.
 
 RENK = {
     "tuy": (0, 4), "tuyGolge": (0, 3), "siyah": (1, 1),
@@ -380,7 +380,18 @@ def kuyruk(y, O):
 
 # ---------------------------------------------------------------- Palet dokusu ve materyal
 def palet_dokusu(yol=None):
+    # Dokunun tek kaynağı PaletUret.py. Dosya varsa yalnızca yüklenir; üzerine yazılmaz
+    # (yoksa genişletilmiş palet bu betiğin 6 satırıyla ezilir).
     ad = "Palet_Karakter"
+    if yol and os.path.exists(yol):
+        img = bpy.data.images.get(ad)
+        if img is None:
+            img = bpy.data.images.load(yol, check_existing=True)
+            img.name = ad
+        else:
+            img.filepath = yol
+            img.reload()
+        return img
     img = bpy.data.images.get(ad) or bpy.data.images.new(ad, 256, 256, alpha=False)
     px = [1.0, 0.0, 1.0, 1.0] * (256 * 256)
     for sat, satir in enumerate(PALET):
