@@ -46,7 +46,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - Orta ve Düşük ayarda deniz, sis ve faset görünümü RX 560'ta denenecek.
 - Nehirler ve 2 katına çıkan keşif adaları oyunda uçarak görülecek.
 - `kasif` ilk gerçek işte denenecek (`kodcu` Oturum 11'de, `usta` Oturum 13'te çalıştı).
-- Görsel kotası: `agy` ile ilk görsel işinde kaçıncı görselde sınıra takıldığı not edilecek.
+- **Düzeltilen modeller (Oturum 23) Safa'nın onayını bekliyor:** Önizlemeler `Others/Storky-Others/Varliklar/<Ad>/2026-12-09_<Ad>_{Elle,Boyali,Duzeltilmis}_Onizleme.png`. Elle yapılanlar `Kaynak/Blender/YapiKiti.py` ile (Belediye, Can Kulesi, Meclis, Fabrika, makineler, masalar, paketler, korkuluk, yelkenli vb.); 9 model Meshy'de yeniden üretilip `Varliklar/2026-12-09_MeshyPaleteBoya.py` ile palete oturtuldu (Meshy dokusu yalnızca renk referansı). Onaydan sonra Unity'ye alınacak. Fabrika konsept görselsiz yapıldı.
 
 ## Sonraki oturum için notlar
 
@@ -84,6 +84,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Yerleşik alan:** Planda yalnızca mahalleler sayılınca Featherby ~%69, Villamar ~%73 (KARARLAR'da ~%60 / ~%70); Safa planı bu oranlarla onayladı.
 - **Deneme ağacı:** `Others/Storky-Others/Varliklar/FistikCami01` içinde; oyunda kullanılmayacak, standart denemesi.
 - **Codex paketi:** `Others/Storky-Others/CodexPaketi`; Safa yönetir, ajanlar dokunmaz. Oturum 12'de Safa'nın isteğiyle güncellendi (yeni standart, AGENTS.md'de +Y yönü ve `bake_space_transform=True`); zip `Storky-Others/2026-12-01_StorkyCodexPaketi.zip`. Standart değişirse paket ve zip yeniden hazırlanır. Örnek ağaç eski ayarla dışa aktarılmış (simetrik olduğu için sorun yok). Oturum 23'te pakete yeni `PaletDunya.png`, `PaletKarakter.png` (ve etiketli halleri) ve güncel `MODEL_STANDARDI.md` kondu, zip yeniden hazırlandı (`2026-12-09_StorkyCodexPaketi.zip`; eskisi `Arsiv/`'de). Standart veya palet değişirse paket ve zip yeniden hazırlanır.
+- **agy görsel kotası (Oturum 23):** Görsel kotası Gemini kotasından ayrı; ~14 görselde 429 verdi ("reset after ~4h48m") ve bu sırada `/usage` Gemini havuzunu %96 gösteriyordu. Görsel modeli seçilemez (Nano Banana 3). Meshy harcaması bu oturumda ~135 kredi.
 - **GDD:** Bilerek yüzeysel; Safa söylemeden değiştirilmez.
 
 ## Belgeler
