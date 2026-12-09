@@ -10,7 +10,8 @@ Her model bu sırayla üretilir. Adım atlanmaz.
 ## 0. Hazırlık
 1. [MODEL_STANDARDI](../../../docs/MODEL_STANDARDI.md)'nı baştan sona oku. Karakterse [HIKAYE](../../../docs/HIKAYE.md) bölüm 4 ve 23'ü, KARARLAR'da "Karakter görünüşü"nü de oku.
 2. Bütçeyi (bölüm 4), ölçüyü (bölüm 3) ve palet satırını (bölüm 7) belirle.
-3. Varlık klasörü: `Documents/Others/Storky-Others/Varliklar/<VarlikAdi>/`. Bu varlığın bütün ham dosyaları (konsept, Meshy çıktısı, `.blend`, `.fbx`, önizleme) bu klasörde, alt klasör açmadan, OKUBENI'deki adlandırmayla durur.
+3. Renk yalnızca paletten alınır; "boya", "texture'la", "renklendir" her zaman palete boyamak demektir. Çevre, bina ve dekor `UnityProject/Assets/_Game/Textures/Palet_Dunya.png`; leylek, kuş, insan ve hayvan `Palet_Karakter.png`. Hangi hücrenin ne olduğu [etiketli paletlerde](../../../docs/Paletler/) ve bölüm 7'de; renk kodları ve adlar `Kaynak/Blender/PaletUret.py`'de. Gereken renk yoksa modele başka renk ya da doku verilmez: önce `PaletUret.py`'de boş hücreye eklenir, `uret()` çalıştırılır, etiketli paletler yenilenir. Meshy dokusu, vertex rengi, ayrı materyal veya elle çizilmiş doku kullanılmaz.
+4. Varlık klasörü: `Documents/Others/Storky-Others/Varliklar/<VarlikAdi>/`. Bu varlığın bütün ham dosyaları (konsept, Meshy çıktısı, `.blend`, `.fbx`, önizleme) bu klasörde, alt klasör açmadan, OKUBENI'deki adlandırmayla durur.
 
 ## 1. Yol kararı
 Safa'ya tek satır yaz: "Yol: …, çünkü …". Sırayla bak:
