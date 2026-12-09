@@ -49,8 +49,8 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | İletişim | Safa yalnızca Claude Code ile konuşur; Opus ana ajan. Safa oturumları yüksek düşünme seviyesinde açar. | |
 | Abonelikler | Claude Pro, Google AI Pro, Meshy Pro, fal (kullandıkça öde). | Gerekirse Safa ek bütçe ayırır. |
 | Ajanlar | Opus: plan, oyun hissini belirleyen kod (uçuş, kamera), kahraman leylek modeli, kuş iskeleti ve animasyon, görsel kalite kararı, zor hatalar, Meshy ve ücretli üretim, kontrol, commit. `usta` (Sonnet): tarifli rutin Unity ve Blender işleri (yerleştirme, materyal, içe aktarma, basit model, temizlik, UV, boyama, dışa aktarma). `kodcu` (Sonnet): tarifli C# kodu. `kasif` (Haiku): salt okuma araştırma. Ekran görüntüleri küçük alınır; görüntü ve uzun çıktı üreten işler alt ajana verilir ki Opus oturumu yavaş büyüsün. | Tanımlar `.claude/agents/`, iş akışları `.claude/skills/`. |
-| Antigravity ve Gemini | Ajanlar Antigravity'yi ve Gemini CLI'ı hiçbir biçimde çalıştırmaz; ayar dosyasında engellidir. Safa bunları yalnızca elle kullanır: Hydrogen; Neon çok nadir; Antigravity'deki Claude modelleri kullanılmaz. | 1 Aralık 2026'da şartların 6. maddesi değişti: değiştirilmemiş `agy`'yi başka bir ajandan çağırmak artık serbest, ihlalde yalnızca Antigravity erişimi askıya alınır. SSS ise tüketici planında hâlâ "desteklenmiyor" diyor; çelişki çözülünce yeniden bakılacak. |
-| Görsel üretimi | Konsept, referans, ikon ve harita görsellerini Safa Antigravity uygulamasında üretir; kota dolarsa Gemini uygulamasında. Claude istek dosyasını (`Others/Storky-Others/Istekler/`) yazar. | Akış `gorsel-istek` tarifinde. |
+| Antigravity ve Gemini | Ana ajan (Claude) değiştirilmemiş `agy`'yi arka planda çalıştırıp görsel üretebilir; Antigravity'nin giriş bilgileri başka yazılımda kullanılmaz, araç değiştirilmez. Alt ajanlar `agy` çalıştırmaz. Gemini CLI'ı hiçbir ajan çalıştırmaz; ayar dosyasında engellidir. Safa Antigravity'yi elle de kullanır: Hydrogen; Neon çok nadir; Antigravity'deki Claude modelleri kullanılmaz. | Safa, Oturum 23: şartların 6. maddesi ve SSS (Aralık 2026) değiştirilmemiş `agy`'nin başka bir ajandan çağrılmasına izin veriyor; ihlalde yalnızca Antigravity erişimi askıya alınır, Google hesabı etkilenmez. |
+| Görsel üretimi | Konsept, referans, ikon ve harita görsellerini Claude `agy` ile üretir. Konseptte her model için bir görsel üretir, beğenmezse yenisini üretir ve seçimi kendisi yapar. Kota dolarsa Safa Gemini uygulamasında elle üretir; istek dosyası `Others/Storky-Others/Istekler/`. | Safa, Oturum 23. Akış `gorsel-istek` tarifinde. |
 | Seçim | Safa görsel, model önizlemesi ve animasyon videosu seçimlerini seçim sayfasında yapar; seçim klasöre kaydedilir, Claude oradan okur. | |
 | Ses üretimi | Ses efekti, müzik ve gibberish konuşma sesleri fal ile. | |
 | Model üretimi | Sıra: standarda uyan hazır CC0 model → basit parça Blender'da elle → karmaşık ve organik model Meshy'den. Safa model işinde model standardını hatırlatır. | Akış `model-hatti` tarifinde. |
@@ -212,7 +212,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | --- | --- |
 | Terminal tabanlı çoklu ajan orkestrası, dalga sistemi, PR ve çoklu dal akışı | |
 | Antigravity Orchestrator | |
-| Ajanların Antigravity veya Gemini CLI çalıştırması | Google kuralları; hesap riski. |
+| Ajanların Gemini CLI çalıştırması | Google kuralları; hesap riski. Antigravity (`agy`) yasağı Oturum 23'te kaldırıldı. |
 | fal ile konsept veya referans görsel | Görseller Google AI Pro ile, Safa elle. |
 | Bütün modellerin önceden varlık listesine yazılması | Yol kararı her model için ayrı verilir. |
 | Önceki setup'ta üretilen kod, sahne ve modeller | |

@@ -27,7 +27,6 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Açık konular:** Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
 - **Kuş Adası kapı ve ev oranı gözden geçirilecek (Safa, Oturum 15):** KARARLAR "Kuş Adası ölçeği" ve standart bölüm 3: kuş evleri insan evlerinin ~0,63 katı (kapı ~1,3 × 0,6 m, insan kapısı 2,1 × 0,9 m). İnsan evi Amerikan tarzı bahçeli ev boyunda (taban ~14 × 11 m, iki kat, mahya ~8 m); 0,63 ile kuş evi ~8,8 × 6,9 m taban, mahya ~5 m olur. Oranın ve kapı ölçülerinin hâlâ istenen gibi olup olmadığı birlikte yeniden bakılacak. Oturum 22'deki yerleşim planı bu standart ölçülerle çizildi.
 - **Ev numaraları (rafa kaldırıldı):** Bölgelerde evlere sırayla numara; rakamlar "modelde yazı yok" kuralına istisna olabilir. Ayrıntı [HIKAYE](HIKAYE.md) bölüm 25.
-- **Antigravity'yi ajanın çalıştırması:** Şartlar 1 Aralık 2026'da izin verecek şekilde değişti, SSS hâlâ çelişiyor. Birkaç gün sonra SSS'ye yeniden bakılacak; uygunsa KARARLAR'daki yasak ve `settings.json`'daki `agy` engeli kaldırılır.
 - **Mini oyunlar:** 8 mini oyun şimdilik kabul; yapım sırasında değişebilir.
 - **Düşünme seviyesi (öneri):** Varsayılan orta, zor işlerde (uçuş, kamera, zor hata) yüksek; her büyük iş için yeni oturum. Onaylanırsa KARARLAR "Çalışma düzeni"ndeki "oturumlar yüksek düşünme seviyesinde" satırı değişir.
 
@@ -47,7 +46,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - Orta ve Düşük ayarda deniz, sis ve faset görünümü RX 560'ta denenecek.
 - Nehirler ve 2 katına çıkan keşif adaları oyunda uçarak görülecek.
 - `kasif` ilk gerçek işte denenecek (`kodcu` Oturum 11'de, `usta` Oturum 13'te çalıştı).
-- Görsel kotası: ilk görsel işinde Antigravity'nin kaçıncı görselde sınıra takıldığı not edilecek.
+- Görsel kotası: `agy` ile ilk görsel işinde kaçıncı görselde sınıra takıldığı not edilecek.
 
 ## Sonraki oturum için notlar
 

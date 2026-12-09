@@ -1,10 +1,10 @@
 # Görsel isteği · <Konu>
 
-**Tarih:** <YYYY-AA-GG> · **Kaç görsel:** <4> · **Kaydedilecek klasör:** `<Varliklar/VarlikAdi>` veya `<Konseptler>`
+**Tarih:** <YYYY-AA-GG> · **Kaç görsel:** <1> · **Kaydedilecek klasör:** `<Varliklar/VarlikAdi>` veya `<Konseptler>`
 
 ## Antigravity için iş
 
-Bu dosya Safa'nın isteğidir. Aşağıdaki promptla görüntü üretme aracını kullanarak <4> ayrı görsel üret ve her birini aşağıdaki adla kaydet. Başka hiçbir dosyayı değiştirme, silme veya taşıma. Kod yazma, komut çalıştırma.
+Bu dosya Storky projesinin görsel isteğidir. Aşağıdaki promptla görüntü üretme aracını kullanarak <1> görsel üret ve aşağıdaki adla, belirtilen klasöre kaydet. Başka hiçbir dosyayı değiştirme, silme veya taşıma. Kod yazma, komut çalıştırma.
 
 **Referans görseller** (üretirken bunlara bak):
 - `<Referanslar/... veya Varliklar/.../..._SECILDI.png>`
@@ -15,14 +15,11 @@ Bu dosya Safa'nın isteğidir. Aşağıdaki promptla görüntü üretme aracın�
 <İngilizce prompt: konu, görünüş, poz/açı, stil (stylized low poly, flat shaded facets, warm saturated palette), arka plan (plain light background), yazı yok>
 ```
 
-**Dosya adları:**
+**Dosya adı:**
 - `<YYYY-AA-GG>_<VarlikAdi>_Konsept_01.png`
-- `<YYYY-AA-GG>_<VarlikAdi>_Konsept_02.png`
-- `<YYYY-AA-GG>_<VarlikAdi>_Konsept_03.png`
-- `<YYYY-AA-GG>_<VarlikAdi>_Konsept_04.png`
 
-## Kota dolarsa: Gemini uygulaması
+## Kota dolarsa: Gemini uygulaması (Safa elle)
 
 1. Gemini uygulamasında yeni sohbet aç; referans görselleri yükle.
-2. Yukarıdaki promptu yapıştır; <4> görsel iste.
+2. Yukarıdaki promptu yapıştır; <1> görsel iste.
 3. Görselleri indir, yukarıdaki adlarla `<klasör>` klasörüne kaydet.

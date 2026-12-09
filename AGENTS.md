@@ -10,7 +10,7 @@ Bu dosya repoya giren her ajanın ilk okuduğu yerdir. Önce aşağıdaki kurall
 - Yalnızca sana verilen işi yap. Sana verilen klasör ve dosyalar dışında hiçbir şeyi değiştirme, silme veya "düzeltme". Fark ettiğin başka sorunları yalnızca raporla.
 - `_Legacy/` klasörünü okuma ve referans alma.
 - Git komutu çalıştırma; commit'i yalnızca ana ajan atar.
-- Antigravity (`agy`) ve Gemini CLI'ı (`gemini`) hiçbir biçimde çalıştırma.
+- Antigravity'yi (`agy`) yalnızca ana ajan çalıştırır; alt ajan isen çalıştırma. Gemini CLI'ı (`gemini`) hiçbir ajan çalıştırmaz.
 - İsimlendirme: dosya, klasör, sahne, prefab, script, sınıf ve değişken adları Türkçe kelimelerle ama Türkçe karakter olmadan (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u). Dosya ve sınıf adları PascalCase (`LeylekUcus.cs`), değişkenler camelCase. Belge içleri normal Türkçe; oyunda görünen metinler İngilizce ve metin tablosundadır.
 - Gruplama ölçülü olsun: bir klasör ancak içinde birden çok ilişkili dosya olacaksa açılır; tek dosyalık klasör ve derin iç içe yapı kurma. Oyun varlıkları `UnityProject/Assets/_Game/` altında türe göre (Scripts, Prefabs, Scenes, Models, Materials...) toplanır.
 - Unity varlıklarını `.meta` dosyalarıyla birlikte taşı. `.blend` ve `.fbx` Git LFS'tedir. Library, Temp, Logs ve `.blend1` depoya girmez.
