@@ -19,7 +19,16 @@ Görseli sen değiştirilmemiş `agy` (Antigravity CLI) ile arka planda üretirs
 4. Konsept seçimini sen yaparsın; Safa ayrıca istemedikçe seçim sayfası açma. Safa'ya hangi görseli neden seçtiğini kısaca söyle.
 
 ### Komut
-İlk denemeden sonra doğrulanan komut buraya yazılır.
+Oturum 23'te denendi ve çalıştı:
+
+```bash
+cd /c/Users/SafaMaras/Documents/Others/Storky-Others
+agy -p "Istekler/<dosya>.md dosyasındaki işi yap." --model gemini-4-hydrogen-medium --mode accept-edits
+```
+
+- `agy` bazen "üretim başlatıldı" deyip erken döner; o zaman aynı klasörde `agy -c -p "Görsel tamamlanınca tam yolunu yaz." --model gemini-4-hydrogen-medium` ile sür.
+- `agy` görseli istenen klasöre kaydedemez; `.jpg` olarak `C:\Users\SafaMaras\.gemini\antigravity-cli\brain\<konusma-id>\` içine yazar ve yolunu verir. Dosyayı sen PNG'ye çevirip istek dosyasındaki adla kaydet (PowerShell `System.Drawing`: `Image.FromFile(...).Save(yol, ImageFormat.Png)`).
+- Komutu `timeout 600` ve 10 dakikalık araç süresiyle çalıştır.
 
 ## 3. Kota dolarsa
 `agy` kota hatası verirse dur, kaçıncı görselde olduğunu DURUM'daki notlara yaz ve Safa'ya söyle: istek dosyasındaki "Gemini uygulaması" adımlarıyla elle üretir.
