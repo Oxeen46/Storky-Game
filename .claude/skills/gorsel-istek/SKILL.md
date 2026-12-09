@@ -29,6 +29,7 @@ agy -p "Istekler/<dosya>.md dosyasındaki işi yap." --model gemini-4-hydrogen-m
 - `agy` bazen "üretim başlatıldı" deyip erken döner; o zaman aynı klasörde `agy -c -p "Görsel tamamlanınca tam yolunu yaz." --model gemini-4-hydrogen-medium` ile sür.
 - `agy` görseli istenen klasöre kaydedemez; `.jpg` olarak `C:\Users\SafaMaras\.gemini\antigravity-cli\brain\<konusma-id>\` içine yazar ve yolunu verir. Dosyayı sen PNG'ye çevirip istek dosyasındaki adla kaydet (PowerShell `System.Drawing`: `Image.FromFile(...).Save(yol, ImageFormat.Png)`).
 - Komutu `timeout 600` ve 10 dakikalık araç süresiyle çalıştır.
+- Görseli `agy`'nin yerleşik görsel alt ajanı üretir (Oturum 23'te Nano Banana 3); model seçilemez. Kota "Gemini Models" havuzundan düşer: 5 saatlik pencere ve haftalık limit. Kalanı görmek için PowerShell'de `agy -p /usage` (Git Bash yolu bozar). Toplu işten önce ve sonra bak.
 
 ## 3. Kota dolarsa
 `agy` kota hatası verirse dur, kaçıncı görselde olduğunu DURUM'daki notlara yaz ve Safa'ya söyle: istek dosyasındaki "Gemini uygulaması" adımlarıyla elle üretir.
