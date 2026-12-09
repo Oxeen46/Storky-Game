@@ -6,6 +6,8 @@
 # Kural: var olan hücre yer değiştirmez; yalnızca boş hücreye (None) renk eklenir ya da
 # bir hücrenin tonu bilerek değiştirilir. Boş hücre magenta çizilir.
 # uret() eski dokuyla karşılaştırır: dolu bir hücre değiştiyse yazmaz, raporlar.
+# Palet değişince etiketli görünümler de yenilenir: etiket_sayfasi(yol, ("dunya",)) ve
+# ("karakter",) ile HTML yazılır, Edge headless ile docs/Paletler/*_Etiketli.png olarak alınır.
 
 import bpy, os
 

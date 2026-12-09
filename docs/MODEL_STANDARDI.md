@@ -97,7 +97,7 @@ Sayılar Unity'ye giren tam ayrıntılı modelin üçgenleridir. Alt sınır hed
 | --- | --- |
 | Çevre paleti | `Palet_Dunya` (`UnityProject/Assets/_Game/Textures/Palet_Dunya.png`): 256 × 256 px, 16 × 16 px'lik düz renkli hücreler; her satır bir renk ailesi, tonlar satırdaki komşu hücrelerde. Hücre yerleri sabittir (aşağıdaki düzen). Boş hücreler magentadır; modelde magenta görünürse UV boş hücreye düşmüştür. |
 | Karakter paleti | `Palet_Karakter`: 256 × 256 px; leylek, kuş NPC'ler, insanlar, hayvanlar ve bebek aynı paleti paylaşır. Düzen aşağıda. |
-| Kaynak | İki paletin tek kaynağı `Kaynak/Blender/PaletUret.py` (Blender'da `uret()`); her hücrenin rengi ve adı oradadır. `uret()` dolu bir hücrenin değiştiğini görürse dokuyu yazmaz. Etiketli görünüm `etiket_sayfasi(yol)` ile; son kopya `Others/Storky-Others/Paletler/`. |
+| Kaynak | İki paletin tek kaynağı `Kaynak/Blender/PaletUret.py` (Blender'da `uret()`); her hücrenin rengi ve adı oradadır. `uret()` dolu bir hücrenin değiştiğini görürse dokuyu yazmaz. Etiketli görünüm (her hücrenin adı ve renk kodu): [Palet_Dunya](Paletler/PaletDunya_Etiketli.png) · [Palet_Karakter](Paletler/PaletKarakter_Etiketli.png). Palet değişince `etiket_sayfasi(yol, hangi)` ile yeniden üretilir (Edge headless ile PNG). |
 | Materyal | Çevre için tek opak materyal `Dunya`, karakterler için tek materyal `Karakter`. Parlayan pencere ve fener ışığı için aynı düzende bir parlama haritası kullanan `Dunya_Parlak` varyantı. |
 | UV | Her yüzün UV'si ait olduğu renk hücresinin merkezinde. Ton değişimi için yüz komşu hücreye taşınır. |
 | Doku ayarı | Mipmap kapalı, Point (Closest) filtre, Clamp, sıkıştırma yok (256 px tek doku ~256 KB). |
