@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &1941123348520481324
+--- !u!1001 &7609445623555104086
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -48,71 +48,24 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 544010067821691478, guid: d80e14a367c07c549af1328c11320b40, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d80e14a367c07c549af1328c11320b40, type: 3}
       propertyPath: m_Name
       value: KalkisKulesi01
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d80e14a367c07c549af1328c11320b40, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 22
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8913826935221637488, guid: d80e14a367c07c549af1328c11320b40, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d80e14a367c07c549af1328c11320b40, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7002434374099764999}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d80e14a367c07c549af1328c11320b40, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8208084496300088047}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d80e14a367c07c549af1328c11320b40, type: 3}
---- !u!1 &1599104110241156989 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d80e14a367c07c549af1328c11320b40, type: 3}
-  m_PrefabInstance: {fileID: 1941123348520481324}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &7002434374099764999
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1599104110241156989}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6171347087993589160, guid: 7cd79c87b015ec642b1c4e942be1dad4, type: 2}
---- !u!64 &8208084496300088047
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1599104110241156989}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1276778691519481698, guid: 7cd79c87b015ec642b1c4e942be1dad4, type: 2}

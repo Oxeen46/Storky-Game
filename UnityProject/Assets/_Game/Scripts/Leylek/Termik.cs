@@ -2,16 +2,16 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Termik prototipi (KARARLAR "Stamina ve termik"): dikey silindir; içinde yavaşça tepeye yükselinir, itme tepedeki son metrelerde söner.
-// Nesnenin konumu termiğin tabanıdır (zemine konur). Asıl görünüşü (bulut, tüy, toz) yok; deneme için ince halkalar çizer.
+// Nesnenin konumu termiğin tabanıdır (zemine konur). Görünüş: tabandan spiral çizerek yükselen, uçları incelen yarı saydam rüzgâr şeritleri.
 // Leylek termiğe girince taban noktası checkpoint olur.
 public class Termik : MonoBehaviour
 {
     // Ayarlar
     [Header("Ayarlar")]
-    [Tooltip("Silindirin çapı (m). En küçük termik 32 m (Safa, Oturum 18).")]
-    [Range(32f, 80f)] public float cap = 32f;
-    [Tooltip("Tabandan tepeye yükseklik (m). Ana ada ~90, keşif adası ~50, kayalık ~40.")]
-    public float yukseklik = 90f;
+    [Tooltip("Silindirin çapı (m). Sınıflar (KARARLAR): ana ada 60, keşif adası 45, büyük kayalık 30.")]
+    [Range(20f, 80f)] public float cap = 60f;
+    [Tooltip("Tabandan tepeye yükseklik (m). Sınıflar: ana ada 120, keşif adası 90, büyük kayalık 60.")]
+    public float yukseklik = 120f;
     [Tooltip("İçinde asılıyken net yükselme (m/s). Yalnızca yükseklik verir; leyleğin hızına dokunmaz.")]
     public float guc = 15f;
     [Tooltip("İtme tepedeki bu kadar metrede kademeli söner (m).")]
@@ -22,16 +22,18 @@ public class Termik : MonoBehaviour
     // Görünüş: Zelda tarzı yukarı hava akımı; yukarı süzülen ince rüzgâr çizgileri, sınır çizgisi yok (Safa, Oturum 18)
     [Header("Görünüş")]
     public bool gorunusGoster = true;
-    public Color cizgiRengi = new Color(1f, 1f, 1f, 0.35f);
-    [Tooltip("Saniyede doğan rüzgâr çizgisi sayısı.")]
-    public float cizgiSayisi = 60f;
-    [Tooltip("Çizgilerin yukarı süzülme hızı (m/s).")]
-    public float cizgiYukselmeHizi = 12f;
-    [Tooltip("Çizgilerin termik ekseni çevresinde dönme hızı (radyan/sn); spiral için.")]
-    public float cizgiDonmeHizi = 0.4f;
-    [Tooltip("Çizgi kalınlığı aralığı (m) ve uzunluğunun kalınlığa oranı.")]
-    public Vector2 cizgiKalinligi = new Vector2(0.05f, 0.1f);
-    public float cizgiUzunlukOrani = 35f;
+    [Tooltip("Şeritlerin rengi; alfa genel saydamlıktır.")]
+    public Color cizgiRengi = new Color(1f, 1f, 1f, 0.22f);
+    [Tooltip("Saniyede doğan şerit sayısı, 60 m çaplı termik için; çapın karesiyle ölçeklenir.")]
+    public float cizgiSayisi = 26f;
+    [Tooltip("Şeritlerin yukarı süzülme hızı (m/s).")]
+    public float cizgiYukselmeHizi = 11f;
+    [Tooltip("Eksen çevresinde dönme hızı (radyan/sn); şeritler sarmal çizer.")]
+    public float cizgiDonmeHizi = 0.32f;
+    [Tooltip("Şerit genişliği aralığı (m).")]
+    public Vector2 cizgiKalinligi = new Vector2(0.3f, 0.6f);
+    [Tooltip("Şeridin uzunluğu: parçacık ömrünün bu oranı kadar iz bırakır.")]
+    [Range(0.02f, 0.4f)] public float izOrani = 0.13f;
 
     // Bütün termikler (leylek buradan sorar)
     static readonly List<Termik> hepsi = new List<Termik>();
@@ -73,65 +75,118 @@ public class Termik : MonoBehaviour
         return enIyi;
     }
 
-    // Yukarı hava akımı: tabanda doğan ince beyaz çizgiler spiral çizerek tepeye süzülür, başta ve sonda silikleşir
+    // Yukarı hava akımı (Zelda tarzı): tabanda doğan parçacıklar sarmal çizerek tepeye süzülür ve arkalarında
+    // uçları incelen, yumuşak kenarlı şeritler bırakır. Parçacığın kendisi çizilmez, yalnızca izi görünür.
+    // Şeritler tabanda ve tepede silikleşir; içe ve dışa hafif salınım düz yağmur çizgisi görüntüsünü kırar.
     void GorunusuKur()
     {
-        var go = new GameObject("RuzgarCizgileri");
+        var go = new GameObject("RuzgarSeritleri");
         go.transform.SetParent(transform, false);
         var ps = go.AddComponent<ParticleSystem>();
         ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
         float omur = yukseklik / Mathf.Max(0.1f, cizgiYukselmeHizi);
+        float oran = (cap * cap) / (60f * 60f);
         var ana = ps.main;
         ana.loop = true;
         ana.prewarm = true;
         ana.simulationSpace = ParticleSystemSimulationSpace.Local;
-        ana.startLifetime = omur;
+        ana.startLifetime = new ParticleSystem.MinMaxCurve(omur * 0.75f, omur);
         ana.startSpeed = 0f;
         ana.startSize = new ParticleSystem.MinMaxCurve(cizgiKalinligi.x, cizgiKalinligi.y);
-        ana.startColor = cizgiRengi;
+        ana.startColor = Color.white;
         ana.gravityModifier = 0f;
-        ana.maxParticles = Mathf.CeilToInt(cizgiSayisi * omur * 1.3f) + 10;
+        ana.maxParticles = Mathf.CeilToInt(cizgiSayisi * oran * omur * 1.3f) + 10;
 
         var salim = ps.emission;
-        salim.rateOverTime = cizgiSayisi;
+        salim.rateOverTime = cizgiSayisi * oran;
 
-        // Taban dairesi: XZ düzleminde, çapın içinde rastgele
+        // Taban dairesi (XZ düzlemi); şeritler eksene yakın ve kenarda karışık doğar
         var sekil = ps.shape;
         sekil.enabled = true;
         sekil.shapeType = ParticleSystemShapeType.Circle;
-        sekil.radius = cap * 0.5f * 0.95f;
+        sekil.radius = cap * 0.5f * 0.9f;
         sekil.radiusThickness = 1f;
         sekil.rotation = new Vector3(-90f, 0f, 0f);
 
-        // Yukarı süzülme ve eksen çevresinde dönme (spiral)
+        // Yukarı süzülme, eksen çevresinde dönme (sarmal) ve hafif içe-dışa salınım
         var hiz = ps.velocityOverLifetime;
         hiz.enabled = true;
         hiz.space = ParticleSystemSimulationSpace.Local;
-        hiz.x = new ParticleSystem.MinMaxCurve(0f);
-        hiz.y = new ParticleSystem.MinMaxCurve(cizgiYukselmeHizi);
-        hiz.z = new ParticleSystem.MinMaxCurve(0f);
-        hiz.orbitalY = new ParticleSystem.MinMaxCurve(cizgiDonmeHizi);
+        // x, y, z aynı eğri türünde olmalı (iki sabit); yoksa Unity hızı uygulamaz
+        hiz.x = new ParticleSystem.MinMaxCurve(0f, 0f);
+        hiz.y = new ParticleSystem.MinMaxCurve(cizgiYukselmeHizi * 0.85f, cizgiYukselmeHizi * 1.15f);
+        hiz.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+        hiz.orbitalX = new ParticleSystem.MinMaxCurve(0f, 0f);
+        hiz.orbitalZ = new ParticleSystem.MinMaxCurve(0f, 0f);
+        hiz.orbitalY = new ParticleSystem.MinMaxCurve(cizgiDonmeHizi * 0.7f, cizgiDonmeHizi * 1.3f);
+        var salinim = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(0.3f, 1f), new Keyframe(0.65f, -1f), new Keyframe(1f, 0.4f));
+        hiz.radial = new ParticleSystem.MinMaxCurve(cap * 0.02f, salinim);
 
-        // Ömür boyunca yumuşak belirip silinir
+        var gurultu = ps.noise;
+        gurultu.enabled = true;
+        gurultu.strength = 0.6f;
+        gurultu.frequency = 0.15f;
+        gurultu.scrollSpeed = 0.2f;
+        gurultu.quality = ParticleSystemNoiseQuality.Medium;
+
+        // Yükseklik boyunca saydamlık: tabanda ve tepede silik
         var renk = ps.colorOverLifetime;
         renk.enabled = true;
         var g = new Gradient();
         g.SetKeys(
             new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-            new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.12f), new GradientAlphaKey(1f, 0.75f), new GradientAlphaKey(0f, 1f) });
+            new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.15f), new GradientAlphaKey(1f, 0.7f), new GradientAlphaKey(0f, 1f) });
         renk.color = g;
 
-        // Çizgi: hız yönünde uzayan düz şerit
+        // İz: uçları incelen şerit; kuyruğa doğru silikleşir
+        var iz = ps.trails;
+        iz.enabled = true;
+        iz.mode = ParticleSystemTrailMode.PerParticle;
+        iz.ratio = 1f;
+        iz.lifetime = izOrani;
+        iz.minVertexDistance = 1.2f;
+        iz.worldSpace = false;
+        iz.dieWithParticles = true;
+        iz.textureMode = ParticleSystemTrailTextureMode.Stretch;
+        iz.sizeAffectsWidth = true;
+        iz.inheritParticleColor = true;
+        iz.widthOverTrail = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
+            new Keyframe(0f, 0.15f), new Keyframe(0.25f, 1f), new Keyframe(0.7f, 0.8f), new Keyframe(1f, 0f)));
+        var izRenk = new Gradient();
+        izRenk.SetKeys(
+            new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+            new[] { new GradientAlphaKey(0.2f, 0f), new GradientAlphaKey(1f, 0.2f), new GradientAlphaKey(0.6f, 0.6f), new GradientAlphaKey(0f, 1f) });
+        iz.colorOverTrail = izRenk;
+
         var r = go.GetComponent<ParticleSystemRenderer>();
-        r.renderMode = ParticleSystemRenderMode.Stretch;
-        r.lengthScale = cizgiUzunlukOrani;
-        r.velocityScale = 0f;
-        r.sharedMaterial = new Material(Shader.Find("Sprites/Default"));
+        r.renderMode = ParticleSystemRenderMode.None;
+        var mat = new Material(Shader.Find("Sprites/Default"));
+        mat.mainTexture = SeritDokusu();
+        mat.color = cizgiRengi;
+        r.trailMaterial = mat;
         r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         r.receiveShadows = false;
 
         ps.Play();
+    }
+
+    // Şerit dokusu: enine yumuşak kenarlı (ortası dolu, kenarları saydam) beyaz çizgi
+    static Texture2D seritDokusu;
+    static Texture2D SeritDokusu()
+    {
+        if (seritDokusu != null) return seritDokusu;
+        const int boy = 32;
+        seritDokusu = new Texture2D(4, boy, TextureFormat.RGBA32, false);
+        seritDokusu.wrapMode = TextureWrapMode.Clamp;
+        for (int y = 0; y < boy; y++)
+        {
+            float v = (y + 0.5f) / boy * 2f - 1f;
+            float a = Mathf.Exp(-v * v * 3.2f) * Mathf.Clamp01((1f - Mathf.Abs(v)) * 4f);
+            for (int x = 0; x < 4; x++) seritDokusu.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+        }
+        seritDokusu.Apply();
+        return seritDokusu;
     }
 
     void OnDrawGizmosSelected()
