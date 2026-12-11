@@ -31,8 +31,13 @@ agy -p "Istekler/<dosya>.md dosyasındaki işi yap." --model gemini-4-hydrogen-m
 - Komutu `timeout 600` ve 10 dakikalık araç süresiyle çalıştır.
 - Görseli `agy`'nin yerleşik görsel alt ajanı üretir (Oturum 23'te Nano Banana 3); model seçilemez. Kota "Gemini Models" havuzundan düşer: 5 saatlik pencere ve haftalık limit. Kalanı görmek için PowerShell'de `agy -p /usage` (Git Bash yolu bozar). Toplu işten önce ve sonra bak.
 
-## 3. Kota dolarsa
-`agy` kota hatası verirse dur, kaçıncı görselde olduğunu DURUM'daki notlara yaz ve Safa'ya söyle: istek dosyasındaki "Gemini uygulaması" adımlarıyla elle üretir.
+## 3. Kota dolarsa (Meshy yedeği, Oturum 24)
+`agy` kota hatası verirse aynı İngilizce promptla Meshy'de üret:
+1. `meshy_text_to_image`, `ai_model: "nano-banana"` (3 kredi). Karakterde `pose_mode: "t-pose"` (insan) ya da prompta "wings spread" (kuş); arka plan düz.
+2. Görseli indirip istek dosyasındaki adla varlık klasörüne PNG olarak kaydet; aynı değerlendirme ve `_SECILDI` kuralı geçerli.
+3. Modele geçerken `meshy_image_to_3d`'ye `file_path` ya da doğrudan `input_task_id` verilebilir.
+4. Harcama eşiği (KARARLAR "Harcama") geçerli. Kaçıncı görselde kotanın dolduğunu ve Meshy'de kaç görsel üretildiğini oturum notuna yaz.
+Gemini uygulamasında elle üretim artık yalnızca Safa isterse yapılır.
 
 ## 4. Seçim sayfası (Safa'nın seçmesi gerektiğinde)
 Model önizlemeleri, animasyon videoları ya da Safa'nın kendisinin seçmek istediği görseller için:

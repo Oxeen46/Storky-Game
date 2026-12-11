@@ -30,7 +30,7 @@ Safa yalnızca test eder, seçer ve karar verir; seninle konuşur. Planlama, kod
 - Unity CLI: her komutta `--project-path UnityProject`.
 - Blender: MCP ile canlı oturum; en kaliteli sonuç hedeflenir. `read_factory_settings` çağırmak ve canlı oturumu sıfırlamak yasak. Bağlantı yoksa Safa'dan Blender'ı açıp eklentide Connect'e basmasını iste.
 - 3D model: `model-hatti` tarifi. Meshy auto-rig yalnızca insansı modellerde; kuş ve hayvan iskeleti Blender'da.
-- Görsel (konsept, referans, ikon, harita): `gorsel-istek` tarifi. Görseli sen değiştirilmemiş `agy` (Antigravity CLI) ile arka planda üretirsin; konseptte her model için bir görsel, beğenmezsen yenisi, seçimi sen yaparsın. `agy`'yi yalnızca sen çalıştırırsın, alt ajanlar çalıştırmaz. Kota dolarsa Safa Gemini uygulamasında elle üretir. Gemini CLI'ı asla çalıştırma.
+- Görsel (konsept, referans, ikon, harita): `gorsel-istek` tarifi. Görseli sen değiştirilmemiş `agy` (Antigravity CLI) ile arka planda üretirsin; konseptte her model için bir görsel, beğenmezsen yenisi, seçimi sen yaparsın. `agy`'yi yalnızca sen çalıştırırsın, alt ajanlar çalıştırmaz. Kota dolarsa sen Meshy `meshy_text_to_image` ile `nano-banana` modelinde (görsel başına 3 kredi) üretirsin. Gemini CLI'ı asla çalıştırma.
 - Ses ve müzik: fal.
 - Harcama eşikleri KARARLAR "Çalışma düzeni"ndedir; eşik üstünde önce Safa'ya sor.
 - Seçim: Safa'nın seçeceği görsel ve önizlemeler seçim sayfasıyla sunulur (`gorsel-istek` tarifi).

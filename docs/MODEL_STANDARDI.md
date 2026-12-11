@@ -159,7 +159,7 @@ Hücre ve UV kuralı çevre paletiyle aynı. 0–5. satırlar Storky ile kuruldu
 | Leylek iskeleti | ~30–40 kemik: kök, kalça, 2 omurga, 3 boyun, baş, alt ve üst gaga, 3 kuyruk, her bacakta 4, her kanatta 4–6 (omuz, üst kol, ön kol, el, uç tüy grupları). Dinlenme pozu kanatlar açık. |
 | Leylek karakterler | Adı olan bütün leylek karakterler (Storky dahil) Storky'nin iskeletini ve animasyonlarını paylaşır: aynı kemik yapısı ve adları. Tür farkı baş, gaga, boyun, bacak boyu ve renk hücresiyle; boy ve oran farkı kemik ölçeğiyle verilir. Dişi ve erkek aynı gövde. |
 | Kuş NPC'leri | 3–4 gövde tipi (küçük ötücü, orta, uzun bacaklı, iri). Aynı gövde tipindeki türler aynı iskeleti ve animasyonları paylaşır; fark baş, gaga, kuyruk ve renk hücresiyle verilir. |
-| İnsan NPC'leri | 2–3 temel gövde; saç, şapka ve giysi parçası değişir. |
+| İnsan NPC'leri | 2–3 temel gövde; saç, şapka ve giysi parçası değişir. İstisna (Safa, Oturum 24): yan görev veren ve finalde görünen adlı insanlar (Lucia, Nonna, Mayor Rosa gibi) kendi görünüşüyle ayrı modeldir; temel gövde kuralı adsız kalabalık içindir. |
 | Kemik etkisi | Vertex başına en fazla 4 kemik (NPC'lerde 2 yeterliyse 2). |
 | Animasyon | 30 kare/sn, root motion kapalı, Unity'de anahtar kare sıkıştırması "Optimal". Döngüler başta ve sonda birebir eşleşir. |
 | Klip adları | Türkçe, PascalCase: `Yurume`, `Kosma`, `KanatVurus`, `Suzulme`, `Fren`, `Konma`... Leylek listesi [KARARLAR](KARARLAR.md) Genel "Leylek animasyonları"nda. |

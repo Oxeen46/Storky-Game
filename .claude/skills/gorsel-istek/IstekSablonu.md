@@ -18,8 +18,6 @@ Bu dosya Storky projesinin görsel isteğidir. Aşağıdaki promptla görüntü 
 **Dosya adı:**
 - `<YYYY-AA-GG>_<VarlikAdi>_Konsept_01.png`
 
-## Kota dolarsa: Gemini uygulaması (Safa elle)
+## Kota dolarsa: Meshy (Claude)
 
-1. Gemini uygulamasında yeni sohbet aç; referans görselleri yükle.
-2. Yukarıdaki promptu yapıştır; <1> görsel iste.
-3. Görselleri indir, yukarıdaki adlarla `<klasör>` klasörüne kaydet.
+Claude aynı promptla `meshy_text_to_image` (`nano-banana`, 3 kredi) çalıştırır ve görseli yukarıdaki adla `<klasör>` klasörüne PNG olarak kaydeder (`gorsel-istek` bölüm 3).
