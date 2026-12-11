@@ -340,6 +340,31 @@ class Model:
     def carpisma_kutu(self, merkez, boyut, don_z=0.0):
         self.carp.append((merkez, boyut, don_z))
 
+    def ince_levha(self, noktalar, hucre, alt_hucre=None, kalinlik=0.03):
+        """Yaprak, çimen gibi ince parçalar: kapalı, ince prizma (iki yüzlü görünür, bitir'de silinmez)."""
+        P = [Vector(p) for p in noktalar]
+        n = (P[1] - P[0]).cross(P[2] - P[0])
+        if n.length < 1e-9:
+            return []
+        n.normalize()
+        if n.z < 0:
+            n = -n
+            P = list(reversed(P))
+        ust = [self.bm.verts.new(p + n * kalinlik / 2) for p in P]
+        alt = [self.bm.verts.new(p - n * kalinlik / 2) for p in P]
+        yuzler = [self.bm.faces.new(ust), self.bm.faces.new(list(reversed(alt)))]
+        k = len(P)
+        for i in range(k):
+            j = (i + 1) % k
+            yuzler.append(self.bm.faces.new([alt[i], alt[j], ust[j], ust[i]]))
+        self._boya(yuzler, hucre)
+        self._boya(yuzler[1:2], alt_hucre or hucre)
+        return yuzler
+
+    def carpisma_kabuk(self, noktalar):
+        """Noktaların dışbükey kabuğu (çatı gibi eğimli konma yüzeyleri için)."""
+        self.carp.append(("kabuk", [tuple(p) for p in noktalar], 0.0))
+
     # -------------------------------------------------- bitiş
     def bitir(self, klasor, tarih, onizle=True, ek_ad="Elle"):
         bm = self.bm
@@ -357,6 +382,13 @@ class Model:
         if self.carp:
             cb = bmesh.new()
             for merkez, boyut, dz in self.carp:
+                if merkez == "kabuk":
+                    vs = [cb.verts.new(p) for p in boyut]
+                    bmesh.ops.convex_hull(cb, input=vs)
+                    bos = [v for v in vs if v.is_valid and not v.link_faces]
+                    if bos:
+                        bmesh.ops.delete(cb, geom=bos, context='VERTS')
+                    continue
                 r = bmesh.ops.create_cube(cb, size=1.0)
                 bmesh.ops.scale(cb, vec=Vector(boyut), verts=r["verts"])
                 bmesh.ops.rotate(cb, verts=r["verts"], cent=(0, 0, 0), matrix=Matrix.Rotation(dz, 3, 'Z'))
