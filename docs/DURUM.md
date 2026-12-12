@@ -13,7 +13,7 @@
 1. ✓ Unity'den silindi (Safa, Oturum 25): `Inceleme` klasörü ve grubu; beğenilmeyen BelediyeBinasi01, CanKulesi01, KusAniti01, KusPostaKutusu01; eski boyalı BalikKovasi01, BatikTekne01, KusBanyosu01, KemerKaya01 (modeller ve prefab'lar). Bu son dördü `Modeller/Begendim`de (ölçüldü: BalikKovasi01 ve KemerKaya01'in boyası silinenle aynı, diğer ikisininki yeni); Unity'ye alınmaları Safa'ya sorulacak. Boş kalan yerler (konum; Y dönüşü): Town Hall (2696, 19.36, 62; 270), Bell Tower (2995, 59.78, 262; 0), Arch Rock (-3150, 47.38, -1290; 280).
 2. ✓ Modeller tek klasörde toplandı (Safa, Oturum 25): `Others/Storky-Others/Modeller/` içinde `Begendim` (96 model + `Arazi`), `Begenmedim` (gördüğü sürümle), `KararAlinmadi/2026-12-09` ve `/2026-12-11`. Her model FBX + önizleme; model başına klasör yok. Dosyalar kopyadır, kaynaklar `Varliklar`, `Boyali`, `Varliklar2_Boyali` içinde kalır.
 3. ✓ Safa bütün modellere baktı (Oturum 25). **Güncel kararlar aşağıda "Modeller" başlığında;** daha eski notlarla çelişirse o geçerlidir. Sıra:
-   - Safa'nın "Modeller · cevabı bekleniyor" maddelerini yanıtlaması.
+   - Karakter standardının onayı ([KARAKTERLER](KARAKTERLER.md)).
    - Dosyaların `Modeller/` içinde kararlara göre taşınması. Unity'ye modeller yalnızca `Begendim`den alınır; Unity'deki yeni boyalı modellerden "eskisi" seçilenler değiştirilir.
    - Düzeltmeler, sonra yeniden yapılacaklar. Karakterler (Storky hariç hepsi sıfırdan) ayrı konuşulur.
    - **Henüz hiç yapılmamış modeller (tahmin ~45–60 parça, Oturum 25):** leylek karakter parçaları (Simoné şapka ve monokl, Janice saç, Omar baret, müfettiş, rakip kurye, Pip şapkası); yavru kuş (Kites in the Trees); iç mekân kabukları (Storky'nin evi, Cradle Line salonu, müdür ofisi); küçük kaya ve kıyı taşları, basamak, istinat duvarı, kaldırım, pergola, rıhtım parçaları, ahşap yürüyüş yolu; asma, buğday, bostan bitkileri; Lucia'nın tablosu ve şövalesi, madalya; 6 uzak ada vekili.
@@ -58,7 +58,7 @@ Safa ilk incelemeyi bitirdi (Oturum 25). Dosyalar henüz taşınmadı, düzeltme
 | Evlerin kapı ve balkon saksıları | Çiçekler pembe, sarı kutu gibi; saksı olduğu anlaşılacak biçimde yenilenecek |
 | Elma01, Portakal01, Limon01, Kiraz01, Nar01, CicekObekBeyaz01, CicekObekKirmizi01, CicekObekMor01, CicekObekSari01, Lavanta01, Kaktus01 | Meyve ve çiçekler küp; yuvarlak meyve ve gerçek çiçek biçimi yapılacak |
 | CicekKasasi01 | Üstündeki küp çiçekler değişecek |
-| Villamar ve Featherby arazisi | Boyası çıplak duruyor; yeniden boyanacak (doku mu, boya mı: aşağıda) |
+| Villamar ve Featherby arazisi | Örnekteki gibi yeniden boyanacak (onaylandı) |
 | HeadOffice01 | Saatin akrebi merkeze bağlı değil |
 | HammockHouse01 | Önündeki hamak hamağa benzemiyor; düzeltilmiş Hamak01 konacak |
 | Hamak01 | Güzel; kumaşı direklere bağlayan ip eklenecek |
@@ -82,18 +82,17 @@ Safa ilk incelemeyi bitirdi (Oturum 25). Dosyalar henüz taşınmadı, düzeltme
 
 ### Kullanılmayacak
 
-InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, DenizKabugu01, ZeytinSepeti01, ZeytinSepeti02, GecisHalkasi01 (parkur halkaları sonra düşünülecek).
+InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, DenizKabugu01, ZeytinSepeti01, ZeytinSepeti02, GecisHalkasi01 (parkur halkaları sonra düşünülecek), KonmaHalkasi01, ProjektorKonisi01 (efekt olacak).
 - Bisiklet yeniden yapılmayacak; adres eşyaları listesinden de çıkar. Sandik01 yerine EskiSandik01. Zeytin sepetleri hikâye ve görevlerde geçmiyor, şart değil.
 
 ### Safa'nın cevabı bekleniyor
 
-1. **Arazi boyası:** Villamar'ın kuzeyinde küçük bir bölge örnek olarak boyandı; **onaylanmadı, yalnızca gösterildi.** Görseller ve dosya: `Others/Storky-Others/2026-12-12_AraziBoya_Ornek*`. Doku yok, aynı palet: yumuşak çim tonları, ev bahçeleri, çiçekli çayır, meyve ağacı dipleri, yol kenarı toprağı, geniş kumsal ve açık yeşil geçiş. Temiz sınırlar için üçgenler kesildi; örnekte sayı 10.880'den 17.905'e çıktı (~%65).
-2. **Konma işareti:** Düz model halka yerine Unity efekti önerildi: uzaktan görünen yumuşak ışık sütunu, yerde yavaşça büyüyüp küçülen parlak halka, yükselen birkaç tüy veya ışık parçası; yaklaşınca sütun solar, konunca halka parlayıp kapanır.
-3. **ProjektorKonisi01:** M9'daki avcı ışığı; Unity'de yarı saydam ışık olması önerildi (Safa yorum yapmadı).
-4. **Karakter standardı (Safa: karakterlere ayrı standart belirlenip baştan yapılacak):** Claude'un önerisi: önce tek karakterle (Pip) bütün yol denenir; her karakterin önden, yandan ve arkadan görseli Safa'ya onaylatılır; göz, gaga ve kanat ayrı ve düzgün parça; renk sınırları yüzey çizgilerine oturur, taşma olmaz; iskeletten önce yakın yüz görüntüsü, bitince hareketli video gösterilir. Onaylanırsa MODEL_STANDARDI'na yazılır.
+1. **Karakter standardı:** Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2'de; onaylanınca MODEL_STANDARDI bölüm 4, 8 ve 13 buna göre değişir.
 
 ### Yerleşim ve teknik notlar
 
+- **Arazi boyası, konma işareti ve avcı projektörü (Safa onayladı):** KARARLAR'da. KonmaHalkasi01 ve ProjektorKonisi01 modelleri kullanılmaz, ikisi de Unity efekti olur. Arazi örneğinin betiği: `Others/Storky-Others/2026-12-12_AraziBoya_Ornek.py`.
+- **Hareket ve efekt isteyen modeller:** `docs/KARAKTERLER.md` bölüm 3.
 - **Meyve seti (Safa onayladı):** Seçilen eski kasa ve sepetler aynen kalır; set yeni MeyveTezgahi01, MeyveArabasi01 ve meyve ağaçlarında kullanılır.
 - **FishHall01:** Yapı ve boş tezgâhlar; balık kasası ve tezgâhı (BalikKasasi01–02, BalikTezgahi01) Unity'de, balıkçı yeni karakterlerle eklenir.
 - **Cardak01:** Altı boş kalmayacak; Bank01 veya Masa01 + Sandalye01 konur.
@@ -107,7 +106,7 @@ InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, D
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. KARARLAR "Others klasörü" satırına, MODEL_STANDARDI ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
-- **Karakterler ve canlılar (Safa, Oturum 25):** Storky hariç hepsi sıfırdan yapılacak; görünüş, yapım yolu, iskelet ve animasyon birlikte konuşulacak. Claude hatırlatır.
+- **Karakter standardı (Oturum 25):** Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2'de. Ayrıca müfettişin ve Baby Basket kuryesinin görünüşü; minik baykuşun dedesinin baykuş olması önerisi.
 - **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri. Baby Basket kuryesinin ve müfettişin görünüşü.
 - **Hikâyede açık kalanlar (Oturum 21, HIKAYE'de "❓ Açık"):** M4'te rakip çok uzaklaşırsa ne olur (öneri: az geriden yeniden başla); Canyon Rally'deki rakip (öneri: Baby Basket kuryesi).
 - **Açık konular:** Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
