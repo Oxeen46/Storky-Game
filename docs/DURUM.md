@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 24](oturumlar/Oturum-24.md) · Dünyanın eksik modelleri, NPC'ler ve model geri bildirimi
+**Son oturum:** [Oturum 25](oturumlar/Oturum-25.md) · Model kararları, arazi boyası örneği, karakter listesi ve standart taslağı
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -8,12 +8,13 @@
 
 ## Sıradaki
 
-**İLK İŞ · Model düzeni ve temizlik (Safa, Oturum 24 sonu).** Önce `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md`'yi baştan sona oku: ayrıntılı adımlar, model model istekler, kabul listesi, güncel sürümün nerede olduğu ve Safa'ya sorulacaklar orada.
+**İLK İŞ · Karakterleri konuşmak (Safa, Oturum 25 sonu).** Karar verilecek çok şey var; yapıma başlamadan önce [KARAKTERLER](KARAKTERLER.md) Safa ile baştan konuşulur: standart, keçi-kedi-yengeç, dolaşan canlılar (aşağıda "Alınacak kararlar"). Sonra aşağıdaki 3. maddenin sırası. Model model istekler `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md`'de.
 
 1. ✓ Unity'den silindi (Safa, Oturum 25): `Inceleme` klasörü ve grubu; beğenilmeyen BelediyeBinasi01, CanKulesi01, KusAniti01, KusPostaKutusu01; eski boyalı BalikKovasi01, BatikTekne01, KusBanyosu01, KemerKaya01 (modeller ve prefab'lar). Bu son dördü `Modeller/Begendim`de (ölçüldü: BalikKovasi01 ve KemerKaya01'in boyası silinenle aynı, diğer ikisininki yeni); Unity'ye alınmaları Safa'ya sorulacak. Boş kalan yerler (konum; Y dönüşü): Town Hall (2696, 19.36, 62; 270), Bell Tower (2995, 59.78, 262; 0), Arch Rock (-3150, 47.38, -1290; 280).
 2. ✓ Modeller tek klasörde toplandı (Safa, Oturum 25): `Others/Storky-Others/Modeller/` içinde `Begendim` (96 model + `Arazi`), `Begenmedim` (gördüğü sürümle), `KararAlinmadi/2026-12-09` ve `/2026-12-11`. Her model FBX + önizleme; model başına klasör yok. Dosyalar kopyadır, kaynaklar `Varliklar`, `Boyali`, `Varliklar2_Boyali` içinde kalır.
 3. ✓ Safa bütün modellere baktı (Oturum 25). **Güncel kararlar aşağıda "Modeller" başlığında;** daha eski notlarla çelişirse o geçerlidir. Sıra:
-   - Karakter standardının onayı ([KARAKTERLER](KARAKTERLER.md)).
+   - İki ana adanın onaylanan örnekteki gibi boyanması (yöntem `AraziUret.py`'ye taşınır) ve hız ölçümü.
+   - Hareket ve efektler: [KARAKTERLER](KARAKTERLER.md) bölüm 3'teki iki liste de yapılacak (Safa onayladı).
    - Dosyaların `Modeller/` içinde kararlara göre taşınması. Unity'ye modeller yalnızca `Begendim`den alınır; Unity'deki yeni boyalı modellerden "eskisi" seçilenler değiştirilir.
    - Düzeltmeler, sonra yeniden yapılacaklar. Karakterler (Storky hariç hepsi sıfırdan) ayrı konuşulur.
    - **Henüz hiç yapılmamış modeller (tahmin ~45–60 parça, Oturum 25):** leylek karakter parçaları (Simoné şapka ve monokl, Janice saç, Omar baret, müfettiş, rakip kurye, Pip şapkası); yavru kuş (Kites in the Trees); iç mekân kabukları (Storky'nin evi, Cradle Line salonu, müdür ofisi); küçük kaya ve kıyı taşları, basamak, istinat duvarı, kaldırım, pergola, rıhtım parçaları, ahşap yürüyüş yolu; asma, buğday, bostan bitkileri; Lucia'nın tablosu ve şövalesi, madalya; 6 uzak ada vekili.
@@ -87,7 +88,7 @@ InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, D
 
 ### Safa'nın cevabı bekleniyor
 
-1. **Karakter standardı:** Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2'de; onaylanınca MODEL_STANDARDI bölüm 4, 8 ve 13 buna göre değişir.
+1. **Karakter standardı:** Safa bilerek onaylamadı; sonraki oturumda yeniden konuşulacak. Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2'de; onaylanınca MODEL_STANDARDI bölüm 4, 8 ve 13 buna göre değişir.
 
 ### Yerleşim ve teknik notlar
 
@@ -106,8 +107,11 @@ InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, D
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. KARARLAR "Others klasörü" satırına, MODEL_STANDARDI ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
-- **Karakter standardı (Oturum 25):** Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2'de. Ayrıca müfettişin ve Baby Basket kuryesinin görünüşü; minik baykuşun dedesinin baykuş olması önerisi.
-- **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri. Baby Basket kuryesinin ve müfettişin görünüşü.
+- **Karakter standardı (Oturum 25):** Safa onaylamadı, sonraki oturumda yeniden konuşulacak. Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2: görünüş, üçgen sınırları, yapım yolu, iskelet ve klipler, onay kapıları, sıra.
+- **Keçi, kedi ve yengeç gerekli mi (Safa, Oturum 25):** Safa yalnızca kuş ve insan olmasına sıcak bakıyor. Üçü de ana hikâyede yok: keçi ve kedi birer yan görevde (*Bella the Goat*, *Sleepy Biscotti*), yengeç M3'te isteğe bağlı şaka. Yerine öneriler KARAKTERLER bölüm 1d'de.
+- **Dolaşan canlılar (Safa, Oturum 25):** Ortalıkta dolaşan leylekler, başka kuşlar ve insanlar olacak (KARARLAR). Konuşulacak: sayı, türler, yer, davranış (yürüme, uçma, gece, Storky'ye tepki), gökte dekor kuş sürüleri.
+- **Karakter ayrıntıları:** Baby Basket kuryesinin ve müfettişin görünüşü; kanatların jest için kullanımı; minik baykuşun dedesinin baykuş olması önerisi.
+- **KARAKTERLER.md'nin okuma tablosuna eklenmesi:** AGENTS.md "İşe göre okunacaklar"da karakter ve animasyon işine eklenmesi Safa'ya sorulur.
 - **Hikâyede açık kalanlar (Oturum 21, HIKAYE'de "❓ Açık"):** M4'te rakip çok uzaklaşırsa ne olur (öneri: az geriden yeniden başla); Canyon Rally'deki rakip (öneri: Baby Basket kuryesi).
 - **Açık konular:** Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
 - **Kuş Adası kapı ve ev oranı gözden geçirilecek (Safa, Oturum 15):** KARARLAR "Kuş Adası ölçeği" ve standart bölüm 3: kuş evleri insan evlerinin ~0,63 katı (kapı ~1,3 × 0,6 m, insan kapısı 2,1 × 0,9 m). İnsan evi Amerikan tarzı bahçeli ev boyunda (taban ~14 × 11 m, iki kat, mahya ~8 m); 0,63 ile kuş evi ~8,8 × 6,9 m taban, mahya ~5 m olur. Oranın ve kapı ölçülerinin hâlâ istenen gibi olup olmadığı birlikte yeniden bakılacak. Oturum 22'deki yerleşim planı bu standart ölçülerle çizildi.

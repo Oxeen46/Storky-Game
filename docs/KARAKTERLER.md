@@ -1,12 +1,12 @@
 # Storky · Karakterler ve hareketli modeller
 
-Oturum 25'te hazırlandı. **Bölüm 2 (standart) taslaktır, Safa onaylayınca geçerli olur.** Storky hariç eldeki bütün canlı modeller iptal; hepsi bu belgeye göre sıfırdan yapılır (KARARLAR).
+Oturum 25'te hazırlandı. **Bölüm 1 ve 2 taslaktır; Safa standardı bilerek onaylamadı, sonraki oturumda konuşulacak. Bölüm 3 onaylıdır.** Storky hariç eldeki bütün canlı modeller iptal; hepsi bu belgeye göre sıfırdan yapılır (KARARLAR).
 
 Kapsam: iskeleti ve animasyonu olan bütün canlılar. Bitkiler ve eşyalar bölüm 3'te.
 
 ## 1. Canlı listesi
 
-Yapılacak 37 model; Storky hazır. Öncelik HIKAYE bölüm 24'ten: **A** ana hikâye, **B/C** yan içerik.
+Hikâye ve görevlerde adı geçen 37 model; Storky hazır. Dolaşan canlılar (1e) bu sayıya dahil değil. Öncelik HIKAYE bölüm 24'ten: **A** ana hikâye, **B/C** yan içerik.
 
 ### 1a. Leylekler (5) · Storky'nin gövdesi, iskeleti ve animasyonları
 
@@ -63,13 +63,27 @@ Fabrikadaki adsız işçiler ayrı model değildir: aynı gövde, farklı tüy t
 | Kedi sahibi | *Sleepy Biscotti* | B/C |
 | Şenlik komitesi | *Bunting Check* | B/C |
 
-### 1d. Diğer hayvanlar (3)
+### 1d. Diğer hayvanlar (3) · GEREKLİ Mİ, KARAR BEKLİYOR
+
+Safa yalnızca kuş ve insan olmasına sıcak bakıyor. Ana hikâyenin akışında hiçbiri gerekli değil: keçi ve kedi yan görevlerde, yengeç M3'te isteğe bağlı bir şakada.
 
 | Karakter | Nerede | Öncelik |
 | --- | --- | --- |
 | Bella, keçi | *Bella the Goat* | B/C |
 | Biscotti, kedi | *Sleepy Biscotti* | B/C |
 | Yengeç | M3 şakası (isteğe bağlı) | B/C |
+
+**Çıkarılırsa öneri (onaysız; yan görev sayısı 20 kalır):** *Bella the Goat*'ta keçi yerine çiftçinin kaçan tavuğu (horozun gövdesinden türetilir); *Sleepy Biscotti*'de kedi yerine çan kulesinde uyuyan evcil bir kuş; yengeç şakası tamamen kalkar. Böylece dört ayaklı iskeletine hiç gerek kalmaz. Hikâye değişikliği olduğu için HIKAYE'ye karar verilince işlenir.
+
+### 1e. Dolaşan canlılar (Safa: olacak; ayrıntısı konuşulacak)
+
+| Grup | Nerede | Öneri (onaysız) |
+| --- | --- | --- |
+| Leylekler | StorkWorks, Cargo Yard, Featherby | Storky'nin gövdesi; tüy tonu ve baret gibi küçük farklar |
+| Diğer kuşlar | Featherby sokakları, liman, park | Dört gövde tipinden türetilmiş adsız türler |
+| İnsanlar | Yalnızca Villamar | Kadın, erkek ve çocuk gövdesi; saç, giysi ve renk değişir |
+
+Konuşulacak: kaç tane, hangi türler, yalnızca yürürler mi yoksa kuşlar uçar mı, gece ne yaparlar, Storky'ye tepki verirler mi, keşif adalarında olurlar mı.
 
 **Listede olmayanlar:** Kundaktaki bebek (yüzü görünmez, iskeleti yok). Köpek, kelebek, arı, balık ve gökte kuş sürüsü hikâyede geçmiyor; istenirse sonra eklenir.
 
@@ -141,6 +155,8 @@ Deneme karakteri tam onaylanmadan o grubun diğerlerine başlanmaz.
 
 Hiçbiri iskelet istemez. "Parça" = Blender'da ayrı nesne yapılır, Unity'de kodla hareket eder.
 
+**Safa iki listeyi de onayladı (Oturum 25); ikisi de yapılacak.**
+
 ### 3a. Gerekli (oynanış veya hikâye kullanıyor)
 
 | Model | Hareket veya efekt |
@@ -173,4 +189,4 @@ Hiçbiri iskelet istemez. "Parça" = Blender'da ayrı nesne yapılır, Unity'de 
 
 - **The Daisy ve avcı tekneleri sallanmaz.** Hareketli nesneye konulamaz (KARARLAR); sallanan diğer teknelere de konulamaz. Konulsun istenen tekne sabit kalır.
 - **Saatler çalışmaz:** oyunda saat akmıyor.
-- Hareketli süsler az sayıda kalır (KARARLAR).
+- Bitki ve bayrak hareketi ucuz shader ile yapılır; buhar ve ateş sayısı hız ölçümüne göre ayarlanır.
