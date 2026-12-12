@@ -11,8 +11,8 @@
 **İLK İŞ · Model düzeni ve temizlik (Safa, Oturum 24 sonu).** Önce `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md`'yi baştan sona oku: ayrıntılı adımlar, model model istekler, kabul listesi, güncel sürümün nerede olduğu ve Safa'ya sorulacaklar orada.
 
 1. Beğenilmeyen eski modeller silinecek. Safa'nın şartı: Unity açıkken ve **Unity'nin içinden** silinir; Unity dosyalarına dışarıdan dokunulmaz. Silmeden önce kesin liste Safa'ya gösterilir.
-2. `OnayBekleyenler` klasörü: yapılmış bütün modellerin renklendirilmiş son sürümü, yapıldığı tarihe göre alt klasörlerde.
-3. `Onaylanmis` klasörü: onaylanan modeller. Sonraki değişiklikler doğrudan burada yapılır; Unity'ye modeller buradan alınır.
+2. ✓ Modeller tek klasörde toplandı (Safa, Oturum 25): `Others/Storky-Others/Modeller/` içinde `Begendim` (96 model + `Arazi`), `Begenmedim` (gördüğü sürümle), `KararAlinmadi/2026-12-09` ve `/2026-12-11`. Her model FBX + önizleme; model başına klasör yok. Dosyalar kopyadır, kaynaklar `Varliklar`, `Boyali`, `Varliklar2_Boyali` içinde kalır.
+3. Safa `KararAlinmadi`yı inceler; karar verdikçe dosya `Begendim` veya `Begenmedim`e taşınır. Unity'ye modeller yalnızca `Begendim`den alınır.
 4. Sonra düzeltilecek modeller. Kısa liste:
    - **Baştan yapılacak:** PazarCardagi01, BuharMotoru01, EskiSandik01, MeyveTezgahi01, MudurMasasi01, "Saat 01" (hangisi sorulacak), Gramofon01, Baykus01, Korkuluk01 (T pozunda, basit), DevrikKutuk01; BelediyeBinasi01 ve CanKulesi01 (hangi sürüm olduğu sorulacak).
    - **Düzeltilecek:** KusAniti01 (boyanmamış görünüyor), KusPostaKutusu01 (havadaki mektup silinecek), KumandaPaneli01 (tuşlar silinip tek tek dizilecek), PeynirYigini01, BesikMakinesi01 (eksik yüzler), SulamaKabi01 ve 02 (ince, üstü kapalı), SebzeSepeti02 (havada sebzeler), Keci01 (gözler baştan), EkmekSepeti01 (ekmekler dik) ve 02 (çizgiler taşıyor), YasliZeytin01 (yapraklar), OrdekYavrusu01 (gaga rengi), MeyveArabasi01 (meyveler), InsanErkek01 (renk ve kalite).
@@ -38,7 +38,7 @@
 
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
-- **Model klasör düzeni (Safa'nın fikri, Oturum 24):** `OnayBekleyenler/<tarih>` → `Onaylanmis` → Unity. İlk iş olarak uygulanacak; düzen oturunca KARARLAR "Others klasörü" satırına, MODEL_STANDARDI ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
+- **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. KARARLAR "Others klasörü" satırına, MODEL_STANDARDI ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
 - **Canlıların hareketi (Oturum 23, şimdilik ertelendi):** Keçi, ördek, ördek yavrusu, baykuş, ibibik, Pip ve insan modelleri iskelet ve animasyon alacak mı; önce modeller düzelecek.
 - **Karakterler:** Ekrandaki NPC sayısı ve davranışı, kanatların jest için kullanımı, gökte dekor kuş sürüleri. Baby Basket kuryesinin ve müfettişin görünüşü.
 - **Hikâyede açık kalanlar (Oturum 21, HIKAYE'de "❓ Açık"):** M4'te rakip çok uzaklaşırsa ne olur (öneri: az geriden yeniden başla); Canyon Rally'deki rakip (öneri: Baby Basket kuryesi).
