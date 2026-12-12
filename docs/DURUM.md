@@ -14,7 +14,7 @@
 2. ✓ Modeller tek klasörde toplandı (Safa, Oturum 25): `Others/Storky-Others/Modeller/` içinde `Begendim` (96 model + `Arazi`), `Begenmedim` (gördüğü sürümle), `KararAlinmadi/2026-12-09` ve `/2026-12-11`. Her model FBX + önizleme; model başına klasör yok. Dosyalar kopyadır, kaynaklar `Varliklar`, `Boyali`, `Varliklar2_Boyali` içinde kalır.
 3. ✓ Safa bütün modellere baktı (Oturum 25). **Güncel kararlar aşağıda "Modeller" başlığında;** daha eski notlarla çelişirse o geçerlidir. Sıra:
    - Safa'nın "Modeller · cevabı bekleniyor" maddelerini yanıtlaması.
-   - Dosyaların `Modeller/` içinde kararlara göre taşınması. Unity'ye modeller yalnızca `Begendim`den alınır; Unity'deki yeni boyalı modellerden "eskisi" seçilenler değiştirilir.
+   - Dosyaların `Modeller/` içinde kararlara göre taşınması. Unity'ye modeller yalnızca `Begendim`den alınır; Unity'deki yeni boyalı modellerden "eskisi" seçilenler değiştirilir; Unity'deki kaz, kedi, martı ve yengeç de kaldırılacaklar arasındadır.
    - Düzeltmeler, sonra yeniden yapılacaklar. Karakterler (Storky hariç hepsi sıfırdan) ayrı konuşulur.
    - **Henüz hiç yapılmamış modeller (tahmin ~45–60 parça, Oturum 25):** leylek karakter parçaları (Simoné şapka ve monokl, Janice saç, Omar baret, müfettiş, rakip kurye, Pip şapkası); yavru kuş (Kites in the Trees); iç mekân kabukları (Storky'nin evi, Cradle Line salonu, müdür ofisi); küçük kaya ve kıyı taşları, basamak, istinat duvarı, kaldırım, pergola, rıhtım parçaları, ahşap yürüyüş yolu; asma, buğday, bostan bitkileri; Lucia'nın tablosu ve şövalesi, madalya; 6 uzak ada vekili.
    - Üçgen bütçesi daha iyi görünüm için model bazında biraz aşılabilir; MODEL_STANDARDI değişmez (Safa).
@@ -77,25 +77,24 @@ Safa ilk incelemeyi bitirdi (Oturum 25). Dosyalar henüz taşınmadı, düzeltme
 - **2026-12-11 (16):** AvciTekne01, MavnaKus01, SandalKus01, SandalKus02, CopKutusu01, Fici01, Koli01, Kova01, Palet01, TeslimatPanosu01, Kartpostal01, BuharHalkasi01, Dalga01, AdresBalik01, AdresCan01, AdresSaksi01
   - Fici01: ağzı açık olacak. CopKutusu01: ağzı açık, çöp kutusu olduğu belli olacak. Koli01: üstündeki bant, banta benzeyecek. Kova01: tutacağı mantıklı olacak. BuharHalkasi01: gerçekten buhar gibi görünecek (Unity efekti önerilir). TeslimatPanosu01: üst parçası havada durmayacak. Kartpostal01: yazmasa da kartpostal olduğu anlaşılacak. Adres eşyaları: ne oldukları anlaşılmıyor.
 - **Önceki (7):** BelediyeBinasi01, CanKulesi01, Gramofon01, CalarSaat01 ("Saat 01" buydu), MeyveTezgahi01, SulamaKabi01, SulamaKabi02
-- **Bütün karakterler:** Storky hariç hepsi sıfırdan. Eldekilerin hiçbiri oyuna girmeyecek: 2026-12-11'deki 19 NPC, 2026-12-09'daki 9 canlı (Baykus01, Ibibik01, InsanCocuk01, InsanErkek01, InsanKadin01, Keci01, Ordek01, OrdekYavrusu01, Serce01). İskelet ve animasyonla birlikte konuşulacak (**Claude hatırlatacak**).
+- **Bütün karakterler:** Storky hariç hepsi sıfırdan. Eldekilerin hiçbiri oyuna girmeyecek: 2026-12-11'deki 19 NPC, 2026-12-09'daki 9 canlı (Baykus01, Ibibik01, InsanCocuk01, InsanErkek01, InsanKadin01, Keci01, Ordek01, OrdekYavrusu01, Serce01) ve önceden beğenilen Kaz01, Kedi01, Marti01, Yengec01. İskelet ve animasyonla birlikte konuşulacak (**Claude hatırlatacak**).
   - Dikkat edilecekler: gözler yerinde ve görünür; boya taşmasın (kazın gagası); yüz yüzeyleri kaymasın; kanatlar yeterli boyda; kötü boya modeli ucuz gösteriyor; Pip'in kırmızı şapkası hikâyeden.
 
 ### Kullanılmayacak
 
-InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, DenizKabugu01, ZeytinSepeti01, ZeytinSepeti02.
+InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, DenizKabugu01, ZeytinSepeti01, ZeytinSepeti02, GecisHalkasi01 (parkur halkaları sonra düşünülecek).
 - Bisiklet yeniden yapılmayacak; adres eşyaları listesinden de çıkar. Sandik01 yerine EskiSandik01. Zeytin sepetleri hikâye ve görevlerde geçmiyor, şart değil.
 
 ### Safa'nın cevabı bekleniyor
 
-1. **GecisHalkasi01:** İçinden uçulan halka (parkurlar, Flag Check, Dr. Genius'un cevap kapıları). Gerekli; kalsın önerilir.
-2. **KonmaHalkasi01:** Nereye konulacağını gösteren yerdeki parlak halka (teslimat kapısı, görev hedefi). Gerekli; kalsın önerilir.
-3. **ProjektorKonisi01:** M9'da avcı teknesinden göğe çıkan ışık huzmesi; fener değil, ışığın kendisi. Gerekli; Unity'de yarı saydam ışık olur.
-4. **Arazi boyası:** Öneri: doku değil, yeniden boyama (tarla, patika, çiçekli çayır, kumdan çime yumuşak geçiş), önce küçük bir bölgede deneme. Doku, MODEL_STANDARDI'ndaki "doku yerine renk" ilkesini değiştirir.
-5. **Meyve seti:** Öneri: seçilen eski kasa ve sepetler kalsın; set yeni MeyveTezgahi01, MeyveArabasi01 ve meyve ağaçlarında kullanılsın. KARARLAR "Meyve ve sebze" satırı buna göre değişir.
-6. **Kaz01, Kedi01, Marti01, Yengec01:** Daha önce beğenmişti; "bütün karakterler" bunları da kapsıyor mu?
+1. **Arazi boyası:** Villamar'ın kuzeyinde küçük bir bölge örnek olarak boyandı; **onaylanmadı, yalnızca gösterildi.** Görseller ve dosya: `Others/Storky-Others/2026-12-12_AraziBoya_Ornek*`. Doku yok, aynı palet: yumuşak çim tonları, ev bahçeleri, çiçekli çayır, meyve ağacı dipleri, yol kenarı toprağı, geniş kumsal ve açık yeşil geçiş. Temiz sınırlar için üçgenler kesildi; örnekte sayı 10.880'den 17.905'e çıktı (~%65).
+2. **Konma işareti:** Düz model halka yerine Unity efekti önerildi: uzaktan görünen yumuşak ışık sütunu, yerde yavaşça büyüyüp küçülen parlak halka, yükselen birkaç tüy veya ışık parçası; yaklaşınca sütun solar, konunca halka parlayıp kapanır.
+3. **ProjektorKonisi01:** M9'daki avcı ışığı; Unity'de yarı saydam ışık olması önerildi (Safa yorum yapmadı).
+4. **Karakter standardı (Safa: karakterlere ayrı standart belirlenip baştan yapılacak):** Claude'un önerisi: önce tek karakterle (Pip) bütün yol denenir; her karakterin önden, yandan ve arkadan görseli Safa'ya onaylatılır; göz, gaga ve kanat ayrı ve düzgün parça; renk sınırları yüzey çizgilerine oturur, taşma olmaz; iskeletten önce yakın yüz görüntüsü, bitince hareketli video gösterilir. Onaylanırsa MODEL_STANDARDI'na yazılır.
 
 ### Yerleşim ve teknik notlar
 
+- **Meyve seti (Safa onayladı):** Seçilen eski kasa ve sepetler aynen kalır; set yeni MeyveTezgahi01, MeyveArabasi01 ve meyve ağaçlarında kullanılır.
 - **FishHall01:** Yapı ve boş tezgâhlar; balık kasası ve tezgâhı (BalikKasasi01–02, BalikTezgahi01) Unity'de, balıkçı yeni karakterlerle eklenir.
 - **Cardak01:** Altı boş kalmayacak; Bank01 veya Masa01 + Sandalye01 konur.
 - **Binaların gri alt kısmı:** Eğimli arazide boşluk kalmasın diye toprağa gömülen temel.

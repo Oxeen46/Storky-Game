@@ -110,7 +110,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Hareketli süsler | Az sayıda yel değirmeni, bayrak, çamaşır ipi; hareket shader ile. | |
 | İç mekânlar | Açık dünyadaki modellerin içi yok. Girilebilen yerde etkileşim → siyah ekran → ayrı iç mekân sahnesi. Kendi ev ve fabrika içi (Cradle Line salonu, müdür ofisi); gerekirse sonra eklenir. | Safa, Oturum 23: binalar kapalı kutudur; içine girilmez, içi hiçbir açıdan görünmez. |
 | Simge yapı ölçüsü | Simge ve büyük yapılar dünya planındaki tabanlarını dolduracak ölçüde yapılır (örnek: Town Hall 30 × 20 m, Roost Hall 22 × 14 m, Great Windmill 11 × 11 m). Plandan küçük gelen modeller büyütülür; makineler (buhar kazanı, beşik makinesi) işlevine göre büyütülür. | Safa, Oturum 23: Meshy modelleri plandan 1,5–2,5 kat küçük çıktı. |
-| Meyve ve sebze | Her meyve ve sebze bir kez ayrı model olarak yapılır. Bütün araba, sepet, kasa ve tezgâhlardaki meyve-sebzeler bu ortak modellerdir; her yerde aynı görünür. | Safa, Oturum 23. |
+| Meyve ve sebze | Her meyve ve sebzenin bir ortak modeli vardır (18 parçalık set); yeni yapılan tezgâh, araba ve meyve ağaçlarında bu set kullanılır. Safa'nın seçtiği eski kasa, sepet ve yığınlar kendi meyveleriyle aynen kalır. | Safa, Oturum 25; eski "hepsinde aynı ortak model" kuralının yerine. |
 | Meydan çeşmesi | Su akar: su ayrı parçadır, Unity'de akan (kayan) su materyali ve küçük sıçrama efekti; iskelet yok. | Safa, Oturum 23. |
 | İç mekânda | Yürüme, konuşma ve etkileşim; uçma yok. Kişiselleştirme yok; hikâyeye göre değişen birkaç nesne. | |
 | Pencereden dışarısı | Evin gerçek konumundan alınmış 360° görüntü pencerelerin arkasına konur. | |
