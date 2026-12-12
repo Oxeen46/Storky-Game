@@ -51,6 +51,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - Orta ve Düşük ayarda deniz, sis ve faset görünümü RX 560'ta denenecek.
 - Nehirler ve 2 katına çıkan keşif adaları oyunda uçarak görülecek.
 - `kasif` ilk gerçek işte denenecek (`kodcu` Oturum 11'de, `usta` Oturum 13'te çalıştı).
+- **Model geri bildirimi (Safa, Oturum 24, 2026-12-12):** Model model istekler ve kabul edilenler `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md` içinde. Düzeltmeye başlanmadı; önce konuşulacak, Safa'nın komutu beklenir. Safa `Models/Inceleme/` içindeki eski sürümlere bakarak yorum yaptı; 46 modelin yeni sürümü var (`2026-12-12_YeniSurumler_Toplu.png`), önce onlara bakacak. Üçgen bütçesi gerekirse model bazında biraz aşılabilir (Safa).
 - **Düzeltilen modeller (Oturum 23) Safa'nın onayını bekliyor (Oturum 24: dünya işi için şimdilik yapılmış sayılıyor, sonra daha net bakılacak):** Önizlemeler `Others/Storky-Others/Varliklar/<Ad>/2026-12-09_<Ad>_{Elle,Boyali,Duzeltilmis}_Onizleme.png`. Elle yapılanlar `Kaynak/Blender/YapiKiti.py` ile (Belediye, Can Kulesi, Meclis, Fabrika, makineler, masalar, paketler, korkuluk, yelkenli vb.); 9 model Meshy'de yeniden üretilip `Varliklar/2026-12-09_MeshyPaleteBoya.py` ile palete oturtuldu (Meshy dokusu yalnızca renk referansı). Onaydan sonra Unity'ye alınacak. Fabrika konsept görselsiz yapıldı.
 
 ## Sonraki oturum için notlar
