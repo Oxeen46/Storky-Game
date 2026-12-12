@@ -12,7 +12,7 @@
 
 1. ✓ Unity'den silindi (Safa, Oturum 25): `Inceleme` klasörü ve grubu; beğenilmeyen BelediyeBinasi01, CanKulesi01, KusAniti01, KusPostaKutusu01; eski boyalı BalikKovasi01, BatikTekne01, KusBanyosu01, KemerKaya01 (modeller ve prefab'lar). Bu son dördü `Modeller/Begendim`de (ölçüldü: BalikKovasi01 ve KemerKaya01'in boyası silinenle aynı, diğer ikisininki yeni); Unity'ye alınmaları Safa'ya sorulacak. Boş kalan yerler (konum; Y dönüşü): Town Hall (2696, 19.36, 62; 270), Bell Tower (2995, 59.78, 262; 0), Arch Rock (-3150, 47.38, -1290; 280).
 2. ✓ Modeller tek klasörde toplandı (Safa, Oturum 25): `Others/Storky-Others/Modeller/` içinde `Begendim` (96 model + `Arazi`), `Begenmedim` (gördüğü sürümle), `KararAlinmadi/2026-12-09` ve `/2026-12-11`. Her model FBX + önizleme; model başına klasör yok. Dosyalar kopyadır, kaynaklar `Varliklar`, `Boyali`, `Varliklar2_Boyali` içinde kalır.
-3. Safa beğendiklerini ve karar bekleyen 309 modeli inceliyor: `Others/Storky-Others/2026-12-12_Modeller_Inceleme.blend` (tarihe göre; aynı modelin eski ve yeni halleri ayrıca yan yana). Karar verdikçe dosya `Begendim` veya `Begenmedim`e taşınır. **Bütün model kararlarının tek listesi `Modeller/MODEL_TAKIP.md`;** taşımadan önce okunur, sonra güncellenir. Beğenilmeyen 26 modelin 18'i revize edildi (karar bekliyor), 8'i yapılacak. Unity'ye modeller yalnızca `Begendim`den alınır.
+3. Safa beğendiklerini ve karar bekleyen 309 modeli inceliyor: `Others/Storky-Others/2026-12-12_Modeller_Inceleme.blend` (tarihe göre; aynı modelin eski ve yeni halleri ayrıca yan yana). Karar verdikçe dosya `Begendim` veya `Begenmedim`e taşınır. **Bütün model kararlarının tek listesi `Modeller/MODEL_TAKIP.md`;** taşımadan önce okunur, sonra güncellenir. Kararlar aşağıda "Modeller" başlığında. Unity'ye modeller yalnızca `Begendim`den alınır.
    - **Henüz hiç yapılmamış modeller (tahmin ~45–60 parça, Oturum 25):** yenisi olmayan beğenilmeyenler (8: BelediyeBinasi01, CanKulesi01, KusAniti01, KusPostaKutusu01, PeynirYigini01, SulamaKabi01–02, Gramofon01); leylek karakter parçaları (Simoné şapka ve monokl, Janice saç, Omar baret, müfettiş, rakip kurye, Pip şapkası); yavru kuş (Kites in the Trees); iç mekân kabukları (Storky'nin evi, Cradle Line salonu, müdür ofisi); küçük kaya ve kıyı taşları, basamak, istinat duvarı, kaldırım, pergola, rıhtım parçaları, ahşap yürüyüş yolu; asma, buğday, bostan bitkileri; Lucia'nın tablosu ve şövalesi, madalya; 6 uzak ada vekili.
 4. Sonra düzeltilecek modeller. Kısa liste:
    - **Baştan yapılacak:** PazarCardagi01, BuharMotoru01, EskiSandik01, MeyveTezgahi01, MudurMasasi01, "Saat 01" (hangisi sorulacak), Gramofon01, Baykus01, Korkuluk01 (T pozunda, basit), DevrikKutuk01; BelediyeBinasi01 ve CanKulesi01 (hangi sürüm olduğu sorulacak).
@@ -34,6 +34,68 @@
 3. **Derinlik algısı (Safa, Oturum 16):** Zeminde ve suda derinlik algısı düzeltilmeli (yükseklik ve uzaklık zor seziliyor). Olası yollar: leyleğin yere ve suya düşen gölgesi / iniş noktası işareti, su derinlik renginin ve kıyı köpüğünün belirginleşmesi, mesafe sisi ve SSAO ayarı, zeminde ayrıntı nesneleri. Safa ile seçilecek.
 4. **Uçuş ayarı 12'yi Safa dener (Oturum 16; KARARLAR'a işlendi):** Air Roll basılıyken 45°, bırakınca düz; dönüş 45 / 135°/sn; stall ve yavaş süzülme (asılı kalma yok); hız kaybı yarıya; kanat vuruşunda ve sonraki 0,5 sn'de alçalma yok; zıplama tamponu 2 katı. Ayrıntı ve sayılar aşağıdaki "Uçuş ayarı 12" notunda. Beğenilmeyen KARARLAR'da düzeltilir.
 5. Doğal süs: ağaç, kaya, çalı, çimen öbeği ve çiçek nesneleri (arazi yakından ancak bunlarla zenginleşir). Öncesinde uzak ada vekilleri önerildi (bekleyen testlerdeki uzak ayrıntı notu).
+
+## Modeller
+
+Safa'nın model inceleme kararları (Oturum 25; inceleme sürüyor). Dosyalar henüz taşınmadı; klasörler inceleme bitince bu listeye göre düzenlenecek. Kopyası ve taşıma kuralları: `Others/Storky-Others/Modeller/MODEL_TAKIP.md`.
+
+### Karar verildi (Safa, 2026-12-12)
+
+- **Eskisi kullanılacak (21):** KabakYigini01, KabakYigini02, KarpuzYigini01, KarpuzYigini02, MeyveKasasi01, MeyveKasasi02, Palmiye04, PiknikSepeti01, SebzeSepeti01, Yelkenli01, DenizKabugu02, SamanBalyasi01, SamanBalyasi02, Tuba01, HalatRulosu01, HalatRulosu02, ZeytinKupu02, KaktusSaksisi01, KaktusSaksisi02, Gardirop01, DomatesSaksisi02
+- **Yenisi kullanılacak (24):** DondurmaArabasi01, ElArabasi01, KumKalesi02, PiknikSepeti02, PipKupasi01, TasFirin01, AgYigini01, AgYigini02, PeynirYigini02, ZeytinKupu01, Mandolin01, Mandolin02, DomatesSaksisi01, Kitaplik01, SarmaMakinesi01, BesikMakinesi01, BuharMotoru01, DevrikKutuk01, EkmekSepeti01, EkmekSepeti02, EskiSandik01, KumandaPaneli01, MeyveArabasi01, PazarCardagi01
+- **İkisi de kullanılacak (3):** KuruAgac01, BatikTekne01, KusBanyosu01. Eskisi 01 adını korur, yenisi 02 olur.
+- **Safa "sen seç" dedi, Claude seçti:** yenisi MudurKoltugu01, DisliMakine01, DuvarCesmesi01 (pirinç ve kızıl ahşap, seçilen makinelere ve müdür masasına uyuyor); eskisi IstakozKapani01, IstakozKapani02, Yatak01 (seçilen eski halat ve gardırop tonuna uyuyor).
+- **Aynı işi görenlerde beğenilen eskiler kalacak:** DaisyTeknesi01, KaleKapisi01, BalikciTeknesi01, BalikciTeknesi02. Elenenler: TheDaisy01, InnerArch01, BalikciTekne01, BalikciTekne02 (düz ve detaysız).
+- **Gerek yok:** DenizKabugu01. DenizKabugu02 yeterli; gerekirse yenisi kullanılır.
+- **Evler:** Farklı renklerde olacak, renk seçimi yapılmayacak. Ev modellerine Safa sonra ayrıca bakacak.
+
+### Düzeltilecek veya yeniden yapılacak
+
+| Model | Yapılacak |
+| --- | --- |
+| Korkuluk01 (yeni) | Kabul; şapkası biraz aşağı inecek, şimdi havada duruyor |
+| MudurMasasi01 (yeni) | Kabul; sandalyenin gireceği yer dolu, orası açılacak |
+| MeyveTezgahi01 | Tezgâhları sorunlu; yeniden yapılacak |
+| DaisyTeknesi01 (eski) | Hikâyeye uygun boya büyütülecek: şimdi 5,6 m, planda 18 × 6 m |
+| BelediyeBinasi01, CanKulesi01, Gramofon01 | Baştan yapılacak |
+| SulamaKabi01, SulamaKabi02 | Çok ince, üstü kapalı; yeniden yapılacak |
+| KusAniti01 | Boyanacak |
+| KusPostaKutusu01 | Havadaki mektup silinecek |
+| PeynirYigini01 | Hafif bozukluk düzeltilecek |
+
+### Canlılar: karar ertelendi
+
+İskelet ve animasyon gereken modeller ayrıca konuşulacak (**Claude hatırlatacak**). Safa'nın bunlar için önceki ve şimdiki bütün kararları şu an geçersiz; yalnızca Storky kesin. Aşağıdakiler karar değil, konuşurken kullanılacak izlenimler.
+
+| Model | Safa'nın izlenimi |
+| --- | --- |
+| Ibibik01 | Eskisi daha güzel |
+| Ordek01 | Eskisi kalsın |
+| Serce01 (Pip) | Model kalitesi ve topoloji olarak eskisi, kanat olarak yenisi daha iyi; yenisinde yüzler kaymış. Kırmızı şapka hikâyeden (HIKAYE bölüm 4) |
+| Kaz01 | Eskisi; gaganın boyası yüzüne taşmış, düzeltilecek |
+| Kedi01 | İkisi de iyi; animasyon gerekip gerekmediği konuşulacak |
+| Marti01 | Yenisi |
+| Yengec01 | Eski boya |
+| Baykus01 | Genel olarak güzel; yüzünde iki garip top var, gözleri görünmüyor; düzeltilecek |
+| Keci01 | Genel olarak güzel; gözleri kafasında duruyor, göz yerine taşınacak |
+| OrdekYavrusu01 | Beğenmedi; revize edilecek. İncelemede büyük görünüyordu (gerçek boyu ~0,2 m) |
+| InsanErkek01 | 10 üzerinden 1; baştan |
+| InsanKadin01, InsanCocuk01 ve 19 NPC | Henüz yorum yok; aynı konuşmada |
+
+### Sonra konuşulacak ve teknik notlar
+
+- **Su (kuş banyosu, duvar çeşmeleri):** Su fiziği gerekmez; Unity'de kayan su materyali ve küçük sıçrama efekti önerilir (KARARLAR "Meydan çeşmesi" gibi). Bunun için su Blender'da ayrı parça yapılacak; kuş banyosunun suyu durgun, hafif dalgalı.
+- **Beşik makinesi:** Model kabul. Animasyon Safa'ya soruldu; öneri: çarklar ve bant Unity'de dönsün, iskelet gerekmez, dönen parçalar Blender'da ayrılacak.
+- **Buhar motoru:** Model kabul. Buharın çıkacağı yer belli değil; buhar çıkış borusu ve Unity'de buhar efekti önerilir.
+- **Meyve ve sebze seti:** Oturum 23'te yapıldı (18 parça, MeyveSebzeSeti) ve yeni kasa, sepet, yığın, araba ve tezgâhlara kondu. Safa çoğunda eski halini seçti; KARARLAR "Meyve ve sebze" (hepsinde ortak set) ile çelişiyor, kuralın nasıl değişeceği sorulacak.
+- **Detay uyarısı:** Elenen tekneler ve kapı 2026-12-11'de betikle yapılmıştı. Aynı yolla yapılan diğer 2026-12-11 modellerinde de aynı sadelik olabilir; önce onlara bakılacak.
+
+### Karar bekleyen
+
+- **Bu turda adı geçmeyen (4):** ZeytinSepeti01, ZeytinSepeti02, SebzeSepeti02, YasliZeytin01
+- **2026-12-09:** CalarSaat01, SokakSaati01 ("Saat 01 baştan" hangisiydi?), MeyveSebzeSeti
+- **2026-12-11:** elenen 4 model ve 19 NPC dışındaki 241 model
+- **Beğendiklerine ikinci bakış**
 
 ## Alınacak kararlar
 
