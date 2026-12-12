@@ -14,7 +14,7 @@
 2. ✓ Modeller tek klasörde toplandı (Safa, Oturum 25): `Others/Storky-Others/Modeller/` içinde `Begendim` (96 model + `Arazi`), `Begenmedim` (gördüğü sürümle), `KararAlinmadi/2026-12-09` ve `/2026-12-11`. Her model FBX + önizleme; model başına klasör yok. Dosyalar kopyadır, kaynaklar `Varliklar`, `Boyali`, `Varliklar2_Boyali` içinde kalır.
 3. ✓ Safa bütün modellere baktı (Oturum 25). **Güncel kararlar aşağıda "Modeller" başlığında;** daha eski notlarla çelişirse o geçerlidir. Sıra:
    - Safa'nın "Modeller · cevabı bekleniyor" maddelerini yanıtlaması.
-   - Dosyaların `Modeller/` içinde kararlara göre taşınması. Unity'ye modeller yalnızca `Begendim`den alınır; Unity'deki yeni boyalı modellerden "eskisi" seçilenler değiştirilir; Unity'deki kaz, kedi, martı ve yengeç de kaldırılacaklar arasındadır.
+   - Dosyaların `Modeller/` içinde kararlara göre taşınması. Unity'ye modeller yalnızca `Begendim`den alınır; Unity'deki yeni boyalı modellerden "eskisi" seçilenler değiştirilir.
    - Düzeltmeler, sonra yeniden yapılacaklar. Karakterler (Storky hariç hepsi sıfırdan) ayrı konuşulur.
    - **Henüz hiç yapılmamış modeller (tahmin ~45–60 parça, Oturum 25):** leylek karakter parçaları (Simoné şapka ve monokl, Janice saç, Omar baret, müfettiş, rakip kurye, Pip şapkası); yavru kuş (Kites in the Trees); iç mekân kabukları (Storky'nin evi, Cradle Line salonu, müdür ofisi); küçük kaya ve kıyı taşları, basamak, istinat duvarı, kaldırım, pergola, rıhtım parçaları, ahşap yürüyüş yolu; asma, buğday, bostan bitkileri; Lucia'nın tablosu ve şövalesi, madalya; 6 uzak ada vekili.
    - Üçgen bütçesi daha iyi görünüm için model bazında biraz aşılabilir; MODEL_STANDARDI değişmez (Safa).
