@@ -11,16 +11,11 @@
 **İLK İŞ · Dış dünyayı bitirmek (Safa, Oturum 26).** Karakterlerden önce dünya tamamlanır; iç mekânlar ve 6 uzak ada görünümü sonra. Sekiz aşamalı liste: `Others/Storky-Others/DunyaTamamlama/2026-12-13_DisDunya_Yapilacaklar.md`. Bu listedeki modellerde MODEL_STANDARDI'nın üçgen sınırı ve üretim yolu bağlayıcı değil; ölçek, yön, pivot, palet ve çarpışma kuralları geçerli.
 
 - **Aşama 1–5 ve 7 üretildi; Safa modellerin hepsini kabul etti (Oturum 26). Unity'de hiçbiri yok.** Yeri `Others/Storky-Others/YeniVarliklar/`; hareketli parçalar, pivotlar ve yerleştirme notları `2026-12-13_OKUBENI.md` içinde. Seçim sayfası: `http://localhost:8765/?klasor=YeniVarliklar/_Secim`.
-- **Arazi:** Villamar ve Featherby renk sınırları üçgen dişi bırakmadan kesiliyor; ev ve yapı altlarına düzlük, köprü başlarına ortak kot eklendi. Arazi üçgeni ~%60–70 arttı; hız Unity'de ölçülecek.
-- **Plan:** 6 kazıklı ev, yıkık değirmen, park eşyası, 5 adacık işareti, 21 havuz, 25 kulübe eklendi. Feather Street nehri dik geçiyor; denize taşan ya da sarkan bağ, Percy'nin evi, cankurtaran kulesi ve liman kemeri kaydırıldı; tekneler gerçek boyuyla iskelelerde. 
-- **Yeni yerleşim onaylandı (Safa, Oturum 26; KARARLAR "Mahalle düzeni"):** Villamar 375, Featherby 494 ev. **Henüz yalnızca taslak:** `Kaynak/Dunya`, `docs/DunyaPlani`, arazi ve Unity eski yerleşimde (411 / 480). Sıra:
-  1. Safa'nın dünya planı hakkındaki diğer konuları konuşulur ("Alınacak kararlar"ın ilk maddesi).
-  2. Plan revize edilir: `YerlesimTaslagi/PlanKopyasi` içindeki `Yerlesim.json` ve `YerlesimUret.mjs` `Kaynak/Dunya`'ya işlenir, `PlanCiz.mjs` çalıştırılır. Kopyadaki üretici `parsel.mjs` ve `bahce.mjs`'yi (`Betik/` içinde) `../../../` yolundan çağırır; ikisi `Kaynak/Dunya`'ya alınıp yol düzeltilir. Tasarım `Betik/yeniTasarim.mjs`.
-  3. `AraziUret.py` yeni verilere (`parseller`, `esya`) uyarlanır, iki ada yeniden üretilir. Bugünkü arazi eski yerleşime göre boyalı. Örnek mahallenin çalışan uyarlaması: `Others/Storky-Others/OrnekMahalle/Betik/`.
-- **Sonra:** Plan ve arazi bitip Unity açılınca Aşama 6 (efektler) ve Aşama 8 (yerleştirme; önce örnek sokak).
+- **Dünya planı tamamlandı (Oturum 27).** Onaylı yerleşim `Kaynak/Dunya`'ya işlendi; Featherby 510, Villamar 370 ev. Her modelin yeri, yönü ve ölçeği hesaplandı: 391 model, 39.929 parça (`Yerlestirme.json`). Okuma kuralları, LOD listesi ve Unity sırası: [YERLESTIRME](YERLESTIRME.md). Görsel plan: [DunyaPlani](DunyaPlani/DunyaPlani.html) (tıklayınca büyür).
+- **Arazi yeniden üretildi (Oturum 27).** İki ana ada yeni plana göre boyandı; 4 keşif adası, 5 adacık ve 40 kayalık da aynı temiz kesimli boyayla yapıldı. FBX'ler `Others/Storky-Others/YeniVarliklar/Arazi/`. **Unity'deki arazi hâlâ eskisi.** Ana adalar yaklaşık 245 bin üçgen; hız Unity'de ölçülecek.
+- **Sıradaki adım · Unity:** (1) arazi FBX'leri ve model prefab'ları, (2) sık tekrar eden bitkilere LOD, (3) tek bölgeyi dizip hız ölçmek (öneri: South Villas), (4) Safa onaylayınca bütün dünya, (5) Aşama 6 efektleri.
+- **Sade kalan modeller (Oturum 27 görüntülerinde):** Barn01, GrainShed01, DepotShed01 ve BeachKiosk01'in arkası yakından boş duvar gibi; istenirse ayrıntı eklenir.
 - **Açık konu:** Eski evler yeni binaların yanında sade duruyor. Kabul edildikleri için yalnızca istenen düzeltmeler yapıldı; örnek sokakta Safa ile bakılacak.
-
-**Ölçüm (Oturum 26):** Yeni planda villaların arası ~9 m, bahçeli kuş evlerinin ~6 m. Bitişik evlerin saçakları tabandan 0,9 m geniş, dizerken iç içe geçebilir. Planda sokak eşyası yeri yok; kuralları Aşama 8'de yazılacak.
 
 **Dünyadan sonra · Karakterleri konuşmak (Safa, Oturum 25 sonu).** Karar verilecek çok şey var; yapıma başlamadan önce [KARAKTERLER](KARAKTERLER.md) Safa ile baştan konuşulur: standart, keçi-kedi-yengeç, dolaşan canlılar (aşağıda "Alınacak kararlar"). Sonra aşağıdaki 3. maddenin sırası. Model model istekler `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md`'de.
 
@@ -120,8 +115,8 @@ InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, D
 
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
-- **Dünya planı · İLK KONUŞULACAK (Safa, Oturum 26 sonu):** Safa'nın plan hakkında konuşmak istediği başka konular var; plan dosyalarına dokunmadan önce ona sorulur. Benim sorularım:
-  - KARARLAR "Yerleşim" satırındaki doluluk oranları (Kuş Adası ~%60, İnsan Adası ~%70; hektar başına 5–8 yapı) yeni düzene göre ölçülüp değiştirilsin mi?
+- **Dünya planı (Oturum 27'de tamamlandı), kalan sorular:**
+  - KARARLAR "Yerleşim" satırındaki doluluk oranları (Kuş Adası ~%60, İnsan Adası ~%70; hektar başına 5–8 yapı) yeni plana uymuyor. Ölçüm: kara yüzeyinin Featherby'de %43'ü, Villamar'da %41'i bir yapıya 50 m'den yakın; yerleşik alanda hektar başına 10 ve 7,5 yapı (Old Featherby 17, Old Town 14, villalar 2–2,5). Öneri: satır bu sayılarla değişsin.
   - Yerleştirme yine tek bir örnek sokakla mı başlasın, yoksa örnek mahalleyle (South Villas) mi?
   - Sade duran eski evler yeni binaların yanında kalsın mı, zenginleştirilsin mi (örnek sokakta bakılacak)?
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. KARARLAR "Others klasörü" satırına, MODEL_STANDARDI ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.

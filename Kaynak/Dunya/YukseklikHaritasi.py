@@ -25,9 +25,7 @@ for ada in A["plan"]["adalar"]:
         pr["rihtimlar"] = [np.array(al["noktalar"], dtype=np.float64) for al in A["YER_ADA"][ada["ad"]]["alanlar"] if al["tur"] == "rihtim"]
         pr["duzlukler"] = A["duzlukleriBul"](ada, poly, pr, tohum)
     else:
-        pr = A["kucukProfil"](ada)
-        if ada["ad"] in A["YER_ADA"]:
-            pr["duzlukler"] = A["duzlukleriBul"](ada, poly, pr, tohum)
+        pr = A["kucukHazirla"](ada, poly, tohum)
     x0, z0 = math.floor(poly[:, 0].min() / ADIM) * ADIM - 60, math.floor(poly[:, 1].min() / ADIM) * ADIM - 60
     nx, nz = int((poly[:, 0].max() + 60 - x0) / ADIM) + 1, int((poly[:, 1].max() + 60 - z0) / ADIM) + 1
     X, Z = np.meshgrid(x0 + np.arange(nx) * ADIM, z0 + np.arange(nz) * ADIM)

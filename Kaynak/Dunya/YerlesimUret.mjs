@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseller } from "./parsel.mjs";
 import { dekorKur } from "./DekorUret.mjs";
+import { denizKur } from "./DenizUret.mjs";
 import { yukseklikOku } from "./Koyucu.mjs";
 import { katalog, kapiYeri, renkSurumleri, AGAC_MODEL, tacYaricap } from "./evBilgi.mjs";
 
@@ -411,6 +412,7 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
     sonuc.push({ arkaBahce, rihtimKenari, dekor, parselAlan, ad: adAd, kara, ada, ana, d, yollar, kopruler, donusler, alanlar, duvarlar, yapilar, evler, agaclar, noktalar, rotalar, balonlar, nehir, bolgeEv, notlar: (tasarim.bolgeNotlari[adAd] || {}), kesifNot: tasarim.bolgeNotlari.kesif[adAd] });
   }
   const deniz = tasarim.deniz.noktalar.map(n => ({ ...n, m: n.konum }));
+  const denizDekor = denizKur({ deniz, adaciklar: plan.adalar.filter(a => a.tur === "adacik"), kayaliklar: plan.kayaliklar, rnd: tohumluRastgele(metinTohum("deniz")) });
 
   // ---------- Unity için çıktı ----------
   const r1 = v => Math.round(v * 10) / 10;
@@ -426,6 +428,7 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
       agaclar: a.agaclar.map(t => ({ tur: t.tur, model: t.model, x: r1(t.m[0]), z: r1(t.m[1]) })),
       rihtimKenari: a.rihtimKenari.map(L => L.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)])),
       donusler: a.donusler.map(k => ({ x: r1(k.m[0]), z: r1(k.m[1]), r: +k.r.toFixed(1) })),
+      ...(a.duvarlar.length ? { duvarlar: a.duvarlar.map(d => ({ ad: d.ad, noktalar: d.pts.map(p => [r1(p[0]), r1(p[1])]), bosluklar: d.bosluklar })) } : {}),
       arkaBahceler: a.arkaBahce.map(l => l.pts.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)])),
       parseller: a.parselAlan.map(l => ({ yol: l.P.yol, noktalar: l.pts.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]) })),
       alanlar: a.alanlar.map(l => ({ ad: l.ad, tur: l.tur, noktalar: (l.pts || l.cizgiW).map(p => [r1(p[0]), r1(p[1])]), genislik: l.genislik ?? null })),
@@ -437,9 +440,10 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
   // her modelin yeri: ada -> bölge -> satırlar [model, x, z, yaw, ölçek, kural, ek]
   const yer = { aciklama: "Her modelin yeri (YerlesimUret.mjs + DekorUret.mjs üretir; elle düzenlenmez). Satır: [model, x, y, z, yaw, olcek, kural, ek]. Kurallar ve sütunlar docs/YERLESTIRME.md'de.", adalar: {} };
   for (const a of sonuc) yer.adalar[a.ad] = a.dekor.gruplar;
+  yer.adalar.Deniz = denizDekor.gruplar; for (const q of denizDekor.olmadi) console.log("  YER YOK " + q);
   for (const a of sonuc) { const say = Object.values(a.dekor.gruplar).reduce((t, l) => t + l.length, 0); console.log("YERLEŞTİRME " + a.ad + ": " + say + " model | elenen " + JSON.stringify(a.dekor.red)); for (const q of a.dekor.olmadi) console.log("  YER YOK " + q); }
   fs.writeFileSync(path.join(klasor, "Yerlestirme.json"), JSON.stringify(yer).replace(/\],\[/g, "],\n["));
-  return { adalar: sonuc, deniz, tasarim };
+  return { adalar: sonuc, deniz, tasarim, denizGruplar: denizDekor.gruplar };
 }
 
 // ---------- Çizim ----------
@@ -490,6 +494,8 @@ export function adaSembolu(a, bolgeKatmani, adaRengi) {
     s += `<polygon points="${P(l.pts)}" fill="${alanDolgu(l.tur)}" stroke="${l.tur === "meydan" ? "#c9b48a" : "none"}" stroke-width="1"/>`;
   }
   s += `</g>`;
+  // parsel bahçeleri ve sıra evlerin arka bahçeleri
+  if (a.parselAlan.length + a.arkaBahce.length) s += `<g fill="#d3e9a8" stroke="#9dbb6c" stroke-width="0.35">${[...a.parselAlan, ...a.arkaBahce].map(l => `<polygon points="${P(l.pts)}"/>`).join("")}</g>`;
   // rıhtım, göl, lagün (kıyı dışına taşabilir)
   for (const l of a.alanlar.filter(l => ["rihtim", "gol", "lagun"].includes(l.tur))) s += `<polygon points="${P(l.pts)}" fill="${renk[l.tur]}" stroke="${l.tur === "rihtim" ? "#9d927f" : "none"}" stroke-width="0.8"/>`;
   // kıyı çizgisi

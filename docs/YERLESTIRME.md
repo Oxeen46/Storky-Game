@@ -1,0 +1,73 @@
+# Storky · Yerleştirme
+
+Dış dünyadaki her modelin yeri, yönü ve ölçeği hesaplandı. Unity'de elle karar verilecek bir yer kalmadı; aşağıdaki dosyalar okunup dizilir. Görsel hâli: [DunyaPlani.html](DunyaPlani/DunyaPlani.html) (bölge çizimlerine tıklayınca büyür; her bölgenin altında model listesi vardır).
+
+## Dosyalar
+
+| Dosya (`Kaynak/Dunya/`) | Ne işe yarar |
+| --- | --- |
+| `Yerlesim.json` | Elle yazılan tasarım: yollar, alanlar, yapılar, görev noktaları. **Değişiklik burada yapılır.** |
+| `YerlesimUret.mjs`, `DekorUret.mjs`, `OzelYerler.mjs`, `DenizUret.mjs` | Evleri ve ağaçları; sokak, bahçe ve tarla eşyasını; tek tek yazılmış yerleri; adacıkları ve denizi yerleştiren kurallar |
+| `Yerlestirme.json` | **Unity'nin okuyacağı dosya:** evler, yapılar, köprüler, ağaçlar ve bütün eşya. Üretilir, elle düzenlenmez |
+| `Yerlesim_Uretilen.json` | Yollar, alanlar, parseller, görev ve teslimat noktaları, kapı yerleri |
+| `ModelKatalog.json` | Her modelin kaynak FBX'i, taban ölçüsü, yüksekliği, üçgeni ve çarpışması olup olmadığı. Hangi sürümün kullanılacağını da bu dosya söyler |
+
+Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P YukseklikHaritasi.py` → `node PlanCiz.mjs` → gerekiyorsa `AraziUret.py`.
+
+## Satırın okunuşu
+
+`adalar → ada → "Bölge/Tür" → [model, x, y, z, yaw, olcek, kural, ek]`
+
+- **x, z, y:** dünya metresi; doğu, kuzey, yükseklik. Unity'deki X, Z ve Y ile aynıdır.
+- **yaw:** Unity Y dönüşü (derece). Modelin önü Blender'da +Y, Unity'de +Z'dir.
+- **olcek:** her eksende aynı. `ek.en` varsa yalnızca X ayrıca onunla çarpılır (çit ve duvar parçası aralığa tam otursun diye).
+- **Bölge** adı `Ada` ise parça bir bölgeye girmiyordur (kıyı, deniz ya da keşif adası). Sahnedeki gruplar bu adlarla kurulur.
+
+## Kurallar: yükseklik ve eğim
+
+Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan satırlarda son yükseklik Unity'de arazi çarpışmasından bulunur.
+
+| Kural | Ne yapılır |
+| --- | --- |
+| `zemin` | Işınla yere oturur, dik durur |
+| `bina` | Işınla yere oturur, dik durur. Altında arazi düzlüğü vardır |
+| `egik` | Işınla oturur; yalnızca kendi X ekseni boyunca yamacı izler (çit, duvar, asma sırası). Kayma ile yapılır, dikler dik kalır |
+| `yatik` | Işınla oturur; iki yönde araziye yatar (kaya, kütük, deniz kabuğu) |
+| `sabit` | y olduğu gibi kullanılır (köprü, rıhtım, balon, değirmen kanadı) |
+| `duvar` | y olduğu gibi; pivot duvar yüzeyindedir (duvar feneri, adres tabelası) |
+| `ustunde` | Başka bir eşyanın üstündedir: ışınla bulunan yer + `ek.ust` metre |
+| `sazlik` | Bataklık tahta yolu; y olduğu gibi |
+| `su` | Göl ya da nehir yüzeyi; y olduğu gibi |
+| `deniz` | Deniz yüzeyi, y = 0 (tekne, iskele, şamandıra) |
+| `havada` | y olduğu gibi (kartpostallar) |
+
+`ek` alanları: `ad` (planın verdiği ad), `teslimat` (adres numarası), `yalniz` (yalnızca o görevde görünür; örnek M9 avcı tekneleri), `ust`, `en`.
+
+## Uyulan ölçüler
+
+- Binalar arasında en az 1 m boşluk var ya da bitişik sıra evlerdir; leyleğin sıkışacağı dar aralık bırakılmadı. Kalan tek yer: Old Featherby (-2707, 23), 0,88 m. Unity'de çarpışmayla kapatılır.
+- Yollar, kapı önleri, teslimat kapıları, görev noktaları, konma yerleri ve parkur rotaları boştur.
+- Beş adacığın ortasında 8 m yarıçaplı açık çim vardır.
+- Ana caddelerde (North Avenue, East, South, Harbor, Bell Tower Road) ev yoktur. Araba yoktur.
+- Çit ve duvarlar bahçe kapısında, yolda ve patikada açıktır. Taş basamaklar patikanın dik yerlerine, istinat duvarları yolun yamaç tarafına konur.
+
+## Unity'de sıra
+
+1. `ModelKatalog.json`'daki FBX'leri al, prefab yap. Üçgeni çok ve sayısı fazla olanlara (aşağıda) LOD kur.
+2. Arazi FBX'lerini koy: `Others/Storky-Others/YeniVarliklar/Arazi/` (iki ana ada, 4 keşif adası, 5 adacık, 40 kayalık, yollar, nehirler).
+3. Önce tek bölgeyi diz ve hızı ölç. Öneri: South Villas.
+4. Safa onaylayınca bölge bölge devam et.
+5. Hareketli parçaları bağla (aşağıda).
+
+**LOD şart olanlar** (dünyadaki toplam yük sırasıyla): Bugday01 ve Bugday02, DomatesSirasi01, çiçek öbekleri, KusCit01, AsmaSirasi01 ve 02, LahanaSirasi01, Kaktus01, Lavanta01, Kiraz01. Yalnız buğday, bütün eşya yükünün üçte biridir. Model model sayılar: [ModelSayim.md](DunyaPlani/ModelSayim.md).
+
+**Hareketli parçalar:** CanKulesi02 (can), AvciTekne01 (projektör), YelkenliKus01 (yelken), MeyveTezgahi01 (tente), PipBayragi01 ve Hamak01 (kumaş), Salincak01 (oturaklar), BoruVana01 (çark), KusBahceKapisi01 (kanatlar), DegirmenKanat01. Pivot ayrıntısı: `Others/Storky-Others/YeniVarliklar/2026-12-13_OKUBENI.md`.
+
+## Bilerek yerleştirilmeyenler
+
+- **Yol araziye çizildiği için yedek:** KaldirimDuz01, KaldirimKose01, KaldirimRampa01, RihtimKose01, YuruyusYoluKose01.
+- **Aynı işin ikinci modeli:** Basamak02, BatikTekne02, EskiCizme02, BuyukAgac02, Yelkenli01, Tente01.
+- **Efekt işi:** bulutlar (sahnede zaten var) ve Dalga01.
+- **İç mekân ve görev anında çıkanlar:** Gardirop01, Kitaplik01, Koltuk01, Yatak01, Soba01, MudurMasasi01, MudurKoltugu01, BesikMakinesi01, KumandaPaneli01, MasaLambasi01, MantarPano01, DosyaYigini01, Damga01, Mektup01, Caydanlik01, PipKupasi01, FizzberrySisesi01, Mandolin01 ve 02, Tuba01.
+
+Yer bulunamayan 4 küçük eşya (Plume Square'de bir kiraz ağacı, Hidden Pond'da bir kayık, Rookstone iskele yolunda bir yön direği ve bir halat) konmadı; oyunu etkilemez.

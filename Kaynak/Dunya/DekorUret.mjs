@@ -260,13 +260,13 @@ export function dekorKur(G) {
   // Sıra evlerin önü: dar sokakta yalnız duvar dibi (saksı, bank, kasa), duvarda fener; Market Street'te dükkân malı ve kafe masası
   function siraEvOnu(e, i) {
     const N = (a, b) => yerel(e.m, e.yaw, a, b), g = { grup: K.bolge(e.m) }, [kx, kz] = kapiYerel(e);
-    const s = kx > 0.5 ? -1 : kx < -0.5 ? 1 : i % 2 ? 1 : -1, u = e.w / 2 - 0.7, D = (m, a, o = {}) => K.koy("Sokak", m, N(a, kz + (o.b ?? 0.45)), e.yaw, { ...g, yol: e.set === "S" ? -1.5 : -0.35, pay: 0.05, ...o });
+    const s = kx > 0.5 ? -1 : kx < -0.5 ? 1 : i % 2 ? 1 : -1, u = e.w / 2 - 0.7, onu = Math.max(0, katalog[e.model].taban[3] - kz), D = (m, a, o = {}) => K.koy("Sokak", m, N(a, kz + onu + (o.b ?? 0.4)), e.yaw, { ...g, yol: e.set === "S" ? -1.5 : -0.6, pay: 0.04, ...o });
     if (e.set === "E") {
       if (rnd() < 0.62) { D(sec(["DomatesSaksisi01", "DomatesSaksisi02", "CicekKasasi01", "CicekKasasi01", "KaktusSaksisi01", "ZeytinKupu01"]), s * (u - 0.1)); if (rnd() < 0.5) D(sec(["DomatesSaksisi02", "CicekKasasi01", "KaktusSaksisi02"]), s * (u - 1.1)); }
       else if (rnd() < 0.5) D("TasBank01", s * (u - 0.5));
       if (i % 3 === 0) K.yaz("Sokak", "DuvarFeneri01", N(kx + (s > 0 ? 1.05 : -1.05), kz), e.yaw, { ...g, kural: "duvar", y: K.h.y(...e.m) + 2.5 });
     } else if (e.set === "S") {
-      [["MeyveKasasi01", "MeyveKasasi02", "KarpuzYigini01"], ["CicekKasasi01", "CicekKasasi01", "SulamaKabi01"], ["EkmekSepeti01", "PeynirYigini01", "SebzeSepeti01"], ["ZeytinKupu01", "ZeytinKupu02", "UnCuvali01"], ["BalikKasasi01", "BalikKasasi02", "BalikKovasi01"]][i % 5].forEach((m, j) => D(m, s * (u - 0.2 - j * 0.95), { b: 1.0 }));
+      [["MeyveKasasi01", "MeyveKasasi02", "KarpuzYigini01"], ["CicekKasasi01", "CicekKasasi01", "SulamaKabi01"], ["EkmekSepeti01", "PeynirYigini02", "SebzeSepeti01"], ["ZeytinKupu01", "ZeytinKupu02", "UnCuvali01"], ["BalikKasasi01", "BalikKasasi02", "BalikKovasi01"]][i % 5].forEach((m, j) => D(m, s * (u - 0.2 - j * 0.95), { b: 1.0 }));
       if (i % 4 === 1 && K.koy("Sokak", "KafeMasasi01", N(-s * 1.8, kz + 3.2), e.yaw, { ...g, yol: -2.6 })) K.koy("Sokak", "KafeMasasi01", N(-s * 4.4, kz + 3.2), e.yaw, { ...g, yol: -2.6 });
     } else {
       if (rnd() < 0.5) D(sec(["CicekKasasi01", "DomatesSaksisi02", "CicekKasasi01", "ZeytinKupu02"]), s * (u - 0.4), { olcek: 0.85 });
@@ -318,6 +318,26 @@ export function dekorKur(G) {
         if (K.koy("Sokak", kutuk ? "DevrikKutuk01" : bank, c, yawu([-n[0], -n[1]]), { pay: 0.4, yol: 0.3, olcek: kutuk ? 0.8 : 1 })) cicekler([c[0] + t[0] * 2.4, c[1] + t[1] * 2.4], 1, 3);
       }, 30, 12);
     }
+    // taş basamak: patikanın dikleştiği yerde, inişe bakar
+    for (const y of yollar.filter(y => /Steps|Hill Path|Ridge Trail|Cape Path|Headland Walk/.test(y.ad))) {
+      const o = olcer.get(y); let son = -9;
+      for (let s = 5; s < o.toplam - 5; s += 0.5) {
+        const { p, t } = o.at(s), q = u => K.h.y(p[0] + t[0] * u, p[1] + t[1] * u), fark = q(1.6) - q(-1.6); if (Math.abs(fark) < 0.62 || s - son < 10) continue;
+        const asagi = fark > 0 ? [-t[0], -t[1]] : t, on = [p[0] + asagi[0] * 1.2, p[1] + asagi[1] * 1.2];
+        K.yaz("Yapilar", "Basamak01", on, yawu(asagi), { olcek: 0.9, ek: { ad: y.ad } }); K.katiEkle(kutuKose(on, yawu(asagi), katalog.Basamak01.taban, 0.9), "Basamak01"); son = s;
+      }
+    }
+    // istinat duvarı: yolun yamaç tarafında toprağı tutar (4 m'lik parçalar, yüzü yola bakar)
+    for (const y of yollar.filter(y => y.sinif !== "patika" && y.cephe?.duzen !== "parsel" && !y.cephe)) {
+      const o = olcer.get(y);
+      for (const yan of [1, -1]) for (let s = 6; s < o.toplam - 8; s += 4) {
+        const A = o.at(s), B = o.at(s + 4), kenar = (q, u) => [q.p[0] - q.t[1] * yan * u, q.p[1] + q.t[0] * yan * u], u = y.gen / 2 + 1.9, a = kenar(A, u), b = kenar(B, u);
+        const fark = (K.h.y(...kenar(A, u + 4)) + K.h.y(...kenar(B, u + 4))) / 2 - (K.h.y(...A.p) + K.h.y(...B.p)) / 2; if (fark < 1.15 || fark > 4) continue;
+        const [p, q] = yan > 0 ? [b, a] : [a, b]; // +X boyunca uzar, ön yüz +Y yola baksın
+        if (G.yolaUzaklik(ara(a, b, 0.5)) < 1.2 || !K.bosMu([a, b, [b[0] + 0.05, b[1]]], false) || !citUygun(ara(a, b, 0.5), a, b)) continue;
+        dizi("Citler", fark > 2.4 ? "IstinatDuvari02" : "IstinatDuvari01", p, q, 4, { bas: true });
+      }
+    }
     // yön direği: bir yolun ötekine bağlandığı köşede
     const direk = [];
     for (const y of yollar) for (const [uc, ic] of [[y.pts[0], y.pts[Math.min(4, y.pts.length - 1)]], [y.pts[y.pts.length - 1], y.pts[Math.max(0, y.pts.length - 5)]]]) {
@@ -339,7 +359,7 @@ export function dekorKur(G) {
       if (/Vineyard/.test(ad)) return izgara(a, 4, 3.4, 2.5, (p, yaw, j, i) => { if ((i + 90) % 9 !== 4) K.koy("Tarla", j % 2 ? "AsmaSirasi01" : "AsmaSirasi02", yerel(p, yaw, -2, 0), yaw, { kural: "egik", pay: -0.2, egim: 26, yol: 0.6 }); });
       if (/Lavender/.test(ad)) return izgara(a, 4.2, 2.6, 2, (p, yaw, j, i) => { if ((i + 80) % 8 !== 3) K.koy("Tarla", "Lavanta01", p, yaw, { pay: -0.3, yol: 0.6 }); });
       // buğday: sıralar bitişik; her dokuz sırada bir ve ortada yürüme payı
-      izgara(a, 2.25, 3, 2, (p, yaw, j, i) => { if ((j + 90) % 9 !== 4 && i !== 0 && uzak(p, m) > 4) K.koy("Tarla", "Bugday01", p, yaw + (rnd() < 0.5 ? 180 : 0), { pay: -0.4, yol: 0.6, egim: 26 }); });
+      izgara(a, 2.25, 3, 2, (p, yaw, j, i) => { if ((j + 90) % 9 !== 4 && i !== 0 && uzak(p, m) > 4) K.koy("Tarla", (i * 7 + j * 3) % 5 === 0 ? "Bugday02" : "Bugday01", p, yaw + (rnd() < 0.5 ? 180 : 0), { pay: -0.4, yol: 0.6, egim: 26, kiyi: 15 }); });
       K.yakin("Tarla", "Korkuluk01", m, r(0, 360), { pay: 0, not: ad });
       for (let i = 0; i < a.pts.length; i += 2) { const q = ara(a.pts[i], m, 0.05); if (K.koy("Tarla", "SamanBalyasi01", q, rnd() * 360, { pay: -0.2 })) K.koy("Tarla", "SamanBalyasi02", [q[0] + 1.7, q[1] + 0.4], rnd() * 360, { pay: -0.2 }); }
       K.koy("Tarla", "ElArabasi01", ara(a.pts[1], m, 0.05), rnd() * 360, { pay: -0.1 });
@@ -354,7 +374,7 @@ export function dekorKur(G) {
         if (tip === 1 || tip === 4) { B("BahceKulubesi01", -2.2, 3.9, yaw + 180, { olcek: 0.6 }); B("ElArabasi01", 1.2, 3.8, yaw + r(-30, 30)); }
         else if (tip === 2) B("Korkuluk01", 0, 3.8);
         else if (tip === 5) { B("AriKovani01", -1.2, 3.8); B("AriKovani02", 0.4, 3.8); }
-        else { B("SulamaKabi02", 2.4, 3.7, rnd() * 360); B(sec(["KabakYigini01", "SebzeSepeti02", "KarpuzYigini02"]), -1.6, 3.8); }
+        else { B("SulamaKabi02", 2.4, 3.7, rnd() * 360); B(sec(["KabakYigini02", "SebzeSepeti02", "KarpuzYigini02", "KabakYigini01"]), -1.6, 3.8); }
       });
       a.pts.forEach((p, i) => { const q = a.pts[(i + 1) % a.pts.length], o = ara(p, q, 0.5); dizi("Citler", F ? "KusCit01" : "CitAhsap01", p, q, F ? 2 : 4, { bas: F, kosul: (c, x, y) => citUygun(c, x, y) && uzak(c, o) > 2.2 }); });
       return;
@@ -363,7 +383,7 @@ export function dekorKur(G) {
     if (a.tur === "cicek") return serp(a, 15, (p, i) => {
       cicekler(p, r(2, 3.6), 6 + Math.floor(rnd() * 5), { k: { yol: 0.7 } });
       if (i % 3 === 0) ot(sec(["CimenObek01", "CimenObek02"]), [p[0] + 4, p[1] + 2]);
-      if (i % 11 === 5) tas(sec(["KucukKaya01", "KucukKaya03", "TasObegi01"]), [p[0] - 4, p[1] + 3]);
+      if (i % 11 === 5) tas(sec(["KucukKaya04", "KucukKaya03", "TasObegi01"]), [p[0] - 4, p[1] + 3]);
     }, p => !baskaAlanda(a, p));
 
     if (a.tur === "cayir") return serp(a, a.alta ? 26 : 17, (p, i) => {

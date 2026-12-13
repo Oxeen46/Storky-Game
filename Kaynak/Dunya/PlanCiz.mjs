@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { KATEGORI, modelKatmani, modelListesi, modelSayimi, CIZILMEZ } from "./PlanModel.mjs";
 import { yerlesimKur, adaSembolu, etiketKatmani, desenler, noktaStil, renk as yRenk, kimlik } from "./YerlesimUret.mjs";
 
 const klasor = path.dirname(fileURLToPath(import.meta.url));
@@ -333,6 +334,7 @@ function yakinCiz(a, gorus, secenek = {}) {
   s += `<polygon points="${poly(a.kara.kiyi)}" fill="${renk.sig2}" stroke="${renk.sig2}" stroke-width="${a.ana ? 90 : 40}" stroke-linejoin="round" opacity="0.6"/>`;
   for (const b of a.ada.kumsal || []) { const p = arcNoktalari(a.ada, a.kara.kiyi, b.aci, b.genislik); if (p.length) s += `<polyline points="${poly(p)}" fill="none" stroke="${renk.kum}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>`; }
   s += kullan(a);
+  if (secenek.bolge) s += `<use href="#model${kimlik(a.ad)}"/>`;
   for (const u of a.ada.ucurum || []) { const p = arcNoktalari(a.ada, a.kara.kiyi, u.aci, u.genislik); if (p.length) s += `<polyline points="${poly(p)}" fill="none" stroke="${renk.ucurum}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`; }
   const adim = w > 900 ? 100 : 50;
   for (let x = Math.ceil(x0 / adim) * adim; x <= x1; x += adim) s += `<line x1="${x}" y1="${-z1}" x2="${x}" y2="${-z0}" stroke="#ffffff" stroke-opacity="0.18" stroke-width="${w / 900}"/>`;
@@ -397,14 +399,14 @@ function evOzeti(a) {
 function adaBolumu(a) {
   const k = oranla(pay(sinirKutusu(a.kara.kiyi), 50), 1.35);
   let s = `<div class="kart"><h2>${a.ad} · ${a.ada.tr} · yerleşim planı</h2>${yakinCiz(a, k)}
-  <p class="not">${evOzeti(a)} · toplam <b>${a.evler.length}</b> ev. Ağaç: ${a.agaclar.length}. Izgara 100 m. Kesikli ince çizgiler bölge sınırı.</p>${bolgeTablosu(a)}</div>`;
+  <p class="not">${evOzeti(a)} · toplam <b>${a.evler.length}</b> ev. Ağaç: ${a.agaclar.length}. Izgara 100 m. Kesikli ince çizgiler bölge sınırı.</p>${bolgeTablosu(a)}${modelListesi(a.dekor.gruplar, g => g === "Ada").replace("Yerleştirilen modeller", "Bölgelere girmeyen eşya (deniz, kıyı, rıhtım)")}</div>`;
   s += `<h3 class="ara">${a.ad} · bölgeler yakından</h3><div class="iki">`;
   a.ana.harita.bolgeler.forEach((b, i) => {
     const kutu = bolgeKutusu(a.ana, i);
     const noktalar = a.noktalar.filter(n => a.ana.harita.bolgeAt(n.m) === i && n.tur !== "teslimat");
     const teslimat = a.noktalar.filter(n => a.ana.harita.bolgeAt(n.m) === i && n.tur === "teslimat").length;
     s += `<div class="kart"><h2>${b.ad} <span>· ${b.tr} · ${b.alanHa.toFixed(1)} ha · ${a.bolgeEv[b.ad] || 0} ev</span></h2>${yakinCiz(a, kutu, { bolge: true, bolgeNo: i })}
-    <p class="not">${a.notlar[b.ad] || ""}${noktalar.length ? `<br><b>Oyun noktaları:</b> ${noktalar.map(n => n.ad + (n.oneri ? " (öneri)" : "")).join(" · ")}` : ""}${teslimat ? `<br><b>Teslimat evleri:</b> ${teslimat}` : ""}</p></div>`;
+    <p class="not">${a.notlar[b.ad] || ""}${noktalar.length ? `<br><b>Oyun noktaları:</b> ${noktalar.map(n => n.ad + (n.oneri ? " (öneri)" : "")).join(" · ")}` : ""}${teslimat ? `<br><b>Teslimat evleri:</b> ${teslimat}` : ""}</p>${modelListesi(a.dekor.gruplar, g => g === b.ad)}</div>`;
   });
   return s + `</div>`;
 }
@@ -413,7 +415,13 @@ function kesifKarti(a) {
   const k = oranla(pay(sinirKutusu(a.kara.kiyi), 40), 1.35);
   const nok = a.noktalar.filter(n => n.tur !== "termik");
   return `<div class="kart"><h2>${a.ad} <span>· ${a.ada.tr} · ~${a.ada.yukseklik} m</span></h2>${yakinCiz(a, k, { bolge: true })}
-  <p class="not">${a.kesifNot}<br><b>Oyun noktaları:</b> ${nok.map(n => n.ad).join(" · ")}</p></div>`;
+  <p class="not">${a.kesifNot}<br><b>Oyun noktaları:</b> ${nok.map(n => n.ad).join(" · ")}</p>${modelListesi(a.dekor.gruplar, () => true)}</div>`;
+}
+
+// Konma adacığı: kıyı, işaret ve bitkiler
+function adacikKarti(k) {
+  const g = oranla(pay(sinirKutusu(k.kiyi), 12), 1.35), [x0, z0, x1, z1] = g, w = x1 - x0;
+  return `<div class="kart"><h2>${k.ad} <span>· ${k.ada.tr} · ~${k.ada.yukseklik} m</span></h2><svg viewBox="${x0} ${-z1} ${w} ${z1 - z0}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif"><rect x="${x0}" y="${-z1}" width="${w}" height="${z1 - z0}" fill="#4aa7bd"/><polygon points="${poly(k.kiyi)}" fill="#a8cc78" stroke="${renk.ucurum}" stroke-width="2"/><use href="#modelDeniz"/><circle cx="${k.ada.merkez[0]}" cy="${-k.ada.merkez[1]}" r="8" fill="none" stroke="#fff" stroke-dasharray="2 1.5" stroke-width="0.5"/><rect x="${x0 + w * 0.03}" y="${-z0 - 4}" width="20" height="1" fill="#fff"/><text x="${x0 + w * 0.03}" y="${-z0 - 5}" font-size="4" fill="#fff" font-weight="700">20 m</text></svg>${modelListesi(Y.denizGruplar, b => b === k.ad)}</div>`;
 }
 
 function lejant() {
@@ -423,7 +431,8 @@ function lejant() {
   <div>${kutu("#c96f4a", "Kuş evi (Featherby)")}${kutu("#c8553d", "Villa (Villamar)")}${kutu("#d8a24a", "Sıra ev (Old Town)")}${kutu("#c24f3d", "Dükkânlı ev")}${kutu("#5d8fb3", "Balıkçı evi")}<span class="l">Evlerin koyu kenarı ön cephe: kapı yola bakar.</span></div>
   <div>${kutu(r.simge, "Simge yapı")}${kutu(r.kule, "Kule")}${kutu(r.ozelEv, "Karakter evi")}${kutu(r.yapi, "Diğer yapı")}${kutu(r.iskele, "İskele")}${kutu("#ffffff", "Tekne", "border-color:#2d3b45")}${kutu(r.kopru, "Köprü")}${kutu(r.duvar, "Sur")}<span class="l">Kesikli kenar: öneri (belgede yeri tanımsız).</span></div>
   <div>${kutu(r.yol, "Cadde / sokak", "border-color:#b49a6a")}${kutu(r.aralik, "Dar sokak")}${kutu(r.patika, "Patika")}${kutu(r.meydan, "Meydan")}${kutu(r.avlu, "Avlu")}${kutu(r.rihtim, "Rıhtım")}${kutu(r.park, "Park")}${kutu(r.orman, "Orman")}${kutu(r.koru, "Koru (evler ağaç arasında)")}${kutu(r.cayir, "Çayır")}${kutu(r.cicek, "Çiçek tarlası")}${kutu(r.sazlik, "Sazlık")}${kutu(r.gol, "Göl / lagün")}${kutu(r.kumsal, "Kumsal")}${kutu(r.zeytinlik, "Zeytinlik")}${kutu(r.tarla, "Tarla")}${kutu(r.bahce, "Hobi bahçesi")}${kutu(r.meyve, "Meyve bahçesi")}${kutu(r.kanyon, "Kanyon")}</div>
-  <div>${kutu(r.termik, "Termik (gerçek çap)", "border-radius:50%;opacity:.6")}${Object.entries(noktaStil).map(([k, [c, h]]) => `<span class="l"><b class="n" style="background:${c}">${h}</b>${noktaAd[k]}</span>`).join("")}${kutu(r.rota, "Parkur ve halkalar")}</div></div>`;
+  <div>${kutu(r.termik, "Termik (gerçek çap)", "border-radius:50%;opacity:.6")}${Object.entries(noktaStil).map(([k, [c, h]]) => `<span class="l"><b class="n" style="background:${c}">${h}</b>${noktaAd[k]}</span>`).join("")}${kutu(r.rota, "Parkur ve halkalar")}</div>
+  <div><b>Eşya (yalnız bölge, keşif adası ve adacık çizimlerinde; gerçek boy ve yön):</b> ${Object.entries(KATEGORI).filter(([k]) => k !== "Doga" && !CIZILMEZ.includes(k)).map(([, [ad, c]]) => kutu(c, ad)).join("")}</div></div>`;
 }
 
 const fbA = Y.adalar.find(a => a.ad === "Featherby Isle"), vmA = Y.adalar.find(a => a.ad === "Villamar");
@@ -432,7 +441,7 @@ const kesifSatir = kesifBag.map(r => `<li>${r.a} ← ${r.b}: <b>${Math.round(r.d
 const uzak = komsu.filter(k => k.d > 650);
 const termikSay = 2 + Y.adalar.filter(a => !a.ana && a.noktalar.some(n => n.tur === "termik")).length + plan.kayaliklar.filter(k => k.tur === "buyuk").length;
 
-const gizliTanimlar = `<svg width="0" height="0" style="position:absolute"><defs>${desenler()}${Y.adalar.map(a => adaSembolu(a, a.ana ? bolgeKatmani(a.ana) : "", adaZemin(a))).join("")}</defs></svg>`;
+const gizliTanimlar = `<svg width="0" height="0" style="position:absolute"><defs>${desenler()}${Y.adalar.map(a => adaSembolu(a, a.ana ? bolgeKatmani(a.ana) : "", adaZemin(a)) + modelKatmani(a.dekor.gruplar, kimlik(a.ad))).join("")}${modelKatmani(Y.denizGruplar, "Deniz")}</defs></svg>`;
 
 const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Storky · Dünya planı</title>
 <style>
@@ -452,9 +461,12 @@ const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>
   .lejant div{margin:4px 0;font-size:13px;line-height:2}
   .l{display:inline-block;margin-right:16px;white-space:nowrap} .l i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid #0003}
   .l b.n{display:inline-block;width:18px;height:18px;border-radius:50%;color:#fff;text-align:center;line-height:18px;font-size:11px;margin-right:6px}
+  .kart>svg{cursor:zoom-in} details{font-size:13px;line-height:1.6;margin:6px 2px} summary{cursor:pointer;font-weight:600}
+  #buyuk{position:fixed;inset:0;background:#1f2a30;display:none;z-index:9} #buyuk svg{width:100%;height:100%;border-radius:0;cursor:grab;touch-action:none}
+  #buyuk p{position:absolute;left:16px;bottom:8px;margin:0;color:#fff;background:#0008;padding:4px 10px;border-radius:8px;font-size:13px}
   @media (max-width:1100px){.iki{grid-template-columns:1fr}}
 </style></head><body>${gizliTanimlar}
-<header><h1>Storky · Dünya ve yerleşim planı (taslak 3)</h1><div class="alt">Ölçekli · kuzey yukarıda · bütün sayılar metre · Oturum 22: 40 kayalık, üç termik sınıfı, ada ve bölge yerleşim planları</div></header>
+<header><h1>Storky · Dünya ve yerleşim planı</h1><div class="alt">Ölçekli · kuzey yukarıda · bütün sayılar metre · Oturum 27: bütün modellerin yeri ve yönü · bir çizime tıklayınca büyür, tekerlekle yakınlaşır, sürükleyince kayar</div></header>
 <main>
 <div class="kart"><h2>Bütün dünya · 10 × 6 km · ${termikSay} termik</h2>${genelCiz()}</div>
 ${lejant()}
@@ -462,6 +474,8 @@ ${adaBolumu(fbA)}
 ${adaBolumu(vmA)}
 <h3 class="ara">Keşif adaları</h3>
 <div class="iki">${Y.adalar.filter(a => !a.ana).map(kesifKarti).join("")}</div>
+<h3 class="ara">Konma adacıkları</h3>
+<div class="iki">${karalar.filter(k => k.tur === "adacik").map(adacikKarti).join("")}</div>
 <div class="iki">
 <div class="kart not"><h2>Kontrol: konma aralığı (en fazla ~650 m)</h2>
 <b>Ana rota (kıyıdan kıyıya):</b><ul>${rotaSatir}</ul>
@@ -469,22 +483,33 @@ ${adaBolumu(vmA)}
 ${uzak.length ? `<b>650 m'den uzak kalan parça:</b><ul>${uzak.map(u => `<li>${u.ad} (en yakını ${u.komsu}, ${Math.round(u.d)} m)</li>`).join("")}</ul>` : "<b>Her kara parçasının 650 m içinde bir komşusu var. ✓</b>"}
 </div>
 <div class="kart not"><h2>Hedeflerle karşılaştırma ve notlar</h2><ul>
-<li><b>Featherby:</b> ${fbA.evler.length} kuş evi (hedef ~480); ev ~8,8 × 6,9 m, 9 tip.</li>
-<li><b>Villamar:</b> ${vmA.evler.length} bina (hedef ~420): ${evOzeti(vmA)}.</li>
+<li><b>Featherby:</b> ${fbA.evler.length} kuş evi (hedef ~490).</li>
+<li><b>Villamar:</b> ${vmA.evler.length} bina (hedef ~375): ${evOzeti(vmA)}.</li>
 <li><b>M8 parkuru</b> ayrı sahnede olacağı için adada çizilmedi.</li>
 <li><b>Termikler:</b> ana ada 120 m / ⌀60, keşif adası 90 m / ⌀45, büyük kayalık 60 m / ⌀30.</li>
 <li><b>Deniz:</b> Stone 3'te yengeç; M9 avcı tekneleri adacıklar arasında.</li>
-<li><b>Arazi için:</b> Twisty Canyon'un kanyonu, Sunny Lagoon'un lagünü ve Rookstone'un surları arazide henüz yok; arazi üretilirken eklenecek.</li>
-<li>Evlerin konumu, yönü ve tipi <code>Kaynak/Dunya/Yerlesim_Uretilen.json</code> dosyasında; Unity'de bu dosyadan yerleştirilecek.</li>
+<li><b>Her modelin yeri, yönü ve ölçeği:</b> <code>Kaynak/Dunya/Yerlestirme.json</code>. Okuma kuralları: <code>docs/YERLESTIRME.md</code>.</li>
 </ul></div>
 </div>
-</main></body></html>`;
+</main><div id="buyuk"><p>Tekerlek: yakınlaş · sürükle: kaydır · Esc: kapat</p></div>
+<script>
+const B = document.getElementById("buyuk"); let c = null, v = null, bas = null;
+const kur = () => c.setAttribute("viewBox", v.join(" ")), olc = () => Math.max(v[2] / c.clientWidth, v[3] / c.clientHeight);
+document.querySelectorAll(".kart>svg").forEach(s => s.addEventListener("click", () => { c = s.cloneNode(true); v = s.getAttribute("viewBox").split(" ").map(Number); B.prepend(c); B.style.display = "block"; document.body.style.overflow = "hidden"; }));
+const kapat = () => { if (c) c.remove(); c = null; B.style.display = "none"; document.body.style.overflow = ""; };
+addEventListener("keydown", e => { if (e.key === "Escape") kapat(); });
+B.addEventListener("wheel", e => { e.preventDefault(); const k = e.deltaY > 0 ? 1.25 : 0.8, o = olc(), x = v[0] + v[2] / 2 + (e.clientX - c.clientWidth / 2) * o, y = v[1] + v[3] / 2 + (e.clientY - c.clientHeight / 2) * o; v = [x - (x - v[0]) * k, y - (y - v[1]) * k, v[2] * k, v[3] * k]; kur(); }, { passive: false });
+B.addEventListener("pointerdown", e => { bas = [e.clientX, e.clientY, v[0], v[1]]; });
+addEventListener("pointermove", e => { if (!bas || !c) return; const o = olc(); v[0] = bas[2] - (e.clientX - bas[0]) * o; v[1] = bas[3] - (e.clientY - bas[1]) * o; kur(); });
+addEventListener("pointerup", () => { bas = null; });
+</script></body></html>`;
 
 fs.writeFileSync(path.join(sayfaKlasoru, "DunyaPlani.html"), html);
 // repodaki kopya (docs/DunyaPlani)
 const repoKlasoru = path.resolve(klasor, "../../docs/DunyaPlani");
 fs.mkdirSync(repoKlasoru, { recursive: true });
 fs.writeFileSync(path.join(repoKlasoru, "DunyaPlani.html"), html);
+fs.writeFileSync(path.join(repoKlasoru, "ModelSayim.md"), modelSayimi([...Y.adalar.map(a => [a.ad, a.dekor.gruplar]), ["Deniz", Y.denizGruplar]]));
 console.log("Rota:", rota.map(r => `${Math.round(r.d)}`).join(" "), "| 650 üstü:", uzak.map(u => u.ad).join(",") || "yok");
 for (const a of Y.adalar) {
   console.log(`${a.ad}: ev ${a.evler.length}, yapı ${a.yapilar.length}, ağaç ${a.agaclar.length}, köprü ${a.kopruler.length}`);

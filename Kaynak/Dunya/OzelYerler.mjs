@@ -36,7 +36,7 @@ export function ozelYerler(T) {
     koyL("Sokak", "Fountain Square", [
       ["SokakSaati01", -60, -4, 90], ["SokakLambasi01", -62, -22, 45], ["SokakLambasi01", -12, -26, 0], ["SokakLambasi01", 16, -30, 0], ["SokakLambasi01", 24, 22, 270], ["SokakLambasi01", -10, 38, 180], ["SokakLambasi01", -50, 14, 0], ["SokakLambasi01", -78, 40, 135], ["SokakLambasi01", -48, -14, 0],
       ["BayrakDirek01", 25, 42, 180], ["BayrakDirek01", 47, 42, 180], ["CicekKasasi01", 29, 47, 180], ["CicekKasasi01", 31, 47, 180], ["CicekKasasi01", 41, 47, 180], ["CicekKasasi01", 43, 47, 180],
-      ["CopKutusu01", -56, 4, 0], ["CopKutusu01", -4, 18, 0], ["CopKutusu01", 6, -24, 0], ["PostaKutusu01", 18, 40, 180], ["DondurmaArabasi01", -2, 26, 220], ["Bank01", 10, 14, 250], ["Bank01", 8, -12, 290], ["Bank01", -16, 30, 190], ["Bank01", -60, -16, 20]
+      ["CopKutusu01", -56, 4, 0], ["CopKutusu01", -4, 18, 0], ["CopKutusu01", 6, -24, 0], ["PostaKutusu01", 18, 40, 180], ["DondurmaArabasi01", -2, 26, 220], ["Bank01", 36.5, 8.5, 270], ["Bank01", 36.5, 17.5, 270], ["Bank01", 45.5, 21.5, 270], ["Bank01", 10, 14, 250], ["Bank01", 8, -12, 290], ["KafeMasasi01", 44, 34, 0], ["SokakLambasi01", 52, 14, 270], ["Bank01", -16, 30, 190], ["Bank01", -60, -16, 20]
     ]);
     // pazar: iki sıra tezgâh karşılıklı, arası 6 m
     const TEZ = ["MeyveTezgahi01", "CicekTezgahi01", "MeyveTezgahi01", "BalikTezgahi01", "MeyveTezgahi01"];
@@ -44,7 +44,7 @@ export function ozelYerler(T) {
     koyL("Sokak", "pazar", [["PazarCardagi01", -48, 38, 0], ["MeyveArabasi01", -52, 29, 80], ["MeyveKasasi01", -71.5, 36.5, 0], ["MeyveKasasi02", -66.5, 36.4, 10], ["KarpuzYigini01", -61.5, 36.4, 0], ["KabakYigini01", -56.4, 36.2, 0], ["SebzeSepeti01", -71.5, 22.6, 0], ["EkmekSepeti01", -66.4, 22.6, 0], ["PeynirYigini01", -61.4, 22.6, 0], ["UnCuvali02", -56.4, 22.6, 0], ["ElArabasi01", -80, 29, 90]]);
     // kafeler: güney ve kuzey dükkânlarının önü
     for (const [x, z, yw] of [[-26, -29, 0], [-21, -31, 0], [-15, -32, 0], [-3, -33, 0], [2, -34, 0], [-27, 40, 0], [-21, 41, 0], [-8, 42, 0]]) K.yakin("Sokak", "KafeMasasi01", W([x, z]), yw, { not: "kafe" });
-    for (const [x, z] of [[-76, -24], [-48, -30], [-32, 42], [14, 36], [-84, 14], [14, -22]]) K.yakin("Agaclar", "Portakal01", W([x, z]), rnd() * 360, { not: "meydan ağacı", olcek: 0.95 });
+    for (const [x, z] of [[-76, -24], [-48, -30], [-32, 42], [14, 36], [-84, 14], [14, -22], [32, 4], [32, 13], [32, 22], [41, 8], [41, 17], [41, 26], [50, 24], [50, 33]]) K.yakin("Agaclar", "Portakal01", W([x, z]), rnd() * 360, { not: "meydan ağacı", olcek: 0.95 });
     koyL("Gorev", "Lucia'nın tablosu", [["LuciaTablosu01", -50, -23, 0, { bosaGirer: true, ek: { ad: "Lucia'nın tablosu (görevden sonra görünür)" } }]]);
 
     // --- Market Street: beş süs ipi
@@ -191,7 +191,7 @@ export function ozelYerler(T) {
     }
     koyL("Harabe", "avlu", [["YikikDuvar01", -46, -34, 20], ["YikikDuvar01", 52, 54, 110], ["YikikDuvar01", -56, 48, 60], ["YikikKose01", -70, 26, 0], ["YikikKose01", 64, -24, 200], ["YikikKose01", 4, 72, 120], ["KirikSutun01", -24, -18, 0], ["KirikSutun01", -18, -24, 80], ["KirikSutun01", 36, 2, 30], ["KirikSutun01", -8, 48, 0], ["KirikSutun01", 46, 34, 140], ["KirikSutun01", -40, 62, 0], ["TasObegi01", 34, 46, 0], ["TasObegi01", 6, 4, 90], ["TasObegi01", -60, -12, 40], ["TasObegi01", 70, 6, 0], ["EskiTop01", -62, -44, 225], ["EskiTop01", 74, -56, 140], ["EskiTop01", 84, 26, 70], ["EskiTop01", -6, 92, 0], ["EskiTop01", -80, 40, 290], ["TasKuyu01", -26, 30, 0], ["EskiSandik01", 14, 12, 190], ["Fici01", -52, -44, 0], ["Fici01", -51, -44.6, 0], ["Fici01", 72, -50, 0]], { ara: 8 });
     koyL("Gorev", "The Fort Ghost", [["KuruAgac01", -76, -18, 0], ["KuruAgac02", 69, -42, 90], ["KuruAgac01", -14, 88, 200]], { ara: 8 });
-    koyL("Sokak", "iskele yolu", [["YonDirek01", 8, -148, 180], ["Bank01", 16, -134, 100], ["BalikKasasi01", 5, -152, 0], ["HalatRulosu02", -4, -152, 0], ["BayrakDirek01", 24, -108, 180]], { ara: 8, kiyi: 1 });
+    koyL("Sokak", "iskele yolu", [["YonDirek01", -8, -149, 180], ["BalikKasasi01", 3, -150, 0], ["HalatRulosu02", -3, -151, 0], ["Bank01", -58, -108, 220], ["BayrakDirek01", -36, -86, 180]], { ara: 8, kiyi: 1 });
     const ot = { pts: [], kutu: [...W([-185, -165]), ...W([185, 165])], icinde: p => G.karadaMi(p, 5) };
     serp(ot, 15, (p, i) => { const k = { yol: 0.6, egim: 30, enAzY: 1 }; if (i % 6 === 0) K.koy("Kaya", sec(["KucukKaya01", "KucukKaya03", "TasObegi01", "KucukKaya05"]), p, rnd() * 360, { ...k, kural: "yatik" }); else if (i % 6 === 3) K.koy("Bitki", sec(["Cali01", "Cali02"]), p, rnd() * 360, k); else for (let j = 0; j < 3; j++) K.koy("Bitki", i % 6 === 5 ? "CicekObekBeyaz01" : sec(["CimenObek01", "CimenObek02"]), [p[0] + r(-2, 2), p[1] + r(-2, 2)], rnd() * 360, { ...k, hayalet: true }); });
     for (const [x, z] of [[-130, 20], [-122, 34], [40, 136], [128, -30], [56, -116], [-60, -110]]) K.yakin("Agaclar", sec(["FistikCami02", "Selvi03", "FistikCami01"]), W([x, z]), rnd() * 360, { not: "sur dışı ağaç", ara: 10, egim: 28 });
@@ -221,6 +221,8 @@ export function ozelYerler(T) {
     koyL("Kiyi", "ıssız kumsal", [["EskiSandik01", -206, -70, 60], ["DevrikKutuk01", -200, -58, 20], ["Kayik01", 196, 56, 120], ["KumKalesi02", 168, 52, 0], ["DevrikKutuk01", 130, -118, 80], ["TasYigini01", 150, 100, 0], ["TasYigini01", -144, 126, 0], ["TasYigini01", 114, -132, 0], ["Semsiye01", 190, 8, 0], ["Sandalye01", 192, 8, 90]], { ...k, ara: 10 });
     const al = { kutu: [...W([-260, -200]), ...W([260, 200])], icinde: p => G.karadaMi(p, 4) };
     serp(al, 17, (p, i) => { const t = i % 8, o = { ...k, yol: 0.8 }; if (t === 0) K.koy("Kiyi", "DenizKabugu02", p, rnd() * 360, { ...o, hayalet: true }); else if (t === 1) K.koy("Kaya", "KiyiTasi01", p, rnd() * 360, { ...o, kural: "yatik" }); else if (t === 2) { K.koy("Bitki", "CimenObek02", p, rnd() * 360, { ...o, hayalet: true }); K.koy("Bitki", "CimenObek01", [p[0] + 1.4, p[1] + 0.6], rnd() * 360, { ...o, hayalet: true }); } else if (t === 4) K.koy("Kaya", "KiyiTasi03", p, rnd() * 360, { ...o, kural: "yatik" }); else if (t === 5) K.koy("Bitki", "Agav01", p, rnd() * 360, o); else if (t === 7) K.koy("Bitki", "Cali02", p, rnd() * 360, o); });
+    // palmiye koruları: kumla çimin birleştiği yerde öbek öbek
+    serp(al, 8.5, (p, i) => { K.koy("Agaclar", ["Palmiye01", "Palmiye02", "Palmiye04", "Palmiye03"][i % 4], p, rnd() * 360, { enAzY: 1.5, yol: 1.4, egim: 20, olcek: r(0.8, 1.15), pay: 0.4 }); if (i % 3 === 0) K.koy("Bitki", "Cali02", [p[0] + 2.4, p[1] - 1.6], rnd() * 360, { enAzY: 1.2, yol: 1, olcek: 0.8 }); }, p => Math.sin(p[0] / 23 + 1.3) + Math.cos(p[1] / 19 + p[0] / 41) > 0.95);
     // 30 balon: altısı termikte yüksekte, ötekiler suyun ve kumun üstünde
     const B = ["BalonKirmizi01", "BalonSari01", "BalonMavi01"], m = [178, 40]; let i = 0;
     const balon = (x, z, ust) => { const p = W([x, z]); K.yaz("Gorev", B[i % 3], p, 0, { kural: "sabit", y: Math.max(0, K.h.y(...p)) + ust, ek: { ad: `Balon ${++i}` } }); };
