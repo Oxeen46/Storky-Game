@@ -8,7 +8,11 @@
 
 ## Sıradaki
 
-**İLK İŞ · Karakterleri konuşmak (Safa, Oturum 25 sonu).** Karar verilecek çok şey var; yapıma başlamadan önce [KARAKTERLER](KARAKTERLER.md) Safa ile baştan konuşulur: standart, keçi-kedi-yengeç, dolaşan canlılar (aşağıda "Alınacak kararlar"). Sonra aşağıdaki 3. maddenin sırası. Model model istekler `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md`'de.
+**İLK İŞ · Dış dünyayı bitirmek (Safa, Oturum 26).** Karakterlerden önce dünya tamamlanır; iç mekânlar ve 6 uzak ada görünümü sonra. Kapsam onaylı, üretim Safa "başla" deyince başlar. Her modelin yöntemi (Blender, Meshy, Unity), hareketi ve 8 aşamalı sıra: `Others/Storky-Others/DunyaTamamlama/2026-12-13_DisDunya_Yapilacaklar.md`. Bu listedeki modellerde MODEL_STANDARDI'nın üçgen sınırı ve üretim yolu bağlayıcı değil, her model ayrı düşünülür (Safa); ölçek, pivot, palet ve çarpışma kuralları kalır.
+
+**Ölçüm (Oturum 26):** 902 evin ve ~5.200 ağacın modelleri yeterli. Plana göre küçük: köprüler 14–16 m (plan 28), LimanKemeri01 6,4 m (plan 16), KemerKaya01 19 m ve gri (plan 54, ada kızıl), DaisyTeknesi01 5,6 m (plan 18). Bitişik evlerin saçakları tabandan 0,9 m geniş, dizerken iç içe geçebilir. Planda eşya yeri yok; kuralları yazılacak.
+
+**Dünyadan sonra · Karakterleri konuşmak (Safa, Oturum 25 sonu).** Karar verilecek çok şey var; yapıma başlamadan önce [KARAKTERLER](KARAKTERLER.md) Safa ile baştan konuşulur: standart, keçi-kedi-yengeç, dolaşan canlılar (aşağıda "Alınacak kararlar"). Sonra aşağıdaki 3. maddenin sırası. Model model istekler `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md`'de.
 
 1. ✓ Unity'den silindi (Safa, Oturum 25): `Inceleme` klasörü ve grubu; beğenilmeyen BelediyeBinasi01, CanKulesi01, KusAniti01, KusPostaKutusu01; eski boyalı BalikKovasi01, BatikTekne01, KusBanyosu01, KemerKaya01 (modeller ve prefab'lar). Bu son dördü `Modeller/Begendim`de (ölçüldü: BalikKovasi01 ve KemerKaya01'in boyası silinenle aynı, diğer ikisininki yeni); Unity'ye alınmaları Safa'ya sorulacak. Boş kalan yerler (konum; Y dönüşü): Town Hall (2696, 19.36, 62; 270), Bell Tower (2995, 59.78, 262; 0), Arch Rock (-3150, 47.38, -1290; 280).
 2. ✓ Modeller tek klasörde toplandı (Safa, Oturum 25): `Others/Storky-Others/Modeller/` içinde `Begendim` (96 model + `Arazi`), `Begenmedim` (gördüğü sürümle), `KararAlinmadi/2026-12-09` ve `/2026-12-11`. Her model FBX + önizleme; model başına klasör yok. Dosyalar kopyadır, kaynaklar `Varliklar`, `Boyali`, `Varliklar2_Boyali` içinde kalır.
