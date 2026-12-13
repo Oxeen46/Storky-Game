@@ -10,9 +10,10 @@
 
 **İLK İŞ · Dış dünyayı bitirmek (Safa, Oturum 26).** Karakterlerden önce dünya tamamlanır; iç mekânlar ve 6 uzak ada görünümü sonra. Sekiz aşamalı liste: `Others/Storky-Others/DunyaTamamlama/2026-12-13_DisDunya_Yapilacaklar.md`. Bu listedeki modellerde MODEL_STANDARDI'nın üçgen sınırı ve üretim yolu bağlayıcı değil; ölçek, yön, pivot, palet ve çarpışma kuralları geçerli.
 
-- **Aşama 1–5 ve 7 üretildi (Oturum 26), Safa'nın onayını bekliyor; Unity'de hiçbiri yok.** Yeri `Others/Storky-Others/YeniVarliklar/`; hareketli parçalar, pivotlar ve yerleştirme notları `2026-12-13_OKUBENI.md` içinde. Seçim sayfası: `http://localhost:8765/?klasor=YeniVarliklar/_Secim`.
+- **Aşama 1–5 ve 7 üretildi; Safa modellerin hepsini kabul etti (Oturum 26). Unity'de hiçbiri yok.** Yeri `Others/Storky-Others/YeniVarliklar/`; hareketli parçalar, pivotlar ve yerleştirme notları `2026-12-13_OKUBENI.md` içinde. Seçim sayfası: `http://localhost:8765/?klasor=YeniVarliklar/_Secim`.
 - **Arazi:** Villamar ve Featherby renk sınırları üçgen dişi bırakmadan kesiliyor; ev ve yapı altlarına düzlük, köprü başlarına ortak kot eklendi. Arazi üçgeni ~%60–70 arttı; hız Unity'de ölçülecek.
 - **Plan:** 6 kazıklı ev, yıkık değirmen, park eşyası, 5 adacık işareti, 21 havuz, 25 kulübe eklendi. Feather Street nehri dik geçiyor; denize taşan ya da sarkan bağ, Percy'nin evi, cankurtaran kulesi ve liman kemeri kaydırıldı; tekneler gerçek boyuyla iskelelerde. Evler: Featherby 480, Villamar 411.
+- **Yerleşim yeniden konuşuluyor (Safa, Oturum 26; karar değil):** Safa Villamar'da fotoğraftaki gibi Amerikan banliyösü düzeni düşünmüştü; şimdiki plan bunu tam vermiyor. Ölçüm: villalar arası boşluk ~46 m, Old Town evleri arası ~1 m, Featherby'nin dış mahallelerinde ~25 m. Yerleştirme bu karar çıkmadan başlamaz.
 - **Kalan:** Unity açılınca Aşama 6 (efektler) ve Aşama 8 (yerleştirme; önce örnek sokak).
 - **Açık konu:** Eski evler yeni binaların yanında sade duruyor. Kabul edildikleri için yalnızca istenen düzeltmeler yapıldı; örnek sokakta Safa ile bakılacak.
 
@@ -45,7 +46,7 @@
 
 ## Modeller
 
-Safa ilk incelemeyi bitirdi (Oturum 25). Dosyalar henüz taşınmadı. **Oturum 26:** Aşağıdaki "Düzeltilecek" ve "Yeniden yapılacak" listelerinden dış dünyaya ait olanlar yapıldı, onay bekliyor (`YeniVarliklar/`). YelkenliKus01 de yeniden yapıldı. İç mekân işine kalanlar: Caydanlik01, MudurMasasi01, BesikMakinesi01, Gramofon01, CalarSaat01. Unity efekti olacak: BuharHalkasi01. Kopyası ve taşıma kuralları: `Others/Storky-Others/Modeller/MODEL_TAKIP.md`.
+Safa ilk incelemeyi bitirdi (Oturum 25). Dosyalar henüz taşınmadı. **Oturum 26:** Aşağıdaki "Düzeltilecek" ve "Yeniden yapılacak" listelerinden dış dünyaya ait olanlar yapıldı ve Safa kabul etti (`YeniVarliklar/`). YelkenliKus01 de yeniden yapıldı. İç mekân işine kalanlar: Caydanlik01, MudurMasasi01, BesikMakinesi01, Gramofon01, CalarSaat01. Unity efekti olacak: BuharHalkasi01. Kopyası ve taşıma kuralları: `Others/Storky-Others/Modeller/MODEL_TAKIP.md`.
 
 ### Kullanılacak (Safa, 2026-12-12)
 
