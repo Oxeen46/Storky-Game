@@ -92,8 +92,12 @@
         {
           "ad": "Feather Street",
           "sinif": "cadde",
-          "noktalar": [[248, -300],
-            [212, -262],
+          "noktalar": [[250, -322],
+            [226, -312],
+            [214, -294],
+            [213, -272],
+            [211, -251],
+            [194, -234],
             [150, -222],
             [60, -160],
             [-20, -112],
@@ -349,8 +353,9 @@
           "noktalar": [[-180, -256],
             [-60, -268],
             [60, -278],
-            [160, -295],
-            [212, -322]
+            [160, -297],
+            [198, -311],
+            [226, -312]
           ],
           "cephe": {
             "adim": 24,
@@ -402,7 +407,7 @@
         {
           "ad": "Quay Street",
           "sinif": "cadde",
-          "noktalar": [[248, -300],
+          "noktalar": [[250, -322],
             [256, -360],
             [255, -420],
             [240, -480],
@@ -647,19 +652,19 @@
         {
           "ad": "Featherby Quay",
           "tur": "rihtim",
-          "noktalar": [[264, -262],
-            [304, -246],
-            [306, -492],
+          "noktalar": [[264, -318],
+            [318, -338],
+            [320, -492],
             [264, -492]
           ]
         },
         {
           "ad": "Harbor Square",
           "tur": "meydan",
-          "noktalar": [[224, -284],
-            [262, -278],
-            [262, -320],
-            [224, -322]
+          "noktalar": [[220, -300],
+            [262, -313],
+            [264, -338],
+            [222, -336]
           ]
         },
         {
@@ -888,58 +893,63 @@
         {
           "ad": "Pier 1",
           "tur": "iskele",
-          "konum": [330, -300],
+          "konum": [330, -342],
           "boyut": [52, 5],
           "aci": 0
         },
         {
           "ad": "Pier 2",
           "tur": "iskele",
-          "konum": [330, -372],
+          "konum": [330, -392],
           "boyut": [52, 5],
           "aci": 0
         },
         {
           "ad": "Pier 3",
           "tur": "iskele",
-          "konum": [326, -442],
+          "konum": [327, -442],
           "boyut": [42, 5],
           "aci": 0
         },
         {
-          "ad": "Boat",
+          "ad": "Sailboat",
           "tur": "tekne",
-          "konum": [338, -290],
-          "boyut": [12, 4],
-          "aci": 0
+          "model": "YelkenliKus01",
+          "konum": [341, -337.9],
+          "boyut": [2.2, 7.8],
+          "aci": -90
         },
         {
-          "ad": "Boat",
+          "ad": "Rowboat",
           "tur": "tekne",
-          "konum": [322, -312],
-          "boyut": [10, 4],
-          "aci": 0
+          "model": "SandalKus01",
+          "konum": [328, -345.9],
+          "boyut": [1.7, 5],
+          "aci": -90
         },
         {
-          "ad": "Boat",
+          "ad": "Barge",
           "tur": "tekne",
-          "konum": [344, -382],
-          "boyut": [12, 4],
-          "aci": 0
+          "model": "MavnaKus01",
+          "konum": [341, -396.6],
+          "boyut": [3.6, 9],
+          "aci": -90
         },
         {
-          "ad": "Boat",
+          "ad": "Sailboat",
           "tur": "tekne",
-          "konum": [318, -432],
-          "boyut": [10, 4],
-          "aci": 0
+          "model": "YelkenliKus01",
+          "konum": [337, -437.9],
+          "boyut": [2.2, 7.8],
+          "aci": -90
         },
         {
-          "ad": "Boat",
+          "ad": "Rowboat",
           "tur": "tekne",
-          "konum": [345, -452],
-          "boyut": [11, 4],
-          "aci": 0
+          "model": "SandalKus02",
+          "konum": [329, -445.7],
+          "boyut": [1.7, 5],
+          "aci": -90
         },
         {
           "ad": "Buoy",
@@ -959,7 +969,7 @@
         {
           "ad": "Percy's House",
           "tur": "ozelEv",
-          "konum": [-706, 182],
+          "konum": [-696, 182],
           "boyut": [9, 7],
           "aci": -75
         },
@@ -983,6 +993,55 @@
           "konum": [-48, 118],
           "boyut": [9, 7],
           "aci": 0
+        },
+        {
+          "ad": "Reed House 1",
+          "tur": "ozelEv",
+          "model": "KazikliKusEvi01",
+          "konum": [393.2, 263.8],
+          "boyut": [4.9, 6.7],
+          "aci": 30,
+          "not": "Saz evleri iki kume: golun guneyinde uc, dogu ucta uc; tahta yola bakar, kazik ustunde"
+        },
+        {
+          "ad": "Reed House 2",
+          "tur": "ozelEv",
+          "model": "KazikliKusEvi02",
+          "konum": [416.2, 274],
+          "boyut": [4.7, 7.3],
+          "aci": 30
+        },
+        {
+          "ad": "Reed House 3",
+          "tur": "ozelEv",
+          "model": "KazikliKusEvi01",
+          "konum": [443.4, 279],
+          "boyut": [4.9, 6.7],
+          "aci": -4
+        },
+        {
+          "ad": "Reed House 4",
+          "tur": "ozelEv",
+          "model": "KazikliKusEvi02",
+          "konum": [516.9, 285.9],
+          "boyut": [4.7, 7.3],
+          "aci": 149
+        },
+        {
+          "ad": "Reed House 5",
+          "tur": "ozelEv",
+          "model": "KazikliKusEvi01",
+          "konum": [537.7, 276.4],
+          "boyut": [4.9, 6.7],
+          "aci": 149
+        },
+        {
+          "ad": "Reed House 6",
+          "tur": "ozelEv",
+          "model": "KazikliKusEvi02",
+          "konum": [541.6, 249],
+          "boyut": [4.7, 7.3],
+          "aci": -31
         }
       ],
       "agaclar": [
@@ -1054,7 +1113,7 @@
         {
           "tur": "yanGorev",
           "ad": "Percy · güneşli çatı",
-          "konum": [-706, 182]
+          "konum": [-696, 182]
         },
         {
           "tur": "yanGorev",
@@ -1564,11 +1623,11 @@
         {
           "ad": "Harbor Quay",
           "tur": "rihtim",
-          "noktalar": [[-408, -48],
-            [-445, -84],
-            [-500, -132],
-            [-560, -196],
-            [-600, -262],
+          "noktalar": [[-399, -57],
+            [-436, -93],
+            [-491, -141],
+            [-551, -205],
+            [-589, -266],
             [-628, -250],
             [-576, -172],
             [-516, -104],
@@ -1680,10 +1739,10 @@
         {
           "ad": "Vineyard",
           "tur": "tarla",
-          "noktalar": [[-560, 420],
-            [-470, 440],
-            [-440, 500],
-            [-530, 470]
+          "noktalar": [[150, 330],
+            [235, 318],
+            [250, 412],
+            [162, 428]
           ],
           "aci": 30
         },
@@ -1737,7 +1796,7 @@
         {
           "ad": "Harbor Arch",
           "tur": "kemer",
-          "konum": [-410, -36],
+          "konum": [-394, -30],
           "boyut": [16, 3],
           "aci": 75
         },
@@ -1758,45 +1817,49 @@
         {
           "ad": "Pier 1",
           "tur": "iskele",
-          "konum": [-492, -74],
+          "konum": [-485, -81],
           "boyut": [60, 6],
           "aci": 135
         },
         {
           "ad": "Pier 2",
           "tur": "iskele",
-          "konum": [-562, -142],
+          "konum": [-558, -146],
           "boyut": [60, 6],
           "aci": 135
         },
         {
           "ad": "The Daisy",
           "tur": "tekne",
-          "konum": [-482, -56],
-          "boyut": [18, 6],
-          "aci": 135,
+          "model": "DaisyTeknesi02",
+          "konum": [-490, -66.2],
+          "boyut": [6.4, 18.5],
+          "aci": 45,
           "not": "StorkWorks teknesi; M7 deposu; üstüne konulur"
         },
         {
           "ad": "Boat",
           "tur": "tekne",
-          "konum": [-516, -96],
-          "boyut": [11, 4],
-          "aci": 135
+          "model": "BalikciTeknesi01",
+          "konum": [-494.3, -78.9],
+          "boyut": [2.5, 7],
+          "aci": 45
         },
         {
           "ad": "Boat",
           "tur": "tekne",
-          "konum": [-552, -124],
-          "boyut": [12, 4],
-          "aci": 135
+          "model": "BalikciTeknesi02",
+          "konum": [-563, -134],
+          "boyut": [2.4, 6.5],
+          "aci": 45
         },
         {
           "ad": "Boat",
           "tur": "tekne",
-          "konum": [-584, -160],
-          "boyut": [10, 4],
-          "aci": 135
+          "model": "BalikciTeknesi01",
+          "konum": [-562.9, -148.1],
+          "boyut": [2.5, 7],
+          "aci": 45
         },
         {
           "ad": "Bell Tower",
@@ -1838,7 +1901,7 @@
         {
           "ad": "Lifeguard Tower",
           "tur": "kule",
-          "konum": [222, -530],
+          "konum": [206, -503],
           "boyut": [4, 4],
           "aci": 0
         },
@@ -1856,6 +1919,63 @@
           "boyut": [14, 11],
           "aci": 0,
           "not": "M3: bahçede hamakta uyuyan baba"
+        },
+        {
+          "ad": "Old Mill",
+          "tur": "harabe",
+          "model": "YikikDegirmen01",
+          "konum": [398, 38],
+          "boyut": [11.6, 10.6],
+          "aci": -25,
+          "not": "Eski yikik degirmen; cayirin ortasinda, konulabilir"
+        },
+        {
+          "ad": "Swings",
+          "tur": "park",
+          "model": "Salincak01",
+          "konum": [-352, 361],
+          "boyut": [4.2, 2.1],
+          "aci": 10
+        },
+        {
+          "ad": "Slide",
+          "tur": "park",
+          "model": "Kaydirak01",
+          "konum": [-342, 354],
+          "boyut": [1.6, 4.8],
+          "aci": -35
+        },
+        {
+          "ad": "Park Pergola",
+          "tur": "park",
+          "model": "Pergola01",
+          "konum": [-322, 362],
+          "boyut": [5, 3.8],
+          "aci": 0
+        },
+        {
+          "ad": "Swings",
+          "tur": "park",
+          "model": "Salincak01",
+          "konum": [78, -246],
+          "boyut": [4.2, 2.1],
+          "aci": 90
+        },
+        {
+          "ad": "Slide",
+          "tur": "park",
+          "model": "Kaydirak01",
+          "konum": [84, -236],
+          "boyut": [1.6, 4.8],
+          "aci": 20
+        },
+        {
+          "ad": "Garden Pergola",
+          "tur": "park",
+          "model": "Pergola01",
+          "konum": [-522, 243],
+          "boyut": [5, 3.8],
+          "aci": -15
         }
       ],
       "agaclar": [],
@@ -1936,7 +2056,7 @@
         {
           "tur": "kartpostal",
           "ad": "Liman kemeri",
-          "konum": [-410, -24]
+          "konum": [-394, -18]
         },
         {
           "tur": "kartpostal",
@@ -1956,7 +2076,7 @@
         {
           "tur": "seyir",
           "ad": "Lucia seyir 2",
-          "konum": [-410, -36]
+          "konum": [-394, -30]
         },
         {
           "tur": "seyir",
@@ -1967,7 +2087,7 @@
       "rotalar": [
         {
           "ad": "Kids' Dare",
-          "noktalar": [[-410, -36],
+          "noktalar": [[-394, -30],
             [-240, 4],
             [36, 62],
             [105, -18]
@@ -2556,6 +2676,41 @@
   },
   "deniz": {
     "noktalar": [{ "tur": "yanGorev", "ad": "Stone 3 yengeci", "konum": [0, 190]
+      },
+      {
+        "tur": "adacik",
+        "ad": "Stone 1 · fener",
+        "model": "AdacikFeneri01",
+        "konum": [-1312, 156],
+        "yaw": 90
+      },
+      {
+        "tur": "adacik",
+        "ad": "Stone 2 · palmiye",
+        "model": "Palmiye",
+        "konum": [-664, -103],
+        "yaw": 60
+      },
+      {
+        "tur": "adacik",
+        "ad": "Stone 3 · batık tekne",
+        "model": "BatikTekne01",
+        "konum": [34, 154],
+        "yaw": 215
+      },
+      {
+        "tur": "adacik",
+        "ad": "Stone 4 · taş yığını",
+        "model": "TasYigini01",
+        "konum": [663, -132],
+        "yaw": 20
+      },
+      {
+        "tur": "adacik",
+        "ad": "Stone 5 · kuru ağaç",
+        "model": "KuruAgac01",
+        "konum": [1330, 128],
+        "yaw": 300
       },
       {
         "tur": "avci",

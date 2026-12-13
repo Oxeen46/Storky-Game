@@ -243,6 +243,26 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
       }
     }
 
+    // ---------- Villa bahçeleri: küçük havuz ve bahçe kulübesi ----------
+    // Geniş villaların arka bahçesine; her villada en çok biri. Eğimli bahçede yerleştirme sırasında atlanır.
+    const bahceYapilari = [];
+    const hr = tohumluRastgele(metinTohum(adAd + "havuz"));
+    for (const e of evler) {
+      if (e.set !== "V") continue;
+      const zar = hr(), yanal = (hr() - 0.5) * e.w * 0.5;
+      const secim = zar < 0.16 ? { ad: "Pool", tur: "havuz", model: "Havuz01", w: 6.9, d: 4, geri: 4.5 } : zar < 0.36 ? { ad: "Garden Shed", tur: "kulube", model: "BahceKulubesi01", w: 3.6, d: 3.4, geri: 6.5 } : null;
+      if (!secim) continue;
+      const geri = e.d / 2 + secim.geri + secim.d / 2;
+      const m = [e.m[0] - e.on[0] * geri + e.u[0] * yanal, e.m[1] - e.on[1] * geri + e.u[1] * yanal];
+      const k = dikdortgen(m, secim.w, secim.d, e.u);
+      if ([m, ...k].some(q => !karadaMi(q, KIYI_PAYI + 4) || yolaUzaklik(q) < 2.5 || engelAlan(q) || (nehir && cizgiUzaklik(q, nehir) < NEHIR_YARI + 2))) continue;
+      if ([...doluIzgara.sorgu(sinirKutusu(k))].some(o => cakisir(k, o, 1.5))) continue;
+      doluIzgara.ekle(sinirKutusu(k), k);
+      // ön yüz eve bakar
+      bahceYapilari.push({ ad: secim.ad, tur: secim.tur, model: secim.model, m, u: [-e.on[1], e.on[0]].map(v => -v), boyut: [secim.w, secim.d], koseler: k });
+    }
+    yapilar.push(...bahceYapilari);
+
     // ---------- Ağaçlar ----------
     const agaclar = [];
     const agacUygun = (p, yolPay) => {
@@ -354,14 +374,14 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
     adalar: sonuc.map(a => ({
       ad: a.ad,
       evler: a.evler.map(e => ({ set: e.set, tip: e.tip + 1, x: r1(e.m[0]), z: r1(e.m[1]), yaw: yaw(e.on), w: e.w, d: e.d, bolge: a.ana?.harita.bolgeler[e.bolge]?.ad ?? null, yol: e.yol, teslimat: e.teslimat ?? null })),
-      yapilar: a.yapilar.map(y => ({ ad: y.ad, tur: y.tur, x: r1(y.m[0]), z: r1(y.m[1]), yaw: yaw([-y.u[1], y.u[0]]), w: y.boyut[0], d: y.boyut[1], oneri: !!y.oneri })),
+      yapilar: a.yapilar.map(y => ({ ad: y.ad, tur: y.tur, model: y.model ?? null, x: r1(y.m[0]), z: r1(y.m[1]), yaw: yaw([-y.u[1], y.u[0]]), w: y.boyut[0], d: y.boyut[1], oneri: !!y.oneri })),
       yollar: a.yollar.map(y => ({ ad: y.ad, sinif: y.sinif, genislik: y.gen, noktalar: y.pts.filter((_, i) => i % 2 === 0 || i === y.pts.length - 1).map(p => [r1(p[0]), r1(p[1])]) })),
       kopruler: a.kopruler.map(k => ({ yol: k.yol, x: r1(k.m[0]), z: r1(k.m[1]), yaw: yaw(k.u), uzunluk: k.uzunluk, genislik: k.gen })),
       agaclar: a.agaclar.map(t => ({ tur: t.tur, x: r1(t.m[0]), z: r1(t.m[1]) })),
       alanlar: a.alanlar.map(l => ({ ad: l.ad, tur: l.tur, noktalar: (l.pts || l.cizgiW).map(p => [r1(p[0]), r1(p[1])]), genislik: l.genislik ?? null })),
       noktalar: a.noktalar.map(n => ({ tur: n.tur, ad: n.ad, x: r1(n.m[0]), z: r1(n.m[1]), yukseklik: n.yukseklik ?? null, cap: n.cap ?? null, oneri: !!n.oneri }))
     })),
-    deniz: deniz.map(n => ({ tur: n.tur, ad: n.ad, x: n.m[0], z: n.m[1], oneri: !!n.oneri }))
+    deniz: deniz.map(n => ({ tur: n.tur, ad: n.ad, model: n.model ?? null, yaw: n.yaw ?? 0, x: n.m[0], z: n.m[1], oneri: !!n.oneri }))
   };
   fs.writeFileSync(path.join(klasor, "Yerlesim_Uretilen.json"), JSON.stringify(cikti));
   return { adalar: sonuc, deniz, tasarim };
@@ -376,7 +396,7 @@ export const renk = {
   meydan: "#ead8b0", avlu: "#d8d0c0", rihtim: "#cbbfa9", park: "#b2dc8a", orman: "#5e9a52", koru: "#c6e3a0", cayir: "#cfe6a0", cicek: "#d7eba2",
   sazlik: "#9fc68c", gol: "#56b0d8", kumsal: "#f0dca6", zeytinlik: "#c9d29c", tarla: "#e8d27a", bahce: "#c4d98a", meyve: "#bcd88f", kanyon: "#7d3420", lagun: "#63c7d4",
   yolKenar: "#b49a6a", yol: "#fff3d6", aralik: "#f4e5c4", patika: "#b89468", kopru: "#9b8060", nehir: "#4fa7d6",
-  simge: "#d65a5a", yapi: "#9c7a5c", kule: "#5c4a8f", ozelEv: "#e8579a", heykel: "#7fa3b0", iskele: "#9a744c", tekne: "#ffffff", bant: "#555555", kemer: "#b8834f", harabe: "#9a9187", kaya: "#8a4a2e", agacSimge: "#2f7d32", isaret: "#ffffff", samandira: "#ff5a3c",
+  simge: "#d65a5a", yapi: "#9c7a5c", kule: "#5c4a8f", ozelEv: "#e8579a", heykel: "#7fa3b0", iskele: "#9a744c", tekne: "#ffffff", bant: "#555555", kemer: "#b8834f", harabe: "#9a9187", kaya: "#8a4a2e", agacSimge: "#2f7d32", isaret: "#ffffff", samandira: "#ff5a3c", havuz: "#3fb8d8", kulube: "#a9744a",
   duvar: "#8f877c", termik: "#ff8c3a", rota: "#7b3fa0"
 };
 const evRenkleri = {
@@ -388,7 +408,7 @@ const evRenkleri = {
 const agacRenk = { cam: ["#2f6b3a", 2.6], yaprak: ["#4f9a45", 3.4], meyve: ["#6aa84f", 2.2], zeytin: ["#7f9a5a", 2.3], palmiye: ["#3f9a5a", 2.8], selvi: ["#2e6a40", 1.8], buyuk: ["#2e7d32", 6], bahceV: ["#5fae4e", 3], bahceK: ["#68b552", 1.9], cali: ["#8a9a4a", 2.2] };
 export const noktaStil = {
   gorev: ["#1d6fd8", "G"], karakter: ["#e8579a", "★"], yanGorev: ["#f2a900", "!"], miniOyun: ["#8e44ad", "M"], kartpostal: ["#00a884", "K"],
-  teslimat: ["#ff6b35", "T"], seyir: ["#546e7a", "S"], avci: ["#c0392b", "A"]
+  teslimat: ["#ff6b35", "T"], seyir: ["#546e7a", "S"], avci: ["#c0392b", "A"], adacik: ["#6d5a44", "İ"]
 };
 
 export function desenler() {
@@ -448,8 +468,8 @@ export function adaSembolu(a, bolgeKatmani, adaRengi) {
   for (const y of a.yapilar) {
     if (y.tur === "samandira") { s += `<circle cx="${y.m[0]}" cy="${-y.m[1]}" r="2.2" fill="${renk.samandira}" stroke="#fff" stroke-width="0.6"/>`; continue; }
     if (y.tur === "tekne") {
-      const k = y.koseler, burun = [y.m[0] + y.u[0] * y.boyut[0] * 0.65, y.m[1] + y.u[1] * y.boyut[0] * 0.65];
-      s += `<polygon points="${P([k[0], k[1], burun, k[2], k[3]])}" fill="${y.ad === "The Daisy" ? "#ffd84a" : renk.tekne}" stroke="#2d3b45" stroke-width="0.7"/>`; continue;
+      const k = y.koseler, v = [-y.u[1], y.u[0]], burun = [y.m[0] + v[0] * y.boyut[1] * 0.62, y.m[1] + v[1] * y.boyut[1] * 0.62];
+      s += `<polygon points="${P([k[0], k[1], k[2], burun, k[3]])}" fill="${y.ad === "The Daisy" ? "#ffd84a" : renk.tekne}" stroke="#2d3b45" stroke-width="0.7"/>`; continue;
     }
     if (y.tur === "agacSimge") { s += `<circle cx="${y.m[0]}" cy="${-y.m[1]}" r="6" fill="${renk.agacSimge}" stroke="#fff" stroke-width="1"/>`; continue; }
     if (y.tur === "isaret") { s += `<circle cx="${y.m[0]}" cy="${-y.m[1]}" r="2.5" fill="#fff" stroke="#333" stroke-width="0.6"/>`; continue; }
