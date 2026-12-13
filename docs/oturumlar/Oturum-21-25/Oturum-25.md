@@ -6,11 +6,11 @@
 - Unity'den `Inceleme` klasörü, beğenilmeyen 4 ve eski boyalı 4 model silindi.
 - Bütün modeller tek Blender dosyasında dizildi (`2026-12-12_Modeller_Inceleme.blend`). Safa hepsine baktı; kararlar DURUM "Modeller" başlığında ve `Modeller/MODEL_TAKIP.md`'de.
 - Küçük bir bölgede yeni arazi boyası örneği yapıldı; Safa beğendi. Üçgen sayısı örnekte ~%65 arttı.
-- [KARAKTERLER](../KARAKTERLER.md) yazıldı: canlı listesi, karakter standardı taslağı, hareket ve efekt isteyen modeller.
+- [KARAKTERLER](../../KARAKTERLER.md) yazıldı: canlı listesi, karakter standardı taslağı, hareket ve efekt isteyen modeller.
 
 ## Kararlar
 
-Hepsi [KARARLAR](../KARARLAR.md)'da:
+Hepsi [KARARLAR](../../KARARLAR.md)'da:
 
 - Storky hariç bütün canlılar sıfırdan yapılacak.
 - İki ana ada örnekteki gibi yeniden boyanacak.

@@ -9,7 +9,7 @@
   - Üretici: `Kaynak/Dunya/YerlesimUret.mjs` (evleri sokak cephelerine dizer, ağaçları serper).
   - Unity için çıktı: `Kaynak/Dunya/Yerlesim_Uretilen.json` (her evin konumu, yönü, tipi).
   - Çizim: `Kaynak/Dunya/PlanCiz.mjs`.
-- Plan sayfası artık repoda da: [docs/DunyaPlani](../DunyaPlani/DunyaPlani.html) (önizleme: dünya haritası). Kopyası `Others/Storky-Others/Konseptler/DunyaPlani/` içinde.
+- Plan sayfası artık repoda da: [docs/DunyaPlani](../../DunyaPlani/DunyaPlani.html) (önizleme: dünya haritası). Kopyası `Others/Storky-Others/Konseptler/DunyaPlani/` içinde.
 - Sonuç: Featherby 482 kuş evi, Villamar 420 bina; 4 keşif adasının her birinin kendi düzeni var.
 
 ## Kararlar
@@ -19,7 +19,7 @@
 - Termik sınıfları: ana ada 120 m / 60 m çap, keşif adası 90 / 45, büyük kayalık 60 / 30.
 - Ev sayısı: Featherby ~480, Villamar ~420.
 - Yerleşim planı ve ekleri onaylandı: Simoné'nin villası, Omar'ın, Janice'in ve Timmy'nin evleri, Hammock House, liman yan görevi, M9 avcı tekneleri. M8 parkuru adaya çizilmez, ayrı sahnede düşünülüyor.
-- Hepsi [KARARLAR](../KARARLAR.md)'a işlendi.
+- Hepsi [KARARLAR](../../KARARLAR.md)'a işlendi.
 
 ## Test bekleyenler
 

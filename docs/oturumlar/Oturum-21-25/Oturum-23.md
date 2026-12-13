@@ -19,7 +19,7 @@
 
 ## Kararlar
 
-- Simge yapı ölçüsü, ortak meyve-sebze seti ve çeşme suyu kararları [KARARLAR](../KARARLAR.md)'a işlendi.
+- Simge yapı ölçüsü, ortak meyve-sebze seti ve çeşme suyu kararları [KARARLAR](../../KARARLAR.md)'a işlendi.
 
 ## Test bekleyenler
 

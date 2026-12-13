@@ -2,14 +2,14 @@
 
 ## Yapılanlar
 
-- Palet kesinleşti: `Palet_Dunya` 16 satır, sabit kare yerleri; Unity'ye eklendi (`_Game/Textures`), satır düzeni [MODEL_STANDARDI](../MODEL_STANDARDI.md)'nda. Deneme ağacı yeni palete göre boyandı.
+- Palet kesinleşti: `Palet_Dunya` 16 satır, sabit kare yerleri; Unity'ye eklendi (`_Game/Textures`), satır düzeni [MODEL_STANDARDI](../../MODEL_STANDARDI.md)'nda. Deneme ağacı yeni palete göre boyandı.
 - Codex paketi hazırlandı (`Others/Storky/CodexPaketi` ve zip): kurulum notu, Codex için AGENTS.md, model standardı kopyası, palet, stil görselleri, örnek ağaç. Standart değişince kopyası güncellenir.
 - Küçük düzeltmeler: README'ye model standardı bağlantısı, Meshy kredisi 830.
-- [HIKAYE](../HIKAYE.md) sıfırdan yazıldı ve dört turda Safa'yla netleşti; onaylı sürüm oldu. PDF'i `Others/Storky/2026-11-30_Storky_Hikaye_Gorevler.pdf`, taslaklar `Arsiv`'de.
+- [HIKAYE](../../HIKAYE.md) sıfırdan yazıldı ve dört turda Safa'yla netleşti; onaylı sürüm oldu. PDF'i `Others/Storky/2026-11-30_Storky_Hikaye_Gorevler.pdf`, taslaklar `Arsiv`'de.
 
 ## Kararlar
 
-- [KARARLAR](../KARARLAR.md)'a eklenenler ve değişenler:
+- [KARARLAR](../../KARARLAR.md)'a eklenenler ve değişenler:
   - oyun dili İngilizce
   - ton ve yaş kitlesi
   - bebek (kundak, yüz yok)
@@ -41,7 +41,7 @@
   - teslim sepeti
   - telsizle konuşma
   - Kuş Adası için "koruma alanı" açıklaması
-- [MODEL_STANDARDI](../MODEL_STANDARDI.md): leylek karakterler Storky'nin iskeletini paylaşır.
+- [MODEL_STANDARDI](../../MODEL_STANDARDI.md): leylek karakterler Storky'nin iskeletini paylaşır.
 
 ## Test bekleyenler
 

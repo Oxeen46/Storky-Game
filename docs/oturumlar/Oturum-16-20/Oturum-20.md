@@ -14,7 +14,7 @@
 
 ## Kararlar
 
-- Çarpışma kuralları Safa'nın onayıyla güncellendi: [MODEL_STANDARDI](../MODEL_STANDARDI.md) bölüm 10 ve 12.
+- Çarpışma kuralları Safa'nın onayıyla güncellendi: [MODEL_STANDARDI](../../MODEL_STANDARDI.md) bölüm 10 ve 12.
 
 ## Test bekleyenler
 

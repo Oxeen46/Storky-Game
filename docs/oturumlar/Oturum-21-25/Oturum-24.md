@@ -13,7 +13,7 @@
 
 ## Kararlar
 
-- Görsel kota yedeği Meshy ve adlı insan NPC istisnası [KARARLAR](../KARARLAR.md)'a işlendi.
+- Görsel kota yedeği Meshy ve adlı insan NPC istisnası [KARARLAR](../../KARARLAR.md)'a işlendi.
 - Safa'nın yorum yapmadığı modeller kabul edildi (liste geri bildirim notunda).
 - Üçgen bütçesi, daha iyi görünecekse model bazında biraz aşılabilir; model standardı değişmez.
 
@@ -27,4 +27,4 @@
 
 - Eski, beğenilmeyen modelleri Unity açıkken ve Unity'nin içinden silmek.
 - `OnayBekleyenler` (tarihe göre) ve `Onaylanmis` klasörlerini kurmak; Unity'ye modelleri onaylanmışlardan almak.
-- Geri bildirim notundaki modelleri düzeltmek. Ayrıntı [DURUM](../DURUM.md) "Sıradaki" bölümünün başında.
+- Geri bildirim notundaki modelleri düzeltmek. Ayrıntı [DURUM](../../DURUM.md) "Sıradaki" bölümünün başında.
