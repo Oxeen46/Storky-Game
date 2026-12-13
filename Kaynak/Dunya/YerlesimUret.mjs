@@ -6,7 +6,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseller } from "./parsel.mjs";
-import { bahce } from "./bahce.mjs";
+import { dekorKur } from "./DekorUret.mjs";
+import { yukseklikOku } from "./Koyucu.mjs";
+import { katalog, kapiYeri, renkSurumleri, AGAC_MODEL, tacYaricap } from "./evBilgi.mjs";
 
 // ---------- Yardımcılar ----------
 
@@ -133,6 +135,8 @@ const ENGEL_ALANLAR = new Set(["meydan", "avlu", "rihtim", "park", "orman", "cay
 const DOGAL_ALANLAR = new Set(["orman", "cayir", "cicek", "sazlik", "gol", "kumsal", "lagun", "park", "zeytinlik"]);
 const NEHIR_YARI = 11;
 const KIYI_PAYI = 6;
+// cadde ağacı: ada -> yol adı -> tür (yoksa varsayılan)
+const CADDE_AGAC = { Villamar: { "North Avenue": "selvi", "South Road": "fistik", "Harbor Road": "fistik", "East Road": "yaprak", varsayilan: null }, "Featherby Isle": { varsayilan: "yaprak" } };
 
 // ---------- Kurulum ----------
 
@@ -186,6 +190,15 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
     });
     const engelAlan = p => alanlar.some(a => ENGEL_ALANLAR.has(a.tur) && !a.alta && p[0] >= a.kutu[0] && p[0] <= a.kutu[2] && p[1] >= a.kutu[1] && p[1] <= a.kutu[3] && a.icinde(p));
 
+    // rıhtımın deniz kenarı: kıyının 5 m açığı, 8 m aralıklı noktalar; gidiş yönünün solu deniz
+    const rihtimKenari = [];
+    for (const al of alanlar.filter(a => a.tur === "rihtim")) {
+      const n = kiyi.length, ic = kiyi.map(p => al.icinde(p)), bas = ic.findIndex((v, i) => v && !ic[(i - 1 + n) % n]); if (bas < 0) continue;
+      const L = []; for (let i = 0; i < n && ic[(bas + i) % n]; i++) { const j = (bas + i) % n, a = kiyi[(j - 1 + n) % n], b = kiyi[(j + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]); L.push([kiyi[j][0] + ((b[1] - a[1]) / l) * 5, kiyi[j][1] - ((b[0] - a[0]) / l) * 5]); }
+      L.reverse(); const o = yolOlcer(yumusat(L)), m = Math.max(1, Math.round(o.toplam / 8));
+      rihtimKenari.push(Array.from({ length: m + 1 }, (_, i) => o.at((o.toplam * i) / m).p));
+    }
+
     // yapılar
     const yapilar = (d.yapilar || []).map(y => {
       const r = (y.aci * Math.PI) / 180, u = [Math.cos(r), Math.sin(r)], m = W(y.konum);
@@ -202,7 +215,7 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
     const bolgeTip = i => (ana && i >= 0 ? ana.harita.bolgeler[i].tip : null);
 
     // ---------- Evler ----------
-    const evler = [], esya = [], parselAlan = [], arkaCizgi = [];
+    const evler = [], parselAlan = [];
     for (const y of yollar) if (y.cephe?.duzen === "parsel") {
       const setAd = y.cephe.set || d.evSeti, set = tasarim.evSetleri[setAd], olc = yolOlcer(y.pts), KK = setAd === "V" ? 1 : 0.5;
       for (const yan of y.cephe.yan === "sol" ? [1] : y.cephe.yan === "sag" ? [-1] : [1, -1]) {
@@ -222,72 +235,72 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
         }
       }
     }
-    if (adAd === "Villamar") bahce({ parselAlan, esya, rnd, cizgiUzaklik, icindeMi });
+        // Sıra evler uç uca dizilir: komşu duvarlar arası 1 m (saçaklar değmez, leylek sığar). Her birkaç evde bir bahçe geçidi açık kalır.
     for (const y of yollar) {
       if (!y.cephe || y.cephe.duzen === "parsel") continue;
-      const setAd = y.cephe.set || d.evSeti;
-      const set = tasarim.evSetleri[setAd];
-      const bosluk = set.bosluk ?? (setAd === "V" ? 4 : 2);
-      const olc = yolOlcer(y.pts);
-      const yanlar = y.cephe.yan === "sol" ? [1] : y.cephe.yan === "sag" ? [-1] : [1, -1];
-      for (const yan of yanlar) {
-        let onceki = -1;
-        let s = y.cephe.adim * 0.5;
-        while (s < olc.toplam - 2) {
-          if (y.cephe.bosOran && rnd() < y.cephe.bosOran) { s += y.cephe.adim; continue; }
+      const C = y.cephe, setAd = C.set || d.evSeti, set = tasarim.evSetleri[setAd], olc = yolOlcer(y.pts);
+      const bosluk = set.bosluk ?? 2, [sMin, sMax] = C.sira || [1, 1], [gMin, gMax] = C.gecit || [Math.max(2, (C.adim || 12) - 9), Math.max(3, (C.adim || 12) - 7)];
+      for (const yan of C.yan === "sol" ? [1] : C.yan === "sag" ? [-1] : [1, -1]) {
+        let onceki = -1, kalan = sMin + Math.floor(rnd() * (sMax - sMin + 1)), s = (C.bas ?? 1);
+        const son = olc.toplam - (C.son ?? 1);
+        while (s < son - 6) {
           let ti = Math.floor(rnd() * set.tipler.length); if (ti === onceki) ti = (ti + 1) % set.tipler.length;
-          const [w, dd] = set.tipler[ti];
-          const { p, t } = olc.at(s);
-          const n = [-t[1] * yan, t[0] * yan]; // eve doğru
-          const uzak = y.gen / 2 + y.cephe.geri + dd / 2 + 0.4;
-          const m = [p[0] + n[0] * uzak, p[1] + n[1] * uzak];
-          const u = [t[0], t[1]];
-          const k = dikdortgen(m, w, dd, u);
-          let tamam = true;
-          const ornek = [m, ...k, [(k[0][0] + k[1][0]) / 2, (k[0][1] + k[1][1]) / 2], [(k[2][0] + k[3][0]) / 2, (k[2][1] + k[3][1]) / 2]];
-          for (const q of ornek) {
-            if (!karadaMi(q, KIYI_PAYI)) { tamam = false; break; }
-            if (yolaUzaklik(q) < 0.25) { tamam = false; break; }
-            if (nehir && cizgiUzaklik(q, nehir) < NEHIR_YARI + 2) { tamam = false; break; }
-            if (engelAlan(q)) { tamam = false; break; }
-          }
+          const [w, dd] = set.tipler[ti], orta = s + w / 2;
+          if (s + w > son + 1) break;
+          const acik = (C.acik || []).find(([a, b]) => s < b && s + w > a); // bilerek açık bırakılan yer (süs ipi, geçit)
+          if (acik) { s = acik[1]; continue; }
+          const { p } = olc.at(orta), A = olc.at(s).p, B = olc.at(s + w).p, tl = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, t = [(B[0] - A[0]) / tl, (B[1] - A[1]) / tl];
+          const n = [-t[1] * yan, t[0] * yan], uzak = y.gen / 2 + C.geri + dd / 2 + 0.75;
+          const m = [p[0] + n[0] * uzak, p[1] + n[1] * uzak], u = t, k = dikdortgen(m, w, dd, u);
+          const ornek = [m, ...k, [(k[0][0] + k[1][0]) / 2, (k[0][1] + k[1][1]) / 2], [(k[2][0] + k[3][0]) / 2, (k[2][1] + k[3][1]) / 2], [(k[1][0] + k[2][0]) / 2, (k[1][1] + k[2][1]) / 2], [(k[3][0] + k[0][0]) / 2, (k[3][1] + k[0][1]) / 2]];
+          let tamam = ornek.every(q => karadaMi(q, KIYI_PAYI) && yolaUzaklik(q) >= 0.5 && !(nehir && cizgiUzaklik(q, nehir) < NEHIR_YARI + 2) && !engelAlan(q));
           if (tamam && ana) { const b = ana.harita.bolgeler[bolgeAt(m)]; if (!b || !b.yogunluk) tamam = false; }
-          if (tamam) for (const o of doluIzgara.sorgu(sinirKutusu(k))) if (cakisir(k, o, o.bosluk ?? bosluk)) { tamam = false; break; }
-          if (tamam) {
-            k.bosluk = bosluk;
-            doluIzgara.ekle(sinirKutusu(k), k);
-            const on = [-n[0], -n[1]];
-            evler.push({ set: setAd, tip: ti, m, u, w, d: dd, koseler: k, on, yol: y.ad, bolge: bolgeAt(m) });
-            onceki = ti;
-            s += y.cephe.adim * (0.92 + rnd() * 0.16);
-          } else s += Math.max(2, y.cephe.adim * 0.35);
+          if (tamam) for (const o of doluIzgara.sorgu(sinirKutusu(dikdortgen(m, w + 4, dd + 4, u)))) if (cakisir(k, o, Math.min(o.bosluk ?? bosluk, bosluk) - 0.05)) { tamam = false; break; }
+          if (!tamam) { s += 1; continue; }
+          k.bosluk = bosluk;
+          doluIzgara.ekle(sinirKutusu(k), k);
+          evler.push({ set: setAd, tip: ti, m, u, w, d: dd, koseler: k, on: [-n[0], -n[1]], yol: y.ad, bolge: bolgeAt(m) });
+          onceki = ti; kalan--;
+          if (kalan > 0) s += w + bosluk;
+          else { s += w + gMin + rnd() * (gMax - gMin); kalan = sMin + Math.floor(rnd() * (sMax - sMin + 1)); }
         }
       }
     }
-
-    // ---------- Villa bahçeleri: küçük havuz ve bahçe kulübesi ----------
-    // Geniş villaların arka bahçesine; her villada en çok biri. Eğimli bahçede yerleştirme sırasında atlanır.
-    const bahceYapilari = [];
-    const hr = tohumluRastgele(metinTohum(adAd + "havuz"));
+    // her eve renk sürümü: yakındaki aynı tipte evle aynı renk olmaz, renkler eşit kullanılır
+    const renkSay = {};
     for (const e of evler) {
-      if (e.set !== "V" || e.parsel) continue;
-      const zar = hr(), yanal = (hr() - 0.5) * e.w * 0.5;
-      const secim = zar < 0.16 ? { ad: "Pool", tur: "havuz", model: "Havuz01", w: 6.9, d: 4, geri: 4.5 } : zar < 0.36 ? { ad: "Garden Shed", tur: "kulube", model: "BahceKulubesi01", w: 3.6, d: 3.4, geri: 6.5 } : null;
-      if (!secim) continue;
-      const geri = e.d / 2 + secim.geri + secim.d / 2;
-      const m = [e.m[0] - e.on[0] * geri + e.u[0] * yanal, e.m[1] - e.on[1] * geri + e.u[1] * yanal];
-      const k = dikdortgen(m, secim.w, secim.d, e.u);
-      if ([m, ...k].some(q => !karadaMi(q, KIYI_PAYI + 4) || yolaUzaklik(q) < 2.5 || engelAlan(q) || (nehir && cizgiUzaklik(q, nehir) < NEHIR_YARI + 2))) continue;
-      if ([...doluIzgara.sorgu(sinirKutusu(k))].some(o => cakisir(k, o, 1.5))) continue;
-      doluIzgara.ekle(sinirKutusu(k), k);
-      // ön yüz eve bakar
-      bahceYapilari.push({ ad: secim.ad, tur: secim.tur, model: secim.model, m, u: [-e.on[1], e.on[0]].map(v => -v), boyut: [secim.w, secim.d], koseler: k });
+      const L = renkSurumleri(e.set, e.tip), yakin = evler.filter(o => o !== e && o.model && Math.hypot(o.m[0] - e.m[0], o.m[1] - e.m[1]) < 32);
+      const puan = ad => yakin.filter(o => o.model === ad).length * 100 + yakin.filter(o => o.model.split("_")[1] === ad.split("_")[1]).length * 4 + (renkSay[ad] || 0) * 0.5;
+      e.model = [...L].sort((a, b) => puan(a) - puan(b))[0];
+      renkSay[e.model] = (renkSay[e.model] || 0) + 1;
+      const [kx, ky] = kapiYeri(e.model), sag = [e.on[1], -e.on[0]]; // sağ = modelin +x'i
+      e.kapi = [e.m[0] + sag[0] * kx + e.on[0] * ky, e.m[1] + sag[1] * kx + e.on[1] * ky];
     }
-    yapilar.push(...bahceYapilari);
+
+    // sıra evlerin arka bahçeleri: ev genişliğinde şeritler, komşuya ya da yola değmeyecek derinlikte
+    const arkaBahce = [], abIzgara = new Izgara(25);
+    for (const e of evler) {
+      const en = { E: 11, KS: 9.5, S: 10, B: 9 }[e.set]; if (!en) continue;
+      for (let der = en; der >= 4.4; der -= 1.6) {
+        const c = [e.m[0] - e.on[0] * (e.d / 2 + der / 2), e.m[1] - e.on[1] * (e.d / 2 + der / 2)], k = dikdortgen(c, e.w + (e.set === "B" ? 2 : 1), der, e.u), iz = dikdortgen(c, e.w - 0.6, der - 0.6, e.u);
+        if ([c, ...k].some(q => !karadaMi(q, 3) || yolaUzaklik(q) < 1.2 || engelAlan(q) || (nehir && cizgiUzaklik(q, nehir) < NEHIR_YARI + 3))) continue;
+        if ([...doluIzgara.sorgu(sinirKutusu(k))].some(o => o !== e.koseler && cakisir(iz, o, 0)) || [...abIzgara.sorgu(sinirKutusu(k))].some(o => cakisir(iz, o, -0.4))) continue;
+        arkaBahce.push({ e, pts: k }); abIzgara.ekle(sinirKutusu(k), k); break;
+      }
+    }
 
     // ---------- Ağaçlar ----------
     const agaclar = [];
-    const agacUygun = (p, yolPay) => {
+    const evKutu = new Izgara(25); // saçaklarıyla birlikte binalar: ağaç tacı duvara girmesin
+    const modelKose = (m, on, model) => { const k = katalog[model].kutu, sag = [on[1], -on[0]]; return [[k[0], k[1]], [k[2], k[1]], [k[2], k[3]], [k[0], k[3]]].map(([a, b]) => [m[0] + sag[0] * a + on[0] * b, m[1] + sag[1] * a + on[1] * b]); };
+    for (const e of evler) { e.sacak = modelKose(e.m, e.on, e.model); evKutu.ekle(sinirKutusu(e.sacak), e.sacak); }
+    for (const y of yapilar) if (y.model && katalog[y.model] && !["tekne", "samandira", "isaret", "iskele"].includes(y.tur)) { y.sacak = modelKose(y.m, [-y.u[1], y.u[0]], y.model); evKutu.ekle(sinirKutusu(y.sacak), y.sacak); }
+    const tacSigar = (p, r) => { for (const o of evKutu.sorgu([p[0] - r, p[1] - r, p[0] + r, p[1] + r])) if (icindeMi(p, o) || Math.min(...o.map((a, i) => parcaUzaklik(p, a, o[(i + 1) % 4]))) < r) return false; return true; };
+    const arazi = yukseklikOku(adAd);
+    const agacModel = { r: tohumluRastgele(metinTohum(adAd + "tur")) };
+    const agacUygun = (p, yolPay, tac = 2.4) => {
+      if (!tacSigar(p, tac) || arazi.y(p[0], p[1]) < 0.9 || arazi.egim(p[0], p[1], 2.5) > 30) return false;
+      if ((d.noktalar || []).some(n => n.tur !== "termik" && Math.hypot(p[0] - n.konum[0] - mx, p[1] - n.konum[1] - mz) < 5)) return false;
       if (!karadaMi(p, 3)) return false;
       if (yolaUzaklik(p) < yolPay) return false;
       if (nehir && cizgiUzaklik(p, nehir) < NEHIR_YARI + 1) return false;
@@ -295,7 +308,9 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
       for (const o of doluIzgara.sorgu(kutu)) { const kk = dikdortgen(p, 4, 4, [1, 0]); if (cakisir(kk, o, 1.5)) return false; }
       return true;
     };
-    const agacEkle = (p, tur) => { agaclar.push({ m: p, tur }); doluIzgara.ekle([p[0] - 1, p[1] - 1, p[0] + 1, p[1] + 1], dikdortgen(p, 2, 2, [1, 0])); };
+    const sonModel = {};
+    const turdenModel = tur => { const L = AGAC_MODEL[tur] || AGAC_MODEL.yaprak; let i = Math.floor(agacModel.r() * L.length); if (L.length > 1 && L[i] === sonModel[tur]) i = (i + 1) % L.length; return (sonModel[tur] = L[i]); };
+    const agacEkle = (p, tur, cins) => { const model = turdenModel(cins || tur); agaclar.push({ m: p, tur, model, yaw: Math.floor(agacModel.r() * 360), olcek: +(0.88 + agacModel.r() * 0.24).toFixed(2) }); doluIzgara.ekle([p[0] - 1, p[1] - 1, p[0] + 1, p[1] + 1], dikdortgen(p, 2, 2, [1, 0])); };
     // bahçe ağaçları: evin arka bahçesine
     const br = tohumluRastgele(metinTohum(adAd + "bahce"));
     for (const e of evler) {
@@ -304,9 +319,11 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
         if (e.set !== "V" && br() < 0.45) continue;
         const geri = e.d / 2 + (e.set === "V" ? 5 + br() * 7 : 2.5 + br() * 3), yanal = (br() - 0.5) * e.w * 1.2;
         const p = [e.m[0] - e.on[0] * geri + e.u[0] * yanal, e.m[1] - e.on[1] * geri + e.u[1] * yanal];
-        if (!engelAlan(p) && agacUygun(p, 2)) agacEkle(p, e.set === "V" ? "bahceV" : "bahceK");
+        if (!engelAlan(p) && agacUygun(p, 2)) agacEkle(p, "bahceK", "yaprak");
       }
     }
+    const kumeTohum = metinTohum(adAd + "kume"), kr = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7 + kumeTohum) * 43758.5453; return v - Math.floor(v); };
+    const kumeDeger = p => { const g = 58, x = p[0] / g, z = p[1] / g, i = Math.floor(x), j = Math.floor(z), f = v => v * v * (3 - 2 * v), u = f(x - i), v = f(z - j); return (kr(i, j) * (1 - u) + kr(i + 1, j) * u) * (1 - v) + (kr(i, j + 1) * (1 - u) + kr(i + 1, j + 1) * u) * v; };
     const baskaAlan = (p, kendisi) => alanlar.some(a => a !== kendisi && !a.alta && ENGEL_ALANLAR.has(a.tur) && !["orman", "park", "meyve", "zeytinlik"].includes(a.tur) && a.icinde(p));
     for (const a of alanlar) {
       const ayar = { orman: [9, "cam"], koru: [20, a.agac || "yaprak"], park: [15, "yaprak"], meyve: [8, "meyve"], zeytinlik: [9, "zeytin"] }[a.tur];
@@ -322,22 +339,26 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
         const lu = uu + (ar() - 0.5) * ara * j, lv = v + (ar() - 0.5) * ara * j;
         const p = [cx + lu * cu - lv * su, cz + lu * su + lv * cu];
         if (!a.icinde(p) || baskaAlan(p, a)) continue;
-        if (a.tur === "koru" && ar() < 0.25) continue;
-        if (agacUygun(p, a.tur === "orman" ? 2 : 2.5)) agacEkle(p, tur);
+        if (a.tur === "koru" && !a.kume && ar() < 0.25) continue;
+        // kümeli koru: ağaçlar adaya eşit serpilmez, öbek öbek toplanır; arası açık çayır kalır
+        if (a.kume && (kumeDeger(p) < 0.6 || ar() < 0.3)) continue;
+        const cins = a.agac || (a.tur === "meyve" ? "elma" : tur), kat = a.tur === "koru" || a.tur === "park" ? 3 : 2.2;
+        if (agacUygun(p, a.tur === "orman" ? 2 : 2.5, kat)) agacEkle(p, a.tur === "koru" && a.agac ? a.agac : tur, cins);
       }
     }
     // cadde ağaçları
     for (const y of yollar.filter(y => y.sinif === "cadde")) {
-      const ara = adAd === "Villamar" ? 16 : 11;
+      const cins = CADDE_AGAC[adAd]?.[y.ad] ?? CADDE_AGAC[adAd]?.varsayilan; if (!cins || y.agacsiz) continue;
+      const ara = adAd === "Villamar" ? 17 : 14;
       const olc = yolOlcer(y.pts);
       for (const yan of [1, -1]) for (let s = ara / 2; s < olc.toplam; s += ara) {
         const { p, t } = olc.at(s), n = [-t[1] * yan, t[0] * yan], uz = y.gen / 2 + (adAd === "Villamar" ? 2.5 : 1.6);
         const q = [p[0] + n[0] * uz, p[1] + n[1] * uz];
         if (engelAlan(q)) continue;
-        if (agacUygun(q, uz - 0.8)) agacEkle(q, adAd === "Villamar" ? "selvi" : "yaprak");
+        if (agacUygun(q, 1.2, cins === "selvi" ? 1.6 : 3.2)) agacEkle(q, cins === "selvi" ? "selvi" : "yaprak", cins);
       }
     }
-    for (const t of d.agaclar || []) agaclar.push({ m: W(t.konum), tur: "buyuk", ad: t.ad });
+    for (const t of d.agaclar || []) agaclar.push({ m: W(t.konum), tur: "buyuk", ad: t.ad, model: t.model || "BuyukAgac01", yaw: 0, olcek: 1 });
 
     // ---------- Köprüler ----------
     const kopruler = [];
@@ -375,7 +396,7 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
         }
         secilen.push(en.e);
       }
-      secilen.forEach((e, i) => { e.teslimat = i + 1; const kapi = [e.m[0] + e.on[0] * (e.d / 2 + 1.5), e.m[1] + e.on[1] * (e.d / 2 + 1.5)]; noktalar.push({ tur: "teslimat", ad: `Teslimat ${i + 1}`, m: kapi }); });
+      secilen.forEach((e, i) => { e.teslimat = i + 1; const kapi = [e.kapi[0] + e.on[0] * 2.6, e.kapi[1] + e.on[1] * 2.6]; noktalar.push({ tur: "teslimat", ad: `Teslimat ${i + 1}`, m: kapi }); });
     }
     const rotalar = (d.rotalar || []).map(r => ({ ...r, pts: r.noktalar.map(W) }));
     const balonlar = (d.balonlar || []).map(W);
@@ -384,7 +405,10 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
     const bolgeEv = {};
     if (ana) for (const e of evler) { const b = ana.harita.bolgeler[e.bolge]; if (b) bolgeEv[b.ad] = (bolgeEv[b.ad] || 0) + 1; }
 
-    sonuc.push({ esya, parselAlan, ad: adAd, kara, ada, ana, d, yollar, kopruler, donusler, alanlar, duvarlar, yapilar, evler, agaclar, noktalar, rotalar, balonlar, nehir, bolgeEv, notlar: (tasarim.bolgeNotlari[adAd] || {}), kesifNot: tasarim.bolgeNotlari.kesif[adAd] });
+    const balonYeri = balonlar;
+    const dekor = dekorKur({ rihtimKenari, adAd, W, d, kara, ana, yollar, kopruler, donusler, alanlar, duvarlar, yapilar, evler, agaclar, noktalar, rotalar, balonlar: balonYeri, nehir, kiyi, parselAlan, karadaMi, yolaUzaklik, bolgeAt,
+      rnd: tohumluRastgele(metinTohum(adAd + "dekor")), arac: { icindeMi, sinirKutusu, parcaUzaklik, cizgiUzaklik, yolOlcer, dikdortgen, Izgara } });
+    sonuc.push({ arkaBahce, rihtimKenari, dekor, parselAlan, ad: adAd, kara, ada, ana, d, yollar, kopruler, donusler, alanlar, duvarlar, yapilar, evler, agaclar, noktalar, rotalar, balonlar, nehir, bolgeEv, notlar: (tasarim.bolgeNotlari[adAd] || {}), kesifNot: tasarim.bolgeNotlari.kesif[adAd] });
   }
   const deniz = tasarim.deniz.noktalar.map(n => ({ ...n, m: n.konum }));
 
@@ -395,18 +419,26 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
     aciklama: "YerlesimUret.mjs tarafından üretildi; elle düzenleme (tasarım Yerlesim.json'da). Dünya koordinatı metre: x doğu, z kuzey (Unity X, Z). yaw: Unity Y dönüşü derece (model +Z'ye bakar; ev önü yola bakar). Yükseklik araziden ışınla bulunur.",
     adalar: sonuc.map(a => ({
       ad: a.ad,
-      evler: a.evler.map(e => ({ set: e.set, tip: e.tip + 1, x: r1(e.m[0]), z: r1(e.m[1]), yaw: yaw(e.on), w: e.w, d: e.d, bolge: a.ana?.harita.bolgeler[e.bolge]?.ad ?? null, yol: e.yol, parsel: !!e.parsel, teslimat: e.teslimat ?? null })),
+      evler: a.evler.map(e => ({ model: e.model, kapiX: r1(e.kapi[0]), kapiZ: r1(e.kapi[1]), set: e.set, tip: e.tip + 1, x: r1(e.m[0]), z: r1(e.m[1]), yaw: yaw(e.on), w: e.w, d: e.d, bolge: a.ana?.harita.bolgeler[e.bolge]?.ad ?? null, yol: e.yol, parsel: !!e.parsel, teslimat: e.teslimat ?? null })),
       yapilar: a.yapilar.map(y => ({ ad: y.ad, tur: y.tur, model: y.model ?? null, x: r1(y.m[0]), z: r1(y.m[1]), yaw: yaw([-y.u[1], y.u[0]]), w: y.boyut[0], d: y.boyut[1], oneri: !!y.oneri })),
-      yollar: a.yollar.map(y => ({ ad: y.ad, sinif: y.sinif, genislik: y.gen, noktalar: y.pts.filter((_, i) => i % 2 === 0 || i === y.pts.length - 1).map(p => [r1(p[0]), r1(p[1])]) })),
+      yollar: a.yollar.map(y => ({ ad: y.ad, sinif: y.sinif, genislik: y.gen, kaldirim: y.kaldirim ?? 0, noktalar: y.pts.filter((_, i) => i % 2 === 0 || i === y.pts.length - 1).map(p => [r1(p[0]), r1(p[1])]) })),
       kopruler: a.kopruler.map(k => ({ yol: k.yol, x: r1(k.m[0]), z: r1(k.m[1]), yaw: yaw(k.u), uzunluk: k.uzunluk, genislik: k.gen })),
-      agaclar: a.agaclar.map(t => ({ tur: t.tur, x: r1(t.m[0]), z: r1(t.m[1]) })),
-      esya: a.esya.map(t => ({ ...t, x: +t.x.toFixed(2), z: +t.z.toFixed(2) })), parseller: a.parselAlan.map(l => ({ yol: l.P.yol, noktalar: l.pts.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]) })),
+      agaclar: a.agaclar.map(t => ({ tur: t.tur, model: t.model, x: r1(t.m[0]), z: r1(t.m[1]) })),
+      rihtimKenari: a.rihtimKenari.map(L => L.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)])),
+      donusler: a.donusler.map(k => ({ x: r1(k.m[0]), z: r1(k.m[1]), r: +k.r.toFixed(1) })),
+      arkaBahceler: a.arkaBahce.map(l => l.pts.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)])),
+      parseller: a.parselAlan.map(l => ({ yol: l.P.yol, noktalar: l.pts.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]) })),
       alanlar: a.alanlar.map(l => ({ ad: l.ad, tur: l.tur, noktalar: (l.pts || l.cizgiW).map(p => [r1(p[0]), r1(p[1])]), genislik: l.genislik ?? null })),
       noktalar: a.noktalar.map(n => ({ tur: n.tur, ad: n.ad, x: r1(n.m[0]), z: r1(n.m[1]), yukseklik: n.yukseklik ?? null, cap: n.cap ?? null, oneri: !!n.oneri }))
     })),
     deniz: deniz.map(n => ({ tur: n.tur, ad: n.ad, model: n.model ?? null, yaw: n.yaw ?? 0, x: n.m[0], z: n.m[1], oneri: !!n.oneri }))
   };
   fs.writeFileSync(path.join(klasor, "Yerlesim_Uretilen.json"), JSON.stringify(cikti));
+  // her modelin yeri: ada -> bölge -> satırlar [model, x, z, yaw, ölçek, kural, ek]
+  const yer = { aciklama: "Her modelin yeri (YerlesimUret.mjs + DekorUret.mjs üretir; elle düzenlenmez). Satır: [model, x, y, z, yaw, olcek, kural, ek]. Kurallar ve sütunlar docs/YERLESTIRME.md'de.", adalar: {} };
+  for (const a of sonuc) yer.adalar[a.ad] = a.dekor.gruplar;
+  for (const a of sonuc) { const say = Object.values(a.dekor.gruplar).reduce((t, l) => t + l.length, 0); console.log("YERLEŞTİRME " + a.ad + ": " + say + " model | elenen " + JSON.stringify(a.dekor.red)); for (const q of a.dekor.olmadi) console.log("  YER YOK " + q); }
+  fs.writeFileSync(path.join(klasor, "Yerlestirme.json"), JSON.stringify(yer).replace(/\],\[/g, "],\n["));
   return { adalar: sonuc, deniz, tasarim };
 }
 

@@ -135,7 +135,7 @@
      11
     ]
    ],
-   "bosluk": 0.2
+   "bosluk": 1.3
   },
   "S": {
    "ad": "Dükkânlı ev (Market Street)",
@@ -153,7 +153,7 @@
      12
     ]
    ],
-   "bosluk": 0.2
+   "bosluk": 1.3
   },
   "B": {
    "ad": "Balıkçı evi (liman)",
@@ -196,7 +196,7 @@
      8.2
     ]
    ],
-   "bosluk": 0.2
+   "bosluk": 1.3
   }
  },
  "adalar": {
@@ -269,10 +269,18 @@
       ]
      ],
      "cephe": {
-      "adim": 9,
-      "geri": 0.6,
       "set": "KS",
-      "bosOran": 0.6
+      "geri": 0.8,
+      "bas": 26,
+      "son": 8,
+      "sira": [
+       2,
+       4
+      ],
+      "gecit": [
+       26,
+       42
+      ]
      }
     },
     {
@@ -342,9 +350,17 @@
       ]
      ],
      "cephe": {
-      "adim": 20,
+      "set": "K",
       "geri": 2,
-      "bosOran": 0.2
+      "bas": 6,
+      "sira": [
+       1,
+       1
+      ],
+      "gecit": [
+       15,
+       24
+      ]
      }
     },
     {
@@ -466,12 +482,12 @@
        -360
       ],
       [
-       -300,
-       -440
+       -294,
+       -425
       ],
       [
-       -320,
-       -500
+       -302,
+       -449
       ]
      ]
     },
@@ -497,10 +513,17 @@
       ]
      ],
      "cephe": {
-      "adim": 8.5,
-      "geri": 0,
       "set": "KS",
-      "bosOran": 0.25
+      "geri": 0.3,
+      "bas": 4,
+      "sira": [
+       3,
+       5
+      ],
+      "gecit": [
+       14,
+       20
+      ]
      }
     },
     {
@@ -529,10 +552,17 @@
       ]
      ],
      "cephe": {
-      "adim": 8.5,
-      "geri": 0,
       "set": "KS",
-      "bosOran": 0.25
+      "geri": 0.3,
+      "bas": 4,
+      "sira": [
+       3,
+       5
+      ],
+      "gecit": [
+       14,
+       20
+      ]
      }
     },
     {
@@ -561,10 +591,17 @@
       ]
      ],
      "cephe": {
-      "adim": 8.5,
-      "geri": 0,
       "set": "KS",
-      "bosOran": 0.25
+      "geri": 0.3,
+      "bas": 4,
+      "sira": [
+       3,
+       5
+      ],
+      "gecit": [
+       14,
+       20
+      ]
      }
     },
     {
@@ -589,10 +626,17 @@
       ]
      ],
      "cephe": {
-      "adim": 8.5,
-      "geri": 0,
       "set": "KS",
-      "bosOran": 0.3
+      "geri": 0.3,
+      "bas": 4,
+      "sira": [
+       3,
+       5
+      ],
+      "gecit": [
+       14,
+       20
+      ]
      }
     },
     {
@@ -617,10 +661,17 @@
       ]
      ],
      "cephe": {
-      "adim": 8.5,
-      "geri": 0,
       "set": "KS",
-      "bosOran": 0.3
+      "geri": 0.3,
+      "bas": 4,
+      "sira": [
+       3,
+       5
+      ],
+      "gecit": [
+       11,
+       17
+      ]
      }
     },
     {
@@ -689,10 +740,18 @@
       ]
      ],
      "cephe": {
-      "adim": 13,
+      "set": "K",
       "geri": 2,
       "yan": "sag",
-      "set": "K"
+      "bas": 8,
+      "sira": [
+       1,
+       1
+      ],
+      "gecit": [
+       3,
+       5
+      ]
      }
     },
     {
@@ -754,8 +813,8 @@
        -235
       ],
       [
-       230,
-       -262
+       204,
+       -247
       ]
      ]
     },
@@ -1502,19 +1561,19 @@
      "noktalar": [
       [
        -385,
-       -418
+       -368
       ],
       [
-       -305,
-       -402
+       -300,
+       -352
       ],
       [
-       -295,
-       -468
+       -306,
+       -414
       ],
       [
        -385,
-       -480
+       -420
       ]
      ]
     },
@@ -1523,20 +1582,44 @@
      "tur": "kumsal",
      "noktalar": [
       [
-       -440,
+       -460,
+       -390
+      ],
+      [
+       -380,
+       -424
+      ],
+      [
+       -300,
+       -444
+      ],
+      [
+       -200,
+       -460
+      ],
+      [
+       -130,
+       -486
+      ],
+      [
+       -60,
+       -536
+      ],
+      [
+       -80,
+       -560
+      ],
+      [
+       -160,
        -505
       ],
       [
-       -100,
-       -515
+       -300,
+       -480
       ],
       [
-       -40,
-       -640
-      ],
-      [
-       -440,
-       -640
+       -460,
+       -425
       ]
      ]
     },
@@ -1812,7 +1895,8 @@
        420,
        -140
       ]
-     ]
+     ],
+     "agac": "elma"
     },
     {
      "ad": "Headland Meadow",
@@ -1920,7 +2004,8 @@
        10,
        -436
       ]
-     ]
+     ],
+     "agac": "kiraz"
     },
     {
      "ad": "Sunflower Field",
@@ -2047,7 +2132,8 @@
        240
       ]
      ],
-     "ara": 34
+     "ara": 13,
+     "kume": true
     },
     {
      "ad": "South Trees",
@@ -2070,7 +2156,8 @@
        -240
       ]
      ],
-     "ara": 30
+     "ara": 13,
+     "kume": true
     },
     {
      "ad": "East Trees",
@@ -2093,7 +2180,31 @@
        200
       ]
      ],
-     "ara": 32
+     "ara": 13,
+     "kume": true
+    },
+    {
+     "ad": "StorkWorks Garden",
+     "tur": "park",
+     "noktalar": [
+      [
+       -18,
+       352
+      ],
+      [
+       28,
+       352
+      ],
+      [
+       28,
+       414
+      ],
+      [
+       -18,
+       414
+      ]
+     ],
+     "ara": 14
     }
    ],
    "yapilar": [
@@ -2105,11 +2216,12 @@
       -8
      ],
      "boyut": [
-      22,
-      14
+      16,
+      24
      ],
-     "aci": 0,
-     "not": "Meclis; üç üye ve kâtip kaz (yan görev)"
+     "aci": 180,
+     "not": "Meclis; üç üye ve kâtip kaz (yan görev)",
+     "model": "MeclisBinasi01"
     },
     {
      "ad": "Feather Fountain",
@@ -2122,7 +2234,9 @@
       8,
       8
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "MeydanCesmesi01",
+     "olcek": 1.6
     },
     {
      "ad": "Cradle Line Hall",
@@ -2132,11 +2246,12 @@
       400
      ],
      "boyut": [
-      84,
-      38
+      88,
+      40
      ],
-     "aci": 0,
-     "not": "StorkWorks ana salonu; Cradle Line iç mekânı"
+     "aci": 180,
+     "not": "StorkWorks ana salonu; Cradle Line iç mekânı",
+     "model": "FabrikaAnaBina01"
     },
     {
      "ad": "Head Office",
@@ -2149,8 +2264,9 @@
       30,
       18
      ],
-     "aci": 0,
-     "not": "Simoné'nin ofisi (iç mekân)"
+     "aci": 180,
+     "not": "Simoné'nin ofisi (iç mekân)",
+     "model": "HeadOffice01"
     },
     {
      "ad": "Boiler House",
@@ -2160,11 +2276,12 @@
       445
      ],
      "boyut": [
-      34,
-      24
+      36,
+      25
      ],
-     "aci": 0,
-     "not": "Arka çatıdaki bacalar: Steam Rings"
+     "aci": 90,
+     "not": "Arka çatıdaki bacalar: Steam Rings",
+     "model": "BoilerHouse01"
     },
     {
      "ad": "Swaddle Store",
@@ -2174,10 +2291,11 @@
       395
      ],
      "boyut": [
-      36,
-      22
+      37,
+      27
      ],
-     "aci": 0
+     "aci": 180,
+     "model": "SwaddleStore01"
     },
     {
      "ad": "Staff Lounge",
@@ -2190,8 +2308,9 @@
       20,
       14
      ],
-     "aci": 0,
-     "not": "Dinlenme alanı"
+     "aci": 180,
+     "not": "Dinlenme alanı",
+     "model": "StaffLounge01"
     },
     {
      "ad": "Cradle Conveyor",
@@ -2204,7 +2323,8 @@
       148,
       4
      ],
-     "aci": -51
+     "aci": -51,
+     "model": "CradleConveyor01"
     },
     {
      "ad": "Silo",
@@ -2217,7 +2337,8 @@
       8,
       8
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "Silo01"
     },
     {
      "ad": "Silo",
@@ -2230,7 +2351,8 @@
       8,
       8
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "Silo01"
     },
     {
      "ad": "Pipe Bridge",
@@ -2243,7 +2365,8 @@
       48,
       3
      ],
-     "aci": 47
+     "aci": 47,
+     "model": "PipeBridge01"
     },
     {
      "ad": "Depot Shed",
@@ -2256,7 +2379,8 @@
       22,
       12
      ],
-     "aci": 8
+     "aci": 188,
+     "model": "DepotShed01"
     },
     {
      "ad": "Launch Tower",
@@ -2270,7 +2394,8 @@
       12
      ],
      "aci": 0,
-     "not": "Kalkış kulesi, dar platform"
+     "not": "Kalkış kulesi, dar platform",
+     "model": "KalkisKulesi01"
     },
     {
      "ad": "The Lighthouse",
@@ -2283,7 +2408,8 @@
       9,
       9
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "DenizFeneri01"
     },
     {
      "ad": "Keeper's Cottage",
@@ -2297,46 +2423,50 @@
       7
      ],
      "aci": 10,
-     "not": "Cormac (karabatak)"
+     "not": "Cormac (karabatak)",
+     "model": "BekciKulubesi"
     },
     {
      "ad": "Fish Market",
      "tur": "yapi",
      "konum": [
-      226,
-      -348
+      275,
+      -352
      ],
      "boyut": [
       18,
       12
      ],
-     "aci": 90
+     "aci": -90,
+     "model": "FishMarket01"
     },
     {
      "ad": "Harbor Office",
      "tur": "yapi",
      "konum": [
-      226,
-      -402
+      274,
+      -406
      ],
      "boyut": [
       12,
       9
      ],
-     "aci": 90
+     "aci": -90,
+     "model": "HarborOffice01"
     },
     {
      "ad": "Net Loft",
      "tur": "yapi",
      "konum": [
-      224,
-      -456
+      274,
+      -458
      ],
      "boyut": [
       20,
       12
      ],
-     "aci": 90
+     "aci": -90,
+     "model": "NetLoft01"
     },
     {
      "ad": "Pier 1",
@@ -2349,7 +2479,8 @@
       52,
       5
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "Iskele52x5"
     },
     {
      "ad": "Pier 2",
@@ -2362,7 +2493,8 @@
       52,
       5
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "Iskele52x5"
     },
     {
      "ad": "Pier 3",
@@ -2375,7 +2507,8 @@
       42,
       5
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "Iskele42x5"
     },
     {
      "ad": "Sailboat",
@@ -2458,7 +2591,8 @@
       3,
       3
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "Samandira01"
     },
     {
      "ad": "Storky's House",
@@ -2472,7 +2606,8 @@
       7.6
      ],
      "aci": -20,
-     "not": "Oyun burada başlar"
+     "not": "Oyun burada başlar",
+     "model": "StorkyEvi"
     },
     {
      "ad": "Percy's House",
@@ -2485,7 +2620,8 @@
       9,
       7
      ],
-     "aci": -75
+     "aci": -75,
+     "model": "PercyEvi"
     },
     {
      "ad": "Simoné's Villa",
@@ -2498,20 +2634,22 @@
       13,
       9
      ],
-     "aci": -88
+     "aci": -88,
+     "model": "SimoneVilla"
     },
     {
      "ad": "Omar's House",
      "tur": "ozelEv",
      "konum": [
-      96,
-      -178
+      101,
+      -172
      ],
      "boyut": [
       9,
       7
      ],
-     "aci": -5
+     "aci": -5,
+     "model": "OmarEvi"
     },
     {
      "ad": "Janice's House",
@@ -2524,7 +2662,8 @@
       9,
       7
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "JaniceEvi"
     },
     {
      "ad": "Reed House 1",
@@ -2610,6 +2749,96 @@
       7.3
      ],
      "aci": -31
+    },
+    {
+     "ad": "Plume House 1",
+     "tur": "yapi",
+     "model": "KusSiraEv02_Seftali",
+     "konum": [
+      -96,
+      -100.5
+     ],
+     "boyut": [
+      8,
+      8.5
+     ],
+     "aci": -18,
+     "not": "Plume Square'e bakar"
+    },
+    {
+     "ad": "Plume House 2",
+     "tur": "yapi",
+     "model": "KusSiraEv04_Hardal",
+     "konum": [
+      -106.5,
+      -103
+     ],
+     "boyut": [
+      7.6,
+      9
+     ],
+     "aci": -8,
+     "not": "Plume Square'e bakar"
+    },
+    {
+     "ad": "Plume House 3",
+     "tur": "yapi",
+     "model": "KusSiraEv01_Krem",
+     "konum": [
+      -116.4,
+      -101.5
+     ],
+     "boyut": [
+      7,
+      8
+     ],
+     "aci": 14,
+     "not": "Plume Square'e bakar"
+    },
+    {
+     "ad": "Plume House 4",
+     "tur": "yapi",
+     "model": "KusSiraEv05_Krem",
+     "konum": [
+      -153.5,
+      -72
+     ],
+     "boyut": [
+      8.4,
+      8.2
+     ],
+     "aci": -90,
+     "not": "Plume Square'e bakar"
+    },
+    {
+     "ad": "Plume House 5",
+     "tur": "yapi",
+     "model": "KusSiraEv03_AcikSari",
+     "konum": [
+      -154.5,
+      -62.5
+     ],
+     "boyut": [
+      6.6,
+      8
+     ],
+     "aci": -90,
+     "not": "Plume Square'e bakar"
+    },
+    {
+     "ad": "Plume House 6",
+     "tur": "yapi",
+     "model": "KusSiraEv02_Nane",
+     "konum": [
+      -154,
+      -53.5
+     ],
+     "boyut": [
+      8,
+      8.5
+     ],
+     "aci": -90,
+     "not": "Plume Square'e bakar"
     }
    ],
    "agaclar": [
@@ -2836,8 +3065,8 @@
      "sinif": "cadde",
      "noktalar": [
       [
-       -412,
-       -32
+       -406,
+       -30.7
       ],
       [
        -330,
@@ -2857,11 +3086,42 @@
       ]
      ],
      "cephe": {
-      "adim": 10.5,
-      "geri": 0,
       "set": "S",
-      "bosOran": 0.1
-     }
+      "geri": 1.4,
+      "bas": 26,
+      "son": 4,
+      "sira": [
+       5,
+       9
+      ],
+      "gecit": [
+       2.6,
+       3.6
+      ],
+      "acik": [
+       [
+        44,
+        47
+       ],
+       [
+        112,
+        115
+       ],
+       [
+        176,
+        179
+       ],
+       [
+        232,
+        235
+       ],
+       [
+        288,
+        291
+       ]
+      ]
+     },
+     "kaldirim": 1.4
     },
     {
      "ad": "North Avenue",
@@ -2966,12 +3226,16 @@
      "sinif": "cadde",
      "noktalar": [
       [
-       -418,
-       -52
+       -394,
+       -38
       ],
       [
-       -360,
-       -98
+       -388,
+       -62
+      ],
+      [
+       -352,
+       -100
       ],
       [
        -260,
@@ -3039,10 +3303,17 @@
       ]
      ],
      "cephe": {
-      "adim": 9,
-      "geri": 0,
       "set": "E",
-      "bosOran": 0.15
+      "geri": 1.8,
+      "bas": 9,
+      "sira": [
+       3,
+       6
+      ],
+      "gecit": [
+       6,
+       10
+      ]
      }
     },
     {
@@ -3063,10 +3334,17 @@
       ]
      ],
      "cephe": {
-      "adim": 9,
-      "geri": 0,
       "set": "E",
-      "bosOran": 0.15
+      "geri": 0.6,
+      "bas": 21,
+      "sira": [
+       3,
+       6
+      ],
+      "gecit": [
+       6,
+       10
+      ]
      }
     },
     {
@@ -3087,10 +3365,17 @@
       ]
      ],
      "cephe": {
-      "adim": 9,
-      "geri": 0,
       "set": "E",
-      "bosOran": 0.15
+      "geri": 0.6,
+      "bas": 21,
+      "sira": [
+       3,
+       6
+      ],
+      "gecit": [
+       6,
+       10
+      ]
      }
     },
     {
@@ -3119,10 +3404,17 @@
       ]
      ],
      "cephe": {
-      "adim": 9,
-      "geri": 0,
       "set": "E",
-      "bosOran": 0.15
+      "geri": 0.6,
+      "bas": 2,
+      "sira": [
+       3,
+       6
+      ],
+      "gecit": [
+       6,
+       10
+      ]
      }
     },
     {
@@ -3151,10 +3443,17 @@
       ]
      ],
      "cephe": {
-      "adim": 9,
-      "geri": 0,
       "set": "E",
-      "bosOran": 0.15
+      "geri": 0.6,
+      "bas": 2,
+      "sira": [
+       3,
+       6
+      ],
+      "gecit": [
+       6,
+       10
+      ]
      }
     },
     {
@@ -3175,10 +3474,17 @@
       ]
      ],
      "cephe": {
-      "adim": 9,
-      "geri": 0,
       "set": "E",
-      "bosOran": 0.15
+      "geri": 0.6,
+      "bas": 21,
+      "sira": [
+       3,
+       6
+      ],
+      "gecit": [
+       6,
+       10
+      ]
      }
     },
     {
@@ -3186,12 +3492,16 @@
      "sinif": "sokak",
      "noktalar": [
       [
-       -418,
-       -52
+       -389,
+       -60
       ],
       [
-       -470,
-       -112
+       -432,
+       -86
+      ],
+      [
+       -473,
+       -118
       ],
       [
        -522,
@@ -3207,10 +3517,18 @@
       ]
      ],
      "cephe": {
-      "adim": 13,
+      "set": "B",
       "geri": 2,
       "yan": "sol",
-      "set": "B"
+      "bas": 8,
+      "sira": [
+       1,
+       1
+      ],
+      "gecit": [
+       3,
+       5
+      ]
      }
     },
     {
@@ -3644,8 +3962,12 @@
        -72
       ],
       [
-       -70,
-       -34
+       -100,
+       -42
+      ],
+      [
+       -85,
+       -20
       ]
      ]
     },
@@ -3720,12 +4042,16 @@
        -40
       ],
       [
-       32,
-       0
+       40,
+       -4
       ],
       [
-       22,
-       44
+       56,
+       18
+      ],
+      [
+       56,
+       47
       ],
       [
        -75,
@@ -3999,7 +4325,8 @@
        -325,
        492
       ]
-     ]
+     ],
+     "agac": "limon"
     },
     {
      "ad": "Old Mill Meadow",
@@ -4579,7 +4906,7 @@
      "aci": 10
     },
     {
-     "ad": "Peach Orchard",
+     "ad": "Orange Orchard",
      "tur": "meyve",
      "noktalar": [
       [
@@ -4599,7 +4926,8 @@
        -516
       ]
      ],
-     "aci": 4
+     "aci": 4,
+     "agac": "portakal"
     },
     {
      "ad": "North Trees",
@@ -4622,7 +4950,8 @@
        660
       ]
      ],
-     "ara": 38
+     "ara": 13,
+     "kume": true
     },
     {
      "ad": "South Trees",
@@ -4645,7 +4974,8 @@
        -120
       ]
      ],
-     "ara": 38
+     "ara": 13,
+     "kume": true
     },
     {
      "ad": "East Trees",
@@ -4668,7 +4998,38 @@
        220
       ]
      ],
-     "ara": 38
+     "ara": 13,
+     "kume": true
+    },
+    {
+     "ad": "Fisherman's Corner",
+     "tur": "meydan",
+     "noktalar": [
+      [
+       -432,
+       -92
+      ],
+      [
+       -398,
+       -72
+      ],
+      [
+       -382,
+       -78
+      ],
+      [
+       -360,
+       -99
+      ],
+      [
+       -392,
+       -113
+      ],
+      [
+       -438,
+       -109
+      ]
+     ]
     }
    ],
    "yapilar": [
@@ -4680,11 +5041,12 @@
       62
      ],
      "boyut": [
-      30,
-      20
+      32,
+      24
      ],
-     "aci": 0,
-     "not": "Belediye; çatısı Kids' Dare'de"
+     "aci": 180,
+     "not": "Belediye; çatısı Kids' Dare'de",
+     "model": "BelediyeBinasi02"
     },
     {
      "ad": "Fountain",
@@ -4697,46 +5059,51 @@
       10,
       10
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "MeydanCesmesi01",
+     "olcek": 2
     },
     {
      "ad": "Harbor Arch",
      "tur": "kemer",
      "konum": [
       -394,
-      -30
+      -28.5
      ],
      "boyut": [
       16,
       3
      ],
-     "aci": 75
+     "aci": 102,
+     "model": "LimanKemeri02"
     },
     {
      "ad": "Harbor Master",
      "tur": "yapi",
      "konum": [
-      -452,
-      -150
+      -455,
+      -120
      ],
      "boyut": [
       12,
       10
      ],
-     "aci": -40
+     "aci": 48,
+     "model": "HarborMaster01"
     },
     {
      "ad": "Fish Hall",
      "tur": "yapi",
      "konum": [
-      -505,
-      -205
+      -521,
+      -195
      ],
      "boyut": [
       20,
       12
      ],
-     "aci": -50
+     "aci": 54,
+     "model": "FishHall01"
     },
     {
      "ad": "Pier 1",
@@ -4749,7 +5116,8 @@
       60,
       6
      ],
-     "aci": 135
+     "aci": 135,
+     "model": "Iskele60x6"
     },
     {
      "ad": "Pier 2",
@@ -4762,7 +5130,8 @@
       60,
       6
      ],
-     "aci": 135
+     "aci": 135,
+     "model": "Iskele60x6"
     },
     {
      "ad": "The Daisy",
@@ -4832,8 +5201,9 @@
       9,
       9
      ],
-     "aci": 0,
-     "not": "En yüksek yer; arkasında helezon"
+     "aci": 180,
+     "not": "En yüksek yer; arkasında helezon",
+     "model": "CanKulesi02"
     },
     {
      "ad": "Mayor's House",
@@ -4846,34 +5216,37 @@
       18,
       13
      ],
-     "aci": -20,
-     "not": "Başkan Rosa; M9 teslim noktası"
+     "aci": 90,
+     "not": "Başkan Rosa; M9 teslim noktası",
+     "model": "MayorsHouse01"
     },
     {
      "ad": "Olive Farm",
      "tur": "ozelEv",
      "konum": [
-      440,
-      -252
+      428,
+      -230
      ],
      "boyut": [
       16,
       11
      ],
-     "aci": 10
+     "aci": 180,
+     "model": "OliveFarm01"
     },
     {
      "ad": "Barn",
      "tur": "yapi",
      "konum": [
-      466,
-      -282
+      462,
+      -285
      ],
      "boyut": [
       14,
       9
      ],
-     "aci": 10
+     "aci": -29,
+     "model": "Barn01"
     },
     {
      "ad": "Beach Kiosk",
@@ -4886,7 +5259,8 @@
       8,
       6
      ],
-     "aci": 5
+     "aci": 5,
+     "model": "BeachKiosk01"
     },
     {
      "ad": "Lifeguard Tower",
@@ -4899,7 +5273,8 @@
       4,
       4
      ],
-     "aci": 0
+     "aci": 180,
+     "model": "LifeguardTower01"
     },
     {
      "ad": "Timmy's House",
@@ -4912,7 +5287,8 @@
       14,
       11
      ],
-     "aci": -72
+     "aci": -72,
+     "model": "TimmysHouse01"
     },
     {
      "ad": "Hammock House",
@@ -4926,7 +5302,8 @@
       11
      ],
      "aci": 0,
-     "not": "M3: bahçede hamakta uyuyan baba"
+     "not": "M3: bahçede hamakta uyuyan baba",
+     "model": "HammockHouse01"
     },
     {
      "ad": "Old Mill",
@@ -5026,6 +5403,261 @@
       3.8
      ],
      "aci": -15
+    },
+    {
+     "ad": "North Corner Shop",
+     "tur": "yapi",
+     "model": "DukkanliEv03_Beyaz",
+     "konum": [
+      -130.5,
+      320
+     ],
+     "boyut": [
+      11,
+      12
+     ],
+     "aci": -72,
+     "not": "North Villas girişi; North Avenue'ye bakar"
+    },
+    {
+     "ad": "South Corner Shop",
+     "tur": "yapi",
+     "model": "DukkanliEv01_Krem",
+     "konum": [
+      -66,
+      -262
+     ],
+     "boyut": [
+      10,
+      12
+     ],
+     "aci": -90,
+     "not": "South Villas girişi; South Road'a bakar"
+    },
+    {
+     "ad": "Bridge Corner Shop",
+     "tur": "yapi",
+     "model": "DukkanliEv02_EskiSari",
+     "konum": [
+      138,
+      -39
+     ],
+     "boyut": [
+      9,
+      12
+     ],
+     "aci": 0,
+     "not": "Central Villas girişi; East Road'a bakar"
+    },
+    {
+     "ad": "East Corner Shop",
+     "tur": "yapi",
+     "model": "DukkanliEv01_Beyaz",
+     "konum": [
+      586,
+      36.5
+     ],
+     "boyut": [
+      10,
+      12
+     ],
+     "aci": 8,
+     "not": "East Villas girişi; East Road'a bakar"
+    },
+    {
+     "ad": "Square Shop 1",
+     "tur": "yapi",
+     "model": "DukkanliEv02_Seftali",
+     "konum": [
+      -75.6,
+      -37.5
+     ],
+     "boyut": [
+      9,
+      12
+     ],
+     "aci": -5.5,
+     "not": "Fountain Square'in güney cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 2",
+     "tur": "yapi",
+     "model": "DukkanliEv01_Krem",
+     "konum": [
+      -64.9,
+      -38.6
+     ],
+     "boyut": [
+      10,
+      12
+     ],
+     "aci": -5.5,
+     "not": "Fountain Square'in güney cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 3",
+     "tur": "yapi",
+     "model": "DukkanliEv03_Terrakota",
+     "konum": [
+      -53.2,
+      -39.8
+     ],
+     "boyut": [
+      11,
+      12
+     ],
+     "aci": -5.5,
+     "not": "Fountain Square'in güney cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 4",
+     "tur": "yapi",
+     "model": "DukkanliEv02_EskiSari",
+     "konum": [
+      -28.5,
+      -42.2
+     ],
+     "boyut": [
+      9,
+      12
+     ],
+     "aci": -5.5,
+     "not": "Fountain Square'in güney cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 5",
+     "tur": "yapi",
+     "model": "DukkanliEv03_Beyaz",
+     "konum": [
+      -17.3,
+      -43.3
+     ],
+     "boyut": [
+      11,
+      12
+     ],
+     "aci": -5.5,
+     "not": "Fountain Square'in güney cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 6",
+     "tur": "yapi",
+     "model": "DukkanliEv01_Beyaz",
+     "konum": [
+      -5.6,
+      -44.4
+     ],
+     "boyut": [
+      10,
+      12
+     ],
+     "aci": -5.5,
+     "not": "Fountain Square'in güney cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 7",
+     "tur": "yapi",
+     "model": "DukkanliEv02_Seftali",
+     "konum": [
+      5.25,
+      -45.5
+     ],
+     "boyut": [
+      9,
+      12
+     ],
+     "aci": -5.5,
+     "not": "Fountain Square'in güney cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 8",
+     "tur": "yapi",
+     "model": "DukkanliEv03_Beyaz",
+     "konum": [
+      -67,
+      54
+     ],
+     "boyut": [
+      11,
+      12
+     ],
+     "aci": 180,
+     "not": "Fountain Square'in kuzey cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 9",
+     "tur": "yapi",
+     "model": "DukkanliEv01_Krem",
+     "konum": [
+      -55.3,
+      54
+     ],
+     "boyut": [
+      10,
+      12
+     ],
+     "aci": 180,
+     "not": "Fountain Square'in kuzey cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 10",
+     "tur": "yapi",
+     "model": "DukkanliEv02_EskiSari",
+     "konum": [
+      -28,
+      54
+     ],
+     "boyut": [
+      9,
+      12
+     ],
+     "aci": 180,
+     "not": "Fountain Square'in kuzey cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 11",
+     "tur": "yapi",
+     "model": "DukkanliEv03_Terrakota",
+     "konum": [
+      -16.8,
+      54
+     ],
+     "boyut": [
+      11,
+      12
+     ],
+     "aci": 180,
+     "not": "Fountain Square'in kuzey cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 12",
+     "tur": "yapi",
+     "model": "DukkanliEv01_Beyaz",
+     "konum": [
+      -5.1,
+      54
+     ],
+     "boyut": [
+      10,
+      12
+     ],
+     "aci": 180,
+     "not": "Fountain Square'in kuzey cephesi; meydana bakar"
+    },
+    {
+     "ad": "Square Shop 13",
+     "tur": "yapi",
+     "model": "DukkanliEv02_Seftali",
+     "konum": [
+      5.7,
+      54
+     ],
+     "boyut": [
+      9,
+      12
+     ],
+     "aci": 180,
+     "not": "Fountain Square'in kuzey cephesi; meydana bakar"
     }
    ],
    "agaclar": [],
@@ -5044,8 +5676,8 @@
      "tur": "karakter",
      "ad": "Başkan Rosa · M9 teslimi",
      "konum": [
-      368,
-      220
+      354,
+      231
      ]
     },
     {
@@ -5060,8 +5692,8 @@
      "tur": "karakter",
      "ad": "M3 hamaktaki baba",
      "konum": [
-      232,
-      -205
+      233.8,
+      -200.4
      ]
     },
     {
@@ -5108,8 +5740,8 @@
      "tur": "yanGorev",
      "ad": "Çiftçi ve keçi",
      "konum": [
-      440,
-      -268
+      446,
+      -240
      ]
     },
     {
@@ -5367,7 +5999,8 @@
       16
      ],
      "aci": 12,
-     "not": "Yıkık kule (simge)"
+     "not": "Yıkık kule (simge)",
+     "model": "YikikKule01"
     },
     {
      "ad": "Bastion",
@@ -5380,7 +6013,8 @@
       14,
       14
      ],
-     "aci": 20
+     "aci": 20,
+     "model": "Bastion01"
     },
     {
      "ad": "Bastion",
@@ -5393,7 +6027,8 @@
       14,
       14
      ],
-     "aci": 20
+     "aci": 20,
+     "model": "Bastion02"
     },
     {
      "ad": "Bastion",
@@ -5406,7 +6041,8 @@
       14,
       14
      ],
-     "aci": 20
+     "aci": 20,
+     "model": "Bastion01"
     },
     {
      "ad": "Bastion",
@@ -5419,7 +6055,8 @@
       14,
       14
      ],
-     "aci": 20
+     "aci": 20,
+     "model": "Bastion02"
     },
     {
      "ad": "Bastion",
@@ -5432,7 +6069,8 @@
       14,
       14
      ],
-     "aci": 20
+     "aci": 20,
+     "model": "Bastion01"
     },
     {
      "ad": "Bastion",
@@ -5445,7 +6083,8 @@
       14,
       14
      ],
-     "aci": 20
+     "aci": 20,
+     "model": "Bastion02"
     },
     {
      "ad": "Inner Arch",
@@ -5458,7 +6097,8 @@
       12,
       3
      ],
-     "aci": 30
+     "aci": 30,
+     "model": "KaleKapisi01"
     },
     {
      "ad": "Jetty",
@@ -5468,10 +6108,11 @@
       -172
      ],
      "boyut": [
-      5,
-      34
+      34,
+      5
      ],
-     "aci": 0
+     "aci": -90,
+     "model": "Iskele34x5"
     }
    ],
    "noktalar": [
@@ -5676,7 +6317,8 @@
       10
      ],
      "aci": 80,
-     "not": "Kemer kaya (simge)"
+     "not": "Kemer kaya (simge)",
+     "model": "ArchRock01"
     },
     {
      "ad": "Echo Rock",
@@ -5689,7 +6331,8 @@
       16,
       12
      ],
-     "aci": 10
+     "aci": 10,
+     "model": "EchoRock01"
     },
     {
      "ad": "Echo Rock",
@@ -5702,7 +6345,8 @@
       16,
       12
      ],
-     "aci": -20
+     "aci": -20,
+     "model": "EchoRock02"
     },
     {
      "ad": "Echo Rock",
@@ -5715,7 +6359,8 @@
       16,
       12
      ],
-     "aci": 30
+     "aci": 30,
+     "model": "EchoRock01"
     }
    ],
    "noktalar": [
@@ -5980,7 +6625,8 @@
       8
      ],
      "aci": 0,
-     "not": "Tek palmiye (simge)"
+     "not": "Tek palmiye (simge)",
+     "model": "LonePalm01"
     },
     {
      "ad": "Lagoon Pier",
@@ -5990,10 +6636,11 @@
       78
      ],
      "boyut": [
-      5,
-      40
+      40,
+      5
      ],
-     "aci": 0
+     "aci": -90,
+     "model": "Iskele40x5"
     },
     {
      "ad": "Bottle",
@@ -6006,7 +6653,8 @@
       2,
       2
      ],
-     "aci": 0
+     "aci": 0,
+     "model": "Sise01"
     }
    ],
    "noktalar": [
@@ -6278,8 +6926,9 @@
       11,
       11
      ],
-     "aci": 0,
-     "not": "Büyük değirmen (simge); kanatları döner"
+     "aci": 180,
+     "not": "Büyük değirmen (simge); kanatları döner",
+     "model": "DegirmenGovde01"
     },
     {
      "ad": "Miller's House",
@@ -6292,7 +6941,8 @@
       12,
       9
      ],
-     "aci": 15
+     "aci": -80,
+     "model": "MillersHouse01"
     },
     {
      "ad": "Grain Shed",
@@ -6305,7 +6955,8 @@
       10,
       7
      ],
-     "aci": 15
+     "aci": -80,
+     "model": "GrainShed01"
     }
    ],
    "noktalar": [
