@@ -64,7 +64,7 @@ def hafif_pencere(m, nokta, yon, gen, yuk, cerceve, cam="D11.13", kepenk=None):
     P, aci = _P(nokta, yon)
     c = 0.06
     m._kutu_r(P(0, c / 2, yuk / 2), (gen, c, yuk + 0.1), aci, cerceve)
-    m._levha(P(0, c + 0.03, yuk / 2), gen - 0.22, yuk - 0.22, aci, cam)
+    m._levha(P(0, c + 0.012, yuk / 2), gen - 0.22, yuk - 0.22, aci, cam)
     if kepenk:
         kg = gen * 0.48
         for s in (-1, 1):
@@ -78,7 +78,7 @@ def vitrin(m, nokta, yon, gen, yuk, cerceve, cam="D11.13"):
     m._kutu_r(P(0, c / 2, yuk / 2), (gen, c, yuk), aci, cerceve)
     yg = (gen - 0.3) / 2
     for s in (-1, 1):
-        m._levha(P(s * (yg / 2 + 0.05), c + 0.03, yuk / 2 + 0.05), yg, yuk - 0.35, aci, cam)
+        m._levha(P(s * (yg / 2 + 0.05), c + 0.012, yuk / 2 + 0.05), yg, yuk - 0.35, aci, cam)
 
 
 def tente(m, nokta, yon, gen, cikis, dusus, renkler, serit=5):
@@ -90,11 +90,13 @@ def tente(m, nokta, yon, gen, cikis, dusus, renkler, serit=5):
         h = renkler[i % len(renkler)]
         v = [P(a, 0, 0), P(b, 0, 0), P(b, cikis, -dusus), P(a, cikis, -dusus)]
         f = m.bm.faces.new([m.bm.verts.new(p) for p in v])
+        f.normal_update()
         if f.normal.z < 0:
             f.normal_flip()
         m._boya([f], h)
         v2 = [P(a, cikis, -dusus), P(b, cikis, -dusus), P(b, cikis, -dusus - 0.3), P(a, cikis, -dusus - 0.3)]
         f2 = m.bm.faces.new([m.bm.verts.new(p) for p in v2])
+        f2.normal_update()
         if f2.normal.dot((P(0, 1, 0) - P(0, 0, 0))) < 0:
             f2.normal_flip()
         m._boya([f2], h)
@@ -103,15 +105,14 @@ def tente(m, nokta, yon, gen, cikis, dusus, renkler, serit=5):
         v = [P(s * gen / 2, 0, 0), P(s * gen / 2, cikis, -dusus), P(s * gen / 2, cikis, -dusus - 0.3)]
         f = m.bm.faces.new([m.bm.verts.new(p) for p in v])
         nx = (P(s, 0, 0) - P(0, 0, 0))
+        f.normal_update()
         if f.normal.dot(nx) < 0:
             f.normal_flip()
         m._boya([f], renkler[0])
 
 
 def saksi(m, x, y, z, cicek, olcek=1.0):
-    s = olcek
-    m.kutu((x, y, z + 0.17 * s), (0.4 * s, 0.4 * s, 0.34 * s), "D8.12", ust=False)
-    m.kutu((x, y, z + 0.47 * s), (0.5 * s, 0.5 * s, 0.26 * s), cicek)
+    gercek_saksi(m, x, y, z, cicek, olcek)
 
 
 def cati_kur(m, b, O, hucre, alin, sacak):
@@ -228,8 +229,9 @@ def ev_kur(m, tanim, renk, olcek=1.0):
         for s in (-1, 1):
             m.kutu((bx + s * (bg / 2 - 0.06), ana.y1 + 0.6, bz + 0.45), (0.12, 0.96, 0.9), renk.get("silme", renk["duvar"]))
         hafif_pencere(m, (bx, ana.y1, bz + 0.05), "+y", 1.0, 2.1, renk["cerceve"], kepenk=renk.get("kepenk"))
+        kg = min(1.1, bg / 2 - 0.35)
         for s in (-1, 1):
-            saksi(m, bx + s * (bg / 2 - 0.35), ana.y1 + 0.95, bz, renk.get("cicek", "D12.2"))
+            balkon_kasasi(m, bx + s * (bg / 2 - kg / 2 - 0.15), ana.y1 + 1.2, bz + 0.55, kg, renk.get("cicek", "D12.2"))
         m.carpisma_kutu((bx, ana.y1 + 0.6, bz + 0.36), (bg, 1.2, 0.9))
 
     # dış merdiven (Ege): ana bloğun -x yüzü boyunca, önden arkaya yükselir

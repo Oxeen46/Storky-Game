@@ -71,6 +71,7 @@ def bant(m, alt, ust, z0, z1, hucre):
 
 def kapak(m, pts, z, hucre, asagi=True):
     f = m.bm.faces.new([m.bm.verts.new((x, y, z)) for x, y in pts])
+    f.normal_update()
     if (f.normal.z > 0) == asagi:
         f.normal_flip()
     m._boya([f], hucre)
@@ -81,6 +82,7 @@ def disk(m, P, r, dn, hucre, n=8, dz=0.0, aci=0.0):
     f = m.bm.faces.new([m.bm.verts.new(P(r * math.cos(2 * math.pi * i / n + math.pi / n), dn,
                                           dz + r * math.sin(2 * math.pi * i / n + math.pi / n)))
                         for i in range(n)])
+    f.normal_update()
     if f.normal.dot(P(0, 1, 0) - P(0, 0, 0)) < 0:
         f.normal_flip()
     m._boya([f], hucre)
@@ -93,6 +95,7 @@ def kemerli(m, P, w, h, dn, hucre, n=4):
         pts.append((w / 2 * math.cos(t), h - w / 2 + w / 2 * math.sin(t)))
     pts.append((-w / 2, h - w / 2))
     f = m.bm.faces.new([m.bm.verts.new(P(x, dn, z)) for x, z in pts])
+    f.normal_update()
     if f.normal.dot(P(0, 1, 0) - P(0, 0, 0)) < 0:
         f.normal_flip()
     m._boya([f], hucre)
@@ -177,12 +180,14 @@ def kapi_kus(m, c, n, renk, w=0.75, h=1.4, sacak=True):
         v = [P(-w / 2 - 0.35, 0.0, z + 0.25), P(w / 2 + 0.35, 0.0, z + 0.25),
              P(w / 2 + 0.35, 0.75, z - 0.15), P(-w / 2 - 0.35, 0.75, z - 0.15)]
         f = m.bm.faces.new([m.bm.verts.new(p) for p in v])
+        f.normal_update()
         if f.normal.z < 0:
             f.normal_flip()
         m._boya([f], renk["saz"])
         v2 = [P(-w / 2 - 0.35, 0.75, z - 0.15), P(w / 2 + 0.35, 0.75, z - 0.15),
               P(w / 2 + 0.35, 0.75, z - 0.35), P(-w / 2 - 0.35, 0.75, z - 0.35)]
         f2 = m.bm.faces.new([m.bm.verts.new(p) for p in v2])
+        f2.normal_update()
         if f2.normal.dot(P(0, 1, 0) - P(0, 0, 0)) < 0:
             f2.normal_flip()
         m._boya([f2], renk["saz_koyu"])
@@ -236,8 +241,7 @@ def kus_evi(m, govdeler, renk, kapi_yuzu=None, ekler=None):
         z1, tepe = ust[id(g)]
         baca_kus(m, x, y, z1, tepe - 0.15)
     for (x, y) in ekler.get("saksi", ()):
-        m.kutu((x, y, 0.15), (0.35, 0.35, 0.3), "D8.12", ust=False)
-        m.kutu((x, y, 0.4), (0.42, 0.42, 0.22), renk.get("cicek", "D12.1"))
+        gercek_saksi(m, x, y, 0.0, renk.get("cicek", "D12.1"), 0.85)
     return m
 
 

@@ -104,8 +104,12 @@ def head_office(m):
     P, aci = _P((0, D / 2 + 3.0, 0), "+y")
     _kus["disk"](m, P, 1.3, 0.05, PIRINC, n=12, dz=9.0)
     _kus["disk"](m, P, 1.0, 0.08, "D7.5", n=12, dz=9.0)
-    m._kutu_r(P(0.35, 0.1, 9.15), (0.1, 0.04, 0.7), aci, METAL_K)
-    m._kutu_r(P(0.0, 0.1, 9.4), (0.1, 0.04, 0.9), aci, METAL_K)
+    for k in range(12):                                   # saat çizgileri, merkezden çıkan akrep ve yelkovan
+        a = k * math.pi / 6
+        m._kutu_r(P(math.sin(a) * 0.84, 0.095, 9.0 + math.cos(a) * 0.84), (0.07, 0.03, 0.2 if k % 3 == 0 else 0.11), aci, METAL_K, don_y=a)
+    for a, boy, en, dn in ((math.radians(305), 0.5, 0.13, 0.11), (math.radians(60), 0.78, 0.09, 0.14)):
+        m._kutu_r(P(math.sin(a) * (boy / 2 - 0.08), dn, 9.0 + math.cos(a) * (boy / 2 - 0.08)), (en, 0.03, boy + 0.16), aci, METAL_K, don_y=a)
+    _kus["disk"](m, P, 0.12, 0.165, PIRINC, n=8, dz=9.0)
     dikdortgen_pencereler(m, 0, 0, W, D, (1.0, 4.0, 7.0), 1.3, 1.8, PIRINC, aralik=3.4, atla_on=(-1, 0, 1, -4, 4))
     for x in (-11, 11):
         baca(m, x, -4, H, 4.0, 0.7, TUGLA_A, "D13.0")
@@ -312,12 +316,7 @@ def hammock_house(m):
     tanim = dict(bloklar=[Blok(-7, -5.5, 3, 3, 1, ana=True), Blok(3, -5.5, 7, 0, 1, cati="bes", yon="y")], kapi=-2,
                  ekler=dict(baca=(-4, -2), kapi_saksi=(1,)))
     ev_kur(m, tanim, vrenk("D10.13", "D9.7", "D3.2", "D12.2"))
-    # bahçede hamak: iki direk + sarkık bez
-    for x in (-1, 4.5):
-        m.kutu((x, 4.6, 0.9), (0.18, 0.18, 1.8), AHSAP, ust=True)
-    pts = [(-0.9, 4.6, 1.5), (1.75, 4.6, 0.75), (4.4, 4.6, 1.5)]
-    for (a, b) in ((pts[0], pts[1]), (pts[1], pts[2])):
-        boru(m, a, b, 0.32, "D13.1", kenar=6)
+    # bahçedeki hamak ayrı modeldir (Hamak01): yerleştirmede (1.75, 4.6, 0) noktasına konur
 
 
 def olive_farm(m):
@@ -358,7 +357,21 @@ def lifeguard_tower(m):
     hafif_pencere(m, (0, 1.0, h + 0.9), "+y", 1.8, 0.9, "D7.5")
     cati(m, 0, -0.3, 3.0, 2.6, h + 2.3, "piramit", "D13.7", egim=0.35, sacak=0.4)
     for i in range(5):
-        m.kutu((0, 2.2 + i * 0.45, h - 0.6 - i * 0.7), (1.0, 0.35, 0.08), AHSAP)
+        m.kutu((0, 2.2 + i * 0.45, h - 0.6 - i * 0.7), (1.1, 0.35, 0.08), AHSAP, alt=True)
+    for s in (-1, 1):                                     # merdivenin yan dikmeleri ve korkuluğu
+        a = math.atan2(0.45, 0.7)
+        bas, son = Vector((s * 0.58, 1.95, h - 0.02)), Vector((s * 0.58, 1.95 + (h + 0.28) * 0.45 / 0.7, -0.3))
+        m.kutu(tuple((bas + son) / 2), (0.08, 0.36, (son - bas).length), AHSAP_GRI_K, alt=True, don_x=a)
+        for p in (Vector((s * 0.62, 2.0, h)), Vector((s * 0.62, 2.0 + 2.8 * 0.45 / 0.7, h - 2.8))):
+            m.kutu((p.x, p.y, p.z + 0.4), (0.08, 0.08, 1.0), "D7.5")
+        o = Vector((s * 0.62, 2.0 + 1.4 * 0.45 / 0.7, h - 1.4 + 0.9))
+        m.kutu(tuple(o), (0.09, 0.09, 2.8 / math.cos(a) + 0.1), "D7.5", alt=True, don_x=a)
+        for yk in (0.45, 0.9):                            # platform korkuluğu
+            m.kutu((s * 1.93, 0, h + 0.1 + yk), (0.07, 3.9, 0.07), "D7.5", alt=True)
+            m.kutu((s * 1.28, 1.93, h + 0.1 + yk), (1.36, 0.07, 0.07), "D7.5", alt=True)
+        for px, py in ((1.93, 1.93), (1.93, 0), (1.93, -1.93), (0.62, 1.93)):
+            m.kutu((s * px, py, h + 0.55), (0.08, 0.08, 1.0), "D7.5")
+    m.carpisma_kabuk([(s * 0.6, y, z) for s in (-1, 1) for y, z in ((1.95, h), (1.95, h - 0.4), (4.4, -0.2), (4.1, -0.2))])
     m.carpisma_kutu((0, -0.3, h + 1.2), (3.0, 2.6, 2.8))
 
 

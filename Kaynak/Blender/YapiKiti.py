@@ -86,7 +86,7 @@ class Model:
         return [f for f in self.bm.faces if f.index == -1 or f not in once]
 
     # -------------------------------------------------- temel parçalar
-    def kutu(self, merkez, boyut, hucre, don_z=0.0, alt=False, ust=True, hucreler=None):
+    def kutu(self, merkez, boyut, hucre, don_z=0.0, alt=False, ust=True, hucreler=None, don_x=0.0):
         """Eksen hizalı kutu (don_z ile döner). alt=False ise zemindeki alt yüz silinir.
         hucreler: {'ust': h, 'yan': h, 'on': h} gibi yüze göre farklı hücre."""
         r = bmesh.ops.create_cube(self.bm, size=1.0)
@@ -112,7 +112,7 @@ class Model:
                     self._boya([f], hucreler["on"])
                 elif "yan" in hucreler and abs(n.z) < 0.1:
                     self._boya([f], hucreler["yan"])
-        self._donustur(vs, merkez, don_z)
+        self._donustur(vs, merkez, don_z, don_x)
         return kalan
 
     def silindir(self, merkez, yaricap, yukseklik, hucre, kenar=8, don_x=0.0, don_y=0.0,
@@ -255,6 +255,7 @@ class Model:
                     for i in range(n + 1)]
             vs = [self.bm.verts.new(P(px, 0.03, pz)) for px, pz in nokt]
             f = self.bm.faces.new(vs if True else vs)
+            f.normal_update()
             if f.normal.dot(R @ Vector((0, 1, 0))) < 0:
                 f.normal_flip()
             self._boya([f], cam)
@@ -295,6 +296,7 @@ class Model:
                     for i in range(n + 1)]
             vs = [self.bm.verts.new(P(px, 0.04, pz)) for px, pz in nokt]
             f = self.bm.faces.new(vs)
+            f.normal_update()
             if f.normal.dot(R @ Vector((0, 1, 0))) < 0:
                 f.normal_flip()
             self._boya([f], kanat)
@@ -322,6 +324,7 @@ class Model:
         pts = [c + R @ Vector(p) for p in ((-gen / 2, 0, -yuk / 2), (gen / 2, 0, -yuk / 2),
                                            (gen / 2, 0, yuk / 2), (-gen / 2, 0, yuk / 2))]
         f = self.bm.faces.new([self.bm.verts.new(p) for p in pts])
+        f.normal_update()
         if f.normal.dot(R @ Vector((0, 1, 0))) < 0:
             f.normal_flip()
         self._boya([f], hucre)
@@ -369,7 +372,7 @@ class Model:
     def bitir(self, klasor, tarih, onizle=True, ek_ad="Elle"):
         bm = self.bm
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        # Toplu normal hesabı yok: tek yüzlü camları rastgele ters çeviriyordu. Yönler parçada doğru kurulur.
         me = bpy.data.meshes.new(self.ad)
         bm.to_mesh(me)
         bm.free()
@@ -420,6 +423,86 @@ class Model:
         if onizle:
             onizleme(ob, taban + "_Onizleme.png")
         return ob
+
+
+# ---------------------------------------------------------------- Saksı (Oturum 26)
+def _halkalar(m, profil, hucreler, c, kenar, faz=0.0, R=None):
+    """(yarıçap, z) profilinden kapalı dönel yüzey; yarıçapı 0 olan uç tek noktadır. Dışa bakar."""
+    import itertools
+    R = R or Matrix.Identity(3)
+    H = []
+    for r, z in profil:
+        if r == 0:
+            H.append([m.bm.verts.new(Vector(c) + R @ Vector((0, 0, z)))])
+        else:
+            H.append([m.bm.verts.new(Vector(c) + R @ Vector((r * math.cos(faz + 2 * math.pi * i / kenar), r * math.sin(faz + 2 * math.pi * i / kenar), z)))
+                      for i in range(kenar)])
+    for a, b, h in zip(H, H[1:], hucreler):
+        y = []
+        for i in range(kenar):
+            j = (i + 1) % kenar
+            k = [a[i % len(a)], a[j % len(a)], b[j % len(b)], b[i % len(b)]]
+            k = [v for v, _ in itertools.groupby(k)]
+            if k[0] is k[-1]:
+                k.pop()
+            y.append(m.bm.faces.new(k))
+        m._boya(y, h)
+
+
+def gercek_saksi(m, x, y, z, cicek, olcek=1.0):
+    """Kapı ve balkon saksısı: kenarlı toprak saksı, toprak, sivri yapraklar, taç yapraklı çiçekler (~380 üçgen)."""
+    import random
+    g = random.Random(round(x * 71 + y * 131 + z * 17))
+    s = olcek
+    _halkalar(m, [(0.13 * s, 0), (0.19 * s, 0.25 * s), (0.225 * s, 0.26 * s), (0.225 * s, 0.33 * s), (0.18 * s, 0.33 * s), (0.17 * s, 0.28 * s), (0, 0.29 * s)],
+              ["D8.12", "D8.11", "D8.13", "D8.13", "D8.12", "D4.1"], (x, y, z), 10)
+    _bitki(m, x, y, z, cicek, s, g)
+
+
+def balkon_kasasi(m, x, y, z, gen, cicek):
+    """Balkon korkuluğunun dışına asılan çiçek kasası; y: korkuluğun dış yüzü, z: kasanın altı. +Y'ye çıkar."""
+    import random
+    g = random.Random(round(x * 37 + y * 91 + z * 13))
+    m.kutu((x, y + 0.13, z + 0.12), (gen, 0.22, 0.24), "D8.12", alt=True, ust=False)
+    for s in (-1, 1):
+        m.kutu((x, y + 0.13 + s * 0.105, z + 0.23), (gen + 0.05, 0.05, 0.06), "D8.13", alt=True)
+        m.kutu((x + s * (gen / 2), y + 0.13, z + 0.23), (0.05, 0.26, 0.06), "D8.13", alt=True)
+    m.kutu((x, y + 0.13, z + 0.1), (gen - 0.02, 0.2, 0.22), "D4.1")
+    n = max(2, round(gen / 0.42))
+    for i in range(n):
+        _bitki(m, x + gen * ((i + 0.5) / n - 0.5), y + 0.14, z - 0.02, cicek, 0.8, g, 7, 5)
+
+
+def _bitki(m, x, y, z, cicek, s, g, k=9, adet=7):
+    """Saksıdaki yaprak kümesi ve çiçekler; toprak yüzü z + 0.28 s."""
+    for i in range(k):                                                   # yapraklar: ortadan katlı, dışa yatık
+        a = 2 * math.pi * i / k + g.uniform(-0.15, 0.15)
+        R = Matrix.Rotation(a, 3, 'Z')
+        u, w, e = s * g.uniform(0.25, 0.33), 0.062 * s, g.uniform(0.75, 1.15)
+        P = [(0.05 * s, 0, 0.28 * s), (0.05 * s + u * 0.5, -w, 0.28 * s + u * 0.5 * e), (0.05 * s + u, 0, 0.28 * s + u * 0.62 * e), (0.05 * s + u * 0.5, w, 0.28 * s + u * 0.5 * e),
+             (0.05 * s + u * 0.5, 0, 0.28 * s + u * 0.42 * e)]
+        V = [Vector((x, y, z)) + R @ Vector(p) for p in P]
+        h = ["D1.1", "D1.2", "D1.3"][i % 3]
+        ust = [m.bm.verts.new(p) for p in V]
+        alt = [m.bm.verts.new(p) for p in V]
+        m._boya([m.bm.faces.new([ust[q] for q in f]) for f in ((0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4))], h)
+        m._boya([m.bm.faces.new([alt[q] for q in f]) for f in ((1, 0, 4), (2, 1, 4), (3, 2, 4), (0, 3, 4))], "D1.0")
+    for i in range(adet):                                                # çiçekler
+        a, r = i * 2.4 + g.random(), (0.05 + 0.15 * math.sqrt(i / adet)) * s
+        uc = Vector((x + math.cos(a) * r, y + math.sin(a) * r, z + (0.62 - r / s * 0.75 + g.uniform(-0.02, 0.02)) * s))
+        eg = min(0.9, r / s * 4.2)
+        R = Matrix.Rotation(a, 3, 'Z') @ Matrix.Rotation(eg, 3, 'Y')
+        alt = Vector((x + math.cos(a) * r * 0.4, y + math.sin(a) * r * 0.4, z + 0.28 * s))
+        yon = (uc - alt)
+        Q = yon.to_track_quat('Z', 'Y').to_matrix()
+        _halkalar(m, [(0.011 * s, 0), (0.009 * s, yon.length)], ["D1.2"], alt, 3, 0, Q)
+        n, cr = 5, g.uniform(0.085, 0.1) * s
+        ic = [m.bm.verts.new(uc + R @ Vector((0, 0, zz * s))) for zz in (0.004, -0.02)]
+        d = [m.bm.verts.new(uc + R @ Vector((math.cos(math.pi * q / n) * (cr if q % 2 == 0 else cr * 0.5), math.sin(math.pi * q / n) * (cr if q % 2 == 0 else cr * 0.5),
+                                             (0.022 if q % 2 == 0 else 0.004) * s))) for q in range(2 * n)]
+        m._boya([m.bm.faces.new((ic[0], d[q], d[(q + 1) % (2 * n)])) for q in range(2 * n)] +
+                [m.bm.faces.new((ic[1], d[(q + 1) % (2 * n)], d[q])) for q in range(2 * n)], cicek)
+        _halkalar(m, [(0.026 * s, 0.004 * s), (0.02 * s, 0.026 * s), (0, 0.032 * s)], ["D12.0" if cicek != "D12.0" else "D12.14"] * 2, uc, 5, 0, R)
 
 
 def onizleme(ob, yol, boyut=900, yonler=((1, 1, 0.75), (-1, -1, 0.6))):
