@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 25](oturumlar/Oturum-21-25/Oturum-25.md) · Model kararları, arazi boyası örneği, karakter listesi ve standart taslağı
+**Son oturum:** [Oturum 26](oturumlar/Oturum-26-30/Oturum-26.md) · Dış dünya modelleri, arazi boyası ve yeni yerleşim taslağı
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -12,12 +12,15 @@
 
 - **Aşama 1–5 ve 7 üretildi; Safa modellerin hepsini kabul etti (Oturum 26). Unity'de hiçbiri yok.** Yeri `Others/Storky-Others/YeniVarliklar/`; hareketli parçalar, pivotlar ve yerleştirme notları `2026-12-13_OKUBENI.md` içinde. Seçim sayfası: `http://localhost:8765/?klasor=YeniVarliklar/_Secim`.
 - **Arazi:** Villamar ve Featherby renk sınırları üçgen dişi bırakmadan kesiliyor; ev ve yapı altlarına düzlük, köprü başlarına ortak kot eklendi. Arazi üçgeni ~%60–70 arttı; hız Unity'de ölçülecek.
-- **Plan:** 6 kazıklı ev, yıkık değirmen, park eşyası, 5 adacık işareti, 21 havuz, 25 kulübe eklendi. Feather Street nehri dik geçiyor; denize taşan ya da sarkan bağ, Percy'nin evi, cankurtaran kulesi ve liman kemeri kaydırıldı; tekneler gerçek boyuyla iskelelerde. Evler: Featherby 480, Villamar 411.
-- **Yerleşim yeniden konuşuluyor (Safa, Oturum 26; karar değil):** Safa Villamar'da fotoğraftaki gibi Amerikan banliyösü düzeni düşünmüştü; şimdiki plan bunu tam vermiyor. Ölçüm: villalar arası boşluk ~46 m, Old Town evleri arası ~1 m, Featherby'nin dış mahallelerinde ~25 m. Yerleştirme bu karar çıkmadan başlamaz. Örnek mahalle hazır (South Villas, 56 ev; ana plan değişmedi): `Others/Storky-Others/OrnekMahalle/`, üretici `Betik/` içinde. **Taslak yerleşim (onay bekliyor):** `Others/Storky-Others/YerlesimTaslagi/` içinde eski ve yeni planın iki PNG'si; tasarım `Betik/yeniTasarim.mjs`. Bölgeler aynı; evler sıkı mahallelerde, aralarında adı olan açık alanlar. Villamar 411 → 375, Featherby 480 → 494. Safa: ada tıklım tıklım dolu olmayacak, boş alan da gerekli; onay çıkmadan hiçbir yere uygulanmaz.
-- **Kalan:** Unity açılınca Aşama 6 (efektler) ve Aşama 8 (yerleştirme; önce örnek sokak).
+- **Plan:** 6 kazıklı ev, yıkık değirmen, park eşyası, 5 adacık işareti, 21 havuz, 25 kulübe eklendi. Feather Street nehri dik geçiyor; denize taşan ya da sarkan bağ, Percy'nin evi, cankurtaran kulesi ve liman kemeri kaydırıldı; tekneler gerçek boyuyla iskelelerde. 
+- **Yeni yerleşim onaylandı (Safa, Oturum 26; KARARLAR "Mahalle düzeni"):** Villamar 375, Featherby 494 ev. **Henüz yalnızca taslak:** `Kaynak/Dunya`, `docs/DunyaPlani`, arazi ve Unity eski yerleşimde (411 / 480). Sıra:
+  1. Safa'nın dünya planı hakkındaki diğer konuları konuşulur ("Alınacak kararlar"ın ilk maddesi).
+  2. Plan revize edilir: `YerlesimTaslagi/PlanKopyasi` içindeki `Yerlesim.json` ve `YerlesimUret.mjs` `Kaynak/Dunya`'ya işlenir, `PlanCiz.mjs` çalıştırılır. Kopyadaki üretici `parsel.mjs` ve `bahce.mjs`'yi (`Betik/` içinde) `../../../` yolundan çağırır; ikisi `Kaynak/Dunya`'ya alınıp yol düzeltilir. Tasarım `Betik/yeniTasarim.mjs`.
+  3. `AraziUret.py` yeni verilere (`parseller`, `esya`) uyarlanır, iki ada yeniden üretilir. Bugünkü arazi eski yerleşime göre boyalı. Örnek mahallenin çalışan uyarlaması: `Others/Storky-Others/OrnekMahalle/Betik/`.
+- **Sonra:** Plan ve arazi bitip Unity açılınca Aşama 6 (efektler) ve Aşama 8 (yerleştirme; önce örnek sokak).
 - **Açık konu:** Eski evler yeni binaların yanında sade duruyor. Kabul edildikleri için yalnızca istenen düzeltmeler yapıldı; örnek sokakta Safa ile bakılacak.
 
-**Ölçüm (Oturum 26):** Bitişik evlerin saçakları tabandan 0,9 m geniş, dizerken iç içe geçebilir. Planda sokak eşyası yeri yok; kuralları Aşama 8'de yazılacak.
+**Ölçüm (Oturum 26):** Yeni planda villaların arası ~9 m, bahçeli kuş evlerinin ~6 m. Bitişik evlerin saçakları tabandan 0,9 m geniş, dizerken iç içe geçebilir. Planda sokak eşyası yeri yok; kuralları Aşama 8'de yazılacak.
 
 **Dünyadan sonra · Karakterleri konuşmak (Safa, Oturum 25 sonu).** Karar verilecek çok şey var; yapıma başlamadan önce [KARAKTERLER](KARAKTERLER.md) Safa ile baştan konuşulur: standart, keçi-kedi-yengeç, dolaşan canlılar (aşağıda "Alınacak kararlar"). Sonra aşağıdaki 3. maddenin sırası. Model model istekler `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md`'de.
 
@@ -117,6 +120,10 @@ InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, D
 
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
+- **Dünya planı · İLK KONUŞULACAK (Safa, Oturum 26 sonu):** Safa'nın plan hakkında konuşmak istediği başka konular var; plan dosyalarına dokunmadan önce ona sorulur. Benim sorularım:
+  - KARARLAR "Yerleşim" satırındaki doluluk oranları (Kuş Adası ~%60, İnsan Adası ~%70; hektar başına 5–8 yapı) yeni düzene göre ölçülüp değiştirilsin mi?
+  - Yerleştirme yine tek bir örnek sokakla mı başlasın, yoksa örnek mahalleyle (South Villas) mi?
+  - Sade duran eski evler yeni binaların yanında kalsın mı, zenginleştirilsin mi (örnek sokakta bakılacak)?
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. KARARLAR "Others klasörü" satırına, MODEL_STANDARDI ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
 - **Karakter standardı (Oturum 25):** Safa onaylamadı, sonraki oturumda yeniden konuşulacak. Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2: görünüş, üçgen sınırları, yapım yolu, iskelet ve klipler, onay kapıları, sıra.
 - **Keçi, kedi ve yengeç gerekli mi (Safa, Oturum 25):** Safa yalnızca kuş ve insan olmasına sıcak bakıyor. Üçü de ana hikâyede yok: keçi ve kedi birer yan görevde (*Bella the Goat*, *Sleepy Biscotti*), yengeç M3'te isteğe bağlı şaka. Yerine öneriler KARAKTERLER bölüm 1d'de.
@@ -184,7 +191,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Eksen:** Blender FBX'te Apply Transform açık ve Unity'de Bake Axis Conversion açık; ikisi birlikte doğru sonuç verir. Model Blender'da +Y'ye bakar (MODEL_STANDARDI bölüm 3 ve 11).
 - **Uzak ada vekilleri** (MODEL_STANDARDI bölüm 5) henüz yapılmadı.
 - **İyileştirilecek:** Uçurum yüzleri düz dikey duvar; ev dizerken çıkıntı ve basamak eklenebilir. Evler ve ağaçlar henüz plana göre dizilmedi (Sıradaki madde 0f).
-- **Yerleşik alan:** Planda yalnızca mahalleler sayılınca Featherby ~%69, Villamar ~%73 (KARARLAR'da ~%60 / ~%70); Safa planı bu oranlarla onayladı.
+- **Yerleşik alan (eski yerleşim):** Planda yalnızca mahalleler sayılınca Featherby ~%69, Villamar ~%73 (KARARLAR'da ~%60 / ~%70); Safa planı bu oranlarla onayladı.
 - **Deneme ağacı:** `Others/Storky-Others/Varliklar/FistikCami01` içinde; oyunda kullanılmayacak, standart denemesi.
 - **Codex paketi:** `Others/Storky-Others/CodexPaketi`; Safa yönetir, ajanlar dokunmaz. Oturum 12'de Safa'nın isteğiyle güncellendi (yeni standart, AGENTS.md'de +Y yönü ve `bake_space_transform=True`); zip `Storky-Others/2026-12-01_StorkyCodexPaketi.zip`. Standart değişirse paket ve zip yeniden hazırlanır. Örnek ağaç eski ayarla dışa aktarılmış (simetrik olduğu için sorun yok). Oturum 23'te pakete yeni `PaletDunya.png`, `PaletKarakter.png` (ve etiketli halleri) ve güncel `MODEL_STANDARDI.md` kondu, zip yeniden hazırlandı (`2026-12-09_StorkyCodexPaketi.zip`; eskisi `Arsiv/`'de). Standart veya palet değişirse paket ve zip yeniden hazırlanır.
 - **agy görsel kotası (Oturum 23):** Görsel kotası Gemini kotasından ayrı; ~14 görselde 429 verdi ("reset after ~4h48m") ve bu sırada `/usage` Gemini havuzunu %96 gösteriyordu. Görsel modeli seçilemez (Nano Banana 3). Meshy harcaması bu oturumda ~135 kredi.
