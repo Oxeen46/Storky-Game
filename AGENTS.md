@@ -27,7 +27,7 @@ Her işte: bu dosya ve [DURUM](docs/DURUM.md). Belgeler uzunsa yalnızca tabloda
 | Uçuş, yerde hareket, kamera, kontroller | [KARARLAR](docs/KARARLAR.md): Uçuş, Stamina ve termik, Kontroller ve kamera, Yerde hareket, Başarısızlık ve kayıt, Reddedilenler |
 | Görev, diyalog, hikâye, mini oyun | [HIKAYE](docs/HIKAYE.md) ilgili bölüm ve bölüm 13 (yapı taşları) · [KARARLAR](docs/KARARLAR.md): Oyun ve görevler |
 | Arayüz, menü, harita | [KARARLAR](docs/KARARLAR.md): Arayüz, Genel (oyun dili, geniş ekran) · [HIKAYE](docs/HIKAYE.md) bölüm 15–16 |
-| Dünya, ada, yerleşim, arazi | [KARARLAR](docs/KARARLAR.md): Dünya · [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 3, 4, 9, 10 · [HIKAYE](docs/HIKAYE.md) bölüm 3 ve 20 |
+| Dünya, ada, yerleşim, arazi | [KARARLAR](docs/KARARLAR.md): Dünya · [YERLESTIRME](docs/YERLESTIRME.md) (Unity'de dizme kuralları) · [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 3, 4, 9, 10 · [HIKAYE](docs/HIKAYE.md) bölüm 3 ve 20 |
 | Işık, son işlem, grafik ayarları, performans | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 2, 5, 14 · [KARARLAR](docs/KARARLAR.md): Genel (gün saati, grafik ayarları, test donanımı) |
 | Ses ve müzik | [KARARLAR](docs/KARARLAR.md): Ses ve uyarı · [GDD](docs/Storky_GDD.pdf) bölüm 10 |
 | Çizgi roman sayfaları | [HIKAYE](docs/HIKAYE.md) bölüm 6 ve ilgili görev · [KARARLAR](docs/KARARLAR.md): Genel (anlatım) |
@@ -41,6 +41,7 @@ Her işte: bu dosya ve [DURUM](docs/DURUM.md). Belgeler uzunsa yalnızca tabloda
 | [DURUM](docs/DURUM.md) | Şu anki aşama, sıradaki işler, henüz karar olmayan konular |
 | [KARARLAR](docs/KARARLAR.md) | Onaylı bütün oyun ve çalışma kararları, konulara göre; sonunda reddedilenler |
 | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) | Her 3D varlığın nasıl üretilip teslim edileceği |
+| [YERLESTIRME](docs/YERLESTIRME.md) | Dünya planının Unity'de nasıl dizileceği |
 | [HIKAYE](docs/HIKAYE.md) | Hikâye, karakterler, görevler, yan içerik |
 | [GDD](docs/Storky_GDD.pdf) | Oyunun genel tanımı (bilerek yüzeysel) |
 | [oturumlar](docs/oturumlar/) | Her oturumda ne yapıldığı |
