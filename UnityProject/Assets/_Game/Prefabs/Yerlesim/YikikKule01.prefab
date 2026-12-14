@@ -48,21 +48,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -4226849390027889843, guid: f213486c8316261488b8b4e12eb4dc9e, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f213486c8316261488b8b4e12eb4dc9e, type: 3}
       propertyPath: m_Name
       value: YikikKule01
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: f213486c8316261488b8b4e12eb4dc9e, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 2945231175786734738, guid: f213486c8316261488b8b4e12eb4dc9e, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
+    - target: {fileID: 7589751740439696612, guid: f213486c8316261488b8b4e12eb4dc9e, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

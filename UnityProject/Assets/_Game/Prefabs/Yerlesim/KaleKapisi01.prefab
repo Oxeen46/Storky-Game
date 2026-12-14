@@ -48,21 +48,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -5259642333953411080, guid: 750cba1e5014f8c4da571493b2a8f1a4, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 323392285374026489, guid: 750cba1e5014f8c4da571493b2a8f1a4, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 750cba1e5014f8c4da571493b2a8f1a4, type: 3}
       propertyPath: m_Name
       value: KaleKapisi01
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 750cba1e5014f8c4da571493b2a8f1a4, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

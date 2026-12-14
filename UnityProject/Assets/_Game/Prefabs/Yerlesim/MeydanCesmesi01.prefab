@@ -48,25 +48,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -3793858722043579417, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
       propertyPath: m_Name
       value: MeydanCesmesi01
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 5077923382883513600, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 5869360636630699921, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

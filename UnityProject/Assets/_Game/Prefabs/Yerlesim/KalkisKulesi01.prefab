@@ -48,21 +48,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 544010067821691478, guid: d80e14a367c07c549af1328c11320b40, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
+    - target: {fileID: -7306847137426302752, guid: d80e14a367c07c549af1328c11320b40, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d80e14a367c07c549af1328c11320b40, type: 3}
       propertyPath: m_Name
       value: KalkisKulesi01
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: d80e14a367c07c549af1328c11320b40, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 8913826935221637488, guid: d80e14a367c07c549af1328c11320b40, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -48,24 +48,52 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -5408924544867568795, guid: 7bedec1b80876c5409da46943539dcc9, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
+    - target: {fileID: -320846599303480259, guid: 7bedec1b80876c5409da46943539dcc9, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 501794243781485135, guid: 7bedec1b80876c5409da46943539dcc9, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
+    - target: {fileID: -320846599303480259, guid: 7bedec1b80876c5409da46943539dcc9, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 7bedec1b80876c5409da46943539dcc9, type: 3}
       propertyPath: m_Name
       value: DagitimMasasi01
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 7bedec1b80876c5409da46943539dcc9, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bedec1b80876c5409da46943539dcc9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7504228317941360756}
   m_SourcePrefab: {fileID: 100100000, guid: 7bedec1b80876c5409da46943539dcc9, type: 3}
+--- !u!23 &68892965285342871 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -320846599303480259, guid: 7bedec1b80876c5409da46943539dcc9, type: 3}
+  m_PrefabInstance: {fileID: 8897105699675607722}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8627128524832616443 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bedec1b80876c5409da46943539dcc9, type: 3}
+  m_PrefabInstance: {fileID: 8897105699675607722}
+  m_PrefabAsset: {fileID: 0}
+--- !u!205 &7504228317941360756
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8627128524832616443}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0.72249997, z: 0.004999995}
+  m_Size: 2.1399999
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.0061776475
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 68892965285342871}
+  m_Enabled: 1

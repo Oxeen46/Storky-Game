@@ -52,18 +52,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: MeclisBinasi01
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 06296aaa8a0f33641a46fe77b29eef93, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 1017254853573932482, guid: 06296aaa8a0f33641a46fe77b29eef93, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 6048579060228499352, guid: 06296aaa8a0f33641a46fe77b29eef93, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

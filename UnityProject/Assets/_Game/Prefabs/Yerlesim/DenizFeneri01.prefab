@@ -48,21 +48,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -4258571039609236004, guid: 1e9ee37b399b1534b89933a5c33f8232, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1e9ee37b399b1534b89933a5c33f8232, type: 3}
       propertyPath: m_Name
       value: DenizFeneri01
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1e9ee37b399b1534b89933a5c33f8232, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
-      objectReference: {fileID: 0}
-    - target: {fileID: 8240748239077622303, guid: 1e9ee37b399b1534b89933a5c33f8232, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
