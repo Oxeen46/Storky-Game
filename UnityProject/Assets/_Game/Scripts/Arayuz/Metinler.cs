@@ -14,6 +14,12 @@ public static class Metinler
         ["menu.cikis"] = "Quit",
         ["menu.geri"] = "Back",
 
+        // Işınlanma (geliştirme aracı)
+        ["isinlanma.baslik"] = "Teleport",
+        ["isinlanma.kesif"] = "Exploration Islands",
+        ["isinlanma.adacik"] = "Stones",
+        ["isinlanma.bilgi"] = "F3 or Esc to close",
+
         // Grafik
         ["grafik.kalite"] = "Quality",
         ["grafik.yuksek"] = "High",

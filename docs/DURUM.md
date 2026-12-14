@@ -14,8 +14,31 @@
 - **Dünya planı tamamlandı (Oturum 27).** Onaylı yerleşim `Kaynak/Dunya`'ya işlendi; Featherby 510, Villamar 370 ev. Her modelin yeri, yönü ve ölçeği hesaplandı: 391 model, 39.929 parça (`Yerlestirme.json`). Okuma kuralları, LOD listesi ve Unity sırası: [YERLESTIRME](YERLESTIRME.md). Görsel plan: [DunyaPlani](DunyaPlani/DunyaPlani.html) (tıklayınca büyür).
 - **Arazi yeniden üretildi (Oturum 27).** İki ana ada yeni plana göre boyandı; 4 keşif adası, 5 adacık ve 40 kayalık da aynı temiz kesimli boyayla yapıldı. FBX'ler `Others/Storky-Others/Modeller/Begendim/Arazi/`. **Unity'ye alındı (Oturum 28):** 59 parça yerinde değişti; plandaki 3.749 noktada en büyük yükseklik farkı 0,73 m. Boş dünyada editörde, Yüksek kademe ve sınırsız FPS'te ~265 FPS.
 - **Sahne boşaltıldı (Safa, Oturum 28):** `Yerlesim` grubundaki 9 eski yapı silindi (boş grup da kaldırıldı); arazi, deniz, bulutlar, termikler, Storky ve menü kaldı.
-- **Dizme başladı (Oturum 28):** 431 modelin hepsi Unity'de (ölçü, yön ve çarpışma katalogla aynı), 423 prefab kuruldu (180'i uzakta gizlenen küçük dekor). **South Villas dizildi:** 3.014 parça. Evlerde boşluk yok; kıyı eğimindeki birkaç Kamis01'in bir kenarı 0,4–0,7 m havada. Editörde, sınırsız FPS'te ~205–250 FPS (RTX 4060 Laptop, 1920×1080); ekran kartı süresi Yüksek 1,8 / Orta 1,5 / Düşük 1,0 ms.
-- **Sıradaki adım · Safa South Villas'ı gezecek (Oturum 28):** evler, boşluklar, eski evlerin sadeliği. Gezebilsin diye Leylek'in başlangıcı geçici olarak mahallenin yanında; asıl yeri (-2800, 12.4, 0) ve Y dönüşü 90; gezme bitince geri alınır. Onaydan sonra sıra: Villamar'ın kalanı, Featherby, keşif adaları; sonra Aşama 6 efektleri ve hareketli parçalar.
+- **İlk dizme denemesi beğenilmedi, adalar yine boş (Safa, Oturum 28):** South Villas dizildi (3.014 parça), Safa gezdi, sahne silindi (git'te commit 90c1302'de duruyor). 431 model, 423 prefab ve dizme aracı Unity'de kalıyor. Genel harita ve dünya planı onaylı; **bölge içi plan ve arazi görünüşü yeniden ele alınacak.**
+- **Sıradaki adım (Oturum 28):** Safa F3 ışınlanma ekranıyla adaları gezip başka notlar bildirecek. Sonra sırayla konuşulacak: (1) iki ana adanın arazisi, (2) bölge bölge ayrıntılı plan, (3) kullanılacak modellerin elenmesi. **Konuşulmadan üretime ve dizmeye başlanmaz.**
+
+### Safa'nın South Villas notları (Oturum 28)
+
+**Arazi ve yollar**
+- Arazi yalnızca boya gibi duruyor, derinliği algılanmıyor; performanstan aşırı ödün vermeden güzel ve derinlikli bir arazi isteniyor.
+- Leyleğin ayakları asfaltın içine giriyor; yuvarlanınca kanadı yolun altında kalıyor. Asfalt, çakıl, toprak bütün yolların üstüne basılabilmeli. **Sebep (ölçüldü):** beş `Yol_*` mesh'inin hiçbirinde çarpışma yok, araziden biraz yukarıda duran görüntüler.
+- Asfaltta yol çizgisi yok.
+
+**Yerleşim: rastgele ve düzensiz**
+- Kumsalda ağaçlar var. Ölçüm: South Villas'ta 3 m'den alçakta 61 yapraklı ağaç (Yaprak01–04).
+- Ağaçlar (kirazlar dahil), banklar, sokak lambaları, kuş banyoları ve oyuncak toplar sebepsiz yerlerde. Ölçüm: 20 EskiTop01; sokağa konan 22 bankın hepsi ve 47 lambanın 34'ü en yakın evden 30 m'den uzakta.
+- Park parka benzemiyor: açık alanda bir bank, salıncak ve kaydırak. Düzeni, sınırı ve tabelası olmalı.
+- Amerikan tarzı ev düzeni istenen gibi olmamış; tam olarak neyin eksik olduğu Safa ile konuşulacak.
+- Bölgeler için daha ayrıntılı ve özenli plan yapılacak; her parçanın orada durma sebebi olmalı.
+
+**Modeller**
+- Havuz: su yerine mavi boya var, derinliği yok. Kuş banyosu (KusBanyosu01/02): içinde su yok, üstüne konulamıyor (çarpışması yok).
+- Havuz başındaki sandalyeler düz yemek sandalyesi (Sandalye01); yerine uygun değil.
+- Model listesi gözden geçirilecek; Safa'ya göre birçoğu gereksiz.
+- Tabelalara yazı konabilir (Safa). MODEL_STANDARDI bölüm 2 "okunur yazı yok" diyor; hangi tabelalar ve nasıl yapılacağı netleşince standart ve KARARLAR Safa onayıyla güncellenir.
+
+**Diğer gözlemler (ajan):** Işınlanma noktalarında zemin, `DunyaPlani.json`'daki bölge yüksekliğinden yer yer çok alçak (Pine Ridge 1,6 / 45 m, Highland Meadow 5 / 40 m, East Villas 4 / 25 m); tek nokta ölçümü, arazi konuşmasında bakılacak.
+
 - **Dalga ve taşıma bandı (Safa, Oturum 27):** Dalga01 kalıyor; deniz düz, dalga yalnızca engel olarak sudan yükselir. Unity'de denize uymazsa deniz yüzeyinin kabarması denenecek. CradleConveyor01 (fabrikadan Kargo Sahası'na kundak taşıyan bant) kalıyor; ne olduğu anlaşılsın diye Unity'de üstünde kundaklar ilerlesin.
 - **Sade kalan modeller (Oturum 27 görüntülerinde):** Barn01, GrainShed01, DepotShed01 ve BeachKiosk01'in arkası yakından boş duvar gibi; istenirse ayrıntı eklenir.
 - **Açık konu:** Eski evler yeni binaların yanında sade duruyor. Kabul edildikleri için yalnızca istenen düzeltmeler yapıldı; örnek sokakta Safa ile bakılacak.
@@ -155,6 +178,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 ## Sonraki oturum için notlar
 
 - **Ayarlar menüsü (Oturum 28):** Esc / Start ile açılır; sahnede `AyarlarMenusu` nesnesi, görünüm `Assets/_Game/Arayuz/`, kod `Scripts/Arayuz/`. `OyunAyarlari` kademe, VSync ve FPS sınırını uygular ve kaydeder (PlayerPrefs); `Tuslar` değiştirilebilir tuşlardır, oyun kodu tuşu buradan okur; `Metinler` metin tablosudur. Play'de seçilen kademe Play'den çıkınca proje ayarlarına yazılmaz. Kademe değerleri `Settings/URP_*` ve QualitySettings'te: `meshLodThreshold` büyüdükçe Mesh LOD erken sadeleşir (eskiden ters girilmişti), `lodBias` yalnızca küçük dekorun gizlenme mesafesini belirler.
+- **Işınlanma (Oturum 28, geliştirme aracı):** F3 ya da gamepad View tuşu; 35 nokta (15 Featherby, 11 Villamar, 4 keşif adası, 5 adacık). `Scripts/Arayuz/IsinlanmaEkrani.cs`, sahnede `IsinlanmaEkrani` nesnesi. Yayın build'inde kendini kapatır, yalnızca editörde ve Development Build'de çalışır. Noktalar `DunyaPlani.json`'dan elle alındı; plan değişirse dosya güncellenir.
 - **Dizme aracı (Oturum 28):** Unity menüsü `Storky/Dunya/Bolge dizici`: bölge başına "Diz" (silip yeniden dizer) ve "Sil". Her bölge ayrı sahnedir (`Scenes/Bolgeler/<Ada>_<Bolge>.unity`); yeniden dizmek bölge sahnesindeki elle yapılan değişiklikleri siler. `Dunya` sahnesindeki `BolgeYukleyici` Build Settings'teki bölgeleri oyun başlarken yükler.
 - **Prefab kurucu (Oturum 28):** `Storky/Dunya/Prefablari kur` model ya da katalog değişince çalıştırılır. Küçük dekor (en uzun kenar ≤ 4,6 m; yapı, ev, ağaç, tekne değil) uzakta gizlenir ve gölge düşürmez; Mesh LOD ile LODGroup bu modellerde birlikte kullanılıyor; MODEL_STANDARDI bölüm 5 buna izin vermiyor (**Safa onaylarsa standart güncellenir**). Sebep: yalnız gizleme olsaydı yakındaki buğday tarlası tam ayrıntıda çizilirdi. Denemede ikisi birlikte çalıştı. Sadeleşme gecikmesi (`meshLodSelectionBias`): 1.500 üçgene kadar modellerde -3, buğday ve lavantada -2; yoksa Orta ve Düşük'te evlerin panjurları yakında kayboluyor. Lavanta Düşük'te uzaktan hâlâ küçük koyu noktalar gibi.
 

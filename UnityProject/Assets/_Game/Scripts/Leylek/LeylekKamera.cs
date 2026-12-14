@@ -108,7 +108,7 @@ public class LeylekKamera : MonoBehaviour
 
     void Update()
     {
-        if (AyarlarMenusu.Acik) return;   // menü açıkken imleci menü yönetir
+        if (AyarlarMenusu.Acik || IsinlanmaEkrani.Mesgul) return;   // menü açıkken imleci menü yönetir
         var kb = Keyboard.current;
         if (kb != null && kb.f1Key.wasPressedThisFrame) SerbestModDegistir();
         var fare = Mouse.current;
@@ -124,6 +124,17 @@ public class LeylekKamera : MonoBehaviour
         serbestMod = !serbestMod;
         if (serbest != null) serbest.enabled = serbestMod;
         if (giris != null) giris.etkin = !serbestMod;
+    }
+
+    // Işınlanınca geliştirici kamerası kapanır, kamera leyleğin arkasına geçer
+    public void IsinlanmayaUy(float yaw)
+    {
+        if (serbestMod) SerbestModDegistir();
+        havaSerbest = false;
+        havaAgirlik = frenAgirlik = 0f;
+        yorungeYaw = yaw;
+        yorungePitch = yerBaslangicPitch;
+        havaRot = Quaternion.Euler(yorungePitch, yorungeYaw, 0f);
     }
 
     // Kamera hesabı

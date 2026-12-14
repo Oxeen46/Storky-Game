@@ -981,6 +981,20 @@ public class LeylekHareket : MonoBehaviour
         stamina.Doldur();
     }
 
+    // Geliştirme ışınlanması: kapaklanma sonrası checkpoint dönüşünün aynısı (görünüş ve yığılma sıfırlanır, ekran açılır)
+    public void Isinla(Vector3 konum, float yeniYaw)
+    {
+        checkpointKonum = konum;
+        checkpointYaw = yeniYaw;
+        SudaBatiyor = false;
+        Gec(Durum.Kapaklanma);
+        CheckpointeDon();
+        isinlandi = true;
+        isinlanmaBas = 0f;
+        durumT = karartmaSuresi;
+        Karartma = 1f;
+    }
+
     // Yardımcılar
     bool Tasi(Vector3 hareket, out RaycastHit hit, bool suyuSay = true)
     {

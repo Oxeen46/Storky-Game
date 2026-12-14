@@ -1,0 +1,43 @@
+.isinlanma-panel {
+    width: 1560px;
+}
+
+.isinlanma-gruplar {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-shrink: 1;
+}
+
+.isinlanma-sutun {
+    width: 290px;
+}
+
+.isinlanma-sutun-genis {
+    width: 560px;
+}
+
+.isinlanma-baslik {
+    margin: 8px 4px;
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(38, 62, 78);
+}
+
+.isinlanma-liste {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.isinlanma-dugme {
+    width: 264px;
+    height: 48px;
+    margin: 4px;
+    font-size: 22px;
+}
+
+.isinlanma-bilgi {
+    margin-top: 16px;
+    font-size: 20px;
+    -unity-text-align: middle-center;
+    color: rgb(38, 62, 78);
+}

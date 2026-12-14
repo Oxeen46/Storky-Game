@@ -97,7 +97,7 @@ public class LeylekHud : MonoBehaviour
                 $"Burun {leylek.Pitch:0}°   Yatış {leylek.Yatis:0}°   Zemin {leylek.ZeminAcisi:0}°" + (leylek.Kayiyor ? " KAYIYOR" : "") + "\n" +
                 $"Stamina {(stamina != null ? stamina.Deger : 0f):0}" + (leylek.TermikOrani > 0f ? $"   Termik {leylek.TermikOrani * 100f:0}%" : "") + (leylek.YerEtkisinde && leylek.AnlikDurum == LeylekHareket.Durum.Ucus ? "   Yer etkisi" : "") + "\n" +
                 $"Kare ort {sonOrtalamaMs:0.0} ms   en kötü {sonEnKotuMs:0.0} ms   takılma {sonTakilma}\n" +
-                "F1 serbest kamera · F2 bilgi · Esc menü";
+                "F1 serbest kamera · F2 bilgi · F3 ışınlan · Esc menü";
             Rect r = new Rect(16f * olcek, 16f * olcek, 520f * olcek, 200f * olcek);
             GUI.color = new Color(0f, 0f, 0f, 0.6f);
             GUI.Label(new Rect(r.x + 1.5f, r.y + 1.5f, r.width, r.height), metin, yaziStili);

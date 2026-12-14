@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="AyarlarMenusu.uss" />
+    <ui:Style src="IsinlanmaEkrani.uss" />
+    <ui:VisualElement name="kok" class="perde">
+        <ui:VisualElement name="panel" class="panel isinlanma-panel">
+            <ui:Label name="baslik" class="baslik" />
+            <ui:VisualElement name="gruplar" class="isinlanma-gruplar" />
+            <ui:Label name="bilgi" class="isinlanma-bilgi" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
