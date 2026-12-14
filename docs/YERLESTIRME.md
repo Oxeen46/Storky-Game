@@ -53,9 +53,9 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 
 ## Unity'de sıra
 
-1. `ModelKatalog.json`'daki FBX'leri al, prefab yap. Üçgeni çok ve sayısı fazla olanlara (aşağıda) LOD kur.
-2. Arazi FBX'lerini koy: `Others/Storky-Others/YeniVarliklar/Arazi/` (iki ana ada, 4 keşif adası, 5 adacık, 40 kayalık, yollar, nehirler).
-3. Önce tek bölgeyi diz ve hızı ölç. Öneri: South Villas.
+1. `Others/Storky-Others/Modeller/Begendim/` içindeki 431 FBX'i al, prefab yap. Dosya adı = satırdaki model adı. Üçgeni çok ve sayısı fazla olanlara (aşağıda) LOD kur.
+2. Arazi FBX'lerini koy: `Others/Storky-Others/Modeller/Begendim/Arazi/` (iki ana ada, 4 keşif adası, 5 adacık, 40 kayalık, yollar, nehirler).
+3. Başlangıç yerini Safa söyler (öneri: South Villas). Dizince hızı ölç.
 4. Safa onaylayınca bölge bölge devam et.
 5. Hareketli parçaları bağla (aşağıda).
 
@@ -67,7 +67,7 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 
 - **Yol araziye çizildiği için yedek:** KaldirimDuz01, KaldirimKose01, KaldirimRampa01, RihtimKose01, YuruyusYoluKose01.
 - **Aynı işin ikinci modeli:** Basamak02, BatikTekne02, EskiCizme02, BuyukAgac02, Yelkenli01, Tente01.
-- **Efekt işi:** bulutlar (sahnede zaten var) ve Dalga01.
+- **Efekt ve oyun nesnesi:** bulutlar (sahnede zaten var); Dalga01, deniz üstünde engel olarak oyun sırasında çıkar.
 - **İç mekân ve görev anında çıkanlar:** Gardirop01, Kitaplik01, Koltuk01, Yatak01, Soba01, MudurMasasi01, MudurKoltugu01, BesikMakinesi01, KumandaPaneli01, MasaLambasi01, MantarPano01, DosyaYigini01, Damga01, Mektup01, Caydanlik01, PipKupasi01, FizzberrySisesi01, Mandolin01 ve 02, Tuba01.
 
 Yer bulunamayan 4 küçük eşya (Plume Square'de bir kiraz ağacı, Hidden Pond'da bir kayık, Rookstone iskele yolunda bir yön direği ve bir halat) konmadı; oyunu etkilemez.

@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 26](oturumlar/Oturum-26-30/Oturum-26.md) · Dış dünya modelleri, arazi boyası ve yeni yerleşim taslağı
+**Son oturum:** [Oturum 27](oturumlar/Oturum-26-30/Oturum-27.md) · Dünya planı, bütün araziler ve model ayrımı
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -12,8 +12,9 @@
 
 - **Aşama 1–5 ve 7 üretildi; Safa modellerin hepsini kabul etti (Oturum 26). Unity'de hiçbiri yok.** Yeri `Others/Storky-Others/YeniVarliklar/`; hareketli parçalar, pivotlar ve yerleştirme notları `2026-12-13_OKUBENI.md` içinde. Seçim sayfası: `http://localhost:8765/?klasor=YeniVarliklar/_Secim`.
 - **Dünya planı tamamlandı (Oturum 27).** Onaylı yerleşim `Kaynak/Dunya`'ya işlendi; Featherby 510, Villamar 370 ev. Her modelin yeri, yönü ve ölçeği hesaplandı: 391 model, 39.929 parça (`Yerlestirme.json`). Okuma kuralları, LOD listesi ve Unity sırası: [YERLESTIRME](YERLESTIRME.md). Görsel plan: [DunyaPlani](DunyaPlani/DunyaPlani.html) (tıklayınca büyür).
-- **Arazi yeniden üretildi (Oturum 27).** İki ana ada yeni plana göre boyandı; 4 keşif adası, 5 adacık ve 40 kayalık da aynı temiz kesimli boyayla yapıldı. FBX'ler `Others/Storky-Others/YeniVarliklar/Arazi/`. **Unity'deki arazi hâlâ eskisi.** Ana adalar yaklaşık 245 bin üçgen; hız Unity'de ölçülecek.
-- **Sıradaki adım · Unity:** (1) arazi FBX'leri ve model prefab'ları, (2) sık tekrar eden bitkilere LOD, (3) tek bölgeyi dizip hız ölçmek (öneri: South Villas), (4) Safa onaylayınca bütün dünya, (5) Aşama 6 efektleri.
+- **Arazi yeniden üretildi (Oturum 27).** İki ana ada yeni plana göre boyandı; 4 keşif adası, 5 adacık ve 40 kayalık da aynı temiz kesimli boyayla yapıldı. FBX'ler `Others/Storky-Others/Modeller/Begendim/Arazi/`. **Unity'deki arazi hâlâ eskisi.** Ana adalar yaklaşık 245 bin üçgen; hız Unity'de ölçülecek.
+- **Sıradaki adım · Unity'de dizmek (Oturum 28):** Safa Unity'yi açacak ve **nereden başlanacağını oturumun başında söyleyecek** (önerim: önce South Villas). Adımlar: (1) `Begendim/Arazi`deki FBX'ler eski arazinin yerine, (2) `Begendim`deki 431 model içe alınıp prefab yapılır, (3) sık tekrar eden bitkilere LOD, (4) `Yerlestirme.json`'ı okuyup dizen editör betiği, (5) hız ölçümü, (6) Aşama 6 efektleri. Kurallar [YERLESTIRME](YERLESTIRME.md)'de. Arazide eski adlarla duran parçalar yenisiyle değişirken sahnedeki eski `Yerlesim` grubu ikilenmesin.
+- **Dalga ve taşıma bandı (Safa, Oturum 27):** Dalga01 kalıyor; deniz düz, dalga yalnızca engel olarak sudan yükselir. Unity'de denize uymazsa deniz yüzeyinin kabarması denenecek. CradleConveyor01 (fabrikadan Kargo Sahası'na kundak taşıyan bant) kalıyor; ne olduğu anlaşılsın diye Unity'de üstünde kundaklar ilerlesin.
 - **Sade kalan modeller (Oturum 27 görüntülerinde):** Barn01, GrainShed01, DepotShed01 ve BeachKiosk01'in arkası yakından boş duvar gibi; istenirse ayrıntı eklenir.
 - **Açık konu:** Eski evler yeni binaların yanında sade duruyor. Kabul edildikleri için yalnızca istenen düzeltmeler yapıldı; örnek sokakta Safa ile bakılacak.
 
@@ -44,7 +45,9 @@
 
 ## Modeller
 
-Safa ilk incelemeyi bitirdi (Oturum 25). Dosyalar henüz taşınmadı. **Oturum 26:** Aşağıdaki "Düzeltilecek" ve "Yeniden yapılacak" listelerinden dış dünyaya ait olanlar yapıldı ve Safa kabul etti (`YeniVarliklar/`). YelkenliKus01 de yeniden yapıldı. İç mekân işine kalanlar: Caydanlik01, MudurMasasi01, BesikMakinesi01, Gramofon01, CalarSaat01. Unity efekti olacak: BuharHalkasi01. Kopyası ve taşıma kuralları: `Others/Storky-Others/Modeller/MODEL_TAKIP.md`.
+**Dosyalar ayrıldı (Oturum 27):** kullanılacak 431 modelin tek sürümü, Storky ve arazi `Others/Storky-Others/Modeller/Begendim/` içinde (`<Ad>.fbx` + `_Onizleme.png`). Elenenler ve eski sürümler `Begenmedim/`de; Unity'de dizme bitip Safa onaylayınca silinebilir. Taşıma kaydı `Arsiv/2026-12-14_TasimaKaydi.txt`. Aşağıdaki listeler kararların geçmişidir; hangi dosyanın kullanılacağını `Kaynak/Dunya/ModelKatalog.json` söyler.
+
+Safa ilk incelemeyi bitirdi (Oturum 25). **Oturum 26:** Aşağıdaki "Düzeltilecek" ve "Yeniden yapılacak" listelerinden dış dünyaya ait olanlar yapıldı ve Safa kabul etti (`YeniVarliklar/`). YelkenliKus01 de yeniden yapıldı. İç mekân işine kalanlar: Caydanlik01, MudurMasasi01, BesikMakinesi01, Gramofon01, CalarSaat01. Unity efekti olacak: BuharHalkasi01. Kopyası ve taşıma kuralları: `Others/Storky-Others/Modeller/MODEL_TAKIP.md`.
 
 ### Kullanılacak (Safa, 2026-12-12)
 
@@ -115,10 +118,7 @@ InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, D
 
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
-- **Dünya planı (Oturum 27'de tamamlandı), kalan sorular:**
-  - KARARLAR "Yerleşim" satırındaki doluluk oranları (Kuş Adası ~%60, İnsan Adası ~%70; hektar başına 5–8 yapı) yeni plana uymuyor. Ölçüm: kara yüzeyinin Featherby'de %43'ü, Villamar'da %41'i bir yapıya 50 m'den yakın; yerleşik alanda hektar başına 10 ve 7,5 yapı (Old Featherby 17, Old Town 14, villalar 2–2,5). Öneri: satır bu sayılarla değişsin.
-  - Yerleştirme yine tek bir örnek sokakla mı başlasın, yoksa örnek mahalleyle (South Villas) mi?
-  - Sade duran eski evler yeni binaların yanında kalsın mı, zenginleştirilsin mi (örnek sokakta bakılacak)?
+- **Eski evler:** Sade duran eski evler yeni binaların yanında kalsın mı, zenginleştirilsin mi? Safa Unity'de bakacak.
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. KARARLAR "Others klasörü" satırına, MODEL_STANDARDI ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
 - **Karakter standardı (Oturum 25):** Safa onaylamadı, sonraki oturumda yeniden konuşulacak. Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2: görünüş, üçgen sınırları, yapım yolu, iskelet ve klipler, onay kapıları, sıra.
 - **Keçi, kedi ve yengeç gerekli mi (Safa, Oturum 25):** Safa yalnızca kuş ve insan olmasına sıcak bakıyor. Üçü de ana hikâyede yok: keçi ve kedi birer yan görevde (*Bella the Goat*, *Sleepy Biscotti*), yengeç M3'te isteğe bağlı şaka. Yerine öneriler KARAKTERLER bölüm 1d'de.
