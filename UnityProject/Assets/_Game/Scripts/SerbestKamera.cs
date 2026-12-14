@@ -33,6 +33,7 @@ public class SerbestKamera : MonoBehaviour
 
     void Update()
     {
+        if (AyarlarMenusu.Acik) return;
         float dt = Time.unscaledDeltaTime;
         Bak(dt);
         Hareket(dt);

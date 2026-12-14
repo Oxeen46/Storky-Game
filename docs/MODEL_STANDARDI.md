@@ -77,7 +77,7 @@ Sayılar Unity'ye giren tam ayrıntılı modelin üçgenleridir. Alt sınır hed
 | Yöntem | Her model tek parça teslim edilir. Unity içe aktarırken "Generate Mesh LODs" ile sade hâlleri kendisi üretir ve aynı mesh'in içinde saklar; uzaklığa göre geçişi de kendisi yapar. Blender'da ayrı sade hâl yapılmaz. |
 | İstisna | Otomatik sonuç bir modelin silüetini bozarsa yalnızca o model için Blender'da elle sade hâl yapılır ve LOD Group kullanılır. Aynı modelde Mesh LOD ile LOD Group birlikte kullanılmaz (Unity önermiyor). |
 | Sınır | Mesh LOD yalnızca üçgen topolojiyle çalışır; dışa aktarılan mesh zaten üçgenlenmiştir (bölüm 6). |
-| Küçük dekor | Ekranda çok küçüldüğünde tamamen gizlenir (katman bazlı görünme mesafesi). |
+| Küçük dekor | Uzakta tamamen gizlenir (mesafeler bölüm 14). Prefab'a tek kademeli LOD Group kurulur (`DekorGizleme.Kur`); bu modellerde Mesh LOD kapatılır. Kamera katman mesafesi kullanılmaz; GPU Resident Drawer kodunda desteği yok. |
 | Geçiş kontrolü | Geçiş normal uçuş hızında (12–18 m/s) izlenir; göze batan sıçrama varsa Mesh LOD kalitesi veya eşiği ayarlanır. |
 | Uzak adalar | Her ana ve keşif adasının tek parça, tek materyal bir uzak vekili olur. ~800 m'den uzakta asıl ada yerine o görünür. |
 | Uzak sınır | Kameranın görüş mesafesi ~6.000 m; diğer ana ada her yerden silüet olarak görünür ve yön bulmaya yardım eder. Uzaklık arttıkça atmosfer sisi renkleri gök rengine çeker; harita kenarındaki yoğun sis ayrıdır. |
@@ -260,25 +260,27 @@ Bir varlık repoya girmeden önce:
 
 ### Grafik ayarları
 
-Menüde yalnızca üç seçenek var: **Yüksek**, **Orta**, **Düşük**. Oyun Yüksek'te açılır; Yüksek ana görsel hedeftir. Aşağıdaki ayarlar tek tek değiştirilemez. Her kademe bir öncekinden belirgin biçimde hafifler; dünyanın kendisi (adalar, binalar, görüş mesafesi, su) üçünde de aynıdır.
+Menüde grafik için yalnızca üç kademe var: **Yüksek**, **Orta**, **Düşük**. Oyun Yüksek'te açılır; Yüksek ana görsel hedeftir. Aşağıdaki ayarlar tek tek değiştirilemez. Her kademe bir öncekinden belirgin biçimde hafifler; dünyanın kendisi (adalar, binalar, görüş mesafesi, su) üçünde de aynıdır.
 
 | Ayar | Yüksek | Orta | Düşük |
 | --- | --- | --- | --- |
 | Kimin için | RTX 4060 Laptop ve üstü | RX 560 gibi eski kartlar | Daha eski ve dahili ekran kartları |
 | Çizim çözünürlüğü | %100 | %100 | %67, FSR 1 Kalite ile büyütülür |
 | Kenar yumuşatma | MSAA 4x | MSAA 2x | FXAA |
-| Gölge mesafesi | 300 m | 180 m | 100 m |
-| Gölge kalitesi | 2048, 4 kademe, yumuşak kenar | 1024, 2 kademe, yumuşak kenar | 1024, 1 kademe, sert kenar |
+| Gölge mesafesi | 300 m | 220 m | 150 m |
+| Gölge kalitesi | 2048, 4 kademe, yumuşak kenar (en iyi) | 1024, 2 kademe, yumuşak kenar (hafif) | 1024, 1 kademe, sert kenar |
 | SSAO | Tam kalite | Yarım çözünürlük | Kapalı |
 | Bloom | Açık | Açık | Kapalı |
 | Renk ayarı ve ton eşleme | Açık | Açık | Açık |
 | Uzakta sadeleşme | Normal | %30 daha erken | %50 daha erken |
-| Küçük dekor | Tam mesafe | Daha erken gizlenir | Çok daha erken gizlenir, çiçekler azalır |
+| Küçük dekor (ev ve ağaç değil) | 300 m'de gizlenir | 200 m'de gizlenir | 120 m'de gizlenir |
 | Parçacıklar | %100 | %70 | %40 |
 | Görüş mesafesi | 6 km | 6 km | 6 km |
 | Su (derinlik rengi, kıyı köpüğü) | Açık | Açık | Açık |
 | Hedef | 120 FPS ve üstü | 60 FPS | 60 FPS hedeflenir |
 
 Ekran oranı 16:9 ve 21:9; çözünürlük ekranın kendi çözünürlüğüdür. Arayüz her ayarda tam çözünürlükte çizilir.
+
+VSync kademeden bağımsız ayrı bir ayardır ve varsayılan açıktır. Kapatılınca oyuncu FPS sınırını seçer. Hız ölçümü VSync kapalı ve sınırsız yapılır. Mesafeler ilk değerdir; ilk bölge dizilince ölçülür.
 
 **FSR ve kenar yumuşatma.** Unity'nin bu sürümündeki FSR, FSR 1'dir: yalnızca o anki kareyi büyütüp keskinleştirir, kendi kenar yumuşatması yoktur. Bu yüzden Düşük'te sıra şöyledir: %67 çizim → FXAA → FSR 1 büyütme. Zamansal yöntemler (FSR 2/3, DLSS, Unity STP) hızlı uçuşta iz bırakabildiği için kullanılmaz. FSR'ın Dengeli ve daha düşük modları fasetli kenarları bulanıklaştırdığı için kullanılmaz.

@@ -144,13 +144,16 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - Kayalık yüzeylerine konma ve su sıyırma elle denenecek; su damlacıkları ajan tarafından görülemedi (kamera görüntüsü arayüzü içermiyor), yalnızca hatasız çalıştığı ölçüldü.
 - Klavyedeki takılma (sonraya): Safa build alıp deneyecek; bilgi yazısındaki (F2) kare süresi satırı yardımcı olur.
 - Mesh LOD geçişleri normal uçuş hızında (12–18 m/s) izlenecek; arazi parça sınırlarında çatlak olmadığına bakılacak.
-- Düşük ayarda bloom kapalı olmalı (standart); grafik ayarları menüsü yapılınca bağlanacak.
+- Ayarlar menüsü (Oturum 28): Safa gerçek klavye, fare ve gamepad ile deneyecek; VSync ve FPS sınırı build'de de görülecek.
 - Orta ve Düşük ayarda deniz, sis ve faset görünümü RX 560'ta denenecek.
 - Nehirler ve 2 katına çıkan keşif adaları oyunda uçarak görülecek.
 - `kasif` ilk gerçek işte denenecek (`kodcu` Oturum 11'de, `usta` Oturum 13'te çalıştı).
 - **Düzeltilen modeller (Oturum 23) Safa'nın onayını bekliyor:** Önizlemeler `Others/Storky-Others/Varliklar/<Ad>/2026-12-09_<Ad>_{Elle,Boyali,Duzeltilmis}_Onizleme.png`. Elle yapılanlar `Kaynak/Blender/YapiKiti.py` ile (Belediye, Can Kulesi, Meclis, Fabrika, makineler, masalar, paketler, korkuluk, yelkenli vb.); 9 model Meshy'de yeniden üretilip `Varliklar/2026-12-09_MeshyPaleteBoya.py` ile palete oturtuldu (Meshy dokusu yalnızca renk referansı). Onaydan sonra Unity'ye alınacak. Fabrika konsept görselsiz yapıldı.
 
 ## Sonraki oturum için notlar
+
+- **Ayarlar menüsü (Oturum 28):** Esc / Start ile açılır; sahnede `AyarlarMenusu` nesnesi, görünüm `Assets/_Game/Arayuz/`, kod `Scripts/Arayuz/`. `OyunAyarlari` kademe, VSync ve FPS sınırını uygular ve kaydeder (PlayerPrefs); `Tuslar` değiştirilebilir tuşlardır, oyun kodu tuşu buradan okur; `Metinler` metin tablosudur. Play'de seçilen kademe Play'den çıkınca proje ayarlarına yazılmaz. Kademe değerleri `Settings/URP_*` ve QualitySettings'te: `meshLodThreshold` büyüdükçe Mesh LOD erken sadeleşir (eskiden ters girilmişti), `lodBias` yalnızca küçük dekorun gizlenme mesafesini belirler.
+- **Küçük dekor dizilirken (Oturum 28):** Prefab'a `DekorGizleme.Kur(kok)` uygulanır (300 / 200 / 120 m; küplerle ölçüldü) ve o modellerde Mesh LOD kapatılır (`ModelIceAktarici` şu an bulut dışında hepsine açıyor). Hangi modellerin küçük dekor sayılacağı dizimde belirlenir; ev, ağaç ve arazi sayılmaz.
 
 - **Hikâye (Oturum 21):** HIKAYE.md'de düz metin revizyonun kendisidir; "✅ Karar" ile çelişirse karar geçerlidir. PDF kopyası `Others/Storky-Others/Storky_HIKAYE_Oturum21.pdf` (Edge headless ile; HIKAYE değişirse yeniden üretilir). Yeni üretim işleri: şafak ışık ayarı, M9 projektör hüzmesi (yarı saydam koni + "ışıkta mı" kontrolü), final dönüş müziği, Simoné/Janice/Omar aksesuarları (silindir şapka ve monokl, kızıl saç, baret).
 - **Storky nasıl yeniden üretilir (Oturum 17):** Blender'da `Kaynak/Blender/Storky.blend` açıkken `LeylekUret.py` çalıştırılıp `uret()` (gövde + iskelet) ve `esyalari_uret()` çağrılır; sonra `LeylekAnimasyon.py` çalıştırılıp `hepsini_uret()`. Ölçüler `OLCU`, renkler `PALET`/`RENK`, katlı kanat `KATLI_KANAT` içinde. MCP çağrıları arasında Python ad alanı kalıcı değildir; her çağrıda betik yeniden çalıştırılır.

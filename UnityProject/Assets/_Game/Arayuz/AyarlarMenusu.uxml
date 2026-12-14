@@ -1,0 +1,54 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="AyarlarMenusu.uss" />
+    <ui:VisualElement name="kok" class="perde">
+        <ui:VisualElement name="panel" class="panel">
+            <ui:Label name="baslik" class="baslik" />
+
+            <ui:VisualElement name="sayfaAna" class="sayfa">
+                <ui:Button name="devam" class="dugme" />
+                <ui:Button name="grafik" class="dugme" />
+                <ui:Button name="tuslar" class="dugme" />
+                <ui:Button name="cikis" class="dugme" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="sayfaGrafik" class="sayfa">
+                <ui:VisualElement class="satir">
+                    <ui:Label name="kaliteYazi" class="satir-yazi" />
+                    <ui:VisualElement class="secenekler">
+                        <ui:Button name="kaliteYuksek" class="secenek" />
+                        <ui:Button name="kaliteOrta" class="secenek" />
+                        <ui:Button name="kaliteDusuk" class="secenek" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="satir">
+                    <ui:Label name="vsyncYazi" class="satir-yazi" />
+                    <ui:VisualElement class="secenekler">
+                        <ui:Button name="vsyncAcik" class="secenek" />
+                        <ui:Button name="vsyncKapali" class="secenek" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="fpsSatiri" class="satir">
+                    <ui:Label name="fpsYazi" class="satir-yazi" />
+                    <ui:VisualElement class="secenekler">
+                        <ui:SliderInt name="fpsKaydirici" class="kaydirici" />
+                        <ui:TextField name="fpsKutu" class="kutu" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="fpsBilgi" class="bilgi" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="sayfaTuslar" class="sayfa">
+                <ui:VisualElement class="satir-baslik">
+                    <ui:Label class="satir-yazi" />
+                    <ui:Label name="klavyeYazi" class="sutun-yazi" />
+                    <ui:Label name="gamepadYazi" class="sutun-yazi" />
+                </ui:VisualElement>
+                <ui:ScrollView name="tusListesi" class="liste" />
+                <ui:Label name="tusBilgi" class="bilgi" />
+                <ui:Button name="sifirla" class="dugme" />
+            </ui:VisualElement>
+
+            <ui:Button name="geri" class="dugme" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

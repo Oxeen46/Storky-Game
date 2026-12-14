@@ -108,13 +108,9 @@ public class LeylekKamera : MonoBehaviour
 
     void Update()
     {
+        if (AyarlarMenusu.Acik) return;   // menü açıkken imleci menü yönetir
         var kb = Keyboard.current;
         if (kb != null && kb.f1Key.wasPressedThisFrame) SerbestModDegistir();
-        if (kb != null && kb.escapeKey.wasPressedThisFrame)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
         var fare = Mouse.current;
         if (fare != null && fare.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
         {
@@ -133,7 +129,7 @@ public class LeylekKamera : MonoBehaviour
     // Kamera hesabı
     void LateUpdate()
     {
-        if (serbestMod || leylek == null) return;
+        if (serbestMod || leylek == null || AyarlarMenusu.Acik) return;
         float dt = Time.deltaTime;
 
         var durum = leylek.AnlikDurum;

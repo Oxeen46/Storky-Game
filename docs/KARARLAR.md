@@ -26,7 +26,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Kodla yapılan hareket | Air Roll ve dönüş yatışı, göz kırpma (rastgele aralık), konuşurken gaga açma (gibberish sesle), konuşmada başın karşıdakine dönmesi, art arda kanat vuruşlarının üst üste binmesi. Eğimli yüzeyde ayak oturtma (IK) sonra, Animation Rigging ile. | |
 | Bebek taşıma | Yalnızca boyun, baş ve gagaya etki eden üst katman (Carry): gaga kapalı kundağı tutar, baş hafif yukarı; bütün klipler altında aynen çalışır, ayrı taşıma klibi yok. Kundak gaga bağlantı noktasına takılır. | Safa, Oturum 17. |
 | Leylek dosyaları | Ham dosyalar `Others/Storky-Others/Varliklar/Storky/`. Kaynak `Kaynak/Blender/Storky.blend` (mesh, iskelet, bütün klipler). Unity'ye `Storky.fbx` (mesh ve iskelet) ve bütün leyleklerin paylaştığı `Leylek_Animasyonlar.fbx` (klipler). | |
-| Grafik ayarları | Yüksek, Orta ve Düşük; oyun Yüksek'te açılır. Ayrı ayar yok; içerikleri [MODEL_STANDARDI](MODEL_STANDARDI.md)'nda. Düşük'te %67 çizim + FXAA + FSR 1 Kalite. | Yüksek, ana görsel hedeftir. Zamansal büyütücü (FSR 2/3, DLSS, STP) kullanılmaz. |
+| Grafik ayarları | Yüksek, Orta ve Düşük; oyun Yüksek'te açılır. Kademenin içindeki ayarlar tek tek değiştirilemez; içerikleri [MODEL_STANDARDI](MODEL_STANDARDI.md)'nda. VSync ayrı ayardır, varsayılan açık. VSync kapatılınca oyuncu FPS sınırını kendisi seçer; açıkken FPS sınırı devre dışıdır. Düşük'te %67 çizim + FXAA + FSR 1 Kalite. | Yüksek, ana görsel hedeftir. Zamansal büyütücü (FSR 2/3, DLSS, STP) kullanılmaz. |
 | Test donanımı | Yüksek: RTX 4060 Laptop. En düşük: RX 560 4 GB, 1080p Orta'da 60 FPS. | |
 | Geniş ekran | 21:9 desteklenir; arayüz buna göre yerleşir. | |
 | Oyun boyutu | Sabit üst sınır yok; çapına göre optimize. | |
@@ -161,6 +161,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | --- | --- | --- |
 | Gamepad | Sol çubuk: yerde yürüme, havada pitch ve dönüş. Sağ çubuk: kamera (yerde ve havada serbest); R3 havada kamerayı leyleğin arkasına alır. A/X: yerde zıplama; havada ilk basış kalkış, sonrakiler kanat vuruşu; düşerken kanat açma. R2: yerde koşma, havada ileri itme. L2: havada fren. L1/R1: Air Roll. X/□: yerde etkileşim. | |
 | Klavye ve fare | W/S pitch, A/D dönüş, Q/E Air Roll, sol fare tıkı zıplama ve kanat çırpma, Sol Shift koşma ve ileri itme, sağ fare fren, F etkileşim, fare kamera. | |
+| Tuş değiştirme | Ayarlarda klavye/fare ve gamepad tuşları ayrı ayrı değiştirilir. Seçilen tuş başka işlemdeyse ikisi yer değiştirir. "Reset to Default" hepsini geri alır. Çubuklar, fareyle kamera, Esc ve Start sabittir. | Safa, Oturum 28. |
 | Y ekseni | Ayarlarda "Y eksenini ters çevir". | |
 | Kamera | Yerde serbest yörünge kamerası. Havada serbest kamera (Safa, Oturum 16): kamera kuşa kilitlenmez, sağ çubukla çevrilince bırakıldığı yerde kalır; R3 kamerayı yeniden leyleğin arkasına alır. Kalkışta ~0,5 sn geçiş, asla ters dönmez. Frende kamera ~1 sn'de yumuşakça ~2 m geri çekilir ve ~20° daha yukarıdan bakar (konma yeri görünsün); fren bitince geri döner. | Fren kamerası: Safa, Oturum 15. |
 | Air Roll kamerası | Kamera yatışı varsayılan olarak leyleğin yarısı. | Ayarlarda 0°–45° kaydırıcı. |
@@ -193,7 +194,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 
 | Konu | Karar | Not |
 | --- | --- | --- |
-| Duraklatma ekranı | Oyun durur ve arkada görünür. Ekran üçe bölünür: solda menü seçenekleri; ortada (~%60) seçilen şeyin içeriği (harita, ayar listesi; boşken oyun görünür); sağda alınmış görevlerin listesi ve seçili görevin detayı (adres fişi, hedef, ne isteniyor). | Ayarlarda bir ayarın üstündeyken sağ panel o ayarın açıklamasını gösterir. |
+| Duraklatma ekranı | Oyun durur ve arkada görünür. Ekran üçe bölünür: solda menü seçenekleri; ortada (~%60) seçilen şeyin içeriği (harita, ayar listesi; boşken oyun görünür); sağda alınmış görevlerin listesi ve seçili görevin detayı (adres fişi, hedef, ne isteniyor). | Ayarlarda bir ayarın üstündeyken sağ panel o ayarın açıklamasını gösterir. Bu ekran yapılana kadar tek panelli basit menü kullanılır: devam, grafik, tuşlar, çıkış; Esc veya Start ile açılır (Safa, Oturum 28). |
 | Harita | El çizimi tarzında 2D harita, duraklatma ekranında. Storky'nin yeri, bölge adları, termikler, aktif görev hedefi, sıradaki ana görevin başlangıcı, görülmüş yan görev karakterleri, bulunmuş mini oyunlar ve bölge başına kartpostal sayısı görünür. | Kartpostalların yeri ve bulunmamış mini oyunlar gösterilmez; keşfederek bulunur. Gidilmemiş keşif adası "?" görünür. |
 | Minimap | Yok. | |
 

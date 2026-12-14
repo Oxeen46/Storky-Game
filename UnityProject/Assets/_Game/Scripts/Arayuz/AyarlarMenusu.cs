@@ -1,0 +1,462 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+using Cursor = UnityEngine.Cursor;
+
+// Duraklatma ve ayarlar menüsü: Devam, Grafik, Tuşlar, Çıkış (KARARLAR "Arayüz").
+// Arayüz AyarlarMenusu.uxml ve .uss dosyalarındadır; stil yalnızca USS sınıflarıyla verilir.
+[RequireComponent(typeof(UIDocument))]
+public class AyarlarMenusu : MonoBehaviour
+{
+    enum Sayfa { Ana, Grafik, Tuslar }
+
+    // Bağlantılar
+    [SerializeField] LeylekGiris giris;
+
+    // Ayarlar
+    [SerializeField, Min(0)] int fpsKayitGecikmesiMs = 400;
+
+    // Durum
+    public static bool Acik { get; private set; }
+
+    Sayfa sayfa = Sayfa.Ana;
+    bool giristeBekleyenVar;
+    bool saklananGirisEtkin = true;
+    int girisDonusKaresi;
+    int dinlemeBitisKaresi = -10;
+
+    // Arayüz öğeleri
+    VisualElement kok;
+    Label baslik;
+    VisualElement sayfaAna, sayfaGrafik, sayfaTuslar;
+    Button devam, grafikDugme, tuslarDugme, cikis, geri;
+    Button[] kaliteDugmeleri;
+    Button vsyncAcik, vsyncKapali;
+    VisualElement fpsSatiri;
+    SliderInt fpsKaydirici;
+    TextField fpsKutu;
+    Label fpsBilgi;
+    ScrollView tusListesi;
+    Button sifirla;
+
+    // Tuş satırları ([işlem, cihaz])
+    Button[,] tusDugmeleri;
+
+    // FPS kaydırıcısı sürüklenirken diske her adımda yazılmaz
+    IVisualElementScheduledItem fpsKayitIslemi;
+    bool fpsKayitBekliyor;
+    int bekleyenFps;
+
+    // Kurulum
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void DegerleriSifirla() => Acik = false;
+
+    void OnEnable()
+    {
+        Acik = false;
+        var belge = GetComponent<UIDocument>();
+        var koku = belge.rootVisualElement;
+        kok = koku.Q<VisualElement>("kok");
+        if (kok == null)
+        {
+            Debug.LogError("AyarlarMenusu: UXML içinde 'kok' bulunamadı (UIDocument'a AyarlarMenusu.uxml atanmış mı?).", this);
+            return;
+        }
+
+        baslik = kok.Q<Label>("baslik");
+        sayfaAna = kok.Q<VisualElement>("sayfaAna");
+        sayfaGrafik = kok.Q<VisualElement>("sayfaGrafik");
+        sayfaTuslar = kok.Q<VisualElement>("sayfaTuslar");
+        devam = kok.Q<Button>("devam");
+        grafikDugme = kok.Q<Button>("grafik");
+        tuslarDugme = kok.Q<Button>("tuslar");
+        cikis = kok.Q<Button>("cikis");
+        geri = kok.Q<Button>("geri");
+        kaliteDugmeleri = new[]
+        {
+            kok.Q<Button>("kaliteYuksek"), kok.Q<Button>("kaliteOrta"), kok.Q<Button>("kaliteDusuk")
+        };
+        vsyncAcik = kok.Q<Button>("vsyncAcik");
+        vsyncKapali = kok.Q<Button>("vsyncKapali");
+        fpsSatiri = kok.Q<VisualElement>("fpsSatiri");
+        fpsKaydirici = kok.Q<SliderInt>("fpsKaydirici");
+        fpsKutu = kok.Q<TextField>("fpsKutu");
+        fpsBilgi = kok.Q<Label>("fpsBilgi");
+        tusListesi = kok.Q<ScrollView>("tusListesi");
+        sifirla = kok.Q<Button>("sifirla");
+
+        MetinleriDoldur();
+        GrafikBagla();
+        TusSatirlariniKur();
+        DugmeleriBagla();
+        GezinmeyiKorumaya();
+
+        kok.AddToClassList("gizli");
+        SayfaGit(Sayfa.Ana, false);
+
+        Tuslar.Degisti += TusYazilariniYenile;
+        OyunAyarlari.Degisti += GrafikYenile;
+    }
+
+    void OnDisable()
+    {
+        Tuslar.Degisti -= TusYazilariniYenile;
+        OyunAyarlari.Degisti -= GrafikYenile;
+        FpsKaydiniBitir();
+
+        // Menü açıkken nesne yok olursa oyun donmuş kalmasın
+        if (Acik)
+        {
+            Acik = false;
+            DunyayiSurdur();
+        }
+        if (giristeBekleyenVar)
+        {
+            giristeBekleyenVar = false;
+            if (GirisBul()) giris.etkin = saklananGirisEtkin;
+        }
+    }
+
+    // Açma ve kapama
+    void Update()
+    {
+        if (kok == null) return;
+
+        // Kapanıştan sonraki karede oyun girdisi geri gelir (Resume tuşu leyleği zıplatmasın)
+        if (giristeBekleyenVar && Time.frameCount > girisDonusKaresi)
+        {
+            giristeBekleyenVar = false;
+            if (giris != null) giris.etkin = saklananGirisEtkin;
+        }
+
+        var klavye = Keyboard.current;
+        var gamepad = Gamepad.current;
+        bool esc = klavye != null && klavye.escapeKey.wasPressedThisFrame;
+        bool start = gamepad != null && gamepad.startButton.wasPressedThisFrame;
+        bool geriTusu = gamepad != null && gamepad.buttonEast.wasPressedThisFrame;
+
+        // Tuş dinlenirken yalnızca Esc ve Start vardır, o da dinlemeyi iptal eder
+        if (Tuslar.Dinleniyor)
+        {
+            if (esc || start) Tuslar.DinlemeyiIptalEt();
+            return;
+        }
+        if (DinlemeEngeli()) return;
+
+        if (!Acik)
+        {
+            if (esc || start) Ac();
+            return;
+        }
+
+        if (start) Kapat();
+        else if (esc || geriTusu)
+        {
+            if (sayfa != Sayfa.Ana) SayfaGit(Sayfa.Ana, true);
+            else Kapat();
+        }
+    }
+
+    // Dinleme bittiği kare ve bir sonraki karede tuşlar menüyü etkilemez
+    bool DinlemeEngeli() => Tuslar.Dinleniyor || Time.frameCount <= dinlemeBitisKaresi + 1;
+
+    void Ac()
+    {
+        if (Acik) return;
+        Acik = true;
+
+        if (GirisBul())
+        {
+            // Kapanış beklerken yeniden açılırsa saklanan değer korunur
+            if (!giristeBekleyenVar) saklananGirisEtkin = giris.etkin;
+            giris.etkin = false;
+            giristeBekleyenVar = false;
+        }
+
+        Time.timeScale = 0f;
+        AudioListener.pause = true;
+        InputSystem.PauseHaptics();
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        SayfaGit(Sayfa.Ana, true);
+        GrafikYenile();
+        TusYazilariniYenile();
+        kok.RemoveFromClassList("gizli");
+    }
+
+    void Kapat()
+    {
+        if (!Acik) return;
+        Acik = false;
+        FpsKaydiniBitir();
+        kok.AddToClassList("gizli");
+        DunyayiSurdur();
+
+        if (giris != null)
+        {
+            giristeBekleyenVar = true;
+            girisDonusKaresi = Time.frameCount;
+        }
+    }
+
+    void DunyayiSurdur()
+    {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        InputSystem.ResumeHaptics();
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    bool GirisBul()
+    {
+        if (giris == null) giris = FindAnyObjectByType<LeylekGiris>();
+        return giris != null;
+    }
+
+    // Sayfalar
+    void SayfaGit(Sayfa yeni, bool odakla)
+    {
+        sayfa = yeni;
+        Goster(sayfaAna, yeni == Sayfa.Ana);
+        Goster(sayfaGrafik, yeni == Sayfa.Grafik);
+        Goster(sayfaTuslar, yeni == Sayfa.Tuslar);
+        Goster(geri, yeni != Sayfa.Ana);
+
+        string anahtar = yeni == Sayfa.Ana ? "menu.baslik" : yeni == Sayfa.Grafik ? "menu.grafik" : "menu.tuslar";
+        baslik.text = Metinler.Al(anahtar);
+
+        if (!odakla) return;
+        Button hedef = null;
+        if (yeni == Sayfa.Ana) hedef = devam;
+        else if (yeni == Sayfa.Grafik) hedef = kaliteDugmeleri[(int)OyunAyarlari.Grafik];
+        else hedef = IlkTusDugmesi();
+        if (hedef != null) kok.schedule.Execute(() => hedef.Focus());
+    }
+
+    static void Goster(VisualElement oge, bool goster)
+    {
+        if (goster) oge.RemoveFromClassList("gizli");
+        else oge.AddToClassList("gizli");
+    }
+
+    // Metinler
+    void MetinleriDoldur()
+    {
+        devam.text = Metinler.Al("menu.devam");
+        grafikDugme.text = Metinler.Al("menu.grafik");
+        tuslarDugme.text = Metinler.Al("menu.tuslar");
+        cikis.text = Metinler.Al("menu.cikis");
+        geri.text = Metinler.Al("menu.geri");
+
+        kok.Q<Label>("kaliteYazi").text = Metinler.Al("grafik.kalite");
+        kaliteDugmeleri[0].text = Metinler.Al("grafik.yuksek");
+        kaliteDugmeleri[1].text = Metinler.Al("grafik.orta");
+        kaliteDugmeleri[2].text = Metinler.Al("grafik.dusuk");
+        kok.Q<Label>("vsyncYazi").text = Metinler.Al("grafik.vsync");
+        vsyncAcik.text = Metinler.Al("grafik.acik");
+        vsyncKapali.text = Metinler.Al("grafik.kapali");
+        kok.Q<Label>("fpsYazi").text = Metinler.Al("grafik.fps");
+
+        kok.Q<Label>("klavyeYazi").text = Metinler.Al("tuslar.klavye");
+        kok.Q<Label>("gamepadYazi").text = Metinler.Al("tuslar.gamepad");
+        kok.Q<Label>("tusBilgi").text = Metinler.Al("tuslar.bilgi");
+        sifirla.text = Metinler.Al("tuslar.sifirla");
+    }
+
+    // Düğmeler
+    void DugmeleriBagla()
+    {
+        Tikla(devam, Kapat);
+        Tikla(grafikDugme, () => SayfaGit(Sayfa.Grafik, true));
+        Tikla(tuslarDugme, () => SayfaGit(Sayfa.Tuslar, true));
+        Tikla(geri, () => SayfaGit(Sayfa.Ana, true));
+        Tikla(cikis, Cik);
+        Tikla(sifirla, () =>
+        {
+            Tuslar.Sifirla();
+            TusYazilariniYenile();
+        });
+    }
+
+    // Dinleme sırasında ve hemen sonrasında basışlar yok sayılır
+    void Tikla(Button dugme, Action islem)
+    {
+        dugme.clicked += () =>
+        {
+            if (!Acik || DinlemeEngeli()) return;
+            islem();
+        };
+    }
+
+    // Dinlerken gezinme ve onaylama olayları durdurulur; iptali Update yönetir (çift işlem olmasın)
+    void GezinmeyiKorumaya()
+    {
+        kok.RegisterCallback<NavigationCancelEvent>(e => e.StopPropagation(), TrickleDown.TrickleDown);
+        kok.RegisterCallback<NavigationMoveEvent>(e => { if (DinlemeEngeli()) e.StopPropagation(); }, TrickleDown.TrickleDown);
+        kok.RegisterCallback<NavigationSubmitEvent>(e => { if (DinlemeEngeli()) e.StopPropagation(); }, TrickleDown.TrickleDown);
+    }
+
+    void Cik()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    // Grafik
+    void GrafikBagla()
+    {
+        for (int i = 0; i < kaliteDugmeleri.Length; i++)
+        {
+            var kademe = (OyunAyarlari.Kademe)i;
+            Tikla(kaliteDugmeleri[i], () => OyunAyarlari.GrafikSec(kademe));
+        }
+        Tikla(vsyncAcik, () => { OyunAyarlari.VSyncSec(true); GrafikYenile(); });
+        Tikla(vsyncKapali, () => { OyunAyarlari.VSyncSec(false); GrafikYenile(); });
+
+        fpsKaydirici.lowValue = OyunAyarlari.EnAzFps;
+        fpsKaydirici.highValue = OyunAyarlari.EnCokFps + 1;
+        fpsKaydirici.RegisterValueChangedCallback(e =>
+        {
+            int fps = e.newValue > OyunAyarlari.EnCokFps ? OyunAyarlari.Sinirsiz : e.newValue;
+            FpsYazisiniGuncelle(fps);
+            bekleyenFps = fps;
+            fpsKayitBekliyor = true;
+            fpsKayitIslemi?.Pause();
+            fpsKayitIslemi = kok.schedule.Execute(FpsKaydiniBitir).StartingIn(fpsKayitGecikmesiMs);
+        });
+
+        fpsKutu.isDelayed = true;
+        fpsKutu.RegisterValueChangedCallback(e =>
+        {
+            if (!FpsCoz(e.newValue, out int fps))
+            {
+                FpsYazisiniGuncelle(OyunAyarlari.FpsSiniri);
+                return;
+            }
+            fpsKayitBekliyor = false;
+            fpsKayitIslemi?.Pause();
+            OyunAyarlari.FpsSiniriSec(fps);
+            GrafikYenile();
+        });
+    }
+
+    // Yazıyı sayıya çevirir; sınırlara oturtur, sayı değilse false
+    static bool FpsCoz(string yazi, out int fps)
+    {
+        fps = OyunAyarlari.Sinirsiz;
+        string temiz = yazi == null ? "" : yazi.Trim();
+        if (string.Equals(temiz, Metinler.Al("grafik.sinirsiz"), StringComparison.OrdinalIgnoreCase)) return true;
+        if (!int.TryParse(temiz, out int sayi)) return false;
+        fps = sayi > OyunAyarlari.EnCokFps ? OyunAyarlari.Sinirsiz : Mathf.Max(sayi, OyunAyarlari.EnAzFps);
+        return true;
+    }
+
+    // Sürükleme bitince ya da kısa gecikmeyle diske yazılır
+    void FpsKaydiniBitir()
+    {
+        fpsKayitIslemi?.Pause();
+        if (!fpsKayitBekliyor) return;
+        fpsKayitBekliyor = false;
+        OyunAyarlari.FpsSiniriSec(bekleyenFps);
+    }
+
+    void FpsYazisiniGuncelle(int fps)
+    {
+        fpsKutu.SetValueWithoutNotify(fps == OyunAyarlari.Sinirsiz ? Metinler.Al("grafik.sinirsiz") : fps.ToString());
+    }
+
+    void GrafikYenile()
+    {
+        if (kok == null) return;
+        for (int i = 0; i < kaliteDugmeleri.Length; i++)
+            Secili(kaliteDugmeleri[i], i == (int)OyunAyarlari.Grafik);
+        Secili(vsyncAcik, OyunAyarlari.VSync);
+        Secili(vsyncKapali, !OyunAyarlari.VSync);
+
+        int fps = fpsKayitBekliyor ? bekleyenFps : OyunAyarlari.FpsSiniri;
+        fpsKaydirici.SetValueWithoutNotify(fps == OyunAyarlari.Sinirsiz ? fpsKaydirici.highValue : fps);
+        FpsYazisiniGuncelle(fps);
+
+        fpsSatiri.SetEnabled(!OyunAyarlari.VSync);
+        fpsBilgi.text = OyunAyarlari.VSync ? Metinler.Al("grafik.fpsKapali") : "";
+    }
+
+    static void Secili(VisualElement oge, bool secili)
+    {
+        if (secili) oge.AddToClassList("secili");
+        else oge.RemoveFromClassList("secili");
+    }
+
+    // Tuşlar
+    void TusSatirlariniKur()
+    {
+        var islemler = (Tuslar.Islem[])Enum.GetValues(typeof(Tuslar.Islem));
+        tusDugmeleri = new Button[islemler.Length, 2];
+        tusListesi.Clear();
+
+        foreach (var islem in islemler)
+        {
+            var satir = new VisualElement();
+            satir.AddToClassList("satir");
+
+            var yazi = new Label(Metinler.Al("islem." + islem));
+            yazi.AddToClassList("satir-yazi");
+            satir.Add(yazi);
+
+            for (int c = 0; c < 2; c++)
+            {
+                var cihaz = (Tuslar.Cihaz)c;
+                var dugme = new Button();
+                dugme.AddToClassList("tus");
+                dugme.SetEnabled(Tuslar.Degistirilebilir(islem, cihaz));
+                dugme.RegisterCallback<FocusInEvent>(_ => tusListesi.ScrollTo(satir));
+                Tikla(dugme, () => DinlemeyeBasla(islem, cihaz));
+                tusDugmeleri[(int)islem, c] = dugme;
+                satir.Add(dugme);
+            }
+            tusListesi.Add(satir);
+        }
+        TusYazilariniYenile();
+    }
+
+    void DinlemeyeBasla(Tuslar.Islem islem, Tuslar.Cihaz cihaz)
+    {
+        var dugme = tusDugmeleri[(int)islem, (int)cihaz];
+        dugme.AddToClassList("bekliyor");
+        dugme.text = Metinler.Al("tuslar.bekle");
+        Tuslar.Dinle(islem, cihaz, () =>
+        {
+            dinlemeBitisKaresi = Time.frameCount;
+            TusYazilariniYenile();
+            if (Acik) dugme.Focus();
+        });
+    }
+
+    void TusYazilariniYenile()
+    {
+        if (tusDugmeleri == null) return;
+        for (int i = 0; i < tusDugmeleri.GetLength(0); i++)
+        {
+            for (int c = 0; c < 2; c++)
+            {
+                var dugme = tusDugmeleri[i, c];
+                dugme.RemoveFromClassList("bekliyor");
+                dugme.text = Tuslar.Ad((Tuslar.Islem)i, (Tuslar.Cihaz)c);
+            }
+        }
+    }
+
+    Button IlkTusDugmesi()
+    {
+        for (int i = 0; i < tusDugmeleri.GetLength(0); i++)
+            for (int c = 0; c < 2; c++)
+                if (tusDugmeleri[i, c].enabledSelf) return tusDugmeleri[i, c];
+        return sifirla;
+    }
+}

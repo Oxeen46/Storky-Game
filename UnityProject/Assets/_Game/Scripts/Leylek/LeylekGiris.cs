@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Leyleğin oyuncu girişi. Gamepad ve klavye/fare birlikte okunur (KARARLAR "Kontroller ve kamera").
+// Tuşlar Tuslar sınıfından gelir ve ayarlar menüsünden değiştirilir; aşağıdakiler varsayılanlardır.
 // Gamepad: sol çubuk hareket, sağ çubuk kamera, A zıplama/kanat, R2 koşma/itme, L2 fren, L1/R1 Air Roll, X etkileşim, R3 kamerayı arkaya al.
 // Klavye/fare: WASD, Q/E Air Roll, sol tık zıplama/kanat, Sol Shift koşma/itme, sağ tık fren, F etkileşim, fare kamera, orta tık kamerayı arkaya al.
 [DefaultExecutionOrder(-50)]
@@ -38,40 +39,28 @@ public class LeylekGiris : MonoBehaviour
 
         if (etkin)
         {
-            var kb = Keyboard.current;
-            if (kb != null)
-            {
-                if (kb.wKey.isPressed) hareket.y += 1f;
-                if (kb.sKey.isPressed) hareket.y -= 1f;
-                if (kb.dKey.isPressed) hareket.x += 1f;
-                if (kb.aKey.isPressed) hareket.x -= 1f;
-                rollSol |= kb.qKey.isPressed;
-                rollSag |= kb.eKey.isPressed;
-                itme |= kb.leftShiftKey.isPressed;
-                if (kb.fKey.wasPressedThisFrame) etkilesimBekliyor = true;
-            }
+            // Değiştirilebilir tuşlar (klavye, fare ve gamepad birlikte)
+            if (Tuslar.Basili(Tuslar.Islem.Ileri)) hareket.y += 1f;
+            if (Tuslar.Basili(Tuslar.Islem.Geri)) hareket.y -= 1f;
+            if (Tuslar.Basili(Tuslar.Islem.Sag)) hareket.x += 1f;
+            if (Tuslar.Basili(Tuslar.Islem.Sol)) hareket.x -= 1f;
+            itme = Tuslar.Basili(Tuslar.Islem.Kos);
+            fren = Tuslar.Basili(Tuslar.Islem.Fren);
+            rollSol = Tuslar.Basili(Tuslar.Islem.RollSol);
+            rollSag = Tuslar.Basili(Tuslar.Islem.RollSag);
+            if (Tuslar.Basildi(Tuslar.Islem.Zipla)) ziplamaBekliyor = true;
+            if (Tuslar.Basildi(Tuslar.Islem.Etkilesim)) etkilesimBekliyor = true;
+            if (Tuslar.Basildi(Tuslar.Islem.KameraArkaya)) kameraArkayaBekliyor = true;
 
+            // Sabit girişler: fareyle kamera ve çubuklar
             var fare = Mouse.current;
-            if (fare != null)
-            {
-                if (Cursor.lockState == CursorLockMode.Locked) kamera += fare.delta.ReadValue() * fareHassasiyeti;
-                if (fare.leftButton.wasPressedThisFrame) ziplamaBekliyor = true;
-                fren |= fare.rightButton.isPressed;
-                if (fare.middleButton.wasPressedThisFrame) kameraArkayaBekliyor = true;
-            }
+            if (fare != null && Cursor.lockState == CursorLockMode.Locked) kamera += fare.delta.ReadValue() * fareHassasiyeti;
 
             var pad = Gamepad.current;
             if (pad != null)
             {
                 hareket += pad.leftStick.ReadValue();
                 kamera += pad.rightStick.ReadValue() * gamepadKameraHizi * Time.unscaledDeltaTime;
-                if (pad.buttonSouth.wasPressedThisFrame) ziplamaBekliyor = true;
-                if (pad.buttonWest.wasPressedThisFrame) etkilesimBekliyor = true;
-                if (pad.rightStickButton.wasPressedThisFrame) kameraArkayaBekliyor = true;
-                itme |= pad.rightTrigger.isPressed;
-                fren |= pad.leftTrigger.isPressed;
-                rollSol |= pad.leftShoulder.isPressed;
-                rollSag |= pad.rightShoulder.isPressed;
             }
         }
 

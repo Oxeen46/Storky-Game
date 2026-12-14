@@ -40,8 +40,17 @@ public class Termik : MonoBehaviour
     public Vector3 Taban => transform.position;
 
     // Yaşam döngüsü
-    void OnEnable() => hepsi.Add(this);
-    void OnDisable() => hepsi.Remove(this);
+    void OnEnable()
+    {
+        hepsi.Add(this);
+        OyunAyarlari.Degisti += YogunlukUygula;
+    }
+
+    void OnDisable()
+    {
+        hepsi.Remove(this);
+        OyunAyarlari.Degisti -= YogunlukUygula;
+    }
 
     void Start()
     {
@@ -75,6 +84,16 @@ public class Termik : MonoBehaviour
         return enIyi;
     }
 
+    // Şerit yoğunluğu: çapla büyür, grafik kademesiyle azalır
+    ParticleSystem seritler;
+
+    void YogunlukUygula()
+    {
+        if (seritler == null) return;
+        var salim = seritler.emission;
+        salim.rateOverTime = cizgiSayisi * (cap * cap) / (60f * 60f) * OyunAyarlari.ParcacikOrani;
+    }
+
     // Yukarı hava akımı (Zelda tarzı): tabanda doğan parçacıklar sarmal çizerek tepeye süzülür ve arkalarında
     // uçları incelen, yumuşak kenarlı şeritler bırakır. Parçacığın kendisi çizilmez, yalnızca izi görünür.
     // Şeritler tabanda ve tepede silikleşir; içe ve dışa hafif salınım düz yağmur çizgisi görüntüsünü kırar.
@@ -98,8 +117,8 @@ public class Termik : MonoBehaviour
         ana.gravityModifier = 0f;
         ana.maxParticles = Mathf.CeilToInt(cizgiSayisi * oran * omur * 1.3f) + 10;
 
-        var salim = ps.emission;
-        salim.rateOverTime = cizgiSayisi * oran;
+        seritler = ps;
+        YogunlukUygula();
 
         // Taban dairesi (XZ düzlemi); şeritler eksene yakın ve kenarda karışık doğar
         var sekil = ps.shape;
