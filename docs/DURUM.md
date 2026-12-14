@@ -15,7 +15,7 @@
 - **Arazi yeniden üretildi (Oturum 27).** İki ana ada yeni plana göre boyandı; 4 keşif adası, 5 adacık ve 40 kayalık da aynı temiz kesimli boyayla yapıldı. FBX'ler `Others/Storky-Others/Modeller/Begendim/Arazi/`. **Unity'ye alındı (Oturum 28):** 59 parça yerinde değişti; plandaki 3.749 noktada en büyük yükseklik farkı 0,73 m. Boş dünyada editörde, Yüksek kademe ve sınırsız FPS'te ~265 FPS.
 - **Sahne boşaltıldı (Safa, Oturum 28):** `Yerlesim` grubundaki 9 eski yapı silindi (boş grup da kaldırıldı); arazi, deniz, bulutlar, termikler, Storky ve menü kaldı.
 - **İlk dizme denemesi beğenilmedi, adalar yine boş (Safa, Oturum 28):** South Villas dizildi (3.014 parça), Safa gezdi, sahne silindi (git'te commit 90c1302'de duruyor). 431 model, 423 prefab ve dizme aracı Unity'de kalıyor. Genel harita ve dünya planı onaylı; **bölge içi plan ve arazi görünüşü yeniden ele alınacak.**
-- **Sıradaki adım (Oturum 28):** Safa F3 ışınlanma ekranıyla adaları gezip başka notlar bildirecek. Sonra sırayla konuşulacak: (1) iki ana adanın arazisi, (2) bölge bölge ayrıntılı plan, (3) kullanılacak modellerin elenmesi. **Konuşulmadan üretime ve dizmeye başlanmaz.**
+- **Sıradaki adım (Oturum 28):** Safa F3’teki Terrain Test alanlarını gezip arazi görünüşünü seçecek (aşağıda "Arazi denemesi"). Sonra sırayla konuşulacak: (1) seçilen görünüşün iki ana adaya uygulanması, (2) bölge bölge ayrıntılı plan, (3) kullanılacak modellerin elenmesi. **Konuşulmadan üretime ve dizmeye başlanmaz.**
 
 ### Safa'nın South Villas notları (Oturum 28)
 
@@ -38,6 +38,20 @@
 - Tabelalara yazı konabilir (Safa). MODEL_STANDARDI bölüm 2 "okunur yazı yok" diyor; hangi tabelalar ve nasıl yapılacağı netleşince standart ve KARARLAR Safa onayıyla güncellenir.
 
 **Diğer gözlemler (ajan):** Işınlanma noktalarında zemin, `DunyaPlani.json`'daki bölge yüksekliğinden yer yer çok alçak (Pine Ridge 1,6 / 45 m, Highland Meadow 5 / 40 m, East Villas 4 / 25 m); tek nokta ölçümü, arazi konuşmasında bakılacak.
+
+### Arazi denemesi (Oturum 28)
+
+South Villas’ın 250 × 250 m’lik karesi denizde üç hâliyle duruyor; F3 ekranında **Terrain Test**. Safa gezip seçecek, henüz karar değil.
+
+| Alan | İçerik | Hız (RTX 4060 Laptop, 1080p): ekran kartı süresi Yüksek / Orta / Düşük |
+| --- | --- | --- |
+| A - Plain | Şimdiki düz boya | 1,84 / 0,93 / 0,58 ms |
+| B - Textured | 6 sade zemin dokusu (çim, toprak, kum, kaya, asfalt, taş döşeme) | 1,83 / 1,37 / 0,60 ms |
+| C - Full | Doku, yakında 3D çim ve çiçek, belirgin tepeler, keskin gölge (gölge yalnızca Yüksek’te) | 2,23 / 1,56 / 0,66 ms |
+
+- Dosyalar: `AraziDeneme.py`, `ZeminDoku.py` (Kaynak/Dunya), `DunyaDoku.shader`, `Cim.shader`, `CimCizici.cs`, `DenemeGolge.cs`, `AraziDenemeKurucu.cs`; menü `Storky/Dunya/Arazi denemesini kur`.
+- Seçimden sonra: beğenilen yol iki ana adaya uygulanır; KARARLAR "Arazi boyası" ve MODEL_STANDARDI bölüm 1, 2, 7, 9 (doku yok, çim az) Safa’nın onayıyla güncellenir; deneme sahnesi, `DenemeGolge` ve F3’teki grup silinir.
+- Denenmedi: build, RX 560, hızlı uçarken çimin belirmesi.
 
 ### Safa'nın ada gezisi notları (Oturum 28)
 

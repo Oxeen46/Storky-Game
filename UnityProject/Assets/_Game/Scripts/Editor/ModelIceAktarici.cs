@@ -11,6 +11,7 @@ namespace Storky.Editor
         // Yollar
         const string statikOnek = "Assets/_Game/Models/";
         const string haricOnek = "Assets/_Game/Models/Karakterler/";
+        const string denemeOnek = "Assets/_Game/Models/AraziDeneme/";
 
         // Adlandirma
         const string carpismaSonEki = "_Carpisma";
@@ -52,7 +53,9 @@ namespace Storky.Editor
             ModelImporter importer = (ModelImporter)assetImporter;
 
             importer.meshCompression = ModelImporterMeshCompression.Off;
-            importer.isReadable = false;
+            // deneme arazisi: çim yerleri çalışırken mesh’ten okunur (Oturum 28)
+            bool deneme = assetPath.StartsWith(denemeOnek);
+            importer.isReadable = deneme;
             importer.importNormals = ModelImporterNormals.Import;
             importer.importTangents = ModelImporterTangents.None;
             importer.importBlendShapes = false;
@@ -68,7 +71,7 @@ namespace Storky.Editor
             // Unity 6.2+ Mesh LOD uretimi
             // bulutlarda kapalı: üçgen sayısı zaten çok az, uzakta silüet bozulmasın (Oturum 16)
             bool bulut = System.IO.Path.GetFileName(assetPath).StartsWith(bulutOnEki);
-            importer.generateMeshLods = meshLodUret && !bulut;
+            importer.generateMeshLods = meshLodUret && !bulut && !deneme;
 
             // Materyal sonradan olusturulur veya degisirse model yeniden ice aktarilsin
             context.DependsOnSourceAsset(dunyaMateryalYolu);

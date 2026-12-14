@@ -13,7 +13,9 @@ public class IsinlanmaEkrani : MonoBehaviour
     {
         public readonly string ad;
         public readonly Vector2 yer;
-        public Nokta(string ad, float x, float z) { this.ad = ad; yer = new Vector2(x, z); }
+        public readonly Vector2? bakis;
+        public Nokta(string ad, float x, float z) { this.ad = ad; yer = new Vector2(x, z); bakis = null; }
+        public Nokta(string ad, float x, float z, float bx, float bz) { this.ad = ad; yer = new Vector2(x, z); bakis = new Vector2(bx, bz); }
     }
 
     static readonly Vector2 featherbyMerkezi = new Vector2(-2700f, 0f);
@@ -50,6 +52,13 @@ public class IsinlanmaEkrani : MonoBehaviour
     {
         new Nokta("Stone 1", -1300f, 150f), new Nokta("Stone 2", -650f, -110f), new Nokta("Stone 3", 0f, 180f),
         new Nokta("Stone 4", 650f, -140f), new Nokta("Stone 5", 1340f, 120f),
+    };
+
+    // Arazi görünüş denemesi (Oturum 28); seçimden sonra silinir
+    static readonly Nokta[] araziDenemesi =
+    {
+        new Nokta("A - Plain", 890f, 1318f, 820f, 1350f), new Nokta("B - Textured", 1190f, 1318f, 1120f, 1350f),
+        new Nokta("C - Full", 1490f, 1318f, 1420f, 1350f),
     };
 
     // Zemin arama
@@ -111,6 +120,7 @@ public class IsinlanmaEkrani : MonoBehaviour
         var sonSutun = SutunEkle(gruplar, "isinlanma-sutun");
         GrupEkle(sonSutun, Metinler.Al("isinlanma.kesif"), kesifAdalari, Vector2.zero);
         GrupEkle(sonSutun, Metinler.Al("isinlanma.adacik"), adaciklar, Vector2.zero);
+        GrupEkle(sonSutun, Metinler.Al("isinlanma.deneme"), araziDenemesi, Vector2.zero);
         kok.AddToClassList("gizli");
     }
 
@@ -142,7 +152,8 @@ public class IsinlanmaEkrani : MonoBehaviour
         foreach (Nokta n in noktalar)
         {
             Vector2 yer = merkez + n.yer;
-            var dugme = new Button(() => Git(yer, merkez)) { text = n.ad, name = n.ad };
+            Vector2 bakis = n.bakis ?? merkez;
+            var dugme = new Button(() => Git(yer, bakis)) { text = n.ad, name = n.ad };
             dugme.AddToClassList("dugme");
             dugme.AddToClassList("isinlanma-dugme");
             liste.Add(dugme);

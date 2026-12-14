@@ -8,5 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Dunya.unity
     guid: acd37cd32c4063642b99d896483d1ac3
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/AraziDeneme.unity
+    guid: 6dfa33c8fe15ffb4d82fea7146a8945b
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
