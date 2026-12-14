@@ -39,6 +39,23 @@
 
 **Diğer gözlemler (ajan):** Işınlanma noktalarında zemin, `DunyaPlani.json`'daki bölge yüksekliğinden yer yer çok alçak (Pine Ridge 1,6 / 45 m, Highland Meadow 5 / 40 m, East Villas 4 / 25 m); tek nokta ölçümü, arazi konuşmasında bakılacak.
 
+### Safa'nın ada gezisi notları (Oturum 28)
+
+**Önce · Arazi görünüşü (konuşuluyor, karar değil)**
+- Arazinin çıplak kalan yerleri kötü duruyor; Safa çim, doku, farklı materyal ya da adaları baştan üretmeyi soruyor. Ajanın önerisi: adaları baştan üretmeden, South Villas'ın 250 × 250 m'lik bir parçasında karşılaştırmalı deneme (tekrarlayan çizgi film dokusu + yakında 3D çim + daha belirgin yükselti + iyi gölge). Doku kullanmak KARARLAR "Arazi boyası" ve MODEL_STANDARDI bölüm 1, 2, 7 ile çelişir; Safa seçince güncellenir.
+- Ölçüm: arazi parçaları 250 m'de yalnızca ~8–14 m yükseliyor (iki parçaya bakıldı); düz görünmesinin bir sebebi bu olabilir.
+
+**Dünya tasarımı bittikten sonra (Safa; şimdi yapılmaz)**
+- Koşma hızı biraz düşecek (şu an 13,5 m/s).
+- Konma hızı, yani çarpınca yanma sınırı biraz artacak (şu an 13,5 m/s).
+- En yüksek uçuş hızı artacak (şu an 30 m/s; KARARLAR ile birlikte konuşulacak).
+- Termikte ileri hız kazanma yeniden düşünülecek (şu an termik hıza dokunmuyor).
+- Kayıt ve checkpoint sistemi değişecek.
+- Grafik kademeleri baştan ele alınacak: Orta ve Düşük'ün görünüşü beğenilmedi; gölgeler Yüksek'te de kötü, Orta ve Düşük'te çok kötü. Sebep adayı: gölge haritası Yüksek'te 2048 (4 kademeye bölününce kademe başına 1024), Orta ve Düşük'te 1024.
+- Kıyıdan suya yürüyerek girilemiyor, leylek suyun kenarında duruyor; zıplayınca düşüyor. Sebep: `LeylekHareket.YerdeIlerle` suya giren adımı bilerek durduruyor. Nasıl olacağı Safa ile kararlaştırılacak.
+- L3 + R3 Unity'nin Rendering Debugger ekranını açıyor; oyunda kapatılacak.
+- Featherby'de dağa çıkan bir yol çok dik (Safa: sorun değil).
+
 - **Dalga ve taşıma bandı (Safa, Oturum 27):** Dalga01 kalıyor; deniz düz, dalga yalnızca engel olarak sudan yükselir. Unity'de denize uymazsa deniz yüzeyinin kabarması denenecek. CradleConveyor01 (fabrikadan Kargo Sahası'na kundak taşıyan bant) kalıyor; ne olduğu anlaşılsın diye Unity'de üstünde kundaklar ilerlesin.
 - **Sade kalan modeller (Oturum 27 görüntülerinde):** Barn01, GrainShed01, DepotShed01 ve BeachKiosk01'in arkası yakından boş duvar gibi; istenirse ayrıntı eklenir.
 - **Açık konu:** Eski evler yeni binaların yanında sade duruyor. Kabul edildikleri için yalnızca istenen düzeltmeler yapıldı; örnek sokakta Safa ile bakılacak.
