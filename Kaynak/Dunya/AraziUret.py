@@ -1347,6 +1347,8 @@ def golSulari(ada, kol):
 YOL_YUKSEK = {"cadde": 0.16, "sokak": 0.13, "aralik": 0.12, "patika": 0.10}
 YOL_ADIM = 2.0
 KENAR_GENIS = 0.9      # toprak kenar (m)
+CIZGI_EN, CIZGI_BOY, CIZGI_ARALIK = 0.16, 2.5, 6.0   # asfaltın kesik orta çizgisi (m); 6 m ve daha geniş yollarda
+CIZGI_UC_PAY = 8.0     # yol ucunda ve kavşakta çizgi başlamaz (m)
 KENAR_YUKSEK = 0.05
 PATIKA_RENK = {"Featherby Isle": (6, 9), "Villamar": (6, 9)}
 
@@ -1455,8 +1457,15 @@ def yolSeritleri(sadece=None):
             w = y["genislik"] / 2.0
             enler = [-w, -w / 2, 0.0, w / 2, w] if w > 2.5 else [-w, 0.0, w]
             banliyo = ada["ad"] == "Villamar" and any(q["yol"] == y["ad"] for q in Y.get("parseller", []))
-            S.serit(p, enler, YOL_YUKSEK.get(y["sinif"], 0.12), (6, 4) if banliyo else renk.get(y["sinif"], (6, 8)), kopruDisi)
+            yolRengi = (6, 4) if banliyo else renk.get(y["sinif"], (6, 8))
+            S.serit(p, enler, YOL_YUKSEK.get(y["sinif"], 0.12), yolRengi, kopruDisi)
             yollar.append((y, p, w))
+            asfalt = yolRengi[0] == 6 and not 6 <= yolRengi[1] <= 10
+            if asfalt and y["genislik"] >= 6.0:     # kesik orta çizgi (Safa, Oturum 28)
+                for t0 in np.arange(CIZGI_UC_PAY, L[-1] - CIZGI_UC_PAY - CIZGI_BOY, CIZGI_ARALIK):
+                    tc = np.linspace(t0, t0 + CIZGI_BOY, 3)
+                    pc = np.stack([np.interp(tc, L, pts[:, 0]), np.interp(tc, L, pts[:, 1])], 1)
+                    S.serit(pc, [-CIZGI_EN / 2, CIZGI_EN / 2], YOL_YUKSEK.get(y["sinif"], 0.12) + 0.04, (7, 4), kopruDisi)
             if banliyo:
                 kd = lambda q: kopruDisi(q) and all(cizgiyeUzaklik(q[None, 0], q[None, 1], np.array(o["noktalar"]))[0] > o["genislik"] / 2 + 0.3 for o in Y["yollar"] if o is not y) \
                     and all(math.hypot(q[0] - d["x"], q[1] - d["z"]) > d["r"] + 0.2 for d in Y.get("donusler", []))
