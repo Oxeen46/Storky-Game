@@ -607,5 +607,5 @@ Ana hikâye yaklaşık 1,5 saat; 20 yan görev yaklaşık 1 saat; 8 mini oyun il
 - ❓ M4'te rakip çok uzaklaşırsa ne olacağı (öneri: görev az geriden yeniden başlar).
 - ❓ *Canyon Rally* rakibi (öneri: Baby Basket kuryesi).
 - ❓ Rakip kuryenin ve müfettişin görünüşü.
-- ❓ **Ev numaraları (rafa kaldırıldı, Oturum 9):** Her bölgede evlere sırayla numara. Rakamlar dile göre değişmediği için "modelde yazı yok" kuralına istisna olabilir; adres "Old Town, No. 12" gibi basitleşebilir.
+- ✓ **Ev numaraları (Safa, Oturum 28):** Bölge baş harfleri, tire, numara (`SV-12`); KARARLAR "Ev numaraları". Numaranın evdeki yeri DURUM "Alınacak kararlar"da.
 - ❓ **Mini oyunlar:** Liste kabul edildi; yapım sırasında değişebilir.

@@ -17,6 +17,32 @@
 - **İlk dizme denemesi beğenilmedi, adalar yine boş (Safa, Oturum 28):** South Villas dizildi (3.014 parça), Safa gezdi, sahne silindi (git'te commit 90c1302'de duruyor). 431 model, 423 prefab ve dizme aracı Unity'de kalıyor. Genel harita ve dünya planı onaylı; **bölge içi plan ve arazi görünüşü yeniden ele alınacak.**
 - **Sıradaki adım (Safa, Oturum 28):** Bölge bölge ayrıntılı plan, ilk bölge **South Villas**. Önce yukarıdan çizilmiş plan sunulur (her ev, bahçe, ağaç, bank, lambanın yeri ve orada durma sebebi); Safa onaylarsa Unity’de dizilir, ajan oyunda kontrol eder, sonra Safa’ya sunulur. Villa sokağı: evlerde garaj yok, gerekmiyor; Amerikan banliyösünün diğer öğeleri (ön bahçe, kapıya yürüme yolu, kaldırım, sokak ağaçları, çit, posta kutusu, düzenli diziliş) dünyamıza uyduğu kadar benzetilir. Ardından kullanılacak modellerin elenmesi. **South Villas planı onaylandı ve Unity’de dizildi (Oturum 28):** `Scenes/Bolgeler/Villamar_SouthVillas.unity` (2.857 parça; plan sayfası `Others/Storky-Others/BolgePlani/SouthVillas_Plan.html`). Akış: `PlanCiz.mjs` → `VillaPlaniUygula.mjs` (planı `Yerlestirme.json`’a işler, park patikalarını `VillaPark.json`’dan `Yerlesim_Uretilen.json`’a ekler) → Bolge dizici. Park patikaları `Yerlesim.json`’a yazılmadı: yazılınca rastgele dizilim bütün adada kayıyor. Park patikaları ve oyun alanı kumu araziye işlendi (Villamar arazisi ve `Yol_Villamar` yeniden üretildi; kum `VillaPark.json`’daki `kum` alanından). **Konuşulmadan üretime ve dizmeye başlanmaz.**
 
+### Safa'nın South Villas testi (Oturum 28, dizimden sonra)
+
+Arazi ve yerleşim beğenildi. İstenenler:
+- **Baca çarpışması:** Evlerin çatısına konuluyor ama bacaya konulamıyor; bina çarpışması bacayı içermiyor. Bütün binalarda baca çarpışmaya eklenecek (KARARLAR "Konma": su dışındaki her sabit yüzey).
+- **Fıstık çamı (FistikCami01/02):** Gövde ortada kırık gibi kaymış, ağaç devrilecek gibi duruyor; model düzeltilecek.
+- **Ağaç modelleri genel:** Biraz kötü ve az çeşitli; hepsi elden geçirilecek, tür ve biçim çeşitliliği artacak. Dünya planı toparlandıktan sonra model işi olarak konuşulur.
+- **Park:** Seyrek ("salıncak, kaydırak, birkaç bank atıp geçilmiş"). Sınırı belli, içi dolu, tabelalı olacak (KARARLAR "Parklar"); Seabreeze Park yeniden planlanacak.
+- **Ev numaraları:** KARARLAR "Ev numaraları". **Tabelalar:** "Alınacak kararlar".
+- **South Olives:** Safa ekinlerin yanındaki "orman gibi" alanı sordu: South Olives zeytinliği (165 zeytin ağacı, Wheat Field'ın batısında); onaylı dünya planında Villamar'ın zeytin kimliği için var. Ağaç modelleri işine dahil.
+
+### Dünya planını toparlama (Safa, Oturum 28)
+
+South Villas'ta onaylananlar ve istenen düzeltmeler bütün dünyanın kuralı oldu (KARARLAR: Bölge içi plan, Villa sokağı, Sokak eşyası, Parklar, Ev numaraları). `Yerlestirme.json` bu kurallardan önce üretildi; South Villas dışındaki her bölge yeniden planlanırken bu kurallara çekilir. Her bölge: çizim → Safa onayı → Unity → oyunda kontrol → Safa testi.
+
+| Tür | Bölgeler | Yapılacak |
+| --- | --- | --- |
+| Villa mahallesi | Villamar: North Villas (65 ev), East Villas (26), Central Villas (18) | VillaPlani kuralları bölgeye genellenir (`VillaPlani.mjs` şimdi yalnızca South Villas'ı biliyor) |
+| Eski merkez | Old Town (191 ev) | Sık ve dar sokak; villa kuralı uymaz, kendi planı |
+| Liman ve meydan | Villamar Harbor, Fountain Square, Nonna's Corner, Fisherman's Corner | Bank, lamba ve tezgâh meydanda ve dükkân önünde |
+| Park (11) | Villamar: Seabreeze Park, Seagull Park, Old Town Gardens, Harbor Green, Fountain Gardens, Riverside Park, Crescent Green. Featherby: Tower Green, River Green, Grove Green, StorkWorks Garden | Park kuralı: sınır, kapı, tabela, dolu iç; ilk Seabreeze Park |
+| Kuş mahallesi | Featherby: Old Featherby (212), Riverside (95), The Grove (66), Eastridge (66), Cliffside (29), South Gardens (26), Featherby Harbor (16) | Villa kuralları kuş ölçeğinde (kuş evleri ~0,63) |
+| Doğa | Koru, zeytinlik, tarla, çayır | Ağaç modelleri yenilendikten sonra |
+
+- Ev numaraları planla birlikte yazılır (`Yerlesim_Uretilen.json` evlerine numara alanı).
+- Park ve patika eklemeleri `Yerlesim.json`'a yazılmaz (rastgele dizilim bütün adada kayar); üretilmiş dosyaya bölge betiğinden eklenir.
+
 ### Safa'nın South Villas notları (Oturum 28)
 
 **Arazi ve yollar**
@@ -181,7 +207,8 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Hikâyede açık kalanlar (Oturum 21, HIKAYE'de "❓ Açık"):** M4'te rakip çok uzaklaşırsa ne olur (öneri: az geriden yeniden başla); Canyon Rally'deki rakip (öneri: Baby Basket kuryesi).
 - **Açık konular:** Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
 - **Kuş Adası kapı ve ev oranı gözden geçirilecek (Safa, Oturum 15):** KARARLAR "Kuş Adası ölçeği" ve standart bölüm 3: kuş evleri insan evlerinin ~0,63 katı (kapı ~1,3 × 0,6 m, insan kapısı 2,1 × 0,9 m). İnsan evi Amerikan tarzı bahçeli ev boyunda (taban ~14 × 11 m, iki kat, mahya ~8 m); 0,63 ile kuş evi ~8,8 × 6,9 m taban, mahya ~5 m olur. Oranın ve kapı ölçülerinin hâlâ istenen gibi olup olmadığı birlikte yeniden bakılacak. Oturum 22'deki yerleşim planı bu standart ölçülerle çizildi.
-- **Ev numaraları (rafa kaldırıldı):** Bölgelerde evlere sırayla numara; rakamlar "modelde yazı yok" kuralına istisna olabilir. Ayrıntı [HIKAYE](HIKAYE.md) bölüm 25.
+- **Ev numarasının yeri:** Biçim karar oldu (KARARLAR "Ev numaraları"). Numara nerede görünecek: öneri posta kutusunda ve kapının yanında küçük levhada; teslimat hedefi ve harita bu numarayı kullanır.
+- **Tabelalar (Safa, Oturum 28; sonra düşünülecek):** Dükkânlara ve ev dışındaki yapılara (kafe, fırın, balıkçı, liman ofisi...) kendi tabelası. Yazılı mı simgeli mi olacağı MODEL_STANDARDI bölüm 2'deki "okunur yazı yok" kuralıyla birlikte konuşulacak.
 - **Mini oyunlar:** 8 mini oyun şimdilik kabul; yapım sırasında değişebilir.
 - **Düşünme seviyesi (öneri):** Varsayılan orta, zor işlerde (uçuş, kamera, zor hata) yüksek; her büyük iş için yeni oturum. Onaylanırsa KARARLAR "Çalışma düzeni"ndeki "oturumlar yüksek düşünme seviyesinde" satırı değişir.
 
