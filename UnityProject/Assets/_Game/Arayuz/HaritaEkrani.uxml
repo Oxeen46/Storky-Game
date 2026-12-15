@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="AyarlarMenusu.uss" />
+    <ui:Style src="HaritaEkrani.uss" />
+    <ui:VisualElement name="kok" class="harita-kok">
+        <ui:VisualElement name="pencere" class="harita-pencere">
+            <ui:VisualElement name="resimler" class="harita-resimler" />
+            <ui:VisualElement name="isaretler" class="harita-isaretler" />
+        </ui:VisualElement>
+        <ui:Label name="secili" class="harita-secili" />
+        <ui:Label name="bilgi" class="harita-bilgi" />
+    </ui:VisualElement>
+</ui:UXML>

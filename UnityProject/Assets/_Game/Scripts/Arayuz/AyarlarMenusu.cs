@@ -142,7 +142,7 @@ public class AyarlarMenusu : MonoBehaviour
             if (esc || start) Tuslar.DinlemeyiIptalEt();
             return;
         }
-        if (DinlemeEngeli() || IsinlanmaEkrani.Mesgul) return;
+        if (DinlemeEngeli() || HaritaEkrani.Mesgul) return;
 
         if (!Acik)
         {

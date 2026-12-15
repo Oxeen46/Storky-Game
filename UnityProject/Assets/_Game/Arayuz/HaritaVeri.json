@@ -1,0 +1,424 @@
+{
+ "aciklama": "Kaynak/Dunya/HaritaCiz.mjs üretir; elle düzenleme. Birim metre, x doğu, z kuzey. kutu: [x0, z0, x1, z1].",
+ "dunya": [
+  -5000,
+  -3000,
+  5000,
+  3000
+ ],
+ "parcalar": [
+  {
+   "ad": "Dunya",
+   "kutu": [
+    -5000,
+    -3000,
+    5000,
+    3000
+   ],
+   "gen": 4096,
+   "yuk": 2456
+  },
+  {
+   "ad": "FeatherbyIsle",
+   "kutu": [
+    -3562.9,
+    -728.1,
+    -1772.2,
+    688
+   ],
+   "gen": 3580,
+   "yuk": 2832
+  },
+  {
+   "ad": "Villamar",
+   "kutu": [
+    1842.4,
+    -704.3,
+    3551.7,
+    764.8
+   ],
+   "gen": 3420,
+   "yuk": 2940
+  },
+  {
+   "ad": "RookstoneFort",
+   "kutu": [
+    -2001.5,
+    791.9,
+    -1506.5,
+    1243.3
+   ],
+   "gen": 992,
+   "yuk": 904
+  },
+  {
+   "ad": "TwistyCanyon",
+   "kutu": [
+    -3501.1,
+    -1494.2,
+    -2760.6,
+    -894.7
+   ],
+   "gen": 1480,
+   "yuk": 1200
+  },
+  {
+   "ad": "SunnyLagoon",
+   "kutu": [
+    305.5,
+    -1065.1,
+    934.4,
+    -531.9
+   ],
+   "gen": 1256,
+   "yuk": 1068
+  },
+  {
+   "ad": "WindmillKnoll",
+   "kutu": [
+    2042.7,
+    923.3,
+    2651.7,
+    1442.9
+   ],
+   "gen": 1220,
+   "yuk": 1040
+  }
+ ],
+ "adalar": [
+  {
+   "ad": "Featherby Isle",
+   "x": -2667.5,
+   "z": 638
+  },
+  {
+   "ad": "Villamar",
+   "x": 2697.1,
+   "z": 714.8
+  }
+ ],
+ "noktalar": [
+  {
+   "ad": "Cliffside",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -3206.9,
+   "z": 179.9
+  },
+  {
+   "ad": "Highland Meadow",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -3254.9,
+   "z": -140.1
+  },
+  {
+   "ad": "Pinewood",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -3134.9,
+   "z": 459.9
+  },
+  {
+   "ad": "The Grove",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2918.9,
+   "z": 387.9
+  },
+  {
+   "ad": "StorkWorks",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2622.9,
+   "z": 371.9
+  },
+  {
+   "ad": "Cargo Yard",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2430.9,
+   "z": 211.9
+  },
+  {
+   "ad": "Reedmarsh",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2270.9,
+   "z": 315.9
+  },
+  {
+   "ad": "Old Featherby",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2822.9,
+   "z": 59.9
+  },
+  {
+   "ad": "Plume Square",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2806.9,
+   "z": -76.1
+  },
+  {
+   "ad": "Launch Tower",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2510.9,
+   "z": 27.9
+  },
+  {
+   "ad": "Eastridge",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2198.9,
+   "z": -4.1
+  },
+  {
+   "ad": "The Lighthouse",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -1950.9,
+   "z": 83.9
+  },
+  {
+   "ad": "South Gardens",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2910.9,
+   "z": -340.1
+  },
+  {
+   "ad": "Riverside",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2598.9,
+   "z": -276.1
+  },
+  {
+   "ad": "Featherby Harbor",
+   "tur": "bolge",
+   "ada": "Featherby Isle",
+   "x": -2414.9,
+   "z": -380.1
+  },
+  {
+   "ad": "Villamar Harbor",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 2158.4,
+   "z": -156.3
+  },
+  {
+   "ad": "Old Town",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 2254.4,
+   "z": 131.7
+  },
+  {
+   "ad": "Fountain Square",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 2582.4,
+   "z": 3.7
+  },
+  {
+   "ad": "North Villas",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 2518.4,
+   "z": 379.7
+  },
+  {
+   "ad": "Central Villas",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 2814.4,
+   "z": -52.3
+  },
+  {
+   "ad": "South Villas",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 2438.4,
+   "z": -332.3
+  },
+  {
+   "ad": "East Villas",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 3246.4,
+   "z": 51.7
+  },
+  {
+   "ad": "Bell Tower Hill",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 2966.4,
+   "z": 347.7
+  },
+  {
+   "ad": "Olive Groves",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 3062.4,
+   "z": -276.3
+  },
+  {
+   "ad": "South Beach",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 2742.4,
+   "z": -484.3
+  },
+  {
+   "ad": "Pine Ridge",
+   "tur": "bolge",
+   "ada": "Villamar",
+   "x": 3190.4,
+   "z": 395.7
+  },
+  {
+   "ad": "Tower Green",
+   "tur": "park",
+   "ada": "Featherby Isle",
+   "x": -2502.3,
+   "z": 6.5
+  },
+  {
+   "ad": "River Green",
+   "tur": "park",
+   "ada": "Featherby Isle",
+   "x": -2957.5,
+   "z": -180
+  },
+  {
+   "ad": "Grove Green",
+   "tur": "park",
+   "ada": "Featherby Isle",
+   "x": -2881,
+   "z": 390.1
+  },
+  {
+   "ad": "StorkWorks Garden",
+   "tur": "park",
+   "ada": "Featherby Isle",
+   "x": -2695,
+   "z": 383
+  },
+  {
+   "ad": "Seagull Park",
+   "tur": "park",
+   "ada": "Villamar",
+   "x": 2144.5,
+   "z": 345
+  },
+  {
+   "ad": "Old Town Gardens",
+   "tur": "park",
+   "ada": "Villamar",
+   "x": 2104.2,
+   "z": 238.8
+  },
+  {
+   "ad": "Harbor Green",
+   "tur": "park",
+   "ada": "Villamar",
+   "x": 2469.2,
+   "z": -75
+  },
+  {
+   "ad": "Fountain Gardens",
+   "tur": "park",
+   "ada": "Villamar",
+   "x": 2515.8,
+   "z": 139.5
+  },
+  {
+   "ad": "Riverside Park",
+   "tur": "park",
+   "ada": "Villamar",
+   "x": 2684.7,
+   "z": -189.8
+  },
+  {
+   "ad": "Crescent Green",
+   "tur": "park",
+   "ada": "Villamar",
+   "x": 2903.9,
+   "z": -78.5
+  },
+  {
+   "ad": "Seabreeze Park",
+   "tur": "park",
+   "ada": "Villamar",
+   "x": 2221.5,
+   "z": -228.5
+  },
+  {
+   "ad": "Stone 1",
+   "tur": "adacik",
+   "ada": "Stone 1",
+   "x": -1300,
+   "z": 150
+  },
+  {
+   "ad": "Stone 2",
+   "tur": "adacik",
+   "ada": "Stone 2",
+   "x": -650,
+   "z": -110
+  },
+  {
+   "ad": "Stone 3",
+   "tur": "adacik",
+   "ada": "Stone 3",
+   "x": 0,
+   "z": 180
+  },
+  {
+   "ad": "Stone 4",
+   "tur": "adacik",
+   "ada": "Stone 4",
+   "x": 650,
+   "z": -140
+  },
+  {
+   "ad": "Stone 5",
+   "tur": "adacik",
+   "ada": "Stone 5",
+   "x": 1340,
+   "z": 120
+  },
+  {
+   "ad": "Rookstone Fort",
+   "tur": "kesif",
+   "ada": "Rookstone Fort",
+   "x": -1750,
+   "z": 1020
+  },
+  {
+   "ad": "Twisty Canyon",
+   "tur": "kesif",
+   "ada": "Twisty Canyon",
+   "x": -3130,
+   "z": -1190
+  },
+  {
+   "ad": "Sunny Lagoon",
+   "tur": "kesif",
+   "ada": "Sunny Lagoon",
+   "x": 620,
+   "z": -800
+  },
+  {
+   "ad": "Windmill Knoll",
+   "tur": "kesif",
+   "ada": "Windmill Knoll",
+   "x": 2350,
+   "z": 1180
+  }
+ ]
+}

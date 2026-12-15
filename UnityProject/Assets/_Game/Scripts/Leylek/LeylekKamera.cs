@@ -108,7 +108,7 @@ public class LeylekKamera : MonoBehaviour
 
     void Update()
     {
-        if (AyarlarMenusu.Acik || IsinlanmaEkrani.Mesgul) return;   // menü açıkken imleci menü yönetir
+        if (AyarlarMenusu.Acik || HaritaEkrani.Mesgul) return;   // menü açıkken imleci menü yönetir
         var kb = Keyboard.current;
         if (kb != null && kb.f1Key.wasPressedThisFrame) SerbestModDegistir();
         var fare = Mouse.current;

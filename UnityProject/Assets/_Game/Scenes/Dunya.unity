@@ -7513,26 +7513,14 @@ GameObject:
   m_Component:
   - component: {fileID: 1729817664}
   - component: {fileID: 1729817663}
-  - component: {fileID: 1729817662}
+  - component: {fileID: 1729817665}
   m_Layer: 0
-  m_Name: IsinlanmaEkrani
+  m_Name: Harita
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1729817662
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1729817661}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 813cc2187a107774ab56fa6417d0ab43, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IsinlanmaEkrani
 --- !u!114 &1729817663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7547,7 +7535,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: 85ff128b24487a443807ea5cfbaf5776, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 8617de0f3640208478fbe9cda708a933, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: 6cdb1114dac841c4d8f5d7697bbf4dc6, type: 3}
   m_SortingOrder: 1
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -7571,6 +7559,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1729817665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1729817661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9328676b2affb904d85303554f473a6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HaritaEkrani
+  veriDosyasi: {fileID: 4900000, guid: 061420bb5f6fa484bb9292c3b6a6ae17, type: 3}
+  resimler:
+  - {fileID: 2800000, guid: d73ef863632187d45977c89990b99975, type: 3}
+  - {fileID: 2800000, guid: e4b84c4a2941b8a40859b01fd0bf9190, type: 3}
+  - {fileID: 2800000, guid: 5d3e8eb92d19de34c8b556de225e267b, type: 3}
+  - {fileID: 2800000, guid: f011a8ea9f235404cb512f82528579ed, type: 3}
+  - {fileID: 2800000, guid: 9f15820ca4774864ca72caac26c3eee0, type: 3}
+  - {fileID: 2800000, guid: ee16d855cbc70e744accf755adbbda61, type: 3}
+  - {fileID: 2800000, guid: 7c41505ec46ae044099779b72a26f345, type: 3}
 --- !u!1001 &1757295648
 PrefabInstance:
   m_ObjectHideFlags: 0

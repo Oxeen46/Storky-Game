@@ -14,11 +14,8 @@ public static class Metinler
         ["menu.cikis"] = "Quit",
         ["menu.geri"] = "Back",
 
-        // Işınlanma (geliştirme aracı)
-        ["isinlanma.baslik"] = "Teleport",
-        ["isinlanma.kesif"] = "Exploration Islands",
-        ["isinlanma.adacik"] = "Stones",
-        ["isinlanma.bilgi"] = "F3 or Esc to close",
+        // Harita (şimdilik ışınlanma aracı)
+        ["harita.bilgi"] = "Left Stick / D-Pad: Select    A: Teleport    R2 / L2: Zoom    Right Stick: Move    B: Close",
 
         // Grafik
         ["grafik.kalite"] = "Quality",

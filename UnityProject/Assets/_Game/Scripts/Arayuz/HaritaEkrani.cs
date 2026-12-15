@@ -1,0 +1,566 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+using Cursor = UnityEngine.Cursor;
+
+// Harita (Safa, Oturum 29): Select / F3 ile açılır. Şimdilik ışınlanma aracıdır; yayın build'inde kendini kapatır.
+// Resimler ve noktalar Kaynak/Dunya/HaritaCiz.mjs ile güncel dizimden üretilir (Textures/Harita, Arayuz/HaritaVeri.json).
+// Gamepad: sol çubuk ve D-pad nokta seçer, sağ çubuk kaydırır, R2 yakınlaştırır, L2 uzaklaştırır, A ışınlar, B kapatır.
+[RequireComponent(typeof(UIDocument))]
+public class HaritaEkrani : MonoBehaviour
+{
+    // Veri (HaritaVeri.json)
+    [Serializable] class Parca { public string ad; public float[] kutu; public int gen; public int yuk; }
+    [Serializable] class AdaAdi { public string ad; public float x; public float z; }
+    [Serializable] class NoktaVeri { public string ad; public string tur; public string ada; public float x; public float z; }
+    [Serializable] class Veri { public float[] dunya; public Parca[] parcalar; public AdaAdi[] adalar; public NoktaVeri[] noktalar; }
+
+    class Nokta
+    {
+        public NoktaVeri v;
+        public VisualElement isaret;
+        public Label yazi;
+        public Vector2 Yer => new Vector2(v.x, v.z);
+    }
+
+    [Tooltip("Kaynak/Dunya/HaritaCiz.mjs çıktısı")] public TextAsset veriDosyasi;
+    [Tooltip("Harita_<Parca>.png resimleri")] public Texture2D[] resimler;
+
+    // Yakınlaştırma (ekran pikseli / metre, 1920x1080 panel ölçüsünde)
+    const float acilisOlcegi = 0.6f;
+    const float enBuyukOlcek = 6f;
+    const float adaResmiOlcegi = 0.45f;   // bunun altında yalnızca dünya resmi
+    const float bolgeAdiOlcegi = 0.5f;
+    const float parkOlcegi = 1.1f;
+    const float adaAdiOlcegi = 0.9f;      // bunun altında büyük ada adları
+    const float tetikHizi = 1.8f;
+    const float kaydirmaHizi = 900f;      // ekran pikseli / sn
+    const float takipHizi = 10f;
+
+    // Seçim
+    const float cubukEsigi = 0.6f;
+    const float ilkTekrar = 0.35f;
+    const float sonrakiTekrar = 0.16f;
+    const float tiklamaYaricapi = 32f;
+
+    // Zemin arama (ışınlanma)
+    const float isinYuksekligi = 500f;
+    const float aramaAdimi = 8f;
+    const float aramaYaricapi = 200f;
+    const float enAzYukseklik = 0.5f;
+    const float enAzDuzluk = 0.94f;
+
+    // Durum
+    public static bool Acik { get; private set; }
+    static int kapanisKaresi = -10;
+    public static bool Mesgul => Acik || Time.frameCount <= kapanisKaresi + 1;
+
+    LeylekHareket leylek;
+    LeylekGiris giris;
+    LeylekKamera kamera;
+    VisualElement kok, pencere, resimKatmani, isaretKatmani, storky;
+    Label seciliYazi;
+    readonly List<VisualElement> adaResimleri = new List<VisualElement>();
+    readonly List<Nokta> noktalar = new List<Nokta>();
+    readonly List<(Label yazi, Vector2 yer)> adaYazilari = new List<(Label, Vector2)>();
+    readonly List<(VisualElement isaret, Transform t)> termikler = new List<(VisualElement, Transform)>();
+    readonly Dictionary<string, Vector2> adaMerkezleri = new Dictionary<string, Vector2>();
+    Veri veri;
+    Vector2 merkez, hedefMerkez;
+    float olcek = acilisOlcegi;
+    bool takip;
+    Nokta secili;
+    Vector2 sonYon;
+    float tekrarSayaci;
+    bool giristeBekleyenVar, saklananGirisEtkin;
+    bool surukleniyor, surukleOldu;
+    Vector2 surukleBas, surukleMerkez;
+
+    // Kurulum
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void DegerleriSifirla()
+    {
+        Acik = false;
+        kapanisKaresi = -10;
+    }
+
+    void OnEnable()
+    {
+        if (!Debug.isDebugBuild)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+
+        leylek = FindAnyObjectByType<LeylekHareket>();
+        kamera = FindAnyObjectByType<LeylekKamera>();
+        if (leylek != null) giris = leylek.GetComponent<LeylekGiris>();
+        kok = GetComponent<UIDocument>().rootVisualElement.Q<VisualElement>("kok");
+        if (kok == null || leylek == null || giris == null || kamera == null || veriDosyasi == null)
+        {
+            Debug.LogError("HaritaEkrani: UXML, veri, leylek veya kamera bulunamadı.", this);
+            kok?.AddToClassList("gizli");
+            enabled = false;
+            return;
+        }
+
+        veri = JsonUtility.FromJson<Veri>(veriDosyasi.text);
+        pencere = kok.Q<VisualElement>("pencere");
+        resimKatmani = kok.Q<VisualElement>("resimler");
+        isaretKatmani = kok.Q<VisualElement>("isaretler");
+        seciliYazi = kok.Q<Label>("secili");
+        kok.Q<Label>("bilgi").text = Metinler.Al("harita.bilgi");
+        Kur();
+
+        pencere.RegisterCallback<PointerDownEvent>(BasildiFare);
+        pencere.RegisterCallback<PointerMoveEvent>(KaydiFare);
+        pencere.RegisterCallback<PointerUpEvent>(BirakildiFare);
+        pencere.RegisterCallback<WheelEvent>(TekerlekFare);
+        kok.AddToClassList("gizli");
+    }
+
+    void OnDisable()
+    {
+        if (Acik) Kapat();
+        if (giristeBekleyenVar && giris != null) giris.etkin = saklananGirisEtkin;
+        giristeBekleyenVar = false;
+    }
+
+    void Kur()
+    {
+        resimKatmani.Clear();
+        isaretKatmani.Clear();
+        adaResimleri.Clear();
+        noktalar.Clear();
+        adaYazilari.Clear();
+        termikler.Clear();
+
+        float dx0 = veri.dunya[0], dz1 = veri.dunya[3];
+        resimKatmani.style.width = veri.dunya[2] - dx0;
+        resimKatmani.style.height = dz1 - veri.dunya[1];
+        foreach (Parca p in veri.parcalar)
+        {
+            Texture2D resim = Array.Find(resimler, r => r != null && r.name == "Harita_" + p.ad);
+            if (resim == null) { Debug.LogWarning("HaritaEkrani: resim yok: Harita_" + p.ad, this); continue; }
+            var e = new VisualElement { pickingMode = PickingMode.Ignore };
+            e.AddToClassList("harita-resim");
+            e.style.backgroundImage = new StyleBackground(resim);
+            e.style.left = p.kutu[0] - dx0;
+            e.style.top = dz1 - p.kutu[3];
+            e.style.width = p.kutu[2] - p.kutu[0];
+            e.style.height = p.kutu[3] - p.kutu[1];
+            resimKatmani.Add(e);
+            if (p.ad != "Dunya") adaResimleri.Add(e);
+        }
+
+        var toplam = new Dictionary<string, Vector3>();
+        foreach (NoktaVeri v in veri.noktalar)
+        {
+            var n = new Nokta { v = v };
+            n.isaret = new VisualElement { pickingMode = PickingMode.Ignore };
+            n.isaret.AddToClassList("harita-nokta");
+            if (v.tur == "park") n.isaret.AddToClassList("harita-nokta--park");
+            if (v.tur == "kesif" || v.tur == "adacik") n.isaret.AddToClassList("harita-nokta--ada");
+            n.yazi = new Label(v.ad) { pickingMode = PickingMode.Ignore };
+            n.yazi.AddToClassList("harita-ad");
+            isaretKatmani.Add(n.isaret);
+            isaretKatmani.Add(n.yazi);
+            noktalar.Add(n);
+            toplam.TryGetValue(v.ada, out Vector3 t);
+            toplam[v.ada] = t + new Vector3(v.x, v.z, 1f);
+        }
+        foreach (var t in toplam) adaMerkezleri[t.Key] = new Vector2(t.Value.x, t.Value.y) / t.Value.z;
+
+        foreach (AdaAdi a in veri.adalar)
+        {
+            var y = new Label(a.ad) { pickingMode = PickingMode.Ignore };
+            y.AddToClassList("harita-ad");
+            y.AddToClassList("harita-ad--ada");
+            isaretKatmani.Add(y);
+            adaYazilari.Add((y, new Vector2(a.x, a.z)));
+        }
+
+        storky = new VisualElement { pickingMode = PickingMode.Ignore };
+        storky.AddToClassList("harita-storky");
+        var ok = new VisualElement { pickingMode = PickingMode.Ignore };
+        ok.AddToClassList("harita-storky-ok");
+        storky.Add(ok);
+        isaretKatmani.Add(storky);
+    }
+
+    // Termikler bölge sahneleriyle gelebilir; harita her açılışta eksikse yeniden arar
+    void TermikleriKur()
+    {
+        if (termikler.Count > 0 && termikler.TrueForAll(t => t.t != null)) return;
+        foreach (var (isaret, _) in termikler) isaret.RemoveFromHierarchy();
+        termikler.Clear();
+        foreach (Termik t in FindObjectsByType<Termik>(FindObjectsSortMode.None))
+        {
+            var e = new VisualElement { pickingMode = PickingMode.Ignore };
+            e.AddToClassList("harita-termik");
+            isaretKatmani.Insert(0, e);
+            termikler.Add((e, t.transform));
+        }
+    }
+
+    // Açma ve kapama
+    void Update()
+    {
+        if (giristeBekleyenVar && !Mesgul)
+        {
+            giristeBekleyenVar = false;
+            giris.etkin = saklananGirisEtkin;
+        }
+        if (AyarlarMenusu.Acik) return;
+
+        var klavye = Keyboard.current;
+        var gamepad = Gamepad.current;
+        bool ac = (klavye != null && klavye.f3Key.wasPressedThisFrame) || (gamepad != null && gamepad.selectButton.wasPressedThisFrame);
+        bool kapat = (klavye != null && klavye.escapeKey.wasPressedThisFrame) || (gamepad != null && (gamepad.buttonEast.wasPressedThisFrame || gamepad.startButton.wasPressedThisFrame));
+
+        if (Acik && (ac || kapat)) { Kapat(); return; }
+        if (!Acik && ac && !Mesgul) { Ac(); return; }
+        if (!Acik) return;
+
+        Girdi(klavye, gamepad, Time.unscaledDeltaTime);
+        Ciz();
+    }
+
+    void Ac()
+    {
+        Acik = true;
+        if (!giristeBekleyenVar) saklananGirisEtkin = giris.etkin;
+        giristeBekleyenVar = false;
+        giris.etkin = false;
+        Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        kok.RemoveFromClassList("gizli");
+        TermikleriKur();
+
+        Vector3 p = leylek.transform.position;
+        merkez = hedefMerkez = new Vector2(p.x, p.z);
+        olcek = Mathf.Max(acilisOlcegi, EnKucukOlcek());
+        takip = false;
+        sonYon = Vector2.zero;
+        Sec(EnYakin(merkez, float.MaxValue), false);
+        Ciz();
+    }
+
+    void Kapat()
+    {
+        Acik = false;
+        kapanisKaresi = Time.frameCount;
+        giristeBekleyenVar = true;
+        surukleniyor = false;
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        kok?.AddToClassList("gizli");
+    }
+
+    // Girdi
+    void Girdi(Keyboard klavye, Gamepad gamepad, float dt)
+    {
+        // Yakınlaştırma
+        float tetik = 0f;
+        if (gamepad != null) tetik += gamepad.rightTrigger.ReadValue() - gamepad.leftTrigger.ReadValue();
+        if (klavye != null) tetik += (klavye.eKey.isPressed || klavye.equalsKey.isPressed ? 1f : 0f) - (klavye.qKey.isPressed || klavye.minusKey.isPressed ? 1f : 0f);
+        if (Mathf.Abs(tetik) > 0.05f) Yakinlas(Mathf.Exp(tetikHizi * tetik * dt), PencereMerkezi());
+
+        // Kaydırma (sağ çubuk, WASD)
+        Vector2 kay = Vector2.zero;
+        if (gamepad != null) kay += gamepad.rightStick.ReadValue();
+        if (klavye != null) kay += new Vector2((klavye.dKey.isPressed ? 1 : 0) - (klavye.aKey.isPressed ? 1 : 0), (klavye.wKey.isPressed ? 1 : 0) - (klavye.sKey.isPressed ? 1 : 0));
+        if (kay.sqrMagnitude > 0.04f)
+        {
+            takip = false;
+            merkez += Vector2.ClampMagnitude(kay, 1f) * (kaydirmaHizi / olcek * dt);
+            hedefMerkez = merkez;
+        }
+
+        // Seçim (D-pad ve oklar tek basış, sol çubuk tekrarlı)
+        Vector2 yon = Vector2.zero;
+        if (gamepad != null)
+        {
+            if (gamepad.dpad.up.wasPressedThisFrame) yon = Vector2.up;
+            else if (gamepad.dpad.down.wasPressedThisFrame) yon = Vector2.down;
+            else if (gamepad.dpad.left.wasPressedThisFrame) yon = Vector2.left;
+            else if (gamepad.dpad.right.wasPressedThisFrame) yon = Vector2.right;
+        }
+        if (klavye != null && yon == Vector2.zero)
+        {
+            if (klavye.upArrowKey.wasPressedThisFrame) yon = Vector2.up;
+            else if (klavye.downArrowKey.wasPressedThisFrame) yon = Vector2.down;
+            else if (klavye.leftArrowKey.wasPressedThisFrame) yon = Vector2.left;
+            else if (klavye.rightArrowKey.wasPressedThisFrame) yon = Vector2.right;
+        }
+        if (yon != Vector2.zero) YondeSec(yon);
+        else if (gamepad != null)
+        {
+            Vector2 cubuk = gamepad.leftStick.ReadValue();
+            if (cubuk.magnitude < cubukEsigi) { sonYon = Vector2.zero; tekrarSayaci = 0f; }
+            else
+            {
+                tekrarSayaci -= dt;
+                if (sonYon == Vector2.zero || tekrarSayaci <= 0f)
+                {
+                    tekrarSayaci = sonYon == Vector2.zero ? ilkTekrar : sonrakiTekrar;
+                    sonYon = cubuk.normalized;
+                    YondeSec(sonYon);
+                }
+            }
+        }
+
+        // Işınlanma
+        bool git = (gamepad != null && gamepad.buttonSouth.wasPressedThisFrame) || (klavye != null && (klavye.enterKey.wasPressedThisFrame || klavye.spaceKey.wasPressedThisFrame));
+        if (git && secili != null) Isinlan(secili);
+
+        if (takip) merkez = Vector2.Lerp(merkez, hedefMerkez, 1f - Mathf.Exp(-takipHizi * dt));
+    }
+
+    // Yön: ekranda yukarı = kuzey. Bakılan yöndeki ±60° içindeki en yakın görünür nokta; yoksa harita o yöne kayar.
+    void YondeSec(Vector2 yon)
+    {
+        Vector2 bas = secili != null ? secili.Yer : merkez;
+        Nokta en = null;
+        float enPuan = float.MaxValue;
+        foreach (Nokta n in noktalar)
+        {
+            if (n == secili || !Secilebilir(n)) continue;
+            Vector2 v = (n.Yer - bas) * olcek;
+            float u = v.magnitude;
+            if (u < 1f) continue;
+            float cos = Vector2.Dot(v / u, yon);
+            if (cos < 0.5f) continue;
+            float puan = u * (1f + 2f * (1f - cos));
+            if (puan < enPuan) { enPuan = puan; en = n; }
+        }
+        if (en != null) Sec(en, true);
+        else
+        {
+            hedefMerkez = merkez + yon * (PencereBoyu().magnitude * 0.25f / olcek);
+            takip = true;
+        }
+    }
+
+    void Sec(Nokta n, bool kaydir)
+    {
+        if (secili != null)
+        {
+            secili.isaret.RemoveFromClassList("harita-nokta--secili");
+            secili.yazi.RemoveFromClassList("harita-ad--secili");
+        }
+        secili = n;
+        if (n == null) { seciliYazi.text = ""; return; }
+        n.isaret.AddToClassList("harita-nokta--secili");
+        n.yazi.AddToClassList("harita-ad--secili");
+        n.isaret.BringToFront();
+        n.yazi.BringToFront();
+        seciliYazi.text = n.v.ad;
+        if (!kaydir) return;
+
+        // Seçilen nokta pencerenin orta %70'inin dışındaysa harita ona kayar
+        Vector2 boy = PencereBoyu();
+        Vector2 e = EkranKonumu(n.Yer);
+        if (e.x < boy.x * 0.15f || e.x > boy.x * 0.85f || e.y < boy.y * 0.15f || e.y > boy.y * 0.85f)
+        {
+            hedefMerkez = n.Yer;
+            takip = true;
+        }
+    }
+
+    bool Secilebilir(Nokta n) => n.v.tur != "park" || olcek >= bolgeAdiOlcegi;
+
+    Nokta EnYakin(Vector2 yer, float enFazla)
+    {
+        Nokta en = null;
+        float enD = enFazla;
+        foreach (Nokta n in noktalar)
+        {
+            if (!Secilebilir(n)) continue;
+            float d = Vector2.Distance(n.Yer, yer);
+            if (d < enD) { enD = d; en = n; }
+        }
+        return en;
+    }
+
+    // Fare: sürükle kaydırır, tık seçer, seçili noktaya tık ışınlar, tekerlek imlecin altına yakınlaşır
+    void BasildiFare(PointerDownEvent e)
+    {
+        if (e.button != 0) return;
+        surukleniyor = true;
+        surukleOldu = false;
+        surukleBas = e.localPosition;
+        surukleMerkez = merkez;
+        pencere.CapturePointer(e.pointerId);
+    }
+
+    void KaydiFare(PointerMoveEvent e)
+    {
+        if (!surukleniyor) return;
+        Vector2 fark = (Vector2)e.localPosition - surukleBas;
+        if (fark.magnitude > 6f) surukleOldu = true;
+        if (!surukleOldu) return;
+        takip = false;
+        merkez = hedefMerkez = surukleMerkez + new Vector2(-fark.x, fark.y) / olcek;
+    }
+
+    void BirakildiFare(PointerUpEvent e)
+    {
+        if (!surukleniyor) return;
+        surukleniyor = false;
+        pencere.ReleasePointer(e.pointerId);
+        if (surukleOldu) return;
+        Nokta n = EnYakin(DunyaKonumu(e.localPosition), tiklamaYaricapi / olcek);
+        if (n == null) return;
+        if (n == secili) Isinlan(n);
+        else Sec(n, false);
+    }
+
+    void TekerlekFare(WheelEvent e)
+    {
+        Yakinlas(Mathf.Exp(-e.delta.y * 0.12f), e.localMousePosition);
+        e.StopPropagation();
+    }
+
+    void Yakinlas(float carpan, Vector2 ekranNoktasi)
+    {
+        Vector2 once = DunyaKonumu(ekranNoktasi);
+        olcek = Mathf.Clamp(olcek * carpan, EnKucukOlcek(), enBuyukOlcek);
+        Vector2 sonra = DunyaKonumu(ekranNoktasi);
+        merkez += once - sonra;
+        hedefMerkez += once - sonra;
+    }
+
+    // Dönüşümler (ekran: pencere pikseli, y aşağı; dünya: x doğu, z kuzey)
+    Vector2 PencereBoyu()
+    {
+        Rect r = pencere.contentRect;
+        return float.IsNaN(r.width) || r.width < 1f ? new Vector2(1920f, 1080f) : r.size;
+    }
+
+    Vector2 PencereMerkezi() => PencereBoyu() * 0.5f;
+
+    float EnKucukOlcek()
+    {
+        Vector2 boy = PencereBoyu();
+        return Mathf.Min(boy.x / (veri.dunya[2] - veri.dunya[0]), boy.y / (veri.dunya[3] - veri.dunya[1]));
+    }
+
+    Vector2 EkranKonumu(Vector2 d)
+    {
+        Vector2 b = PencereBoyu();
+        return new Vector2(b.x * 0.5f + (d.x - merkez.x) * olcek, b.y * 0.5f - (d.y - merkez.y) * olcek);
+    }
+
+    Vector2 DunyaKonumu(Vector2 e)
+    {
+        Vector2 b = PencereBoyu();
+        return new Vector2(merkez.x + (e.x - b.x * 0.5f) / olcek, merkez.y - (e.y - b.y * 0.5f) / olcek);
+    }
+
+    // Çizim
+    void Ciz()
+    {
+        // Harita dünyanın dışına çok kaçmasın
+        merkez.x = Mathf.Clamp(merkez.x, veri.dunya[0], veri.dunya[2]);
+        merkez.y = Mathf.Clamp(merkez.y, veri.dunya[1], veri.dunya[3]);
+
+        Vector2 sol = EkranKonumu(new Vector2(veri.dunya[0], veri.dunya[3]));
+        resimKatmani.style.left = sol.x;
+        resimKatmani.style.top = sol.y;
+        resimKatmani.style.scale = new Scale(new Vector3(olcek, olcek, 1f));
+        bool adaResmi = olcek >= adaResmiOlcegi;
+        foreach (VisualElement e in adaResimleri) e.style.display = adaResmi ? DisplayStyle.Flex : DisplayStyle.None;
+
+        foreach (var (isaret, t) in termikler)
+        {
+            if (t == null) { isaret.style.display = DisplayStyle.None; continue; }
+            Konumla(isaret, EkranKonumu(new Vector2(t.position.x, t.position.z)));
+        }
+
+        foreach (Nokta n in noktalar)
+        {
+            bool secim = n == secili;
+            bool gorunur = secim || Secilebilir(n);
+            bool yaziGorunur = secim || n.v.tur == "kesif" || n.v.tur == "adacik"
+                               || (n.v.tur == "bolge" && olcek >= bolgeAdiOlcegi) || (n.v.tur == "park" && olcek >= parkOlcegi);
+            Vector2 e = EkranKonumu(n.Yer);
+            n.isaret.style.display = gorunur ? DisplayStyle.Flex : DisplayStyle.None;
+            n.yazi.style.display = yaziGorunur ? DisplayStyle.Flex : DisplayStyle.None;
+            Konumla(n.isaret, e);
+            Yazi(n.yazi, e + new Vector2(0f, secim ? 34f : 26f));
+        }
+
+        bool buyukAd = olcek < adaAdiOlcegi;
+        foreach (var (yazi, yer) in adaYazilari)
+        {
+            yazi.style.display = buyukAd ? DisplayStyle.Flex : DisplayStyle.None;
+            Yazi(yazi, EkranKonumu(yer));
+        }
+
+        Vector3 p = leylek.transform.position;
+        Konumla(storky, EkranKonumu(new Vector2(p.x, p.z)));
+        storky.style.rotate = new Rotate(new Angle(leylek.transform.eulerAngles.y, AngleUnit.Degree));
+    }
+
+    static void Konumla(VisualElement e, Vector2 ekran)
+    {
+        e.style.left = ekran.x;
+        e.style.top = ekran.y;
+    }
+
+    // Yazı noktanın altında, yatayda ortalı
+    static void Yazi(Label y, Vector2 ekran)
+    {
+        float gen = y.resolvedStyle.width;
+        y.style.left = ekran.x - (float.IsNaN(gen) ? 0f : gen * 0.5f);
+        y.style.top = ekran.y;
+    }
+
+    // Işınlanma
+    void Isinlan(Nokta n)
+    {
+        if (!Acik) return;
+        if (!ZeminAra(n.Yer, out Vector3 konum))
+        {
+            Debug.LogWarning("HaritaEkrani: uygun zemin bulunamadı: " + n.v.ad, this);
+            return;
+        }
+
+        float yaw = 0f;
+        if (adaMerkezleri.TryGetValue(n.v.ada, out Vector2 adaMerkezi))
+        {
+            Vector2 yon = adaMerkezi - new Vector2(konum.x, konum.z);
+            if (yon.sqrMagnitude > 25f) yaw = Mathf.Atan2(yon.x, yon.y) * Mathf.Rad2Deg;
+        }
+        leylek.Isinla(konum, yaw);
+        kamera.IsinlanmayaUy(yaw);
+        saklananGirisEtkin = true;
+        Kapat();
+    }
+
+    // Noktadan dışa doğru halkalarla ilk düz ve kuru zemini arar
+    bool ZeminAra(Vector2 yer, out Vector3 konum)
+    {
+        for (float r = 0f; r <= aramaYaricapi; r += aramaAdimi)
+        {
+            int adet = r == 0f ? 1 : Mathf.CeilToInt(2f * Mathf.PI * r / aramaAdimi);
+            for (int i = 0; i < adet; i++)
+            {
+                float aci = i * 2f * Mathf.PI / adet;
+                var bas = new Vector3(yer.x + Mathf.Cos(aci) * r, isinYuksekligi, yer.y + Mathf.Sin(aci) * r);
+                if (!Physics.Raycast(bas, Vector3.down, out RaycastHit hit, isinYuksekligi * 2f, leylek.carpismaKatmanlari, QueryTriggerInteraction.Ignore)) continue;
+                if (hit.collider.gameObject.layer == leylek.suKatmani) continue;
+                if (hit.point.y < leylek.denizSeviyesi + enAzYukseklik || hit.normal.y < enAzDuzluk) continue;
+                konum = hit.point;
+                return true;
+            }
+        }
+        konum = default;
+        return false;
+    }
+}
