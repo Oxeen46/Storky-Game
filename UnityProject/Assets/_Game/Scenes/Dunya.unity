@@ -9450,14 +9450,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeylekHud
   leylek: {fileID: 2125955764}
   stamina: {fileID: 2125955765}
-  yesil: {r: 0.55, g: 1, b: 0.3, a: 1}
-  sari: {r: 1, g: 0.85, b: 0.2, a: 1}
-  kirmizi: {r: 1, g: 0.25, b: 0.2, a: 1}
+  yesil: {r: 0.3, g: 1, b: 0.18, a: 1}
+  sari: {r: 1, g: 0.86, b: 0.08, a: 1}
+  kirmizi: {r: 1, g: 0.2, b: 0.15, a: 1}
+  malzeme: 1
   doluGizlemeSuresi: 1.5
   yaricap: 24
   dunyaUzakligi: {x: 0.4, y: 1.2}
   yetersizSuresi: 1
-  okRengi: {r: 1, g: 0.76, b: 0.12, a: 1}
+  okRengi: {r: 1, g: 0.8, b: 0.06, a: 1}
   bilgiGoster: 1
 --- !u!114 &2125955764
 MonoBehaviour:
