@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using Cursor = UnityEngine.Cursor;
 
-// Harita (Safa, Oturum 29): Select / F3 ile açılır. Şimdilik ışınlanma aracıdır; yayın build'inde kendini kapatır.
+// Harita (Safa, Oturum 29): Select / F3 ile açılır. Şimdilik ışınlanma aracıdır; "testSurumu" kapalıysa build'de kendini kapatır.
 // Resimler ve noktalar Kaynak/Dunya/HaritaCiz.mjs ile güncel dizimden üretilir (Textures/Harita, Arayuz/HaritaVeri.json).
 // Gamepad: sol çubuk ve D-pad nokta seçer, sağ çubuk kaydırır, R2 yakınlaştırır, L2 uzaklaştırır, A ışınlar, B kapatır.
 [RequireComponent(typeof(UIDocument))]
@@ -27,6 +27,8 @@ public class HaritaEkrani : MonoBehaviour
 
     [Tooltip("Kaynak/Dunya/HaritaCiz.mjs çıktısı")] public TextAsset veriDosyasi;
     [Tooltip("Harita_<Parca>.png resimleri")] public Texture2D[] resimler;
+    [Tooltip("Test sürümü: harita ve ışınlanma her build'de açık. Son sürümde kapatılır (Safa, Oturum 29).")]
+    public bool testSurumu = true;
 
     // Yakınlaştırma (ekran pikseli / metre, 1920x1080 panel ölçüsünde)
     const float acilisOlcegi = 0.6f;
@@ -88,7 +90,7 @@ public class HaritaEkrani : MonoBehaviour
 
     void OnEnable()
     {
-        if (!Debug.isDebugBuild)
+        if (!testSurumu && !Application.isEditor)
         {
             gameObject.SetActive(false);
             return;
@@ -213,7 +215,7 @@ public class HaritaEkrani : MonoBehaviour
             giristeBekleyenVar = false;
             giris.etkin = saklananGirisEtkin;
         }
-        if (AyarlarMenusu.Acik) return;
+        if (AyarlarMenusu.Acik || AcilisEkrani.Acik) return;
 
         var klavye = Keyboard.current;
         var gamepad = Gamepad.current;

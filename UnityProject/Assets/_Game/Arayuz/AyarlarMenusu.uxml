@@ -6,6 +6,7 @@
 
             <ui:VisualElement name="sayfaAna" class="sayfa">
                 <ui:Button name="devam" class="dugme" />
+                <ui:Button name="nasil" class="dugme" />
                 <ui:Button name="grafik" class="dugme" />
                 <ui:Button name="tuslar" class="dugme" />
                 <ui:Button name="cikis" class="dugme" />
@@ -46,6 +47,10 @@
                 <ui:ScrollView name="tusListesi" class="liste" />
                 <ui:Label name="tusBilgi" class="bilgi" />
                 <ui:Button name="sifirla" class="dugme" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="sayfaNasil" class="sayfa">
+                <ui:ScrollView name="nasilListe" class="liste" />
             </ui:VisualElement>
 
             <ui:Button name="geri" class="dugme" />

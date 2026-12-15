@@ -200,6 +200,9 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Duraklatma ekranı | Oyun durur ve arkada görünür. Ekran üçe bölünür: solda menü seçenekleri; ortada (~%60) seçilen şeyin içeriği (harita, ayar listesi; boşken oyun görünür); sağda alınmış görevlerin listesi ve seçili görevin detayı (adres fişi, hedef, ne isteniyor). | Ayarlarda bir ayarın üstündeyken sağ panel o ayarın açıklamasını gösterir. Bu ekran yapılana kadar tek panelli basit menü kullanılır: devam, grafik, tuşlar, çıkış; Esc veya Start ile açılır (Safa, Oturum 28). |
+| Açılış | Unity logosu kapalı. Oyun koyu bir ekranda beyaz gamepad silüeti ve "Gamepad recommended" yazısıyla açılır; ~3 sn kalır ya da bir tuşla geçilir, sonra solarak oyunu gösterir. | Safa, Oturum 29. |
+| How to Play | Duraklatma menüsünde; ilk oynayışta kendiliğinden anlaşılmayanlar: stamina halkası ve renkleri, kırmızı yanıp sönme, altın oklar, konma ve kaza, otomatik kayıt, termik, kalkış ve zıplama, Air Roll ve kamera, harita; en altta gamepad ve klavye kontrolleri. | Safa, Oturum 29. Metinler metin tablosunda. |
+| Test sürümü | Test edenlere giden build'de harita ve ışınlanma açık (Harita nesnesinde "testSurumu"); geliştirme bilgisi kapalı başlar (F2 açar). Son sürümde ışınlanma kapatılır. | Safa, Oturum 29. Build'i Safa alır. |
 | Harita | El çizimi tarzında 2D harita, duraklatma ekranında. Storky'nin yeri, bölge adları, termikler, aktif görev hedefi, sıradaki ana görevin başlangıcı, görülmüş yan görev karakterleri, bulunmuş mini oyunlar ve bölge başına kartpostal sayısı görünür. | Kartpostalların yeri ve bulunmamış mini oyunlar gösterilmez; keşfederek bulunur. Gidilmemiş keşif adası "?" görünür. |
 | Minimap | Yok. | |
 

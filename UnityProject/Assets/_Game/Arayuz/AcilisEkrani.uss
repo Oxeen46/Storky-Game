@@ -1,0 +1,24 @@
+.acilis {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(20, 34, 46);
+}
+
+.acilis-simge {
+    width: 300px;
+    height: 200px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.acilis-yazi {
+    margin-top: 30px;
+    font-size: 40px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+}

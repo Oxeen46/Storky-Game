@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="AcilisEkrani.uss" />
+    <ui:VisualElement name="kok" class="acilis" picking-mode="Ignore">
+        <ui:VisualElement name="simge" class="acilis-simge" picking-mode="Ignore" />
+        <ui:Label name="yazi" class="acilis-yazi" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

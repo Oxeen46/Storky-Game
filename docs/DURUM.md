@@ -42,6 +42,7 @@
 **Leylek hareketi**
 - ✓ Zıplama basma süresine bağlı (Oturum 29): kısa basış 0,58 m, basılı tutunca 2,40 m ölçüldü; tampon 0,5 m.
 - ✓ Koşma 10 m/s; koşarak kalkışta hız yine 13,5'e çıkıyor (ölçüldü). Konma sınırı ve adrenalin eşiği 16 m/s (Oturum 29).
+- ✓ Test build'i için (Oturum 29): Unity logosu kapalı, "Gamepad recommended" açılış ekranı, duraklatma menüsünde How to Play, geliştirme bilgisi kapalı başlar, harita normal build'de de açık (testSurumu). Build'i Safa alacak.
 - ✓ Stamina göstergesi Zelda gibi küçük ve yuvarlak, Zelda görseline göre kalın ve içi dolu, leyleğin sol üstünde; kenarı düz çizgi; malzemeyi Safa seçti: çizgi film; renkler canlı; stamina yetmeyince kırmızı yanıp söner; adrenalin okları 2 kat kalın, canlı altın sarısı (Oturum 29). Diğer malzeme seçenekleri kodda duruyor (LeylekHud.malzeme).
 
 **Önceki plan (Safa, Oturum 28 sonu):** Dünya planı Safa ile birlikte gözden geçirilir (aşağıdaki "Dünya planını toparlama" tablosu ve KARARLAR "Dünya"). Sonra **tek istekle iki ana adanın (Featherby ve Villamar) bütün bölge yerleşimleri bitirilir**: kurallar düşünüldü, yalnızca yerleşimler kaldı. Örnek ve kural kaynağı South Villas (`Kaynak/Dunya/VillaPlani.mjs`, `VillaPlaniUygula.mjs`, `VillaPlaniCiz.mjs`); `VillaPlani.mjs` şimdi yalnızca South Villas'ı biliyor, bütün bölgelere genellenecek. Her bölge Unity'de ayrı sahne (Bolge dizici); ajan oyunda kontrol eder.

@@ -35,7 +35,8 @@ public class LeylekHud : MonoBehaviour
 
     // Geliştirme bilgisi
     [Header("Geliştirme")]
-    public bool bilgiGoster = true;
+    [Tooltip("Sol üstteki geliştirme bilgisi; F2 açar/kapar. Test edenler için kapalı başlar (Oturum 29).")]
+    public bool bilgiGoster = false;
 
     Texture2D beyazDoku;
     float doluSure;
@@ -93,7 +94,7 @@ public class LeylekHud : MonoBehaviour
 
     void OnGUI()
     {
-        if (leylek == null || AyarlarMenusu.Acik || HaritaEkrani.Acik) return;
+        if (leylek == null || AyarlarMenusu.Acik || HaritaEkrani.Acik || AcilisEkrani.Acik) return;
         float olcek = Screen.height / 1080f;
 
         StaminaCiz(olcek);

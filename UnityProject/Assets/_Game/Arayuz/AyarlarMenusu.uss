@@ -173,3 +173,18 @@
 .liste {
     flex-shrink: 1;
 }
+
+/* How to Play (Oturum 29) */
+.nasil-baslik {
+    margin: 16px 0 4px 0;
+    font-size: 27px;
+    -unity-font-style: bold;
+    color: rgb(217, 98, 52);
+}
+
+.nasil-satir {
+    margin: 3px 0 3px 14px;
+    font-size: 21px;
+    white-space: normal;
+    color: rgb(38, 62, 78);
+}

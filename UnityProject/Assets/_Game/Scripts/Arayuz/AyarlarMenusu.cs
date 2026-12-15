@@ -9,7 +9,7 @@ using Cursor = UnityEngine.Cursor;
 [RequireComponent(typeof(UIDocument))]
 public class AyarlarMenusu : MonoBehaviour
 {
-    enum Sayfa { Ana, Grafik, Tuslar }
+    enum Sayfa { Ana, Grafik, Tuslar, Nasil }
 
     // Bağlantılar
     [SerializeField] LeylekGiris giris;
@@ -29,8 +29,10 @@ public class AyarlarMenusu : MonoBehaviour
     // Arayüz öğeleri
     VisualElement kok;
     Label baslik;
-    VisualElement sayfaAna, sayfaGrafik, sayfaTuslar;
-    Button devam, grafikDugme, tuslarDugme, cikis, geri;
+    VisualElement sayfaAna, sayfaGrafik, sayfaTuslar, sayfaNasil;
+    Button devam, nasilDugme, grafikDugme, tuslarDugme, cikis, geri;
+    ScrollView nasilListe;
+    const float nasilKaydirmaHizi = 900f;   // piksel / sn (gamepad ile)
     Button[] kaliteDugmeleri;
     Button vsyncAcik, vsyncKapali;
     VisualElement fpsSatiri;
@@ -68,6 +70,9 @@ public class AyarlarMenusu : MonoBehaviour
         sayfaAna = kok.Q<VisualElement>("sayfaAna");
         sayfaGrafik = kok.Q<VisualElement>("sayfaGrafik");
         sayfaTuslar = kok.Q<VisualElement>("sayfaTuslar");
+        sayfaNasil = kok.Q<VisualElement>("sayfaNasil");
+        nasilListe = kok.Q<ScrollView>("nasilListe");
+        nasilDugme = kok.Q<Button>("nasil");
         devam = kok.Q<Button>("devam");
         grafikDugme = kok.Q<Button>("grafik");
         tuslarDugme = kok.Q<Button>("tuslar");
@@ -89,6 +94,7 @@ public class AyarlarMenusu : MonoBehaviour
         MetinleriDoldur();
         GrafikBagla();
         TusSatirlariniKur();
+        NasilKur();
         DugmeleriBagla();
         GezinmeyiKorumaya();
 
@@ -142,13 +148,15 @@ public class AyarlarMenusu : MonoBehaviour
             if (esc || start) Tuslar.DinlemeyiIptalEt();
             return;
         }
-        if (DinlemeEngeli() || HaritaEkrani.Mesgul) return;
+        if (DinlemeEngeli() || HaritaEkrani.Mesgul || AcilisEkrani.Acik) return;
 
         if (!Acik)
         {
             if (esc || start) Ac();
             return;
         }
+
+        if (sayfa == Sayfa.Nasil) NasilKaydir(gamepad, klavye);
 
         if (start) Kapat();
         else if (esc || geriTusu)
@@ -223,15 +231,17 @@ public class AyarlarMenusu : MonoBehaviour
         Goster(sayfaAna, yeni == Sayfa.Ana);
         Goster(sayfaGrafik, yeni == Sayfa.Grafik);
         Goster(sayfaTuslar, yeni == Sayfa.Tuslar);
+        Goster(sayfaNasil, yeni == Sayfa.Nasil);
         Goster(geri, yeni != Sayfa.Ana);
 
-        string anahtar = yeni == Sayfa.Ana ? "menu.baslik" : yeni == Sayfa.Grafik ? "menu.grafik" : "menu.tuslar";
+        string anahtar = yeni == Sayfa.Ana ? "menu.baslik" : yeni == Sayfa.Grafik ? "menu.grafik" : yeni == Sayfa.Nasil ? "menu.nasil" : "menu.tuslar";
         baslik.text = Metinler.Al(anahtar);
 
         if (!odakla) return;
         Button hedef = null;
         if (yeni == Sayfa.Ana) hedef = devam;
         else if (yeni == Sayfa.Grafik) hedef = kaliteDugmeleri[(int)OyunAyarlari.Grafik];
+        else if (yeni == Sayfa.Nasil) { hedef = geri; nasilListe.scrollOffset = Vector2.zero; }
         else hedef = IlkTusDugmesi();
         if (hedef != null) kok.schedule.Execute(() => hedef.Focus());
     }
@@ -246,6 +256,7 @@ public class AyarlarMenusu : MonoBehaviour
     void MetinleriDoldur()
     {
         devam.text = Metinler.Al("menu.devam");
+        nasilDugme.text = Metinler.Al("menu.nasil");
         grafikDugme.text = Metinler.Al("menu.grafik");
         tuslarDugme.text = Metinler.Al("menu.tuslar");
         cikis.text = Metinler.Al("menu.cikis");
@@ -270,6 +281,7 @@ public class AyarlarMenusu : MonoBehaviour
     void DugmeleriBagla()
     {
         Tikla(devam, Kapat);
+        Tikla(nasilDugme, () => SayfaGit(Sayfa.Nasil, true));
         Tikla(grafikDugme, () => SayfaGit(Sayfa.Grafik, true));
         Tikla(tuslarDugme, () => SayfaGit(Sayfa.Tuslar, true));
         Tikla(geri, () => SayfaGit(Sayfa.Ana, true));
@@ -306,6 +318,41 @@ public class AyarlarMenusu : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    // How to Play: bölümler metin tablosundan kurulur; gamepad'de sol çubuk ya da yön tuşu kaydırır
+    void NasilKur()
+    {
+        nasilListe.Clear();
+        int.TryParse(Metinler.Al("nasil.sayi"), out int sayi);
+        for (int i = 0; i < sayi; i++)
+        {
+            var baslikYazi = new Label(Metinler.Al($"nasil.{i}.baslik"));
+            baslikYazi.AddToClassList("nasil-baslik");
+            nasilListe.Add(baslikYazi);
+            foreach (string satir in Metinler.Al($"nasil.{i}.satirlar").Split('\n'))
+            {
+                var satirYazi = new Label("• " + satir);
+                satirYazi.AddToClassList("nasil-satir");
+                nasilListe.Add(satirYazi);
+            }
+        }
+    }
+
+    void NasilKaydir(Gamepad gamepad, Keyboard klavye)
+    {
+        float y = 0f;
+        if (gamepad != null)
+        {
+            y = gamepad.leftStick.ReadValue().y + gamepad.rightStick.ReadValue().y + gamepad.dpad.ReadValue().y;
+            if (Mathf.Abs(y) < 0.2f) y = 0f;
+        }
+        if (klavye != null)
+        {
+            if (klavye.upArrowKey.isPressed || klavye.wKey.isPressed) y += 1f;
+            if (klavye.downArrowKey.isPressed || klavye.sKey.isPressed) y -= 1f;
+        }
+        if (y != 0f) nasilListe.scrollOffset += new Vector2(0f, -Mathf.Clamp(y, -1f, 1f) * nasilKaydirmaHizi * Time.unscaledDeltaTime);
     }
 
     // Grafik
