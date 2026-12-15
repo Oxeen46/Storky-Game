@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 28](oturumlar/Oturum-26-30/Oturum-28.md) · Unity'de ilk dizim, arazi görünüşü ve South Villas
+**Son oturum:** [Oturum 28](oturumlar/Oturum-26-30/Oturum-28.md) · Unity'de ilk dizim, arazi görünüşü ve South Villas (Oturum 29 sürüyor: iki ana ada dizildi, aşağıda)
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -8,7 +8,15 @@
 
 ## Sıradaki
 
-**SONRAKİ OTURUM (Safa, Oturum 28 sonu):** Dünya planı Safa ile birlikte gözden geçirilir (aşağıdaki "Dünya planını toparlama" tablosu ve KARARLAR "Dünya"). Sonra **tek istekle iki ana adanın (Featherby ve Villamar) bütün bölge yerleşimleri bitirilir**: kurallar düşünüldü, yalnızca yerleşimler kaldı. Örnek ve kural kaynağı South Villas (`Kaynak/Dunya/VillaPlani.mjs`, `VillaPlaniUygula.mjs`, `VillaPlaniCiz.mjs`); `VillaPlani.mjs` şimdi yalnızca South Villas'ı biliyor, bütün bölgelere genellenecek. Her bölge Unity'de ayrı sahne (Bolge dizici); ajan oyunda kontrol eder.
+**Oturum 29 · İki ana ada dizildi (Safa test edecek).** South Villas kuralları bütün mahallelere, 10 parka ve doğaya uygulandı: `Kaynak/Dunya/BolgePlani.mjs` (kurallar), `BolgePlaniUygula.mjs` (Yerlestirme.json'a ve park patikalarını Yerlesim_Uretilen.json'a işler), `BolgePlaniCiz.mjs` (plan sayfası `Others/Storky-Others/BolgePlani/Oturum29/BolgePlani.html`). Sıra: `PlanCiz.mjs` → `VillaPlaniUygula.mjs` → `BolgePlaniUygula.mjs` → Blender `AraziUret`: `uret()` + `yolSeritleri()` + `disaAktar()` (yol şeritleri `uret(sadece=...)` ile üretilmez) → Unity: arazi içe aktar, `Prefablari kur`, Bolge dizici. 38 bölge sahnesi, ~41.000 parça; editörde Featherby doğuş noktasında ~105 FPS (boş dünyada ~265).
+- Villa ve kuş evleri (parselli): South Villas düzeni; kuş evlerinde 0,63 ölçek (KusCit01, KusBahceKapisi01, KusPostaKutusu01, KusLamba01), arka bahçede kuş banyosu, sebze sırası, tünek ya da arı kovanı. Sıra evler (Old Town, Old Featherby, limanlar): her iki evde bir duvar feneri, kapı önünde saksı; dükkân önü eşyası ve sıra evlerin arka avlusu eski plandan kaldı.
+- Parklar: çit, kemerli ve tabelalı girişler, halka patika, çeşme, oyun alanı (Villamar kumlu; Featherby'de kuş banyosu ve tünekler), çardak ve piknik, ağaç sırası, bank, lamba; ortası açık çim. Her park kendi sahnesi. Seabreeze Park elle planlı kaldı.
+- Doğa eldeki ağaçlarla kaldı; kumsalda ve kıyının alçak yerinde palmiye dışı ağaç silindi. Oyuncak top ve oyun aletleri park dışından silindi; bank ve çöp kutusu yalnızca dükkân önü, meydan ve parkta.
+- Ev numaraları (880 ev, `SV-12` biçimi): kapının sağında duvarda basit yazı (TextMesh); ayrı tabela sonra.
+- Baca ve kuş banyosu: prefab kurucu, görünüşü çarpışmasından 0,3 m'den yüksek binalara (69 model) ve kuş banyolarına görünüş mesh'ini çarpışma olarak ekler. Ölçüldü: ev çatısındaki en yüksek çarpışma noktası artık bacanın tepesi. Dönen değirmen kanadı da bu yüzden çarpışma aldı; sorun olursa listeden çıkarılır.
+- Bilinen: dar parklarda (River Green) ağaç sırası yok, halka içinden geçen yolla kesişiyor; Crescent Green'de oyun alanı ortaya yakın. Ev altları düzlenmedi. RX 560 ve build denenmedi.
+
+**Önceki plan (Safa, Oturum 28 sonu):** Dünya planı Safa ile birlikte gözden geçirilir (aşağıdaki "Dünya planını toparlama" tablosu ve KARARLAR "Dünya"). Sonra **tek istekle iki ana adanın (Featherby ve Villamar) bütün bölge yerleşimleri bitirilir**: kurallar düşünüldü, yalnızca yerleşimler kaldı. Örnek ve kural kaynağı South Villas (`Kaynak/Dunya/VillaPlani.mjs`, `VillaPlaniUygula.mjs`, `VillaPlaniCiz.mjs`); `VillaPlani.mjs` şimdi yalnızca South Villas'ı biliyor, bütün bölgelere genellenecek. Her bölge Unity'de ayrı sahne (Bolge dizici); ajan oyunda kontrol eder.
 
 **İLK İŞ · Dış dünyayı bitirmek (Safa, Oturum 26).** Karakterlerden önce dünya tamamlanır; iç mekânlar ve 6 uzak ada görünümü sonra. Sekiz aşamalı liste: `Others/Storky-Others/DunyaTamamlama/2026-12-13_DisDunya_Yapilacaklar.md`. Bu listedeki modellerde MODEL_STANDARDI'nın üçgen sınırı ve üretim yolu bağlayıcı değil; ölçek, yön, pivot, palet ve çarpışma kuralları geçerli.
 
@@ -22,7 +30,7 @@
 ### Safa'nın South Villas testi (Oturum 28, dizimden sonra)
 
 Arazi ve yerleşim beğenildi. İstenenler:
-- **Baca çarpışması:** Evlerin çatısına konuluyor ama bacaya konulamıyor; bina çarpışması bacayı içermiyor. Bütün binalarda baca çarpışmaya eklenecek (KARARLAR "Konma": su dışındaki her sabit yüzey).
+- ✓ **Baca çarpışması:** Oturum 29'da bütün binalarda eklendi (kuş banyosu da).
 - **Fıstık çamı (FistikCami01/02):** Gövde ortada kırık gibi kaymış, ağaç devrilecek gibi duruyor; model düzeltilecek.
 - **Ağaç modelleri genel:** Biraz kötü ve az çeşitli; hepsi elden geçirilecek, tür ve biçim çeşitliliği artacak. Dünya planı toparlandıktan sonra model işi olarak konuşulur.
 - ✓ **Park:** Seyrekti; KARARLAR "Parklar"a göre yeniden planlandı ve dizildi (Oturum 28).
@@ -42,7 +50,8 @@ South Villas'ta onaylananlar ve istenen düzeltmeler bütün dünyanın kuralı 
 | Kuş mahallesi | Featherby: Old Featherby (212), Riverside (95), The Grove (66), Eastridge (66), Cliffside (29), South Gardens (26), Featherby Harbor (16) | Villa kuralları kuş ölçeğinde (kuş evleri ~0,63) |
 | Doğa | Koru, zeytinlik, tarla, çayır | Ağaç modelleri yenilendikten sonra |
 
-- Ev numaraları planla birlikte yazılır (`Yerlesim_Uretilen.json` evlerine numara alanı).
+- Ev numaraları planla birlikte yazılır (`Yerlesim_Uretilen.json` evlerine numara alanı). Şimdilik basit numara; evlere ayrı numara tabelası sonra yapılacak (Safa, Oturum 29).
+- **Sonra yapılacak (Safa, Oturum 29):** Parklar ve doğa alanları (koru, zeytinlik, tarla, çayır) için ayrı, yüksek bir çit modeli. Her alanda bir büyük giriş ve bir büyük çıkış kapısı; kapıların üstünde alanın adını yazan büyük tabela. Şimdiki dizimde eldeki çit ve kapılar kullanılır.
 - Park ve patika eklemeleri `Yerlesim.json`'a yazılmaz (rastgele dizilim bütün adada kayar); üretilmiş dosyaya bölge betiğinden eklenir.
 
 ### Safa'nın South Villas notları (Oturum 28)

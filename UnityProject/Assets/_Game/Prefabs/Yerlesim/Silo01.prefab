@@ -59,5 +59,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5904961670281782302, guid: dd7f7fed31341914cb0fc3fb0dca3443, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7742218943478613020}
   m_SourcePrefab: {fileID: 100100000, guid: dd7f7fed31341914cb0fc3fb0dca3443, type: 3}
+--- !u!1 &584678686618635110 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5904961670281782302, guid: dd7f7fed31341914cb0fc3fb0dca3443, type: 3}
+  m_PrefabInstance: {fileID: 6480558301696503672}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &7742218943478613020
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584678686618635110}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 1939836807763816420, guid: dd7f7fed31341914cb0fc3fb0dca3443, type: 3}

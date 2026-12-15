@@ -11,5 +11,113 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Bolgeler/Villamar_SouthVillas.unity
     guid: 983c645d7b7696e4083c816c02e0ec46
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_Ada.unity
+    guid: bb269b6538e47bb42ba0575ae5fb0075
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_FeatherbyHarbor.unity
+    guid: ef38423580b29da41a96d11ccf8bf6b9
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_PlumeSquare.unity
+    guid: 644dab4c385511543810739a5a33f361
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_OldFeatherby.unity
+    guid: 7c0043a835d88ba4e8179f7a9289a6a4
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_Riverside.unity
+    guid: e948f51c6670b79459993f16dfdf79ae
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_CargoYard.unity
+    guid: f811bb96bf324dd4bb464a108d791520
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_StorkWorks.unity
+    guid: 78c85c432cb69dd4ea15e3361c078bac
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_TheLighthouse.unity
+    guid: adcf3b0e6acb6534b80e7268f6d307ca
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_TheGrove.unity
+    guid: d5779d5e8991c4b409092e9af42da156
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_Cliffside.unity
+    guid: ba188d363c90ec44889f76b4f656ec12
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_Reedmarsh.unity
+    guid: b36c2a9ee62c91a458c2242de6c05f9a
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_Eastridge.unity
+    guid: afa69ec14059ebf48871380bb3302cbc
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_SouthGardens.unity
+    guid: f648335065181984699c75af35500d24
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_HighlandMeadow.unity
+    guid: 6ee3c843200bb1e45ad1312848367b24
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_LaunchTower.unity
+    guid: 48a54630e59d3d547a62034645ccd4a3
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_Pinewood.unity
+    guid: f51f17a935c328843a5e7bce696948f6
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_TowerGreen.unity
+    guid: bcd7ef36e8479e04abd1b5d6669d88f4
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_RiverGreen.unity
+    guid: a17bf43adf707ed42bec46aa5453926c
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_GroveGreen.unity
+    guid: 08aa507aff3ce3b48806f092d5acee28
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_StorkWorksGarden.unity
+    guid: 7d8c8acc870a47645986c49219aee1ff
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_Ada.unity
+    guid: 3f3452a0a3b861141845d673535806ad
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_VillamarHarbor.unity
+    guid: d7ee27628af9019408202ffeb878229c
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_FountainSquare.unity
+    guid: ab0e95c32248a92478ba6e4373a3e832
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_CentralVillas.unity
+    guid: a9e92eaaf92bda64bb7f798659bb616d
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_OldTown.unity
+    guid: 41fa5116aee58de4b89fc1a0138db7f9
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_BellTowerHill.unity
+    guid: 8f00f072c115e6f4d892831ae79f8a96
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_OliveGroves.unity
+    guid: 0c422213e246ad4428d1247eb6591dd8
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_SouthBeach.unity
+    guid: 2277516af9ba3c546815b7ad105ee122
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_NorthVillas.unity
+    guid: dbc597021c0b7e54894d4356b4e96fc2
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_EastVillas.unity
+    guid: 9940ff5c54030684b9506500824af972
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_PineRidge.unity
+    guid: e509cf6c835acf24ebd2ddba6ac97083
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_SeagullPark.unity
+    guid: 86ad51b156765954080d3ea088ef830d
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_OldTownGardens.unity
+    guid: 8b6ad66eabf33b849ba4b35d13613cc6
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_HarborGreen.unity
+    guid: f2bf070a932bd0147b08283da8594260
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_FountainGardens.unity
+    guid: c832ad24a2382584b821324c3cefc824
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_RiversidePark.unity
+    guid: 4bbae34cfbb01c944ae635c742abf816
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

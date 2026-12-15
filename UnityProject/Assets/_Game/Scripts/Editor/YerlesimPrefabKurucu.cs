@@ -69,7 +69,7 @@ namespace Storky.Editor
             Dictionary<string, string> fbxler = FbxYollari();
             KlasorHazirla(prefabKlasoru);
 
-            int uretilen = 0, kucuk = 0;
+            int uretilen = 0, kucuk = 0, tamamlanan = 0;
             var eksik = new List<string>();
             var hatalar = new List<string>();
             Scene onizleme = default;
@@ -115,6 +115,8 @@ namespace Storky.Editor
                             kucuk++;
                         }
 
+                        if (CarpismayiTamamla(ornek, ad)) tamamlanan++;
+
                         PrefabUtility.SaveAsPrefabAsset(ornek, prefabKlasoru + "/" + ad + ".prefab");
                         uretilen++;
                     }
@@ -140,11 +142,51 @@ namespace Storky.Editor
 
             var ozet = new StringBuilder();
             ozet.Append("Prefab: ").Append(uretilen).Append(" uretildi (").Append(kucuk).Append(" kucuk dekor), ");
+            ozet.Append(tamamlanan).Append(" modelde gorunus carpismaya eklendi, ");
             ozet.Append(eksik.Count).Append(" FBX bulunamadi, ").Append(hatalar.Count).Append(" hata, ");
             ozet.Append(sure.Elapsed.TotalSeconds.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append(" sn.");
             if (eksik.Count > 0) ozet.Append("\nFBX yok: ").Append(string.Join(", ", eksik));
             if (hatalar.Count > 0) ozet.Append("\nHatalar: ").Append(string.Join(" | ", hatalar));
             return ozet.ToString();
+        }
+
+        // Carpisma tamamlama (Safa, Oturum 29): bina carpisma mesh'i bacayi icermiyordu, leylek bacaya konamiyordu;
+        // kus banyosunun hic carpismasi yoktu. Binada gorunus carpismadan yuksekse ve adi gecen modellerde
+        // gorunus mesh'i de carpisma olur (KARARLAR "Konma": su disindaki her sabit yuzey).
+        static readonly string[] gorunusCarpismaliModeller = { "KusBanyosu01", "KusBanyosu02" };
+        const float catiFarki = 0.3f;
+
+        static bool CarpismayiTamamla(GameObject ornek, string ad)
+        {
+            bool zorunlu = Array.IndexOf(gorunusCarpismaliModeller, ad) >= 0;
+            if (!zorunlu)
+            {
+                TurHaritasiniHazirla();
+                if (modelTurleri == null || !modelTurleri.TryGetValue(ad, out HashSet<string> turler)) return false;
+                if (!turler.Contains("Evler") && !turler.Contains("Yapilar")) return false;
+
+                Collider[] carpismalar = ornek.GetComponentsInChildren<Collider>(true);
+                if (carpismalar.Length == 0) return false;
+                float carpismaUst = float.MinValue, gorunusUst = float.MinValue;
+                foreach (Collider c in carpismalar)
+                {
+                    if (c is MeshCollider mc && mc.sharedMesh != null)
+                        carpismaUst = Mathf.Max(carpismaUst, mc.transform.TransformPoint(mc.sharedMesh.bounds.max).y);
+                    else carpismaUst = Mathf.Max(carpismaUst, c.bounds.max.y);
+                }
+                foreach (MeshRenderer r in ornek.GetComponentsInChildren<MeshRenderer>(true)) gorunusUst = Mathf.Max(gorunusUst, r.bounds.max.y);
+                if (gorunusUst - carpismaUst < catiFarki) return false;
+            }
+
+            bool eklendi = false;
+            foreach (MeshFilter f in ornek.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (f.sharedMesh == null || f.GetComponent<MeshRenderer>() == null || f.GetComponent<MeshCollider>() != null) continue;
+                MeshCollider yeni = f.gameObject.AddComponent<MeshCollider>();
+                yeni.sharedMesh = f.sharedMesh;
+                eklendi = true;
+            }
+            return eklendi;
         }
 
         // Kucuk dekor sinifi: boyut <= 4.6 m, plandaki turleri buyuk degil, istisna degil
