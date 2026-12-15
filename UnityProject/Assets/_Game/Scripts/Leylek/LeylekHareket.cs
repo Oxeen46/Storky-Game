@@ -264,6 +264,7 @@ public class LeylekHareket : MonoBehaviour
 
     float durmaSayaci;
     float kalkisYukseklik, kalkisHedefHiz, kalkisBaslangicHiz;
+    const float baslangicArama = 200f;   // oyun başında zeminin aranacağı yükseklik (m)
     Vector3 kapaklanmaHizi;
     float kapaklanmaDikey;
     float kapaklanmaYereDegme, isinlanmaBas;
@@ -308,7 +309,8 @@ public class LeylekHareket : MonoBehaviour
     void Start()
     {
         egimCos = Mathf.Cos(enDikEgim * Mathf.Deg2Rad);
-        if (ZeminBul(transform.position, 50f, out RaycastHit zemin))
+        // başlangıç noktası arazi değişince toprağın altında kalabilir: zemini yukarıdan ara
+        if (ZeminBul(transform.position + Vector3.up * baslangicArama, baslangicArama + 50f, out RaycastHit zemin))
             transform.position = new Vector3(transform.position.x, zemin.point.y, transform.position.z);
         CheckpointKaydet();
         Gec(Durum.Yerde);
