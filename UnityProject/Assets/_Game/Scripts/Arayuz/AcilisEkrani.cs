@@ -12,7 +12,7 @@ public class AcilisEkrani : MonoBehaviour
     [Tooltip("Gamepad silüeti (Antigravity'de üretildi; konsepti Others/Konseptler'de).")]
     public Texture2D simge;
     [Tooltip("Tuşa basılmazsa ekranın kaldığı süre (sn).")]
-    public float sure = 3f;
+    public float sure = 10f;
     [Tooltip("Bu süreden önce basılan tuş geçirmez (sn).")]
     public float gecmeBeklemesi = 0.4f;
     public float girisSolmasi = 0.4f;

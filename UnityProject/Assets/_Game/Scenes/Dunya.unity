@@ -567,7 +567,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AcilisEkrani
   simge: {fileID: 2800000, guid: 2a7ef3cf724aa7240a27235e64c6d9d8, type: 3}
-  sure: 3
+  sure: 10
   gecmeBeklemesi: 0.4
   girisSolmasi: 0.4
   cikisSolmasi: 0.7
