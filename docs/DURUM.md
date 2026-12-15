@@ -15,14 +15,14 @@
 - **Arazi yeniden üretildi (Oturum 27).** İki ana ada yeni plana göre boyandı; 4 keşif adası, 5 adacık ve 40 kayalık da aynı temiz kesimli boyayla yapıldı. FBX'ler `Others/Storky-Others/Modeller/Begendim/Arazi/`. **Unity'ye alındı (Oturum 28):** 59 parça yerinde değişti; plandaki 3.749 noktada en büyük yükseklik farkı 0,73 m. Boş dünyada editörde, Yüksek kademe ve sınırsız FPS'te ~265 FPS.
 - **Sahne boşaltıldı (Safa, Oturum 28):** `Yerlesim` grubundaki 9 eski yapı silindi (boş grup da kaldırıldı); arazi, deniz, bulutlar, termikler, Storky ve menü kaldı.
 - **İlk dizme denemesi beğenilmedi, adalar yine boş (Safa, Oturum 28):** South Villas dizildi (3.014 parça), Safa gezdi, sahne silindi (git'te commit 90c1302'de duruyor). 431 model, 423 prefab ve dizme aracı Unity'de kalıyor. Genel harita ve dünya planı onaylı; **bölge içi plan ve arazi görünüşü yeniden ele alınacak.**
-- **Sıradaki adım (Oturum 28):** Safa yeni araziyi (doku, 3D çim, tepeler) oyunda test edecek (aşağıda "Arazi görünüşü uygulandı"). Sonra sırayla konuşulacak: (1) bölge bölge ayrıntılı plan, (2) kullanılacak modellerin elenmesi. **Konuşulmadan üretime ve dizmeye başlanmaz.**
+- **Sıradaki adım (Safa, Oturum 28):** Bölge bölge ayrıntılı plan, ilk bölge **South Villas**. Önce yukarıdan çizilmiş plan sunulur (her ev, bahçe, ağaç, bank, lambanın yeri ve orada durma sebebi); Safa onaylarsa Unity’de dizilir, ajan oyunda kontrol eder, sonra Safa’ya sunulur. Villa sokağı: evlerde garaj yok, gerekmiyor; Amerikan banliyösünün diğer öğeleri (ön bahçe, kapıya yürüme yolu, kaldırım, sokak ağaçları, çit, posta kutusu, düzenli diziliş) dünyamıza uyduğu kadar benzetilir. Ardından kullanılacak modellerin elenmesi. **Konuşulmadan üretime ve dizmeye başlanmaz.**
 
 ### Safa'nın South Villas notları (Oturum 28)
 
 **Arazi ve yollar**
 - Arazi yalnızca boya gibi duruyor, derinliği algılanmıyor; performanstan aşırı ödün vermeden güzel ve derinlikli bir arazi isteniyor.
 - Leyleğin ayakları asfaltın içine giriyor; yuvarlanınca kanadı yolun altında kalıyor. Asfalt, çakıl, toprak bütün yolların üstüne basılabilmeli. **Sebep (ölçüldü):** beş `Yol_*` mesh'inin hiçbirinde çarpışma yok, araziden biraz yukarıda duran görüntüler.
-- Asfaltta yol çizgisi yok.
+- ✓ Asfaltta yol çizgisi yok. (Oturum 28: Villamar’da 6 m ve daha geniş asfalt yollara kesik orta çizgi eklendi; Featherby yolları taş döşeme.)
 
 **Yerleşim: rastgele ve düzensiz**
 - Kumsalda ağaçlar var. Ölçüm: South Villas'ta 3 m'den alçakta 61 yapraklı ağaç (Yaprak01–04).
