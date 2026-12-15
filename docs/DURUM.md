@@ -16,7 +16,7 @@
 - Baca ve kuş banyosu: prefab kurucu, görünüşü çarpışmasından 0,3 m'den yüksek binalara (69 model) ve kuş banyolarına görünüş mesh'ini çarpışma olarak ekler. Ölçüldü: ev çatısındaki en yüksek çarpışma noktası artık bacanın tepesi. Dönen değirmen kanadı da bu yüzden çarpışma aldı; sorun olursa listeden çıkarılır.
 - Bilinen: dar parklarda (River Green) ağaç sırası yok, halka içinden geçen yolla kesişiyor; Crescent Green'de oyun alanı ortaya yakın. Ev altları düzlenmedi. RX 560 ve build denenmedi.
 
-**Harita (Oturum 29, Safa test edecek):** Select / F3 ile açılır; sol çubuk ve D-pad nokta seçer, A ışınlar, R2/L2 yakınlaştırır, sağ çubuk kaydırır, B kapatır (fare: tekerlek, sürükle, tık). Eski ışınlanma listesinin yerini aldı; yayın build'inde kapalı. Resim ve noktalar güncel dizimden `node Kaynak/Dunya/HaritaCiz.mjs` ile üretilir (Edge ile PNG; `Textures/Harita`, `Arayuz/HaritaVeri.json`); dizim değişince yeniden çalıştırılır. Oyunda açılıp bakıldı; seçim, yakınlaştırma ve ışınlanma elle denenmedi. Stamina çubuğu harita açıkken önde kalıyor.
+**Harita (Oturum 29, Safa test edecek):** Select / F3 ile açılır; sol çubuk ve D-pad nokta seçer, A ışınlar, R2/L2 yakınlaştırır, sağ çubuk kaydırır, B kapatır (fare: tekerlek, sürükle, tık). Eski ışınlanma listesinin yerini aldı; yayın build'inde kapalı. Resim ve noktalar güncel dizimden `node Kaynak/Dunya/HaritaCiz.mjs` ile üretilir (Edge ile PNG; `Textures/Harita`, `Arayuz/HaritaVeri.json`); dizim değişince yeniden çalıştırılır. Oyunda denendi: seçim, yakınlaştırma ve ışınlanma çalışıyor; harita açıkken bilgi yazısı ve stamina çubuğu gizli.
 
 ### Safa'nın iki ada testi · ilk izlenim (Oturum 29, yalnızca not; şimdi yapılmaz)
 

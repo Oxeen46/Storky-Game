@@ -119,5 +119,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Bolgeler/Villamar_RiversidePark.unity
     guid: 4bbae34cfbb01c944ae635c742abf816
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_CrescentGreen.unity
+    guid: 89462f20fe4670745949a351a393a986
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
