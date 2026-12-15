@@ -9,7 +9,7 @@ using UnityEngine.UIElements;
 public class AcilisEkrani : MonoBehaviour
 {
     // Ayarlar
-    [Tooltip("Gamepad silüeti (Kaynak/GamepadSiluet.svg'den çizildi).")]
+    [Tooltip("Gamepad silüeti (Antigravity'de üretildi; konsepti Others/Konseptler'de).")]
     public Texture2D simge;
     [Tooltip("Tuşa basılmazsa ekranın kaldığı süre (sn).")]
     public float sure = 3f;
