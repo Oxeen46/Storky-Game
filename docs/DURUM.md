@@ -16,6 +16,28 @@
 - Baca ve kuş banyosu: prefab kurucu, görünüşü çarpışmasından 0,3 m'den yüksek binalara (69 model) ve kuş banyolarına görünüş mesh'ini çarpışma olarak ekler. Ölçüldü: ev çatısındaki en yüksek çarpışma noktası artık bacanın tepesi. Dönen değirmen kanadı da bu yüzden çarpışma aldı; sorun olursa listeden çıkarılır.
 - Bilinen: dar parklarda (River Green) ağaç sırası yok, halka içinden geçen yolla kesişiyor; Crescent Green'de oyun alanı ortaya yakın. Ev altları düzlenmedi. RX 560 ve build denenmedi.
 
+### Safa'nın iki ada testi · ilk izlenim (Oturum 29, yalnızca not; şimdi yapılmaz)
+
+**Yerleşim düzeltmeleri**
+- Bazı şeyler (ve bazı modeller) çok rastgele konmuş gibi.
+- Bazı yerlerde sokak lambaları çok sık.
+- Bazı meydanlar bomboş.
+- Kale kapısına benzeyen bir model var; durduğu yer mantıksız.
+- Çamaşır ipleri bazı yerlerde havada kalmış; direkli ip olmaz. Çamaşır ipi binaların arasında olur, böyle yerlerde olmaz.
+
+**Çarpışma ve modeller**
+- Denizdeki teknelere konunca suya düşülüyor (tekne çarpışması).
+- Hâlâ bazı bacalara konulamıyor.
+- Kale kapısı benzeri modelde kamera açısı değişince model bozuluyor, "git gel" oluyor (büyük olasılıkla LOD veya sadeleşme geçişi).
+- Ek modeller gerekecek; yeni ağaçlar da gerekiyor. **Ayrı bir model yapma oturumu gerekecek.**
+
+**Arazi**
+- Bazı yerlerde bozukluk var: üçgenler belli oluyor, yer yer taşmalar var.
+
+**Leylek hareketi**
+- Zıplama basma süresine bağlı olacak: tek basışta en az şimdiki zıplamanın yarısı, basılı tutunca şimdikinin 2 katına kadar.
+- Koşma hızı düşecek ve konma hızı sınırı artacak (Oturum 28 notunda da var).
+
 **Önceki plan (Safa, Oturum 28 sonu):** Dünya planı Safa ile birlikte gözden geçirilir (aşağıdaki "Dünya planını toparlama" tablosu ve KARARLAR "Dünya"). Sonra **tek istekle iki ana adanın (Featherby ve Villamar) bütün bölge yerleşimleri bitirilir**: kurallar düşünüldü, yalnızca yerleşimler kaldı. Örnek ve kural kaynağı South Villas (`Kaynak/Dunya/VillaPlani.mjs`, `VillaPlaniUygula.mjs`, `VillaPlaniCiz.mjs`); `VillaPlani.mjs` şimdi yalnızca South Villas'ı biliyor, bütün bölgelere genellenecek. Her bölge Unity'de ayrı sahne (Bolge dizici); ajan oyunda kontrol eder.
 
 **İLK İŞ · Dış dünyayı bitirmek (Safa, Oturum 26).** Karakterlerden önce dünya tamamlanır; iç mekânlar ve 6 uzak ada görünümü sonra. Sekiz aşamalı liste: `Others/Storky-Others/DunyaTamamlama/2026-12-13_DisDunya_Yapilacaklar.md`. Bu listedeki modellerde MODEL_STANDARDI'nın üçgen sınırı ve üretim yolu bağlayıcı değil; ölçek, yön, pivot, palet ve çarpışma kuralları geçerli.
