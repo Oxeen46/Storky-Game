@@ -11,17 +11,21 @@ namespace Storky.Editor
         // Yollar
         const string statikOnek = "Assets/_Game/Models/";
         const string haricOnek = "Assets/_Game/Models/Karakterler/";
-        const string denemeOnek = "Assets/_Game/Models/AraziDeneme/";
 
         // Adlandirma
         const string carpismaSonEki = "_Carpisma";
         const string nehirOnEki = "Nehir_";
         const string bulutOnEki = "Bulut";
+        const string araziOnEki = "Arazi_";
+        const string yolOnEki = "Yol_";
+        const string kayalikOnEki = "Arazi_Kayalik";
 
         // Materyal yollari
         const string dunyaMateryalYolu = "Assets/_Game/Materials/Dunya.mat";
         const string suMateryalYolu = "Assets/_Game/Materials/Su.mat";
         const string bulutMateryalYolu = "Assets/_Game/Materials/Bulut.mat";
+        const string araziMateryalYolu = "Assets/_Game/Materials/Arazi.mat";
+        const string cimMateryalYolu = "Assets/_Game/Materials/Cim.mat";
 
         // Ayar degerleri
         // MODEL_STANDARDI bolum 11: Unity Bake Axis Conversion acik; Blender tarafinda da bake_space_transform acik (ikisi birlikte dogru sonuc verir, Oturum 11 denemesi).
@@ -53,9 +57,9 @@ namespace Storky.Editor
             ModelImporter importer = (ModelImporter)assetImporter;
 
             importer.meshCompression = ModelImporterMeshCompression.Off;
-            // deneme arazisi: çim yerleri çalışırken mesh’ten okunur (Oturum 28)
-            bool deneme = assetPath.StartsWith(denemeOnek);
-            importer.isReadable = deneme;
+            // arazi: çim yerleri oyun sırasında mesh’ten okunur (Oturum 28)
+            string dosyaAdi = System.IO.Path.GetFileName(assetPath);
+            importer.isReadable = dosyaAdi.StartsWith(araziOnEki) && !dosyaAdi.StartsWith(kayalikOnEki);
             importer.importNormals = ModelImporterNormals.Import;
             importer.importTangents = ModelImporterTangents.None;
             importer.importBlendShapes = false;
@@ -71,12 +75,14 @@ namespace Storky.Editor
             // Unity 6.2+ Mesh LOD uretimi
             // bulutlarda kapalı: üçgen sayısı zaten çok az, uzakta silüet bozulmasın (Oturum 16)
             bool bulut = System.IO.Path.GetFileName(assetPath).StartsWith(bulutOnEki);
-            importer.generateMeshLods = meshLodUret && !bulut && !deneme;
+            importer.generateMeshLods = meshLodUret && !bulut;
 
             // Materyal sonradan olusturulur veya degisirse model yeniden ice aktarilsin
             context.DependsOnSourceAsset(dunyaMateryalYolu);
             context.DependsOnSourceAsset(suMateryalYolu);
             context.DependsOnSourceAsset(bulutMateryalYolu);
+            context.DependsOnSourceAsset(araziMateryalYolu);
+            context.DependsOnSourceAsset(cimMateryalYolu);
         }
 
         // Ice aktarma sonrasi duzenleme
@@ -87,6 +93,8 @@ namespace Storky.Editor
             Material dunyaMateryali = AssetDatabase.LoadAssetAtPath<Material>(dunyaMateryalYolu);
             Material suMateryali = AssetDatabase.LoadAssetAtPath<Material>(suMateryalYolu);
             Material bulutMateryali = AssetDatabase.LoadAssetAtPath<Material>(bulutMateryalYolu);
+            Material araziMateryali = AssetDatabase.LoadAssetAtPath<Material>(araziMateryalYolu);
+            Material cimMateryali = AssetDatabase.LoadAssetAtPath<Material>(cimMateryalYolu);
 
             Transform[] hepsi = kok.GetComponentsInChildren<Transform>(true);
             foreach (Transform t in hepsi)
@@ -123,6 +131,24 @@ namespace Storky.Editor
                     if (bulutMateryali != null) MateryalAta(renderer, bulutMateryali);
                     renderer.shadowCastingMode = ShadowCastingMode.Off;
                     renderer.receiveShadows = false;
+                }
+                else if ((t.name.StartsWith(araziOnEki) || t.name.StartsWith(yolOnEki)) && araziMateryali != null)
+                {
+                    // arazi ve yol: zemin dokulu materyal; yolda ayak batmasın diye çarpışma, arazide çim (kayalık hariç)
+                    MateryalAta(renderer, araziMateryali);
+                    MeshFilter filtre = t.GetComponent<MeshFilter>();
+                    if (t.name.StartsWith(yolOnEki) && filtre != null && filtre.sharedMesh != null)
+                    {
+                        MeshCollider yolCollider = t.GetComponent<MeshCollider>();
+                        if (yolCollider == null) yolCollider = t.gameObject.AddComponent<MeshCollider>();
+                        yolCollider.sharedMesh = filtre.sharedMesh;
+                    }
+                    if (t.name.StartsWith(araziOnEki) && !t.name.StartsWith(kayalikOnEki) && cimMateryali != null)
+                    {
+                        CimCizici cim = t.GetComponent<CimCizici>();
+                        if (cim == null) cim = t.gameObject.AddComponent<CimCizici>();
+                        cim.materyal = cimMateryali;
+                    }
                 }
                 else if (dunyaMateryali != null)
                 {

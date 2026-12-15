@@ -1,7 +1,7 @@
-// DENEME (Oturum 28): Dunya shader’ının zemin dokulu hâli. Palet rengi kalır, üstüne türüne göre sade doku çarpılır.
-// Storky dünya shader'ı: palet dokusu, düz gölgeli (faset) çevre, hafif kademeli güneş ışığı,
+// Storky arazi shader’ı: Dunya shader’ı + zemin dokusu (Oturum 28). Palet rengi kalır, üstüne türüne göre sade doku çarpılır.
+// Arazi ve yollar kullanır. Dunya shader'ı: palet dokusu, düz gölgeli (faset) çevre, hafif kademeli güneş ışığı,
 // gölge, SSAO ve Storky atmosfer sisi. Arazi, bina, ağaç ve kaya bunu kullanır.
-Shader "Storky/DunyaDoku"
+Shader "Storky/Arazi"
 {
     Properties
     {

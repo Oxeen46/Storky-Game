@@ -1,4 +1,4 @@
-// DENEME (Oturum 28): yakında çizilen 3D çim ve çiçek. Yerler CimCizici'den gelir; rengi altındaki zeminin palet rengidir.
+// Oturum 28: yakında çizilen 3D çim ve çiçek. Yerler CimCizici'den gelir; rengi altındaki zeminin palet rengidir.
 Shader "Storky/Cim"
 {
     Properties

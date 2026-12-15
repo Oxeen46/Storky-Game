@@ -18,7 +18,6 @@ public static class Metinler
         ["isinlanma.baslik"] = "Teleport",
         ["isinlanma.kesif"] = "Exploration Islands",
         ["isinlanma.adacik"] = "Stones",
-        ["isinlanma.deneme"] = "Terrain Test",
         ["isinlanma.bilgi"] = "F3 or Esc to close",
 
         // Grafik

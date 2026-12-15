@@ -3,9 +3,10 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// DENEME (Oturum 28): kameranın yakınındaki çimenli üçgenlere 3D çim ve çiçek çizer.
-// Arazinin kendisine takılır; çimin yeri ve rengi palet hücresinden okunur, elle boyama gerekmez.
-[RequireComponent(typeof(MeshFilter), typeof(MeshCollider))]
+// Kameranın yakınındaki çimenli üçgenlere 3D çim ve çiçek çizer (Oturum 28).
+// Arazi parçasına içe aktarılırken takılır (ModelIceAktarici); çimin yeri ve rengi palet hücresinden okunur.
+// Uzaklaşan hücrelerin tamponu bırakılır; geri gelince aynı tohumla aynı çim kurulur.
+[RequireComponent(typeof(MeshFilter))]
 public class CimCizici : MonoBehaviour
 {
     // Ayarlar
@@ -25,6 +26,8 @@ public class CimCizici : MonoBehaviour
     const int karedeKurulacak = 3;
     const float ustIsin = 14f;
     const float yakinModel = 10f;      // bundan uzakta yaprak tek üçgendir
+    const float birakmaPayi = 60f;     // bitişten bu kadar uzaklaşan hücrenin tamponu bırakılır
+    const string araziOnEki = "Arazi_";
     const float leylekEtkisi = 0.9f;
 
     // Veri
@@ -36,6 +39,7 @@ public class CimCizici : MonoBehaviour
         public readonly List<int> ucgenler = new List<int>();
         public Bounds sinir;
         public bool kuruldu;
+        public Vector2Int anahtar;
         public GraphicsBuffer cim, cicek;
         public int cimSayisi, cicekSayisi;
         public MaterialPropertyBlock cimBlok, cicekBlok;
@@ -46,18 +50,19 @@ public class CimCizici : MonoBehaviour
     Vector3[] koseler;
     int[] indeksler;
     byte[] satirlar, sutunlar;
+    Bounds parcaSiniri;
+    bool parcaVar;
     Mesh cimMesh, cimMeshUzak, cicekMesh;
-    MeshCollider zemin;
     Transform leylek;
     static readonly int yerlerId = Shader.PropertyToID("_Yerler"), sayiId = Shader.PropertyToID("_YerSayisi"),
         mesafeId = Shader.PropertyToID("_CimMesafe"), leylekId = Shader.PropertyToID("_LeylekYeri");
 
+    int kurulu;
     public int CizilenUcgen { get; private set; }
 
     // Kurulum
     void OnEnable()
     {
-        zemin = GetComponent<MeshCollider>();
         Mesh m = GetComponent<MeshFilter>().sharedMesh;
         if (materyal == null || m == null || !m.isReadable)
         {
@@ -76,7 +81,7 @@ public class CimCizici : MonoBehaviour
 
     void OnDisable()
     {
-        foreach (Hucre h in hucreler.Values) { h.cim?.Release(); h.cicek?.Release(); }
+        foreach (Hucre h in hucreler.Values) Birak(h);
         hucreler.Clear();
         if (cimMesh != null) Destroy(cimMesh);
         if (cimMeshUzak != null) Destroy(cimMeshUzak);
@@ -105,23 +110,36 @@ public class CimCizici : MonoBehaviour
 
             Vector3 o = (a + b + c) / 3f;
             var anahtar = new Vector2Int(Mathf.FloorToInt(o.x / hucreBoyu), Mathf.FloorToInt(o.z / hucreBoyu));
-            if (!hucreler.TryGetValue(anahtar, out Hucre h)) hucreler[anahtar] = h = new Hucre { sinir = new Bounds(a, Vector3.zero) };
+            if (!hucreler.TryGetValue(anahtar, out Hucre h)) hucreler[anahtar] = h = new Hucre { sinir = new Bounds(a, Vector3.zero), anahtar = anahtar };
             h.ucgenler.Add(t);
             h.sinir.Encapsulate(a); h.sinir.Encapsulate(b); h.sinir.Encapsulate(c);
         }
-        foreach (Hucre h in hucreler.Values) h.sinir.Expand(new Vector3(1f, 1.5f, 1f));
+        foreach (Hucre h in hucreler.Values) { h.sinir.Expand(new Vector3(1f, 1.5f, 1f)); parcaSiniri = parcaVar ? Birlestir(parcaSiniri, h.sinir) : h.sinir; parcaVar = true; }
     }
 
     // Bir hücrenin çim ve çiçek yerleri (her açılışta aynı)
     void Kur(Hucre h, int tohum)
     {
         h.kuruldu = true;
+        kurulu++;
         var r = new System.Random(tohum);
         Serp(h, r, siklik, false);
         h.cimSayisi = Yaz(ref h.cim, ref h.cimBlok);
         Serp(h, r, cicekSikligi, true);
         h.cicekSayisi = Yaz(ref h.cicek, ref h.cicekBlok);
     }
+
+    void Birak(Hucre h)
+    {
+        if (!h.kuruldu) return;
+        h.cim?.Release(); h.cicek?.Release();
+        h.cim = h.cicek = null;
+        h.cimSayisi = h.cicekSayisi = 0;
+        h.kuruldu = false;
+        kurulu--;
+    }
+
+    static Bounds Birlestir(Bounds a, Bounds b) { a.Encapsulate(b); return a; }
 
     void Serp(Hucre h, System.Random r, float yogunluk, bool cicek)
     {
@@ -148,7 +166,7 @@ public class CimCizici : MonoBehaviour
                     sutun = tur < 0.4f ? 0u : tur < 0.52f ? 3u : tur < 0.63f ? 5u : 7u;
                 }
                 // ev, yol ve ağaç gövdesinin altına girmesin
-                if (Physics.Raycast(p + Vector3.up * ustIsin, Vector3.down, out RaycastHit hit, ustIsin + 0.3f, ~0, QueryTriggerInteraction.Ignore) && hit.collider != zemin) continue;
+                if (Physics.Raycast(p + Vector3.up * ustIsin, Vector3.down, out RaycastHit hit, ustIsin + 0.3f, ~0, QueryTriggerInteraction.Ignore) && !hit.collider.name.StartsWith(araziOnEki)) continue;
                 gecici.Add(new Yer { konum = p, paket = satir | (sutun << 4) | (rast << 8) });
             }
         }
@@ -180,13 +198,18 @@ public class CimCizici : MonoBehaviour
         Shader.SetGlobalVector(leylekId, leylek == null ? Vector4.zero : new Vector4(leylek.position.x, leylek.position.y, leylek.position.z, leylekEtkisi));
 
         Vector3 kam = k.transform.position;
-        int kurulan = 0;
         CizilenUcgen = 0;
+        if (!parcaVar || Mathf.Sqrt(parcaSiniri.SqrDistance(kam)) > bitis + birakmaPayi)
+        {
+            if (kurulu > 0) foreach (Hucre h in hucreler.Values) Birak(h);
+            return;
+        }
+        int kurulan = 0;
         foreach (var cift in hucreler)
         {
             Hucre h = cift.Value;
             float uzak = Mathf.Sqrt(h.sinir.SqrDistance(kam));
-            if (uzak > bitis) continue;
+            if (uzak > bitis) { if (h.kuruldu && uzak > bitis + birakmaPayi) Birak(h); continue; }
             if (!h.kuruldu)
             {
                 if (kurulan >= karedeKurulacak) continue;

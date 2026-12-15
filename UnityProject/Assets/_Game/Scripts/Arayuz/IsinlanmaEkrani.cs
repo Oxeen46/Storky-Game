@@ -54,13 +54,6 @@ public class IsinlanmaEkrani : MonoBehaviour
         new Nokta("Stone 4", 650f, -140f), new Nokta("Stone 5", 1340f, 120f),
     };
 
-    // Arazi görünüş denemesi (Oturum 28); seçimden sonra silinir
-    static readonly Nokta[] araziDenemesi =
-    {
-        new Nokta("A - Plain", 890f, 1318f, 820f, 1350f), new Nokta("B - Textured", 1190f, 1318f, 1120f, 1350f),
-        new Nokta("C - Full", 1490f, 1318f, 1420f, 1350f),
-    };
-
     // Zemin arama
     const float isinYuksekligi = 500f;
     const float aramaAdimi = 8f;
@@ -120,7 +113,6 @@ public class IsinlanmaEkrani : MonoBehaviour
         var sonSutun = SutunEkle(gruplar, "isinlanma-sutun");
         GrupEkle(sonSutun, Metinler.Al("isinlanma.kesif"), kesifAdalari, Vector2.zero);
         GrupEkle(sonSutun, Metinler.Al("isinlanma.adacik"), adaciklar, Vector2.zero);
-        GrupEkle(sonSutun, Metinler.Al("isinlanma.deneme"), araziDenemesi, Vector2.zero);
         kok.AddToClassList("gizli");
     }
 

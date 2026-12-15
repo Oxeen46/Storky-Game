@@ -6,7 +6,7 @@ Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu s
 
 1. **Önce silüet.** Oyuncu dünyayı çoğunlukla havadan ve hızla görür. Bir varlık önce dış hattıyla tanınmalı; iç ayrıntı en son gelir.
 2. **Üçgeni hak edene ver.** Üçgen yalnızca kamerada görülen silüete, bükülen ekleme ve oyuncunun dokunduğu yüzeye harcanır.
-3. **Doku yerine renk.** Dünya tek bir ortak renk paletiyle boyanır. Normal map, PBR haritası ve fotoğraf dokusu yok.
+3. **Doku yerine renk.** Dünya tek bir ortak renk paletiyle boyanır. Normal map, PBR haritası ve fotoğraf dokusu yok. Tek istisna arazidir: palet renginin üstüne sade zemin dokusu çarpılır (bölüm 7, 9).
 4. **Tekrar et, çoğaltma.** Aynı mesh ve aynı materyal ne kadar çok kullanılırsa oyun o kadar hızlı ve küçük olur. Yeni bir model yapmadan önce mevcut kitten üretilip üretilemeyeceğine bakılır.
 5. **Ölçmeden kabul yok.** Her varlık bütçe tablosuna ve kabul listesine göre kontrol edilir (bölüm 12).
 
@@ -98,12 +98,13 @@ Sayılar Unity'ye giren tam ayrıntılı modelin üçgenleridir. Alt sınır hed
 | Çevre paleti | `Palet_Dunya` (`UnityProject/Assets/_Game/Textures/Palet_Dunya.png`): 256 × 256 px, 16 × 16 px'lik düz renkli hücreler; her satır bir renk ailesi, tonlar satırdaki komşu hücrelerde. Hücre yerleri sabittir (aşağıdaki düzen). Boş hücreler magentadır; modelde magenta görünürse UV boş hücreye düşmüştür. |
 | Karakter paleti | `Palet_Karakter`: 256 × 256 px; leylek, kuş NPC'ler, insanlar, hayvanlar ve bebek aynı paleti paylaşır. Düzen aşağıda. |
 | Kaynak | İki paletin tek kaynağı `Kaynak/Blender/PaletUret.py` (Blender'da `uret()`); her hücrenin rengi ve adı oradadır. `uret()` dolu bir hücrenin değiştiğini görürse dokuyu yazmaz. Etiketli görünüm (her hücrenin adı ve renk kodu): [Palet_Dunya](Paletler/PaletDunya_Etiketli.png) · [Palet_Karakter](Paletler/PaletKarakter_Etiketli.png). Palet değişince `etiket_sayfasi(yol, hangi)` ile yeniden üretilir (Edge headless ile PNG). |
-| Materyal | Çevre için tek opak materyal `Dunya`, karakterler için tek materyal `Karakter`. Parlayan pencere ve fener ışığı için aynı düzende bir parlama haritası kullanan `Dunya_Parlak` varyantı. |
+| Materyal | Çevre için tek opak materyal `Dunya`; arazi ve yollar için onun zemin dokulu hâli `Arazi` (aynı palet, aynı ışık), karakterler için tek materyal `Karakter`. Parlayan pencere ve fener ışığı için aynı düzende bir parlama haritası kullanan `Dunya_Parlak` varyantı. |
 | UV | Her yüzün UV'si ait olduğu renk hücresinin merkezinde. Ton değişimi için yüz komşu hücreye taşınır. |
 | Doku ayarı | Mipmap kapalı, Point (Closest) filtre, Clamp, sıkıştırma yok (256 px tek doku ~256 KB). |
 | Renk çeşitliliği | Aynı evin farklı renkli sürümü, UV'si başka hücreye kaydırılmış ayrı bir mesh'tir. Nesne başına materyal özelliği değiştirilmez; bu toplu çizimi bozar. |
-| Ayrı shader alan yüzeyler | Deniz, dalgalar, termik VFX, bulut, gökyüzü ve arayüz. Bunların her biri kendi tek materyalini kullanır. |
-| Yasak | Normal map, PBR doku seti, 512 px üstü dünya dokusu, nesne başına ayrı materyal, Meshy'nin ürettiği dokular. |
+| Ayrı shader alan yüzeyler | Deniz, dalgalar, termik VFX, bulut, gökyüzü, 3D çim ve arayüz. Bunların her biri kendi tek materyalini kullanır. |
+| Zemin dokusu | `ZeminDoku` (`Textures/ZeminDoku.png`, kaynağı `Kaynak/Dunya/ZeminDoku.py`): 6 katmanlı doku dizisi (çim, toprak, kum, kaya, asfalt, taş döşeme), katman başı 512 px, renksiz çarpan (0,5 = palet rengi aynen). Katmanı palet satırı ve yüzün eğimi seçer; mipmap açık, tekrar eder. Yalnızca `Arazi` materyali kullanır. |
+| Yasak | Normal map, PBR doku seti, 512 px üstü dünya dokusu (zemin dokusu katmanları dahil), nesne başına ayrı materyal, Meshy'nin ürettiği dokular. |
 
 ### Palet_Dunya düzeni
 
@@ -172,7 +173,7 @@ Hücre ve UV kuralı çevre paletiyle aynı. 0–5. satırlar Storky ile kuruldu
 | Arazi | Unity Terrain değil, Blender'da üretilen düz gölgeli mesh. Ada 250 × 250 m parçalara bölünür; parça kenarlarındaki vertex'ler komşusuyla birebir hizalıdır. |
 | Konma yüzeyi | Çatı, kaya ve arazi eğimi modelde neyse çarpışmada da odur; çatı eğimi ile konma yüzeyi örtüşür. |
 | Modüler bina kiti | Duvar, çatı, kapı, pencere, baca ve çit parçaları Blender'da kit olarak üretilir. Her ev tipi bu parçalardan kurulup tek mesh olarak birleştirilerek dışa aktarılır (12–15 ev tipi × 2–3 renk sürümü). |
-| Bitki örtüsü | Ağaçlar türe göre küçük 4–6, orta 7–10, büyük 11–14 m (bölüm 3). Her ağaç türünden 3–5 silüet. Çimen öbekleri yalnızca yakından görülen yerlerde ve az; geniş çimen alanı arazi rengiyle verilir. |
+| Bitki örtüsü | Ağaçlar türe göre küçük 4–6, orta 7–10, büyük 11–14 m (bölüm 3). Her ağaç türünden 3–5 silüet. Çimen: arazinin çim ve çiçekli çayır hücreli, eğimi ~38°’den az üçgenlerinde, kameranın yakınında 3D çim öbekleri (`CimCizici`); uzakta seyrelip biter, geniş alanın rengi araziden gelir. Ev, yol ve ağaç gövdesinin altına çim konmaz. Mesafe ve sıklık grafik kademesine göre azalır. |
 | Deniz | Kameraya göre hareket eden düz gölgeli ızgara mesh ve deniz shader'ı; derinliğe göre renk ve kıyıda köpük şeridi. Engel dalgaları ayrı mesh ve ayrı çarpışmadır. |
 | Gökyüzü ve bulut | Gök rengi geçişi shader'la; bulutlar fasetli 3D model (4 boy × 2 şekil, her şekil bir prefab; üçgenler bölüm 4'te), gölge düşürmez. |
 | Yön bulma | Simge yapılar havadan, uçuş rotasından ayırt edilebilir silüete sahiptir. |
@@ -268,7 +269,7 @@ Menüde grafik için yalnızca üç kademe var: **Yüksek**, **Orta**, **Düşü
 | Çizim çözünürlüğü | %100 | %100 | %67, FSR 1 Kalite ile büyütülür |
 | Kenar yumuşatma | MSAA 4x | MSAA 2x | FXAA |
 | Gölge mesafesi | 300 m | 220 m | 150 m |
-| Gölge kalitesi | 2048, 4 kademe, yumuşak kenar (en iyi) | 1024, 2 kademe, yumuşak kenar (hafif) | 1024, 1 kademe, sert kenar |
+| Gölge kalitesi | 4096, 4 kademe, yumuşak kenar (en iyi; Oturum 28) | 1024, 2 kademe, yumuşak kenar (hafif) | 1024, 1 kademe, sert kenar |
 | SSAO | Tam kalite | Yarım çözünürlük | Kapalı |
 | Bloom | Açık | Açık | Kapalı |
 | Renk ayarı ve ton eşleme | Açık | Açık | Açık |

@@ -110,6 +110,16 @@ def bulanik(a, r):
 
 # ---------- Bölge alanları (ana adalar) ----------
 
+# Tepecikler (Oturum 28, Safa C görünüşünü seçti): bölge türüne göre yuvarlak tepelerin en büyük yüksekliği (m)
+TEPE_GENLIK = {"doga": 9.0, "zeytinlik": 6.0, "yerlesim": 2.5, "simge": 1.0, "sazlik": 0.0, "liman": 0.0, "meydan": 0.0}
+TEPE_HUCRE = 160.0     # tepelerin aralığı (m)
+KESIF_TEPE = 3.5       # keşif adalarında hafif dalga (kanyon ve lagün hariç)
+ACIK_TEPE = 8.0        # evden ve yoldan uzak açık alanda (park, çayır, koru) tepe yüksekliği (m)
+ACIK_MESAFE = (18.0, 75.0)   # ev ya da yol kenarından bu aralıkta tepe sıfırdan ACIK_TEPE’ye büyür (m)
+YOL_ORNEK = 2.5        # yol düzlemesi için orta çizgi örnek aralığı (m)
+YOL_DUZ_PAY, YOL_DUZ_SEV = 1.5, 12.0   # yol kenarından sonra düz kalan pay ve araziye kavuşan şev (m)
+EGIM_TOPRAK, EGIM_KAYA = 35.0, 46.0     # bu eğimden dik çim yüzü toprak / kaya olur (derece)
+
 GURULTU_GENLIK = {"doga": 3.0, "sazlik": 0.35, "zeytinlik": 2.0, "yerlesim": 1.1, "liman": 0.3, "meydan": 0.15, "simge": 0.3}
 
 class BolgeAlani:
@@ -121,13 +131,16 @@ class BolgeAlani:
         tipler = [b["tip"] for b in h["bolgeler"]]
         self.tipler = tipler
         genlik = np.ones(iz.shape)
+        tepe = np.zeros(iz.shape)
         liman = np.zeros(iz.shape)
         sazlik = np.zeros(iz.shape)
         for bi, t in enumerate(tipler):
             genlik[iz == bi] = GURULTU_GENLIK.get(t, 1.0)
+            tepe[iz == bi] = TEPE_GENLIK.get(t, 2.0)
             if t == "liman": liman[iz == bi] = 1.0
             if t == "sazlik": sazlik[iz == bi] = 1.0
         self.genlik = bulanik(genlik, 5)
+        self.tepe = bulanik(tepe, 8)
         self.liman = bulanik(liman, 4)
         self.sazlik = bulanik(sazlik, 4)
 
@@ -317,9 +330,37 @@ def yukseklik(px, pz, poly, merkez, pr, tohum):
     if pr["tur"] == "kaya":
         gurultu = fbm(px, pz, 7.0, tohum) * 1.5 * yumusak(0.0, 4.0, s)
     kara = kara + gurultu
+    # tepecikler: kıyıdan içeri doğru başlayan yuvarlak tepeler
+    tg = None
+    if pr["bolge"] is not None:
+        tg = b.ornekle(b.tepe, px, pz)
+        if pr.get("acikAgac") is not None:
+            agac, yari = pr["acikAgac"]
+            d = np.empty(px.shape)
+            for i in range(len(px)):
+                _, j, uz = agac.find((float(px[i]), float(pz[i]), 0.0))
+                d[i] = uz - yari[j]
+            tg = np.maximum(tg, ACIK_TEPE * yumusak(ACIK_MESAFE[0], ACIK_MESAFE[1], d))
+    elif pr["tur"] == "kesif" and not pr.get("kanyon") and not pr.get("lagun"):
+        tg = np.full(px.shape, KESIF_TEPE)
+    if tg is not None:
+        t = yumusak(0.2, 0.85, 0.5 + 0.5 * fbm(px, pz, TEPE_HUCRE, tohum + 900, 2))
+        kara = kara + t * tg * yumusak(15.0, 80.0, s)
     if pr["bolge"] is not None:  # içeride deniz seviyesinin altına inen çukur kalmasın
         taban = (1.2 - 0.8 * np.clip(sazlik, 0.0, 1.0)) * yumusak(6.0, 34.0, s)
         kara = np.where(s > 6.0, np.maximum(kara, taban), kara)
+    if pr.get("hamKara"):
+        return kara, s, kumsal, ucurum
+
+    # yollar: enine yatay; yükseklik yolun orta çizgisinden (boyunca yumuşatılmış) gelir
+    if pr.get("yolAgac") is not None:
+        agac, yh, yari = pr["yolAgac"]
+        d, hh = np.empty(px.shape), np.empty(px.shape)
+        for i in range(len(px)):
+            _, j, uz = agac.find((float(px[i]), float(pz[i]), 0.0))
+            d[i], hh[i] = uz - yari[j], yh[j]
+        w = (1.0 - yumusak(YOL_DUZ_PAY, YOL_DUZ_SEV, d)) * (s > 0)
+        kara = kara + (hh - kara) * w
 
     # yapı düzlükleri: eğimli yerde evin altı yatay, çevresi yumuşak şevle araziye kavuşur
     if pr.get("duzlukler"):
@@ -624,6 +665,59 @@ def bol(V, T, K, F, ad, maske=None):
             yK += [k, k, k]
     return V, np.concatenate(yT), np.concatenate(yK), F
 
+def acikAgaci(ada):
+    """Ev, yapı ve yol noktaları (KD ağacı) ve her noktanın yarı boyu: açık alanın ne kadar açık olduğunu ölçer."""
+    from mathutils.kdtree import KDTree
+    Y = YER_ADA[ada["ad"]]
+    pts, yari = [], []
+    for e in Y["evler"] + Y["yapilar"]:
+        pts.append((e["x"], e["z"]))
+        yari.append(math.hypot(e.get("w", 10.0), e.get("d", 10.0)) / 2)
+    for y in Y["yollar"]:
+        for q in nehirOrnekle(y["noktalar"], 5.0):
+            pts.append((q[0], q[1]))
+            yari.append(y["genislik"] / 2)
+    agac = KDTree(len(pts))
+    for i, (x, z) in enumerate(pts):
+        agac.insert((x, z, 0.0), i)
+    agac.balance()
+    return agac, np.array(yari)
+
+def yolAgaci(ada, poly, pr, tohum):
+    """Yol orta çizgisi örnekleri (KD ağacı), her örneğin yol yüksekliği ve yarı genişliği."""
+    from mathutils.kdtree import KDTree
+    pts, yari, gruplar = [], [], []
+    for y in YER_ADA[ada["ad"]]["yollar"]:
+        p = nehirOrnekle(y["noktalar"], YOL_ORNEK)
+        gruplar.append((len(pts), len(p)))
+        pts += p.tolist()
+        yari += [y["genislik"] / 2 + y.get("kaldirim", 0.0)] * len(p)
+    if not pts:
+        return None
+    P = np.array(pts)
+    ham = dict(pr, hamKara=True, yolAgac=None, duzlukler=None)
+    yh = yukseklik(P[:, 0], P[:, 1], poly, ada["merkez"], ham, tohum)[0]
+    # yol boyunca ~30 m pencereyle yumuşatılır: tümsek ve çukur yolun içinde kalmaz
+    for a, n in gruplar:
+        if n > 3:
+            k = min(6, (n - 1) // 2)
+            dolgu = np.concatenate([np.repeat(yh[a:a + 1], k), yh[a:a + n], np.repeat(yh[a + n - 1:a + n], k)])
+            yh[a:a + n] = np.convolve(dolgu, np.ones(2 * k + 1) / (2 * k + 1), mode="valid")
+    agac = KDTree(len(P))
+    for i, (x, z) in enumerate(P):
+        agac.insert((x, z, 0.0), i)
+    agac.balance()
+    return agac, np.maximum(yh, 0.4), np.array(yari)
+
+def egimBoya(V, T, sat, sut, haric=None):
+    """Dik çim yüzleri: önce toprak, daha dikse kaya. haric: dokunulmayacak üçgenler (nehir yamacı)."""
+    v0, v1, v2 = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]
+    n = np.cross(v1 - v0, v2 - v0)
+    aci = np.degrees(np.arccos(np.clip(np.abs(n[:, 2]) / (np.linalg.norm(n, axis=1) + 1e-9), 0, 1)))
+    cim = (sat == 0) if haric is None else (sat == 0) & ~haric
+    sat[cim & (aci > EGIM_TOPRAK)], sut[cim & (aci > EGIM_TOPRAK)] = 4, 3
+    sat[cim & (aci > EGIM_KAYA)], sut[cim & (aci > EGIM_KAYA)] = 6, 4
+
 DUZLUK_TUR = ("simge", "yapi", "kule", "ozelEv", "harabe", "park", "havuz", "kulube", "heykel", "kemer")
 DUZLUK_ESIK = 0.45     # taban köşeleri arasındaki fark bundan azsa arazi olduğu gibi kalır (m)
 
@@ -887,6 +981,7 @@ def anaBoya(alan, V, T, K):
     if "gol" in F:
         koy(ic("golKiyi"), 5, 3)
         koy(ic("gol"), 5, 2)
+    egimBoya(V, T, sat, sut, F["nehirKiyi"][T].mean(1) < 10.0 if "nehirKiyi" in F else None)
     return V, T, K, sat, sut
 
 # ---------- Keşif adaları, adacıklar ve kayalıklar ----------
@@ -900,6 +995,7 @@ def kucukHazirla(ada, poly, tohum):
     pr = kucukProfil(ada)
     pr["adaAd"] = ada["ad"]
     if ada["ad"] in YER_ADA:
+        pr["yolAgac"] = yolAgaci(ada, poly, pr, tohum)
         pr["duzlukler"] = duzlukleriBul(ada, poly, pr, tohum)
         for y in YER_ADA[ada["ad"]]["yollar"]:
             if y["ad"] == "Jetty Path":
@@ -1040,6 +1136,7 @@ def kucukBoya(alan, V, T):
                 koy(ic(tad) & ~cift, b)
     if not kaya:
         bant(ic("ucurum") & (hc > -1.0))
+        egimBoya(V, T, sat, sut)
     return V, T, sat, sut
 
 def kucukYaz(ad, kol, kolC, ada, pr, poly, adim, pay, tohum, konum):
@@ -1075,6 +1172,8 @@ def anaUret(ada, poly, tohum, kok):
     pr["goller"] = golleriBul(ada, pr, tohum)
     GOL_KAYIT[ada["ad"]] = pr["goller"]
     pr["rihtimlar"] = [np.array(al["noktalar"], dtype=np.float64) for al in YER_ADA[ada["ad"]]["alanlar"] if al["tur"] == "rihtim"]
+    pr["acikAgac"] = acikAgaci(ada)
+    pr["yolAgac"] = yolAgaci(ada, poly, pr, tohum)
     pr["duzlukler"] = duzlukleriBul(ada, poly, pr, tohum)
     kol, kolC = koleksiyon("Arazi_" + adSade, kok), koleksiyon("Arazi_" + adSade + "_Carpisma", kok)
     for o in list(kol.objects) + list(kolC.objects):
