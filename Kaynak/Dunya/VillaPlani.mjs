@@ -223,34 +223,114 @@ const parkPatikalari = parkTaslak.map((t) => yollarHepsi.find((y) => y.ad === t.
 const parkIci = (q, pay = 0) => q[0] > PARK.x0 + pay && q[0] < PARK.x1 - pay && q[1] > PARK.z0 + pay && q[1] < PARK.z1 - pay;
 const patikaUzak = (q, m) => parkPatikalari.every((p) => enYakin(q, p.noktalar).uz > m);
 (() => {
+    // KARARLAR "Parklar" (Safa, Oturum 28): sınırı belli, girişi kapılı ve tabelalı, içi dolu; ortada konulacak açık çim.
     const P = "Park";
-    // Sınır: alçak çalı çit, girişlerde açık
+    const yawOf = (d) => (Math.atan2(-d[1], d[0]) * 180) / Math.PI;   // modelin x ekseni d yönünde (çit)
+    const bakis = (d) => (Math.atan2(d[0], d[1]) * 180) / Math.PI;    // modelin önü (+z) d yönüne bakar
+    const girisler = [[2214, -262], [2268, -200]];
+    const girisUzak = (q, m) => girisler.every((g) => uzun(fark(q, g)) > m);
+
+    // Sınır: kesintisiz beyaz çit; girişte 5 m açıklık (kapı kemeri), içinde 1,5 m arayla çiçekli çalı
     const kose = [[PARK.x0, PARK.z0], [PARK.x1, PARK.z0], [PARK.x1, PARK.z1], [PARK.x0, PARK.z1]];
     for (let k = 0; k < 4; k++) {
         const a = kose[k], b = kose[(k + 1) % 4], L = uzun(fark(b, a)), d = birim(fark(b, a));
-        for (let t = 1.5; t < L - 1; t += 3) {
-            const q = ekle(a, d, t);
-            if (patikaUzak(q, 3)) koy("Cali02", q, t * 37, P, "Park sınırı: alçak çalı çit (girişler açık)");
+        const ic = [-d[1], d[0]];   // saat yönü tersine dolaşınca sol taraf parkın içi
+        const n = Math.round(L / 4), boy = L / n;
+        for (let i = 0; i < n; i++) {
+            const q = ekle(a, d, boy * (i + 0.5));
+            if (!girisUzak(q, 2.6)) continue;
+            koy("CitBeyaz01", q, yawOf(d), P, "Park sınırı: kesintisiz beyaz çit, yalnızca girişlerde açık", "egik", { en: +(boy / 4).toFixed(3) });
+        }
+        for (let t = 3; t < L - 3; t += 7) {
+            const q = ekle(ekle(a, d, t), ic, 1.6);
+            if (girisUzak(q, 6) && patikaUzak(q, 2.5)) koy(t % 14 < 7 ? "BahceCali01" : "Cali02", q, t * 37, P, "Çit dibinde çalı: sınırı yeşille doldurur");
         }
     }
-    // Girişte tabela (parkın adı)
-    koy("Tabela01", [2209.5, -264], 180, P, "Park tabelası: güney girişi (Seabreeze Park)", "zemin", { ad: PARK.ad });
-    koy("Tabela01", [2271, -196], 90, P, "Park tabelası: doğu girişi", "zemin", { ad: PARK.ad });
-    // Oyun alanı: kuzeydoğu köşede, kum zemin; çocuklar evlerden görülür
+
+    // Girişler: pergola kemeri (kapı), iki yanında selvi, önünde park tabelası ve çiçek
+    const giris = (g, dIc, ad, yanlar = [-1, 1]) => {   // yanlar: dış patikanın geçmediği yanlar
+        const y = bakis(dIc), s1 = [dIc[1], -dIc[0]];
+        koy("Pergola01", g, y, P, ad + ": giriş kemeri; patika altından geçer");
+        for (const yn of yanlar) {
+            koy("Selvi01", ekle(ekle(g, s1, yn * 4.2), dIc, -1.2), 0, P, ad + ": kapının iki yanında selvi");
+            for (let i = 0; i < 3; i++) koy(["CicekObekKirmizi01", "CicekObekSari01", "CicekObekMor01"][i], ekle(ekle(g, s1, yn * (2.4 + i * 0.9)), dIc, 1.8), i * 50, P, ad + ": giriş çiçekliği");
+        }
+        koy("Tabela01", ekle(ekle(g, s1, yanlar[yanlar.length - 1] * 3.2), dIc, -3.2), bakis([-dIc[0], -dIc[1]]), P, ad + ": park tabelası, dışarıya bakar", "zemin", { ad: PARK.ad });
+    };
+    giris([2214, -262], [0, 1], "Güney girişi");
+    giris([2268, -200], [-1, 0], "Doğu girişi", [-1]);   // dış patika kuzeydoğuya gider
+
+    // Ağaç sırası: patikanın dış yanında, 12 m arayla gölge ağaçları (ortadaki çim açık kalır)
+    const loop = parkPatikalari.find((y) => y.ad === "Park Loop").noktalar;
+    const merkez = [2232, -232];
+    const L = cizgiBoyu(loop);
+    for (let t = 8; t < L - 6; t += 12) {
+        const { q, yon } = boyunca(loop, t);
+        let n = [-yon[1], yon[0]];
+        if (nokta(fark(merkez, q), n) > 0) n = [-n[0], -n[1]];   // dış yan
+        const a = ekle(q, n, 5);
+        if (parkIci(a, 4) && a[1] < -205 && girisUzak(a, 8) && uzun(fark(a, [2248, -217])) > 13) koy(t % 24 < 12 ? "Yaprak03" : "Kiraz01", a, t * 13, P, "Ağaç sırası: patikanın dış yanında gölge, iç taraf açık çim");
+    }
+    // Bank ve lamba: patika boyunca, iç yana bakan banklar; lamba 20 m arayla
+    for (let t = 14; t < L - 6; t += 20) {
+        const { q, yon } = boyunca(loop, t);
+        let n = [-yon[1], yon[0]];
+        if (nokta(fark(merkez, q), n) > 0) n = [-n[0], -n[1]];
+        const b = ekle(q, n, 2.4);
+        if (girisUzak(b, 8) && uzun(fark(b, [2248, -217])) > 11) {
+            koy("Bank01", b, bakis([-n[0], -n[1]]), P, "Bank: patika kenarında, açık çime bakar");
+            koy("CopKutusu01", ekle(b, yon, 1.6), 0, P, "Çöp kutusu: bankın yanında");
+        }
+        const l = ekle(boyunca(loop, t + 10).q, n, -2.2);
+        if (girisUzak(l, 4)) koy("SokakLambasi01", l, 0, P, "Park lambası: patika boyunca, 20 m arayla");
+    }
+    for (const [x, z] of [[2216, -284], [2290, -173]]) koy("SokakLambasi01", [x, z], 0, P, "Giriş patikası lambası");
+
+    // Oyun alanı (kum, r 9 m): salıncak, kaydırak, kum kalesi; çevresinde ailelerin oturduğu banklar
     koy("Salincak01", [2243, -214], 180, P, "Oyun alanı: salıncak (South Road doğusundan taşındı)");
     koy("Kaydirak01", [2254, -220], 270, P, "Oyun alanı: kaydırak (South Road doğusundan taşındı)");
-    // Banklar oyun alanına bakar; yanlarında çöp kutusu
-    for (const [x, z, yaw] of [[2236, -229, 20], [2250, -232, 340], [2263, -236, 300]]) koy("Bank01", [x, z], yaw, P, "Bank: oyun alanına bakar (aileler oturur)");
-    koy("CopKutusu01", [2245, -231.5], 0, P, "Çöp kutusu: bankların yanında");
-    // Gölge ağaçlarının altında dinlenme: iki bank çimene bakar
-    for (const [x, z, yaw] of [[2190, -230, 90], [2190, -246, 90]]) koy("Bank01", [x, z], yaw, P, "Bank: büyük ağacın gölgesinde, çimene bakar");
-    koy("CopKutusu01", [2189, -238], 0, P, "Çöp kutusu: bankların yanında");
-    // Büyük gölge ağaçları: batı ve güney kenarda (koru tarafı), ortada açık çim kalır (leylek konabilir)
-    for (const [x, z] of [[2183, -255], [2183, -218], [2195, -202], [2230, -255], [2248, -255]]) koy("Yaprak03", [x, z], x * 7, P, "Gölge ağacı: park kenarında, ortadaki çim açık kalır");
-    // Patika boyunca lamba
-    for (const [x, z] of [[2205, -247], [2210, -207], [2258, -205], [2216, -284]]) koy("SokakLambasi01", [x, z], 0, P, "Park lambası: patika boyunca");
-    // Çiçek tarhı ortada değil, girişte
-    for (const [x, z] of [[2205, -260], [2223, -260]]) koy("Lavanta01", [x, z], 0, P, "Giriş çiçekliği: güney girişinin iki yanında");
+    koy("KumKalesi01", [2246, -222], 30, P, "Oyun alanı: kumda kum kalesi");
+    for (const a of [200, 250, 300]) {
+        const r = (a * Math.PI) / 180, q = [2248 + Math.cos(r) * 11, -217 + Math.sin(r) * 11];
+        koy("Bank01", q, bakis(fark([2248, -217], q)), P, "Bank: oyun alanına bakar (aileler çocukları izler)");
+    }
+    koy("CopKutusu01", [2252, -229.5], 0, P, "Çöp kutusu: oyun alanı banklarının yanında");
+    for (const [x, z] of [[2238, -207], [2259, -208]]) koy("BahceCali01", [x, z], x, P, "Oyun alanını çitten ayıran çalı");
+
+    // Çeşme: güney girişinden sonra patikanın yanında; çevresinde çiçek halkası ve iki bank
+    const c = [2226, -250];
+    koy("MeydanCesmesi01", c, 0, P, "Park çeşmesi: güney girişinden içeri girince ilk görülen");
+    for (let i = 0; i < 10; i++) {
+        const r = (i * 36 * Math.PI) / 180;
+        koy(["CicekObekKirmizi01", "CicekObekSari01", "CicekObekMor01", "CicekObekBeyaz01"][i % 4], ekle(c, [Math.cos(r), Math.sin(r)], 4.2), i * 40, P, "Çiçek tarhı: çeşmenin çevresinde halka");
+    }
+    for (const a of [20, 160]) {
+        const r = (a * Math.PI) / 180, q = ekle(c, [Math.cos(r), Math.sin(r)], 6.6);
+        koy("Bank01", q, bakis(fark(c, q)), P, "Bank: çeşmeye bakar");
+    }
+
+    // Piknik alanı: batıda koru tarafında, gölgede şemsiyeli masalar ve çardak
+    for (const [x, z] of [[2186, -252], [2186, -240], [2194, -246]]) koy("KafeMasasi01", [x, z], x * 3, P, "Piknik masası: koru tarafında, gölgede");
+    koy("PiknikSepeti01", [2188.2, -250.4], 30, P, "Piknik sepeti: masanın yanında");
+    koy("Cardak01", [2186, -222], 45, P, "Çardak: piknik alanının kuzeyinde, altında masa");
+    koy("Masa01", [2186, -222], 0, P, "Çardağın altında masa");
+    for (const yn of [-1, 1]) koy("Sandalye01", [2186 + yn * 0.9, -222], yn > 0 ? 270 : 90, P, "Çardağın altında sandalye");
+    for (const [x, z] of [[2181, -258], [2181, -200], [2263, -258]]) koy("Begonvil01", [x, z], x, P, "Köşe çiçeği: çitin köşesinde begonvil");
+
+    // Çiçek tarhları: kuzey patikasının iki yanında
+    for (let t = 0; t < 3; t++) for (let i = 0; i < 4; i++) {
+        const q = [2214 + t * 7 + (i % 2) * 1.1, -201 + Math.floor(i / 2) * 1.1];
+        koy(["CicekObekBeyaz01", "CicekObekMor01", "CicekObekSari01", "CicekObekKirmizi01"][(t + i) % 4], q, i * 30, P, "Çiçek tarhı: kuzey patikası ile çit arasında");
+    }
+    // Sınır ağaçları: çitin 5 m içinde, 15 m arayla (koru tarafı batı ve güney; piknik, oyun alanı ve girişler boş kalır)
+    const dolu = parcalar.filter((q) => q.grup === P && !/^(CitBeyaz01|BahceCali01|Cali02)$/.test(q.model));
+    for (const [a, b] of [[[PARK.x0 + 5, PARK.z1 - 6], [PARK.x0 + 5, PARK.z0 + 6]], [[PARK.x0 + 6, PARK.z0 + 5], [PARK.x1 - 6, PARK.z0 + 5]], [[PARK.x1 - 5, PARK.z0 + 6], [PARK.x1 - 5, PARK.z1 - 14]]]) {
+        const Ls = uzun(fark(b, a)), d = birim(fark(b, a));
+        for (let t = 0, i = 0; t <= Ls; t += 15, i++) {
+            const q = ekle(a, d, t);
+            if (girisUzak(q, 9) && patikaUzak(q, 5) && dolu.every((o) => Math.hypot(o.x - q[0], o.z - q[1]) > 5)) koy(i % 2 ? "Kiraz01" : "Yaprak03", q, t * 11, P, "Sınır ağacı: çitin içinde sıra, parkı çevreler ve gölge verir");
+        }
+    }
 })();
 
 // ---------- Köşe dükkânı: South Road'a bakan cephe ----------

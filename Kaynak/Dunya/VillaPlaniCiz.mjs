@@ -10,11 +10,13 @@ const { ada, evParsel, parcalar, PARK, parkPatikalari, kaldirilanAgaclar, katalo
 
 // ---------- Renkler ----------
 
-const AGAC_RENK = { Kiraz01: "#f2a7c3", Yaprak02: "#5f9e4a", Yaprak03: "#3f7f3a", Begonvil01: "#d0479a", Limon01: "#e8d84a", Portakal01: "#f0a040", Nar01: "#c8463c", Incir01: "#7a8f3a" };
+const AGAC_RENK = { Selvi01: "#2e5e34", Kiraz01: "#f2a7c3", Yaprak02: "#5f9e4a", Yaprak03: "#3f7f3a", Begonvil01: "#d0479a", Limon01: "#e8d84a", Portakal01: "#f0a040", Nar01: "#c8463c", Incir01: "#7a8f3a" };
 const RENK = {
     CitAhsap01: "#8a5a2b", BahceKapisi01: "#e07b1f", PostaKutusu01: "#2b6fd6", PostaKutusu02: "#2b6fd6", BahceCali01: "#2f6b2f", Cali02: "#3d7d36",
     CicekObekBeyaz01: "#ffffff", Lavanta01: "#9b7fd6", Havuz01: "#45b7e6", BahceKulubesi01: "#a8743f", SokakLambasi01: "#ffd21f", Bank01: "#7a4b25",
     CopKutusu01: "#555", Tabela01: "#d23c3c", Salincak01: "#ff8a00", Kaydirak01: "#ff5a00",
+    CitBeyaz01: "#ffffff", Pergola01: "#b98a5a", MeydanCesmesi01: "#7fc8e8", Cardak01: "#c9a27a", KafeMasasi01: "#e8e0c8", Masa01: "#a8743f",
+    Sandalye01: "#7a4b25", PiknikSepeti01: "#c8a060", KumKalesi01: "#e0c070", CicekObekKirmizi01: "#e04040", CicekObekSari01: "#f2d02a", CicekObekMor01: "#a050d0",
 };
 const ENAZ = { SokakLambasi01: 1.1, PostaKutusu01: 0.9, PostaKutusu02: 0.9, CopKutusu01: 0.8, Tabela01: 0.9, CicekObekBeyaz01: 0.7 };
 
@@ -31,7 +33,7 @@ function cizici(sinir, olcek) {
     const kara = kiyi.karalar.find((k) => k.ad === ada.ad);
     // park alanı ve patikalar
     s.push(`<rect x="${px([PARK.x0, PARK.z1])[0]}" y="${px([PARK.x0, PARK.z1])[1]}" width="${(PARK.x1 - PARK.x0) * olcek}" height="${(PARK.z1 - PARK.z0) * olcek}" fill="#b5e69a" stroke="#4d8a3a" stroke-width="1"/>`);
-    s.push(`<ellipse cx="${px([2250, -220])[0]}" cy="${px([2250, -220])[1]}" rx="${16 * olcek}" ry="${11 * olcek}" fill="#ecd9a6"/>`);
+    s.push(`<circle cx="${px([2248, -217])[0]}" cy="${px([2248, -217])[1]}" r="${9 * olcek}" fill="#ecd9a6"/>`);
     for (const y of ada.yollar) {
         const sokak = evParsel.some(({ ev }) => ev.yol === y.ad);
         if (sokak) s.push(`<polyline points="${str(y.noktalar)}" fill="none" stroke="#e6e1d6" stroke-width="${(y.genislik + 6.7) * olcek}" stroke-linejoin="round"/>`);
@@ -90,6 +92,9 @@ yakin.s.push("</svg>");
 fs.mkdirSync(CIKIS, { recursive: true });
 fs.writeFileSync(path.join(CIKIS, "SouthVillas_Plan.svg"), genel.s.join("\n"));
 fs.writeFileSync(path.join(CIKIS, "SouthVillas_Yakin.svg"), yakin.s.join("\n"));
+const park = cizici({ x0: 2168, x1: 2300, z0: -292, z1: -186 }, 9);
+park.s.push("</svg>");
+fs.writeFileSync(path.join(CIKIS, "SouthVillas_Park.svg"), park.s.join("\n"));
 
 // ---------- Sayım ----------
 
