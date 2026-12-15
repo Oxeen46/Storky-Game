@@ -8,6 +8,30 @@
 
 ## Sıradaki
 
+### Oturum 30 · başta yapılacaklar, sorulacaklar, konuşulacaklar
+
+**Yapılacaklar**
+1. Build'den sonra Unity'nin değiştirdiği 7 ayar dosyası (aşağıda "Alınacak kararlar"): Safa'nın kararına göre Unity içinden geri al ya da commit et. Grafiklerin build öncesiyle aynı göründüğünü kontrol et.
+2. Push edilmemiş commit'leri hatırlat (Oturum 29 sonunda 13).
+3. Test edenlerin geri bildirimini Safa'dan al, maddeler hâlinde DURUM'a yaz, önceliklendir.
+4. Yerleşim düzeltmeleri (Safa'nın ilk izlenimi): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı; ev altlarının düzlenmesi.
+5. Çarpışma ve görünüş: bazı bacalara hâlâ konulamıyor; kale kapısı benzeri modelde kamera açısıyla "git gel" (LOD).
+6. Arazi: üçgenlerin belli olduğu ve taşma olan yerler.
+7. Deniz bölgesi (M9, avcı tekneleri) dizilmedi; dizilip tekneye konma denenecek.
+8. Su derinliği: sığda açık, derinde koyu, kıyıda geçiş (deniz, nehir, göl).
+
+**Safa'ya sorulacaklar**
+- Grafik menüsüne "Show FPS" eklensin mi?
+- Yeni stamina göstergesi, zıplama, koşma 10 m/s ve konma sınırı 16 elde nasıl hissettirdi?
+- Açılış ekranı 10 sn ve How to Play metni yeterli mi; eklenecek/çıkacak bir şey var mı?
+- Sıra: önce yerleşim düzeltmeleri mi, model oturumu mu, su derinliği mi?
+
+**Konuşulacaklar**
+- Model oturumu: yeni ağaçlar ve ek modellerin listesi (hangi bölge neye ihtiyaç duyuyor), yapım yolu ve harcama.
+- Su derinliği nasıl yapılacak (shader, derinlik dokusu, kıyı geçişi) ve performansa etkisi.
+- Test sonuçlarından çıkan oyun hissi değişiklikleri.
+- "Alınacak kararlar"daki eski açık konular: eski evler, ev numarasının yeri, tabelalar, dolaşan canlılar, karakter standardı.
+
 **Test build'i (Oturum 29):** Safa build aldı, birkaç kişiye denetecek. Geri bildirimler gelince toplanıp sıraya konur. Sonra: yerleşim düzeltmeleri (aşağıdaki ilk izlenim notları), model oturumu (yeni ağaçlar, ek modeller), su derinliği.
 
 **Oturum 29 · İki ana ada dizildi (Safa test edecek).** South Villas kuralları bütün mahallelere, 10 parka ve doğaya uygulandı: `Kaynak/Dunya/BolgePlani.mjs` (kurallar), `BolgePlaniUygula.mjs` (Yerlestirme.json'a ve park patikalarını Yerlesim_Uretilen.json'a işler), `BolgePlaniCiz.mjs` (plan sayfası `Others/Storky-Others/BolgePlani/Oturum29/BolgePlani.html`). Sıra: `PlanCiz.mjs` → `VillaPlaniUygula.mjs` → `BolgePlaniUygula.mjs` → Blender `AraziUret`: `uret()` + `yolSeritleri()` + `disaAktar()` (yol şeritleri `uret(sadece=...)` ile üretilmez) → Unity: arazi içe aktar, `Prefablari kur`, Bolge dizici. 38 bölge sahnesi, ~41.000 parça; editörde Featherby doğuş noktasında ~105 FPS (boş dünyada ~265).
