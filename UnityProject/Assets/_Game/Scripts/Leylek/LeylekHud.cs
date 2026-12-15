@@ -11,7 +11,8 @@ public class LeylekHud : MonoBehaviour
 
     // Stamina göstergesi (Safa, Oturum 29): Zelda gibi leyleğin yanında yuvarlak; yeşil, 25 altı sarı, 10 altı kırmızı.
     // Ekranın üstüne çizilir (hiçbir şeyin arkasında kalmaz); leyleğin sol üstünde (Zelda gibi), kamera açısına göre yer değiştirir.
-    // Görünüş (Safa, Oturum 29): parlak metal çerçeve, parlayan dolgu ve çevresinde ışıltı; yeşil adada da seçilir.
+    // Görünüş (Safa, Oturum 29, Zelda görseliyle): kalın, içi dolu halka, ortada küçük delik; kenarlar düz ince koyu çizgi,
+    // ışıltı yok; dolgu parlak metal gibi (üstte keskin parlama, altta koyu yansıma). Adrenalin okları altın sarısı, aynı metal.
     [Header("Stamina göstergesi")]
     public Color yesil = new Color(0.55f, 1f, 0.3f);
     public Color sari = new Color(1f, 0.85f, 0.2f);
@@ -20,11 +21,11 @@ public class LeylekHud : MonoBehaviour
     [Tooltip("Göstergenin yarıçapı (1080p ekranda piksel).")]
     public float yaricap = 24f;
     [Tooltip("Göstergenin leyleğin merkezinden uzaklığı (m): sola ve yukarı.")]
-    public Vector2 dunyaUzakligi = new Vector2(0.75f, 1.35f);
+    public Vector2 dunyaUzakligi = new Vector2(0.4f, 1.2f);
     [Tooltip("Stamina yetmeyince kırmızı yanıp sönme süresi (sn).")]
     public float yetersizSuresi = 1f;
-    [Tooltip("Yer etkisi (yere yakın hızlı dolum) oklarının rengi.")]
-    public Color okRengi = new Color(0.45f, 1f, 0.3f);
+    [Tooltip("Yer etkisi (yere yakın hızlı dolum) oklarının rengi: altın sarısı.")]
+    public Color okRengi = new Color(1f, 0.76f, 0.12f);
     Texture2D okDoku;
 
     // Geliştirme bilgisi
@@ -42,7 +43,6 @@ public class LeylekHud : MonoBehaviour
     bool halkaKonumVar;
     float gorunurluk;
     const int halkaBoyu = 160;
-    const float isiltiPayi = 1.4f;   // doku, halkanın 1,4 katı: dışı ışıltı
     GUIStyle yaziStili;
 
     void Awake()
@@ -137,8 +137,8 @@ public class LeylekHud : MonoBehaviour
         Vector3 m = kam.WorldToScreenPoint(merkez);
         if (e.z <= 0f || m.z <= 0f) return;
         float r = yaricap * olcek;
-        // leyleğe çok yaklaşmasın (uzak kamerada en az ~2,3 yarıçap yana)
-        Vector2 hedef = new Vector2(Mathf.Min(e.x, m.x - r * 2.3f), Screen.height - Mathf.Max(e.y, m.y + r * 0.8f));
+        // leyleğe değmesin ama uzak da kalmasın (uzak kamerada en az ~1,8 yarıçap yana)
+        Vector2 hedef = new Vector2(Mathf.Min(e.x, m.x - r * 1.8f), Screen.height - Mathf.Max(e.y, m.y + r * 0.8f));
         hedef.x = Mathf.Clamp(hedef.x, r + 44f * olcek, Screen.width - r - 8f);
         hedef.y = Mathf.Clamp(hedef.y, r + 8f, Screen.height - r - 8f);
         if (Event.current.type == EventType.Repaint)
@@ -152,16 +152,29 @@ public class LeylekHud : MonoBehaviour
         HalkaHazirla(stamina.Oran, renk, yetersiz && Mathf.Repeat(Time.time * 7f, 1f) < 0.5f);
 
         Rect alan = new Rect(halkaKonum.x - r, halkaKonum.y - r, r * 2f, r * 2f);
-        float rd = r * isiltiPayi;
         Color eski = GUI.color;
         GUI.color = new Color(1f, 1f, 1f, gorunurluk);
-        GUI.DrawTexture(new Rect(halkaKonum.x - rd, halkaKonum.y - rd, rd * 2f, rd * 2f), halkaDoku);
+        GUI.DrawTexture(alan, halkaDoku);
         GUI.color = eski;
         if (yerEtkisi) DolumOklari(alan, olcek);
     }
 
-    // Halka dokusu: tepeden saat yönünde dolar. Dıştan içe: ışıltı, parlak metal dış çember, dolgu (boru gibi gölgeli,
-    // sol üstte parlama), parlak metal iç çember. Boş kısım koyu; yetersizken kırmızılaşır.
+    // Parlak metal gölgesi: l = dikey konum (-1 alt, +1 üst). Üstte keskin parlama bandı, ortanın altında koyu yansıma,
+    // altta hafif geri yansıma. Halka ve oklar aynı malzemeyi kullanır.
+    static Color Metal(Color renk, float l)
+    {
+        float ton = 0.72f + 0.28f * l;
+        ton -= 0.32f * Mathf.Exp(-Mathf.Pow((l + 0.05f) / 0.2f, 2f));
+        ton += 0.18f * Mathf.Exp(-Mathf.Pow((l + 0.75f) / 0.2f, 2f));
+        float parlama = Mathf.Exp(-Mathf.Pow((l - 0.42f) / 0.1f, 2f));
+        Color c = renk * Mathf.Max(0.25f, ton);
+        c = Color.Lerp(c, Color.white, parlama * 0.75f + Mathf.Clamp01(l - 0.6f) * 0.5f);
+        c.a = 1f;
+        return c;
+    }
+
+    // Halka dokusu: tepeden saat yönünde dolar. Dışta ve iç delikte düz ince koyu çizgi; dolgu parlak metal; boş kısım koyu.
+    // Yetersizken boş kısım kırmızılaşır.
     void HalkaHazirla(float oran, Color renk, bool yanip)
     {
         oran = Mathf.Clamp01(oran);
@@ -174,119 +187,76 @@ public class LeylekHud : MonoBehaviour
             halkaDoku = new Texture2D(halkaBoyu, halkaBoyu, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
             halkaPiksel = new Color32[halkaBoyu * halkaBoyu];
         }
-        const float disR = 1f, disMetal = 0.86f, icMetal = 0.66f, icR = 0.55f;
-        Color bos = yanip ? new Color(0.55f, 0.08f, 0.06f, 0.85f) : new Color(0.04f, 0.07f, 0.09f, 0.7f);
-        Color metalKoyu = new Color(0.66f, 0.62f, 0.54f), metalAcik = new Color(1f, 1f, 0.96f);
-        Color isilti = Color.Lerp(Color.white, renk, 0.25f);
-        Vector2 isik = new Vector2(-0.6f, 0.8f);
-        float px = 2f * isiltiPayi / halkaBoyu;
+        const float disR = 1f, icR = 0.34f, cizgi = 0.07f;
+        Color bos = yanip ? new Color(0.5f, 0.07f, 0.05f, 0.85f) : new Color(0.05f, 0.07f, 0.08f, 0.72f);
+        Color cizgiRengi = new Color(0.06f, 0.07f, 0.06f, 0.95f);
+        float px = 2f / halkaBoyu;
         for (int y = 0; y < halkaBoyu; y++)
         for (int x = 0; x < halkaBoyu; x++)
         {
-            float u = ((x + 0.5f) / halkaBoyu * 2f - 1f) * isiltiPayi, v = ((y + 0.5f) / halkaBoyu * 2f - 1f) * isiltiPayi;
+            float u = (x + 0.5f) / halkaBoyu * 2f - 1f, v = (y + 0.5f) / halkaBoyu * 2f - 1f;
             float d = Mathf.Sqrt(u * u + v * v);
-            Vector2 yon = d > 0.0001f ? new Vector2(u / d, v / d) : Vector2.up;
-            float yuz = Vector2.Dot(yon, isik);   // ışığa bakan taraf +1
+            float kenar = Mathf.Clamp01((disR - d) / px) * Mathf.Clamp01((d - icR) / px);
+            if (kenar <= 0f) { halkaPiksel[y * halkaBoyu + x] = new Color32(0, 0, 0, 0); continue; }
 
-            // ışıltı: halkanın dışında ve içinde yumuşak açık hale
-            float disI = Mathf.Clamp01(1f - (d - disR) / (isiltiPayi - disR));
-            float icI = Mathf.Clamp01(1f - (icR - d) / 0.22f);
-            float hale = d > disR ? 0.85f * disI * disI : d < icR ? 0.45f * icI * icI : 0f;
-            Color c = new Color(isilti.r, isilti.g, isilti.b, hale);
-
-            float halka = Mathf.Clamp01((disR - d) / px) * Mathf.Clamp01((d - icR) / px);
-            if (halka > 0f)
+            Color c;
+            if (d > disR - cizgi || d < icR + cizgi) c = cizgiRengi;
+            else
             {
-                Color h;
-                bool metal = d > disMetal || d < icMetal;
-                if (metal)
-                {
-                    // parlak metal: ışığa bakan yüz açık, karşısı koyu; ortasında ince parlama çizgisi
-                    float m = d > disMetal ? Mathf.InverseLerp(disMetal, disR, d) : Mathf.InverseLerp(icR, icMetal, d);
-                    float parlama = Mathf.Exp(-Mathf.Pow((m - 0.45f) / 0.25f, 2f));
-                    h = Color.Lerp(metalKoyu, metalAcik, 0.5f + 0.5f * (d > disMetal ? yuz : -yuz));
-                    h = Color.Lerp(h, Color.white, parlama * 0.75f);
-                    // kenarlarda koyu ince çizgi: her zeminde okunur
-                    float cizgi = Mathf.Clamp01(1f - Mathf.Min(disR - d, d - icR) / (px * 1.5f));
-                    h = Color.Lerp(h, new Color(0.2f, 0.17f, 0.12f), cizgi * 0.7f);
-                    h.a = 1f;
-                }
-                else
-                {
-                    float a = Mathf.Repeat(Mathf.Atan2(u, v) / (2f * Mathf.PI), 1f);
-                    float dolu = Mathf.Clamp01((oran - a) * 2f * Mathf.PI * d / px);
-                    // boru gölgesi ve parlama: bandın ışığa yakın kenarı parlar
-                    float t = Mathf.InverseLerp(icMetal, disMetal, d);
-                    float golge = 0.85f + 0.3f * Mathf.Sin(t * Mathf.PI);
-                    float parlama = Mathf.Exp(-Mathf.Pow((t - 0.62f) / 0.16f, 2f)) * Mathf.Clamp01(0.35f + 0.65f * yuz);
-                    Color dolgu = renk * golge;
-                    dolgu = Color.Lerp(dolgu, Color.white, parlama * 0.8f);
-                    dolgu.a = 1f;
-                    h = Color.Lerp(bos, dolgu, dolu);
-                }
-                // halka, ışıltının üstüne biner (kenarı yumuşak)
-                float ust = h.a * halka;
-                float alfa = ust + c.a * (1f - ust);
-                Color birlesik = alfa > 0f ? (h * ust + c * c.a * (1f - ust)) / alfa : h;
-                c = new Color(birlesik.r, birlesik.g, birlesik.b, alfa);
+                float a = Mathf.Repeat(Mathf.Atan2(u, v) / (2f * Mathf.PI), 1f);
+                float dolu = Mathf.Clamp01((oran - a) * 2f * Mathf.PI * d / px);
+                c = Color.Lerp(bos, Metal(renk, v), dolu);
+                // çizgiyle dolgu arası yumuşak geçiş
+                float gecis = Mathf.Clamp01(Mathf.Min(disR - cizgi - d, d - icR - cizgi) / px);
+                c = Color.Lerp(cizgiRengi, c, gecis);
             }
+            c.a *= kenar;
             halkaPiksel[y * halkaBoyu + x] = c;
         }
         halkaDoku.SetPixels32(halkaPiksel);
         halkaDoku.Apply(false);
     }
 
-    // Yer etkisi işareti: göstergenin solunda üst üste iki kalın, parlayan yukarı ok; aşağıdan yukarı sırayla nabız gibi parlar
+    // Yer etkisi işareti: göstergenin solunda üst üste iki kalın, altın sarısı metal yukarı ok; aşağıdan yukarı sırayla nabız gibi parlar
     void DolumOklari(Rect halka, float olcek)
     {
-        if (okDoku == null) okDoku = OkDokusuYap(48, okRengi);
-        float b = 26f * olcek;
-        float x = halka.xMin - b * 0.85f;
-        float yAlt = halka.center.y + b * 0.15f;
+        if (okDoku == null) okDoku = OkDokusuYap(64, okRengi);
+        float b = 24f * olcek;
+        float x = halka.xMin - b * 0.62f;
+        float yAlt = halka.center.y + b * 0.2f;
         Color eski = GUI.color;
         for (int i = 0; i < 2; i++)
         {
             float faz = Time.time * 4f - i * 1.2f;
-            float parlak = 0.65f + 0.35f * Mathf.Clamp01(Mathf.Sin(faz) * 0.5f + 0.5f);
-            GUI.color = new Color(1f, 1f, 1f, parlak * gorunurluk);
-            GUI.DrawTexture(new Rect(x - b * 0.5f, yAlt - b * 0.5f * i - b * 0.5f, b, b), okDoku);
+            float parlak = 0.7f + 0.3f * Mathf.Clamp01(Mathf.Sin(faz) * 0.5f + 0.5f);
+            GUI.color = new Color(parlak, parlak, parlak, gorunurluk);
+            GUI.DrawTexture(new Rect(x - b * 0.5f, yAlt - b * 0.52f * i - b * 0.5f, b, b), okDoku);
         }
         GUI.color = eski;
     }
 
-    // Ok dokusu: kalın ters V; ortası beyaza yakın parlak, kenarı koyu ince çizgi, dışında ışıltı
+    // Ok dokusu: kalın ters V, halkadaki metal malzemeyle; kenarı düz ince koyu çizgi, ışıltı yok
     static Texture2D OkDokusuYap(int n, Color renk)
     {
         var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
         var p = new Color[n * n];
-        const float yari = 0.2f, cizgi = 0.07f, hale = 0.28f, olc = 1.45f;
+        const float yari = 0.21f, cizgi = 0.06f;
+        float px = 2f / n;
         for (int y = 0; y < n; y++)
         for (int x = 0; x < n; x++)
         {
-            float u = ((x + 0.5f) / n * 2f - 1f) * olc, v = ((y + 0.5f) / n * 2f - 1f) * olc;
-            float hat = 0.35f - Mathf.Abs(u) * 0.75f;
-            // kol uçları yuvarlatılmış: uç noktasına uzaklıkla sınırla
+            float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
+            float hat = 0.3f - Mathf.Abs(u) * 0.75f;
             float uzaklik = Mathf.Abs(v - hat) * 0.8f;
-            float uc = Mathf.Max(0f, Mathf.Abs(u) - 0.85f);
+            float uc = Mathf.Max(0f, Mathf.Abs(u) - 0.68f);
             uzaklik = Mathf.Sqrt(uzaklik * uzaklik + uc * uc);
-            Color c;
-            if (uzaklik < yari)
-            {
-                float ic = uzaklik / yari;
-                c = Color.Lerp(Color.Lerp(Color.white, renk, 0.35f), renk * 1.1f, Mathf.Sqrt(ic));
-                c.a = 1f;
-            }
-            else if (uzaklik < yari + cizgi)
-            {
-                float k = Mathf.InverseLerp(yari, yari + cizgi, uzaklik);
-                c = Color.Lerp(new Color(0.05f, 0.25f, 0.05f, 1f), new Color(0.05f, 0.25f, 0.05f, 0.85f), k);
-            }
-            else
-            {
-                float k = Mathf.Clamp01(1f - (uzaklik - yari - cizgi) / hale);
-                c = Color.Lerp(Color.white, renk, 0.3f);
-                c.a = 0.85f * k * k;
-            }
+            float dis = yari + cizgi;
+            float kenar = Mathf.Clamp01((dis - uzaklik) / px);
+            if (kenar <= 0f) { p[y * n + x] = Color.clear; continue; }
+            // metal tonu okun kendi kalınlığı boyunca: üst kenar parlak, alt kenar koyu
+            float l = Mathf.Clamp((v - hat) / (yari / 0.8f), -1f, 1f);
+            Color c = Color.Lerp(Metal(renk, l), new Color(0.12f, 0.08f, 0.02f, 1f), Mathf.Clamp01((uzaklik - yari) / px + 0.5f));
+            c.a = kenar;
             p[y * n + x] = c;
         }
         t.SetPixels(p);

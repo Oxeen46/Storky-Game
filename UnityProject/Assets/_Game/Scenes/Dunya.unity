@@ -9455,9 +9455,9 @@ MonoBehaviour:
   kirmizi: {r: 1, g: 0.25, b: 0.2, a: 1}
   doluGizlemeSuresi: 1.5
   yaricap: 24
-  dunyaUzakligi: {x: 0.75, y: 1.35}
+  dunyaUzakligi: {x: 0.4, y: 1.2}
   yetersizSuresi: 1
-  okRengi: {r: 0.45, g: 1, b: 0.3, a: 1}
+  okRengi: {r: 1, g: 0.76, b: 0.12, a: 1}
   bilgiGoster: 1
 --- !u!114 &2125955764
 MonoBehaviour:
