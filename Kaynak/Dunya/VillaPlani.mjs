@@ -104,6 +104,7 @@ function koy(model, q, yaw, grup, sebep, kural = "zemin", ek = undefined) {
 const yolBul = (ad) => yollarHepsi.find((y) => y.ad === ad);
 const cokluYol = yollarHepsi.filter((y) => y.sinif !== "patika");
 
+
 // Parselin ev ekseninde ölçüsü: s (sağ), f (ön, yola doğru)
 function yerel(ev, q) {
     const d = fark(q, [ev.x, ev.z]);
@@ -212,11 +213,13 @@ for (const y of sokakYollari) {
 // Eski salıncak ve kaydırak South Road'un doğusunda tek başına duruyordu (Safa: "park parka benzemiyor"); buraya taşınır.
 
 const PARK = { ad: "Seabreeze Park", x0: 2175, x1: 2268, z0: -262, z1: -195 };
-const parkPatikalari = [
+// Patikalar Yerlesim.json’da (YerlesimUret yumuşatır); yoksa taslak çizgi kullanılır
+const parkTaslak = [
     { ad: "Park Path South", noktalar: [[2222, -306], [2218, -285], [2214, -262]], neden: "Coral Way çıkmazından parka" },
     { ad: "Park Path East", noktalar: [[2268, -200], [2290, -170], [2312, -163], [2330, -160]], neden: "Seabreeze Drive'dan parka" },
     { ad: "Park Loop", noktalar: [[2214, -262], [2214, -250], [2200, -240], [2200, -215], [2222, -205], [2250, -207], [2262, -222], [2262, -200], [2268, -200]], neden: "Park içi yürüyüş yolu" },
 ];
+const parkPatikalari = parkTaslak.map((t) => yollarHepsi.find((y) => y.ad === t.ad) || t);
 const parkIci = (q, pay = 0) => q[0] > PARK.x0 + pay && q[0] < PARK.x1 - pay && q[1] > PARK.z0 + pay && q[1] < PARK.z1 - pay;
 const patikaUzak = (q, m) => parkPatikalari.every((p) => enYakin(q, p.noktalar).uz > m);
 (() => {
@@ -231,8 +234,8 @@ const patikaUzak = (q, m) => parkPatikalari.every((p) => enYakin(q, p.noktalar).
         }
     }
     // Girişte tabela (parkın adı)
-    koy("Tabela01", [2209.5, -264], 180, P, "Park tabelası: güney girişi (Seabreeze Park)");
-    koy("Tabela01", [2271, -196], 90, P, "Park tabelası: doğu girişi");
+    koy("Tabela01", [2209.5, -264], 180, P, "Park tabelası: güney girişi (Seabreeze Park)", "zemin", { ad: PARK.ad });
+    koy("Tabela01", [2271, -196], 90, P, "Park tabelası: doğu girişi", "zemin", { ad: PARK.ad });
     // Oyun alanı: kuzeydoğu köşede, kum zemin; çocuklar evlerden görülür
     koy("Salincak01", [2243, -214], 180, P, "Oyun alanı: salıncak (South Road doğusundan taşındı)");
     koy("Kaydirak01", [2254, -220], 270, P, "Oyun alanı: kaydırak (South Road doğusundan taşındı)");
@@ -266,4 +269,4 @@ const patikaUzak = (q, m) => parkPatikalari.every((p) => enYakin(q, p.noktalar).
 
 const kaldirilanAgaclar = ada.agaclar.filter((t) => parkIci([t.x, t.z], -3) || !patikaUzak([t.x, t.z], 3));
 
-export { BOLGE, ada, katalog, kiyi, parcalar, evParsel, KURAL, PARK, parkPatikalari, kaldirilanAgaclar, kutuKoseleri, enYakin, ileri, sag, ekle };
+export { BOLGE, ada, parkIci, patikaUzak, katalog, kiyi, parcalar, evParsel, KURAL, PARK, parkPatikalari, kaldirilanAgaclar, kutuKoseleri, enYakin, ileri, sag, ekle };

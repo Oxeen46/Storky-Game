@@ -1505,6 +1505,9 @@ def yolSeritleri(sadece=None):
                 villa = e["set"] == "V"
                 S.serit(bas + on * t[:, None], [-0.9, 0.0, 0.9] if villa else [-0.7, 0.0, 0.7], 0.13 if villa else 0.09, (6, 10) if villa else PATIKA_RENK[ada["ad"]])
                 patika += 1
+            for al in Y["alanlar"]:      # parktaki oyun alanının kumu (Seabreeze Park, Oturum 28)
+                if al.get("kum"):
+                    S.daire(al["kum"]["x"], al["kum"]["z"], al["kum"]["r"], 0.06, (5, 2), 20)
             for i, g in enumerate(Y["agaclar"]):
                 if g["tur"] in ("meyve", "zeytin"):
                     S.daire(g["x"], g["z"], 1.5 if g["tur"] == "meyve" else 1.3, 0.05, (4, 3), 7, i * 1.3)

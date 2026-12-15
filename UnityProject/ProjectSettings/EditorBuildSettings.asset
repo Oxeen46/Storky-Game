@@ -8,5 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Dunya.unity
     guid: acd37cd32c4063642b99d896483d1ac3
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/Villamar_SouthVillas.unity
+    guid: 983c645d7b7696e4083c816c02e0ec46
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
