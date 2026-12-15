@@ -9454,6 +9454,9 @@ MonoBehaviour:
   sari: {r: 0.95, g: 0.8, b: 0.2, a: 1}
   kirmizi: {r: 0.9, g: 0.25, b: 0.2, a: 1}
   doluGizlemeSuresi: 1.5
+  yaricap: 32
+  dunyaUzakligi: {x: 0.75, y: 1.35}
+  yetersizSuresi: 1
   okRengi: {r: 0.6, g: 1, b: 0.55, a: 1}
   bilgiGoster: 1
 --- !u!114 &2125955764
@@ -9478,7 +9481,8 @@ MonoBehaviour:
   suKatmani: 4
   denizSeviyesi: 0
   yurumeHizi: 3.5
-  kosmaHizi: 13.5
+  kosmaHizi: 10
+  kosarakKalkisHizi: 13.5
   yerIvmesi: 20
   donmeHizi: 540
   kosarkenDonmeHizi: 170
@@ -9493,8 +9497,9 @@ MonoBehaviour:
   zeminOrnekUzakligi: 0.25
   yerCekimi: 20
   dusmeYercekimi: 12
-  ziplamaHizi: 7
-  ziplamaTamponYuksekligi: 1
+  ziplamaHizi: 9.9
+  ziplamaKesmeHizi: 4.95
+  ziplamaTamponYuksekligi: 0.5
   ziplamaTamponSuresi: 0.5
   havadaKontrol: 15
   basamak: 0.5
@@ -9631,7 +9636,7 @@ MonoBehaviour:
   irtifaSiniriSon: 150
   yerEtkisiMesafesi: 4
   yerEtkisiDolumCarpani: 3
-  guvenliKonmaHizi: 13.5
+  guvenliKonmaHizi: 16
   guvenliDusmeYuksekligi: 10
   dikCarpmaAcisi: 35
   suSiyirmaOrani: 0.5
@@ -9742,7 +9747,7 @@ MonoBehaviour:
   hizliPozAraligi: {x: 18, y: 28}
   yurumeDogalHiz: 1.94
   kosmaDogalHiz: 4.38
-  yerEsikleri: {x: 3.5, y: 13.5}
+  yerEsikleri: {x: 3.5, y: 10}
   inisAtlamaHizi: 1
   taklaHizi: 600
   yigilmaDonmeOrani: 0.6

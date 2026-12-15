@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Geçici gösterge: stamina barı, kapaklanma kararması ve geliştirme bilgisi (F2 açar/kapar).
+// Geçici gösterge: stamina göstergesi, kapaklanma kararması ve geliştirme bilgisi (F2 açar/kapar).
 // Gerçek arayüz yapılınca yerini o alır.
 public class LeylekHud : MonoBehaviour
 {
@@ -9,12 +9,19 @@ public class LeylekHud : MonoBehaviour
     public LeylekHareket leylek;
     public LeylekStamina stamina;
 
-    // Stamina barı (KARARLAR: yeşil, 25 altı sarı, 10 altı kırmızı)
-    [Header("Stamina barı")]
+    // Stamina göstergesi (Safa, Oturum 29): Zelda gibi leyleğin yanında yuvarlak; yeşil, 25 altı sarı, 10 altı kırmızı.
+    // Ekranın üstüne çizilir (hiçbir şeyin arkasında kalmaz); leyleğin sağ üstünde, kamera açısına göre yer değiştirir.
+    [Header("Stamina göstergesi")]
     public Color yesil = new Color(0.45f, 0.85f, 0.35f);
     public Color sari = new Color(0.95f, 0.8f, 0.2f);
     public Color kirmizi = new Color(0.9f, 0.25f, 0.2f);
     public float doluGizlemeSuresi = 1.5f;
+    [Tooltip("Göstergenin yarıçapı (1080p ekranda piksel).")]
+    public float yaricap = 32f;
+    [Tooltip("Göstergenin leyleğin merkezinden uzaklığı (m): yana ve yukarı.")]
+    public Vector2 dunyaUzakligi = new Vector2(0.75f, 1.35f);
+    [Tooltip("Stamina yetmeyince kırmızı yanıp sönme süresi (sn).")]
+    public float yetersizSuresi = 1f;
     [Tooltip("Yer etkisi (yere yakın hızlı dolum) oklarının rengi.")]
     public Color okRengi = new Color(0.6f, 1f, 0.55f);
     Texture2D okDoku;
@@ -25,6 +32,16 @@ public class LeylekHud : MonoBehaviour
 
     Texture2D beyazDoku;
     float doluSure;
+    Texture2D halkaDoku;
+    Color32[] halkaPiksel;
+    float sonOran = -1f;
+    Color sonRenk;
+    bool sonYanip;
+    Vector2 halkaKonum;
+    bool halkaKonumVar;
+    float gorunurluk;
+    const int halkaBoyu = 128;
+    const float icOran = 0.6f;
     GUIStyle yaziStili;
 
     void Awake()
@@ -72,18 +89,7 @@ public class LeylekHud : MonoBehaviour
         if (leylek == null || AyarlarMenusu.Acik || HaritaEkrani.Acik) return;
         float olcek = Screen.height / 1080f;
 
-        // Stamina barı; yer etkisinde (hızlı dolum) dolu olsa da görünür ve yanında iki yukarı ok
-        bool yerEtkisi = leylek.YerEtkisinde && leylek.AnlikDurum == LeylekHareket.Durum.Ucus;
-        if (stamina != null && (doluSure < doluGizlemeSuresi || yerEtkisi))
-        {
-            float g = 260f * olcek, y = 14f * olcek;
-            Rect arka = new Rect((Screen.width - g) * 0.5f, Screen.height - 90f * olcek, g, y);
-            Ciz(arka, new Color(0f, 0f, 0f, 0.45f));
-            float oran = stamina.Oran;
-            Color renk = stamina.Deger < 10f ? kirmizi : stamina.Deger < 25f ? sari : yesil;
-            Ciz(new Rect(arka.x + 2f, arka.y + 2f, (arka.width - 4f) * oran, arka.height - 4f), renk);
-            if (yerEtkisi) DolumOklari(arka, olcek);
-        }
+        StaminaCiz(olcek);
 
         // Geliştirme bilgisi
         if (bilgiGoster)
@@ -109,20 +115,100 @@ public class LeylekHud : MonoBehaviour
         if (leylek.Karartma > 0f) Ciz(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, leylek.Karartma));
     }
 
-    // Yer etkisi işareti: barın sağında üst üste iki yukarı ok; aşağıdan yukarı sırayla nabız gibi parlar
-    void DolumOklari(Rect bar, float olcek)
+    // Yuvarlak stamina göstergesi. Dolu ve sakinken ~1,5 sn sonra söner; yer etkisinde ve stamina yetmeyince görünür.
+    void StaminaCiz(float olcek)
+    {
+        if (stamina == null) return;
+        Camera kam = Camera.main;
+        if (kam == null) return;
+
+        bool yerEtkisi = leylek.YerEtkisinde && leylek.AnlikDurum == LeylekHareket.Durum.Ucus;
+        bool yetersiz = Time.time - stamina.SonYetersizZaman < yetersizSuresi;
+        bool goster = doluSure < doluGizlemeSuresi || yerEtkisi || yetersiz;
+        if (Event.current.type == EventType.Repaint)
+            gorunurluk = Mathf.MoveTowards(gorunurluk, goster ? 1f : 0f, Time.unscaledDeltaTime * (goster ? 8f : 3f));
+        if (gorunurluk <= 0.001f) { halkaKonumVar = false; return; }
+
+        // Konum: leyleğin sağ üstündeki dünya noktası ekrana izdüşürülür (kameranın sağına göre; açı değişince birlikte döner)
+        Vector3 merkez = leylek.transform.position + Vector3.up * 0.9f;
+        Vector3 hedefDunya = merkez + kam.transform.right * dunyaUzakligi.x + Vector3.up * (dunyaUzakligi.y - 0.9f);
+        Vector3 e = kam.WorldToScreenPoint(hedefDunya);
+        Vector3 m = kam.WorldToScreenPoint(merkez);
+        if (e.z <= 0f || m.z <= 0f) return;
+        float r = yaricap * olcek;
+        // leyleğe çok yaklaşmasın (uzak kamerada en az ~1,6 yarıçap yana)
+        Vector2 hedef = new Vector2(Mathf.Max(e.x, m.x + r * 1.9f), Screen.height - Mathf.Max(e.y, m.y + r * 0.8f));
+        hedef.x = Mathf.Clamp(hedef.x, r + 8f, Screen.width - r - 40f * olcek);
+        hedef.y = Mathf.Clamp(hedef.y, r + 8f, Screen.height - r - 8f);
+        if (Event.current.type == EventType.Repaint)
+        {
+            halkaKonum = halkaKonumVar ? Vector2.Lerp(halkaKonum, hedef, 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime)) : hedef;
+            halkaKonumVar = true;
+        }
+
+        Color renk = stamina.Deger < 10f ? kirmizi : stamina.Deger < 25f ? sari : yesil;
+        if (yetersiz && Mathf.Repeat(Time.time * 7f, 1f) < 0.5f) renk = kirmizi;
+        HalkaHazirla(stamina.Oran, renk, yetersiz && Mathf.Repeat(Time.time * 7f, 1f) < 0.5f);
+
+        Rect alan = new Rect(halkaKonum.x - r, halkaKonum.y - r, r * 2f, r * 2f);
+        Color eski = GUI.color;
+        GUI.color = new Color(1f, 1f, 1f, gorunurluk);
+        GUI.DrawTexture(alan, halkaDoku);
+        GUI.color = eski;
+        if (yerEtkisi) DolumOklari(alan, olcek);
+    }
+
+    // Halka dokusu: tepeden saat yönünde dolar; boş kısım koyu yarı saydam. Yetersizken boş kısım da kırmızılaşır.
+    void HalkaHazirla(float oran, Color renk, bool yanip)
+    {
+        oran = Mathf.Clamp01(oran);
+        if (halkaDoku != null && Mathf.Abs(oran - sonOran) < 0.002f && renk == sonRenk && yanip == sonYanip) return;
+        sonYanip = yanip;
+        sonOran = oran;
+        sonRenk = renk;
+        if (halkaDoku == null)
+        {
+            halkaDoku = new Texture2D(halkaBoyu, halkaBoyu, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            halkaPiksel = new Color32[halkaBoyu * halkaBoyu];
+        }
+        Color bos = yanip ? new Color(kirmizi.r * 0.6f, kirmizi.g * 0.6f, kirmizi.b * 0.6f, 0.7f) : new Color(0f, 0f, 0f, 0.45f);
+        float px = 2f / halkaBoyu;
+        for (int y = 0; y < halkaBoyu; y++)
+        for (int x = 0; x < halkaBoyu; x++)
+        {
+            float u = (x + 0.5f) / halkaBoyu * 2f - 1f, v = (y + 0.5f) / halkaBoyu * 2f - 1f;
+            float d = Mathf.Sqrt(u * u + v * v);
+            float kenar = Mathf.Clamp01((1f - d) / px) * Mathf.Clamp01((d - icOran) / px);
+            // açı: tepeden (v = +1) saat yönünde 0..1
+            float a = Mathf.Repeat(Mathf.Atan2(u, v) / (2f * Mathf.PI), 1f);
+            float dolu = Mathf.Clamp01((oran - a) * 2f * Mathf.PI * d / px);
+            Color c = Color.Lerp(bos, renk, dolu);
+            // ince koyu dış çizgi: açık zeminde de okunur
+            float cizgi = Mathf.Clamp01(1f - Mathf.Abs(d - 0.97f) / (px * 1.5f)) * 0.35f;
+            c = Color.Lerp(c, new Color(0.05f, 0.1f, 0.08f, 1f), cizgi * dolu);
+            halkaPiksel[y * halkaBoyu + x] = new Color(c.r, c.g, c.b, c.a * kenar);
+        }
+        halkaDoku.SetPixels32(halkaPiksel);
+        halkaDoku.Apply(false);
+    }
+
+    // Yer etkisi işareti: göstergenin sağında üst üste iki yukarı ok; aşağıdan yukarı sırayla nabız gibi parlar (Oturum 29: biraz daha belirgin)
+    void DolumOklari(Rect halka, float olcek)
     {
         if (okDoku == null) okDoku = OkDokusuYap(32);
-        float b = 16f * olcek;
-        float x = bar.xMax + 8f * olcek;
-        float yAlt = bar.center.y - b * 0.15f;
+        float b = 20f * olcek;
+        float x = halka.xMax + 5f * olcek;
+        float yAlt = halka.center.y + b * 0.2f;
         Color eski = GUI.color;
         for (int i = 0; i < 2; i++)
         {
             float faz = Time.time * 4f - i * 1.2f;
-            float parlak = 0.45f + 0.55f * Mathf.Clamp01(Mathf.Sin(faz) * 0.5f + 0.5f);
-            GUI.color = new Color(okRengi.r, okRengi.g, okRengi.b, parlak);
-            GUI.DrawTexture(new Rect(x, yAlt - b * 0.55f * i - b * 0.5f, b, b), okDoku);
+            float parlak = 0.6f + 0.4f * Mathf.Clamp01(Mathf.Sin(faz) * 0.5f + 0.5f);
+            Rect r = new Rect(x, yAlt - b * 0.6f * i - b * 0.5f, b, b);
+            GUI.color = new Color(0f, 0.15f, 0f, parlak * 0.5f * gorunurluk);
+            GUI.DrawTexture(new Rect(r.x + 1.5f * olcek, r.y + 1.5f * olcek, b, b), okDoku);
+            GUI.color = new Color(okRengi.r, okRengi.g, okRengi.b, parlak * gorunurluk);
+            GUI.DrawTexture(r, okDoku);
         }
         GUI.color = eski;
     }

@@ -154,11 +154,13 @@ namespace Storky.Editor
         // kus banyosunun hic carpismasi yoktu. Binada gorunus carpismadan yuksekse ve adi gecen modellerde
         // gorunus mesh'i de carpisma olur (KARARLAR "Konma": su disindaki her sabit yuzey).
         static readonly string[] gorunusCarpismaliModeller = { "KusBanyosu01", "KusBanyosu02" };
+        // Tekneler (Safa, Oturum 29): balıkçı teknelerinde çarpışma yoktu, avcı teknesininki su seviyesinde düzdü; leylek suya düşüyordu
+        static readonly System.Text.RegularExpressions.Regex tekneAdi = new System.Text.RegularExpressions.Regex("Tekne|Sandal|Yelkenli|Mavna|Samandira");
         const float catiFarki = 0.3f;
 
         static bool CarpismayiTamamla(GameObject ornek, string ad)
         {
-            bool zorunlu = Array.IndexOf(gorunusCarpismaliModeller, ad) >= 0;
+            bool zorunlu = Array.IndexOf(gorunusCarpismaliModeller, ad) >= 0 || tekneAdi.IsMatch(ad);
             if (!zorunlu)
             {
                 TurHaritasiniHazirla();

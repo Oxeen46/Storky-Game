@@ -46,7 +46,7 @@ public class LeylekModel : MonoBehaviour
     [Tooltip("Koşma klibinin doğal hızı (m/s, 1x oynatmada).")]
     public float kosmaDogalHiz = 4.38f;
     [Tooltip("Animator'daki Yer karışımının yürüme ve koşma eşikleri (m/s; LeylekAnimatorKurucu ile aynı).")]
-    public Vector2 yerEsikleri = new Vector2(3.5f, 13.5f);
+    public Vector2 yerEsikleri = new Vector2(3.5f, 10f);
     [Tooltip("Yere bu hızın üstünde değince iniş klibi atlanır, adımlama hemen başlar (m/s).")]
     public float inisAtlamaHizi = 1f;
 

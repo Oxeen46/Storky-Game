@@ -28,7 +28,7 @@
 - Çamaşır ipleri bazı yerlerde havada kalmış; direkli ip olmaz. Çamaşır ipi binaların arasında olur, böyle yerlerde olmaz.
 
 **Çarpışma ve modeller**
-- Denizdeki teknelere konunca suya düşülüyor (tekne çarpışması).
+- ✓ Denizdeki teknelere konunca suya düşülüyordu: balıkçı teknelerinde çarpışma yoktu, avcı teknesininki su seviyesinde düzdü. Oturum 29'da bütün teknelere görünüşlerinden çarpışma verildi (prefab kurucu); limandaki iki tekneye konma denendi. Avcı tekneleri (M9) deniz bölgesi dizilmediği için henüz oyunda yok.
 - Hâlâ bazı bacalara konulamıyor.
 - Kale kapısı benzeri modelde kamera açısı değişince model bozuluyor, "git gel" oluyor (büyük olasılıkla LOD veya sadeleşme geçişi).
 - Ek modeller gerekecek; yeni ağaçlar da gerekiyor. **Ayrı bir model yapma oturumu gerekecek.**
@@ -36,9 +36,13 @@
 **Arazi**
 - Bazı yerlerde bozukluk var: üçgenler belli oluyor, yer yer taşmalar var.
 
+**Su**
+- Su dümdüz mavi, derinlik anlaşılmıyor. Deniz, nehir ve göllerde derinlik görünür olacak (sığda açık, derinde koyu, kıyıda geçiş). Sonra yapılacak.
+
 **Leylek hareketi**
-- Zıplama basma süresine bağlı olacak: tek basışta en az şimdiki zıplamanın yarısı, basılı tutunca şimdikinin 2 katına kadar.
-- Koşma hızı düşecek ve konma hızı sınırı artacak (Oturum 28 notunda da var).
+- ✓ Zıplama basma süresine bağlı (Oturum 29): kısa basış 0,58 m, basılı tutunca 2,40 m ölçüldü; tampon 0,5 m.
+- ✓ Koşma 10 m/s; koşarak kalkışta hız yine 13,5'e çıkıyor (ölçüldü). Konma sınırı ve adrenalin eşiği 16 m/s (Oturum 29).
+- ✓ Stamina göstergesi Zelda gibi yuvarlak, leyleğin sağ üstünde; stamina yetmeyince kırmızı yanıp söner; adrenalin okları biraz daha belirgin (Oturum 29). Safa oyunda deneyecek: yeri ve boyu.
 
 **Önceki plan (Safa, Oturum 28 sonu):** Dünya planı Safa ile birlikte gözden geçirilir (aşağıdaki "Dünya planını toparlama" tablosu ve KARARLAR "Dünya"). Sonra **tek istekle iki ana adanın (Featherby ve Villamar) bütün bölge yerleşimleri bitirilir**: kurallar düşünüldü, yalnızca yerleşimler kaldı. Örnek ve kural kaynağı South Villas (`Kaynak/Dunya/VillaPlani.mjs`, `VillaPlaniUygula.mjs`, `VillaPlaniCiz.mjs`); `VillaPlani.mjs` şimdi yalnızca South Villas'ı biliyor, bütün bölgelere genellenecek. Her bölge Unity'de ayrı sahne (Bolge dizici); ajan oyunda kontrol eder.
 
@@ -118,8 +122,8 @@ Safa üç alanlı denemede **C**’yi seçti (KARARLAR "Arazi görünüşü"); b
 - Ölçüm: arazi parçaları 250 m'de yalnızca ~8–14 m yükseliyor (iki parçaya bakıldı); düz görünmesinin bir sebebi bu olabilir.
 
 **Dünya tasarımı bittikten sonra (Safa; şimdi yapılmaz)**
-- Koşma hızı biraz düşecek (şu an 13,5 m/s).
-- Konma hızı, yani çarpınca yanma sınırı biraz artacak (şu an 13,5 m/s).
+- ✓ Koşma hızı 10 m/s (Oturum 29).
+- ✓ Konma hızı sınırı 16 m/s (Oturum 29).
 - En yüksek uçuş hızı artacak (şu an 30 m/s; KARARLAR ile birlikte konuşulacak).
 - Termikte ileri hız kazanma yeniden düşünülecek (şu an termik hıza dokunmuyor).
 - Kayıt ve checkpoint sistemi değişecek.

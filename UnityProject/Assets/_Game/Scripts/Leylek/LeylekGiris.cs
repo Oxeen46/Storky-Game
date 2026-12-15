@@ -25,6 +25,7 @@ public class LeylekGiris : MonoBehaviour
     public Vector2 KameraDelta { get; private set; }
     public bool KameraGirisiVar { get; private set; }
     public bool Itme { get; private set; }
+    public bool ZiplamaBasili { get; private set; }
     public bool Fren { get; private set; }
     public bool RollSol { get; private set; }
     public bool RollSag { get; private set; }
@@ -35,7 +36,7 @@ public class LeylekGiris : MonoBehaviour
     void Update()
     {
         Vector2 hareket = Vector2.zero, kamera = Vector2.zero;
-        bool itme = false, fren = false, rollSol = false, rollSag = false;
+        bool itme = false, fren = false, rollSol = false, rollSag = false, ziplamaBasili = false;
 
         if (etkin)
         {
@@ -49,6 +50,7 @@ public class LeylekGiris : MonoBehaviour
             rollSol = Tuslar.Basili(Tuslar.Islem.RollSol);
             rollSag = Tuslar.Basili(Tuslar.Islem.RollSag);
             if (Tuslar.Basildi(Tuslar.Islem.Zipla)) ziplamaBekliyor = true;
+            ziplamaBasili = Tuslar.Basili(Tuslar.Islem.Zipla);
             if (Tuslar.Basildi(Tuslar.Islem.Etkilesim)) etkilesimBekliyor = true;
             if (Tuslar.Basildi(Tuslar.Islem.KameraArkaya)) kameraArkayaBekliyor = true;
 
@@ -71,6 +73,7 @@ public class LeylekGiris : MonoBehaviour
         KameraDelta = kamera;
         KameraGirisiVar = kamera.sqrMagnitude > 1e-4f;
         Itme = itme;
+        ZiplamaBasili = ziplamaBasili;
         Fren = fren;
         RollSol = rollSol;
         RollSag = rollSag;

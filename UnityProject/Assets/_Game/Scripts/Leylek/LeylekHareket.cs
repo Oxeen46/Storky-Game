@@ -31,7 +31,9 @@ public class LeylekHareket : MonoBehaviour
     // Yerde
     [Header("Yerde")]
     public float yurumeHizi = 3.5f;
-    public float kosmaHizi = 13.5f;
+    public float kosmaHizi = 10f;
+    [Tooltip("Koşarak kalkınca kalkış sonunda varılan hız (m/s); koşma hızından bağımsız (Safa, Oturum 29).")]
+    public float kosarakKalkisHizi = 13.5f;
     public float yerIvmesi = 20f;
     public float donmeHizi = 540f;
     [Tooltip("Tam koşuda dönüş hızı (derece/sn); yürümede ve dururken donmeHizi. Hızlandıkça dönüş yavaşlar, leylek ark çizer.")]
@@ -57,9 +59,12 @@ public class LeylekHareket : MonoBehaviour
     public float yerCekimi = 20f;
     [Tooltip("Zıplamada düşerken yer çekimi (daha yumuşak iniş).")]
     public float dusmeYercekimi = 12f;
-    public float ziplamaHizi = 7f;
+    [Tooltip("Zıplamanın ilk hızı (m/s): A basılı tutulursa en yükseğe (~2,5 m) çıkılır.")]
+    public float ziplamaHizi = 9.9f;
+    [Tooltip("A erken bırakılınca yükselme bu hıza kesilir (m/s); kısa basış ~0,6 m zıplar (Safa, Oturum 29).")]
+    public float ziplamaKesmeHizi = 4.95f;
     [Tooltip("Zıplamadan inerken ayak yere bu kadar yakınsa (m) A uçuşa geçirmez; konunca yeniden zıplatır.")]
-    public float ziplamaTamponYuksekligi = 1.0f;
+    public float ziplamaTamponYuksekligi = 0.5f;
     [Tooltip("Tampondaki zıplamanın geçerli kaldığı süre (sn).")]
     public float ziplamaTamponSuresi = 0.5f;
     public float havadaKontrol = 15f;
@@ -186,7 +191,7 @@ public class LeylekHareket : MonoBehaviour
     // Çarpma
     [Header("Çarpma")]
     [Tooltip("Konma ve yanma sınırı (m/s): bu hız ve altında konulur, üstünde yere değmek ve duvara dik çarpmak yanmadır.")]
-    public float guvenliKonmaHizi = 13.5f;
+    public float guvenliKonmaHizi = 16f;
     [Tooltip("Kanatsız düşüşte (zıplama, kenardan düşme) bu yükseklikten alçaktan düşmek güvenlidir (m); daha yükseği kapaklanma.")]
     public float guvenliDusmeYuksekligi = 10f;
     [Tooltip("Duvara bu açıdan dik gelinirse yanma; daha yatıksa sıyırır (derece).")]
@@ -537,6 +542,9 @@ public class LeylekHareket : MonoBehaviour
             else { KalkisBaslat(); return; }
         }
 
+        // A erken bırakılırsa yükselme kesilir: kısa basış alçak, basılı tutmak yüksek zıplar
+        if (ziplandi && dikeyHiz > ziplamaKesmeHizi && !giris.ZiplamaBasili) dikeyHiz = ziplamaKesmeHizi;
+
         dikeyHiz -= (dikeyHiz > 0f ? yerCekimi : dusmeYercekimi) * dt;
         DikeyHiz = dikeyHiz;
         dususTepeY = Mathf.Max(dususTepeY, transform.position.y);
@@ -593,8 +601,8 @@ public class LeylekHareket : MonoBehaviour
         Vector3 yatay = new Vector3(yerHizi.x, 0f, yerHizi.z);
         bool kosarak = yatay.magnitude > yurumeHizi + 0.5f;
         kalkisYukseklik = kosarak ? kosarakYukseklik : durustanYukseklik;
-        // havaya o anki hızla çıkılır (Safa, Oturum 15): dururken 0, yürürken ~4,5, koşarken ~13,5 m/s
-        kalkisHedefHiz = yatay.magnitude;
+        // havaya o anki hızla çıkılır (Safa, Oturum 15): dururken 0, yürürken ~3,5; koşarak kalkışta hız kalkış boyunca 13,5 m/s'ye çıkar (Oturum 29)
+        kalkisHedefHiz = kosarak ? Mathf.Max(yatay.magnitude, kosarakKalkisHizi) : yatay.magnitude;
         kalkisBaslangicHiz = yatay.magnitude;
         if (yatay.sqrMagnitude > 0.25f) yaw = Mathf.Atan2(yatay.x, yatay.z) * Mathf.Rad2Deg;
         pitch = 0f;
