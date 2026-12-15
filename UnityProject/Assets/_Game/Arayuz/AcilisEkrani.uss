@@ -10,8 +10,8 @@
 }
 
 .acilis-simge {
-    width: 300px;
-    height: 200px;
+    width: 360px;
+    height: 240px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
