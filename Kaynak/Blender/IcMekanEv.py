@@ -197,40 +197,71 @@ def StorkyEviIc():
 # ---------------------------------------------------------------- Eşyalar
 @model
 def KusYuvaYatak01():
-    """Saman yuva yatak: örgü kenar, şilte, yastık, yarı açık battaniye (~1,7 m çap)."""
+    """Saman yuva yatak (~2,4 m çap): iki iplikli örgü kenar, dolgun şilte, iki yastık,
+    kenarı sarkan çizgili yorgan, dışa taşan saman ve çubuklar. Yastıklar arkada (-Y)."""
     n = Nesne("KusYuvaYatak01", tohum=3)
-    n.torna([(0.55, 0.0), (0.80, 0.06), (0.86, 0.2), (0.82, 0.33), (0.72, 0.4), (0.62, 0.38), (0.56, 0.3)],
-            ["D5.7", "D5.8", "D5.8", "D5.9", "D5.8", "D5.7"], kenar=16, kapak=(False, False))
-    n.torna([(0.0, 0.02), (0.58, 0.02), (0.6, 0.24), (0.5, 0.3), (0.0, 0.31)], ["D5.7", "D13.7", "D13.7", "D13.7"],
-            kenar=16, acik=True)
     g = n.rng
-    for halka, (rr, zz) in enumerate(((0.84, 0.18), (0.76, 0.36))):   # örgü sarmalları
+    RR, ZR = 1.06, 0.3                                                 # örgü halkasının yarıçapı ve yüksekliği
+    n.torna([(0.9, 0.0), (1.12, 0.05), (1.2, 0.2), (1.12, 0.36), (0.98, 0.38), (0.9, 0.3)],
+            ["D5.6", "D5.7", "D5.7", "D5.6", "D5.6"], kenar=18, kapak=(False, False))
+    for s in range(2):                                                 # örgü: halka boyunca birbirine sarılan iki saman demeti
         P = []
-        for i in range(32):
-            a = 2 * math.pi * i / 32
-            P.append((math.cos(a) * (rr + 0.02 * math.sin(a * 5 + halka)), math.sin(a) * (rr + 0.02 * math.sin(a * 5 + halka)),
-                      zz + 0.03 * math.sin(a * 7 + halka * 2)))
-        n.boru(P, 0.035, ("D5.9", "D5.6")[halka], kenar=5, kapali=True)
-    for i in range(22):                                                # dışa taşan saman çöpleri
-        a = 2 * math.pi * i / 22 + g.uniform(-0.1, 0.1)
+        for i in range(64):
+            t = 2 * math.pi * i / 64
+            psi = 13 * t + math.pi * s
+            d = Vector((math.cos(t), math.sin(t), 0))
+            p = d * (RR + math.cos(psi) * 0.06) + Vector((0, 0, ZR + math.sin(psi) * 0.06))
+            P.append(tuple(p))
+        n.boru(P, 0.082, ("D5.8", "D5.9")[s], kenar=6, kapali=True)
+    n.torna([(0.0, 0.06), (0.88, 0.06), (0.95, 0.16), (0.95, 0.3), (0.9, 0.4), (0.78, 0.44), (0.0, 0.45)],
+            ["D13.7", "D13.7", "D13.7", "D13.7", "D13.7", "D13.7"], kenar=18, acik=True)   # şilte
+    for x, don in ((-0.34, 6), (0.34, -8)):                            # yastıklar
+        n.kutu((x, -0.55, 0.5), (0.58, 0.34, 0.15), ("D5.13", "D13.7")[x > 0], don=(4, 0, don), pah=0.06)
+    izgara = []                                                        # yorgan: önde, kenarları yuvanın içine sarkar
+    NI, NJ = 8, 9
+
+    def silte(r):                                                     # şilte yüzeyinin yüksekliği
+        if r < 0.78:
+            return 0.45 - 0.01 * r / 0.78
+        if r < 0.9:
+            return 0.44 - 0.04 * (r - 0.78) / 0.12
+        return 0.4 - 0.2 * (r - 0.9) / 0.05
+    for i in range(NI):
+        y = -0.3 + 1.12 * i / (NI - 1)
+        s = []
+        for j in range(NJ):
+            x = -0.86 + 1.72 * j / (NJ - 1)
+            r = math.hypot(x, y)
+            if r > 0.93:                                              # şiltenin kenarını aşmasın
+                x, y2, r = x * 0.93 / r, y * 0.93 / r, 0.93
+            else:
+                y2 = y
+            kat = 0.02 * (1 + math.sin(j * 1.7 + i * 0.9)) + (0.04 if i == 1 else 0)   # kıvrımlar ve dönük kenar
+            s.append((x, y2, silte(r) + 0.045 + kat))
+        izgara.append(s)
+
+    def yorgan(i, j):
+        if i == 0:
+            return "D13.7"                                             # dönük çarşaf kenarı
+        if j in (0, NJ - 2) or i == NI - 2:
+            return "D8.2"                                              # koyu kenar şeridi
+        return ("D8.3", "D8.4")[(i + j) % 2]                           # yumuşak kareli desen
+    n.bez(izgara, yorgan, kal=0.025)
+    for i in range(26):                                                # dışa taşan saman çöpleri
+        a = 2 * math.pi * i / 26 + g.uniform(-0.1, 0.1)
         d = Vector((math.cos(a), math.sin(a), 0))
         s = Vector((-d.y, d.x, 0))
-        b = d * 0.8 + Vector((0, 0, g.uniform(0.15, 0.36)))
-        u = b + d * g.uniform(0.12, 0.2) + s * g.uniform(-0.08, 0.08) + Vector((0, 0, g.uniform(-0.04, 0.06)))
-        n.yaprak([b - s * 0.012, b + s * 0.012, u], ["D5.8", "D5.9", "D5.10"], kal=0.012)
-    n.kure((0, -0.32, 0.36), 1.0, "D5.13", bol=2, olcek=(0.3, 0.17, 0.08))   # yastık (arkada)
-    izgara = []                                                        # battaniye: öne doğru, kenarları sarkık
-    for i in range(7):
-        y = -0.12 + 0.62 * i / 6
-        s = []
-        for j in range(7):
-            x = -0.55 + 1.1 * j / 6
-            r = math.hypot(x, y)
-            z = 0.34 + 0.03 * math.sin(j * 1.3 + i) - max(0, r - 0.55) * 0.9
-            s.append((x, y, z))
-        izgara.append(s)
-    n.bez(izgara, lambda i, j: "D13.7" if i == 0 else "D8.3", kal=0.02)
-    n.c_silindir((0, 0, 0), 0.84, 0.34, 10)
+        b = d * 1.12 + Vector((0, 0, g.uniform(0.18, 0.38)))
+        u = b + d * g.uniform(0.14, 0.24) + s * g.uniform(-0.1, 0.1) + Vector((0, 0, g.uniform(-0.05, 0.07)))
+        n.yaprak([b - s * 0.016, b + s * 0.016, u], ["D5.9", "D5.10", "D5.8"], kal=0.012)
+    for i in range(7):                                                 # örgüden çıkan ince çubuklar
+        a = 2 * math.pi * (i + 0.3) / 7
+        d = Vector((math.cos(a), math.sin(a), 0))
+        s = Vector((-d.y, d.x, 0))
+        b = d * 1.05 + Vector((0, 0, 0.28))
+        n.silindir(tuple(b), tuple(b + d * 0.28 + s * g.uniform(-0.2, 0.2) + Vector((0, 0, g.uniform(-0.02, 0.1)))),
+                   0.012, "D3.1", kenar=4, r2=0.006)
+    n.c_silindir((0, 0, 0), 1.18, 0.42, 10)
     n.bitir("", leylek=True)
 
 
@@ -250,8 +281,9 @@ def komodin(n, s=1.0):
 
 @model
 def KusKomodin01():
+    """Komodin, yatağa uysun diye 1,35 ölçekte (0,65 x 0,51 x 0,63 m)."""
     n = Nesne("KusKomodin01")
-    komodin(n)
+    komodin(n, 1.35)
     n.bitir("", leylek=True)
 
 
@@ -303,9 +335,10 @@ def hazir(n, ad, olcek):
 
 @model
 def KusGardirop01():
+    """Gardirop01, 0,9 ölçekte (1,13 x 0,76 x 1,71 m; Safa, Oturum 31: 0,63 küçük kaldı)."""
     n = Nesne("KusGardirop01")
-    hazir(n, "Gardirop01", KUS)
-    n.c_kutu((0, 0, 0.6), (0.8, 0.53, 1.2))
+    hazir(n, "Gardirop01", 0.9)
+    n.c_kutu((0, 0, 0.855), (1.13, 0.76, 1.71))
     n.bitir("", leylek=True)
 
 
@@ -318,9 +351,16 @@ def topuz(n, c, r, h, yon=(0, 1, 0)):
 
 @model
 def KusMasa01():
-    """Leylek boyunda yazı masası (Masa01 0,63 ile oyuncak gibi kaldığı için ayrı yapıldı):
-    1,0 x 0,5 m, yüzey 0,6 m; çekmece, kâğıtlar, hokka ve tüy kalem. Ön (+Y) odaya, arkası duvara."""
+    """Yazı masası, üstündekilerle birlikte 1,3 ölçekte (Safa, Oturum 31): 1,3 x 0,65 m, yüzey 0,78 m;
+    çekmece, kâğıtlar, hokka ve tüy kalem. Ön (+Y) odaya, arkası duvara. Yanına Sandalye01 aynen konur."""
     n = Nesne("KusMasa01")
+    with n.yer((0, 0, 0), (0, 0, 0), 1.3):
+        masa(n)
+    n.c_kutu((0, 0, 0.39), (1.3, 0.65, 0.78))
+    n.bitir("", leylek=True)
+
+
+def masa(n):
     z = 0.6
     n.kutu((0, 0, z - 0.02), (1.0, 0.5, 0.04), "D3.13", pah=0.012)
     n.kutu((0, 0, z - 0.08), (0.9, 0.42, 0.08), "D3.12")
@@ -334,17 +374,6 @@ def KusMasa01():
     n.torna([(0.03, 0.0), (0.034, 0.03), (0.016, 0.05), (0.016, 0.06)], "D13.8", kenar=8, c=(0.32, -0.12, z))
     n.yaprak([(0.32, -0.12, z + 0.05), (0.29, -0.08, z + 0.16), (0.26, -0.04, z + 0.26), (0.31, -0.07, z + 0.18)],
              "D13.7", kal=0.012)
-    n.c_kutu((0, 0, z / 2), (1.0, 0.5, z))
-    n.bitir("", leylek=True)
-
-
-@model
-def KusSandalye01():
-    """Sandalye01, masaya uysun diye 0,8 ölçekte (oturak 0,36 m)."""
-    n = Nesne("KusSandalye01")
-    hazir(n, "Sandalye01", 0.8)
-    n.c_kutu((0, 0, 0.18), (0.34, 0.34, 0.36))
-    n.bitir("", leylek=True)
 
 
 @model
