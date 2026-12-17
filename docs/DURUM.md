@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 30](oturumlar/Oturum-26-30/Oturum-30.md) · Oyun içi hata bildirimi, DURUM denetimi, iç mekân konseptleri ve planı
+**Son oturum:** [Oturum 31](oturumlar/Oturum-31-35/Oturum-31.md) · İç mekân modelleri (ev, fabrika, ofis, çocuk odası)
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -8,13 +8,13 @@
 
 ## Sıradaki
 
-### Oturum 31 · başta yapılacaklar, sorulacaklar, konuşulacaklar
+### Oturum 32 · başta yapılacaklar, sorulacaklar, konuşulacaklar
 
 **Yapılacaklar**
-1. Safa'nın Oturum 30'daki build'inden sonra aynı 7 ayar dosyası yine değişik duruyor (`URP_*`, `URP_GenelAyarlar`, `VarsayilanVolume`, `ProjectSettings`, `UnityConnectSettings`). Oturum 30'da ilk seferde yapıldığı gibi geri al: `git restore` + Unity'de ForceUpdate yeniden içe aktarma + SaveAssets; `git status` temiz olmalı, Game görüntüsü normal.
+1. Safa build alırsa değişen ayar dosyalarını (`URP_*`, `URP_GenelAyarlar`, `VarsayilanVolume`, `ProjectSettings`, `UnityConnectSettings`) geri al: `git restore`; Unity açıksa ForceUpdate yeniden içe aktarma + SaveAssets. `git status` temiz olmalı.
 2. Push edilmemiş commit'leri hatırlat.
 3. Test edenlerin geri bildirimini ve `HataNotlari` klasörlerini Safa'dan al (Unity'de `Storky/Dunya/Hata notlari`); maddeler hâlinde DURUM'a yaz, önceliklendir.
-4. Sıradaki büyük iş Safa'ya sorulur: iç mekânlar (plan hazır, aşağıda), yerleşim düzeltmeleri, model oturumu ya da su derinliği.
+4. Sıradaki büyük iş Safa'ya sorulur: yerleşim düzeltmeleri (Claude'un önerisi), model oturumu, su derinliği, karakterler ya da iç mekânların Unity'ye aktarımı.
 5. Yerleşim düzeltmeleri (Safa'nın ilk izlenimi): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı; ev altlarının düzlenmesi.
 6. Çarpışma ve görünüş: bazı bacalara hâlâ konulamıyor; kale kapısı benzeri modelde kamera açısıyla "git gel" (LOD).
 7. Arazi: üçgenlerin belli olduğu ve taşma olan yerler.
@@ -27,7 +27,7 @@
 - Grafik menüsüne "Show FPS" eklensin mi?
 - Yeni stamina göstergesi, zıplama, koşma 10 m/s ve konma sınırı 16 elde nasıl hissettirdi?
 - Açılış ekranı 10 sn ve How to Play metni yeterli mi; eklenecek/çıkacak bir şey var mı?
-- Sıra: önce yerleşim düzeltmeleri mi, model oturumu mu, su derinliği mi?
+- Sıra: yerleşim düzeltmeleri mi, model oturumu mu, su derinliği mi, karakterler mi, iç mekânların Unity'ye aktarımı mı?
 
 **Konuşulacaklar**
 - Model oturumu: yeni ağaçlar ve ek modellerin listesi (hangi bölge neye ihtiyaç duyuyor), yapım yolu ve harcama.
@@ -36,7 +36,7 @@
 - "Alınacak kararlar"daki eski açık konular: eski evler, ev numarasının yeri, tabelalar, dolaşan canlılar, karakter standardı.
 
 **İç mekânlar (Safa, Oturum 30; kararlar KARARLAR "İç mekânlar", "İç mekânda"):** Bütün iş adımları, kararlar, eşya listesi (var / değişecek / yeni) ve sıra: **`Others/Storky-Others/IcMekanPlani.md`** (GitHub'a girmez; iç mekân işine başlamadan okunur). Özet: İki oynanabilir sahne: Storky'nin evi (içi dıştan 1,2 kat büyük, koşma kapalı) ve fabrika içi (Cradle Line salonu binanın yarısı kadar, ~44 × 26 m; üst kattaki Simoné'nin ofisi aynı sahnede, kapısız). Ayrıca oyunda açılmayan çizgi roman seti: Villamar çocuk odası (karakterlerden sonra). Kapıya gelince etkileşim → siyah ekran → sahne; kapı ve pencereler açılmaz, pencereler kapalı cam ve arkasında 360° görüntü. Etkileşimler yalnızca zorunlular; evde pano yok. İçeride kaydedilen oyun dışarıda kapının önünde başlar. Omar, Janice, Simoné yürümez. Sabah ev içinde uyanma: sonra karar verilecek. Onaylı konseptler: `Others/Storky-Others/Konseptler/IcMekan/*_SECILDI.png`.
-- **Oturum 31:** Storky'nin evinin oda kabuğu ve eşyaları Blender'da yapıldı, Safa onayladı (9 model `Modeller/Begendim`de, betik `Kaynak/Blender/IcMekanEv.py`, liste `Modeller/MODEL_TAKIP.md`). Fabrika salonu, asma kat ve Simoné'nin ofisi de yapıldı ve onaylandı (10 model, betik `Kaynak/Blender/IcMekanFabrika.py`, yerleşim `_Blend/2026-12-17_FabrikaIc_Yerlesim.blend`). Çocuk odası da yapıldı (7 model, betik `Kaynak/Blender/IcMekanCocuk.py`; aynı set açılışta kızın, M5 sonunda Timmy'nin odası). **Bütün iç mekân modelleri bitti.** Unity'ye aktarma sonraya kaldı (Safa, Oturum 31); Safa ne zaman derse başlanır. Sahne ~58 bin yüz (bütçe 50 bin); Safa koliler hafifletilmesin dedi. **Unity'ye ancak bütün iç mekânlar bitince, Safa'ya sorularak geçilir.** Safa: eşya boyutlarına ve önemli modellerin kalitesine dikkat.
+- **Oturum 31 · modeller bitti (Safa onayladı):** Storky'nin evi (9 model), fabrika salonu ve ofis (10), çocuk odası (7; kız ve Timmy sürümü). Modeller `Others/Storky-Others/Modeller/Begendim` (`.blend`'ler `Begendim/_Blend`), yerleşimler ve sahne görüntüleri `Others/Storky-Others/IcMekan/` (`StorkyEviIc_Yerlesim`, `FabrikaIc_Yerlesim`, `CocukOdasi_Yerlesim` ve `_Timmy`), betikler `Kaynak/Blender/IcMekanEv.py`, `IcMekanFabrika.py`, `IcMekanCocuk.py`, liste `Modeller/MODEL_TAKIP.md`. Kararlar KARARLAR `İç mekân modelleri`. **Unity'ye aktarma sonra, Safa isteyince** (adımlar `IcMekanPlani.md` bölüm 5–6; `Hali02` çocuk odasında 0,6 ölçek, kızın yerleşimindeki Gardirop01 yerine Gardirop02). Karakterler (Omar, Janice, Simoné, anne, kız, Timmy) karakter işinde.
 
 **Hata bildirimi (Oturum 30; Safa: final sürümden önce kaldırılacak):** Test build'inde F4 / D-pad aşağı ile rapor (tür, not, leylek ve kamera konumu, bölge, durum, FPS, grafik kademesi, 640 px görüntü). Build'de exe yanındaki `HataNotlari/` (`Notlar.csv` `;` ayrılmış + `Goruntuler/`), editörde `Others/Storky-Others/HataNotlari/Editor/`. Gelen klasörler `Others/Storky-Others/HataNotlari/<kişi>/`'ye açılır; Unity'de `Storky/Dunya/Hata notlari` penceresi listeler, Git (sahne kamerası), Işınla (Play), Görüntü, tamam işareti (`Tamamlananlar.txt`). Kaldırırken: `HataBildirimi.cs`, `HataNotlariPenceresi.cs`, `Arayuz/HataBildirimi.uxml/.uss`, `Dunya` sahnesindeki `HataBildirimi` nesnesi, `Metinler`'deki `hata.*` ve `nasil.6` F4 satırı, `HaritaEkrani`, `AyarlarMenusu`, `LeylekHud`, `LeylekKamera`'daki `HataBildirimi` koşulları.
 
