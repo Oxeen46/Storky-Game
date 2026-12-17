@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 29](oturumlar/Oturum-26-30/Oturum-29.md) · İki ana ada dizildi, harita, leylek hareketi, stamina göstergesi, test build'i
+**Son oturum:** [Oturum 30](oturumlar/Oturum-26-30/Oturum-30.md) · Oyun içi hata bildirimi, DURUM denetimi, iç mekân konseptleri ve planı
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -8,17 +8,20 @@
 
 ## Sıradaki
 
-### Oturum 30 · başta yapılacaklar, sorulacaklar, konuşulacaklar
+### Oturum 31 · başta yapılacaklar, sorulacaklar, konuşulacaklar
 
 **Yapılacaklar**
-1. Build'den sonra Unity'nin değiştirdiği 7 ayar dosyası (aşağıda "Alınacak kararlar"): Safa'nın kararına göre Unity içinden geri al ya da commit et. Grafiklerin build öncesiyle aynı göründüğünü kontrol et.
-2. Push edilmemiş commit'leri hatırlat (Oturum 29 sonunda 13).
-3. Test edenlerin geri bildirimini Safa'dan al, maddeler hâlinde DURUM'a yaz, önceliklendir.
-4. Yerleşim düzeltmeleri (Safa'nın ilk izlenimi): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı; ev altlarının düzlenmesi.
-5. Çarpışma ve görünüş: bazı bacalara hâlâ konulamıyor; kale kapısı benzeri modelde kamera açısıyla "git gel" (LOD).
-6. Arazi: üçgenlerin belli olduğu ve taşma olan yerler.
-7. Deniz bölgesi (M9, avcı tekneleri) dizilmedi; dizilip tekneye konma denenecek.
-8. Su derinliği: sığda açık, derinde koyu, kıyıda geçiş (deniz, nehir, göl).
+1. Safa'nın Oturum 30'daki build'inden sonra aynı 7 ayar dosyası yine değişik duruyor (`URP_*`, `URP_GenelAyarlar`, `VarsayilanVolume`, `ProjectSettings`, `UnityConnectSettings`). Oturum 30'da ilk seferde yapıldığı gibi geri al: `git restore` + Unity'de ForceUpdate yeniden içe aktarma + SaveAssets; `git status` temiz olmalı, Game görüntüsü normal.
+2. Push edilmemiş commit'leri hatırlat.
+3. Test edenlerin geri bildirimini ve `HataNotlari` klasörlerini Safa'dan al (Unity'de `Storky/Dunya/Hata notlari`); maddeler hâlinde DURUM'a yaz, önceliklendir.
+4. Sıradaki büyük iş Safa'ya sorulur: iç mekânlar (plan hazır, aşağıda), yerleşim düzeltmeleri, model oturumu ya da su derinliği.
+5. Yerleşim düzeltmeleri (Safa'nın ilk izlenimi): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı; ev altlarının düzlenmesi.
+6. Çarpışma ve görünüş: bazı bacalara hâlâ konulamıyor; kale kapısı benzeri modelde kamera açısıyla "git gel" (LOD).
+7. Arazi: üçgenlerin belli olduğu ve taşma olan yerler.
+8. Deniz bölgesi (M9, avcı tekneleri) dizilmedi; dizilip tekneye konma denenecek.
+9. Su derinliği: sığda açık, derinde koyu, kıyıda geçiş (deniz, nehir, göl).
+10. Oturum 30 denetiminden açık kalanlar: uçuşta yükseklik tavanı (120 / 150 m) ve hızlıyken zayıf kanat vuruşu hâlâ kodda (aşağıda Sıradaki madde 0 b–d); FistikCami01/02 gövdesi ortada kırık gibi; Orta ve Düşük kademede gölge 1024; kıyıdan suya yürüyerek girilemiyor (nasıl olacağı konuşulacak); kullanılmayan `LeylekGorunus.cs` ve `Materials/OlcekDeneme/`.
+11. Blender MCP eklentisi eski sürüm uyarısı veriyor (Oturum 30): Blender işinden önce Safa eklentiyi günceller (`uvx mcp-for-blender install-addon`, sonra Blender'da eklentiyi kapatıp açar).
 
 **Safa'ya sorulacaklar**
 - Grafik menüsüne "Show FPS" eklensin mi?
@@ -196,7 +199,7 @@ Safa üç alanlı denemede **C**’yi seçti (KARARLAR "Arazi görünüşü"); b
 
 **Dosyalar ayrıldı (Oturum 27):** kullanılacak 431 modelin tek sürümü, Storky ve arazi `Others/Storky-Others/Modeller/Begendim/` içinde (`<Ad>.fbx` + `_Onizleme.png`). Elenenler ve eski sürümler `Begenmedim/`de; Unity'de dizme bitip Safa onaylayınca silinebilir. Taşıma kaydı `Arsiv/2026-12-14_TasimaKaydi.txt`. Aşağıdaki listeler kararların geçmişidir; hangi dosyanın kullanılacağını `Kaynak/Dunya/ModelKatalog.json` söyler.
 
-Safa ilk incelemeyi bitirdi (Oturum 25). **Oturum 26:** Aşağıdaki "Düzeltilecek" ve "Yeniden yapılacak" listelerinden dış dünyaya ait olanlar yapıldı ve Safa kabul etti (`YeniVarliklar/`). YelkenliKus01 de yeniden yapıldı. İç mekân işine kalanlar: Caydanlik01, MudurMasasi01, BesikMakinesi01, Gramofon01, CalarSaat01. Unity efekti olacak: BuharHalkasi01. Kopyası ve taşıma kuralları: `Others/Storky-Others/Modeller/MODEL_TAKIP.md`.
+Safa ilk incelemeyi bitirdi (Oturum 25). **Oturum 26:** Aşağıdaki "Düzeltilecek" ve "Yeniden yapılacak" listelerinden dış dünyaya ait olanlar yapıldı ve Safa kabul etti (`YeniVarliklar/`). YelkenliKus01 de yeniden yapıldı. İç mekân işine kalanlar (Caydanlik01 kulpu, MudurMasasi01 sandalye boşluğu, BesikMakinesi01 hareketi, CalarSaat01) `Others/Storky-Others/IcMekanPlani.md`'de; Gramofon01 yapılmayacak (isteğe bağlı, Safa, Oturum 30). Unity efekti olacak: BuharHalkasi01. Kopyası ve taşıma kuralları: `Others/Storky-Others/Modeller/MODEL_TAKIP.md`.
 
 ### Kullanılacak (Safa, 2026-12-12)
 
@@ -268,7 +271,6 @@ InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, D
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 - **FPS göstergesi (Oturum 29):** Grafik menüsüne "Show FPS" seçeneği önerildi (test edenler de FPS'ini görsün); Safa cevaplamadı.
-- **Build sonrası değişen ayar dosyaları (Oturum 29):** Build'den sonra Unity `URP_*.asset`, `URP_GenelAyarlar`, `VarsayilanVolume`, `ProjectSettings` (Windows için static batching) ve `UnityConnectSettings` (açık) dosyalarını değiştirdi; commit edilmedi. URP kalite dosyalarındaki volume profili boşaldı, varsayılan volume'dan iki bileşen çıktı. Geri mi alınsın, tutulsun mu Safa'ya soruldu.
 - **Eski evler:** Sade duran eski evler yeni binaların yanında kalsın mı, zenginleştirilsin mi? Safa Unity'de bakacak.
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. KARARLAR "Others klasörü" satırına, MODEL_STANDARDI ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
 - **Karakter standardı (Oturum 25):** Safa onaylamadı, sonraki oturumda yeniden konuşulacak. Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2: görünüş, üçgen sınırları, yapım yolu, iskelet ve klipler, onay kapıları, sıra.
@@ -287,7 +289,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 ## Bekleyen testler
 
 - **Oturum 29:** test edenlerin geri bildirimi; tekneye konma, değişken zıplama, koşma 10 m/s, konma sınırı 16, yeni stamina göstergesi, açılış ekranı ve How to Play Safa'nın elinde.
-- **Dünya aktarımı (Oturum 23):** Unity'de uçarak termiklerin yeni görünüşüne ve saydamlığına, zemin renklerine, yollara ve simge yapıların yerine bakılacak. Arch Rock yeniden konurken ölçeği ayarlanacak (model ~14 m; plan 54 m).
+- **Dünya aktarımı (Oturum 23):** Unity'de uçarak termiklerin yeni görünüşüne ve saydamlığına, zemin renklerine, yollara ve simge yapıların yerine bakılacak.
 - **Takılma denemesi (Oturum 20):** Modellerin yanında yürü, üstlerine zıpla. Yeni davranışlar: kenarın ucunda konulmaz, dışarı kayılır; iki yüzey arasında düşemezse olduğu yere konulur. Kodla yapılan deneme yalnızca tam sıkışmayı yakalar.
 - **Oturum 18 testleri tamam (Safa, Oturum 19):** yerde hareket, eğim ve kayma, termik. Rüzgâr çizgilerinin ayarı polish olarak sonra. Doğrulanmamış şüphe: termikte ileri hız `yavasBurunAcisi` yüzünden kendiliğinden artıyor olabilir.
 - **Oturum 17 testleri tamam (Safa, Oturum 18); ayrıntılı polish ileride.** Kapaklanma ve ragdoll ayrıntısı aşağıdaki notlarda.
@@ -301,7 +303,6 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - Orta ve Düşük ayarda deniz, sis ve faset görünümü RX 560'ta denenecek.
 - Nehirler ve 2 katına çıkan keşif adaları oyunda uçarak görülecek.
 - `kasif` ilk gerçek işte denenecek (`kodcu` Oturum 11'de, `usta` Oturum 13'te çalıştı).
-- **Düzeltilen modeller (Oturum 23) Safa'nın onayını bekliyor:** Önizlemeler `Others/Storky-Others/Varliklar/<Ad>/2026-12-09_<Ad>_{Elle,Boyali,Duzeltilmis}_Onizleme.png`. Elle yapılanlar `Kaynak/Blender/YapiKiti.py` ile (Belediye, Can Kulesi, Meclis, Fabrika, makineler, masalar, paketler, korkuluk, yelkenli vb.); 9 model Meshy'de yeniden üretilip `Varliklar/2026-12-09_MeshyPaleteBoya.py` ile palete oturtuldu (Meshy dokusu yalnızca renk referansı). Onaydan sonra Unity'ye alınacak. Fabrika konsept görselsiz yapıldı.
 
 ## Sonraki oturum için notlar
 
