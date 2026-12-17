@@ -267,6 +267,7 @@ def merdiven(n):
     for i in range(adim):
         xa = x0 + run * i
         n.kutu((xa + run / 2, (y0 + y1) / 2, rise * (i + 1) - 0.03), (run + 0.04, y1 - y0, 0.06), ("D3.3", "D3.4")[i % 2])
+        n.kutu((xa + 0.03, (y0 + y1) / 2, rise * i + rise / 2), (0.05, y1 - y0 - 0.1, rise), "D3.12")   # rıht
     for y in (y0 + 0.08, y1 - 0.08):                                   # yan kirişler
         n.boru([(x0 - 0.1, y, 0.3), (x1, y, ASMA_Z + 0.05)], 1.0, "D3.12", kesit=[(-0.05, -0.3), (0.05, -0.3), (0.05, 0.05), (-0.05, 0.05)],
                yukari=(-ASMA_Z, 0, x1 - x0))
@@ -282,56 +283,63 @@ def merdiven(n):
 
 
 def ofis(n):
+    """Kapalı oda: kalın duvarlar (dışı tuğla, içi lambri ve sıva), sol duvarda kapısız geçit, salona bakan camlı pencere."""
     x0, x1, y0, y1 = OFIS
     z0, z1 = ASMA_Z, ASMA_Z + OFIS_YUK
-    lam = 0.9                                                         # ahşap lambri yüksekliği
-    # iç yüzler: arka ve sağ duvara krem sıva + lambri
-    for (P, yon) in (([(x0, y0 + 0.02), (x1, y0 + 0.02)], (0, 1, 0)), ([(x1 - 0.02, y0), (x1 - 0.02, y1)], (-1, 0, 0))):
-        (ax, ay), (bx, by) = P
-        yuz(n, [(ax, ay, z0), (bx, by, z0), (bx, by, z0 + lam), (ax, ay, z0 + lam)], "D3.12", yon)
-        yuz(n, [(ax, ay, z0 + lam), (bx, by, z0 + lam), (bx, by, z1), (ax, ay, z1)], KREM, yon)
-        d = Vector(yon) * 0.03
-        n.boru([(ax + d.x, ay + d.y, z0 + lam), (bx + d.x, by + d.y, z0 + lam)], 1.0, "D3.13",
-               kesit=[(-0.03, -0.03), (0.03, -0.03), (0.03, 0.03), (-0.03, 0.03)])
-    # ön duvar (y1): altı dolu, üstü açık pencere (kayıtlı); dışı tuğla, içi lambri
-    t = 0.15
-    ya, yi = y1 + t / 2, y1 - t / 2
-    pz = z0 + 1.0
-    yuz(n, [(x0, ya, z0), (x1, ya, z0), (x1, ya, pz), (x0, ya, pz)], TUGLA, (0, 1, 0))
-    yuz(n, [(x0, yi, z0), (x1, yi, z0), (x1, yi, pz), (x0, yi, pz)], "D3.12", (0, -1, 0))
-    yuz(n, [(x0, ya, z1 - 0.3), (x1, ya, z1 - 0.3), (x1, ya, z1), (x0, ya, z1)], TUGLA, (0, 1, 0))
-    yuz(n, [(x0, yi, z1 - 0.3), (x1, yi, z1 - 0.3), (x1, yi, z1), (x0, yi, z1)], KREM, (0, -1, 0))
-    n.kutu(((x0 + x1) / 2, y1, pz + 0.03), (x1 - x0, t + 0.12, 0.06), KREM)         # denizlik
-    yuz(n, [(x0, ya, z1 - 0.3), (x1, ya, z1 - 0.3), (x1, yi, z1 - 0.3), (x0, yi, z1 - 0.3)], KREM, (0, 0, -1))
-    m = 5
-    for i in range(m + 1):                                            # dikey kayıtlar
-        xx = x0 + 0.06 + (x1 - x0 - 0.12) * i / m
-        n.kutu((xx, y1, (pz + z1 - 0.3) / 2), (0.1 if i in (0, m) else 0.07, t, z1 - 0.3 - pz), KREM)
-    n.kutu(((x0 + x1) / 2, y1, pz + (z1 - 0.3 - pz) * 0.62), (x1 - x0, t * 0.8, 0.07), KREM)
-    # sol duvar (x0): kapısız geçit; dışı tuğla, içi sıva ve lambri
-    gy0, gy1, gz = -11.3, -9.7, z0 + 2.3
-    xa, xi = x0 - t / 2, x0 + t / 2
-    for (ya0, ya1, za0, za1) in ((y0, gy0, z0, z1), (gy1, y1 - t / 2, z0, z1), (gy0, gy1, gz, z1)):
-        yuz(n, [(xa, ya0, za0), (xa, ya1, za0), (xa, ya1, za1), (xa, ya0, za1)], TUGLA, (-1, 0, 0))
-        yuz(n, [(xi, ya0, za0), (xi, ya1, za0), (xi, ya1, min(za1, z0 + lam) if za0 == z0 else za0), (xi, ya0, min(za1, z0 + lam) if za0 == z0 else za0)], "D3.12", (1, 0, 0)) if za0 == z0 else None
-        yuz(n, [(xi, ya0, max(za0, z0 + lam)), (xi, ya1, max(za0, z0 + lam)), (xi, ya1, za1), (xi, ya0, za1)], KREM, (1, 0, 0))
-    for yy, s in ((gy0, 1), (gy1, -1)):                               # geçit kenarları ve kasası
-        yuz(n, [(xa, yy, z0), (xi, yy, z0), (xi, yy, gz), (xa, yy, gz)], "D3.12", (0, s, 0))
-        n.kutu((x0, yy + s * 0.05, (z0 + gz) / 2), (t + 0.08, 0.1, gz - z0), "D3.13")
-    yuz(n, [(xa, gy0, gz), (xi, gy0, gz), (xi, gy1, gz), (xa, gy1, gz)], "D3.12", (0, 0, -1))
-    n.kutu((x0, (gy0 + gy1) / 2, gz + 0.05), (t + 0.08, gy1 - gy0 + 0.2, 0.1), "D3.13")
-    # tavan: içi krem, üstü ve kenarları
-    yuz(n, [(x0, y0, z1), (x1, y0, z1), (x1, y1 + t / 2, z1), (x0, y1 + t / 2, z1)], KREM, (0, 0, -1))
-    n.kutu(((x0 + x1) / 2, (y0 + y1 + t / 2) / 2, z1 + 0.12), (x1 - x0 + 0.3, y1 - y0 + t / 2 + 0.3, 0.24), "D7.2")
-    n.boru([(x1 - 0.03, y0 + 0.03, z1 - 0.06), (x0 + 0.1, y0 + 0.03, z1 - 0.06)], 1.0, "D3.13",
-           kesit=[(-0.05, -0.05), (0.05, -0.05), (0.05, 0.05), (-0.05, 0.05)])
-    # çarpışma
-    n.c_kutu(((x0 + x1) / 2, y1, z0 + 1.6), (x1 - x0, t, 3.2))
-    n.c_kutu((x0, (y0 + gy0) / 2, z0 + 1.6), (t, gy0 - y0, 3.2))
-    n.c_kutu((x0, (gy1 + y1) / 2, z0 + 1.6), (t, y1 - gy1, 3.2))
-    n.c_kutu((x0, (gy0 + gy1) / 2, (gz + z1) / 2 + 0.2), (t, gy1 - gy0, z1 - gz + 0.4))
-    n.c_kutu(((x0 + x1) / 2, (y0 + y1) / 2, z1 + 0.12), (x1 - x0, y1 - y0, 0.24))
+    t, lam, e = 0.2, 0.9, 0.01
+    xd, yd = GX / 2, -GY / 2                                          # salon duvarları: arka ve sağ gövde bunlara dayanır
+    gy0, gy1, gz = -11.3, -9.7, z0 + 2.3                               # geçit
+    pz = z0 + 1.0                                                     # pencere eşiği
 
+    def blok(xa, xb, ya, yb, za, zb):
+        n.kutu(((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2), (xb - xa, yb - ya, zb - za), TUGLA, alt=False)
+        n.c_kutu(((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2), (xb - xa, yb - ya, zb - za))
+
+    def ic(P0, P1, za, zb, yon):                                      # iç yüz: altta lambri, üstte sıva, arada pervaz
+        for a, b, h in ((za, min(zb, z0 + lam), "D3.12"), (max(za, z0 + lam), zb, KREM)):
+            if b - a > 1e-3:
+                yuz(n, [(P0[0], P0[1], a), (P1[0], P1[1], a), (P1[0], P1[1], b), (P0[0], P0[1], b)], h, yon)
+        if za < z0 + lam < zb:
+            d = Vector(yon) * 0.03
+            n.boru([(P0[0] + d.x, P0[1] + d.y, z0 + lam), (P1[0] + d.x, P1[1] + d.y, z0 + lam)], 1.0, "D3.13",
+                   kesit=[(-0.03, -0.03), (0.03, -0.03), (0.03, 0.03), (-0.03, 0.03)], kapak=False)
+    xl = x0 + t / 2                                                   # sol duvarın iç yüzü
+    yf = y1 - t / 2                                                   # ön duvarın iç yüzü
+    blok(x0 - t / 2, xd, yd, y0, z0, z1)                              # arka
+    blok(x1, xd, y0, y1 + t / 2, z0, z1)                              # sağ
+    blok(x0 - t / 2, xl, y0, gy0, z0, z1)                             # sol: geçidin iki yanı ve üstü
+    blok(x0 - t / 2, xl, gy1, y1 + t / 2, z0, z1)
+    blok(x0 - t / 2, xl, gy0, gy1, gz, z1)
+    blok(xl, x1, yf, y1 + t / 2, z0, pz)                              # ön: pencere altı ve üstü
+    blok(xl, x1, yf, y1 + t / 2, z1 - 0.3, z1)
+    ic((xl, y0 + e), (x1, y0 + e), z0, z1, (0, 1, 0))
+    ic((x1 - e, y0), (x1 - e, yf), z0, z1, (-1, 0, 0))
+    ic((xl + e, y0), (xl + e, gy0), z0, z1, (1, 0, 0))
+    ic((xl + e, gy1), (xl + e, yf), z0, z1, (1, 0, 0))
+    ic((xl + e, gy0), (xl + e, gy1), gz, z1, (1, 0, 0))
+    ic((xl, yf - e), (x1, yf - e), z0, pz, (0, -1, 0))
+    ic((xl, yf - e), (x1, yf - e), z1 - 0.3, z1, (0, -1, 0))
+    # geçidin ahşap kasası
+    for yy, s in ((gy0, 1), (gy1, -1)):
+        n.kutu((x0, yy + s * 0.05, (z0 + gz) / 2), (t + 0.1, 0.1, gz - z0), "D3.13")
+    n.kutu((x0, (gy0 + gy1) / 2, gz + 0.05), (t + 0.1, gy1 - gy0 + 0.2, 0.1), "D3.13")
+    # pencere: kayıtlar, denizlik, cam (iki yüzlü, ayrı parça)
+    m = 5
+    for i in range(m + 1):
+        xx = xl + 0.05 + (x1 - xl - 0.1) * i / m
+        n.kutu((xx, y1, (pz + z1 - 0.3) / 2), (0.1 if i in (0, m) else 0.07, t, z1 - 0.3 - pz), KREM)
+    n.kutu(((xl + x1) / 2, y1, pz + (z1 - 0.3 - pz) * 0.62), (x1 - xl, t * 0.8, 0.07), KREM)
+    n.kutu(((xl + x1) / 2, y1, pz + 0.03), (x1 - xl, t + 0.14, 0.06), KREM)
+    n.parca("FabrikaIc_Pencere")
+    for yon in ((0, 1, 0), (0, -1, 0)):
+        yuz(n, [(xl, y1, pz), (x1, y1, pz), (x1, y1, z1 - 0.3), (xl, y1, z1 - 0.3)], "D11.14", yon)
+    n.govde()
+    # tavan: salon duvarlarına kadar uzanan kalın döşeme, içte korniş
+    n.kutu(((x0 - t / 2 + xd) / 2, (yd + y1 + t / 2) / 2, z1 + 0.12), (xd - x0 + t / 2, y1 + t / 2 - yd, 0.24), "D7.2")
+    n.c_kutu(((x0 - t / 2 + xd) / 2, (yd + y1 + t / 2) / 2, z1 + 0.12), (xd - x0 + t / 2, y1 + t / 2 - yd, 0.24))
+    for P in (((x1, y0 + 0.04), (xl, y0 + 0.04)), ((x1 - 0.04, yf), (x1 - 0.04, y0))):
+        n.boru([(P[0][0], P[0][1], z1 - 0.06), (P[1][0], P[1][1], z1 - 0.06)], 1.0, "D3.13",
+               kesit=[(-0.05, -0.05), (0.05, -0.05), (0.05, 0.05), (-0.05, 0.05)], kapak=False)
 
 # ---------------------------------------------------------------- Eşyalar
 @model
@@ -449,6 +457,142 @@ def Hali02():
             yuz(n, [(x, y - 0.015, 0.006), (x + sx * 0.09, y - 0.012, 0.004), (x + sx * 0.09, y + 0.012, 0.004), (x, y + 0.015, 0.006)],
                 "D5.13", (0, 0, 1))
     n.bitir("", leylek=True)
+
+
+def paket(n, c, b, renk, kurdele, don=0, fiyonk=True):
+    """Kurdeleli hediye kutusu: kutu, iki çapraz kurdele şeridi, üstte fiyonk."""
+    x, y, z = c
+    with n.yer((x, y, z), (0, 0, don)):
+        n.kutu((0, 0, b[2] / 2), b, renk, alt=False)
+        n.kutu((0, 0, b[2] / 2 + 0.004), (b[0] + 0.01, 0.05, b[2] + 0.01), kurdele, alt=False)
+        n.kutu((0, 0, b[2] / 2 + 0.004), (0.05, b[1] + 0.01, b[2] + 0.01), kurdele, alt=False)
+        for s in ((-1, 1) if fiyonk else ()):
+            n.kutu((s * 0.05, 0, b[2] + 0.03), (0.09, 0.03, 0.05), kurdele, don=(0, s * 25, 0))
+
+
+@model
+def DagitimMasasi01():
+    """Paket dağıtım tezgâhı (yenisi, Safa Oturum 31: eskisi küçük ve rafları dayanaksızdı). 3,4 x 1,4 m, tabla 0,85 m;
+    arkasında tablaya oturan güvercinlikli raf (2,25 m), altta boydan boya ikinci raf. Ön +Y."""
+    n = Nesne("DagitimMasasi01", tohum=7)
+    W, D, H = 3.4, 1.4, 0.85
+    AH, AY = "D3.13", "D3.12"                                         # ahşap açık, koyu
+    n.kutu((0, 0, H - 0.04), (W, D, 0.08), "D3.4", pah=0.02)           # tabla
+    n.kutu((0, D / 2 - 0.05, H - 0.13), (W - 0.2, 0.04, 0.12), AY)     # ön kuşak
+    for x in (-W / 2 + 0.1, 0, W / 2 - 0.1):                          # ayaklar ve alt raf kuşakları
+        for y in (-D / 2 + 0.1, D / 2 - 0.1):
+            n.kutu((x, y, (H - 0.08) / 2), (0.12, 0.12, H - 0.08), AY, alt=False)
+        n.kutu((x, 0, 0.2), (0.08, D - 0.2, 0.08), AY)
+    for y in (-D / 2 + 0.1, D / 2 - 0.1):
+        n.kutu((0, y, 0.2), (W - 0.2, 0.08, 0.08), AY)
+    n.kutu((0, 0, 0.26), (W - 0.24, D - 0.24, 0.04), "D3.3")           # alt raf
+    # güvercinlikli raf: yan panolar ve arkalık tablaya oturur
+    rz0, rz1, rd = H, 2.25, 0.42
+    ry = -D / 2 + rd / 2
+    for x in (-W / 2 + 0.05, W / 2 - 0.05):
+        n.kutu((x, ry, (rz0 + rz1) / 2), (0.1, rd, rz1 - rz0), AH)
+    n.kutu((0, -D / 2 + 0.02, (rz0 + rz1) / 2), (W - 0.1, 0.04, rz1 - rz0), AY)
+    n.kutu((0, ry + 0.03, rz1 + 0.05), (W + 0.08, rd + 0.1, 0.1), AH, pah=0.02)   # taç
+    raflar = [rz0 + 0.3, rz0 + 0.65, rz0 + 1.0]
+    for z in raflar:
+        n.kutu((0, ry, z), (W - 0.2, rd, 0.04), AH)
+    for k in range(1, 6):                                             # bölmeler
+        x = -W / 2 + 0.1 + (W - 0.2) * k / 6
+        n.kutu((x, ry, (raflar[0] + rz1) / 2), (0.035, rd, rz1 - raflar[0]), AH)
+    # paketler: raflarda, tablada ve alt rafta
+    renk = ["D10.0", "D10.2", "D10.3", "D10.4", "D10.5", "D10.13", "D13.7"]
+    kur = ["D13.0", "D13.5", "D13.2", "D13.7"]
+    r = n.rng
+    for i, z in enumerate([raflar[0], raflar[1], raflar[2]]):
+        for k in range(6):
+            if r.random() < 0.3:
+                continue
+            x = -W / 2 + 0.1 + (W - 0.2) * (k + 0.5) / 6
+            s = r.uniform(0.18, 0.26)
+            paket(n, (x, ry + 0.03, z + 0.02), (s * 1.3, s, s * 0.9), r.choice(renk), r.choice(kur), r.uniform(-10, 10), False)
+    for (x, y, s) in ((-1.1, 0.25, 0.34), (-0.65, 0.35, 0.26), (0.5, 0.3, 0.3), (1.15, 0.15, 0.4), (1.2, 0.2, 0.24)):
+        paket(n, (x, y, H + (0.42 if s == 0.24 else 0)), (s * 1.2, s, s * 0.8), r.choice(renk), r.choice(kur), r.uniform(-20, 20))
+    for x in (-1.1, -0.4, 0.5, 1.1):
+        s = r.uniform(0.3, 0.38)
+        paket(n, (x, r.uniform(-0.1, 0.1), 0.28), (s * 1.3, s, s * 0.8), r.choice(renk), r.choice(kur), r.uniform(-15, 15))
+    # kurdele makarası ve etiket kâğıtları
+    n.torna([(0.0, 0.0), (0.1, 0.0), (0.1, 0.02), (0.07, 0.02), (0.07, 0.1), (0.1, 0.1), (0.1, 0.12), (0.0, 0.12)],
+            ["D3.13", "D3.13", "D13.0", "D13.0", "D13.0", "D3.13", "D3.13"], kenar=8, c=(-0.1, 0.35, H), don=(90, 0, 0))
+    for i in range(3):
+        n.kutu((0.05 + i * 0.03, 0.45 - i * 0.02, H + 0.003 + i * 0.002), (0.18, 0.12, 0.004), "D13.7", don=(0, 0, 8 * i - 8))
+    n.c_kutu((0, 0, H / 2), (W, D, H))
+    n.c_kutu((0, ry, (rz0 + rz1) / 2 + 0.05), (W, rd, rz1 - rz0 + 0.1))
+    n.bitir("", gorunus=[((0.45, 1, 0.5), 1.1), ((-0.8, 0.7, 0.6), 1.1), ((0, 1, 0.3), 1.0)], leylek=True)
+
+
+@model
+def KumandaPaneli01():
+    """Eski model 1,4 ölçekte (2,17 x 1,25 x 1,99 m; Safa Oturum 31: biraz büyüsün)."""
+    n = Nesne("KumandaPaneli01")
+    with n.yer((0, 0, 0), (0, 0, 0), 1.4):
+        n.fbx(os.path.join(BEGENDIM, "KumandaPaneli01.fbx"), carpisma=False)
+    n.c_kutu((0, 0, 1.0), (2.17, 1.25, 2.0))
+    n.bitir("", leylek=True)
+
+
+# kabloların bağlandığı makine yerleri (salon düzeniyle birlikte; pivot salonun ortası)
+KABLOLAR = [
+    # (yol noktaları, yarıçap, renk); z=None yerde yatar. Duvara çıkışlar pencere ve duvar ayağı aralarındadır.
+    ([(0.4, 3.0, 0.35), (0.3, 2.6, None), (-0.6, 2.25, None), (-1.0, 1.75, 0.5)], 0.04, "D13.8"),
+    ([(0.1, 3.2, 0.3), (-2.0, 3.3, None), (-4.6, 3.0, None), (-5.2, 2.55, 0.6)], 0.05, "D11.0"),
+    ([(-0.2, 3.4, 0.5), (-2.2, 3.6, None), (-4.8, 3.3, None), (-5.4, 2.6, 1.1)], 0.035, "D13.0"),
+    ([(1.4, 4.2, 0.3), (1.8, 6.0, None), (2.4, 10.0, None), (2.75, 12.5, None), (2.75, 12.86, 0.3), (2.75, 12.86, 3.7)], 0.05, "D11.0"),
+    ([(1.7, 4.0, 0.4), (2.2, 5.8, None), (2.8, 9.8, None), (3.05, 12.5, None), (3.05, 12.86, 0.3), (3.05, 12.86, 3.7)], 0.04, "D13.2"),
+    ([(-1.3, 0.3, 0.3), (-1.6, -3.0, None), (-2.1, -9.0, None), (-2.5, -12.4, None), (-2.5, -12.86, 0.3), (-2.5, -12.86, 4.3)], 0.05, "D13.8"),
+    ([(-8.2, -0.55, 0.7), (-8.5, -1.6, None), (-9.6, -7.0, None), (-10.4, -12.4, None), (-10.4, -12.86, 0.3), (-10.4, -12.86, 4.3)], 0.06, "D11.0"),
+    ([(-9.5, 0.4, 0.5), (-10.4, -2.6, None), (-11.8, -6.8, None), (-12.4, -8.4, 0.6)], 0.05, "D13.8"),
+    ([(-14.5, -9.4, 0.7), (-15.4, -9.0, None), (-16.4, -8.7, 0.9)], 0.06, "D11.0"),
+    ([(16.6, 1.2, 0.45), (18.0, 1.1, None), (21.0, 0.85, None), (21.5, 0.8, None), (21.86, 0.8, 0.3), (21.86, 0.8, 4.3)], 0.05, "D13.8"),
+    ([(14.6, 1.9, 0.35), (12.0, 2.6, None), (6.0, 3.3, None), (2.3, 3.8, 0.35)], 0.045, "D11.0"),
+    ([(-21.86, -8.3, 4.4), (-21.0, -8.3, 3.5), (-20.4, -8.1, 3.2)], 0.05, "D13.8"),
+    ([(-8.6, -12.86, 6.6), (-8.2, -7.0, 5.0), (-7.4, -1.5, 4.5), (-7.2, -0.2, 4.1)], 0.045, "D11.0"),
+]
+KUTULAR = [(2.9, 13.0, 3.95, 180), (-2.5, -13.0, 4.55, 0), (-10.4, -13.0, 4.55, 0), (22.0, 0.8, 4.55, 90),
+           (-22.0, -8.3, 4.65, -90), (-8.6, -13.0, 6.85, 0)]
+
+def egri(P, adim=0.6):
+    """Catmull-Rom: noktalardan yumuşak yol; düz uzun parçalar az noktayla geçer."""
+    P = [Vector(p) for p in P]
+    Q = [P[0]]
+    for i in range(len(P) - 1):
+        a, b = P[max(i - 1, 0)], P[i]
+        c, d = P[i + 1], P[min(i + 2, len(P) - 1)]
+        k = max(1, min(6, round((c - b).length / adim)))
+        if (c - b).length > 3:
+            k = 3
+        for j in range(1, k + 1):
+            t = j / k
+            Q.append(0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t ** 3))
+    return Q
+
+
+@model
+def FabrikaKablolari01():
+    """Makinelerden yere, oradan duvara ve duvardaki dağıtım kutularına giden kablolar. Pivot salonun ortası
+    (FabrikaIc ile aynı yere konur); makinelerin salondaki yerine göre çekilmiştir."""
+    n = Nesne("FabrikaKablolari01")
+    for P, r, h in KABLOLAR:
+        Q = egri([(x, y, r if z is None else z) for x, y, z in P])
+        for q in Q:                                                   # yerdekiler yere değsin
+            q.z = max(q.z, r)
+        n.boru([tuple(q) for q in Q], r, h, kenar=5)
+        if abs(P[-1][1]) > 12.8 or abs(P[-1][0]) > 21.8:              # duvara tırmanan kısım: kelepçeler
+            x, y, _ = P[-1]
+            for z in (1.0, 2.2, 3.2):
+                duz = abs(y) > 12.8
+                n.kutu((x, y + (0.07 if y < 0 else -0.07) * duz, z) if duz else (x + (0.07 if x < 0 else -0.07), y, z),
+                       (0.16, 0.14, 0.06) if duz else (0.14, 0.16, 0.06), "D11.3")
+    for x, y, z, d in KUTULAR:                                        # duvardaki dağıtım kutuları
+        with n.yer((x, y, z), (0, 0, d)):
+            n.kutu((0, 0.09, 0), (0.5, 0.18, 0.6), "D11.3", pah=0.02)
+            n.kutu((0, 0.185, 0.05), (0.4, 0.02, 0.4), "D11.4")
+            n.kutu((0.12, 0.2, -0.18), (0.05, 0.03, 0.08), "D11.10")
+    n.bitir("", gorunus=[((0.3, 0.7, 0.8), 1.0), ((-0.5, -0.6, 0.8), 1.0), ((0, 0.01, 1), 1.0)], leylek=False)
 
 
 # ---------------------------------------------------------------- Düzeltilen modeller
