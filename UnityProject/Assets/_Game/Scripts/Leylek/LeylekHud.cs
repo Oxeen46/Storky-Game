@@ -94,7 +94,7 @@ public class LeylekHud : MonoBehaviour
 
     void OnGUI()
     {
-        if (leylek == null || AyarlarMenusu.Acik || HaritaEkrani.Acik || AcilisEkrani.Acik) return;
+        if (leylek == null || AyarlarMenusu.Acik || HaritaEkrani.Acik || AcilisEkrani.Acik || HataBildirimi.Acik) return;
         float olcek = Screen.height / 1080f;
 
         StaminaCiz(olcek);

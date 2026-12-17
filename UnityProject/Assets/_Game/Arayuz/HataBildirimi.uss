@@ -1,0 +1,69 @@
+/* Hata bildirimi (test sürümü). Görünüm AyarlarMenusu.uss ile ortaktır. */
+.hata-perde {
+    background-color: rgba(12, 28, 40, 0.30);
+}
+
+.hata-panel {
+    width: 880px;
+    padding: 28px 36px;
+}
+
+.hata-baslik {
+    margin-bottom: 6px;
+    font-size: 36px;
+}
+
+.hata-bolge {
+    margin-bottom: 14px;
+    font-size: 22px;
+}
+
+.hata-turler {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.hata-tur {
+    flex-grow: 0;
+    flex-basis: auto;
+    width: 150px;
+    height: 48px;
+    margin: 4px;
+    font-size: 21px;
+}
+
+.hata-etiket {
+    margin: 4px 4px 2px 4px;
+    font-size: 20px;
+    color: rgb(96, 110, 116);
+}
+
+.hata-not {
+    height: 52px;
+    margin: 0 4px 10px 4px;
+    font-size: 22px;
+}
+
+.hata-not > .unity-text-field__input {
+    border-width: 3px;
+    border-color: rgb(30, 122, 140);
+    border-radius: 10px;
+    background-color: rgb(255, 255, 255);
+    color: rgb(38, 62, 78);
+    -unity-text-align: middle-left;
+    padding: 0 10px;
+}
+
+.hata-bildirim {
+    position: absolute;
+    right: 32px;
+    top: 28px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    background-color: rgb(250, 243, 228);
+    color: rgb(38, 62, 78);
+    font-size: 24px;
+    -unity-font-style: bold;
+}

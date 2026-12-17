@@ -33,7 +33,7 @@ public static class Metinler
         ["nasil.5.baslik"] = "Takeoff and Jumping",
         ["nasil.5.satirlar"] = "On the ground, A jumps. Hold it to jump higher. Press A again in the air to take off.\nTake off while running (R2) to start flying faster.",
         ["nasil.6.baslik"] = "More",
-        ["nasil.6.satirlar"] = "L1 / R1 tilt the stork sideways to slip through narrow gaps and turn sharply.\nR3 moves the camera behind the stork.\nSelect opens the map. In this test version you can teleport from it.",
+        ["nasil.6.satirlar"] = "L1 / R1 tilt the stork sideways to slip through narrow gaps and turn sharply.\nR3 moves the camera behind the stork.\nSelect opens the map. In this test version you can teleport from it.\nF4 or D-pad Down: report a problem (test version). Reports go to the HataNotlari folder next to the game.",
         ["nasil.7.baslik"] = "Gamepad",
         ["nasil.7.satirlar"] = "Left Stick: walk on the ground, steer and pitch in the air\nRight Stick: camera\nA: jump, take off, flap, open wings\nR2: run / boost      L2: brake\nL1 / R1: air roll      R3: center camera\nSelect: map      Start: pause",
         ["nasil.8.baslik"] = "Keyboard and Mouse",
@@ -41,6 +41,21 @@ public static class Metinler
 
         // Harita (şimdilik ışınlanma aracı)
         ["harita.bilgi"] = "Left Stick / D-Pad: Select    A: Teleport    R2 / L2: Zoom    Right Stick: Move    B: Close",
+
+        // Hata bildirimi (test sürümü)
+        ["hata.baslik"] = "Report a Problem",
+        ["hata.bolge"] = "Area: {0}",
+        ["hata.tur.Yerlesim"] = "Placement",
+        ["hata.tur.Carpisma"] = "Collision",
+        ["hata.tur.Arazi"] = "Terrain",
+        ["hata.tur.Model"] = "Model",
+        ["hata.tur.Gorsel"] = "Visual",
+        ["hata.tur.Oynanis"] = "Gameplay",
+        ["hata.tur.Diger"] = "Other",
+        ["hata.not"] = "Note (optional)",
+        ["hata.bilgi"] = "Enter / A: Save     Esc / B: Cancel     D-pad: type",
+        ["hata.kaydedildi"] = "Report #{0} saved",
+        ["hata.hata"] = "Could not save the report",
 
         // Grafik
         ["grafik.kalite"] = "Quality",

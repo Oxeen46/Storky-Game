@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="AyarlarMenusu.uss" />
+    <ui:Style src="HataBildirimi.uss" />
+    <ui:VisualElement name="kok" class="perde hata-perde">
+        <ui:VisualElement name="panel" class="panel hata-panel">
+            <ui:Label name="baslik" class="baslik hata-baslik" />
+            <ui:Label name="bolge" class="bilgi hata-bolge" />
+            <ui:VisualElement name="turler" class="hata-turler" />
+            <ui:Label name="notEtiketi" class="hata-etiket" />
+            <ui:TextField name="not" class="hata-not" max-length="300" />
+            <ui:Label name="bilgi" class="bilgi" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:Label name="bildirim" class="hata-bildirim gizli" picking-mode="Ignore" />
+</ui:UXML>
