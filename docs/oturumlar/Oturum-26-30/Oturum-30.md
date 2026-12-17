@@ -12,7 +12,7 @@
 ## Kararlar
 
 - Hata bildirimi final sürümden önce kaldırılacak (Safa); kaldırma listesi DURUM'da.
-- İç mekânlar (Safa onayladı; DURUM ve planda, KARARLAR'a işlenmesi Safa'ya soruldu): oynanabilir iki sahne (Storky'nin evi; fabrika içi + asma kattaki kapısız Simoné ofisi), çizgi roman için çocuk odası seti; kapıda etkileşim → siyah ekran; pencere kararı sürüyor (360° görüntü); yalnızca zorunlu etkileşimler, evde pano yok, gramofon yok; ev içi dıştan 1,2 kat; fabrika salonu binanın yarısı; evde koşma kapalı; içeride kaydedilen oyun kapının önünde başlar; Omar, Janice, Simoné yürümez.
+- İç mekânlar (Safa onayladı; KARARLAR "İç mekânlar", "İç mekânda", "Pencereden dışarısı"): oynanabilir iki sahne (Storky'nin evi; fabrika içi + asma kattaki kapısız Simoné ofisi), çizgi roman için çocuk odası seti; kapıda etkileşim → siyah ekran; pencere kararı sürüyor (360° görüntü); yalnızca zorunlu etkileşimler, evde pano yok, gramofon yok; ev içi dıştan 1,2 kat; fabrika salonu binanın yarısı; evde koşma kapalı; içeride kaydedilen oyun kapının önünde başlar; Omar, Janice, Simoné yürümez.
 - Sonraya: gece görevinden sonra sabah ev içinde mi uyanılır.
 
 ## Test bekleyenler
