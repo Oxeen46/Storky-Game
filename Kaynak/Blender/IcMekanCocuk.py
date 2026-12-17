@@ -12,6 +12,7 @@ exec(open(r"C:\Users\SafaMaras\Documents\GitHub\Storky-Game\Kaynak\Blender\Kalit
 
 CIKTI = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\KararAlinmadi\2026-12-17"
 TARIH = "2026-12-17"
+BEGENDIM = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\Begendim"
 
 
 # ---------------------------------------------------------------- Ölçüler ve renkler
@@ -110,10 +111,9 @@ def CocukOdasiIc():
 
 
 # ---------------------------------------------------------------- Eşyalar
-@model
-def CocukYatagi01():
+def yatak(ad, yama, tohum):
     """Tek kişilik ahşap çocuk yatağı (0,95 x 1,9 m): topuzlu dikmeler, çıtalı başlık, yamalı yorgan. Baş -Y, ayak +Y."""
-    n = Nesne("CocukYatagi01", tohum=11)
+    n = Nesne(ad, tohum=tohum)
     W, L = 0.95, 1.9
     hx, hy = W / 2, L / 2
     for y, boy in ((-hy + 0.03, 0.95), (hy - 0.03, 0.68)):           # dikmeler ve topuzlar
@@ -146,7 +146,6 @@ def CocukYatagi01():
         izgara.append(s)
     son = izgara[-1]                                                  # ayak ucunda aşağı sarkan kenar
     izgara.append([(x, y + 0.03, 0.34) for x, y, z in son])
-    yama = ["D13.0", "D13.1", "D13.2", "D13.3", "D13.4", "D13.5", "D13.6", "D13.9", "D10.4", "D10.1"]
     r = n.rng
     tablo = {}
 
@@ -161,6 +160,50 @@ def CocukYatagi01():
     n.c_kutu((0, -hy + 0.03, 0.5), (W, 0.08, 0.95))
     n.bitir("", gorunus=[((0.7, 0.8, 0.7), 1.0), ((-0.8, -0.5, 0.8), 1.0), ((0.05, 0.1, 1), 1.0)], leylek=False)
 
+
+@model
+def CocukYatagi01():
+    """Kızın yatağı (açılış sahnesi): sıcak ve canlı renkli yamalar."""
+    yatak("CocukYatagi01", ["D13.0", "D13.1", "D13.2", "D13.3", "D13.4", "D13.5", "D13.6", "D13.9", "D10.4", "D10.1"], 11)
+
+
+@model
+def CocukYatagi02():
+    """Timmy'nin yatağı (M5 sonu): aynı yatak, mavi ve yeşil ağırlıklı yamalar; oda aynı set olduğu için ayırt edici."""
+    yatak("CocukYatagi02", ["D13.3", "D13.4", "D13.5", "D13.10", "D13.11", "D13.12", "D9.4", "D9.9", "D13.2"], 12)
+
+
+@model
+def Gardirop02():
+    """Gardirop01'in kapakları ahşap boyanmış hâli (çocuk odası, konsepteki gibi ahşap gardırop)."""
+    n = Nesne("Gardirop02")
+    n.fbx(os.path.join(BEGENDIM, "Gardirop01.fbx"), carpisma=False)
+    hedef = hucre_uv("D3.4")
+    for f in n.bm.faces:
+        u = sum(l[n.uv].uv.x for l in f.loops) / len(f.loops)
+        v = sum(l[n.uv].uv.y for l in f.loops) / len(f.loops)
+        if (int((1 - v) * 16), int(u * 16)) == (10, 4):               # nane yeşili kapaklar
+            for l in f.loops:
+                l[n.uv].uv = hedef
+    n.c_kutu((0, 0, 0.95), (1.27, 0.85, 1.9))
+    n.bitir("", leylek=False)
+
+
+@model
+def OyuncakTekne01():
+    """Tahta oyuncak yelkenli (~0,3 m), Timmy'nin odası için. Boyu X ekseninde, pivot tabanın ortası."""
+    n = Nesne("OyuncakTekne01")
+    T = [(-0.14, -0.05), (0.05, -0.055), (0.15, 0.0), (0.05, 0.055), (-0.14, 0.05)]
+    P = [(x, y, 0.09) for x, y in T] + [(x * 0.8 + 0.01, y * 0.6, 0.0) for x, y in T]
+    k = len(T)
+    Y = [(i + k, (i + 1) % k + k, (i + 1) % k, i) for i in range(k)] + [tuple(range(2 * k - 1, k - 1, -1)), tuple(range(k))]
+    n.ag(P, Y, lambda i: "D3.4" if i == k + 1 else ("D13.0" if i < k else "D13.12"))
+    n.kutu((-0.02, 0, 0.1), (0.07, 0.07, 0.025), "D13.7")               # kamara
+    n.silindir((-0.02, 0, 0.09), (-0.02, 0, 0.36), 0.008, "D3.2", kenar=5)
+    n.yaprak([(-0.012, 0, 0.13), (-0.012, 0, 0.34), (0.11, 0, 0.13)], "D13.7")
+    n.yaprak([(-0.028, 0, 0.14), (-0.028, 0, 0.3), (-0.12, 0, 0.14)], "D13.7")
+    n.yaprak([(-0.02, 0, 0.36), (-0.02, 0, 0.33), (0.03, 0, 0.345)], "D13.2")
+    n.bitir("", gorunus=[((0.4, 1, 0.4), 1.0), ((-0.8, 0.6, 0.5), 1.0), ((0, 1, 0.1), 1.0)], leylek=False)
 
 @model
 def Ayicik01():
