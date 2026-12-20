@@ -119,8 +119,39 @@ public class LeylekHud : MonoBehaviour
             GUI.Label(r, metin, yaziStili);
         }
 
-        // Kararma
-        if (leylek.Karartma > 0f) Ciz(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, leylek.Karartma));
+        IcMekanGecisi gecis = IcMekanGecisi.Aktif;
+        if (gecis != null && gecis.Yakindaki != null)
+            EtkilesimCiz(olcek, Metinler.Al(gecis.Yakindaki.Cikis ? "etkilesim.cik" : "etkilesim.gir"));
+
+        // Kararma (kapaklanma ve kapı geçişi)
+        float karartma = Mathf.Max(leylek.Karartma, gecis != null ? gecis.Karartma : 0f);
+        if (karartma > 0f) Ciz(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, karartma));
+    }
+
+    // Etkileşim yazısı: ekranın alt ortasında koyu şerit; solda tuş, sağda ne yapacağı (ör. "F  Enter")
+    GUIStyle etkilesimStili;
+
+    void EtkilesimCiz(float olcek, string yazi)
+    {
+        if (Event.current.type != EventType.Repaint) return;
+        if (etkilesimStili == null)
+            etkilesimStili = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, wordWrap = false };
+        etkilesimStili.fontSize = Mathf.RoundToInt(28f * olcek);
+        string tus = Tuslar.Ad(Tuslar.Islem.Etkilesim, LeylekGiris.GamepadKullaniliyor ? Tuslar.Cihaz.Gamepad : Tuslar.Cihaz.KlavyeFare);
+
+        float pay = 12f * olcek, tusBoy = 44f * olcek;
+        float tusGen = Mathf.Max(tusBoy, etkilesimStili.CalcSize(new GUIContent(tus)).x + pay * 2f);
+        float yaziGen = etkilesimStili.CalcSize(new GUIContent(yazi)).x + pay * 2f;
+        var kutu = new Rect(0f, Screen.height * 0.78f, tusGen + yaziGen + pay * 2f, tusBoy + pay * 2f);
+        kutu.x = (Screen.width - kutu.width) * 0.5f;
+        var tusKutu = new Rect(kutu.x + pay, kutu.y + pay, tusGen, tusBoy);
+
+        GUI.DrawTexture(kutu, beyazDoku, ScaleMode.StretchToFill, true, 0f, new Color(0.08f, 0.1f, 0.14f, 0.8f), 0f, 16f * olcek);
+        GUI.DrawTexture(tusKutu, beyazDoku, ScaleMode.StretchToFill, true, 0f, new Color(1f, 0.97f, 0.9f), 0f, 9f * olcek);
+        etkilesimStili.normal.textColor = new Color(0.08f, 0.1f, 0.14f);
+        GUI.Label(tusKutu, tus, etkilesimStili);
+        etkilesimStili.normal.textColor = new Color(1f, 0.97f, 0.9f);
+        GUI.Label(new Rect(tusKutu.xMax + pay * 0.5f, tusKutu.y, yaziGen, tusBoy), yazi, etkilesimStili);
     }
 
     // Yuvarlak stamina göstergesi. Dolu ve sakinken ~1,5 sn sonra söner; yer etkisinde ve stamina yetmeyince görünür.

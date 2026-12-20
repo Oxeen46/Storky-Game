@@ -1812,6 +1812,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 819
   denizUstuEnAz: 0.4
+  icYaricap: 0.2
+  icEnAzMesafe: 1.7
+  icEnFazlaPitch: 80
+  icGizlemeMesafesi: 0.6
 --- !u!1001 &401161207
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4102,6 +4106,53 @@ MonoBehaviour:
   cizgiDonmeHizi: 0.32
   cizgiKalinligi: {x: 0.3, y: 0.6}
   izOrani: 0.13
+--- !u!1 &912418991
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 912418992}
+  - component: {fileID: 912418993}
+  m_Layer: 0
+  m_Name: FabrikaKapisi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &912418992
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912418991}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: -2620, y: 8.17, z: 380.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1758176537}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &912418993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912418991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d06c25ac192a3e841b19cc69775fcdf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KapiGecisi
+  icSahne: FabrikaIc
+  alan: {x: 7, y: 3}
+  varisUzakligi: 4
 --- !u!1001 &924837255
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7724,6 +7775,51 @@ MonoBehaviour:
   - {fileID: 2800000, guid: ee16d855cbc70e744accf755adbbda61, type: 3}
   - {fileID: 2800000, guid: 7c41505ec46ae044099779b72a26f345, type: 3}
   testSurumu: 1
+--- !u!1 &1756464747
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1756464749}
+  - component: {fileID: 1756464748}
+  m_Layer: 0
+  m_Name: IcMekanGecisi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1756464748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756464747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccb9f53348861684cbd5267a36326e9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IcMekanGecisi
+  kararmaSuresi: 0.35
+--- !u!4 &1756464749
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756464747}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1757295648
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7852,6 +7948,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2316209721511946255, guid: 559f4822dd5dcdd40b5c52a03ff0e336, type: 3}
   m_PrefabInstance: {fileID: 1758098302}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1758176536
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1758176537}
+  m_Layer: 0
+  m_Name: Kapilar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1758176537
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1758176536}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1976588150}
+  - {fileID: 912418992}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1769690073
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8722,6 +8851,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2158f9cc9c0f450458699347b59dc4de, type: 3}
   m_PrefabInstance: {fileID: 1966571130}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1976588149
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1976588150}
+  - component: {fileID: 1976588151}
+  m_Layer: 0
+  m_Name: StorkyEviKapisi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1976588150
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976588149}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.1736482, z: -0, w: 0.9848078}
+  m_LocalPosition: {x: -2931.8723, y: 5.59, z: 475.8591}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1758176537}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1976588151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976588149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d06c25ac192a3e841b19cc69775fcdf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KapiGecisi
+  icSahne: StorkyEviIc
+  alan: {x: 2, y: 1.8}
+  varisUzakligi: 2.2
 --- !u!1 &1979955817
 GameObject:
   m_ObjectHideFlags: 0
@@ -10043,3 +10219,5 @@ SceneRoots:
   - {fileID: 1729817664}
   - {fileID: 137231939}
   - {fileID: 1027056055}
+  - {fileID: 1756464749}
+  - {fileID: 1758176537}

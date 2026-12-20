@@ -32,9 +32,24 @@ public class LeylekGiris : MonoBehaviour
 
     bool ziplamaBekliyor, etkilesimBekliyor, kameraArkayaBekliyor;
 
+    // Son kullanılan cihaz: ekrandaki tuş adı buna göre yazılır
+    public static bool GamepadKullaniliyor { get; private set; }
+
+    static void CihazBul()
+    {
+        var pad = Gamepad.current;
+        if (pad != null && (pad.leftStick.ReadValue().sqrMagnitude > 0.1f || pad.rightStick.ReadValue().sqrMagnitude > 0.1f
+                            || pad.buttonSouth.isPressed || pad.buttonWest.isPressed || pad.rightTrigger.isPressed || pad.leftTrigger.isPressed))
+            GamepadKullaniliyor = true;
+        else if (pad == null || (Keyboard.current != null && Keyboard.current.anyKey.isPressed)
+                 || (Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 4f))
+            GamepadKullaniliyor = false;
+    }
+
     // Okuma
     void Update()
     {
+        CihazBul();
         Vector2 hareket = Vector2.zero, kamera = Vector2.zero;
         bool itme = false, fren = false, rollSol = false, rollSag = false, ziplamaBasili = false;
 

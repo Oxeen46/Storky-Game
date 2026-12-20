@@ -241,6 +241,10 @@ public class LeylekHareket : MonoBehaviour
     public bool Isinlandi => durum == Durum.Kapaklanma && isinlandi;
     public Vector3 KapaklanmaHizi => kapaklanmaHizi + Vector3.up * kapaklanmaDikey;
     public float Karartma { get; private set; }
+    // İç mekân kuralları (KARARLAR "İç mekânda"): uçma yok, evde koşma yok; IcMekanGecisi ayarlar
+    public bool IcMekan { get; set; }
+    public bool KosmaKapali { get; set; }
+    bool Kosuyor => giris.Itme && !KosmaKapali;
     public float YerUstu { get; private set; }
     public float YerUstuMesafe => YerUstu;
     public Vector3 Merkez => transform.position + Vector3.up * merkezYuksekligi;
@@ -406,7 +410,7 @@ public class LeylekHareket : MonoBehaviour
 
             // yüz henüz basılan yöne dönmediyse hız düşük tutulur
             Vector3 yon = Yon(yaw, 0f);
-            float hedefHiz = istek.magnitude * (giris.Itme ? kosmaHizi : yurumeHizi);
+            float hedefHiz = istek.magnitude * (Kosuyor ? kosmaHizi : yurumeHizi);
             hedefHiz *= Mathf.Lerp(0.4f, 1f, Mathf.Clamp01(Vector3.Dot(yon, istek.normalized)));
             Vector3 hedef = yon * hedefHiz;
             if (hizDegeri < 0.01f) yerHizi = Vector3.MoveTowards(yerHizi, hedef, yerIvmesi * dt);
@@ -459,11 +463,15 @@ public class LeylekHareket : MonoBehaviour
                 || duvar.normal.y >= egimCos)
                 break;
             Vector3 duvarYatay = new Vector3(duvar.normal.x, 0f, duvar.normal.z).normalized;
+            // yüzeye paralel ya da ondan uzağa gidiş çarpma değildir (iki eşya arasında sıkışıp kalınmasın, Oturum 32)
+            if (Vector3.Dot(yon, duvarYatay) > -0.01f) break;
             adim = Vector3.ProjectOnPlane(adim, duvarYatay);
             yerHizi = Vector3.ProjectOnPlane(yerHizi, duvarYatay);
             if (tur == 0) ilkDuvar = duvarYatay;
             else if (tur == 2 || Vector3.Dot(adim, ilkDuvar) < -1e-6f) adim = Vector3.zero;
         }
+        // adım tümüyle tıkandıysa eski hız da atılır; yoksa her karede aynı köşeye iter ve ters yöne basınca bile çıkılamaz
+        if (ilkDuvar != Vector3.zero && adim.sqrMagnitude <= 1e-10f) yerHizi = Vector3.zero;
 
         Vector3 yeni = konum + adim;
         if (!ZeminBul(yeni, basamak + 1f, out RaycastHit zemin))
@@ -527,7 +535,7 @@ public class LeylekHareket : MonoBehaviour
         Vector3 istek = sag * g.x + ileri * g.y;
         if (istek.sqrMagnitude > 1f) istek.Normalize();
 
-        float yatayHiz = Mathf.Max(yerHizi.magnitude, giris.Itme ? kosmaHizi : yurumeHizi);
+        float yatayHiz = Mathf.Max(yerHizi.magnitude, Kosuyor ? kosmaHizi : yurumeHizi);
         yerHizi = Vector3.MoveTowards(yerHizi, istek * yatayHiz, havadaKontrol * dt);
         if (istek.sqrMagnitude > 0.01f)
             yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(istek.x, istek.z) * Mathf.Rad2Deg, donmeHizi * dt);
@@ -538,6 +546,7 @@ public class LeylekHareket : MonoBehaviour
             // Pay küçüktür; havadaki sürenin büyük kısmında A kalkış yapar.
             if (dikeyHiz < 0f && YerUstu < ziplamaTamponYuksekligi)
                 ziplamaTamponZamani = Time.time;
+            else if (IcMekan) { }   // içeride uçulmaz
             else if (!ziplandi && YerUstu > kanatAcmaYuksekligi) { KanatAc(); return; }
             else { KalkisBaslat(); return; }
         }
@@ -980,7 +989,9 @@ public class LeylekHareket : MonoBehaviour
     // Başlangıç ve dönüş noktası arazi değişince (ör. termik tabanı) toprağın altında kalabilir: zemini yukarıdan arar
     Vector3 ZemineOtur(Vector3 konum)
     {
-        if (ZeminBul(konum + Vector3.up * zeminAramaYuksekligi, zeminAramaYuksekligi + 50f, out RaycastHit zemin))
+        // içeride yukarıdan aranırsa çatı bulunur
+        float yukari = IcMekan ? 0f : zeminAramaYuksekligi;
+        if (ZeminBul(konum + Vector3.up * yukari, yukari + 50f, out RaycastHit zemin))
             konum.y = zemin.point.y;
         return konum;
     }
@@ -1009,6 +1020,18 @@ public class LeylekHareket : MonoBehaviour
         isinlanmaBas = 0f;
         durumT = karartmaSuresi;
         Karartma = 1f;
+    }
+
+    // Kapı geçişi: leylek verilen noktada ayakta, duruyor olarak başlar; nokta yeni checkpoint olur
+    public void Yerlestir(Vector3 konum, float yeniYaw)
+    {
+        checkpointKonum = konum;
+        checkpointYaw = yeniYaw;
+        CheckpointeDon();
+        kaymaHizi = Vector3.zero;
+        durmaSayaci = 0f;
+        Gec(Durum.Yerde);
+        CheckpointKaydet();
     }
 
     // Yardımcılar

@@ -39,6 +39,10 @@ public static class Metinler
         ["nasil.8.baslik"] = "Keyboard and Mouse",
         ["nasil.8.satirlar"] = "W / S: nose down / up      A / D: turn\nLeft Click: jump / flap      Left Shift: run / boost\nRight Click: brake      Q / E: air roll\nMouse: camera      F: interact\nEsc: pause      F3: map",
 
+        // Etkileşim yazıları
+        ["etkilesim.gir"] = "Enter",
+        ["etkilesim.cik"] = "Exit",
+
         // Harita (şimdilik ışınlanma aracı)
         ["harita.bilgi"] = "Left Stick / D-Pad: Select    A: Teleport    R2 / L2: Zoom    Right Stick: Move    B: Close",
 

@@ -141,7 +141,7 @@ public class HataBildirimi : MonoBehaviour
         if (!Acik)
         {
             if (!acilisBekliyor) FpsGuncelle();
-            if (acilisBekliyor || AyarlarMenusu.Acik || AcilisEkrani.Acik || HaritaEkrani.Mesgul || Mesgul) return;
+            if (acilisBekliyor || AyarlarMenusu.Acik || AcilisEkrani.Acik || HaritaEkrani.Mesgul || IcMekanGecisi.Mesgul || Mesgul) return;
             bool ac = (klavye != null && klavye.f4Key.wasPressedThisFrame) || (gamepad != null && gamepad.dpad.down.wasPressedThisFrame);
             if (ac) StartCoroutine(AcRutini());
             return;
@@ -247,6 +247,7 @@ public class HataBildirimi : MonoBehaviour
 
     string BolgeBul(Vector3 p)
     {
+        if (IcMekanGecisi.Iceride) return IcMekanGecisi.YerAdi;
         if (veri == null || veri.noktalar == null) return "";
         NoktaVeri en = null;
         float enD = float.MaxValue;

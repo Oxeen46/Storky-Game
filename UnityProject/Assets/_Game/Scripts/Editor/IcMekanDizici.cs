@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 namespace Storky.Editor
 {
     // Kaynak/Dunya/IcMekanYerlesim.json'daki ic mekanlari ayri sahnelere dizer (Others/Storky-Others/IcMekanPlani.md).
-    // Sahneyi bastan kurar; sahnede elle yapilan degisiklik silinir. Sahneler Build Settings'e kapi gecisi yapilinca eklenir.
+    // Sahneyi bastan kurar; sahnede elle yapilan degisiklik silinir. Distaki giris kapilari Dunya sahnesinde, "Kapilar" altindadir.
     public static class IcMekanDizici
     {
         // Dosya yollari
@@ -92,6 +92,7 @@ namespace Storky.Editor
 
             IsikKur(ad);
             KameraKur(ad);
+            KuralKur(ad);
             if (!EditorSceneManager.SaveScene(sahne, sahneYolu)) throw new Exception("Sahne kaydedilemedi: " + ad);
             if (SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(sahne, true);
             return ad + ": " + adet + " model, " + ucgen + " ucgen";
@@ -188,6 +189,21 @@ namespace Storky.Editor
             else if (ad != "StorkyEviIc") { yer = new Vector3(-1.3f, 2.2f, 1.6f); hedef = new Vector3(0.2f, 0.5f, -1f); }
             kamera.transform.position = yer;
             kamera.transform.LookAt(hedef);
+        }
+
+        // Oynanabilir ic mekanlar: kurallar ve cikis kapisi (cocuk odasi yalnizca cizgi roman seti)
+        static void KuralKur(string ad)
+        {
+            bool ev = ad == "StorkyEviIc";
+            if (!ev && ad != "FabrikaIc") return;
+            var sahne = new GameObject("IcMekanSahnesi").AddComponent<IcMekanSahnesi>();
+            sahne.yerAdi = ev ? "Storky's House (inside)" : "Cradle Line Hall (inside)";
+            sahne.kosmaAcik = !ev;
+            sahne.kameraMesafe = ev ? 3f : 4f;
+            var cikis = new GameObject("CikisKapisi").AddComponent<KapiGecisi>();
+            cikis.transform.SetPositionAndRotation(new Vector3(0f, 0f, ev ? 4.4f : 13.25f), Quaternion.Euler(0f, 180f, 0f));
+            cikis.alan = ev ? new Vector2(2f, 1.8f) : new Vector2(5f, 2.5f);
+            cikis.varisUzakligi = ev ? 2.6f : 4f;
         }
 
         static void Ortam(Color gok, Color ufuk, Color zemin)

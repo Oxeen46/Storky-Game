@@ -215,7 +215,7 @@ public class HaritaEkrani : MonoBehaviour
             giristeBekleyenVar = false;
             giris.etkin = saklananGirisEtkin;
         }
-        if (AyarlarMenusu.Acik || AcilisEkrani.Acik || HataBildirimi.Mesgul) return;
+        if (AyarlarMenusu.Acik || AcilisEkrani.Acik || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
 
         var klavye = Keyboard.current;
         var gamepad = Gamepad.current;
@@ -242,7 +242,7 @@ public class HaritaEkrani : MonoBehaviour
         kok.RemoveFromClassList("gizli");
         TermikleriKur();
 
-        Vector3 p = leylek.transform.position;
+        Vector3 p = IcMekanGecisi.HaritaKonumu(leylek.transform.position);
         merkez = hedefMerkez = new Vector2(p.x, p.z);
         olcek = Mathf.Max(acilisOlcegi, EnKucukOlcek());
         takip = false;
@@ -504,7 +504,7 @@ public class HaritaEkrani : MonoBehaviour
             Yazi(yazi, EkranKonumu(yer));
         }
 
-        Vector3 p = leylek.transform.position;
+        Vector3 p = IcMekanGecisi.HaritaKonumu(leylek.transform.position);
         Konumla(storky, EkranKonumu(new Vector2(p.x, p.z)));
         storky.style.rotate = new Rotate(new Angle(leylek.transform.eulerAngles.y, AngleUnit.Degree));
     }
@@ -527,6 +527,7 @@ public class HaritaEkrani : MonoBehaviour
     void Isinlan(Nokta n)
     {
         if (!Acik) return;
+        if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();   // zemin aranmadan önce dünya açılır
         if (!ZeminAra(n.Yer, out Vector3 konum))
         {
             Debug.LogWarning("HaritaEkrani: uygun zemin bulunamadı: " + n.v.ad, this);
