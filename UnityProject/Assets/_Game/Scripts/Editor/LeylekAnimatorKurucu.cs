@@ -33,8 +33,7 @@ namespace Storky.Editor
             AvatarMask goz = Maske(model, "Goz", p => p.Contains("GozKapagi"));
 
             // Denetleyici
-            AssetDatabase.DeleteAsset(denetleyiciYolu);
-            var ac = AnimatorController.CreateAnimatorControllerAtPath(denetleyiciYolu);
+            var ac = DenetleyiciHazirla();
             foreach (var p in new[] { "YerHiz", "AdimHizi", "Burun", "Hizli", "FrenHiz" })
                 ac.AddParameter(p, AnimatorControllerParameterType.Float);
             ac.parameters = Ayarla(ac.parameters, "AdimHizi", 1f);
@@ -68,7 +67,8 @@ namespace Storky.Editor
             fren.AddChild(Klip("Fren"), 4f);
             govde.AddState("Fren").motion = fren;
 
-            foreach (var ad in new[] { "Zipla", "HavadaDusme", "YereInis", "Kalkis", "KanatAcma", "Konma", "Itme", "Kapaklanma", "Batma" })
+            foreach (var ad in new[] { "Zipla", "HavadaDusme", "YereInis", "Kalkis", "KanatAcma", "Konma", "Itme", "Kapaklanma", "Batma",
+                                       "Konusma", "Selam", "Sevinc", "TuyDuzeltme", "GagaTakirdatma", "Calisma" })
                 govde.AddState(ad).motion = Klip(ad);
 
             // Üst katmanlar: ağırlıkları kod açar ve kapatır
@@ -97,10 +97,81 @@ namespace Storky.Editor
             Debug.Log("Leylek Animator kuruldu: " + denetleyiciYolu + ", " + prefabYolu);
         }
 
-        // Yardımcılar
-        static AnimationClip Klip(string ad)
+        // Kadro: adli leyleklerin prefab'lari (ayni denetleyici; Percy kendi klipleriyle)
+        const string karakterKlasoru = "Assets/_Game/Models/Karakterler/";
+        const string kadroKlasoru = "Assets/_Game/Prefabs/Karakterler";
+        const string percyDenetleyici = klasor + "/Percy.overrideController";
+        static readonly string[] kadro = { "Omar01", "Simone01", "Janice01", "Mufettis01", "RakipKurye01", "LeylekIsci01", "LeylekIsci02", "LeylekIsci03", "Percy01" };
+
+        [MenuItem("Storky/Leylek kadrosunu kur")]
+        public static void KadroKur()
         {
-            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(klipYolu))
+            if (!AssetDatabase.IsValidFolder(kadroKlasoru)) AssetDatabase.CreateFolder("Assets/_Game/Prefabs", "Karakterler");
+            var ortak = AssetDatabase.LoadAssetAtPath<AnimatorController>(denetleyiciYolu);
+
+            // Percy: ayni durumlar, kendi iskeletinde uretilmis klipler
+            var percy = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(percyDenetleyici);
+            if (percy == null)
+            {
+                percy = new AnimatorOverrideController();
+                AssetDatabase.CreateAsset(percy, percyDenetleyici);
+            }
+            percy.runtimeAnimatorController = ortak;
+            var ciftler = new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<AnimationClip, AnimationClip>>();
+            percy.GetOverrides(ciftler);
+            for (int i = 0; i < ciftler.Count; i++)
+                ciftler[i] = new System.Collections.Generic.KeyValuePair<AnimationClip, AnimationClip>(ciftler[i].Key, Klip(ciftler[i].Key.name, karakterKlasoru + "Percy_Animasyonlar.fbx"));
+            percy.ApplyOverrides(ciftler);
+            EditorUtility.SetDirty(percy);
+
+            foreach (string ad in kadro)
+            {
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(karakterKlasoru + ad + ".fbx");
+                if (model == null) throw new Exception("Model yok: " + ad);
+                string yol = kadroKlasoru + "/" + ad + ".prefab";
+                if (AssetDatabase.LoadAssetAtPath<GameObject>(yol) == null)
+                {
+                    var ornek = (GameObject)PrefabUtility.InstantiatePrefab(model);
+                    PrefabUtility.SaveAsPrefabAsset(ornek, yol);
+                    UnityEngine.Object.DestroyImmediate(ornek);
+                }
+                var icerik = PrefabUtility.LoadPrefabContents(yol);
+                var anim = icerik.TryGetComponent(out Animator a) ? a : icerik.AddComponent<Animator>();
+                anim.runtimeAnimatorController = ad.StartsWith("Percy") ? percy : (RuntimeAnimatorController)ortak;
+                anim.applyRootMotion = false;
+                anim.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+                // Dikey, ince karakter: kapsul (MODEL_STANDARDI bolum 10)
+                var kapsul = icerik.TryGetComponent(out CapsuleCollider c) ? c : icerik.AddComponent<CapsuleCollider>();
+                kapsul.center = new Vector3(0f, 0.55f, 0f);
+                kapsul.height = 1.1f;
+                kapsul.radius = 0.16f;
+                if (!icerik.TryGetComponent(out LeylekNpc npc)) npc = icerik.AddComponent<LeylekNpc>();
+                if (ad.StartsWith("LeylekIsci")) npc.tavir = LeylekNpc.Tavir.Calisma;
+                PrefabUtility.SaveAsPrefabAsset(icerik, yol);
+                PrefabUtility.UnloadPrefabContents(icerik);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("Leylek kadrosu kuruldu: " + kadro.Length + " prefab");
+        }
+
+        // Yardımcılar
+        // Var olan denetleyici silinmez, ici bosaltilip yeniden doldurulur: silinirse acik Unity'deki prefab ve sahneler bagini kaybeder
+        static AnimatorController DenetleyiciHazirla()
+        {
+            var ac = AssetDatabase.LoadAssetAtPath<AnimatorController>(denetleyiciYolu);
+            if (ac == null) return AnimatorController.CreateAnimatorControllerAtPath(denetleyiciYolu);
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(denetleyiciYolu))
+                if (o != null && o != ac) UnityEngine.Object.DestroyImmediate(o, true);
+            ac.parameters = new AnimatorControllerParameter[0];
+            var sm = new AnimatorStateMachine { name = "Govde", hideFlags = HideFlags.HideInHierarchy };
+            AssetDatabase.AddObjectToAsset(sm, ac);
+            ac.layers = new[] { new AnimatorControllerLayer { name = "Govde", stateMachine = sm, defaultWeight = 1f } };
+            return ac;
+        }
+
+        static AnimationClip Klip(string ad, string yol = klipYolu)
+        {
+            foreach (var o in AssetDatabase.LoadAllAssetsAtPath(yol))
                 if (o is AnimationClip c && c.name == ad) return c;
             throw new Exception("Klip yok: " + ad);
         }

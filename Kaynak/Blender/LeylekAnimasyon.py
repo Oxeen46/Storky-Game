@@ -1,4 +1,4 @@
-# Storky · Leylek animasyonları (A grubu)
+# Storky · Leylek animasyonları (A grubu: oynanış, B grubu: hikâye ve NPC)
 #
 # Blender'da, LeylekUret.py ile kurulmuş "Iskelet" açıkken çalıştırılır:
 #   exec(open(r"...\Kaynak\Blender\LeylekUret.py").read())
@@ -480,8 +480,121 @@ def goz_kirpma():
     return klip("GozKirpma", [(0, {}), (2, kapali), (3, kapali), (6, {})])
 
 
+# ---------------------------------------------------------------- B grubu: hikâye ve NPC klipleri
+# Hepsi yerde, kanatlar katlıyken başlar ve biter; Bekleme'ye pürüzsüz bağlanır.
+def gaga_ac(a):
+    return {"GagaAlt": q("GagaAlt", ("X", -a))}
+
+
+def egil(e):
+    """Gövde öne (−) ya da arkaya (+) eğilir, bacaklar dik kalır."""
+    return birlestir({"Kalca": q("Kalca", ("X", e))}, iki("Uyluk", ("X", -e)))
+
+
+def bas_boyun(boyun=0.0, bas=0.0, yana=0.0, yatir=0.0):
+    """boyun: öne (−) / arkaya (+), üç boyun kemiğine dağılır; bas: burun yukarı (+); yana: sola dönme (+); yatir: başı yana eğme."""
+    return {
+        "Boyun1": q("Boyun1", ("X", boyun * 0.45), ("Z", yana * 0.2)),
+        "Boyun2": q("Boyun2", ("X", boyun * 0.35), ("Z", yana * 0.2)),
+        "Boyun3": q("Boyun3", ("X", boyun * 0.20), ("Z", yana * 0.2)),
+        "Bas": q("Bas", ("X", bas), ("Z", yana * 0.4), ("Y", yatir)),
+    }
+
+
+def tek_kanat(s, t, **ayar):
+    """Yalnızca bir kanat t oranında açılır (0 katlı, 1 açık), üstüne kanat() ayarı eklenir; öbürü katlı kalır."""
+    k = katli()
+    p = {a: v for a, v in k.items() if not a.endswith("_" + s)}
+    acik = karistir({a: v for a, v in k.items() if a.endswith("_" + s)}, {}, t)
+    ek = {a: v for a, v in kanat(**ayar).items() if a.endswith("_" + s)}
+    p.update(birlestir(ek, acik))
+    return p
+
+
+def konusma():
+    # 2 sn döngü: baş sallama, iki yana bakma, ortada küçük kanat hareketi. Gaga da oynar; kod isterse üstüne yazar.
+    baslar = [0, -7, 3, -9, 2, -5, 6, -8, 3, -6, 2, -3]
+    yanlar = [0, 3, 9, 11, 8, 0, -6, -11, -9, -4, 0, 0]
+    gagalar = [2, 17, 5, 19, 6, 14, 2, 18, 5, 18, 4, 11]
+    kanatlar = [0, 0, 0, 0.03, 0.07, 0.08, 0.07, 0.03, 0, 0, 0, 0]
+    k = []
+    for i in range(12):
+        k.append((i * 5, birlestir(karistir(katli(), {}, kanatlar[i]), egil(-1.5 + 1.5 * math.cos(math.pi * i / 3)),
+                                   bas_boyun(boyun=-4 + baslar[i] * 0.5, bas=4 + baslar[i], yana=yanlar[i], yatir=yanlar[i] * 0.4),
+                                   gaga_ac(gagalar[i]), kuyruk(asagi=2 * math.sin(math.pi * i / 3)))))
+    return klip("Konusma", dongu_ekle(k, 60), True)
+
+
+def selam():
+    # 1,6 sn: sağ kanat yana-yukarı açılır, iki kez sallanır, kapanır
+    def sallama(s):
+        return birlestir(tek_kanat("R", 0.92, asagi=-38 - 6 * s, dirsek=-12 - 14 * s, bilek=-10 - 16 * s, uc=-6 * s, yelpaze=6),
+                         egil(2), bas_boyun(boyun=2, bas=6, yana=-6, yatir=-7), gaga_ac(8))
+    bos = katli()
+    return klip("Selam", [(0, bos), (4, birlestir(tek_kanat("R", 0.35), egil(-3), bas_boyun(boyun=-6, bas=4))), (11, sallama(-1)),
+                          (17, sallama(1)), (23, sallama(-1)), (29, sallama(1)), (34, sallama(-0.6)),
+                          (42, birlestir(tek_kanat("R", 0.3), egil(-2), bas_boyun(boyun=-5, bas=3))), (48, bos)])
+
+
+def sevinc():
+    # 0,8 sn döngü: çömel, kanat çırparak zıpla, kon
+    ayak = dict(uyluk=20, incik=45, tarsus=-70)
+    sark = dict(uyluk=-14, incik=6, tarsus=10, parmak=-25)
+    comel = birlestir(yari_acik(0.45), kanat(asagi=20), bacak("R", **ayak), bacak("L", **ayak), bas_boyun(boyun=-14, bas=12), konum(dz=-0.07))
+    yukari = birlestir(yari_acik(0.8), kanat(asagi=34, dirsek=-8, bilek=-10), bacak("R", **sark), bacak("L", **sark),
+                       bas_boyun(boyun=6, bas=14), gaga_ac(20), kuyruk(asagi=8, yelpaze=14), konum(dz=0.13))
+    tepe = birlestir(yari_acik(0.85), kanat(asagi=-46, dirsek=10, bilek=12, yelpaze=10), bacak("R", **sark), bacak("L", **sark),
+                     bas_boyun(boyun=4, bas=18), gaga_ac(24), kuyruk(asagi=4, yelpaze=18), konum(dz=0.21))
+    inis = birlestir(yari_acik(0.75), kanat(asagi=10), bacak("R", uyluk=-4), bacak("L", uyluk=-4), bas_boyun(boyun=0, bas=10),
+                     gaga_ac(14), konum(dz=0.06))
+    return klip("Sevinc", dongu_ekle([(0, comel), (6, yukari), (12, tepe), (18, inis)], 24), True)
+
+
+def tuy_duzeltme():
+    # 3 sn: baş sağ kanada döner, gagayla tüyleri didikler, geri gelir
+    def didik(s, g):
+        return birlestir(tek_kanat("R", 0.10), egil(1), {
+            "Boyun1": q("Boyun1", ("Z", -38), ("X", 6)), "Boyun2": q("Boyun2", ("Z", -40), ("X", -4)),
+            "Boyun3": q("Boyun3", ("Z", -38), ("X", -8)), "Bas": q("Bas", ("Z", -34), ("X", -34 + 7 * s)),
+        }, gaga_ac(g))
+    donus = birlestir(tek_kanat("R", 0.04), bas_boyun(boyun=4, bas=-4, yana=-70))
+    k = [(0, katli()), (9, donus), (18, didik(1, 0))]
+    for i in range(8):
+        k.append((22 + i * 5, didik(-1 if i % 2 == 0 else 1, 9 if i % 2 == 0 else 1)))
+    k += [(66, didik(1, 0)), (76, donus), (86, birlestir(katli(), bas_boyun(boyun=-5, bas=4))), (90, katli())]
+    return klip("TuyDuzeltme", k)
+
+
+def gaga_takirdatma():
+    # 2,5 sn: leyleklerin selamı; baş geriye atılır, gaga hızla açılıp kapanır
+    def geri(t, g=0.0):
+        return birlestir(katli(), egil(4 * t), bas_boyun(boyun=42 * t, bas=44 * t), gaga_ac(g), kuyruk(asagi=-8 * t, yelpaze=10 * t))
+    k = [(0, katli()), (8, birlestir(katli(), egil(-4), bas_boyun(boyun=-18, bas=8))), (18, geri(1.0))]
+    for i in range(16):
+        k.append((20 + i * 2, geri(1.0 - 0.05 * (i % 4 > 1), 20 if i % 2 == 0 else 0)))
+    k += [(54, geri(0.96)), (66, birlestir(katli(), egil(-2), bas_boyun(boyun=-10, bas=6))), (75, katli())]
+    return klip("GagaTakirdatma", k)
+
+
+def calisma():
+    # 2 sn döngü: öndeki panele eğilir, iki kez gagasıyla basar, sonra iki yanını kontrol eder
+    def is_pozu(boyun=-16, bas=4, yana=0, g=0, kol=0.0):
+        return birlestir(tek_kanat("R", kol, asagi=6), egil(-7), bas_boyun(boyun=boyun, bas=bas, yana=yana), gaga_ac(g))
+    k = [(0, is_pozu()), (6, is_pozu(-8, 10)), (10, is_pozu(-34, -14)), (14, is_pozu(-14, 6)), (18, is_pozu(-36, -16)), (24, is_pozu(-12, 8)),
+         (31, is_pozu(-12, 2, 34)), (38, is_pozu(-13, 0, 32, 4)), (46, is_pozu(-12, 2, -34, 0, 0.14)), (53, is_pozu(-13, 0, -30, 4, 0.10))]
+    return klip("Calisma", dongu_ekle(k, 60), True)
+
+
+HIKAYE_KLIPLERI = [konusma, selam, sevinc, tuy_duzeltme, gaga_takirdatma, calisma]
+
+
+def hikaye_klipleri():
+    for f in HIKAYE_KLIPLERI:
+        f()
+
+
 KLIPLER = [tasima, goz_kirpma, bekleme, yurume, kosma, zipla, havada_dusme, yere_inis, kalkis, konma, suzulme, kanat_vurus, itme,
-           fren, parasut, kanat_acma, kapaklanma, batma, pozlar]
+           fren, parasut, kanat_acma, kapaklanma, batma, pozlar] + HIKAYE_KLIPLERI
 
 
 def hepsini_uret():

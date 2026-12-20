@@ -13,17 +13,20 @@ namespace Storky.Editor
         const string karakterOnek = "Assets/_Game/Models/Karakterler/";
         const string animasyonSonEki = "_Animasyonlar.fbx";
         const string avatarKaynagi = "Assets/_Game/Models/Karakterler/Storky.fbx";
+        const string percyOnek = "Percy";
+        const string percyAvatarKaynagi = "Assets/_Game/Models/Karakterler/Percy01.fbx";
         const string karakterMateryalYolu = "Assets/_Game/Materials/Karakter.mat";
 
         // Dongu klipleri (geri kalanlar bir kez oynar)
         static readonly HashSet<string> donguKlipleri = new HashSet<string>
         {
             "Bekleme", "Yurume", "Kosma", "HavadaDusme", "Suzulme", "Itme", "Fren", "Parasut", "Batma",
-            "BurunYukari", "BurunAsagi", "HizliSuzulme", "Tasima", "Kapaklanma"
+            "BurunYukari", "BurunAsagi", "HizliSuzulme", "Tasima", "Kapaklanma",
+            "Konusma", "Sevinc", "Calisma"
         };
 
         // Surum: ayarlar degisince artirilir
-        const uint surum = 3;
+        const uint surum = 4;
 
         public override uint GetVersion()
         {
@@ -66,8 +69,10 @@ namespace Storky.Editor
             if (AnimasyonMu())
             {
                 importer.importAnimation = true;
-                context.DependsOnSourceAsset(avatarKaynagi);
-                Avatar avatar = AvatarBul(avatarKaynagi);
+                // Percy'nin ölçüsü farklı: klipleri kendi iskeletine bağlanır; diğer leylekler Storky'ninkini paylaşır
+                string kaynak = System.IO.Path.GetFileName(assetPath).StartsWith(percyOnek) ? percyAvatarKaynagi : avatarKaynagi;
+                context.DependsOnArtifact(kaynak);
+                Avatar avatar = AvatarBul(kaynak);
                 if (avatar != null)
                 {
                     importer.avatarSetup = ModelImporterAvatarSetup.CopyFromOther;
