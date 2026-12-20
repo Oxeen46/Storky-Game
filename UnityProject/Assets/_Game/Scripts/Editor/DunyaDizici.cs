@@ -17,8 +17,8 @@ namespace Storky.Editor
     public class DunyaDizici : EditorWindow
     {
         // Yollar ve adlar
-        const string dunyaYolu = "Assets/_Game/Scenes/Dunya.unity";
-        const string bolgeKlasoru = "Assets/_Game/Scenes/Bolgeler";
+        internal const string dunyaYolu = "Assets/_Game/Scenes/Dunya.unity";
+        internal const string bolgeKlasoru = "Assets/_Game/Scenes/Bolgeler";
         const string prefabKlasoru = "Assets/_Game/Prefabs/Yerlesim";
         const string araziAdi = "Arazi";
         const string suKatmaniAdi = "Water";
@@ -50,6 +50,7 @@ namespace Storky.Editor
             foreach (EditorBuildSettingsScene s in EditorBuildSettings.scenes)
                 if (s.path.Contains("Scenes/Bolgeler/") && !SceneManager.GetSceneByPath(s.path).isLoaded)
                     EditorSceneManager.OpenScene(s.path, OpenSceneMode.Additive);
+            BolgeHiyerarsi.Kur();
         }
 
         [MenuItem("Storky/Dunya/Bolge dizici")]
@@ -197,6 +198,7 @@ namespace Storky.Editor
 
                 EditorSceneManager.SaveScene(sahne, yol);
                 BuildListesiniGuncelle(yol, null);
+                BolgeHiyerarsi.Kur();
             }
             catch (Exception e)
             {
@@ -231,6 +233,7 @@ namespace Storky.Editor
 
             bool silindi = AssetDatabase.LoadAssetAtPath<SceneAsset>(yol) != null && AssetDatabase.DeleteAsset(yol);
             BuildListesiniGuncelle(null, yol);
+            BolgeHiyerarsi.Kur();
             return silindi ? "Silindi: " + yol : "Sahne dosyasi yoktu: " + yol;
         }
 
@@ -607,7 +610,7 @@ namespace Storky.Editor
             return sb.ToString();
         }
 
-        static string BolgeYolu(string ada, string bolge)
+        internal static string BolgeYolu(string ada, string bolge)
         {
             return bolgeKlasoru + "/" + Temiz(ada) + "_" + Temiz(bolge) + ".unity";
         }
