@@ -11,6 +11,7 @@ Shader "Storky/Dunya"
         _GolgeRengi ("Gölge rengi", Color) = (0.60, 0.64, 0.78, 1)
         _FasetGucu ("Faset belirginliği", Range(1, 5)) = 2.5
         _OrtamGucu ("Ortam ışığı gücü", Range(0, 2)) = 1
+        [Toggle(_IC_MEKAN)] _IcMekan ("İç mekân (lamba ışığı, sis yok)", Float) = 0
     }
 
     SubShader
@@ -29,6 +30,7 @@ Shader "Storky/Dunya"
             half4 _GolgeRengi;
             half _OrtamGucu;
             half _FasetGucu;
+            half _IcMekan;
         CBUFFER_END
 
         TEXTURE2D(_BaseMap);
@@ -49,6 +51,9 @@ Shader "Storky/Dunya"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+            // iç mekân: nokta ışıklar yalnızca IcMekan materyalinde hesaplanır (Oturum 32)
+            #pragma shader_feature_local_fragment _IC_MEKAN
+            #pragma multi_compile_fragment _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_instancing
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
 
@@ -122,7 +127,20 @@ Shader "Storky/Dunya"
                 half3 golgeTonu = lerp(_GolgeRengi.rgb, 1.0, direkt);
                 half3 renk = albedo * (gunes.color * direkt * dogrudanAo + ortam * ao * golgeTonu);
 
-                renk = StorkySisUygula(renk, c.positionWS);
+                #if defined(_IC_MEKAN)
+                    half3 lamba = 0;
+                    InputData inputData = (InputData)0;
+                    inputData.positionWS = c.positionWS;
+                    inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(c.positionCS);
+                    uint isikSayisi = GetAdditionalLightsCount();
+                    LIGHT_LOOP_BEGIN(isikSayisi)
+                        Light ek = GetAdditionalLight(lightIndex, c.positionWS);
+                        lamba += ek.color * (ek.distanceAttenuation * saturate(dot(n, ek.direction)));
+                    LIGHT_LOOP_END
+                    renk += albedo * lamba * ao;
+                #else
+                    renk = StorkySisUygula(renk, c.positionWS);
+                #endif
                 return half4(renk, 1);
             }
             ENDHLSL
