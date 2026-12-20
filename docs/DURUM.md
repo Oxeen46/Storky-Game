@@ -24,7 +24,7 @@
 11. Blender MCP eklentisi eski sürüm uyarısı veriyor (Oturum 30): Blender işinden önce Safa eklentiyi günceller (`uvx mcp-for-blender install-addon`, sonra Blender'da eklentiyi kapatıp açar).
 
 **Safa'ya sorulacaklar**
-- Kapı testleri nasıl geçti (aşağıda "Bekleyen testler")? Simge mesafeleri (ev 25 m, fabrika 45 m) uygun mu?
+- Oturum 32'nin işlerine (kapı geçişi, simge, iç mekân kamerası, kadro) revizyonların neler? Safa hepsini kontrol edip söyleyecek (aşağıda "Bekleyen testler").
 - Grafik menüsüne "Show FPS" eklensin mi?
 - Yeni stamina göstergesi, zıplama, koşma 10 m/s ve konma sınırı 16 elde nasıl hissettirdi?
 - Açılış ekranı 10 sn ve How to Play metni yeterli mi; eklenecek/çıkacak bir şey var mı?
@@ -283,7 +283,6 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. KARARLAR "Others klasörü" satırına, MODEL_STANDARDI ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
 - **Dolaşan canlılar:** Türler, yerler ve başlangıç sayıları KARAKTERLER bölüm 1d'de; gece sokaklar boş (Oturum 32). Konuşulacak: Storky'ye tepki verecekler mi.
 - **Karakter ayrıntıları:** Kanatların jest için kullanımı.
-- **KARAKTERLER.md'nin okuma tablosuna eklenmesi:** AGENTS.md "İşe göre okunacaklar"da karakter ve animasyon işine eklenmesi Safa'ya sorulur.
 - **Hikâyede açık kalanlar (Oturum 21, HIKAYE'de "❓ Açık"):** M4'te rakip çok uzaklaşırsa ne olur (öneri: az geriden yeniden başla); Canyon Rally'deki rakip (öneri: Baby Basket kuryesi).
 - **Açık konular:** Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
 - **Kuş Adası kapı ve ev oranı gözden geçirilecek (Safa, Oturum 15):** KARARLAR "Kuş Adası ölçeği" ve standart bölüm 3: kuş evleri insan evlerinin ~0,63 katı (kapı ~1,3 × 0,6 m, insan kapısı 2,1 × 0,9 m). İnsan evi Amerikan tarzı bahçeli ev boyunda (taban ~14 × 11 m, iki kat, mahya ~8 m); 0,63 ile kuş evi ~8,8 × 6,9 m taban, mahya ~5 m olur. Oranın ve kapı ölçülerinin hâlâ istenen gibi olup olmadığı birlikte yeniden bakılacak. Oturum 22'deki yerleşim planı bu standart ölçülerle çizildi.
