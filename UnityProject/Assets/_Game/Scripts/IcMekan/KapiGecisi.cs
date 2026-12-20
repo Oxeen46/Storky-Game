@@ -13,6 +13,15 @@ public class KapiGecisi : MonoBehaviour
     [Tooltip("Bu kapıdan çıkan leylek kapının bu kadar önüne konur (m).")]
     public float varisUzakligi = 2.2f;
 
+    [Tooltip("Etkileşim simgesi bu uzaklıktan görünmeye başlar (m).")]
+    public float simgeMesafesi = 25f;
+    [Tooltip("Simgenin yeri: kapıdan öne ve yerden yukarı (m).")]
+    public Vector2 simgeYeri = new Vector2(1.2f, 2.3f);
+
+    // Simge (LeylekHud çizer; görünürlük yumuşak açılıp kapanır)
+    public Vector3 SimgeKonumu => transform.position + transform.forward * simgeYeri.x + Vector3.up * simgeYeri.y;
+    [System.NonSerialized] public float simgeGorunurluk;
+
     // Sahnelerde açık olan kapılar
     public static readonly List<KapiGecisi> Acik = new List<KapiGecisi>();
 

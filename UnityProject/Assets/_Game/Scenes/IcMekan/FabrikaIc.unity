@@ -5612,6 +5612,8 @@ MonoBehaviour:
   icSahne: 
   alan: {x: 5, y: 2.5}
   varisUzakligi: 4
+  simgeMesafesi: 45
+  simgeYeri: {x: 0.6, y: 3}
 --- !u!4 &1391996648
 Transform:
   m_ObjectHideFlags: 0

@@ -204,6 +204,8 @@ namespace Storky.Editor
             cikis.transform.SetPositionAndRotation(new Vector3(0f, 0f, ev ? 4.4f : 13.25f), Quaternion.Euler(0f, 180f, 0f));
             cikis.alan = ev ? new Vector2(2f, 1.8f) : new Vector2(5f, 2.5f);
             cikis.varisUzakligi = ev ? 2.6f : 4f;
+            cikis.simgeMesafesi = ev ? 25f : 45f;
+            cikis.simgeYeri = ev ? new Vector2(0.4f, 2.1f) : new Vector2(0.6f, 3f);
         }
 
         static void Ortam(Color gok, Color ufuk, Color zemin)

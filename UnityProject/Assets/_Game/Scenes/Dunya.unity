@@ -1815,6 +1815,7 @@ MonoBehaviour:
   icYaricap: 0.2
   icEnAzMesafe: 1.7
   icEnFazlaPitch: 80
+  icEkYukseklik: 0.8
   icGizlemeMesafesi: 0.6
 --- !u!1001 &401161207
 PrefabInstance:
@@ -4153,6 +4154,8 @@ MonoBehaviour:
   icSahne: FabrikaIc
   alan: {x: 7, y: 3}
   varisUzakligi: 4
+  simgeMesafesi: 45
+  simgeYeri: {x: 1, y: 4}
 --- !u!1001 &924837255
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8898,6 +8901,8 @@ MonoBehaviour:
   icSahne: StorkyEviIc
   alan: {x: 2, y: 1.8}
   varisUzakligi: 2.2
+  simgeMesafesi: 25
+  simgeYeri: {x: 1.2, y: 2.3}
 --- !u!1 &1979955817
 GameObject:
   m_ObjectHideFlags: 0

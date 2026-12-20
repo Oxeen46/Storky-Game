@@ -120,6 +120,7 @@ public class LeylekHud : MonoBehaviour
         }
 
         IcMekanGecisi gecis = IcMekanGecisi.Aktif;
+        if (gecis != null) KapiSimgeleri(olcek, gecis);
         if (gecis != null && gecis.Yakindaki != null)
             EtkilesimCiz(olcek, Metinler.Al(gecis.Yakindaki.Cikis ? "etkilesim.cik" : "etkilesim.gir"));
 
@@ -128,16 +129,65 @@ public class LeylekHud : MonoBehaviour
         if (karartma > 0f) Ciz(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, karartma));
     }
 
+    // Kapı simgesi (Safa, Oturum 32): kapının yakınına gelince ve kapı görüşe girince kapının üstünde etkileşim tuşu belirir.
+    // Arada duvar varsa görünmez; basılabilecek kadar yaklaşınca yerini alttaki yazıya bırakır.
+    void KapiSimgeleri(float olcek, IcMekanGecisi gecis)
+    {
+        if (Event.current.type != EventType.Repaint) return;
+        Camera kam = Camera.main;
+        if (kam == null) return;
+        foreach (KapiGecisi k in KapiGecisi.Acik)
+        {
+            if (k.Cikis != IcMekanGecisi.Iceride) continue;
+            Vector3 p = k.SimgeKonumu;
+            float uzaklik = Vector3.Distance(leylek.transform.position, k.transform.position);
+            Vector3 e = kam.WorldToScreenPoint(p);
+            bool ekranda = e.z > 0f && e.x > 0f && e.x < Screen.width && e.y > 0f && e.y < Screen.height;
+            bool goster = uzaklik < k.simgeMesafesi && ekranda && gecis.Yakindaki != k && !IcMekanGecisi.Mesgul
+                          && !Physics.Linecast(kam.transform.position, p, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            k.simgeGorunurluk = Mathf.MoveTowards(k.simgeGorunurluk, goster ? 1f : 0f, Time.unscaledDeltaTime * 5f);
+            if (k.simgeGorunurluk <= 0f || e.z <= 0f) continue;
+
+            float a = k.simgeGorunurluk;
+            float boy = Mathf.Lerp(54f, 38f, uzaklik / k.simgeMesafesi) * olcek * Mathf.Lerp(0.7f, 1f, a);
+            SimgeCiz(new Vector2(e.x, Screen.height - e.y), boy, a);
+        }
+    }
+
+    // Koyu yuvarlak, içinde açık renk tuş (alttaki yazının tuşuyla aynı görünüş)
+    void SimgeCiz(Vector2 m, float boy, float a)
+    {
+        EtkilesimStiliKur();
+        string tus = EtkilesimTusu();
+        etkilesimStili.fontSize = Mathf.RoundToInt(boy * 0.46f);
+        float gen = Mathf.Max(boy * 0.7f, etkilesimStili.CalcSize(new GUIContent(tus)).x + boy * 0.3f);
+        float pay = boy * 0.15f;
+        var dis = new Rect(m.x - gen * 0.5f - pay, m.y - boy * 0.5f, gen + pay * 2f, boy);
+        var ic = new Rect(m.x - gen * 0.5f, m.y - boy * 0.35f, gen, boy * 0.7f);
+        GUI.DrawTexture(dis, beyazDoku, ScaleMode.StretchToFill, true, 0f, new Color(0.08f, 0.1f, 0.14f, 0.85f * a), 0f, boy * 0.5f);
+        GUI.DrawTexture(ic, beyazDoku, ScaleMode.StretchToFill, true, 0f, new Color(1f, 0.97f, 0.9f, a), 0f, boy * 0.35f);
+        etkilesimStili.normal.textColor = new Color(0.08f, 0.1f, 0.14f, a);
+        GUI.Label(ic, tus, etkilesimStili);
+    }
+
+    void EtkilesimStiliKur()
+    {
+        if (etkilesimStili == null)
+            etkilesimStili = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, wordWrap = false };
+    }
+
+    static string EtkilesimTusu() =>
+        Tuslar.Ad(Tuslar.Islem.Etkilesim, LeylekGiris.GamepadKullaniliyor ? Tuslar.Cihaz.Gamepad : Tuslar.Cihaz.KlavyeFare);
+
     // Etkileşim yazısı: ekranın alt ortasında koyu şerit; solda tuş, sağda ne yapacağı (ör. "F  Enter")
     GUIStyle etkilesimStili;
 
     void EtkilesimCiz(float olcek, string yazi)
     {
         if (Event.current.type != EventType.Repaint) return;
-        if (etkilesimStili == null)
-            etkilesimStili = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, wordWrap = false };
+        EtkilesimStiliKur();
         etkilesimStili.fontSize = Mathf.RoundToInt(28f * olcek);
-        string tus = Tuslar.Ad(Tuslar.Islem.Etkilesim, LeylekGiris.GamepadKullaniliyor ? Tuslar.Cihaz.Gamepad : Tuslar.Cihaz.KlavyeFare);
+        string tus = EtkilesimTusu();
 
         float pay = 12f * olcek, tusBoy = 44f * olcek;
         float tusGen = Mathf.Max(tusBoy, etkilesimStili.CalcSize(new GUIContent(tus)).x + pay * 2f);
