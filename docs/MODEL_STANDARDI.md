@@ -55,8 +55,8 @@ Sayılar Unity'ye giren tam ayrıntılı modelin üçgenleridir. Alt sınır hed
 | Varlık | Üçgen | Uzakta sadeleşme | Not |
 | --- | ---: | --- | --- |
 | Oyuncu leyleği | 3.000–5.000 (hedef ~4.000) | Yok | Kamera hep yakın. |
-| Kuş NPC | 800–1.800 | Mesh LOD | |
-| İnsan NPC | 1.000–2.000 | Mesh LOD | |
+| Kuş NPC | 2.000–3.500 | Mesh LOD | Konuşurken yakından görünür (Oturum 32). Yavru kuş ve ördek yavrusu 500–1.200. |
+| İnsan NPC | 2.500–4.000 | Mesh LOD | Konuşurken yakından görünür (Oturum 32). |
 | Kundaktaki bebek | 150–400 | Yok | Yalnızca kundak (bohça); yüz yok. |
 | Standart ev (tüm dış kabuk) | 300–1.200 | Mesh LOD | İç mekân yok. |
 | Simge yapı (fabrika, fener, kule, meclis) | 1.500–5.000 | Mesh LOD | |
@@ -154,13 +154,15 @@ Hücre ve UV kuralı çevre paletiyle aynı. 0–5. satırlar Storky ile kuruldu
 
 ## 8. Karakterler, iskelet ve animasyon
 
+Karakter listesi, görünüş, klipler, sıra ve onay kapıları [KARAKTERLER](KARAKTERLER.md)'dedir.
+
 | Konu | Kural |
 | --- | --- |
-| Rig türü | Leylek ve kuş NPC'ler Generic rig (Blender'da elle kurulur; Meshy kuşu iskeletlendiremez). İnsanlar Humanoid rig (temizlik ve paletten sonra Meshy auto-rig); animasyonlar bütün insanlar arasında paylaşılır. Hayvanlar Generic rig, Blender'da. |
+| Rig türü | Leylek ve kuş NPC'ler Generic rig (Blender'da elle kurulur; Meshy kuşu iskeletlendiremez). İnsanlar Humanoid rig (temizlik ve paletten sonra Meshy auto-rig); animasyonlar bütün insanlar arasında paylaşılır. Dört ayaklı hayvan yok. |
 | Leylek iskeleti | ~30–40 kemik: kök, kalça, 2 omurga, 3 boyun, baş, alt ve üst gaga, 3 kuyruk, her bacakta 4, her kanatta 4–6 (omuz, üst kol, ön kol, el, uç tüy grupları). Dinlenme pozu kanatlar açık. |
 | Leylek karakterler | Adı olan bütün leylek karakterler (Storky dahil) Storky'nin iskeletini ve animasyonlarını paylaşır: aynı kemik yapısı ve adları. Tür farkı baş, gaga, boyun, bacak boyu ve renk hücresiyle; boy ve oran farkı kemik ölçeğiyle verilir. Dişi ve erkek aynı gövde. |
-| Kuş NPC'leri | 3–4 gövde tipi (küçük ötücü, orta, uzun bacaklı, iri). Aynı gövde tipindeki türler aynı iskeleti ve animasyonları paylaşır; fark baş, gaga, kuyruk ve renk hücresiyle verilir. |
-| İnsan NPC'leri | 2–3 temel gövde; saç, şapka ve giysi parçası değişir. İstisna (Safa, Oturum 24): yan görev veren ve finalde görünen adlı insanlar (Lucia, Nonna, Mayor Rosa gibi) kendi görünüşüyle ayrı modeldir; temel gövde kuralı adsız kalabalık içindir. |
+| Kuş NPC'leri | 3 gövde tipi: küçük, orta, su kuşu. Üçünde de aynı kemik adları ve hiyerarşi. Aynı gövde tipindeki türler aynı iskeleti ve animasyonları paylaşır; fark baş, gaga, kuyruk ve renk hücresiyle verilir. Marabu (Percy) leylek gövdesinden yapılır. |
+| İnsan NPC'leri | Kalabalık ve satıcılar 6 temel gövdeden (2 kadın, 2 erkek, 2 çocuk) çıkar; saç, şapka, giysi parçası ve renk değişir. Yan görev veren ve ana hikâyede görünen adlı insanlar (Lucia, Nonna, Mayor Rosa gibi) kendi görünüşüyle ayrı modeldir. |
 | Kemik etkisi | Vertex başına en fazla 4 kemik (NPC'lerde 2 yeterliyse 2). |
 | Animasyon | 30 kare/sn, root motion kapalı, Unity'de anahtar kare sıkıştırması "Optimal". Döngüler başta ve sonda birebir eşleşir. |
 | Klip adları | Türkçe, PascalCase: `Yurume`, `Kosma`, `KanatVurus`, `Suzulme`, `Fren`, `Konma`... Leylek listesi [KARARLAR](KARARLAR.md) Genel "Leylek animasyonları"nda. |
@@ -240,11 +242,11 @@ Bir varlık repoya girmeden önce:
 
 ## 13. Üretim yolları
 
-1. **Yol sırası:** Önce standarda uyan hazır CC0 model. Yoksa basit çevre parçaları (duvar, çit, kaya, arazi, bina kiti) Blender'da elle yapılır; Meshy'ye gönderilmez. Karmaşık ve organik modeller (karakter, simge yapı) Meshy'den gelir.
+1. **Yol sırası:** Önce standarda uyan hazır CC0 model. Yoksa basit çevre parçaları (duvar, çit, kaya, arazi, bina kiti) Blender'da elle yapılır; Meshy'ye gönderilmez. Karmaşık simge yapılar ve insanlar Meshy'den gelir. Leylekler ve kuşlar Blender'da ölçülerden yapılır; Meshy onlarda yalnızca biçim fikri verir.
 2. **Konsept görseli:** Karakterde önden, yandan ve arkadan görünüm; insan T-pozunda, kuş kanatları açık. Ham görseller `Others`'ta kalır.
-3. **Meshy:** Akıllı topoloji (meshy-t2.5 karakter, meshy-t2 dekor ve yapı), hedef üçgen sayısı bütçenin üst sınırı, dokusuz. Meshy dokusu kullanılmaz.
+3. **Meshy:** Akıllı topoloji (meshy-t2.5 insan, meshy-t2 dekor ve yapı), hedef üçgen sayısı bütçenin üst sınırı, dokusuz. Meshy dokusu kullanılmaz.
 4. **Blender temizliği (zorunlu):** ölçek ve yön, gizli yüzlerin silinmesi, bütçeye indirme, karakterde eklem kenar halkaları, UV'lerin palete yerleştirilmesi, çarpışma mesh'i.
-5. **İskelet:** Kuşlar ve hayvanlar Blender'da elle. İnsanlar önce Blender'da temizlenip palete boyanır, sonra Meshy auto-rig ile iskeletlendirilir ve Blender'da kontrol edilir; iskeletten sonra mesh değiştirilmez.
+5. **İskelet:** Kuşlar Blender'da elle. İnsanlar önce Blender'da temizlenip palete boyanır, sonra Meshy auto-rig ile iskeletlendirilir ve Blender'da kontrol edilir; iskeletten sonra mesh değiştirilmez, yalnızca göz kapağı, ağız ve el bağlantısı kemikleri eklenir.
 6. **Kabul:** Bölüm 12'deki liste; ardından FBX dışa aktarma ve Unity'de oyun kamerasıyla son bakış.
 7. **Yedek:** Meshy sonucu kötüyse model konsepte bakılarak Blender'da elle yapılır.
 

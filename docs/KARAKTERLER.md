@@ -1,155 +1,161 @@
 # Storky · Karakterler ve hareketli modeller
 
-Oturum 25'te hazırlandı. **Bölüm 1 ve 2 taslaktır; Safa standardı bilerek onaylamadı, sonraki oturumda konuşulacak. Bölüm 3 onaylıdır.** Storky hariç eldeki bütün canlı modeller iptal; hepsi bu belgeye göre sıfırdan yapılır (KARARLAR).
+Oturum 25'te hazırlandı, Oturum 32'de Safa'nın onayıyla kesinleşti. Storky hariç bütün canlılar bu belgeye göre sıfırdan yapılır (KARARLAR); önceki denemeler örnek alınmaz. Ölçek, yön, palet, dışa aktarma ve isim kuralları [MODEL_STANDARDI](MODEL_STANDARDI.md)'ndadır.
 
 Kapsam: iskeleti ve animasyonu olan bütün canlılar. Bitkiler ve eşyalar bölüm 3'te.
 
+**Oyunda yalnızca kuş ve insan var.** Keçi, kedi ve yengeç yapılmaz (Safa, Oturum 32). HIKAYE'de bunların geçtiği yerler (*Bella the Goat*, *Sleepy Biscotti*, M3'teki yengeç şakası) ayrıca ele alınacak; o zamana kadar bu görevlerin karakterleri de yapılmaz (bölüm 1e).
+
 ## 1. Canlı listesi
 
-Hikâye ve görevlerde adı geçen 37 model; Storky hazır. Dolaşan canlılar (1e) bu sayıya dahil değil. Öncelik HIKAYE bölüm 24'ten: **A** ana hikâye, **B/C** yan içerik.
+34 model; Storky hazır, sayıya dahil değil. Öncelik: **1** ana hikâye, **2** kalabalık ve satıcılar, **3** yan görevler.
 
-### 1a. Leylekler (5) · Storky'nin gövdesi, iskeleti ve animasyonları
+### 1a. Leylek gövdesi (7) · Storky'nin betiği, iskeleti ve animasyonları
 
-| Karakter | Görünüş | Nerede | Öncelik |
-| --- | --- | --- | --- |
-| Storky | Hazır, değişmez | — | ✓ |
-| Simoné | Silindir şapka, monokl | Bütün ana hikâye | A |
-| Janice | Uzun kızıl saç | Bütün ana hikâye | A |
-| Omar | Kahverengi tüy, baret | Bütün ana hikâye, *Omar's Dare* | A |
-| Müfettiş | Görünüşü belirlenecek | M8 | A |
-| Baby Basket kuryesi | Görünüşü belirlenecek; uçar | M4, belki *Canyon Rally* | A |
-
-Fabrikadaki adsız işçiler ayrı model değildir: aynı gövde, farklı tüy tonu ve baret.
-
-### 1b. Diğer kuşlar (15)
-
-| Karakter | Tür | Gövde tipi | Nerede | Öncelik |
+| Dosya adı | Karakter | Görünüş | Nerede | Öncelik |
 | --- | --- | --- | --- | --- |
-| Pip | Serçe, kırmızı şapka | Küçük ötücü | M3, 8 mini oyun | A |
-| Mrs. Wren | Çalıkuşu | Küçük ötücü | *Dinner at Six* | B/C |
-| Meclis üyesi 3 | Yalıçapkını | Küçük ötücü | *Council Quorum* | B/C |
-| Yavru kuşlar | Yavru serçe | Küçük ötücü | *Kites in the Trees* | B/C |
-| Minik baykuş (dedesi aynı modelin yaşlı hâli) | Baykuş | Orta | *Grandpa's Stroll* | B/C |
-| Hoopla | İbibik | Orta | *Echo Rocks* | B/C |
-| Meclis üyesi 1 | Güvercin | Orta | *Council Quorum* | B/C |
-| Meclis üyesi 2 | Kuzgun | Orta | *Council Quorum* | B/C |
-| Değirmenci | Horoz | Orta | *The Miller's Flags* | B/C |
-| Cormac | Karabatak | Su kuşu | *Dinner at Six* | B/C |
-| Liman başkanı | Martı | Su kuşu | *Flag Check* | B/C |
-| Meclis kâtibi | Kaz | Su kuşu | *Council Quorum* | B/C |
-| Anne ördek | Ördek | Su kuşu | *Ducklings Home* | B/C |
-| Ördek yavrusu (5 kopya) | Ördek yavrusu | Su kuşu, yavru | *Ducklings Home* | B/C |
-| Percy | Marabu | Uzun bacaklı | *Percy's Perfect Perch* | B/C |
+| `Simone01` | Simoné | Silindir şapka, monokl | Ofis, bütün ana hikâye | 1 |
+| `Janice01` | Janice | Uzun kızıl saç | Fabrika, bütün ana hikâye | 1 |
+| `Omar01` | Omar | Kahverengi tüy, baret | Fabrika, *Omar's Dare* | 1 |
+| `Mufettis01` | Müfettiş | Yuvarlak gözlük, papyon | M8 | 1 |
+| `RakipKurye01` | Baby Basket kuryesi | Turuncu kasket ve atkı; uçar | M4 | 1 |
+| `LeylekIsci01` | Fabrika işçisi | Baret; 3 tüy tonu | StorkWorks, Cargo Yard | 2 |
+| `Percy01` | Percy | Marabu: kel pembe baş, iri gaga, gri sırt, kambur ve ağırbaşlı | *Percy's Perfect Perch* | 3 |
 
-- Pip'in tuba çalan kuzeni (*The Fort Ghost*) ayrı model değil: Pip'in gövdesi, farklı renk ve aksesuar.
-- **Düzeltme önerisi:** Oturum 24'te dede balıkçıl yapılmıştı; minik baykuşun dedesi olduğu için baykuş olması daha mantıklı.
+### 1b. Kuşlar (13)
 
-### 1c. İnsanlar (14)
+| Dosya adı | Karakter | Gövde | Görünüş | Nerede | Öncelik |
+| --- | --- | --- | --- | --- | --- |
+| `Pip01` | Pip | Küçük | Serçe, kırmızı şapka, enerjik duruş | M3, mini oyunlar | 1 |
+| `Calikusu01` | Mrs. Wren | Küçük | Çalıkuşu, tombul, kalkık kısa kuyruk, boyun atkısı | *Dinner at Six* | 3 |
+| `Yalicapkini01` | Meclis üyesi | Küçük | Yalıçapkını, parlak mavi sırt, turuncu göğüs, uzun gaga | *Council Quorum* | 3 |
+| `YavruKus01` | Yavru kuşlar | Küçük | Yavru serçe, iri baş, kabarık tüy | *Kites in the Trees* | 3 |
+| `Baykus01` | Minik baykuş | Orta | İri gözlü küçük baykuş | *Grandpa's Stroll* | 3 |
+| `Ibibik01` | Hoopla | Orta | İbibik, açılmış tepelik, ince uzun gaga | *Echo Rocks* | 3 |
+| `Guvercin01` | Meclis üyesi | Orta | Tombul gri güvercin, yanardöner boyun, küçük papyon | *Council Quorum* | 3 |
+| `Kuzgun01` | Meclis üyesi | Orta | Parlak siyah kuzgun, kalın gaga, okuma gözlüğü | *Council Quorum* | 3 |
+| `Horoz01` | Değirmenci | Orta | Horoz, pas kızılı gövde, koyu yeşil kuyruk, hasır şapka | *The Miller's Flags* | 3 |
+| `Karabatak01` | Cormac | Su kuşu | Karabatak, siyah, çengel gaga, örgü bere | *Dinner at Six* | 3 |
+| `Marti01` | Liman başkanı | Su kuşu | Martı, beyaz-gri, kaptan kasketi | *Flag Check* | 2 |
+| `Kaz01` | Meclis kâtibi | Su kuşu | Beyaz kaz, uzun boyun, küçük gözlük | *Council Quorum* | 3 |
+| `Ordek01` | Anne ördek | Su kuşu | Ördek, bej-kahve, baş örtüsü | *Ducklings Home* | 3 |
 
-| Karakter | Nerede | Öncelik |
+Ayrı model olmayan türevler: ördek yavrusu (`Ordek01`'in kısa boyunlu, iri başlı, sarı hâli), dede baykuş (büyük, kır tüylü, gözlüklü `Baykus01`), Pip'in kuzeni (farklı renkli `Pip01`, tuba).
+
+### 1c. İnsanlar (14) · yalnızca Villamar
+
+| Dosya adı | Karakter | Görünüş | Nerede | Öncelik |
+| --- | --- | --- | --- | --- |
+| `HamakBaba01` | Hamaktaki baba | Dağınık saç, kirli sakal, tişört, şort, terlik | M3, uyur | 1 |
+| `MayorRosa01` | Mayor Rosa | 50'lerinde, kısa gümüş saç, lacivert takım, altın başkan zinciri | Final | 1 |
+| `ErkekCocuk01` | Timmy ve çocuklar | 9 yaş, dağınık kahverengi saç, çizgili tişört, şort | M5, *The Kids' Dare*, parklar | 1 |
+| `KizCocuk01` | Açılıştaki kız ve çocuklar | İki örgülü saç, elbise veya pijama | Açılış, *The Kids' Dare*, parklar | 1 |
+| `Kadin01` | Açılıştaki anne, komşu, satıcı | İnce yapı | Açılış, sokaklar, tezgâhlar | 1 |
+| `Kadin02` | Komşu, satıcı | Dolgun yapı, orta yaş | Sokaklar, tezgâhlar | 2 |
+| `Erkek01` | Komşu, satıcı, avcı | İnce yapı | Sokaklar, tezgâhlar, M9 tekneleri | 2 |
+| `Erkek02` | Komşu, satıcı | İri yapı, orta yaş | Sokaklar, tezgâhlar | 2 |
+| `Lucia01` | Lucia, ressam | Kalemle toplanmış koyu saç, kırmızı bere, boya lekeli önlük | *The Painter's View* | 3 |
+| `Balikci01` | Balıkçı | Yaşlı, beyaz sakal, bere, sarı tulum, çizme | *The One That Got Away* | 3 |
+| `Rossi01` | Rossi | Kısa ve tombul, iri bıyık, domates kırmızısı gömlek, önlük | *Tomato Truce* | 3 |
+| `Bianchi01` | Bianchi | Uzun ve zayıf, yatık saç, ince bıyık, yelek, papyon | *Tomato Truce* | 3 |
+| `Nonna01` | Nonna | Ufak tefek yaşlı, gri topuz, koyu elbise, çiçekli önlük, şal | *Nonna's Secret* | 3 |
+| `SenlikGorevlisi01` | Şenlik görevlisi | Genç, neşeli, renkli gömlek, omuz kuşağı | *Bunting Check* | 3 |
+
+### 1d. Kalabalık ve satıcılar
+
+Yeni gövde yapılmaz; yukarıdaki modellere saç, şapka, giysi, önlük ve renk sürümü eklenir. Sayılar başlangıç değeridir, hız ölçümüne göre değişir.
+
+| | Villamar | Featherby |
 | --- | --- | --- |
-| Hamaktaki baba | M3 (uyur) | A |
-| Mayor Rosa | Final paneli | A |
-| Erkek çocuk (Timmy aynı gövde, farklı renk) | M5 panelleri, *The Kids' Dare* | A |
-| Kız çocuk (açılıştaki küçük kız aynı gövde) | Açılış, *The Kids' Dare* | A |
-| Kadın, genel (açılıştaki anne, komşular) | Açılış, Villamar sokakları | A |
-| Erkek, genel (komşular, gerekirse tekne üstündeki avcılar) | Villamar sokakları, M9 | B/C |
-| Lucia, ressam | *The Painter's View* | B/C |
-| Balıkçı | *The One That Got Away* | B/C |
-| Çiftçi | *Bella the Goat* | B/C |
-| Rossi | *Tomato Truce* | B/C |
-| Bianchi | *Tomato Truce* | B/C |
-| Nonna | *Nonna's Secret* | B/C |
-| Kedi sahibi | *Sleepy Biscotti* | B/C |
-| Şenlik komitesi | *Bunting Check* | B/C |
+| Satıcı | ~10: meydan 5, liman 3, kumsal 2 | ~5: liman 2, Plume Square 3 |
+| Dolaşan veya oturan | ~30 insan | ~25 kuş ve leylek |
+| Gökte uçan | Birkaç martı | Birkaç kuş ve leylek |
 
-### 1d. Diğer hayvanlar (3) · GEREKLİ Mİ, KARAR BEKLİYOR
+- Satıcılar: meyve, çiçek, balık ve dondurma. İnsanda `Kadin01–02` ve `Erkek01–02`; kuşta çalıkuşu, güvercin ve martı gövdesi, adlı karakterin aksesuarı olmadan.
+- Gece sokaklar boştur; yalnızca StorkWorks'te leylekler çalışır.
+- Keşif adalarında insan yoktur; Sunny Lagoon'daki dondurma arabasının satıcısı kuştur.
 
-Safa yalnızca kuş ve insan olmasına sıcak bakıyor. Ana hikâyenin akışında hiçbiri gerekli değil: keçi ve kedi yan görevlerde, yengeç M3'te isteğe bağlı bir şakada.
+### 1e. Bekleyenler
 
-| Karakter | Nerede | Öncelik |
-| --- | --- | --- |
-| Bella, keçi | *Bella the Goat* | B/C |
-| Biscotti, kedi | *Sleepy Biscotti* | B/C |
-| Yengeç | M3 şakası (isteğe bağlı) | B/C |
+Çiftçi ve Biscotti'nin sahibi: görevleri hikâyede yeniden ele alınınca karar verilir. Şimdilik yapılmaz.
 
-**Çıkarılırsa öneri (onaysız; yan görev sayısı 20 kalır):** *Bella the Goat*'ta keçi yerine çiftçinin kaçan tavuğu (horozun gövdesinden türetilir); *Sleepy Biscotti*'de kedi yerine çan kulesinde uyuyan evcil bir kuş; yengeç şakası tamamen kalkar. Böylece dört ayaklı iskeletine hiç gerek kalmaz. Hikâye değişikliği olduğu için HIKAYE'ye karar verilince işlenir.
+Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 
-### 1e. Dolaşan canlılar (Safa: olacak; ayrıntısı konuşulacak)
-
-| Grup | Nerede | Öneri (onaysız) |
-| --- | --- | --- |
-| Leylekler | StorkWorks, Cargo Yard, Featherby | Storky'nin gövdesi; tüy tonu ve baret gibi küçük farklar |
-| Diğer kuşlar | Featherby sokakları, liman, park | Dört gövde tipinden türetilmiş adsız türler |
-| İnsanlar | Yalnızca Villamar | Kadın, erkek ve çocuk gövdesi; saç, giysi ve renk değişir |
-
-Konuşulacak: kaç tane, hangi türler, yalnızca yürürler mi yoksa kuşlar uçar mı, gece ne yaparlar, Storky'ye tepki verirler mi, keşif adalarında olurlar mı.
-
-**Listede olmayanlar:** Kundaktaki bebek (yüzü görünmez, iskeleti yok). Köpek, kelebek, arı, balık ve gökte kuş sürüsü hikâyede geçmiyor; istenirse sonra eklenir.
-
-## 2. Karakter standardı (TASLAK)
+## 2. Karakter standardı
 
 ### 2a. Görünüş
 
 | Konu | Kural |
 | --- | --- |
 | Aile benzerliği | Her canlı Storky'nin yanında aynı oyundan görünür: büyük baş, sade gövde, okunaklı siluet, yumuşak gölgeleme. |
-| Siluet | Karakter tek renk gölge hâlinde bile tanınır. Her adlı karakterin tek güçlü ayırt edici özelliği vardır (şapka, saç, gaga, duruş). |
-| Göz | Bütün canlılarda Storky'deki gibi: beyaz göz akı, koyu bebek, kırpan kapak. Gözler yüzdeki doğru yerinde, önden ve yandan görünür. Ayrı ve düzgün parçadır, boyayla çizilmez. |
+| Siluet | Karakter tek renk gölge hâlinde bile tanınır. Her adlı karakterin tek güçlü ayırt edici özelliği vardır. |
+| Göz | Storky'deki gibi: beyaz göz akı, koyu bebek, kırpan kapak. Önden ve yandan görünür. Geometriyle yapılır, boyayla çizilmez. |
 | Yüz | Yalnızca göz kırpma ve gaga/ağız açma. Duygu vücut duruşuyla verilir. |
-| Boya | `Palet_Karakter`. Renk sınırı yüzey çizgisine oturur; gaga, göz ve giysi rengi komşusuna taşmaz. Geniş yüzeyde 2–3 yakın ton. Görselden yansıtmayla boyama yok. |
-| Giysi ve aksesuar | Kuşta basit aksesuar, insanda tam giysi. Şapka, gözlük gibi parçalar ayrı ve gövdeye değer, havada durmaz. |
-| Boy | Storky ~1,1 m. Küçük ötücü 0,5–0,6 m; orta ve su kuşu 0,6–0,85 m; marabu ~1,15 m; yetişkin insan 1,6–1,8 m; çocuk 1,1–1,3 m. Gerçeğinden büyük kuşlar bilerek: yanında konuşunca okunur. |
+| Boya | `Palet_Karakter`. Renk sınırı yüzey çizgisine oturur; gaga, göz ve giysi rengi komşusuna taşmaz. Geniş yüzeyde 2–3 yakın ton. Görselden yansıtmayla boyama ve Meshy dokusu yok. |
+| Giysi ve aksesuar | Kuşta basit aksesuar, insanda tam giysi. Şapka, gözlük gibi parçalar gövdeye değer, havada durmaz. Elde tutulan eşya (fırça, olta, tuba) ayrı modeldir. |
+| Boy | Storky ~1,1 m. Küçük kuş 0,5–0,6 m; orta ve su kuşu 0,6–0,85 m; yavru kuş ve ördek yavrusu 0,3–0,4 m; marabu ~1,15 m; yetişkin insan 1,6–1,8 m; çocuk 1,1–1,3 m. Kuşlar bilerek gerçeğinden büyük: konuşurken okunur. |
 
-### 2b. Kalite sınıfları
+### 2b. Üçgen
 
-| Sınıf | Kim | Üçgen (öneri) | Şimdiki kural |
-| --- | --- | --- | --- |
-| Konuşan karakter | Konuşma kamerasında yakından görünen kuş ve insanlar | Kuş 2.000–3.500 · insan 2.500–4.000 | 800–1.800 · 1.000–2.000 |
-| Dört ayaklı | Keçi, kedi | 1.500–3.000 | Yok |
-| Küçük canlı | Ördek yavrusu, yavru kuş, yengeç | 500–1.200 | Yok |
-| Kalabalık | Uzaktan görülen adsız insan ve leylekler | Aynı modelin Unity'de sadeleşen hâli | — |
+| Sınıf | Üçgen |
+| --- | --- |
+| Kuş | 2.000–3.500 |
+| İnsan | 2.500–4.000 |
+| Yavru kuş, ördek yavrusu | 500–1.200 |
+| Uzaktaki kalabalık | Aynı modelin Unity'de kendiliğinden sadeleşen hâli |
 
 ### 2c. Yapım yolu
 
 | Grup | Yol |
 | --- | --- |
-| Leylekler | `LeylekUret.py` ile Storky'den; yalnızca renk ve aksesuar değişir. |
-| Diğer kuşlar | Storky'de işe yarayan yol: Blender'da ölçülerden, eklemlerde halkalı düzgün yüzey. 4 gövde tipi kurulur (küçük ötücü, orta, su kuşu, uzun bacaklı); türler bunlardan türetilir. Meshy yalnızca biçim fikri verir, modeli oyuna girmez. |
-| İnsanlar | Üç temel gövde (kadın, erkek, çocuk), üstüne saç, yüz ve giysi. Önce hazır CC0 gövde ve animasyon aranır; uygunu yoksa Blender'da yapılır. |
-| Hayvanlar | Blender'da ayrı ayrı. |
+| Leylek gövdesi | `LeylekUret.py` ile Storky'den; ölçü, renk ve aksesuar değişir. Meshy kullanılmaz. |
+| Kuşlar | Storky'de işe yarayan yol: Blender'da ölçülerden, eklemlerde halkalı düzgün yüzey (örnek: `Kaynak/Blender/LeylekUret.py`). 3 gövde tipi kurulur (küçük, orta, su kuşu); türler bunlardan türetilir. Meshy yalnızca biçim fikri verir, mesh'i oyuna girmez. |
+| İnsanlar | Konsept (önden, T-poz, eller boş) → Meshy akıllı topoloji, dokusuz → Blender'da temizlik, eklem halkaları, yeniden yapılmış göz, palet boyası → Meshy auto-rig → Blender'da ağırlık kontrolü, göz kapağı ve ağız kemikleri. |
 
-**Neden değişiyor:** Beğenilmeyenlerin çoğu Meshy'den gelen düzensiz yüzeydi ve boya sonradan yapıştırıldı; taşma, kaymış yüz ve kaybolan göz bundan çıktı. Storky ölçülerden yapıldı.
+Önceki denemelerde düzensiz yüzey ve sonradan yapıştırılan boya yüzünden gözler kayboldu, renkler taştı; bu yol onu önlemek içindir.
 
-### 2d. İskelet ve animasyon
+### 2d. Referans görseller
 
-| Grup | İskelet | Ortak klipler |
+1. Önce tek bir **stil görseli**: Storky, Pip ve hamaktaki baba yan yana; baş oranı, göz ve renk dili burada belirlenir. Safa onaylar.
+2. Her karakterin görselleri bu onaylı görsel örnek verilerek üretilir: önden, yandan, arkadan; kuşta ayrıca kanatlar açık. Düz arka plan, yazı yok.
+
+### 2e. İskelet
+
+| Grup | İskelet |
+| --- | --- |
+| Leylek gövdesi | Storky'nin 37 kemiği, aynen. |
+| Kuşlar | Üç gövde tipinde aynı kemik adları ve aynı hiyerarşi (Storky'ninkinin sadesi): kök, kalça, omurga, boyun, baş, alt ve üst gaga, 2 göz kapağı, kuyruk, bacaklar, kanatlar; baş üstü ve gaga bağlantı noktası. Generic rig. Dinlenme pozu kanatlar açık; kanat katlanır. |
+| İnsanlar | Meshy auto-rig, Unity'de Humanoid. Ek kemikler: 2 göz kapağı, ağız, iki elde eşya bağlantısı. |
+
+Vertex başına en fazla 4 kemik. Göz kırpma, ağız açma ve konuşana dönme kodla yapılır; kemikleri hazır olmalıdır.
+
+### 2f. Animasyon
+
+30 kare/sn, yerinde (root motion yok), döngünün başı ve sonu birebir aynı.
+
+| Grup | Ortak klipler | Özel klipler |
 | --- | --- | --- |
-| Leylekler | Storky'nin iskeleti | Storky'nin klipleri; ek olarak `Konusma`, `Selam`, `Calisma` |
-| Kuşlar (4 gövde tipi) | Aynı kemik adları, tipe göre oran; kanat katlanır ve açılır | `Bekleme`, `Yurume`, `Konusma`, `Selam`; uçması gerekene `KanatCirpma`, `Suzulme` |
-| İnsanlar | Tek ortak insansı iskelet; çocukta kısa oran | `Bekleme`, `Yurume`, `Konusma`, `Selam` |
-| Keçi, kedi | Dört ayaklı iskeleti | `Bekleme`, `Yurume` |
-| Yengeç | Küçük iskelet | `Bekleme`, `KiskacSaklatma` |
+| Leylek gövdesi | Storky'nin hazır klipleri; ek: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`, `Calisma` | Çizgi roman pozları (KARARLAR) |
+| Kuşlar (3 gövde tipi için ayrı ayrı) | `Bekleme`, `Yurume`, `Konusma`, `Selam`, `Gagalama`, `Saticilik`, `KanatCirpma`, `Suzulme` | Yavru kuş `IpCekme` · ördek yavrusu `Kosma` · Pip'in kuzeni `TubaCalma` |
+| İnsanlar (bir kez yapılır, hepsi paylaşır; çocukta ayrıca denenir) | `Bekleme`, `EtrafaBakma`, `Yurume`, `Kosma`, `Konusma`, `Selam`, `Oturma`, `Saticilik` | Baba `Uyuma`, `UykudaDonme` · Lucia `ResimYapma` · Balıkçı `BalikTutma` · Rossi ve Bianchi `Tartisma` |
 
-**Karaktere özel klipler:** hamaktaki baba `Uyuma`, `UykudaDonme` · kedi `Uyuma`, `Uyanma` · ördek yavrusu `Kosma` · yavru kuş `IpCekme` · Pip'in kuzeni `TubaCalma` · Omar `Calisma`. Çizgi roman pozları KARARLAR'daki gibi.
+**İnsan çizgi roman pozları (tek kare):** `PozOrtme` (üstünü örtme), `PozOpme` (alnından öpme), `PozYatma`, `PozUyanma` (yatakta doğrulma), `PozSasirma`, `PozBaygin`, `PozKucaklama` (kundağı kucaklama).
 
-**Kodla:** göz kırpma, konuşana dönme, konuşurken ağız açma.
+### 2g. Onay kapıları
 
-### 2e. Onay kapıları
-
-Her karakter sırayla geçer; Safa onaylamadan sonrakine geçilmez.
+Her karakter sırayla geçer; Safa onaylamadan sonraki kapıya geçilmez.
 
 1. **Görsel:** Önden, yandan, arkadan; kuşta kanatlar açık ve kapalı.
-2. **Boyalı model:** Bütün gövde dört yönden, yüz yakından, Storky'nin yanında boy karşılaştırması.
+2. **Boyalı model:** Dört yönden, yüz yakından, referansla yan yana ve Storky'nin yanında boy karşılaştırması.
 3. **Hareketli video:** Bekleme, yürüme ve konuşma; kanat veya kol en uç pozda.
 
-Claude göstermeden önce kendisi eler: göz görünmüyor veya yanlış yerde · boya taşmış · yüzey kaymış, delik veya ters · parça havada · eklem bükülünce ezilmiş · Storky'nin yanında başka oyundan gibi duruyor.
+Göstermeden önce elenir: göz görünmüyor veya yanlış yerde · boya taşmış · yüzey kaymış, delik veya ters · parça havada · eklem bükülünce ezilmiş · Storky'nin yanında başka oyundan gibi duruyor.
 
-### 2f. Sıra
+### 2h. Sıra
 
-1. **Pip** (kuşların denemesi) → 2. **Hamaktaki baba** (insanların denemesi) → 3. Simoné, Janice, Omar, müfettiş, kurye → 4. kalan A öncelikliler → 5. B/C'deki kuşlar, insanlar, hayvanlar.
+1. Stil görseli → 2. **`Pip01`** (kuşların denemesi) → 3. **`HamakBaba01`** (insanların denemesi) → 4. öncelik 1'in kalanı → 5. öncelik 2 → 6. öncelik 3.
 
-Deneme karakteri tam onaylanmadan o grubun diğerlerine başlanmaz.
+Deneme karakteri üç kapıdan da geçmeden o grubun diğerlerine başlanmaz.
 
 ## 3. Diğer modellerde animasyon ve efekt
 

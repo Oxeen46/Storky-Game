@@ -30,6 +30,7 @@
 - Sıra: yerleşim düzeltmeleri mi, model oturumu mu, su derinliği mi, karakterler mi, iç mekânların Unity'ye aktarımı mı?
 
 **Konuşulacaklar**
+- **Hikâye: keçi, kedi ve yengeç çıkacak (karar alındı, Safa, Oturum 32).** Üçü de oyunda olmayacak. HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
 - Model oturumu: yeni ağaçlar ve ek modellerin listesi (hangi bölge neye ihtiyaç duyuyor), yapım yolu ve harcama.
 - Su derinliği nasıl yapılacak (shader, derinlik dokusu, kıyı geçişi) ve performansa etkisi.
 - Test sonuçlarından çıkan oyun hissi değişiklikleri.
@@ -171,7 +172,7 @@ Safa üç alanlı denemede **C**’yi seçti (KARARLAR "Arazi görünüşü"); b
 - **Sade kalan modeller (Oturum 27 görüntülerinde):** Barn01, GrainShed01, DepotShed01 ve BeachKiosk01'in arkası yakından boş duvar gibi; istenirse ayrıntı eklenir.
 - **Açık konu:** Eski evler yeni binaların yanında sade duruyor. Kabul edildikleri için yalnızca istenen düzeltmeler yapıldı; örnek sokakta Safa ile bakılacak.
 
-**Dünyadan sonra · Karakterleri konuşmak (Safa, Oturum 25 sonu).** Karar verilecek çok şey var; yapıma başlamadan önce [KARAKTERLER](KARAKTERLER.md) Safa ile baştan konuşulur: standart, keçi-kedi-yengeç, dolaşan canlılar (aşağıda "Alınacak kararlar"). Sonra aşağıdaki 3. maddenin sırası. Model model istekler `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md`'de.
+**Karakterler (Oturum 32):** Liste, standart, iskelet, klipler ve sıra onaylandı: [KARAKTERLER](KARAKTERLER.md). Sıradaki: stil görseli, `Pip01`, `HamakBaba01`. Model model eski istekler `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md`'de.
 
 1. ✓ Unity'den silindi (Safa, Oturum 25): `Inceleme` klasörü ve grubu; beğenilmeyen BelediyeBinasi01, CanKulesi01, KusAniti01, KusPostaKutusu01; eski boyalı BalikKovasi01, BatikTekne01, KusBanyosu01, KemerKaya01 (modeller ve prefab'lar). Bu son dördü `Modeller/Begendim`de (ölçüldü: BalikKovasi01 ve KemerKaya01'in boyası silinenle aynı, diğer ikisininki yeni); Unity'ye alınmaları Safa'ya sorulacak. Boş kalan yerler (konum; Y dönüşü): Town Hall (2696, 19.36, 62; 270), Bell Tower (2995, 59.78, 262; 0), Arch Rock (-3150, 47.38, -1290; 280).
 2. ✓ Modeller tek klasörde toplandı (Safa, Oturum 25): `Others/Storky-Others/Modeller/` içinde `Begendim` (96 model + `Arazi`), `Begenmedim` (gördüğü sürümle), `KararAlinmadi/2026-12-09` ve `/2026-12-11`. Her model FBX + önizleme; model başına klasör yok. Dosyalar kopyadır, kaynaklar `Varliklar`, `Boyali`, `Varliklar2_Boyali` içinde kalır.
@@ -253,7 +254,7 @@ InnerArch01, TheDaisy01, BalikciTekne01, BalikciTekne02, Bisiklet01, Sandik01, D
 
 ### Safa'nın cevabı bekleniyor
 
-1. **Karakter standardı:** Safa bilerek onaylamadı; sonraki oturumda yeniden konuşulacak. Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2'de; onaylanınca MODEL_STANDARDI bölüm 4, 8 ve 13 buna göre değişir.
+Yok. Karakter standardı onaylandı (Oturum 32): [KARAKTERLER](KARAKTERLER.md); MODEL_STANDARDI bölüm 4, 8 ve 13 buna göre düzeltildi.
 
 ### Yerleşim ve teknik notlar
 
@@ -274,10 +275,8 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **FPS göstergesi (Oturum 29):** Grafik menüsüne "Show FPS" seçeneği önerildi (test edenler de FPS'ini görsün); Safa cevaplamadı.
 - **Eski evler:** Sade duran eski evler yeni binaların yanında kalsın mı, zenginleştirilsin mi? Safa Unity'de bakacak.
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. KARARLAR "Others klasörü" satırına, MODEL_STANDARDI ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
-- **Karakter standardı (Oturum 25):** Safa onaylamadı, sonraki oturumda yeniden konuşulacak. Taslak [KARAKTERLER](KARAKTERLER.md) bölüm 2: görünüş, üçgen sınırları, yapım yolu, iskelet ve klipler, onay kapıları, sıra.
-- **Keçi, kedi ve yengeç gerekli mi (Safa, Oturum 25):** Safa yalnızca kuş ve insan olmasına sıcak bakıyor. Üçü de ana hikâyede yok: keçi ve kedi birer yan görevde (*Bella the Goat*, *Sleepy Biscotti*), yengeç M3'te isteğe bağlı şaka. Yerine öneriler KARAKTERLER bölüm 1d'de.
-- **Dolaşan canlılar (Safa, Oturum 25):** Ortalıkta dolaşan leylekler, başka kuşlar ve insanlar olacak (KARARLAR). Konuşulacak: sayı, türler, yer, davranış (yürüme, uçma, gece, Storky'ye tepki), gökte dekor kuş sürüleri.
-- **Karakter ayrıntıları:** Baby Basket kuryesinin ve müfettişin görünüşü; kanatların jest için kullanımı; minik baykuşun dedesinin baykuş olması önerisi.
+- **Dolaşan canlılar:** Türler, yerler ve başlangıç sayıları KARAKTERLER bölüm 1d'de; gece sokaklar boş (Oturum 32). Konuşulacak: Storky'ye tepki verecekler mi.
+- **Karakter ayrıntıları:** Kanatların jest için kullanımı.
 - **KARAKTERLER.md'nin okuma tablosuna eklenmesi:** AGENTS.md "İşe göre okunacaklar"da karakter ve animasyon işine eklenmesi Safa'ya sorulur.
 - **Hikâyede açık kalanlar (Oturum 21, HIKAYE'de "❓ Açık"):** M4'te rakip çok uzaklaşırsa ne olur (öneri: az geriden yeniden başla); Canyon Rally'deki rakip (öneri: Baby Basket kuryesi).
 - **Açık konular:** Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
