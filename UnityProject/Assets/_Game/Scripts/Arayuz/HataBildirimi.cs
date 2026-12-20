@@ -91,7 +91,6 @@ public class HataBildirimi : MonoBehaviour
         if (haritaVerisi != null) veri = JsonUtility.FromJson<Veri>(haritaVerisi.text);
         kok.Q<Label>("baslik").text = Metinler.Al("hata.baslik");
         kok.Q<Label>("notEtiketi").text = Metinler.Al("hata.not");
-        kok.Q<Label>("bilgi").text = Metinler.Al("hata.bilgi");
         bolgeYazisi = kok.Q<Label>("bolge");
         notAlani = kok.Q<TextField>("not");
         bildirim = koku.Q<Label>("bildirim");
@@ -271,6 +270,7 @@ public class HataBildirimi : MonoBehaviour
         Cursor.visible = true;
 
         bolgeYazisi.text = string.Format(Metinler.Al("hata.bolge"), string.IsNullOrEmpty(anlik.bolge) ? "?" : anlik.bolge);
+        kok.Q<Label>("bilgi").text = Tuslar.Doldur(Metinler.Al("hata.bilgi"));
         notAlani.value = "";
         TurSec(0);
         kok.RemoveFromClassList("gizli");

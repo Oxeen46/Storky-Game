@@ -42,6 +42,16 @@ namespace Storky.Editor
         static float enBuyukKaymaHatasi;
 
         // Pencere
+        // Bolge sahneleri editorde kapaliysa Scene gorunumunde adalar bos gorunur; Play'de BolgeYukleyici acar
+        [MenuItem("Storky/Dunya/Butun bolgeleri ac")]
+        static void HepsiniAc()
+        {
+            if (Application.isPlaying) return;
+            foreach (EditorBuildSettingsScene s in EditorBuildSettings.scenes)
+                if (s.path.Contains("Scenes/Bolgeler/") && !SceneManager.GetSceneByPath(s.path).isLoaded)
+                    EditorSceneManager.OpenScene(s.path, OpenSceneMode.Additive);
+        }
+
         [MenuItem("Storky/Dunya/Bolge dizici")]
         static void Ac()
         {

@@ -113,7 +113,6 @@ public class HaritaEkrani : MonoBehaviour
         resimKatmani = kok.Q<VisualElement>("resimler");
         isaretKatmani = kok.Q<VisualElement>("isaretler");
         seciliYazi = kok.Q<Label>("secili");
-        kok.Q<Label>("bilgi").text = Metinler.Al("harita.bilgi");
         Kur();
 
         pencere.RegisterCallback<PointerDownEvent>(BasildiFare);
@@ -241,6 +240,7 @@ public class HaritaEkrani : MonoBehaviour
         Cursor.visible = true;
         kok.RemoveFromClassList("gizli");
         TermikleriKur();
+        kok.Q<Label>("bilgi").text = Tuslar.Doldur(Metinler.Al("harita.bilgi"));
 
         Vector3 p = IcMekanGecisi.HaritaKonumu(leylek.transform.position);
         merkez = hedefMerkez = new Vector2(p.x, p.z);

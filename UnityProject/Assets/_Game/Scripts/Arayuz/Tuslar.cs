@@ -1,6 +1,8 @@
 using System;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
 
 // Değiştirilebilir tuşlar (KARARLAR "Tuş değiştirme"). Her işlemin bir klavye/fare ve bir gamepad tuşu vardır.
 // Çubuklar, fareyle kamera, Esc ve Start burada değildir; sabittir.
@@ -68,11 +70,49 @@ public static class Tuslar
     {
         if (!Degistirilebilir(islem, cihaz)) return Metinler.Al("tus.solCubuk");
         string yol = Yol(islem, cihaz);
-        string ozel = Metinler.Bul("tus." + yol);
+        string ozel = KolTusu(yol);
         return ozel ?? InputControlPath.ToHumanReadableString(yol,
             InputControlPath.HumanReadableStringOptions.OmitDevice,
             cihaz == Cihaz.Gamepad ? (InputDevice)Gamepad.current : Keyboard.current);
     }
+
+    // Kullanılan kol: tuş adları buna göre yazılır. Tuşların yeri her kolda aynıdır (alttaki zıplama, soldaki etkileşim);
+    // Nintendo'da yalnızca harfler değişir, alttaki tuş orada B'dir.
+    public enum KolTuru { Xbox, PlayStation, Nintendo }
+    public enum TusSekli { Yok, Carpi, Daire, Kare, Ucgen }
+    static KolTuru sonKol;
+
+    public static KolTuru Kol
+    {
+        get
+        {
+            Gamepad pad = Gamepad.current;
+            if (pad == null) return sonKol;   // kol çıkarılınca son görülen kalır
+            string tanim = pad.description.manufacturer + " " + pad.description.product;
+            if (pad is DualShockGamepad) sonKol = KolTuru.PlayStation;
+            else if (pad.layout.StartsWith("Switch") || tanim.Contains("Nintendo") || tanim.Contains("Pro Controller")) sonKol = KolTuru.Nintendo;
+            else sonKol = KolTuru.Xbox;
+            return sonKol;
+        }
+    }
+
+    // PlayStation'da ön tuş şekliyle çizilir; diğer kollarda ve tuşlarda Yok
+    public static TusSekli Sekil(Islem islem)
+    {
+        if (Kol != KolTuru.PlayStation) return TusSekli.Yok;
+        string yol = Yol(islem, Cihaz.Gamepad);
+        if (yol.EndsWith("/buttonSouth")) return TusSekli.Carpi;
+        if (yol.EndsWith("/buttonEast")) return TusSekli.Daire;
+        if (yol.EndsWith("/buttonWest")) return TusSekli.Kare;
+        if (yol.EndsWith("/buttonNorth")) return TusSekli.Ucgen;
+        return TusSekli.Yok;
+    }
+
+    // Metindeki {buttonSouth} gibi yer tutuculara kullanılan kolun tuş adını yazar
+    public static string Doldur(string metin) =>
+        Regex.Replace(metin, @"\{([a-zA-Z]+)\}", e => KolTusu("<Gamepad>/" + e.Groups[1].Value) ?? e.Value);
+
+    static string KolTusu(string yol) => Metinler.Bul($"tus.{Kol}.{yol}") ?? Metinler.Bul("tus." + yol);
 
     // Değiştirme: basılan ilk uygun tuş atanır; tuş başka işlemdeyse ikisi yer değiştirir
     public static bool Dinleniyor => dinleme != null;

@@ -4151,11 +4151,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d06c25ac192a3e841b19cc69775fcdf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KapiGecisi
-  icSahne: FabrikaIc
   alan: {x: 7, y: 3}
+  simgeMesafesi: 22.5
+  simgeYeri: {x: 0.15, y: 1.5}
+  icSahne: FabrikaIc
   varisUzakligi: 4
-  simgeMesafesi: 45
-  simgeYeri: {x: 1, y: 4}
 --- !u!1001 &924837255
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8898,11 +8898,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d06c25ac192a3e841b19cc69775fcdf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KapiGecisi
-  icSahne: StorkyEviIc
   alan: {x: 2, y: 1.8}
+  simgeMesafesi: 12.5
+  simgeYeri: {x: 0.15, y: 0.75}
+  icSahne: StorkyEviIc
   varisUzakligi: 2.2
-  simgeMesafesi: 25
-  simgeYeri: {x: 1.2, y: 2.3}
 --- !u!1 &1979955817
 GameObject:
   m_ObjectHideFlags: 0
@@ -9754,6 +9754,7 @@ GameObject:
   - component: {fileID: 2125955762}
   - component: {fileID: 2125955768}
   - component: {fileID: 2125955769}
+  - component: {fileID: 2125955770}
   m_Layer: 0
   m_Name: Leylek
   m_TagString: Untagged
@@ -10082,6 +10083,18 @@ MonoBehaviour:
   izSuresi: 0.35
   izGenisligi: 0.035
   izRengi: {r: 1, g: 1, b: 1, a: 0.55}
+--- !u!114 &2125955770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdb1333070e4fc3439d0885519f5b7df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeylekEtkilesim
 --- !u!1001 &2132291335
 PrefabInstance:
   m_ObjectHideFlags: 0

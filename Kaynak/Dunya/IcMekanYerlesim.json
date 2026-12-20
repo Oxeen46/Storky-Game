@@ -1,13 +1,13 @@
 {
  "StorkyEviIc": {
   "Ortak": [
-   {"ad": "CalarSaat01", "yer": [-3.932, 1.373, 0.63], "aci": -127.0, "olcek": 1.0},
+   {"ad": "CalarSaat01", "yer": [-3.694, 1.902, 0.63], "aci": -135.0, "olcek": 1.0},
    {"ad": "Hali01", "yer": [0.2, -0.3, 0.0], "aci": 0.0, "olcek": 1.0},
    {"ad": "KusGardirop01", "yer": [2.494, -2.972, 0.0], "aci": 40.0, "olcek": 1.0},
-   {"ad": "KusKomodin01", "yer": [-3.746, 1.513, 0.0], "aci": -112.0, "olcek": 1.0},
+   {"ad": "KusKomodin01", "yer": [-3.49, 2.015, 0.0], "aci": -120.0, "olcek": 1.0},
    {"ad": "KusMasa01", "yer": [3.421, 1.975, 0.0], "aci": 120.0, "olcek": 1.0},
-   {"ad": "KusYuvaYatak01", "yer": [-2.98, 0.0, 0.0], "aci": -90.0, "olcek": 1.0},
-   {"ad": "Mektup01", "yer": [-3.643, 1.58, 0.63], "aci": -102.0, "olcek": 1.0},
+   {"ad": "KusYuvaYatak01", "yer": [-2.95, -0.4, 0.0], "aci": -82.0, "olcek": 1.0},
+   {"ad": "Mektup01", "yer": [-3.379, 2.067, 0.63], "aci": -110.0, "olcek": 1.0},
    {"ad": "Sandalye01", "yer": [2.944, 1.7, 0.0], "aci": -60.0, "olcek": 1.0},
    {"ad": "Soba01", "yer": [-2.378, -2.834, 0.0], "aci": -40.0, "olcek": 1.0},
    {"ad": "SobaBorusu01", "yer": [-2.378, -2.834, 1.4], "aci": 0.0, "olcek": 1.0},

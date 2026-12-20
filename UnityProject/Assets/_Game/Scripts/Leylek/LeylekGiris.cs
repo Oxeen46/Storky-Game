@@ -39,7 +39,9 @@ public class LeylekGiris : MonoBehaviour
     {
         var pad = Gamepad.current;
         if (pad != null && (pad.leftStick.ReadValue().sqrMagnitude > 0.1f || pad.rightStick.ReadValue().sqrMagnitude > 0.1f
-                            || pad.buttonSouth.isPressed || pad.buttonWest.isPressed || pad.rightTrigger.isPressed || pad.leftTrigger.isPressed))
+                            || pad.buttonSouth.isPressed || pad.buttonWest.isPressed || pad.buttonEast.isPressed || pad.buttonNorth.isPressed
+                            || pad.leftShoulder.isPressed || pad.rightShoulder.isPressed || pad.dpad.ReadValue().sqrMagnitude > 0.1f
+                            || pad.rightTrigger.isPressed || pad.leftTrigger.isPressed))
             GamepadKullaniliyor = true;
         else if (pad == null || (Keyboard.current != null && Keyboard.current.anyKey.isPressed)
                  || (Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 4f))

@@ -156,6 +156,13 @@ public class AyarlarMenusu : MonoBehaviour
             return;
         }
 
+        // Kol değişince tuş adları yenilenir
+        if (yazilanKol != Tuslar.Kol)
+        {
+            TusYazilariniYenile();
+            NasilKur();
+        }
+
         if (sayfa == Sayfa.Nasil) NasilKaydir(gamepad, klavye);
 
         if (start) Kapat();
@@ -321,8 +328,11 @@ public class AyarlarMenusu : MonoBehaviour
     }
 
     // How to Play: bölümler metin tablosundan kurulur; gamepad'de sol çubuk ya da yön tuşu kaydırır
+    Tuslar.KolTuru yazilanKol;
+
     void NasilKur()
     {
+        yazilanKol = Tuslar.Kol;
         nasilListe.Clear();
         int.TryParse(Metinler.Al("nasil.sayi"), out int sayi);
         for (int i = 0; i < sayi; i++)
@@ -330,7 +340,7 @@ public class AyarlarMenusu : MonoBehaviour
             var baslikYazi = new Label(Metinler.Al($"nasil.{i}.baslik"));
             baslikYazi.AddToClassList("nasil-baslik");
             nasilListe.Add(baslikYazi);
-            foreach (string satir in Metinler.Al($"nasil.{i}.satirlar").Split('\n'))
+            foreach (string satir in Tuslar.Doldur(Metinler.Al($"nasil.{i}.satirlar")).Split('\n'))
             {
                 var satirYazi = new Label("• " + satir);
                 satirYazi.AddToClassList("nasil-satir");

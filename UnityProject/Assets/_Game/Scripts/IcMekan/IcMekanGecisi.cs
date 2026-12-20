@@ -21,8 +21,8 @@ public class IcMekanGecisi : MonoBehaviour
     public static bool Iceride => Aktif != null && Aktif.sahne != null;
     public static string YerAdi => Iceride ? Aktif.sahne.yerAdi : "";
     public float Karartma { get; private set; }
-    // Leyleğin önündeki kapı (yoksa null); HUD "Enter" / "Exit" yazısını buna göre gösterir
-    public KapiGecisi Yakindaki { get; private set; }
+    // Kapılar kullanılabilir mi (geçiş sürmüyor, bölge sahneleri yüklendi)
+    public static bool GecisHazir => Aktif != null && !Aktif.gecisSuruyor && (Aktif.bolgeler == null || Aktif.bolgeler.Hazir);
 
     // Bağlantılar
     LeylekHareket leylek;
@@ -58,18 +58,11 @@ public class IcMekanGecisi : MonoBehaviour
         foreach (Material m in icMateryaller.Values) Destroy(m);
     }
 
-    void Update()
+    // Kapıdaki etkileşim (KapiGecisi çağırır)
+    public void KapidanGec(KapiGecisi kapi)
     {
-        if (leylek == null || giris == null) return;
-        // Basış her karede okunur: kapıdan uzakta basılan tuş bekleyip sonradan kapıyı açmasın
-        bool basildi = giris.EtkilesimTuket();
-        Yakindaki = null;
-        if (gecisSuruyor || Time.timeScale <= 0f || leylek.AnlikDurum != LeylekHareket.Durum.Yerde) return;
-        if (bolgeler != null && !bolgeler.Hazir) return;
-
-        foreach (KapiGecisi k in KapiGecisi.Acik)
-            if (k.Cikis == Iceride && k.Icinde(leylek.transform.position)) { Yakindaki = k; break; }
-        if (Yakindaki != null && basildi) StartCoroutine(Iceride ? Cik() : Gir(Yakindaki));
+        if (leylek == null || giris == null || !GecisHazir) return;
+        StartCoroutine(Iceride ? Cik() : Gir(kapi));
     }
 
     // Geçiş
@@ -208,7 +201,6 @@ public class IcMekanGecisi : MonoBehaviour
     IEnumerator Karar()
     {
         gecisSuruyor = true;
-        Yakindaki = null;
         giris.etkin = false;
         while (Karartma < 1f) { Karartma = Mathf.MoveTowards(Karartma, 1f, Adim()); yield return null; }
         yield return null;

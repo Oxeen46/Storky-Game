@@ -51,11 +51,13 @@ public class LeylekHud : MonoBehaviour
     float gorunurluk;
     const int halkaBoyu = 160;
     GUIStyle yaziStili;
+    LeylekEtkilesim etkilesim;
 
     void Awake()
     {
         if (leylek == null) leylek = FindAnyObjectByType<LeylekHareket>();
         if (stamina == null && leylek != null) stamina = leylek.GetComponent<LeylekStamina>();
+        if (leylek != null) etkilesim = leylek.GetComponent<LeylekEtkilesim>();
         beyazDoku = Texture2D.whiteTexture;
     }
 
@@ -120,54 +122,45 @@ public class LeylekHud : MonoBehaviour
         }
 
         IcMekanGecisi gecis = IcMekanGecisi.Aktif;
-        if (gecis != null) KapiSimgeleri(olcek, gecis);
-        if (gecis != null && gecis.Yakindaki != null)
-            EtkilesimCiz(olcek, Metinler.Al(gecis.Yakindaki.Cikis ? "etkilesim.cik" : "etkilesim.gir"));
+        EtkilesimNoktalari(olcek);
+        if (etkilesim != null && etkilesim.Yakindaki != null)
+            EtkilesimCiz(olcek, Metinler.Al(etkilesim.Yakindaki.YaziAnahtari));
 
         // Kararma (kapaklanma ve kapı geçişi)
         float karartma = Mathf.Max(leylek.Karartma, gecis != null ? gecis.Karartma : 0f);
         if (karartma > 0f) Ciz(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, karartma));
     }
 
-    // Kapı simgesi (Safa, Oturum 32): kapının yakınına gelince ve kapı görüşe girince kapının üstünde etkileşim tuşu belirir.
-    // Arada duvar varsa görünmez; basılabilecek kadar yaklaşınca yerini alttaki yazıya bırakır.
-    void KapiSimgeleri(float olcek, IcMekanGecisi gecis)
+    // Etkileşim noktaları (Safa, Oturum 33): yaklaşınca nesnenin üstünde küçük bir nokta belirir, tuş yazmaz.
+    // Arada engel varsa görünmez; etkileşime geçilebilecek yerde biraz büyür.
+    void EtkilesimNoktalari(float olcek)
     {
         if (Event.current.type != EventType.Repaint) return;
         Camera kam = Camera.main;
         if (kam == null) return;
-        foreach (KapiGecisi k in KapiGecisi.Acik)
+        foreach (EtkilesimNoktasi n in EtkilesimNoktasi.Acik)
         {
-            if (k.Cikis != IcMekanGecisi.Iceride) continue;
-            Vector3 p = k.SimgeKonumu;
-            float uzaklik = Vector3.Distance(leylek.transform.position, k.transform.position);
+            Vector3 p = n.SimgeKonumu;
             Vector3 e = kam.WorldToScreenPoint(p);
             bool ekranda = e.z > 0f && e.x > 0f && e.x < Screen.width && e.y > 0f && e.y < Screen.height;
-            bool goster = uzaklik < k.simgeMesafesi && ekranda && gecis.Yakindaki != k && !IcMekanGecisi.Mesgul
+            bool goster = ekranda && n.Kullanilabilir && Vector3.Distance(leylek.transform.position, p) < n.simgeMesafesi
                           && !Physics.Linecast(kam.transform.position, p, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-            k.simgeGorunurluk = Mathf.MoveTowards(k.simgeGorunurluk, goster ? 1f : 0f, Time.unscaledDeltaTime * 5f);
-            if (k.simgeGorunurluk <= 0f || e.z <= 0f) continue;
+            n.simgeGorunurluk = Mathf.MoveTowards(n.simgeGorunurluk, goster ? 1f : 0f, Time.unscaledDeltaTime * 5f);
+            if (n.simgeGorunurluk <= 0f || e.z <= 0f) continue;
 
-            float a = k.simgeGorunurluk;
-            float boy = Mathf.Lerp(54f, 38f, uzaklik / k.simgeMesafesi) * olcek * Mathf.Lerp(0.7f, 1f, a);
-            SimgeCiz(new Vector2(e.x, Screen.height - e.y), boy, a);
+            bool yakin = etkilesim != null && etkilesim.Yakindaki == n;
+            NoktaCiz(new Vector2(e.x, Screen.height - e.y), (yakin ? 20f : 14f) * olcek, n.simgeGorunurluk);
         }
     }
 
-    // Koyu yuvarlak, içinde açık renk tuş (alttaki yazının tuşuyla aynı görünüş)
-    void SimgeCiz(Vector2 m, float boy, float a)
+    // Açık renk nokta, çevresinde ince koyu halka (her zeminde seçilsin)
+    void NoktaCiz(Vector2 m, float cap, float a)
     {
-        EtkilesimStiliKur();
-        string tus = EtkilesimTusu();
-        etkilesimStili.fontSize = Mathf.RoundToInt(boy * 0.46f);
-        float gen = Mathf.Max(boy * 0.7f, etkilesimStili.CalcSize(new GUIContent(tus)).x + boy * 0.3f);
-        float pay = boy * 0.15f;
-        var dis = new Rect(m.x - gen * 0.5f - pay, m.y - boy * 0.5f, gen + pay * 2f, boy);
-        var ic = new Rect(m.x - gen * 0.5f, m.y - boy * 0.35f, gen, boy * 0.7f);
-        GUI.DrawTexture(dis, beyazDoku, ScaleMode.StretchToFill, true, 0f, new Color(0.08f, 0.1f, 0.14f, 0.85f * a), 0f, boy * 0.5f);
-        GUI.DrawTexture(ic, beyazDoku, ScaleMode.StretchToFill, true, 0f, new Color(1f, 0.97f, 0.9f, a), 0f, boy * 0.35f);
-        etkilesimStili.normal.textColor = new Color(0.08f, 0.1f, 0.14f, a);
-        GUI.Label(ic, tus, etkilesimStili);
+        float dis = cap * 1.5f;
+        GUI.DrawTexture(new Rect(m.x - dis * 0.5f, m.y - dis * 0.5f, dis, dis), beyazDoku, ScaleMode.StretchToFill, true, 0f,
+            new Color(0.08f, 0.1f, 0.14f, 0.6f * a), 0f, dis * 0.5f);
+        GUI.DrawTexture(new Rect(m.x - cap * 0.5f, m.y - cap * 0.5f, cap, cap), beyazDoku, ScaleMode.StretchToFill, true, 0f,
+            new Color(1f, 0.97f, 0.9f, a), 0f, cap * 0.5f);
     }
 
     void EtkilesimStiliKur()
@@ -176,10 +169,61 @@ public class LeylekHud : MonoBehaviour
             etkilesimStili = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold, wordWrap = false };
     }
 
-    static string EtkilesimTusu() =>
-        Tuslar.Ad(Tuslar.Islem.Etkilesim, LeylekGiris.GamepadKullaniliyor ? Tuslar.Cihaz.Gamepad : Tuslar.Cihaz.KlavyeFare);
+    // PlayStation tuş şekilleri (çarpı, daire, kare, üçgen); bir kez çizilip saklanır
+    readonly Texture2D[] psSekilleri = new Texture2D[4];
 
-    // Etkileşim yazısı: ekranın alt ortasında koyu şerit; solda tuş, sağda ne yapacağı (ör. "F  Enter")
+    Texture2D PsSekli(Tuslar.TusSekli sekil)
+    {
+        if (sekil == Tuslar.TusSekli.Yok) return null;
+        int i = (int)sekil - 1;
+        if (psSekilleri[i] == null) psSekilleri[i] = SekilDokusu(sekil);
+        return psSekilleri[i];
+    }
+
+    static Texture2D SekilDokusu(Tuslar.TusSekli sekil)
+    {
+        const int n = 96;
+        const float kalin = 0.07f;
+        var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        var p = new Color[n * n];
+        for (int y = 0; y < n; y++)
+        for (int x = 0; x < n; x++)
+        {
+            float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
+            float d;   // çizgiye uzaklık
+            switch (sekil)
+            {
+                case Tuslar.TusSekli.Carpi:
+                    d = Mathf.Min(Parca(u, v, -0.45f, -0.45f, 0.45f, 0.45f), Parca(u, v, -0.45f, 0.45f, 0.45f, -0.45f));
+                    break;
+                case Tuslar.TusSekli.Daire:
+                    d = Mathf.Abs(Mathf.Sqrt(u * u + v * v) - 0.5f);
+                    break;
+                case Tuslar.TusSekli.Kare:
+                    d = Mathf.Min(Mathf.Min(Parca(u, v, -0.45f, -0.45f, 0.45f, -0.45f), Parca(u, v, -0.45f, 0.45f, 0.45f, 0.45f)),
+                                  Mathf.Min(Parca(u, v, -0.45f, -0.45f, -0.45f, 0.45f), Parca(u, v, 0.45f, -0.45f, 0.45f, 0.45f)));
+                    break;
+                default:
+                    d = Mathf.Min(Parca(u, v, -0.52f, -0.35f, 0.52f, -0.35f),
+                                  Mathf.Min(Parca(u, v, -0.52f, -0.35f, 0f, 0.55f), Parca(u, v, 0.52f, -0.35f, 0f, 0.55f)));
+                    break;
+            }
+            p[y * n + x] = new Color(0.08f, 0.1f, 0.14f, Mathf.Clamp01((kalin - d) * n * 0.5f + 0.5f));
+        }
+        t.SetPixels(p);
+        t.Apply();
+        return t;
+    }
+
+    // Noktanın doğru parçasına uzaklığı
+    static float Parca(float x, float y, float ax, float ay, float bx, float by)
+    {
+        Vector2 a = new Vector2(ax, ay), ab = new Vector2(bx, by) - a, ap = new Vector2(x, y) - a;
+        return (ap - ab * Mathf.Clamp01(Vector2.Dot(ap, ab) / ab.sqrMagnitude)).magnitude;
+    }
+
+    // Etkileşim yazısı: ekranın alt ortasında koyu şerit; solda tuş, sağda ne yapacağı (ör. "F  Enter").
+    // Tuş kullanılan cihaza göredir: klavye, Xbox, PlayStation (şekliyle) ya da Nintendo.
     GUIStyle etkilesimStili;
 
     void EtkilesimCiz(float olcek, string yazi)
@@ -187,10 +231,12 @@ public class LeylekHud : MonoBehaviour
         if (Event.current.type != EventType.Repaint) return;
         EtkilesimStiliKur();
         etkilesimStili.fontSize = Mathf.RoundToInt(28f * olcek);
-        string tus = EtkilesimTusu();
+        Tuslar.Cihaz cihaz = LeylekGiris.GamepadKullaniliyor ? Tuslar.Cihaz.Gamepad : Tuslar.Cihaz.KlavyeFare;
+        string tus = Tuslar.Ad(Tuslar.Islem.Etkilesim, cihaz);
+        Texture2D sekil = cihaz == Tuslar.Cihaz.Gamepad ? PsSekli(Tuslar.Sekil(Tuslar.Islem.Etkilesim)) : null;
 
         float pay = 12f * olcek, tusBoy = 44f * olcek;
-        float tusGen = Mathf.Max(tusBoy, etkilesimStili.CalcSize(new GUIContent(tus)).x + pay * 2f);
+        float tusGen = sekil != null ? tusBoy : Mathf.Max(tusBoy, etkilesimStili.CalcSize(new GUIContent(tus)).x + pay * 2f);
         float yaziGen = etkilesimStili.CalcSize(new GUIContent(yazi)).x + pay * 2f;
         var kutu = new Rect(0f, Screen.height * 0.78f, tusGen + yaziGen + pay * 2f, tusBoy + pay * 2f);
         kutu.x = (Screen.width - kutu.width) * 0.5f;
@@ -199,7 +245,8 @@ public class LeylekHud : MonoBehaviour
         GUI.DrawTexture(kutu, beyazDoku, ScaleMode.StretchToFill, true, 0f, new Color(0.08f, 0.1f, 0.14f, 0.8f), 0f, 16f * olcek);
         GUI.DrawTexture(tusKutu, beyazDoku, ScaleMode.StretchToFill, true, 0f, new Color(1f, 0.97f, 0.9f), 0f, 9f * olcek);
         etkilesimStili.normal.textColor = new Color(0.08f, 0.1f, 0.14f);
-        GUI.Label(tusKutu, tus, etkilesimStili);
+        if (sekil != null) GUI.DrawTexture(tusKutu, sekil, ScaleMode.ScaleToFit);
+        else GUI.Label(tusKutu, tus, etkilesimStili);
         etkilesimStili.normal.textColor = new Color(1f, 0.97f, 0.9f);
         GUI.Label(new Rect(tusKutu.xMax + pay * 0.5f, tusKutu.y, yaziGen, tusBoy), yazi, etkilesimStili);
     }

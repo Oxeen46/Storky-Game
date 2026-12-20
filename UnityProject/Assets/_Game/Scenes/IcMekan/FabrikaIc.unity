@@ -5609,11 +5609,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d06c25ac192a3e841b19cc69775fcdf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KapiGecisi
-  icSahne: 
   alan: {x: 5, y: 2.5}
+  simgeMesafesi: 22.5
+  simgeYeri: {x: 0.35, y: 1.5}
+  icSahne: 
   varisUzakligi: 4
-  simgeMesafesi: 45
-  simgeYeri: {x: 0.6, y: 3}
 --- !u!4 &1391996648
 Transform:
   m_ObjectHideFlags: 0
