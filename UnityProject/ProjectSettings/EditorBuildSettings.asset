@@ -122,8 +122,5 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Bolgeler/Villamar_CrescentGreen.unity
     guid: 89462f20fe4670745949a351a393a986
-  - enabled: 1
-    path: Assets/_Game/Scenes/Bolgeler/FeatherbyIsle_Karakterler.unity
-    guid: cc1631b0c4c354a45bce38d8baa48346
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
