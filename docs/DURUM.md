@@ -1,14 +1,14 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 31](oturumlar/Oturum-31-35/Oturum-31.md) · İç mekân modelleri (ev, fabrika, ofis, çocuk odası)
+**Son oturum:** [Oturum 32](oturumlar/Oturum-31-35/Oturum-32.md) · Leylek kadrosu, iç mekânlar Unity'de, kapıdan giriş ve çıkış
 
-**Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 21 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
+**Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 27 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; Storky'nin evine ve fabrikaya kapıdan girilip çıkılır (Oturum 32); havada serbest kamera, F1 geliştirici kamerası. Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
 **Dünya bir temeldir, son hali değil (Safa, Oturum 13):** İleride kayalıklar, yeni adacıklar ve başka ayrıntılar eklenecek. Yeni bir yer eklemek `DunyaPlani.json`'a girdi eklemek ve araziyi yeniden üretmektir.
 
 ## Sıradaki
 
-### Oturum 32 · başta yapılacaklar, sorulacaklar, konuşulacaklar
+### Oturum 33 · başta yapılacaklar, sorulacaklar, konuşulacaklar
 
 **Yapılacaklar**
 1. Safa build alırsa değişen ayar dosyalarını (`URP_*`, `URP_GenelAyarlar`, `VarsayilanVolume`, `ProjectSettings`, `UnityConnectSettings`) geri al: `git restore`; Unity açıksa ForceUpdate yeniden içe aktarma + SaveAssets. `git status` temiz olmalı.
@@ -24,17 +24,18 @@
 11. Blender MCP eklentisi eski sürüm uyarısı veriyor (Oturum 30): Blender işinden önce Safa eklentiyi günceller (`uvx mcp-for-blender install-addon`, sonra Blender'da eklentiyi kapatıp açar).
 
 **Safa'ya sorulacaklar**
+- Kapı testleri nasıl geçti (aşağıda "Bekleyen testler")? Simge mesafeleri (ev 25 m, fabrika 45 m) uygun mu?
 - Grafik menüsüne "Show FPS" eklensin mi?
 - Yeni stamina göstergesi, zıplama, koşma 10 m/s ve konma sınırı 16 elde nasıl hissettirdi?
 - Açılış ekranı 10 sn ve How to Play metni yeterli mi; eklenecek/çıkacak bir şey var mı?
 - Sıra: yerleşim düzeltmeleri mi, model oturumu mu, su derinliği mi, karakterlerin dizimi mi?
 
 **Konuşulacaklar**
-- **Hikâye: keçi, kedi ve yengeç çıkacak (karar alındı, Safa, Oturum 32).** Üçü de oyunda olmayacak. HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
+- **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar").** HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
 - Model oturumu: yeni ağaçlar ve ek modellerin listesi (hangi bölge neye ihtiyaç duyuyor), yapım yolu ve harcama.
 - Su derinliği nasıl yapılacak (shader, derinlik dokusu, kıyı geçişi) ve performansa etkisi.
 - Test sonuçlarından çıkan oyun hissi değişiklikleri.
-- "Alınacak kararlar"daki eski açık konular: eski evler, ev numarasının yeri, tabelalar, dolaşan canlılar, karakter standardı.
+- "Alınacak kararlar"daki eski açık konular: eski evler, ev numarasının yeri, tabelalar, dolaşan canlılar.
 
 **İç mekânlar (Safa, Oturum 30; kararlar KARARLAR "İç mekânlar", "İç mekânda"):** Bütün iş adımları, kararlar, eşya listesi (var / değişecek / yeni) ve sıra: **`Others/Storky-Others/IcMekanPlani.md`** (GitHub'a girmez; iç mekân işine başlamadan okunur). Özet: İki oynanabilir sahne: Storky'nin evi (içi dıştan 1,2 kat büyük, koşma kapalı) ve fabrika içi (Cradle Line salonu binanın yarısı kadar, ~44 × 26 m; üst kattaki Simoné'nin ofisi aynı sahnede, kapısız). Ayrıca oyunda açılmayan çizgi roman seti: Villamar çocuk odası (karakterlerden sonra). Kapıya gelince etkileşim → siyah ekran → sahne; kapı ve pencereler açılmaz, pencereler kapalı cam ve arkasında 360° görüntü. Etkileşimler yalnızca zorunlular; evde pano yok. İçeride kaydedilen oyun dışarıda kapının önünde başlar. Omar, Janice, Simoné yürümez. Sabah ev içinde uyanma: sonra karar verilecek. Onaylı konseptler: `Others/Storky-Others/Konseptler/IcMekan/*_SECILDI.png`.
 - **Oturum 31 · modeller bitti (Safa onayladı):** Storky'nin evi (9 model), fabrika salonu ve ofis (10), çocuk odası (7; kız ve Timmy sürümü). Modeller `Others/Storky-Others/Modeller/Begendim` (`.blend`'ler `Begendim/_Blend`), yerleşimler ve sahne görüntüleri `Others/Storky-Others/IcMekan/` (`StorkyEviIc_Yerlesim`, `FabrikaIc_Yerlesim`, `CocukOdasi_Yerlesim` ve `_Timmy`), betikler `Kaynak/Blender/IcMekanEv.py`, `IcMekanFabrika.py`, `IcMekanCocuk.py`, liste `Modeller/MODEL_TAKIP.md`. Kararlar KARARLAR `İç mekân modelleri`. Karakterler (Omar, Janice, Simoné, anne, kız, Timmy) karakter işinde.
@@ -177,7 +178,7 @@ Safa üç alanlı denemede **C**’yi seçti (KARARLAR "Arazi görünüşü"); b
 **Karakterler (Oturum 32):** Liste, standart, iskelet, klipler ve sıra onaylandı: [KARAKTERLER](KARAKTERLER.md). Sıradaki: stil görseli, `Pip01`, `HamakBaba01`. Model model eski istekler `Others/Storky-Others/2026-12-12_Model_Geri_Bildirim.md`'de.
 - **Leylek kadrosu Unity'de (Oturum 32; Safa onayladı):** `Omar01`, `Simone01`, `Janice01`, `Mufettis01`, `RakipKurye01`, `LeylekIsci01–03` (gri, beyaz, krem), `Percy01`. 4.048–4.466 üçgen, tek materyal, Storky'nin iskeleti. Prefab'lar `Prefabs/Karakterler/`, davranış `LeylekNpc` (Bekleme, Konusma, Calisma, Sevinc; göz kırpma ve ara hareketler). Yeni klipler: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`, `Calisma` (toplam 27).
 - Sahnede hiç karakter yok; dizim sonra (Safa, Oturum 32). Dizilirken karakterler ayrı bir bölge sahnesine konur (`DunyaDizici` bölge sahnesini yeniden dizerken içini sildiği için bölge sahnesinin içine konmaz). İşçilerin yeri Cargo Yard. Omar, Janice ve Simoné'nin yeri fabrika içi; sahne hazır (`FabrikaIc`), dizim bekliyor. Müfettiş, kurye ve Percy görevleriyle yerleşir.
-- Denenmedi: karakterlerle konuşma (etkileşim kodu yok), kadronun FPS'e etkisi. Önizleme ve video: `Others/Storky-Others/Varliklar/Leylekler/`.
+- Denenmedi: karakterlerle konuşma (konuşma kodu yok; etkileşim yalnızca kapılarda), kadronun FPS'e etkisi. Önizleme ve video: `Others/Storky-Others/Varliklar/Leylekler/`.
 
 1. ✓ Unity'den silindi (Safa, Oturum 25): `Inceleme` klasörü ve grubu; beğenilmeyen BelediyeBinasi01, CanKulesi01, KusAniti01, KusPostaKutusu01; eski boyalı BalikKovasi01, BatikTekne01, KusBanyosu01, KemerKaya01 (modeller ve prefab'lar). Bu son dördü `Modeller/Begendim`de (ölçüldü: BalikKovasi01 ve KemerKaya01'in boyası silinenle aynı, diğer ikisininki yeni); Unity'ye alınmaları Safa'ya sorulacak. Boş kalan yerler (konum; Y dönüşü): Town Hall (2696, 19.36, 62; 270), Bell Tower (2995, 59.78, 262; 0), Arch Rock (-3150, 47.38, -1290; 280).
 2. ✓ Modeller tek klasörde toplandı (Safa, Oturum 25): `Others/Storky-Others/Modeller/` içinde `Begendim` (96 model + `Arazi`), `Begenmedim` (gördüğü sürümle), `KararAlinmadi/2026-12-09` ve `/2026-12-11`. Her model FBX + önizleme; model başına klasör yok. Dosyalar kopyadır, kaynaklar `Varliklar`, `Boyali`, `Varliklar2_Boyali` içinde kalır.
@@ -293,6 +294,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Bekleyen testler
 
+- **Oturum 32 (Safa deneyecek):** eve ve fabrikaya birkaç kez girip çıkma; evde komodin ile yatağın arasına girip çıkma (sıkışma düzeltmesi oyunda denenmedi); dışarıda duvar ve çit diplerinde yürüme (aynı düzeltme); gamepad ile giriş-çıkış; uzaktan simge, fabrikanın çıkışı dahil.
 - **Oturum 29:** test edenlerin geri bildirimi; tekneye konma, değişken zıplama, koşma 10 m/s, konma sınırı 16, yeni stamina göstergesi, açılış ekranı ve How to Play Safa'nın elinde.
 - **Dünya aktarımı (Oturum 23):** Unity'de uçarak termiklerin yeni görünüşüne ve saydamlığına, zemin renklerine, yollara ve simge yapıların yerine bakılacak.
 - **Takılma denemesi (Oturum 20):** Modellerin yanında yürü, üstlerine zıpla. Yeni davranışlar: kenarın ucunda konulmaz, dışarı kayılır; iki yüzey arasında düşemezse olduğu yere konulur. Kodla yapılan deneme yalnızca tam sıkışmayı yakalar.
