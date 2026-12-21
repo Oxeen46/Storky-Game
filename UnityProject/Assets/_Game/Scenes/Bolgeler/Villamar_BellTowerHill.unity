@@ -23385,7 +23385,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 720320394}
-  - {fileID: 2141850281}
   m_Father: {fileID: 1495013953}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &428074981
@@ -124744,68 +124743,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4367214083607954021, guid: 737ba4d6695300d4c8b0ab7f2b2181c8, type: 3}
   m_PrefabInstance: {fileID: 2141552959}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &2141850280
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 428004673}
-    m_Modifications:
-    - target: {fileID: 3594041882206014709, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_Name
-      value: "KartpostalVillamar01 (\xC7an kulesi)"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2995
-      objectReference: {fileID: 0}
-    - target: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 62.31
-      objectReference: {fileID: 0}
-    - target: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 250
-      objectReference: {fileID: 0}
-    - target: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 248991746a6b3b14897933b246813d9b, type: 3}
---- !u!4 &2141850281 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4227554727790138959, guid: 248991746a6b3b14897933b246813d9b, type: 3}
-  m_PrefabInstance: {fileID: 2141850280}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2145276280
 PrefabInstance:

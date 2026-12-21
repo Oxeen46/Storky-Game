@@ -1,6 +1,6 @@
 # Model sayımı
 
-PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39929 parça, 391 model. Sıra: dünyadaki toplam üçgen yükü (LOD önceliği).
+PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39909 parça, 385 model. Sıra: dünyadaki toplam üçgen yükü (LOD önceliği).
 
 | Model | Adet | Üçgen | Toplam (bin) | Featherby Isle | Villamar | Rookstone Fort | Twisty Canyon | Sunny Lagoon | Windmill Knoll | Deniz |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -292,7 +292,6 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39929 parça, 391 model. Sıra: d
 | KusEvi01_Nane | 11 | 252 | 3 | 11 |  |  |  |  |  |  |
 | Masa01 | 43 | 64 | 3 |  | 42 |  |  |  | 1 |  |
 | KumKalesi02 | 5 | 534 | 3 |  | 3 |  |  | 2 |  |  |
-| KartpostalVillamar01 | 4 | 664 | 3 |  | 4 |  |  |  |  |  |
 | BuharMotoru01 | 2 | 1300 | 3 | 2 |  |  |  |  |  |  |
 | BalikKasasi02 | 3 | 856 | 3 | 2 | 1 |  |  |  |  |  |
 | KusEvi01_Krem | 10 | 252 | 3 | 10 |  |  |  |  |  |  |
@@ -300,23 +299,18 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39929 parça, 391 model. Sıra: d
 | SokakSaati01 | 2 | 1252 | 3 | 1 | 1 |  |  |  |  |  |
 | AdacikFeneri01 | 1 | 2490 | 2 |  |  |  |  |  |  | 1 |
 | Iskele52x5 | 2 | 1222 | 2 | 2 |  |  |  |  |  |  |
-| KartpostalFeatherby01 | 4 | 601 | 2 | 4 |  |  |  |  |  |  |
 | PiknikSepeti01 | 6 | 380 | 2 | 1 | 3 |  |  | 1 | 1 |  |
 | VillaEv11_Krem | 4 | 566 | 2 |  | 4 |  |  |  |  |  |
 | VillaEv11_Terrakota | 4 | 566 | 2 |  | 4 |  |  |  |  |  |
 | SurDuvari01 | 28 | 80 | 2 |  |  | 28 |  |  |  |  |
 | BalikciEvi03_Beyaz | 2 | 1100 | 2 |  | 2 |  |  |  |  |  |
-| KartpostalSunnyLagoon01 | 3 | 726 | 2 |  |  |  |  | 3 |  |  |
 | BalikciTeknesi02 | 1 | 2117 | 2 |  | 1 |  |  |  |  |  |
 | UnCuvali01 | 9 | 232 | 2 |  | 7 |  |  |  | 2 |  |
 | Hamak01 | 1 | 2064 | 2 |  | 1 |  |  |  |  |  |
 | Selvi01 | 22 | 92 | 2 |  | 22 |  |  |  |  |  |
 | PeynirYigini02 | 6 | 332 | 2 |  | 6 |  |  |  |  |  |
-| KartpostalTwistyCanyon01 | 3 | 659 | 2 |  |  |  | 3 |  |  |  |
 | YonDirek01 | 49 | 40 | 2 | 23 | 23 |  | 1 | 1 | 1 |  |
 | VillaEv09_Nane | 2 | 959 | 2 |  | 2 |  |  |  |  |  |
-| KartpostalWindmillKnoll01 | 3 | 638 | 2 |  |  |  |  |  | 3 |  |
-| KartpostalRookstone01 | 3 | 634 | 2 |  |  | 3 |  |  |  |  |
 | Semsiye01 | 41 | 44 | 2 | 15 | 23 |  |  | 3 |  |  |
 | TimmysHouse01 | 1 | 1748 | 2 |  | 1 |  |  |  |  |  |
 | JaniceEvi | 1 | 1715 | 2 | 1 |  |  |  |  |  |  |

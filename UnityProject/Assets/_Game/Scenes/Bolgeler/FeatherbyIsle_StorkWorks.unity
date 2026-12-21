@@ -5205,68 +5205,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2799651774731440945, guid: 4992db9a9f2845d4e90b3744f710de25, type: 3}
   m_PrefabInstance: {fileID: 317093313}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &322872450
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 2067690008}
-    m_Modifications:
-    - target: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2528
-      objectReference: {fileID: 0}
-    - target: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 5.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 470
-      objectReference: {fileID: 0}
-    - target: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6464073726572659533, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-      propertyPath: m_Name
-      value: "KartpostalFeatherby01 (StorkWorks bacalar\u0131)"
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
---- !u!4 &322872451 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5980446478697290231, guid: 90207b02d8e4d994ab419d5ecef9d77b, type: 3}
-  m_PrefabInstance: {fileID: 322872450}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &326060023
 GameObject:
   m_ObjectHideFlags: 0
@@ -31514,7 +31452,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2098460207}
-  - {fileID: 322872451}
   m_Father: {fileID: 1617161597}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2080465540

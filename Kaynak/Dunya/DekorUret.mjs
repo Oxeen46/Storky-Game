@@ -142,7 +142,8 @@ export function dekorKur(G) {
   for (const k of kopruler) K.yaz("Yapilar", KOPRU_MODEL[k.yol], k.m, yawu(k.u), { kural: "sabit", y: kopruKotu(`${adAd}/${k.yol}`), ek: { ad: `${k.yol} köprüsü` } });
   for (const n of noktalar) {
     if (n.tur === "miniOyun") K.yakin("Gorev", "PipBayragi01", n.m, rnd() * 360, { bosaGirer: true, yol: 0, ara: 45, kiyi: 0.5, egim: 35, ek: { ad: n.ad }, not: n.ad });
-    if (n.tur === "kartpostal") K.yaz("Gorev", KARTPOSTAL[adAd], n.m, 0, { kural: "havada", ust: 1.6, ek: { ad: n.ad } });
+    // Kartpostallar (toplanabilir) simdilik konmuyor (Safa, Oturum 35)
+    if (false && n.tur === "kartpostal") K.yaz("Gorev", KARTPOSTAL[adAd], n.m, 0, { kural: "havada", ust: 1.6, ek: { ad: n.ad } });
   }
   return { gruplar: K.gruplar, red: K.red, olmadi: K.olmadi };
 
