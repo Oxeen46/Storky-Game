@@ -11,6 +11,8 @@ namespace Storky.Editor
         // Yollar
         const string statikOnek = "Assets/_Game/Models/";
         const string haricOnek = "Assets/_Game/Models/Karakterler/";
+        // uzak ada vekilleri: Mesh LOD, collider ve materyal yok (AdaVekiliKurucu materyali sahnede atar)
+        const string vekilOnek = "Assets/_Game/Models/Vekil/";
 
         // Adlandirma
         const string carpismaSonEki = "_Carpisma";
@@ -56,6 +58,25 @@ namespace Storky.Editor
 
             ModelImporter importer = (ModelImporter)assetImporter;
 
+            if (assetPath.StartsWith(vekilOnek))
+            {
+                importer.meshCompression = ModelImporterMeshCompression.Off;
+                importer.isReadable = false;
+                importer.importNormals = ModelImporterNormals.Import;
+                importer.importTangents = ModelImporterTangents.None;
+                importer.importBlendShapes = false;
+                importer.importCameras = false;
+                importer.importLights = false;
+                importer.importVisibility = false;
+                importer.materialImportMode = ModelImporterMaterialImportMode.None;
+                importer.generateSecondaryUV = false;
+                importer.animationType = ModelImporterAnimationType.None;
+                importer.importAnimation = false;
+                importer.bakeAxisConversion = eksenDonusumuPisir;
+                importer.generateMeshLods = false;
+                return;
+            }
+
             importer.meshCompression = ModelImporterMeshCompression.Off;
             // arazi: çim yerleri oyun sırasında mesh’ten okunur (Oturum 28)
             string dosyaAdi = System.IO.Path.GetFileName(assetPath);
@@ -89,6 +110,7 @@ namespace Storky.Editor
         void OnPostprocessModel(GameObject kok)
         {
             if (!StatikModelMi()) return;
+            if (assetPath.StartsWith(vekilOnek)) return; // vekil: collider ve materyal ataması yok
 
             Material dunyaMateryali = AssetDatabase.LoadAssetAtPath<Material>(dunyaMateryalYolu);
             Material suMateryali = AssetDatabase.LoadAssetAtPath<Material>(suMateryalYolu);
