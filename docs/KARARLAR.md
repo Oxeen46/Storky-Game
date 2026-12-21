@@ -28,7 +28,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Kodla yapılan hareket | Air Roll ve dönüş yatışı, göz kırpma (rastgele aralık), konuşurken gaga açma (gibberish sesle), konuşmada başın karşıdakine dönmesi, art arda kanat vuruşlarının üst üste binmesi. Eğimli yüzeyde ayak oturtma (IK) sonra, Animation Rigging ile. | |
 | Bebek taşıma | Yalnızca boyun, baş ve gagaya etki eden üst katman (Carry): gaga kapalı kundağı tutar, baş hafif yukarı; bütün klipler altında aynen çalışır, ayrı taşıma klibi yok. Kundak gaga bağlantı noktasına takılır. | Safa, Oturum 17. |
 | Leylek dosyaları | Ham dosyalar `Others/Storky-Others/Varliklar/Storky/`. Kaynak `Kaynak/Blender/Storky.blend` (mesh, iskelet, bütün klipler). Unity'ye `Storky.fbx` (mesh ve iskelet) ve bütün leyleklerin paylaştığı `Leylek_Animasyonlar.fbx` (klipler). | |
-| Grafik ayarları | Yüksek, Orta ve Düşük; oyun Yüksek'te açılır. Kademenin içindeki ayarlar tek tek değiştirilemez; içerikleri [MODEL_STANDARDI](MODEL_STANDARDI.md)'nda. VSync ayrı ayardır, varsayılan açık. VSync kapatılınca oyuncu FPS sınırını kendisi seçer; açıkken FPS sınırı devre dışıdır. Düşük'te %67 çizim + FXAA + FSR 1 Kalite. | Yüksek, ana görsel hedeftir. Zamansal büyütücü (FSR 2/3, DLSS, STP) kullanılmaz. |
+| Grafik ayarları | Şimdilik tek ayar; menüde yalnızca VSync ve FPS sınırı. VSync varsayılan açık; kapatılınca oyuncu FPS sınırını seçer. Ayarın içeriği [MODEL_STANDARDI](MODEL_STANDARDI.md) bölüm 14'te. Yüksek / Orta / Düşük kademeleri optimizasyon bittikten sonra en son yeniden tasarlanır. | Safa, Oturum 33 (eski üç kademe kaldırıldı). Zamansal büyütücü (FSR 2/3, DLSS, STP) kullanılmaz. |
 | Test donanımı | Yüksek: RTX 4060 Laptop. En düşük: RX 560 4 GB, 1080p Orta'da 60 FPS. | |
 | Geniş ekran | 21:9 desteklenir; arayüz buna göre yerleşir. | |
 | Oyun boyutu | Sabit üst sınır yok; çapına göre optimize. | |
@@ -60,6 +60,8 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Harcama | Meshy: tek işlem 20 krediye, aynı varlıkta toplam 40 krediye kadar sormadan; üstü ve bakiye 150'nin altındayken her harcama Safa'ya sorulur. fal: tek iş 0,30 $'a, günde 2 $'a kadar sormadan; üstü ve video her zaman sorulur. | 150 kalıcı Meshy kredisi yedektir. |
 | Claude limiti | Limit dolunca kod başka araca kaydırılmaz; Safa test eder, limit yenilenince devam edilir. | Sık takılırsa Claude Max 5x düşünülür. |
 | İsimlendirme | Dosya, klasör ve kod adları Türkçe, Türkçe karakter yok. | |
+| Performans ölçümü | Kararlar yalnızca Windows derlemesindeki ölçümle verilir; Play modu (editör) ölçümü kullanılmaz ve kaydedilmez. Derleme exe yanındaki `Olcumler/`'e kayıt yazar, Unity'de "Storky/Olcum haritasi" ile okunur. | Safa, Oturum 33. |
+| Model standardı | MODEL_STANDARDI'nı Claude dünyanın gerçek durumuna göre yazar ve günceller. | Safa, Oturum 33. |
 
 ## Oyun ve görevler
 
@@ -125,7 +127,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Meyve ve sebze | Her meyve ve sebzenin bir ortak modeli vardır (18 parçalık set); yeni yapılan tezgâh, araba ve meyve ağaçlarında bu set kullanılır. Safa'nın seçtiği eski kasa, sepet ve yığınlar kendi meyveleriyle aynen kalır. | Safa, Oturum 25; eski "hepsinde aynı ortak model" kuralının yerine. |
 | Meydan çeşmesi | Su akar: su ayrı parçadır, Unity'de akan (kayan) su materyali ve küçük sıçrama efekti; iskelet yok. | Safa, Oturum 23. |
 | İç mekânda | Yürüme, zıplama, konuşma ve etkileşim; uçma yok. Evde koşma kapalı, fabrikada açık. Kişiselleştirme yok; hikâyeye göre değişen birkaç nesne. Etkileşimler yalnızca zorunlular: evde çıkış kapısı ve M1 mektubu (pano ve gramofon yok; Corkboard duraklatma menüsünde); fabrikada çıkış kapısı ve Omar, Janice, Simoné konuşmaları. Omar, Janice ve Simoné yürümez; görev anlarında siyah ekranda yer değiştirir. İç mekândayken kaydedilen oyun, dışarıda o binanın kapısının önünde başlar. | Safa, Oturum 30. Gece görevinden sonra sabah ev içinde uyanılıp uyanılmayacağı sonra kararlaştırılacak. |
-| Kapı simgesi | Kapı yakındayken ve görüşe girince üstünde etkileşim tuşunun simgesi uzaktan belirir (ev 25 m, fabrika 45 m); arada engel varsa görünmez. Basılabilecek mesafede yerini "Enter" / "Exit" yazısına bırakır. Çıkış kapılarında da aynıdır. | Safa, Oturum 32. |
+| Etkileşim noktası | Etkileşime geçilebilen her şeyin (kapı; ileride mektup ve karakter) üstünde küçük bir nokta görünür (ev 12,5 m, fabrika 22,5 m; arada engel varsa görünmez). Alana girince tuş ekranın altında yazar ("F Enter" / "F Exit"). Çıkış kapılarında da aynıdır. | Safa, Oturum 33 (Oturum 32'deki uzaktan tuş simgesinin yerine). |
 | Pencereden dışarısı | Pencereler kapalı cam; arkasına evin gerçek konumundan alınmış 360° görüntü konur. | Safa, Oturum 30: karar sürüyor, perde yok. |
 | Dalgalar | Yalnızca deniz üstünde uçarken, rastgele aralıklarla önde engel olarak belirir; bunun dışında dalga yok. Dalgaya çarpmak yanmadır. | Dalga tepesinden su sıyırma yok. |
 
@@ -169,6 +171,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır.
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Gamepad | Sol çubuk: yerde yürüme, havada pitch ve dönüş. Sağ çubuk: kamera (yerde ve havada serbest); R3 havada kamerayı leyleğin arkasına alır. A/X: yerde zıplama; havada ilk basış kalkış, sonrakiler kanat vuruşu; düşerken kanat açma. R2: yerde koşma, havada ileri itme. L2: havada fren. L1/R1: Air Roll. X/□: yerde etkileşim. | |
+| Kol türü | Xbox, PlayStation ve Nintendo kolu tanınır; menüde, How to Play'de, haritada ve etkileşim yazısında tuş adları kola göre yazılır. Tuşların yeri her kolda aynıdır; Nintendo'nun ters onay düzeni kullanılmaz. | Safa, Oturum 33. |
 | Klavye ve fare | W/S pitch, A/D dönüş, Q/E Air Roll, sol fare tıkı zıplama ve kanat çırpma, Sol Shift koşma ve ileri itme, sağ fare fren, F etkileşim, fare kamera. | |
 | Tuş değiştirme | Ayarlarda klavye/fare ve gamepad tuşları ayrı ayrı değiştirilir. Seçilen tuş başka işlemdeyse ikisi yer değiştirir. "Reset to Default" hepsini geri alır. Çubuklar, fareyle kamera, Esc ve Start sabittir. | Safa, Oturum 28. |
 | Y ekseni | Ayarlarda "Y eksenini ters çevir". | |
