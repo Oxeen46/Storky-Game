@@ -1512,7 +1512,7 @@ PrefabInstance:
     - target: {fileID: -3529938552165650373, guid: 5fe93393365a8b645b80d1ed1e6bb3f8, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 9122359f2570d564db02e6631f9cca1e, type: 2}
+      objectReference: {fileID: 2100000, guid: c7d64af1cdba5d846932f666ec1d399f, type: 2}
     - target: {fileID: -1172564617688724127, guid: 5fe93393365a8b645b80d1ed1e6bb3f8, type: 3}
       propertyPath: m_CastShadows
       value: 2
@@ -1525,6 +1525,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 9122359f2570d564db02e6631f9cca1e, type: 2}
+    - target: {fileID: 53170895119088777, guid: 5fe93393365a8b645b80d1ed1e6bb3f8, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 53170895119088777, guid: 5fe93393365a8b645b80d1ed1e6bb3f8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bba8d41fcc6abad4f950f9dcf00bcd08, type: 2}
     - target: {fileID: 919132149155446097, guid: 5fe93393365a8b645b80d1ed1e6bb3f8, type: 3}
       propertyPath: m_Name
       value: FabrikaIc

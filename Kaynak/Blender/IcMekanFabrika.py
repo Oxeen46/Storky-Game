@@ -167,7 +167,9 @@ def FabrikaIc():
             nd = Vector((zb - za, 0, -(xb - xa))).normalized()       # camın içe (aşağı) bakan normali
             if nd.z > 0:
                 nd = -nd
+            n.parca(cam)                                            # çatı camı pencere parçasında: arkasında gök görüntüsü (Oturum 34)
             yuz(n, [(xa, -hy, za), (xb, -hy, zb), (xb, hy, zb), (xa, hy, za)], "D11.15", tuple(nd))
+            n.govde()
             for j in range(1, 12):                                  # kayıtlar: eğim boyunca
                 y = -hy + GY * j / 12
                 n.boru([(xa, y, za), (xb, y, zb)], 1.0, "D11.2", kesit=kesit, yukari=tuple(-nd))
@@ -176,7 +178,9 @@ def FabrikaIc():
                    yukari=tuple(-nd))
         for y in (hy, -hy):                                         # ön ve arka cam alınlık
             s = -math.copysign(1, y)
+            n.parca(cam)
             yuz(n, [(x0, y, DUVAR), (x1, y, DUVAR), (xm, y, TEPE)], "D11.15", (0, s, 0))
+            n.govde()
             for a, b in (((x0, DUVAR), (xm, TEPE)), ((xm, TEPE), (x1, DUVAR)), ((xm, DUVAR), (xm, TEPE))):
                 cubuk(n, (a[0], y + s * 0.06, a[1]), (b[0], y + s * 0.06, b[1]), "D11.2", 0.08)
             for t in (0.25, 0.75):
@@ -291,8 +295,8 @@ def ofis(n):
     gy0, gy1, gz = -11.3, -9.7, z0 + 2.3                               # geçit
     pz = z0 + 1.0                                                     # pencere eşiği
 
-    def blok(xa, xb, ya, yb, za, zb):
-        n.kutu(((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2), (xb - xa, yb - ya, zb - za), TUGLA, alt=False)
+    def blok(xa, xb, ya, yb, za, zb, alt=False):
+        n.kutu(((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2), (xb - xa, yb - ya, zb - za), TUGLA, alt=alt)
         n.c_kutu(((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2), (xb - xa, yb - ya, zb - za))
 
     def ic(P0, P1, za, zb, yon):                                      # iç yüz: altta lambri, üstte sıva, arada pervaz
@@ -311,7 +315,7 @@ def ofis(n):
     blok(x0 - t / 2, xl, gy1, y1 + t / 2, z0, z1)
     blok(x0 - t / 2, xl, gy0, gy1, gz, z1)
     blok(xl, x1, yf, y1 + t / 2, z0, pz)                              # ön: pencere altı ve üstü
-    blok(xl, x1, yf, y1 + t / 2, z1 - 0.3, z1)
+    blok(xl, x1, yf, y1 + t / 2, z1 - 0.3, z1, alt=True)                 # pencere üstü: alt yüzü gerekli (Oturum 34)
     ic((xl, y0 + e), (x1, y0 + e), z0, z1, (0, 1, 0))
     ic((x1 - e, y0), (x1 - e, yf), z0, z1, (-1, 0, 0))
     ic((xl + e, y0), (xl + e, gy0), z0, z1, (1, 0, 0))
@@ -323,16 +327,17 @@ def ofis(n):
     for yy, s in ((gy0, 1), (gy1, -1)):
         n.kutu((x0, yy + s * 0.05, (z0 + gz) / 2), (t + 0.1, 0.1, gz - z0), "D3.13")
     n.kutu((x0, (gy0 + gy1) / 2, gz + 0.05), (t + 0.1, gy1 - gy0 + 0.2, 0.1), "D3.13")
-    # pencere: kayıtlar, denizlik, cam (iki yüzlü, ayrı parça)
+    # pencere: kayıtlar, denizlik, cam (iki yüzlü, ayrı parça; saydam, salonu gösterir. Kenarları 2 cm yuvaya girer)
     m = 5
     for i in range(m + 1):
         xx = xl + 0.05 + (x1 - xl - 0.1) * i / m
         n.kutu((xx, y1, (pz + z1 - 0.3) / 2), (0.1 if i in (0, m) else 0.07, t, z1 - 0.3 - pz), KREM)
     n.kutu(((xl + x1) / 2, y1, pz + (z1 - 0.3 - pz) * 0.62), (x1 - xl, t * 0.8, 0.07), KREM)
     n.kutu(((xl + x1) / 2, y1, pz + 0.03), (x1 - xl, t + 0.14, 0.06), KREM)
-    n.parca("FabrikaIc_Pencere")
+    n.parca("FabrikaIc_OfisCami")
+    g = 0.02
     for yon in ((0, 1, 0), (0, -1, 0)):
-        yuz(n, [(xl, y1, pz), (x1, y1, pz), (x1, y1, z1 - 0.3), (xl, y1, z1 - 0.3)], "D11.14", yon)
+        yuz(n, [(xl - g, y1, pz - g), (x1 + g, y1, pz - g), (x1 + g, y1, z1 - 0.3 + g), (xl - g, y1, z1 - 0.3 + g)], "D11.14", yon)
     n.govde()
     # tavan: salon duvarlarına kadar uzanan kalın döşeme, içte korniş
     n.kutu(((x0 - t / 2 + xd) / 2, (yd + y1 + t / 2) / 2, z1 + 0.12), (xd - x0 + t / 2, y1 + t / 2 - yd, 0.24), "D7.2")

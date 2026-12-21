@@ -82,7 +82,7 @@ namespace Storky.Editor
                 Transform kok = new GameObject(gruplar.Count == 1 ? "Esyalar" : grup.Key).transform;
                 foreach (JToken satir in (JArray)grup.Value)
                 {
-                    GameObject nesne = EsyaKoy((JObject)satir, sahne, kok, materyal);
+                    GameObject nesne = EsyaKoy((JObject)satir, sahne, ad, kok, materyal);
                     foreach (MeshFilter f in nesne.GetComponentsInChildren<MeshFilter>()) ucgen += (int)(f.sharedMesh.GetIndexCount(0) / 3);
                     adet++;
                 }
@@ -99,7 +99,7 @@ namespace Storky.Editor
         }
 
         // Esya: Blender (x, y, z) -> Unity (x, z, y); yukaridan bakinca donus yonu tersine doner
-        static GameObject EsyaKoy(JObject satir, Scene sahne, Transform kok, Material materyal)
+        static GameObject EsyaKoy(JObject satir, Scene sahne, string sahneAdi, Transform kok, Material materyal)
         {
             string ad = (string)satir["ad"];
             GameObject model = null;
@@ -117,8 +117,9 @@ namespace Storky.Editor
             {
                 // Yakindan bakilir: sadelesme gec baslar. Kabugun yuzleri ice bakar; isigi disaridan kesmesi icin golgesi cift yuzlu
                 r.meshLodSelectionBias = -3f;
-                r.sharedMaterial = materyal;
-                if (r.name.EndsWith("_Pencere")) r.shadowCastingMode = ShadowCastingMode.Off;
+                Material cam = IcMekanCamlari.Sec(r, sahneAdi);   // pencere: 360 derece goruntu, ofis: saydam cam (Oturum 34)
+                r.sharedMaterial = cam != null ? cam : materyal;
+                if (cam != null || r.name.EndsWith("_Pencere")) r.shadowCastingMode = ShadowCastingMode.Off;
                 else if (ad.EndsWith("Ic")) r.shadowCastingMode = ShadowCastingMode.TwoSided;
             }
             if (!carpismasiz.Contains(ad) && nesne.GetComponentInChildren<Collider>() == null) KutuEkle(nesne);
