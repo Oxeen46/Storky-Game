@@ -61,8 +61,8 @@ public class LeylekHareket : MonoBehaviour
     public float dusmeYercekimi = 12f;
     [Tooltip("Zıplamanın ilk hızı (m/s): A basılı tutulursa en yükseğe (~2,5 m) çıkılır.")]
     public float ziplamaHizi = 9.9f;
-    [Tooltip("A erken bırakılınca yükselme bu hıza kesilir (m/s); kısa basış ~0,6 m zıplar (Safa, Oturum 29).")]
-    public float ziplamaKesmeHizi = 4.95f;
+    [Tooltip("A erken bırakılınca yükselme bu hıza kesilir (m/s); kısa basış ~0,3 m zıplar (Safa, Oturum 34).")]
+    public float ziplamaKesmeHizi = 3.5f;
     [Tooltip("Zıplamadan inerken ayak yere bu kadar yakınsa (m) A uçuşa geçirmez; konunca yeniden zıplatır.")]
     public float ziplamaTamponYuksekligi = 0.5f;
     [Tooltip("Tampondaki zıplamanın geçerli kaldığı süre (sn).")]
@@ -72,6 +72,8 @@ public class LeylekHareket : MonoBehaviour
     public float basamak = 0.5f;
     [Tooltip("Yürünebilen en dik eğim (derece).")]
     public float enDikEgim = 50f;
+    [Tooltip("Duvara bu açıdan (derece) daha dik basılınca leylek durur, kaymaz; daha eğik basınca açıyla orantılı kayar (Safa, Oturum 34).")]
+    public float duvardaDurmaAcisi = 25f;
     [Tooltip("Bu kadar süre durunca konum checkpoint olur (sn).")]
     public float checkpointBekleme = 1f;
 
@@ -267,6 +269,7 @@ public class LeylekHareket : MonoBehaviour
     bool kameraYawHazir;
     float dikeyHiz;
     bool ziplandi;
+    float istenenYerHizi;   // bu karede basılan yönde ulaşılmak istenen yer hızı (m/s); duvar boyunca kayma bununla sınırlanır
     float kanatT = -1f;
     float kanatItki, kanatYukselis;   // vuruş itkisi ve ondan doğan yumuşak yükselme (iki aşamalı sönüm)
     float kanatBitisSuresi = 10f;     // son kanat vuruşu biteli geçen süre (alçalma muafiyeti için)
@@ -398,10 +401,12 @@ public class LeylekHareket : MonoBehaviour
         {
             // fren: yön değişmez, yüz eski yöne bakmaya devam eder
             yerHizi = Vector3.MoveTowards(yerHizi, Vector3.zero, keskinFrenIvmesi * dt);
+            istenenYerHizi = yerHizi.magnitude;
         }
         else if (!girisVar)
         {
             yerHizi = Vector3.MoveTowards(yerHizi, Vector3.zero, yerIvmesi * dt);
+            istenenYerHizi = 0f;
         }
         else
         {
@@ -413,6 +418,7 @@ public class LeylekHareket : MonoBehaviour
             float hedefHiz = istek.magnitude * (Kosuyor ? kosmaHizi : yurumeHizi);
             hedefHiz *= Mathf.Lerp(0.4f, 1f, Mathf.Clamp01(Vector3.Dot(yon, istek.normalized)));
             Vector3 hedef = yon * hedefHiz;
+            istenenYerHizi = hedefHiz;
             if (hizDegeri < 0.01f) yerHizi = Vector3.MoveTowards(yerHizi, hedef, yerIvmesi * dt);
             else yerHizi = Vector3.RotateTowards(yerHizi, hedef, 900f * Mathf.Deg2Rad * dt, yerIvmesi * dt);
         }
@@ -465,8 +471,29 @@ public class LeylekHareket : MonoBehaviour
             Vector3 duvarYatay = new Vector3(duvar.normal.x, 0f, duvar.normal.z).normalized;
             // yüzeye paralel ya da ondan uzağa gidiş çarpma değildir (iki eşya arasında sıkışıp kalınmasın, Oturum 32)
             if (Vector3.Dot(yon, duvarYatay) > -0.01f) break;
+            // Kayma basılan yöne göre (Oturum 34): leyleğin baktığı yön duvara dike yakınsa durulur (yuvarlak evlerde de
+            // ortaya basınca); eğikse duvar boyunca, basılan yönün duvar boyundaki payı kadar (hız × sin açı) kayılır.
+            // Eskiden kalan yan hız her karede büyüyüp 3°'lik sapmada bile tam hıza çıkıyordu.
+            Vector3 bakis = Yon(yaw, 0f);
+            bool duvaraDonuk = Vector3.Dot(bakis, duvarYatay) < 0f;
+            if (tur == 0 && duvaraDonuk && Vector3.Angle(-bakis, duvarYatay) < duvardaDurmaAcisi)
+            {
+                ilkDuvar = duvarYatay;
+                adim = Vector3.zero;
+                break;
+            }
             adim = Vector3.ProjectOnPlane(adim, duvarYatay);
             yerHizi = Vector3.ProjectOnPlane(yerHizi, duvarYatay);
+            if (duvaraDonuk)
+            {
+                float enFazla = istenenYerHizi * Vector3.ProjectOnPlane(bakis, duvarYatay).magnitude;
+                float hiz = yerHizi.magnitude;
+                if (hiz > enFazla && hiz > 1e-5f)
+                {
+                    yerHizi *= enFazla / hiz;
+                    adim *= enFazla / hiz;
+                }
+            }
             if (tur == 0) ilkDuvar = duvarYatay;
             else if (tur == 2 || Vector3.Dot(adim, ilkDuvar) < -1e-6f) adim = Vector3.zero;
         }

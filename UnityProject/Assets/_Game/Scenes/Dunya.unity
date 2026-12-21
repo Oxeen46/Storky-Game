@@ -12062,12 +12062,13 @@ MonoBehaviour:
   yerCekimi: 20
   dusmeYercekimi: 12
   ziplamaHizi: 9.9
-  ziplamaKesmeHizi: 4.95
+  ziplamaKesmeHizi: 3.5
   ziplamaTamponYuksekligi: 0.5
   ziplamaTamponSuresi: 0.5
   havadaKontrol: 15
   basamak: 0.5
   enDikEgim: 50
+  duvardaDurmaAcisi: 25
   checkpointBekleme: 1
   kalkisSuresi: 1
   durustanYukseklik: 6
