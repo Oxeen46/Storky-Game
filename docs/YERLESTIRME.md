@@ -14,6 +14,8 @@ Dış dünyadaki her modelin yeri, yönü ve ölçeği hesaplandı. Unity'de ell
 
 Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P YukseklikHaritasi.py` → `node PlanCiz.mjs` → gerekiyorsa `AraziUret.py`.
 
+Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs`. Son adım prop ayıklamadır (Oturum 36): katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
+
 ## Satırın okunuşu
 
 `adalar → ada → "Bölge/Tür" → [model, x, y, z, yaw, olcek, kural, ek]`

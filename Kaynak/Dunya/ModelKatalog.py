@@ -37,6 +37,7 @@ for ad, f in sorted(dosya.items()):
     k = {"dosya": f.replace(O, ""), "kaynak": ONCEKI.get(ad, {}).get("kaynak", ""), "kutu": kutu(P), "taban": kutu(alt), "y": [r(min(p.z for p in P)), r(max(p.z for p in P))], "ucgen": ucgen}
     if len(parca) > 1: k["parca"] = parca[:12]
     if carp: k["carpisma"] = True
+    if ONCEKI.get(ad, {}).get("kullanilmaz"): k["kullanilmaz"] = ONCEKI[ad]["kullanilmaz"]   # dünyaya konmaz; dosya Begendim'de kalır
     katalog[ad] = k
 with open(os.path.join(KOK, "ModelKatalog.json"), "w", encoding="utf-8", newline="\n") as h:
     h.write("{\n" + ",\n".join('"%s": %s' % (a, json.dumps(k, ensure_ascii=False)) for a, k in katalog.items()) + "\n}\n")

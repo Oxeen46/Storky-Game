@@ -126,14 +126,14 @@ const yariCap = (model, olcek = 1) => {
 
 // Villa sokağı (KARARLAR "Villa sokağı"); Kuş Adası mahalleleri aynı kuralı kuş ölçeğinde (~0,63) kullanır.
 const VILLA = {
-    olcek: 1, cit: "CitAhsap01", citModul: 4, citBas: false, kapi: "BahceKapisi01", kapiEn: 2.3,
+    olcek: 1, cit: "CitAhsap01", citModul: 4, citBas: false, citOlcek: 1, kapiEn: 2.3,
     posta: ["PostaKutusu01", "PostaKutusu02"], cali: ["BahceCali01", "Cali02"], cicek: "CicekObekBeyaz01",
     onAgac: ["Begonvil01", "Limon01", "Begonvil01", "Nar01"], meyve: ["Limon01", "Portakal01", "Incir01", "Nar01"],
     sokakAgaci: ["Yaprak02", "Kiraz01", "Yaprak03", "Selvi02"], lamba: "SokakLambasi01", lambaAralik: 30, agacOlcek: 1,
     onBahceAgacEnAz: 6, havuzArkaEnAz: 11,
 };
 const KUS = {
-    olcek: 0.63, cit: "KusCit01", citModul: 2, citBas: true, kapi: "KusBahceKapisi01", kapiEn: 2.3,
+    olcek: 0.63, cit: "CitAhsap01", citModul: 2.52, citBas: false, citOlcek: 0.63, kapiEn: 2.3,   // kuş çiti yerine Villamar çiti kuş ölçeğinde (Safa, Oturum 36)
     posta: ["KusPostaKutusu01"], cali: ["BahceCali01", "Cali02"], cicek: "CicekObekBeyaz01",
     onAgac: ["KucukAgac01", "Kiraz01", "Nar01", "KucukAgac01"], meyve: ["Elma01", "Kiraz01", "Nar01", "KucukAgac01"],
     sokakAgaci: ["Kiraz01", "KucukAgac01", "Elma01", "Yaprak04"], lamba: "KusLamba01", lambaAralik: 22, agacOlcek: 0.75,
@@ -222,16 +222,13 @@ export function adaPlani(adaAd, eskiGruplar) {
         const ab = fark(b, a), L = uzun(ab), d = birim(ab), yaw = xYonu(d);
         if (L < 0.8) return;
         let bas = 0;
-        const kapiEn = S.kapiEn;   // iki kapı modeli de kendi ölçeğinde ~2,3 m
-        if (kapiSonda && L > kapiEn + 1) {
-            koy(bolge, "Citler", S.kapi, ekle(a, d, kapiEn / 2), yaw, "Arka bahçeye giriş: geniş yandaki çitte, cephenin hemen arkasında", { kural: "egik", dolumaz: true });
-            bas = kapiEn;
-        }
+        const kapiEn = S.kapiEn;   // bahçe kapısı yok (Safa, Oturum 35); arka bahçeye giriş açıklık olarak kalır
+        if (kapiSonda && L > kapiEn + 1) bas = kapiEn;
         if (ayni) return;
         const n = Math.max(1, Math.round((L - bas) / S.citModul)), boy = (L - bas) / n;
         for (let i = 0; i < n; i++) {
             const q = S.citBas ? ekle(a, d, bas + boy * i) : ekle(a, d, bas + boy * (i + 0.5));
-            koy(bolge, "Citler", S.cit, q, yaw, sebep, { kural: "egik", ek: { en: +(boy / S.citModul).toFixed(3) }, dolumaz: true });
+            koy(bolge, "Citler", S.cit, q, yaw, sebep, { kural: "egik", olcek: S.citOlcek, ek: { en: +(boy / S.citModul).toFixed(3) }, dolumaz: true });
         }
     }
 
@@ -375,7 +372,7 @@ export function adaPlani(adaAd, eskiGruplar) {
         const A = alanOf(P), M = merkezOf(P);
         const yolGen = F ? 2 : 3;
         const pk = {
-            cit: F ? "KusCit01" : "CitBeyaz01", citModul: F ? 2 : 4, citBas: F,
+            cit: null, citModul: F ? 2 : 4, citBas: F,   // park çiti şimdilik yok; demir çit M oturumunda gelir (Safa, Oturum 36)
             bank: F ? "KusBank01" : "Bank01", lamba: F ? "SokakLambasi01" : "SokakLambasi01", lambaOlcek: F ? 0.75 : 1,
             agac: F ? ["Kiraz01", "Elma01", "Yaprak03", "KucukAgac01"] : ["Yaprak03", "Kiraz01", "Yaprak02", "Kiraz01"], agacOlcek: F ? 0.85 : 1,
             pergolaOlcek: F ? 0.8 : 1, selvi: F ? "Selvi03" : "Selvi01",
@@ -448,7 +445,7 @@ export function adaPlani(adaAd, eskiGruplar) {
         // Sınır: kesintisiz çit; girişlerde ve içinden geçen yolda açık
         const modul = pk.citModul;
         const parcalarSinir = yenidenOrnekle(P, modul, true);
-        for (let i = 0; i < parcalarSinir.length; i++) {
+        for (let i = 0; pk.cit && i < parcalarSinir.length; i++) {
             const a = parcalarSinir[i], b2 = parcalarSinir[(i + 1) % parcalarSinir.length], orta = [(a[0] + b2[0]) / 2, (a[1] + b2[1]) / 2];
             const L = uzun(fark(b2, a)), d = birim(fark(b2, a));
             const acik = girisBilgi.some((gi) => uzun(fark(orta, gi.q)) < (gi.kemer ? 2.6 * pk.pergolaOlcek + modul / 2 : (gi.yol.genislik / 2 + 1.2 + modul / 2)))

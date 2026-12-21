@@ -1,17 +1,16 @@
 # Model sayımı
 
-PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: dünyadaki toplam üçgen yükü (LOD önceliği).
+PlanCiz.mjs üretir; elle düzenlenmez. Toplam 35959 parça, 359 model. Sıra: dünyadaki toplam üçgen yükü (LOD önceliği).
 
 | Model | Adet | Üçgen | Toplam (bin) | Featherby Isle | Villamar | Rookstone Fort | Twisty Canyon | Sunny Lagoon | Windmill Knoll | Deniz |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Bugday01 | 4443 | 2432 | 10805 | 509 | 1846 |  |  |  | 2088 |  |
 | Bugday02 | 1112 | 2204 | 2451 | 126 | 464 |  |  |  | 522 |  |
 | DomatesSirasi01 | 374 | 5722 | 2140 | 311 | 62 |  |  |  | 1 |  |
-| CicekObekBeyaz01 | 2185 | 852 | 1862 | 804 | 1005 | 165 |  | 1 | 168 | 42 |
+| CicekObekBeyaz01 | 2183 | 852 | 1860 | 804 | 1005 | 165 |  | 1 | 166 | 42 |
 | CicekObekKirmizi01 | 2007 | 924 | 1854 | 863 | 947 | 18 |  | 6 | 152 | 21 |
-| CicekObekMor01 | 2195 | 780 | 1712 | 978 | 1079 | 10 |  |  | 107 | 21 |
 | CicekObekSari01 | 2098 | 816 | 1712 | 856 | 1029 | 25 |  | 3 | 164 | 21 |
-| KusCit01 | 853 | 1512 | 1290 | 853 |  |  |  |  |  |  |
+| CicekObekMor01 | 2191 | 780 | 1709 | 978 | 1075 | 10 |  |  | 107 | 21 |
 | AsmaSirasi02 | 266 | 4604 | 1225 |  | 266 |  |  |  |  |  |
 | LahanaSirasi01 | 365 | 2810 | 1026 | 279 | 85 |  |  |  | 1 |  |
 | Kaktus01 | 135 | 5600 | 756 |  |  |  | 135 |  |  |  |
@@ -21,7 +20,6 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | AsmaSirasi01 | 133 | 4604 | 612 |  | 133 |  |  |  |  |  |
 | Elma01 | 279 | 2062 | 575 | 257 | 22 |  |  |  |  |  |
 | Aycicegi01 | 1954 | 264 | 516 | 1954 |  |  |  |  |  |  |
-| KusBahceKapisi01 | 146 | 3302 | 482 | 146 |  |  |  |  |  |  |
 | Limon01 | 161 | 2462 | 396 |  | 161 |  |  |  |  |  |
 | Portakal01 | 181 | 1886 | 341 |  | 181 |  |  |  |  |  |
 | BahceKulubesi01 | 47 | 6698 | 315 |  | 47 |  |  |  |  |  |
@@ -32,17 +30,16 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | IstinatDuvari01 | 107 | 2316 | 248 | 44 | 63 |  |  |  |  |  |
 | Kamis01 | 1637 | 136 | 223 | 1547 | 90 |  |  |  |  |  |
 | Bank01 | 200 | 964 | 193 |  | 184 | 2 |  | 6 | 7 | 1 |
-| CimenObek02 | 1941 | 96 | 186 | 532 | 608 | 314 |  | 37 | 255 | 195 |
 | EskiTop01 | 60 | 2980 | 179 |  | 55 | 5 |  |  |  |  |
-| KucukKaya01 | 199 | 792 | 158 | 54 | 71 | 13 |  |  | 61 |  |
+| KucukKaya01 | 196 | 792 | 155 | 54 | 70 | 13 |  |  | 59 |  |
 | Yaprak01 | 780 | 192 | 150 | 339 | 412 |  |  |  | 29 |  |
 | Yaprak02 | 820 | 172 | 141 | 360 | 426 |  |  |  | 34 |  |
 | Nar01 | 46 | 2960 | 136 | 25 | 21 |  |  |  |  |  |
 | MeyveTezgahi01 | 8 | 16976 | 136 | 2 | 6 |  |  |  |  |  |
 | Salincak01 | 33 | 4020 | 133 |  | 33 |  |  |  |  |  |
-| CimenObek01 | 1786 | 72 | 129 | 506 | 601 | 285 |  | 35 | 269 | 90 |
 | KiyiTasi01 | 91 | 1360 | 124 | 47 | 9 |  |  | 35 |  |  |
 | KiyiTasi03 | 90 | 1326 | 119 | 44 | 10 |  |  | 36 |  |  |
+| CitAhsap01 | 2346 | 50 | 117 | 677 | 1507 |  |  |  | 162 |  |
 | CopKutusu01 | 71 | 1624 | 115 | 27 | 44 |  |  |  |  |  |
 | TasObegi01 | 85 | 1288 | 109 | 25 | 30 | 16 |  |  | 9 | 5 |
 | KusBanyosu01 | 81 | 1318 | 107 | 62 | 19 |  |  |  |  |  |
@@ -57,13 +54,10 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | TasBank01 | 66 | 1267 | 84 |  | 66 |  |  |  |  |  |
 | Yaprak04 | 464 | 172 | 80 | 224 | 223 |  |  |  | 17 |  |
 | BahceCali01 | 568 | 140 | 80 | 543 | 25 |  |  |  |  |  |
-| CitBeyaz01 | 381 | 180 | 69 |  | 381 |  |  |  |  |  |
 | Palmiye04 | 34 | 1868 | 64 |  | 2 |  |  | 31 |  | 1 |
 | SulamaKabi02 | 57 | 1092 | 62 | 57 |  |  |  |  |  |  |
 | Cam02 | 394 | 152 | 60 | 164 | 228 |  |  |  |  | 2 |
-| DomatesSaksisi02 | 51 | 1160 | 59 | 22 | 29 |  |  |  |  |  |
 | BelediyeBinasi02 | 1 | 56438 | 56 |  | 1 |  |  |  |  |  |
-| CitAhsap01 | 1025 | 50 | 51 | 152 | 864 |  |  |  | 9 |  |
 | Basamak01 | 33 | 1520 | 50 | 6 | 27 |  |  |  |  |  |
 | Cali02 | 347 | 140 | 49 | 79 | 98 | 18 |  | 96 | 53 | 3 |
 | Zeytin01 | 384 | 122 | 47 |  | 384 |  |  |  |  |  |
@@ -71,7 +65,6 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | KafeMasasi01 | 36 | 1270 | 46 | 2 | 34 |  |  |  |  |  |
 | SulamaKabi01 | 49 | 912 | 45 | 1 | 48 |  |  |  |  |  |
 | Zeytin02 | 365 | 122 | 45 |  | 365 |  |  |  |  |  |
-| DomatesSaksisi01 | 28 | 1520 | 43 |  | 28 |  |  |  |  |  |
 | AvciTekne01 | 4 | 10618 | 42 |  |  |  |  |  |  | 4 |
 | KanyonKayasi02 | 41 | 995 | 41 |  |  |  | 41 |  |  |  |
 | SallananSandalye01 | 31 | 1305 | 40 | 31 |  |  |  |  |  |  |
@@ -85,8 +78,8 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | KucukKaya05 | 44 | 813 | 36 | 9 | 10 | 12 |  |  | 5 | 8 |
 | Koli01 | 116 | 308 | 36 | 106 | 10 |  |  |  |  |  |
 | KazikliKusEvi01 | 3 | 11826 | 35 | 3 |  |  |  |  |  |  |
-| Cali01 | 250 | 140 | 35 | 72 | 95 | 27 |  |  | 49 | 7 |
 | SiraEv04_Krem | 14 | 2483 | 35 |  | 14 |  |  |  |  |  |
+| Cali01 | 248 | 140 | 35 | 72 | 95 | 27 |  |  | 47 | 7 |
 | BaglamaBabasi01 | 25 | 1386 | 35 | 9 | 16 |  |  |  |  |  |
 | BoruDuz01 | 19 | 1808 | 34 | 19 |  |  |  |  |  |  |
 | SebzeSepeti01 | 23 | 1468 | 34 | 1 | 22 |  |  |  |  |  |
@@ -104,6 +97,7 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | ElArabasi01 | 65 | 424 | 28 | 14 | 47 |  |  |  | 4 |  |
 | SiraEv01_EskiSari | 14 | 1943 | 27 |  | 14 |  |  |  |  |  |
 | Pergola01 | 2 | 13572 | 27 |  | 2 |  |  |  |  |  |
+| ZeytinKupu01 | 56 | 468 | 26 |  | 56 |  |  |  |  |  |
 | KucukKaya04 | 25 | 1031 | 26 | 5 | 6 |  |  |  | 1 | 13 |
 | BalikTezgahi01 | 9 | 2860 | 26 | 3 | 6 |  |  |  |  |  |
 | Cam03 | 261 | 96 | 25 | 114 | 147 |  |  |  |  |  |
@@ -115,13 +109,11 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | PostaKutusu01 | 91 | 256 | 23 |  | 90 |  |  |  | 1 |  |
 | BalikKasasi01 | 18 | 1256 | 23 | 4 | 13 | 1 |  |  |  |  |
 | YikikDegirmen01 | 1 | 22038 | 22 |  | 1 |  |  |  |  |  |
-| KopekKulubesi01 | 21 | 1011 | 21 |  | 20 |  |  |  | 1 |  |
 | AriKovani01 | 96 | 220 | 21 | 84 | 10 |  |  |  | 2 |  |
 | KusSiraEv03_AcikSari | 18 | 1170 | 21 | 18 |  |  |  |  |  |  |
 | CanKulesi02 | 1 | 20296 | 20 |  | 1 |  |  |  |  |  |
-| ZeytinKupu01 | 43 | 468 | 20 |  | 43 |  |  |  |  |  |
-| BahceKapisi01 | 150 | 130 | 20 |  | 150 |  |  |  |  |  |
 | LimanKemeri02 | 1 | 19304 | 19 |  | 1 |  |  |  |  |  |
+| CimenObek02 | 195 | 96 | 19 |  |  |  |  |  |  | 195 |
 | SokakLambasi01 | 229 | 80 | 18 |  | 229 |  |  |  |  |  |
 | AriKovani02 | 97 | 184 | 18 | 85 | 11 |  |  |  | 1 |  |
 | KuruCali01 | 164 | 108 | 18 |  |  |  | 159 |  |  | 5 |
@@ -135,7 +127,6 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | DukkanliEv01_Beyaz | 8 | 2058 | 16 |  | 8 |  |  |  |  |  |
 | KusSiraEv03_Terrakota | 14 | 1170 | 16 | 14 |  |  |  |  |  |  |
 | MeydanCesmesi01 | 3 | 5287 | 16 | 1 | 2 |  |  |  |  |  |
-| Begonvil01 | 73 | 200 | 15 |  | 73 |  |  |  |  |  |
 | SiraEv03_AcikSari | 17 | 853 | 15 |  | 17 |  |  |  |  |  |
 | KargoArabasi01 | 10 | 1443 | 14 | 10 |  |  |  |  |  |  |
 | DukkanliEv01_Krem | 7 | 2058 | 14 |  | 7 |  |  |  |  |  |
@@ -143,7 +134,6 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | BuyukAgac01 | 24 | 590 | 14 | 4 | 20 |  |  |  |  |  |
 | SiraEv03_Terrakota | 16 | 853 | 14 |  | 16 |  |  |  |  |  |
 | KucukKaya02 | 24 | 565 | 14 | 7 | 12 | 3 |  |  | 2 |  |
-| KaktusSaksisi02 | 15 | 896 | 13 |  | 15 |  |  |  |  |  |
 | BoruAyagi01 | 19 | 700 | 13 | 19 |  |  |  |  |  |  |
 | YikikKose01 | 3 | 4424 | 13 |  |  | 3 |  |  |  |  |
 | Besik01 | 11 | 1178 | 13 | 11 |  |  |  |  |  |  |
@@ -158,7 +148,6 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | KusEvi04_Nane | 10 | 1118 | 11 | 10 |  |  |  |  |  |  |
 | SiraEv03_Beyaz | 13 | 853 | 11 |  | 13 |  |  |  |  |  |
 | KuruAgac02 | 19 | 576 | 11 |  |  | 1 | 16 |  |  | 2 |
-| KaktusSaksisi01 | 19 | 574 | 11 |  | 19 |  |  |  |  |  |
 | Palmiye03 | 39 | 276 | 11 |  | 3 |  |  | 35 |  | 1 |
 | MavnaKus01 | 1 | 10740 | 11 | 1 |  |  |  |  |  |  |
 | KuruCali02 | 98 | 108 | 11 |  |  |  | 98 |  |  |  |
@@ -206,6 +195,7 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | KusSiraEv04_Seftali | 12 | 548 | 7 | 12 |  |  |  |  |  |  |
 | KusSiraEv02_Seftali | 15 | 436 | 7 | 15 |  |  |  |  |  |  |
 | Cardak01 | 26 | 250 | 7 |  | 26 |  |  |  |  |  |
+| CimenObek01 | 90 | 72 | 6 |  |  |  |  |  |  | 90 |
 | KusEvi05_Hardal | 13 | 492 | 6 | 13 |  |  |  |  |  |  |
 | KusEvi05_Seftali | 13 | 492 | 6 | 13 |  |  |  |  |  |  |
 | KusEvi05_Krem | 13 | 492 | 6 | 13 |  |  |  |  |  |  |
@@ -317,10 +307,8 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | SimoneVilla | 1 | 1486 | 1 | 1 |  |  |  |  |  |  |
 | Selvi02 | 16 | 92 | 1 |  | 16 |  |  |  |  |  |
 | StaffLounge01 | 1 | 1458 | 1 | 1 |  |  |  |  |  |  |
-| Capa01 | 3 | 452 | 1 | 1 | 2 |  |  |  |  |  |
 | AgYigini02 | 1 | 1342 | 1 | 1 |  |  |  |  |  |  |
 | HeadOffice01 | 1 | 1260 | 1 | 1 |  |  |  |  |  |  |
-| ZeytinPresi01 | 1 | 1179 | 1 |  | 1 |  |  |  |  |  |
 | KalkisKulesi01 | 1 | 1146 | 1 | 1 |  |  |  |  |  |  |
 | BalikciEvi02_Beyaz | 3 | 370 | 1 |  | 3 |  |  |  |  |  |
 | BalikciEvi02_Nane | 3 | 370 | 1 |  | 3 |  |  |  |  |  |
@@ -331,7 +319,6 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | DagitimMasasi01 | 1 | 1040 | 1 | 1 |  |  |  |  |  |  |
 | HalatRulosu01 | 1 | 1032 | 1 |  | 1 |  |  |  |  |  |
 | Iskele40x5 | 1 | 982 | 1 |  |  |  |  | 1 |  |  |
-| SarmaMakinesi01 | 1 | 980 | 1 | 1 |  |  |  |  |  |  |
 | PaketTartisi01 | 2 | 484 | 1 | 2 |  |  |  |  |  |  |
 | BayrakDirek01 | 19 | 50 | 1 | 10 | 4 | 1 |  |  | 4 |  |
 | MillersHouse01 | 1 | 925 | 1 |  |  |  |  |  | 1 |  |
@@ -351,7 +338,6 @@ PlanCiz.mjs üretir; elle düzenlenmez. Toplam 39822 parça, 373 model. Sıra: d
 | KarpuzYigini01 | 1 | 672 | 1 |  | 1 |  |  |  |  |  |
 | BoilerHouse01 | 1 | 658 | 1 | 1 |  |  |  |  |  |  |
 | SurDuvari02_Yikik | 11 | 50 | 1 |  |  | 11 |  |  |  |  |
-| Capa02 | 2 | 272 | 1 | 1 | 1 |  |  |  |  |  |
 | YasliZeytin01 | 1 | 506 | 1 |  | 1 |  |  |  |  |  |
 | HarborOffice01 | 1 | 466 | 0 | 1 |  |  |  |  |  |  |
 | Silo01 | 2 | 232 | 0 | 2 |  |  |  |  |  |  |

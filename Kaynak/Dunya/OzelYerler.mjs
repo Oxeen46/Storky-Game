@@ -71,7 +71,7 @@ export function ozelYerler(T) {
     koyL("Sokak", "Bell Tower Hill", [["Bank01", 318, 284, 330], ["Bank01", 352, 286, 20], ["Bank01", 322, 246, 220], ["TasBank01", 344, 244, 180], ["SokakLambasi01", 328, 250, 180], ["SokakLambasi01", 346, 276, 45], ["CopKutusu01", 324, 243, 0], ["YonDirek01", 334, 236, 180]]);
     for (const [a, b] of [[[314, 290], [324, 296]], [[324, 296], [338, 298]], [[338, 298], [352, 294]]]) dizi("Citler", "TasDuvar01", W(a), W(b), 4, { kosul: citUygun });
     const mh = (a, b) => yapiNok("Mayor's House", a, b);
-    citle("CitBeyaz01", 4, [mh(-13, 14), mh(-13, -13), mh(13, -13), mh(13, 14), mh(3, 14)]);
+    citle("CitAhsap01", 4, [mh(-13, 14), mh(-13, -13), mh(13, -13), mh(13, 14), mh(3, 14)]);
     koyL("Bahce", "Başkan'ın evi", [["PostaKutusu02", ...mh(1.6, 13.2), yY("Mayor's House")], ["BayrakDirek01", ...mh(-10, 11), 0], ["Bank01", ...mh(8, 10), yY("Mayor's House")], ["PazarCardagi01", ...mh(9, -10), 0], ["KusBanyosu01", ...mh(-9, -10), 0]]);
     cicekBandi(mh(-11.5, 13), mh(-3, 13), 1, "CicekObekKirmizi01"); cicekBandi(mh(4, 13), mh(11.5, 13), 1, "CicekObekBeyaz01");
 
@@ -81,7 +81,7 @@ export function ozelYerler(T) {
     koyL("Tarla", "ahır", [["SamanBalyasi01", ...ah(-9.5, 3), 0], ["SamanBalyasi02", ...ah(-9.5, 1.2), 20], ["SamanBalyasi01", ...ah(-9.6, -1), 40], ["SamanBalyasi02", ...ah(9.6, 2), 90], ["ElArabasi01", ...ah(9.6, 5), 10], ["Merdiven01", ...ah(5.6, 7), yY("Barn"), { pay: 0 }], ["Kova01", ...ah(3.5, 7.6), 0]]);
     const ag = [[480, -238], [520, -238], [520, -208], [480, -208]];
     citle("CitAhsap01", 4, ag, { kapali: true, kosul: (o, a, b) => { const k = W([480, -223]); return uzak(o, k) > 2.1 && citUygun(o, a, b); } });
-    K.yaz("Citler", "BahceKapisi01", W([480, -223]), 90, { kural: "egik" });
+    // bahçe kapısı yok (Safa, Oturum 35); W([480, -223]) açık kalır
     koyL("Tarla", "keçi ağılı", [["SamanBalyasi01", 515, -213, 0], ["SamanBalyasi02", 513, -212.6, 30], ["Fici01", 516, -233, 0], ["Kova01", 500, -220, 0], ["BahceKulubesi01", 514, -226, 270], ["DevrikKutuk01", 494, -230, 50]]);
 
     // --- South Beach: şemsiye sıraları, büfe önü, cankurtaran
@@ -105,7 +105,7 @@ export function ozelYerler(T) {
 
     // --- Timmy'nin evi ve Hammock House bahçeleri
     const te = (a, b) => yapiNok("Timmy's House", a, b);
-    citle("CitBeyaz01", 4, [te(9.6, 0), te(10, -16), te(-10, -16), te(-9.6, 0)]);
+    citle("CitAhsap01", 4, [te(9.6, 0), te(10, -16), te(-10, -16), te(-9.6, 0)]);
     koyL("Bahce", "Timmy'nin evi", [["Kaydirak01", ...te(-4, -11), yY("Timmy's House")], ["Salincak01", ...te(4, -12), yY("Timmy's House")], ["EskiTop01", ...te(0, -9.4), 0, { olcek: 0.4 }], ["PostaKutusu01", ...te(-0.6, 10.6), yY("Timmy's House")], ["KopekKulubesi01", ...te(8, -9), yY("Timmy's House", 180)], ["KumKalesi01", ...te(0, -13.6), 0]]);
     const hh = (a, b) => yapiNok("Hammock House", a, b);
     citle("CitAhsap01", 4, [hh(9.2, -2), hh(9.6, -14), hh(-9.6, -14), hh(-9.2, -2)]);
@@ -158,7 +158,7 @@ export function ozelYerler(T) {
     // --- Karakter evleri
     const ev = (ad, L) => L.forEach(([m, a, b, d = 0, o = {}]) => K.yakin(o.kat || "Bahce", m, W(yapiNok(ad, a, b)), yY(ad, d), { not: ad, ara: 3, ...o }));
     ev("Storky's House", [["KusPostaKutusu01", 1.2, 8.4], ["TunekDiregi01", 6.6, 3], ["KusBank01", 3, 5.6], ["KusBanyosu01", -6.6, 3.6], ["CicekObekSari01", -3.6, 4.8], ["CicekObekKirmizi01", -4.6, 4.4], ["LahanaSirasi01", -3, -7], ["DomatesSirasi01", -3, -8.6], ["CamasirIpi01", 4, -7.4], ["DevrikKutuk01", 7, -4.6, 60, { olcek: 0.7 }]]);
-    for (const [a, b, c, d] of [[-8, 7.6, -2.4, 7.6], [0.2, 7.6, 8, 7.6]]) dizi("Citler", "KusCit01", W(yapiNok("Storky's House", a, b)), W(yapiNok("Storky's House", c, d)), 2, { bas: true, kosul: citUygun });
+    for (const [a, b, c, d] of [[-8, 7.6, -2.4, 7.6], [0.2, 7.6, 8, 7.6]]) dizi("Citler", "CitAhsap01", W(yapiNok("Storky's House", a, b)), W(yapiNok("Storky's House", c, d)), 2.52, { olcek: 0.63, kosul: citUygun });
     ev("Percy's House", [["Semsiye01", -5, 6, 0], ["SallananSandalye01", -3.6, 6], ["KusPostaKutusu01", 1.6, 8], ["KusBanyosu02", 5, 6], ["DevrikKutuk01", 0, -6.4, 90, { olcek: 0.7 }]]);
     ev("Simoné's Villa", [["KusAniti01", -5, 9], ["KusBanyosu02", 4.6, 9], ["KusBank01", 1.6, 7.4], ["KusLamba01", -2.8, 10, 90], ["KusLamba01", 1, 10, 90], ["Selvi03", -8, 5, 0, { kat: "Agaclar", olcek: 0.8 }], ["Selvi03", 9, 5, 0, { kat: "Agaclar", olcek: 0.8 }], ["Havuz01", -1, -9], ["Semsiye01", -5.4, -9], ["SallananSandalye01", 4.6, -8, 180]]);
     ev("Omar's House", [["BuharMotoru01", -7.4, -5, 90, { olcek: 0.6, ara: 9 }], ["DisliMakine01", -7, 2, 90, { olcek: 0.7 }], ["Fici01", 6, 1], ["Koli01", 6.2, 2.4], ["KusPostaKutusu01", 0.6, 6.4], ["TunekDiregi01", 4, -6.6], ["ElArabasi01", 6, -2, 30]]);
