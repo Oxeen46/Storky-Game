@@ -43,13 +43,11 @@ public class Termik : MonoBehaviour
     void OnEnable()
     {
         hepsi.Add(this);
-        OyunAyarlari.Degisti += YogunlukUygula;
     }
 
     void OnDisable()
     {
         hepsi.Remove(this);
-        OyunAyarlari.Degisti -= YogunlukUygula;
     }
 
     void Start()
@@ -84,14 +82,14 @@ public class Termik : MonoBehaviour
         return enIyi;
     }
 
-    // Şerit yoğunluğu: çapla büyür, grafik kademesiyle azalır
+    // Şerit yoğunluğu: çapın karesiyle büyür
     ParticleSystem seritler;
 
     void YogunlukUygula()
     {
         if (seritler == null) return;
         var salim = seritler.emission;
-        salim.rateOverTime = cizgiSayisi * (cap * cap) / (60f * 60f) * OyunAyarlari.ParcacikOrani;
+        salim.rateOverTime = cizgiSayisi * (cap * cap) / (60f * 60f);
     }
 
     // Yukarı hava akımı (Zelda tarzı): tabanda doğan parçacıklar sarmal çizerek tepeye süzülür ve arkalarında

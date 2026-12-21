@@ -14,14 +14,6 @@
 
             <ui:VisualElement name="sayfaGrafik" class="sayfa">
                 <ui:VisualElement class="satir">
-                    <ui:Label name="kaliteYazi" class="satir-yazi" />
-                    <ui:VisualElement class="secenekler">
-                        <ui:Button name="kaliteYuksek" class="secenek" />
-                        <ui:Button name="kaliteOrta" class="secenek" />
-                        <ui:Button name="kaliteDusuk" class="secenek" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement class="satir">
                     <ui:Label name="vsyncYazi" class="satir-yazi" />
                     <ui:VisualElement class="secenekler">
                         <ui:Button name="vsyncAcik" class="secenek" />

@@ -16,10 +16,10 @@ public class CimCizici : MonoBehaviour
     [Tooltip("Metrekareye düşen çiçek (yalnızca çiçekli lekelerde)")] public float cicekSikligi = 0.5f;
     [Tooltip("Bu eğimden dik yere çim konmaz (normalin y'si)")] public float enAzDuzluk = 0.78f;
 
-    [Header("Mesafe (Yüksek, Orta, Düşük)")]
-    public Vector3 tamMesafe = new Vector3(35f, 22f, 12f);
-    public Vector3 bitisMesafesi = new Vector3(95f, 60f, 35f);
-    public Vector3 siklikOrani = new Vector3(1f, 0.6f, 0.35f);
+    [Header("Mesafe")]
+    public float tamMesafe = 35f;
+    public float bitisMesafesi = 95f;
+    public float siklikOrani = 1f;
 
     // Sabitler
     const float hucreBoyu = 16f;
@@ -189,10 +189,7 @@ public class CimCizici : MonoBehaviour
     {
         Camera k = Camera.main;
         if (k == null) return;
-        int kademe = Mathf.Clamp(QualitySettings.names.Length - 1 - QualitySettings.GetQualityLevel(), 0, 2);
-        string ad = QualitySettings.names[QualitySettings.GetQualityLevel()];
-        kademe = ad.StartsWith("Y") ? 0 : ad.StartsWith("O") ? 1 : ad.StartsWith("D") ? 2 : kademe;
-        float tam = tamMesafe[kademe], bitis = bitisMesafesi[kademe], oran = siklikOrani[kademe];
+        float tam = tamMesafe, bitis = bitisMesafesi, oran = siklikOrani;
 
         Shader.SetGlobalVector(mesafeId, new Vector4(tam, bitis, 0f, 0f));
         Shader.SetGlobalVector(leylekId, leylek == null ? Vector4.zero : new Vector4(leylek.position.x, leylek.position.y, leylek.position.z, leylekEtkisi));

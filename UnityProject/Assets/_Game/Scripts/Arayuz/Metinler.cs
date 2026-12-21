@@ -62,10 +62,6 @@ public static class Metinler
         ["hata.hata"] = "Could not save the report",
 
         // Grafik
-        ["grafik.kalite"] = "Quality",
-        ["grafik.yuksek"] = "High",
-        ["grafik.orta"] = "Medium",
-        ["grafik.dusuk"] = "Low",
         ["grafik.vsync"] = "VSync",
         ["grafik.acik"] = "On",
         ["grafik.kapali"] = "Off",

@@ -33,7 +33,6 @@ public class AyarlarMenusu : MonoBehaviour
     Button devam, nasilDugme, grafikDugme, tuslarDugme, cikis, geri;
     ScrollView nasilListe;
     const float nasilKaydirmaHizi = 900f;   // piksel / sn (gamepad ile)
-    Button[] kaliteDugmeleri;
     Button vsyncAcik, vsyncKapali;
     VisualElement fpsSatiri;
     SliderInt fpsKaydirici;
@@ -78,10 +77,6 @@ public class AyarlarMenusu : MonoBehaviour
         tuslarDugme = kok.Q<Button>("tuslar");
         cikis = kok.Q<Button>("cikis");
         geri = kok.Q<Button>("geri");
-        kaliteDugmeleri = new[]
-        {
-            kok.Q<Button>("kaliteYuksek"), kok.Q<Button>("kaliteOrta"), kok.Q<Button>("kaliteDusuk")
-        };
         vsyncAcik = kok.Q<Button>("vsyncAcik");
         vsyncKapali = kok.Q<Button>("vsyncKapali");
         fpsSatiri = kok.Q<VisualElement>("fpsSatiri");
@@ -102,13 +97,11 @@ public class AyarlarMenusu : MonoBehaviour
         SayfaGit(Sayfa.Ana, false);
 
         Tuslar.Degisti += TusYazilariniYenile;
-        OyunAyarlari.Degisti += GrafikYenile;
     }
 
     void OnDisable()
     {
         Tuslar.Degisti -= TusYazilariniYenile;
-        OyunAyarlari.Degisti -= GrafikYenile;
         FpsKaydiniBitir();
 
         // Menü açıkken nesne yok olursa oyun donmuş kalmasın
@@ -247,7 +240,7 @@ public class AyarlarMenusu : MonoBehaviour
         if (!odakla) return;
         Button hedef = null;
         if (yeni == Sayfa.Ana) hedef = devam;
-        else if (yeni == Sayfa.Grafik) hedef = kaliteDugmeleri[(int)OyunAyarlari.Grafik];
+        else if (yeni == Sayfa.Grafik) hedef = OyunAyarlari.VSync ? vsyncAcik : vsyncKapali;
         else if (yeni == Sayfa.Nasil) { hedef = geri; nasilListe.scrollOffset = Vector2.zero; }
         else hedef = IlkTusDugmesi();
         if (hedef != null) kok.schedule.Execute(() => hedef.Focus());
@@ -269,10 +262,6 @@ public class AyarlarMenusu : MonoBehaviour
         cikis.text = Metinler.Al("menu.cikis");
         geri.text = Metinler.Al("menu.geri");
 
-        kok.Q<Label>("kaliteYazi").text = Metinler.Al("grafik.kalite");
-        kaliteDugmeleri[0].text = Metinler.Al("grafik.yuksek");
-        kaliteDugmeleri[1].text = Metinler.Al("grafik.orta");
-        kaliteDugmeleri[2].text = Metinler.Al("grafik.dusuk");
         kok.Q<Label>("vsyncYazi").text = Metinler.Al("grafik.vsync");
         vsyncAcik.text = Metinler.Al("grafik.acik");
         vsyncKapali.text = Metinler.Al("grafik.kapali");
@@ -368,11 +357,6 @@ public class AyarlarMenusu : MonoBehaviour
     // Grafik
     void GrafikBagla()
     {
-        for (int i = 0; i < kaliteDugmeleri.Length; i++)
-        {
-            var kademe = (OyunAyarlari.Kademe)i;
-            Tikla(kaliteDugmeleri[i], () => OyunAyarlari.GrafikSec(kademe));
-        }
         Tikla(vsyncAcik, () => { OyunAyarlari.VSyncSec(true); GrafikYenile(); });
         Tikla(vsyncKapali, () => { OyunAyarlari.VSyncSec(false); GrafikYenile(); });
 
@@ -431,8 +415,6 @@ public class AyarlarMenusu : MonoBehaviour
     void GrafikYenile()
     {
         if (kok == null) return;
-        for (int i = 0; i < kaliteDugmeleri.Length; i++)
-            Secili(kaliteDugmeleri[i], i == (int)OyunAyarlari.Grafik);
         Secili(vsyncAcik, OyunAyarlari.VSync);
         Secili(vsyncKapali, !OyunAyarlari.VSync);
 

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Storky.Editor
 {
     // Küçük dekorun uzakta gizlenmesi (MODEL_STANDARDI bölüm 14): prefab köküne tek kademeli LOD Group kurar.
-    // Mesafe Yüksek kademe içindir (300 m); Orta (200 m) ve Düşük (120 m) QualitySettings'teki lodBias'tan gelir.
+    // Tek ayar vardır; gizlenme mesafesi 300 m.
     // Dünya dizilirken küçük dekor prefab'larına uygulanır; ev, ağaç ve araziye uygulanmaz.
     // Bu modellerde Mesh LOD kapalı olmalıdır (ikisi birlikte kullanılmaz, MODEL_STANDARDI bölüm 5).
     public static class DekorGizleme
