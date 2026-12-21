@@ -15,10 +15,6 @@ using Cursor = UnityEngine.Cursor;
 [RequireComponent(typeof(UIDocument))]
 public class HataBildirimi : MonoBehaviour
 {
-    // Veri (HaritaVeri.json: yalnızca bölge adı için noktalar)
-    [Serializable] class NoktaVeri { public string ad; public string ada; public float x; public float z; }
-    [Serializable] class Veri { public NoktaVeri[] noktalar; }
-
     // Ayarlar
     [Tooltip("HaritaVeri.json (bölge adı için)")] public TextAsset haritaVerisi;
     [Tooltip("Test sürümü: hata bildirimi her build'de açık. Son sürümde kapatılır.")]
@@ -43,7 +39,6 @@ public class HataBildirimi : MonoBehaviour
     Label bolgeYazisi, bildirim;
     TextField notAlani;
     readonly List<Button> turDugmeleri = new List<Button>();
-    Veri veri;
     int secilenTur;
     bool giristeBekleyenVar, saklananGirisEtkin, acilisBekliyor;
     float ortalamaDt = 1f / 60f;
@@ -70,6 +65,7 @@ public class HataBildirimi : MonoBehaviour
 
     void OnEnable()
     {
+        BolgeBulucu.Yukle(haritaVerisi);   // ölçüm kaydı ve F2 ekranı da bu tabloyu kullanır
         if (!testSurumu && !Application.isEditor)
         {
             gameObject.SetActive(false);
@@ -88,7 +84,6 @@ public class HataBildirimi : MonoBehaviour
             return;
         }
 
-        if (haritaVerisi != null) veri = JsonUtility.FromJson<Veri>(haritaVerisi.text);
         kok.Q<Label>("baslik").text = Metinler.Al("hata.baslik");
         kok.Q<Label>("notEtiketi").text = Metinler.Al("hata.not");
         bolgeYazisi = kok.Q<Label>("bolge");
@@ -183,7 +178,7 @@ public class HataBildirimi : MonoBehaviour
             a.yaw = e.y;
         }
         a.grafik = QualitySettings.names[QualitySettings.GetQualityLevel()];
-        a.bolge = BolgeBul(a.konum);
+        a.bolge = BolgeBulucu.Bul(a.konum);
 
         yield return new WaitForEndOfFrame();
         a.goruntu = GoruntuAl();
@@ -242,21 +237,6 @@ public class HataBildirimi : MonoBehaviour
         {
             if (tam != null) Destroy(tam);
         }
-    }
-
-    string BolgeBul(Vector3 p)
-    {
-        if (IcMekanGecisi.Iceride) return IcMekanGecisi.YerAdi;
-        if (veri == null || veri.noktalar == null) return "";
-        NoktaVeri en = null;
-        float enD = float.MaxValue;
-        foreach (NoktaVeri n in veri.noktalar)
-        {
-            float dx = n.x - p.x, dz = n.z - p.z;
-            float d = dx * dx + dz * dz;
-            if (d < enD) { enD = d; en = n; }
-        }
-        return en == null ? "" : en.ada + " / " + en.ad;
     }
 
     void Ac()

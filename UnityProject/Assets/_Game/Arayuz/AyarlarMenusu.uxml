@@ -28,6 +28,20 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:Label name="fpsBilgi" class="bilgi" />
+                <ui:VisualElement class="satir">
+                    <ui:Label name="fpsSayacYazi" class="satir-yazi" />
+                    <ui:VisualElement class="secenekler">
+                        <ui:Button name="fpsSayacAcik" class="secenek" />
+                        <ui:Button name="fpsSayacKapali" class="secenek" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="fpsAyrintiSatiri" class="satir">
+                    <ui:Label name="fpsAyrintiYazi" class="satir-yazi" />
+                    <ui:VisualElement class="secenekler">
+                        <ui:Button name="fpsAyrintiAcik" class="secenek" />
+                        <ui:Button name="fpsAyrintiKapali" class="secenek" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
             </ui:VisualElement>
 
             <ui:VisualElement name="sayfaTuslar" class="sayfa">

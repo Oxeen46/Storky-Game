@@ -34,7 +34,8 @@ public class AyarlarMenusu : MonoBehaviour
     ScrollView nasilListe;
     const float nasilKaydirmaHizi = 900f;   // piksel / sn (gamepad ile)
     Button vsyncAcik, vsyncKapali;
-    VisualElement fpsSatiri;
+    Button fpsSayacAcik, fpsSayacKapali, fpsAyrintiAcik, fpsAyrintiKapali;
+    VisualElement fpsSatiri, fpsAyrintiSatiri;
     SliderInt fpsKaydirici;
     TextField fpsKutu;
     Label fpsBilgi;
@@ -80,6 +81,11 @@ public class AyarlarMenusu : MonoBehaviour
         vsyncAcik = kok.Q<Button>("vsyncAcik");
         vsyncKapali = kok.Q<Button>("vsyncKapali");
         fpsSatiri = kok.Q<VisualElement>("fpsSatiri");
+        fpsSayacAcik = kok.Q<Button>("fpsSayacAcik");
+        fpsSayacKapali = kok.Q<Button>("fpsSayacKapali");
+        fpsAyrintiAcik = kok.Q<Button>("fpsAyrintiAcik");
+        fpsAyrintiKapali = kok.Q<Button>("fpsAyrintiKapali");
+        fpsAyrintiSatiri = kok.Q<VisualElement>("fpsAyrintiSatiri");
         fpsKaydirici = kok.Q<SliderInt>("fpsKaydirici");
         fpsKutu = kok.Q<TextField>("fpsKutu");
         fpsBilgi = kok.Q<Label>("fpsBilgi");
@@ -266,6 +272,12 @@ public class AyarlarMenusu : MonoBehaviour
         vsyncAcik.text = Metinler.Al("grafik.acik");
         vsyncKapali.text = Metinler.Al("grafik.kapali");
         kok.Q<Label>("fpsYazi").text = Metinler.Al("grafik.fps");
+        kok.Q<Label>("fpsSayacYazi").text = Metinler.Al("grafik.fpsSayac");
+        fpsSayacAcik.text = Metinler.Al("grafik.acik");
+        fpsSayacKapali.text = Metinler.Al("grafik.kapali");
+        kok.Q<Label>("fpsAyrintiYazi").text = Metinler.Al("grafik.fpsAyrinti");
+        fpsAyrintiAcik.text = Metinler.Al("grafik.acik");
+        fpsAyrintiKapali.text = Metinler.Al("grafik.kapali");
 
         kok.Q<Label>("klavyeYazi").text = Metinler.Al("tuslar.klavye");
         kok.Q<Label>("gamepadYazi").text = Metinler.Al("tuslar.gamepad");
@@ -359,6 +371,10 @@ public class AyarlarMenusu : MonoBehaviour
     {
         Tikla(vsyncAcik, () => { OyunAyarlari.VSyncSec(true); GrafikYenile(); });
         Tikla(vsyncKapali, () => { OyunAyarlari.VSyncSec(false); GrafikYenile(); });
+        Tikla(fpsSayacAcik, () => { OyunAyarlari.FpsGosterSec(true); GrafikYenile(); });
+        Tikla(fpsSayacKapali, () => { OyunAyarlari.FpsGosterSec(false); GrafikYenile(); });
+        Tikla(fpsAyrintiAcik, () => { OyunAyarlari.FpsAyrintiSec(true); GrafikYenile(); });
+        Tikla(fpsAyrintiKapali, () => { OyunAyarlari.FpsAyrintiSec(false); GrafikYenile(); });
 
         fpsKaydirici.lowValue = OyunAyarlari.EnAzFps;
         fpsKaydirici.highValue = OyunAyarlari.EnCokFps + 1;
@@ -424,6 +440,16 @@ public class AyarlarMenusu : MonoBehaviour
 
         fpsSatiri.SetEnabled(!OyunAyarlari.VSync);
         fpsBilgi.text = OyunAyarlari.VSync ? Metinler.Al("grafik.fpsKapali") : "";
+
+        Secili(fpsSayacAcik, OyunAyarlari.FpsGoster);
+        Secili(fpsSayacKapali, !OyunAyarlari.FpsGoster);
+        Secili(fpsAyrintiAcik, OyunAyarlari.FpsAyrinti);
+        Secili(fpsAyrintiKapali, !OyunAyarlari.FpsAyrinti);
+        // Ayrıntı satırı yalnızca sayaç açıkken görünür (gizliyken gezintiye girmez)
+        bool ayrintiGorunur = OyunAyarlari.FpsGoster;
+        bool odakKaybolacak = !ayrintiGorunur && fpsAyrintiSatiri.focusController?.focusedElement is VisualElement f && fpsAyrintiSatiri.Contains(f);
+        Goster(fpsAyrintiSatiri, ayrintiGorunur);
+        if (odakKaybolacak) fpsSayacKapali.Focus();
     }
 
     static void Secili(VisualElement oge, bool secili)

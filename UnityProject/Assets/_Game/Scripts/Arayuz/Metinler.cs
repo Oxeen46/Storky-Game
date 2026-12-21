@@ -68,6 +68,16 @@ public static class Metinler
         ["grafik.fps"] = "FPS Limit",
         ["grafik.sinirsiz"] = "Unlimited",
         ["grafik.fpsKapali"] = "Turn VSync off to set an FPS limit.",
+        ["grafik.fpsSayac"] = "FPS Counter",
+        ["grafik.fpsAyrinti"] = "Details",
+
+        // FPS sayacı (test derlemesi)
+        ["fps.fps"] = "FPS",
+        ["fps.low1"] = "1% low",
+        ["fps.low01"] = "0.1% low",
+        ["fps.kare"] = "Frame ms (avg / worst)",
+        ["fps.islemci"] = "CPU / Render / GPU ms",
+        ["fps.takilma"] = "Hitches",
 
         // Tuş değiştirme
         ["tuslar.klavye"] = "Keyboard / Mouse",

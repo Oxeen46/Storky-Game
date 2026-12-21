@@ -343,42 +343,10 @@ namespace Storky.Editor
             ornek.transform.localRotation = donus;
             ornek.transform.localScale = olcekV;
             Adlandir(ornek, ornek, model, ek);
-            NumaraKoy(ornek, model, yaw, ek);
             ozet.toplam++;
         }
 
-        // Ev numarasi (KARARLAR "Ev numaralari"): simdilik kapinin yaninda duvarda basit yazi; ayri numara tabelasi sonra (Safa, Oturum 29)
-        static Font numaraFontu;
-        static void NumaraKoy(GameObject ev, string model, float yaw, JObject ek)
-        {
-            if (ek == null || !ek.TryGetValue("no", out JToken noJt) || noJt.Type != JTokenType.String) return;
-            if (!(ek["kapi"] is JArray kapi) || kapi.Count < 2) return;
-            float s = model.StartsWith("Kus", StringComparison.Ordinal) ? 0.63f : 1f;
-            float kx = (float)kapi[0], kz = (float)kapi[1];
-            Quaternion donus = Quaternion.Euler(0f, yaw, 0f);
-            Vector3 sag = donus * Vector3.right, ileri = donus * Vector3.forward;
-            Vector3 p = new Vector3(kx, 0f, kz) + sag * (1.1f * s) + ileri * 0.06f;
-            float zemin = ZeminBul(p.x, p.z, out float zy) ? zy : ev.transform.position.y;
-            p.y = zemin + 2.3f * s;
-
-            if (numaraFontu == null) numaraFontu = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            var nesne = new GameObject("No " + (string)noJt);
-            nesne.transform.SetParent(ev.transform, true);
-            nesne.transform.position = p;
-            nesne.transform.rotation = donus * Quaternion.Euler(0f, 180f, 0f);
-            nesne.transform.localScale = new Vector3(1f / ev.transform.lossyScale.x, 1f / ev.transform.lossyScale.y, 1f / ev.transform.lossyScale.z);
-            var yazi = nesne.AddComponent<TextMesh>();
-            yazi.text = (string)noJt;
-            yazi.font = numaraFontu;
-            yazi.fontSize = 64;
-            yazi.characterSize = 0.035f * s;
-            yazi.anchor = TextAnchor.MiddleCenter;
-            yazi.alignment = TextAlignment.Center;
-            yazi.color = new Color(0.17f, 0.15f, 0.13f);
-            var r = nesne.GetComponent<MeshRenderer>();
-            r.sharedMaterial = numaraFontu.material;
-            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        }
+        // Ev numaralari kaldirildi (Safa, Oturum 33): numara, ileride yapilacak ev tabelasiyla eklenecek.
 
         // Egik: kendi X ekseni boyunca iki uctan zemine isin, kayma ile yamaci izler
         static bool EgikKur(JObject katalog, string model, float x, float y, float z, float yaw, Vector3 olcekV,

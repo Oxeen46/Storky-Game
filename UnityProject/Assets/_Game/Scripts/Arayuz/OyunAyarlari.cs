@@ -15,15 +15,25 @@ public static class OyunAyarlari
     const string vsyncAnahtari = "Ayar_VSync";
     const string fpsAnahtari = "Ayar_FpsSiniri";
 
+    const string fpsGosterAnahtari = "Ayar_FpsGoster";
+    const string fpsAyrintiAnahtari = "Ayar_FpsAyrinti";
+
     // Seçili değerler
     public static bool VSync { get; private set; }
     public static int FpsSiniri { get; private set; }
+    public static bool FpsGoster { get; private set; }
+    public static bool FpsAyrinti { get; private set; }
+
+    // FPS sayacı ayarı değişince duyurulur
+    public static event System.Action FpsSayaciDegisti;
 
     // Açılış
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Baslat()
     {
         VSync = PlayerPrefs.GetInt(vsyncAnahtari, 1) == 1;
+        FpsGoster = PlayerPrefs.GetInt(fpsGosterAnahtari, 0) == 1;
+        FpsAyrinti = PlayerPrefs.GetInt(fpsAyrintiAnahtari, 0) == 1;
         FpsSiniri = FpsDuzelt(PlayerPrefs.GetInt(fpsAnahtari, varsayilanFps));
         KareHiziUygula();
 #if UNITY_EDITOR
@@ -47,6 +57,22 @@ public static class OyunAyarlari
         PlayerPrefs.SetInt(fpsAnahtari, FpsSiniri);
         PlayerPrefs.Save();
         KareHiziUygula();
+    }
+
+    public static void FpsGosterSec(bool acik)
+    {
+        FpsGoster = acik;
+        PlayerPrefs.SetInt(fpsGosterAnahtari, acik ? 1 : 0);
+        PlayerPrefs.Save();
+        FpsSayaciDegisti?.Invoke();
+    }
+
+    public static void FpsAyrintiSec(bool acik)
+    {
+        FpsAyrinti = acik;
+        PlayerPrefs.SetInt(fpsAyrintiAnahtari, acik ? 1 : 0);
+        PlayerPrefs.Save();
+        FpsSayaciDegisti?.Invoke();
     }
 
     static int FpsDuzelt(int fps) => fps <= Sinirsiz ? Sinirsiz : Mathf.Clamp(fps, EnAzFps, EnCokFps);

@@ -3,7 +3,7 @@ using UnityEngine;
 // Kahraman leylek modeli (Storky.prefab): animasyonları LeylekHareket durumuna göre seçer, gövdeyi döndürür,
 // şapka / altın tüy / kundak görünürlüğünü, göz kırpmayı ve kanat ucu izlerini yönetir.
 // Burun açısı, yatış, dönüş eğilmesi ve kapaklanma kodla verilir (KARARLAR: Air Roll ve stall için ayrı animasyon yok);
-// kök nesne yalnızca yön (yaw) taşır. Yer tutucu LeylekGorunus'un yerini alır.
+// kök nesne yalnızca yön (yaw) taşır.
 [RequireComponent(typeof(LeylekHareket))]
 public class LeylekModel : MonoBehaviour
 {

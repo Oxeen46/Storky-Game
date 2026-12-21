@@ -66,32 +66,6 @@ public class LeylekHud : MonoBehaviour
         var kb = Keyboard.current;
         if (kb != null && kb.f2Key.wasPressedThisFrame) bilgiGoster = !bilgiGoster;
         if (stamina != null) doluSure = stamina.Oran >= 1f ? doluSure + Time.deltaTime : 0f;
-        KareOlc();
-    }
-
-    // Kare süresi ölçümü (takılma arama): her saniye ortalama ve en kötü kare
-    float kareToplam, kareEnKotu, kareSayac;
-    int kareAdet;
-    float sonOrtalamaMs, sonEnKotuMs;
-    int sonTakilma;
-    int takilmaAdet;
-
-    void KareOlc()
-    {
-        float dt = Time.unscaledDeltaTime;
-        kareToplam += dt;
-        kareAdet++;
-        kareEnKotu = Mathf.Max(kareEnKotu, dt);
-        if (kareAdet > 5 && dt > 2.5f * (kareToplam / kareAdet)) takilmaAdet++;
-        kareSayac += dt;
-        if (kareSayac >= 1f)
-        {
-            sonOrtalamaMs = kareToplam / kareAdet * 1000f;
-            sonEnKotuMs = kareEnKotu * 1000f;
-            sonTakilma = takilmaAdet;
-            kareToplam = kareEnKotu = kareSayac = 0f;
-            kareAdet = takilmaAdet = 0;
-        }
     }
 
     void OnGUI()
@@ -106,15 +80,17 @@ public class LeylekHud : MonoBehaviour
         {
             if (yaziStili == null) yaziStili = new GUIStyle(GUI.skin.label) { richText = true };
             yaziStili.fontSize = Mathf.RoundToInt(18f * olcek);
+            Vector3 konum = leylek.transform.position;
             string metin =
                 $"<b>{leylek.AnlikDurum}</b>\n" +
+                $"Konum X {konum.x:0} Y {konum.y:0} Z {konum.z:0}\n" +
+                $"Ada: {BolgeBulucu.Ada(konum)}   Bölge: {BolgeBulucu.Bolge(konum)}\n" +
+                $"Yükseklik {konum.y:0} m (deniz)   Yer üstü {leylek.YerUstu:0.0} m\n" +
                 $"Hız {leylek.Hiz:0.0} m/s   Dikey {leylek.DikeyHiz:+0.0;-0.0} m/s\n" +
-                $"Yükseklik {leylek.transform.position.y:0} m   Yer üstü {leylek.YerUstu:0.0} m\n" +
                 $"Burun {leylek.Pitch:0}°   Yatış {leylek.Yatis:0}°   Zemin {leylek.ZeminAcisi:0}°" + (leylek.Kayiyor ? " KAYIYOR" : "") + "\n" +
                 $"Stamina {(stamina != null ? stamina.Deger : 0f):0}" + (leylek.TermikOrani > 0f ? $"   Termik {leylek.TermikOrani * 100f:0}%" : "") + (leylek.YerEtkisinde && leylek.AnlikDurum == LeylekHareket.Durum.Ucus ? "   Yer etkisi" : "") + "\n" +
-                $"Kare ort {sonOrtalamaMs:0.0} ms   en kötü {sonEnKotuMs:0.0} ms   takılma {sonTakilma}\n" +
-                "F1 serbest kamera · F2 bilgi · F3 harita · Esc menü";
-            Rect r = new Rect(16f * olcek, 16f * olcek, 520f * olcek, 200f * olcek);
+                "F2 bilgi · F3 harita · F4 hata notu · Esc menü";
+            Rect r = new Rect(16f * olcek, 16f * olcek, 520f * olcek, 230f * olcek);
             GUI.color = new Color(0f, 0f, 0f, 0.6f);
             GUI.Label(new Rect(r.x + 1.5f, r.y + 1.5f, r.width, r.height), metin, yaziStili);
             GUI.color = Color.white;

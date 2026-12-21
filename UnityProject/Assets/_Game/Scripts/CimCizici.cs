@@ -21,13 +21,19 @@ public class CimCizici : MonoBehaviour
     public float bitisMesafesi = 95f;
     public float siklikOrani = 1f;
 
+    [Header("Engel haritası")]
+    [Tooltip("Editörde önceden hesaplanır (Storky/Dunya/Cim engellerini hesapla); boşsa oyunda ışın atılır")] public TextAsset engelVerisi;
+
     // Sabitler
-    const float hucreBoyu = 16f;
+    public const float hucreBoyu = 16f;
+    public const int engelIzgara = 64;                 // hücre başına 64x64 nokta
+    public const float engelAdimi = hucreBoyu / engelIzgara;   // 0,25 m
+    public const int engelSurum = 1;
+    public const float ustIsin = 14f;
+    public const string araziOnEki = "Arazi_";
     const int karedeKurulacak = 3;
-    const float ustIsin = 14f;
     const float yakinModel = 10f;      // bundan uzakta yaprak tek üçgendir
     const float birakmaPayi = 60f;     // bitişten bu kadar uzaklaşan hücrenin tamponu bırakılır
-    const string araziOnEki = "Arazi_";
     const float leylekEtkisi = 0.9f;
 
     // Veri
@@ -57,8 +63,20 @@ public class CimCizici : MonoBehaviour
     static readonly int yerlerId = Shader.PropertyToID("_Yerler"), sayiId = Shader.PropertyToID("_YerSayisi"),
         mesafeId = Shader.PropertyToID("_CimMesafe"), leylekId = Shader.PropertyToID("_LeylekYeri");
 
+    // Önceden hesaplanmış engel haritası: hücre anahtarı -> 4096 bit (1 = engel var)
+    Dictionary<Vector2Int, ulong[]> engelHaritasi;
+    static readonly ulong[] tamKapali = MakeTamKapali();
+    bool engelUyarisiVerildi;
+
     int kurulu;
     public int CizilenUcgen { get; private set; }
+
+    static ulong[] MakeTamKapali()
+    {
+        var a = new ulong[engelIzgara * engelIzgara / 64];
+        for (int i = 0; i < a.Length; i++) a[i] = ulong.MaxValue;
+        return a;
+    }
 
     // Kurulum
     void OnEnable()
@@ -77,6 +95,77 @@ public class CimCizici : MonoBehaviour
         cimMeshUzak = CimMeshKur(true);
         cicekMesh = CicekMeshKur();
         HucrelereAyir(m);
+        engelHaritasi = engelVerisi != null ? EngelVerisiOku(engelVerisi.bytes) : null;
+    }
+
+    // Dosya biçimi: int sürüm, int kayıt sayısı; her kayıt: int x, int y, byte durum (0 = 512 bayt maske izler, 1 = hücre tamamen kapalı)
+    static Dictionary<Vector2Int, ulong[]> EngelVerisiOku(byte[] veri)
+    {
+        var sonuc = new Dictionary<Vector2Int, ulong[]>();
+        if (veri == null || veri.Length < 8 || System.BitConverter.ToInt32(veri, 0) != engelSurum)
+        {
+            Debug.LogWarning("CimCizici: engel verisi okunamadı ya da sürümü eski; ışın yöntemine dönülüyor.");
+            return null;
+        }
+        int sayi = System.BitConverter.ToInt32(veri, 4), konum = 8;
+        for (int i = 0; i < sayi; i++)
+        {
+            var anahtar = new Vector2Int(System.BitConverter.ToInt32(veri, konum), System.BitConverter.ToInt32(veri, konum + 4));
+            byte durum = veri[konum + 8];
+            konum += 9;
+            if (durum == 1) { sonuc[anahtar] = tamKapali; continue; }
+            var maske = new ulong[engelIzgara * engelIzgara / 64];
+            System.Buffer.BlockCopy(veri, konum, maske, 0, maske.Length * 8);
+            konum += maske.Length * 8;
+            sonuc[anahtar] = maske;
+        }
+        return sonuc;
+    }
+
+    bool HaritadaEngelli(Vector3 p)
+    {
+        var anahtar = new Vector2Int(Mathf.FloorToInt(p.x / hucreBoyu), Mathf.FloorToInt(p.z / hucreBoyu));
+        if (!engelHaritasi.TryGetValue(anahtar, out ulong[] maske)) return false;
+        int ix = Mathf.Clamp((int)((p.x - anahtar.x * hucreBoyu) / engelAdimi), 0, engelIzgara - 1);
+        int iz = Mathf.Clamp((int)((p.z - anahtar.y * hucreBoyu) / engelAdimi), 0, engelIzgara - 1);
+        int bit = iz * engelIzgara + ix;
+        return ((maske[bit >> 6] >> (bit & 63)) & 1UL) != 0;
+    }
+
+    // Editör: bu parçanın çim üçgenlerinin dokunduğu hücreler ve her birinin yükseklik aralığı (x = en alçak, y = en yüksek).
+    // Hücre ayırma mantığı HucrelereAyir'dir; oyun durumu etkilenmez. Mesh okunamıyorsa false.
+    public bool EngelKapsaminiTopla(Dictionary<Vector2Int, Vector2> kapsam)
+    {
+        Mesh m = GetComponent<MeshFilter>().sharedMesh;
+        if (m == null || !m.isReadable) return false;
+        var eskiHucreler = new Dictionary<Vector2Int, Hucre>(hucreler);
+        hucreler.Clear();
+        try
+        {
+            HucrelereAyir(m);
+            foreach (Hucre h in hucreler.Values)
+                foreach (int t in h.ucgenler)
+                {
+                    Vector3 a = koseler[indeksler[t * 3]], b = koseler[indeksler[t * 3 + 1]], c = koseler[indeksler[t * 3 + 2]];
+                    Vector3 mn = Vector3.Min(a, Vector3.Min(b, c)), mx = Vector3.Max(a, Vector3.Max(b, c));
+                    int x0 = Mathf.FloorToInt(mn.x / hucreBoyu), x1 = Mathf.FloorToInt(mx.x / hucreBoyu);
+                    int z0 = Mathf.FloorToInt(mn.z / hucreBoyu), z1 = Mathf.FloorToInt(mx.z / hucreBoyu);
+                    for (int x = x0; x <= x1; x++)
+                        for (int z = z0; z <= z1; z++)
+                        {
+                            var k = new Vector2Int(x, z);
+                            kapsam[k] = kapsam.TryGetValue(k, out Vector2 y) ? new Vector2(Mathf.Min(y.x, mn.y), Mathf.Max(y.y, mx.y)) : new Vector2(mn.y, mx.y);
+                        }
+                }
+        }
+        finally
+        {
+            hucreler.Clear();
+            foreach (var cift in eskiHucreler) hucreler[cift.Key] = cift.Value;
+            koseler = null; indeksler = null; satirlar = sutunlar = null;
+            parcaVar = false;
+        }
+        return true;
     }
 
     void OnDisable()
@@ -166,7 +255,16 @@ public class CimCizici : MonoBehaviour
                     sutun = tur < 0.4f ? 0u : tur < 0.52f ? 3u : tur < 0.63f ? 5u : 7u;
                 }
                 // ev, yol ve ağaç gövdesinin altına girmesin
-                if (Physics.Raycast(p + Vector3.up * ustIsin, Vector3.down, out RaycastHit hit, ustIsin + 0.3f, ~0, QueryTriggerInteraction.Ignore) && !hit.collider.name.StartsWith(araziOnEki)) continue;
+                if (engelHaritasi != null)
+                {
+                    if (HaritadaEngelli(p)) continue;
+                }
+                else
+                {
+                    // geri düşüş: harita hesaplanmamış parça için eski ışın yöntemi
+                    if (!engelUyarisiVerildi) { engelUyarisiVerildi = true; Debug.LogWarning("CimCizici: engel verisi yok, ışın atılıyor (Storky/Dunya/Cim engellerini hesapla).", this); }
+                    if (Physics.Raycast(p + Vector3.up * ustIsin, Vector3.down, out RaycastHit hit, ustIsin + 0.3f, ~0, QueryTriggerInteraction.Ignore) && !hit.collider.name.StartsWith(araziOnEki)) continue;
+                }
                 gecici.Add(new Yer { konum = p, paket = satir | (sutun << 4) | (rast << 8) });
             }
         }

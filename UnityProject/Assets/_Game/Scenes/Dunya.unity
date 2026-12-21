@@ -1266,6 +1266,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 22
       objectReference: {fileID: 0}
+    - target: {fileID: 8700597582780680964, guid: e6b5350db7001214cb46998dc6427fde, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 80b30ccaf0363114695765f52859ac84, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1754,7 +1758,6 @@ GameObject:
   m_Component:
   - component: {fileID: 393630932}
   - component: {fileID: 393630931}
-  - component: {fileID: 393630934}
   - component: {fileID: 393630933}
   - component: {fileID: 393630935}
   m_Layer: 0
@@ -1823,8 +1826,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 393630930}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06215546, y: -0.4461325, z: 0.031077731, w: 0.89226496}
-  m_LocalPosition: {x: -1500, y: 220, z: -900}
+  m_LocalRotation: {x: 0.047783248, y: 0.39917454, z: -0.020836817, w: 0.9153919}
+  m_LocalPosition: {x: -2860, y: 22, z: -215}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1874,25 +1877,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &393630934
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 393630930}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4e91741fead72c4889595df5bc22dc4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SerbestKamera
-  hiz: 40
-  hizliCarpan: 5
-  enAzHiz: 2
-  enFazlaHiz: 600
-  yumusaklik: 6
-  fareHassasiyeti: 0.12
-  gamepadHassasiyeti: 120
 --- !u!114 &393630935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1900,7 +1884,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 393630930}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef7835a8b62ca194f8d5e8b2b0b3a67f, type: 3}
   m_Name: 
@@ -2749,6 +2733,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1648939579}
     m_Modifications:
+    - target: {fileID: -9198090254091834984, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: f0bdaffa9057b164c80bcbd2b35c6025, type: 3}
+    - target: {fileID: -8950349034964433461, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 33849bdefe10f764bab579efd243a69b, type: 3}
     - target: {fileID: -8679921383154817045, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2789,6 +2781,78 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8514975429917223744, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 3680999ad890c4940b8496a3222891be, type: 3}
+    - target: {fileID: -8466901569562701033, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: bd3f8cb8558ebcb41b33d1b6f606185d, type: 3}
+    - target: {fileID: -7291230406870750626, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: ff029a1f0a817af419e593b30a14fc10, type: 3}
+    - target: {fileID: -6565282498888745439, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: eeee2b3be02045b4cb69823e943136a3, type: 3}
+    - target: {fileID: -5029004602962381337, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 1643008715f75d143b26f8341706cd5c, type: 3}
+    - target: {fileID: -4720627893809929062, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: c739278ac3d21464fb1c3c97f451ef9f, type: 3}
+    - target: {fileID: -4643656477542864171, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 51812e7d1aff2b04093f217675149183, type: 3}
+    - target: {fileID: -4269113271707054673, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 873f16dff8062ae48a1dcea8d3746d07, type: 3}
+    - target: {fileID: -4217654116949845470, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: b4609003bf920b548ab0b5a2feb9fd69, type: 3}
+    - target: {fileID: -4145103431856730549, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 5cf1323d95ea2e8459995efd01277e8e, type: 3}
+    - target: {fileID: -3745814253382435532, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: a32eca5166d6e2e40bc2ce68600afe22, type: 3}
+    - target: {fileID: -3072596760766840512, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: fc41fd82668d80d40824bed0cff5817b, type: 3}
+    - target: {fileID: -2668643908158806646, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: f53d2430a1728984ba655cb3f5bc6f06, type: 3}
+    - target: {fileID: -2184554094217722807, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 57f111bf21ad0564f8b188e804091ecc, type: 3}
+    - target: {fileID: -2016256267584141446, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 3b3e2b35d4749e049ab1dcd825a82fb0, type: 3}
+    - target: {fileID: -1671983699158791228, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 5b935f15f7774ff488bf1604992cec5d, type: 3}
+    - target: {fileID: -1023148444153201273, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: c94b8bdbc818f654093e7009d5deb18f, type: 3}
+    - target: {fileID: -780917400413257178, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 0cab190da87e0294a81175f0e57388e5, type: 3}
     - target: {fileID: 919132149155446097, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
       propertyPath: m_Name
       value: Arazi_Featherby
@@ -2797,6 +2861,86 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 22
       objectReference: {fileID: 0}
+    - target: {fileID: 1771855137597152378, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 26edac1449f66a24c84e52e039de4e58, type: 3}
+    - target: {fileID: 1908864872324057833, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 59a9aa48339ab3c49a907b8ebeeea19e, type: 3}
+    - target: {fileID: 2356348510216795117, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 289785038e6abe549b545a36491f8519, type: 3}
+    - target: {fileID: 2715235031460188079, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 100d5143e80b16d40866794ba5efdc4a, type: 3}
+    - target: {fileID: 3539685581349422596, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: a41dec8a6135a7148aa50548062629c8, type: 3}
+    - target: {fileID: 4056780400447413480, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 51b2877fe6159d44e824e413cb059fee, type: 3}
+    - target: {fileID: 4500903482998164662, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: a2f419255fd5b3d4cbf3018bdcd5cad8, type: 3}
+    - target: {fileID: 5091157579447874033, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: fd71a9e63ef11e5439c4b0b47907b745, type: 3}
+    - target: {fileID: 5433532082670216970, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 5208afe6d95d0e24aaa7364276d062f1, type: 3}
+    - target: {fileID: 5746521931711090072, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 18f32ba9418bc8547ae7f9044dd3cdc7, type: 3}
+    - target: {fileID: 5989965920520452917, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 8de4609c28cb9214ea4dd65461e92944, type: 3}
+    - target: {fileID: 6854312647905737050, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 587a1be22ad0abd42b781d9947391a78, type: 3}
+    - target: {fileID: 7292957508156772322, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 020e5deec0de7574cb36dc7c4083ea3d, type: 3}
+    - target: {fileID: 7751893459563092190, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 2ea4bd5379c5d3d41be960af52917c35, type: 3}
+    - target: {fileID: 8476067148877415122, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 0b2e6659fbb67c546a8e258582b81925, type: 3}
+    - target: {fileID: 8572648609621716950, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 3fb2e89e3fbb73c4ca3ac6b03e2d0afd, type: 3}
+    - target: {fileID: 8806463418442122974, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 16b730723c56aea4bb577ea93ca99cc6, type: 3}
+    - target: {fileID: 8890061977896076688, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: d90f3c93c2c857a4488e6da909be15bb, type: 3}
+    - target: {fileID: 9010358060786476394, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: abcc836b303076842a30e7327040343b, type: 3}
+    - target: {fileID: 9141118723816033894, guid: 65e77de81f6965d4593ed104e501bf1b, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: d8b0e761fa1719943943a4860061d739, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3974,6 +4118,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 22
       objectReference: {fileID: 0}
+    - target: {fileID: 7457449498429874278, guid: 9bf2abad2e37a6747a7afd7f7b017f38, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: f6ea12141f3d3534f85d865be0b0225d, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4949,6 +5097,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7936709140500802959, guid: eab1e0e500c872545acc06a08ddec85a, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: aab11bfa5c09e734a8b44bd6ca1fffd1, type: 3}
     - target: {fileID: 919132149155446097, guid: eab1e0e500c872545acc06a08ddec85a, type: 3}
       propertyPath: m_Name
       value: Arazi_TwistyCanyon
@@ -5147,6 +5299,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2216941959652107142, guid: 4990e6aaa2b917845b5989a086862291, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 2f8d577251d0fbd4da54800096910651, type: 3}
     - target: {fileID: 919132149155446097, guid: 4990e6aaa2b917845b5989a086862291, type: 3}
       propertyPath: m_Name
       value: Arazi_WindmillKnoll
@@ -5967,6 +6123,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 22
       objectReference: {fileID: 0}
+    - target: {fileID: 8105191485149919979, guid: e8dd7d26396c8b248a0ba6d891698b46, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: ffb0f87e8d594194586958e03823d20a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6995,6 +7155,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 22
       objectReference: {fileID: 0}
+    - target: {fileID: 6843029018637886384, guid: 69f706c3fa4d8c1418dfff04b9e2bdd7, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 8e08822b46d661b478d015854a3bec54, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7053,6 +7217,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4097744592901928137, guid: 7d1ca5adaa37fcb4e8c66c88b53a8128, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: f35c302f40cfd284ab7c42f7a89d3984, type: 3}
     - target: {fileID: 919132149155446097, guid: 7d1ca5adaa37fcb4e8c66c88b53a8128, type: 3}
       propertyPath: m_Name
       value: Arazi_Stone3
@@ -7071,6 +7239,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7d1ca5adaa37fcb4e8c66c88b53a8128, type: 3}
   m_PrefabInstance: {fileID: 1455697437}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1477257322
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1477257325}
+  - component: {fileID: 1477257324}
+  - component: {fileID: 1477257323}
+  m_Layer: 0
+  m_Name: FpsSayaci
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1477257323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1477257322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23f914315c6c0914f963a43b982eccde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsSayaci
+  yenilemeAraligi: 0.5
+  yaziBoyu: 15
+  ustBosluk: 8
+  sagBosluk: 8
+  zemin: {r: 0.04, g: 0.05, b: 0.07, a: 0.6}
+  yaziRengi: {r: 0.95, g: 0.97, b: 1, a: 1}
+--- !u!114 &1477257324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1477257322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 85ff128b24487a443807ea5cfbaf5776, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 0}
+  m_SortingOrder: 1010
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &1477257325
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1477257322}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1492143595
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8885,6 +9127,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2870858494282673920, guid: c62714641004ca24b9ce91ead3fcf6ab, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: b321b1bf46a0c1a459c02439616fc3f0, type: 3}
     - target: {fileID: 919132149155446097, guid: c62714641004ca24b9ce91ead3fcf6ab, type: 3}
       propertyPath: m_Name
       value: Arazi_Stone1
@@ -9242,6 +9488,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 22
       objectReference: {fileID: 0}
+    - target: {fileID: 7421868655601193527, guid: f2e2c1818ed357448a6565acbf69f701, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 6599e7e0f1fa74145a463d1f228af156, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10961,6 +11211,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1648939579}
     m_Modifications:
+    - target: {fileID: -9039322625265903278, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 3dd13cc8b96ff364484975d8370f839a, type: 3}
+    - target: {fileID: -8804915126089451481, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: e8837ed393617d14290c3e3766d082d5, type: 3}
+    - target: {fileID: -8755792102942971613, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: cf8a5fac6762c724280dc4ed43a036ec, type: 3}
     - target: {fileID: -8679921383154817045, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -11001,6 +11263,98 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7737062639017430679, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 91a22d18838212544bebd374e70e08ad, type: 3}
+    - target: {fileID: -6925186047391157964, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: a2d08ee1c8ec1b148bf1596fe0841411, type: 3}
+    - target: {fileID: -6799717526484183287, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: a95b34f92ca254c41b2c5a8bce73eef0, type: 3}
+    - target: {fileID: -5707233064957556862, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 95fd65f38600c8e4894b131ed4bea540, type: 3}
+    - target: {fileID: -5311673494445669977, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 463db7bd7d891d1459c0b509fcf2a119, type: 3}
+    - target: {fileID: -4669602763975220172, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: a3d28cb6019e96d4b90d64e27e67234d, type: 3}
+    - target: {fileID: -4412869311133215225, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 81c859ebe09188e48b2959acb2c68e5a, type: 3}
+    - target: {fileID: -4062052708183915950, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 25f045be2fb6f6c4ba91b8b155fa05cc, type: 3}
+    - target: {fileID: -3795066620333916196, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 227047b5ca814a54c8001c1dfd71a451, type: 3}
+    - target: {fileID: -3325761389141618903, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 431722c1a9f819548a773a184fcf9a66, type: 3}
+    - target: {fileID: -3074380333675287836, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 8b252408bad7b4c45b94bd5fb126ca36, type: 3}
+    - target: {fileID: -2607134711881194607, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 03df11c063902c34fa34d9d8b68074ff, type: 3}
+    - target: {fileID: -2266262250319934097, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: b9c27f68329922444b3578dc9469c15a, type: 3}
+    - target: {fileID: -1992332064504483110, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: b97699f3e3523ed44ade85b24381c7eb, type: 3}
+    - target: {fileID: -1976356682973245178, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 65fc72adb3f6fa442949775d4df4e0b5, type: 3}
+    - target: {fileID: -1958545743657880978, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 7fde9ad52e623dc48b680daae7297158, type: 3}
+    - target: {fileID: -1228351885019884116, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 30108a3e5676a4f41b96432da880599d, type: 3}
+    - target: {fileID: -922161019354060742, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 450cab14b77c9964da96ce11753ed0ff, type: 3}
+    - target: {fileID: -574652618804805906, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 05395a07e31dbc745a7b65ea538fcd6d, type: 3}
+    - target: {fileID: -278206882326006410, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 610c00a17d4f2bb4caf2edf230cb97d6, type: 3}
+    - target: {fileID: 170172462695334312, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 97fa9a78887e3824a8107a9f9f2923aa, type: 3}
+    - target: {fileID: 278437706262324404, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 5350d30c68542dd4ab7ffeb3fb4df476, type: 3}
+    - target: {fileID: 829465723228545101, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 30f0c07aaab5b754da9a82898d623f0c, type: 3}
     - target: {fileID: 919132149155446097, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
       propertyPath: m_Name
       value: Arazi_Villamar
@@ -11009,6 +11363,74 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 22
       objectReference: {fileID: 0}
+    - target: {fileID: 1005434416853669796, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 9a88d96b925d26d4cbc50980c6c78cf2, type: 3}
+    - target: {fileID: 1084796882646633982, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 94287a732dde4c7408769c0771c8464d, type: 3}
+    - target: {fileID: 1677425704081401711, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 6f71d9b07d3d8e147ab78c7123318c31, type: 3}
+    - target: {fileID: 1864445215540190752, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 32a75d2167ada3843b6ea41aa4b349aa, type: 3}
+    - target: {fileID: 2013618071984286928, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: e4803b81d7eca1940b85ae7a59ec1170, type: 3}
+    - target: {fileID: 2547943602120478253, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 43029be880f2dc94ab21a39d5a3b7745, type: 3}
+    - target: {fileID: 2800542361512011000, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: f08a863967f8f654fbc1544883529066, type: 3}
+    - target: {fileID: 4112456872745871415, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: e439cb553566b3544a91f5d412681767, type: 3}
+    - target: {fileID: 4389546290594354433, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 27f89309cddcd944799d4fca6f6ad7d2, type: 3}
+    - target: {fileID: 5608961990042313238, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 1b13e785b2e7beb45bb86028098ed730, type: 3}
+    - target: {fileID: 6670239243419864372, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 3aa24bd64535ba24190628662a9e28ba, type: 3}
+    - target: {fileID: 7242491205273683977, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: b6e86d6253c43e740a0754c326a143f4, type: 3}
+    - target: {fileID: 7630228400594145309, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 9b1d5656056e57d44ac981abbfe5f4ca, type: 3}
+    - target: {fileID: 7740203741237672123, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 57aa5c1666efc57448b56db21893fab0, type: 3}
+    - target: {fileID: 8029761672956907333, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: b9ef2ec2cda883b4c8e8ee3ec83a6993, type: 3}
+    - target: {fileID: 8343441655659945564, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: 1b4807b7d65af1b4cb3add89aa88c3d8, type: 3}
+    - target: {fileID: 8719342312008469757, guid: 26bd40f7dc1f57844b2412d09a751151, type: 3}
+      propertyPath: engelVerisi
+      value: 
+      objectReference: {fileID: 4900000, guid: bd8aef4e645f851429dbc045047567d3, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11548,6 +11970,7 @@ SceneRoots:
   - {fileID: 1729817664}
   - {fileID: 137231939}
   - {fileID: 1027056055}
+  - {fileID: 1477257325}
   - {fileID: 1756464749}
   - {fileID: 1758176537}
   - {fileID: 1647039449}
