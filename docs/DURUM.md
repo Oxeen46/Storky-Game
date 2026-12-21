@@ -1,17 +1,17 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 35](oturumlar/Oturum-31-35/Oturum-35.md) · Hata notları ve dünya düzeltme planı
+**Son oturum:** [Oturum 36](oturumlar/Oturum-36-40/Oturum-36.md) · Prop ayıklama, denetim aracı ve çarpışma standardı
 
-**Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 27 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; Storky'nin evine ve fabrikaya kapıdan girilip çıkılır (Oturum 32); havada serbest kamera. Featherby ve Villamar 800 m'den uzakta sade vekile geçer (Oturum 33). Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
+**Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 27 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; Storky'nin evine ve fabrikaya kapıdan girilip çıkılır (Oturum 32); havada serbest kamera. Featherby ve Villamar 800 m'den uzakta sade vekile geçer (Oturum 33). Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar boyut ve kullanım sınıfına göre otomatik üretilir (Oturum 36). Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
 **Dünya bir temeldir, son hali değil (Safa, Oturum 13):** İleride kayalıklar, yeni adacıklar ve başka ayrıntılar eklenecek. Yeni bir yer eklemek `DunyaPlani.json`'a girdi eklemek ve araziyi yeniden üretmektir.
 
 ## Sıradaki
 
-### Oturum 36 · başlangıç (Safa'nın isteği, Oturum 35)
+### Oturum 37 · başlangıç
 
-Dünya düzeltme planı uygulanmaya başlıyor. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
-1. Planın sırası ve bugün hangi adımın yapılacağı (Oturum 36: **P · prop ayıklama**), o adımda neler yapılacağı (kısa maddeler).
+Dünya düzeltme planı sürüyor: P ve A bitti, sırada **M1 · model onarımı**. Safa Oturum 36'nın işlerini henüz denemedi; önce test notu var mı diye sorulur, varsa onlar düzeltilir. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
+1. Planın sırası ve bugün hangi adımın yapılacağı (Oturum 37: **M1 · model onarımı**), o adımda neler yapılacağı (kısa maddeler).
 2. Bu adım için gereken araçlar ve açık olması gerekenler; Safa açar.
 3. Varsa adımın başında Safa'ya sorulacaklar (numaralı liste, önerili).
 
@@ -19,27 +19,32 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 
 | Adım | Açık olmalı | Not |
 | --- | --- | --- |
-| P · Prop ayıklama | Unity (Storky-Game projesi, `Dunya` sahnesi; "Storky/Dunya/Butun bolgeleri ac") | Blender gerekmez. Silmeler Unity içinden. |
-| A · Denetim, çarpışma, ağaçtan geçiş | Unity | Ağaçtan geçişi Safa gamepad ile dener. |
 | M · Model oturumu (M1, M2, M3) | Blender (eklentide Connect), Unity | Yeni modeller: demir çit, giriş kemeri, oturma duvarı, büyük saksı, şezlong, direkli posta kutusu, kapı saksısı. Ücretli üretim eşik üstüyse önce sorulur. |
 | Y · Yol ve arazi | Blender (Connect), Unity | Arazi yeniden üretilir. |
 | K · Eşya kuralları (K1 Featherby, K2 Villamar) | Unity | Her bölge önce kuş bakışı planla Safa'ya sunulur. |
 | T · Elle tasarlanan yerler | Unity | `HataNotlari/Tasarimlar.html` temel alınır. |
 | S · Son kontrol ve ölçüm | Unity; Safa build alır | Ölçüm derlemesi. |
 
-### Oturum 36 · yapılanlar ve plan revizyonu (oturum kapatılmadı)
+### Oturum 36 · Safa'nın testini bekleyenler
 
-- **P · prop ayıklama bitti** (commit b5778f0): parça 45.527 → 31.092, üçgen 47,8 M → 33,1 M. Zincirin son adımı `Kaynak/Dunya/PropAyikla.mjs` (kurallar ve gerekçeleri dosyanın başında); katalogda `kullanilmaz` işareti. Featherby'de kuş çiti yerine ahşap çit (0,63), bahçe kapısı yok (açıklık kalır), park çiti yok (demir çit M'de), tarlalar ahşap çitle çevrili (yol ve tarla yolu geçişi açık). 38 bölge yeniden dizildi, çim engelleri yeniden hesaplandı. Rapor ve görüntüler `Others/Storky-Others/HataNotlari/PropAyiklama/`. T'ye kalan: meydanlara kırmızı posta kutusu, duvar çeşmesi ve çamaşır ipi (kaldırıldı). Derlemede FPS ölçülmedi.
+Hiçbiri Safa tarafından oyunda denenmedi:
+- Prop ayıklama sonrası iki adanın görünüşü: eşya sayısı, ahşap çitler, tarla çitleri.
+- Ağaç tacından geçiş hissi (hız yarıya iner, kısa sendeleme), gamepad ile.
+- Yeni çarpışmalar: ev ve fabrika çatısı, baca, çeşme, kaya, bank, tekne içi; 70 cm altı eşyanın içinden geçmek göze batıyor mu.
+- Duvar fenerleri ve yaslanan eşyalar.
+- Derlemede FPS ölçülmedi.
+
+### Oturum 36 · yapılanlar
+
+- **P · prop ayıklama bitti** (commit b5778f0): parça 45.527 → 31.092, üçgen 47,8 M → 33,1 M. Zincirin son adımı `Kaynak/Dunya/PropAyikla.mjs` (kurallar ve gerekçeleri dosyanın başında); katalogda `kullanilmaz` işareti. Featherby'de kuş çiti yerine ahşap çit (0,63), bahçe kapısı yok (açıklık kalır), park çiti yok (demir çit M'de), tarlalar ahşap çitle çevrili (yol ve tarla yolu geçişi açık). 38 bölge yeniden dizildi, çim engelleri yeniden hesaplandı. Rapor ve görüntüler `Others/Storky-Others/HataNotlari/PropAyiklama/`. T'ye kalan: meydanlara kırmızı posta kutusu, duvar çeşmesi ve çamaşır ipi (kaldırıldı).
 - **A · çarpışma ve ağaçtan geçiş yapıldı. Bütün çarpışmalar yeni standartla baştan üretildi (Safa onayladı):**
   - **Standart:** MODEL_STANDARDI bölüm 10. Önce boyut, sonra kullanım sınıfı belirler; en uzun kenarı 70 cm ve altı eşya çarpışmasızdır (istisna: koli katı; sulama kabı ve ekmek sepeti katı değil). `CarpismaUretici.cs` en sade şekli dener, ölçer, sınırı geçene kadar parça ekler. Sonuç listesi `Others/Storky-Others/Carpisma/Siniflar.csv`.
   - **Vitrin:** Safa bütün modellere bakmayacak. `Storky/Dunya/Carpisma vitrini` yalnızca sınırı geçemeyenleri ve her sınıftan örnekleri gösterir (~20 model).
-  - **Leylekle deneme:** 190 model ailesine kondurma (`KonmaDenemesi.txt`) ve 17 bin noktada sıkışma denemesi. Kalanlar: BalikciTeknesi02 ve BuharMotoru01'de birer dar nokta (zıplayarak çıkılır), YonDirek01'in ince tabelasına konulmuyor.
+  - **Leylekle deneme:** 190 model ailesine kondurma (`KonmaDenemesi.txt`) ve 17 bin noktada sıkışma denemesi. Kalanlar: BalikciTeknesi02 ve BuharMotoru01'de birer dar nokta (zıplayarak çıkılıp çıkılmadığı denenmedi), YonDirek01'in ince tabelasına konulmuyor.
   - **Tekne:** Tabanı deniz seviyesinin altında kalan teknelere su çizgisinin üstünde taban eklendi; `LeylekHareket` tekne içine konmayı suya düşme saymıyor.
   - **Ağaç tacı** (`AgacTaci.cs`, `LeylekHareket.TacYavaslat`): girişte hız 0,3 sn'de yarıya iner (en az 6 m/s), leylek kısaca sendeler. Yaprak sesi ses altyapısıyla gelecek.
   - **Yaslama** (`DunyaYaslama.cs`, dizimin son adımı): duvar feneri çıplak duvara oturur, merdiven eğik yaslanır, varil, küp, balya ve çuval grupları bitişir. Duvarı olmayan 20 fener kalktı (239 → 219).
   - **Denetim** ayarlandı: 2.729 → 976 madde. Kalan: sıkışma 885 (çoğu çit–ev, çalı–posta kutusu, kulübe–çit), yolda eşya 42, iç içe 25 (sık ağaç, istinat duvarı), havada eşya 18 (Villamar kıyı taşları, koliler), bina köşesi 3 (VillaEv11, VillaEv08, Basamak01), duvardan uzak çeşme 1 (Old Town). Bunlar yerleşim işi: Y ve K.
-  - Ağaç tacından geçiş hissini Safa dener.
-- Push edilmemiş commit'ler var. Oturum notu ve KARARLAR (vitrin kararı) `oturum-kapat` ile yazılacak.
 
 ### Oturum 35'ten kalan yapılacaklar
 
@@ -58,7 +63,7 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 
 **Eskiden kalanlar (sırası Safa'ya sorulacak)**
 - Yerleşim düzeltmeleri (Safa'nın ilk izlenimi; Oturum 35'te düzeltme planına katıldı): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı; ev altlarının düzlenmesi.
-- Çarpışma ve görünüş: bazı bacalara hâlâ konulamıyor; kale kapısı benzeri modelde kamera açısıyla "git gel" (LOD).
+- Görünüş: kale kapısı benzeri modelde kamera açısıyla "git gel" (LOD).
 - Arazi: üçgenlerin belli olduğu ve taşma olan yerler.
 - Deniz bölgesi (M9, avcı tekneleri) dizilmedi; dizilip tekneye konma denenecek.
 - Su derinliği: sığda açık, derinde koyu, kıyıda geçiş (deniz, nehir, göl).
@@ -89,7 +94,7 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 - **Leylek ekran yazıları UI Toolkit'te (Oturum 33):** stamina halkası, etkileşim noktaları, tuş kutusu ve F2 artık OnGUI değil; görünüş aynı, yazı tipi menülerle aynı. Ayrı panel ayarı `Arayuz/PanelAyarlari_Hud.asset` (menülerin altında).
 - **Ölçüm haritası penceresi (Oturum 33):** menü "Storky/Olcum haritasi"; ölçüm CSV'sini açar, uçuş yolunu FPS rengine göre, takılmaları kırmızı halkayla, en kötü 10 anı ve bölge tablosunu gösterir. Derlemeden gelen dosyalar `Others/Storky-Others/Olcumler/`'e konur.
 - **MODEL_STANDARDI yeniden yazıldı (Oturum 33, Safa ajana bıraktı):** üçgen bütçeleri dünyadaki gerçek ölçümlere ve kopya sayısına göre (çok tekrarlanan dekor ve ekin 20–300, ev 400–2.000, ağaç 150–1.500, arazi parçası 6.000–13.000, vekil ≤ 250.000); LOD bölümü (dekor gizleme + Mesh LOD birlikte, vekiller, gölge); grafik bölümü tek ayara göre; ölçüm yalnızca derlemede. Bütçeyi çok aşan modeller tabloda "indirilecek" diye işaretli (ağır modeller işi). Codex paketindeki standart kopyası eski kaldı.
-- **Sırada (Safa, Oturum 33):** hata raporları gelecek; çarpışma şekilleri (dışbükey olmayan 19.845 MeshCollider, ör. KusCit01_Carpisma ×4.900) hatalarla birlikte ele alınacak. Sonra ölçüm derlemesi. Ağır modeller (bütçeyi aşan dekor) sonra. Yerleşimdeki çift nesne (her eşya boş kök + model, 39 bin model için 86 bin nesne) hata raporundan sonra, çarpışmalarla birlikte sadeleşecek. Son sürüm IL2CPP ile derlenecek; test sürümlerinde gerek yok. Timeline ve uGUI ara sahnelere kadar kalıyor; ara sahneler sonra. Play'e girişte kod yenilemesi açık kalacak (Safa kapatılmasını istemedi).
+- **Sırada (Safa, Oturum 33):** hata raporları gelecek; çarpışma şekilleri Oturum 36'da yenilendi. Sonra ölçüm derlemesi. Ağır modeller (bütçeyi aşan dekor) sonra. Yerleşimdeki çift nesne (her eşya boş kök + model, 39 bin model için 86 bin nesne) hata raporundan sonra, çarpışmalarla birlikte sadeleşecek. Son sürüm IL2CPP ile derlenecek; test sürümlerinde gerek yok. Timeline ve uGUI ara sahnelere kadar kalıyor; ara sahneler sonra. Play'e girişte kod yenilemesi açık kalacak (Safa kapatılmasını istemedi).
 - **Play'e giriş süresi (Safa: sonra konuşulacak):** Play'e giriş ~14–16 sn; bölge sahnelerinin editörde açık ya da kapalı olması fark etmiyor. Ölçüm: kodun yeniden yüklenmesi ~4 sn, `Dunya` sahnesi ~2,5–3 sn (oturumun ilk girişinde 8 sn), kalanı büyük ölçüde 38 bölge sahnesi (~41.000 parça, Oturum 29'dan beri).
 - **Sonraki aşama (Safa):** hata raporları; birbirine çok yakın nesneler arasında sıkışma ve git gel de orada düzeltilecek.
 - **Bayraklar (Safa):** sallansın (shader; KARAKTERLER bölüm 3) ve üstlerine basit simge konabilsin: insan adalarında insan, kuş adalarında kuş simgesi. Önceki "bayraklarda sembol yok" kuralının yerine; simgeler yapılmadan Safa ile netleştirilir.
@@ -108,7 +113,6 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 - Parklar: çit, kemerli ve tabelalı girişler, halka patika, çeşme, oyun alanı (Villamar kumlu; Featherby'de kuş banyosu ve tünekler), çardak ve piknik, ağaç sırası, bank, lamba; ortası açık çim. Her park kendi sahnesi. Seabreeze Park elle planlı kaldı.
 - Doğa eldeki ağaçlarla kaldı; kumsalda ve kıyının alçak yerinde palmiye dışı ağaç silindi. Oyuncak top ve oyun aletleri park dışından silindi; bank ve çöp kutusu yalnızca dükkân önü, meydan ve parkta.
 - Ev numaraları (880 ev, `SV-12` biçimi): Oturum 33'te hepsi kaldırıldı; numara ileride ev tabelasıyla eklenecek (veri `Yerlesim_Uretilen.json`'da duruyor).
-- Baca ve kuş banyosu: prefab kurucu, görünüşü çarpışmasından 0,3 m'den yüksek binalara (69 model) ve kuş banyolarına görünüş mesh'ini çarpışma olarak ekler. Ölçüldü: ev çatısındaki en yüksek çarpışma noktası artık bacanın tepesi. Dönen değirmen kanadı da bu yüzden çarpışma aldı; sorun olursa listeden çıkarılır.
 - Bilinen: dar parklarda (River Green) ağaç sırası yok, halka içinden geçen yolla kesişiyor; Crescent Green'de oyun alanı ortaya yakın. Ev altları düzlenmedi. RX 560 ve build denenmedi.
 
 **Harita (Oturum 29, Safa test edecek):** Select / F3 ile açılır; sol çubuk ve D-pad nokta seçer, A ışınlar, R2/L2 yakınlaştırır, sağ çubuk kaydırır, B kapatır (fare: tekerlek, sürükle, tık). Eski ışınlanma listesinin yerini aldı; yayın build'inde kapalı. Resim ve noktalar güncel dizimden `node Kaynak/Dunya/HaritaCiz.mjs` ile üretilir (Edge ile PNG; `Textures/Harita`, `Arayuz/HaritaVeri.json`); dizim değişince yeniden çalıştırılır. Oyunda denendi: seçim, yakınlaştırma ve ışınlanma çalışıyor; harita açıkken bilgi yazısı ve stamina çubuğu gizli.
@@ -124,7 +128,7 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 
 **Çarpışma ve modeller**
 - ✓ Denizdeki teknelere konunca suya düşülüyordu: balıkçı teknelerinde çarpışma yoktu, avcı teknesininki su seviyesinde düzdü. Oturum 29'da bütün teknelere görünüşlerinden çarpışma verildi (prefab kurucu); limandaki iki tekneye konma denendi. Avcı tekneleri (M9) deniz bölgesi dizilmediği için henüz oyunda yok.
-- Hâlâ bazı bacalara konulamıyor.
+- Bacalar: çarpışma Oturum 36'da modelden yeniden üretildi, bacalar katı; Safa deneyecek.
 - Kale kapısı benzeri modelde kamera açısı değişince model bozuluyor, "git gel" oluyor (büyük olasılıkla LOD veya sadeleşme geçişi).
 - Ek modeller gerekecek; yeni ağaçlar da gerekiyor. **Ayrı bir model yapma oturumu gerekecek.**
 
@@ -385,7 +389,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Uçuş ayarı 9 (Oturum 15; Oturum 16 değişiklikleri yukarıda):** yürüme 4,5, koşma 13,5 m/s; zıplama yükselirken 20, düşerken 12 m/s² yer çekimi; kalkış duruştan ve yürürken 6 m, koşarak 4 m; kalkış hızı o anki yer hızı. Kanatsız düşüş 10 m'ye kadar güvenli (`guvenliDusmeYuksekligi`). Uçarken çarpışma küresi 0,15 m yukarıda ve 0,25 m yarıçaplı (uçuş pozuna oturur); yer ve su teması modelin en alt noktasıyla. Alçalma: 0 → 2,25; 6 → 1,5; 9 → 1,05; 12 → 0,83; 14 → 0,86; 18 → 1,13; 25 → 1,88; 30 → 2,55 m/s. Burun açısında hız ↔ yükseklik için g = 6 (18 → 12 m/s yavaşlarken ~13 m kazanılır; eskiden 8 m). Sürüklenme 0,03 + 0,0025 × (hız − 15)² (15 altında hız neredeyse korunur). En yüksek hız 30. R2: 8 m/s² (18 üstünde 30'da 0,35 katına iner), 12 stamina/sn, 18 üstünde 30/sn. Kanat (ayar 8): 10 stamina; vuruş 0,55 sn; süzülme yolunun üstüne 14 m/s'ye kadar +7 m, 30'da +5 m; hız vermez; yükseliş iki aşamalı sönümle (0,35 sn'de en hızlı ~6,3 m/s). Ölçüm: 100 staminayla kanat +62 m, R2 ile hızlanıp burun yukarı +40 m; dolumla sürekli çırparak 60 sn'de +25 m. Süzülme dolumu 1/sn, yüzeye 4 m'den yakın ve 10 m/s üstünde 3/sn (yer etkisi; alçalmayı azaltmaz; yükseklik ayak noktasından ölçülür, uçarken model bunun ~0,4 m üstünde). Fren: alçalma doğal alçalmadan SmoothStep ile 2 sn'de 5 m/sn'ye (`frenAlcalmaTavani`); yere yakın yumuşak iniş kaldırıldı. Fren kamerası `LeylekKamera` "Frende" ayarları.
 - **Termik (Oturum 15, Oturum 18'de güncellendi):** `Termik` bileşeni (çap, yükseklik, güç, sönme mesafesi, kenar oranı); konumu taban. Sahnede `Termikler` altında 12 termik (Oturum 23; sınıflar KARARLAR "Termik sınıfları"), güç 15 m/s, kenar oranı 1 (kenarda da aynı güç). İçinde alçalma karşılanır, net `guc` kadar yükselinir, son 10 m'de söner; hıza dokunmaz. L2 ile yerinde yükselinir. Girişte taban checkpoint olur. Görünüş aşağıdaki "Termik görünüşü" notunda; sınır çizgisi yok. F2 bilgisinde "Termik %" görünür. Uçuşu ajan nasıl test eder: Play'de bileşenler kapatılıp `UcusGuncelle` yansıma ile sabit adımla döngüde çağrılabilir (gecikmesiz, tekrarlanabilir ölçüm).
 - **Ölçek denemesi (Oturum 15; Oturum 20'de kaldırıldı):** Karar verilmişti (ağaç türe göre 4–6 / 7–10 / 11–14 m, ev uygun). Nesneler sahneden silindi; kullanılmayan `Materials/OlcekDeneme/` klasörü istenirse silinir. Deneme ağacı (`FistikCami01`) yeni ölçüye göre güncellenmedi.
-- **Çarpışma (Oturum 20):** Kurallar MODEL_STANDARDI bölüm 10'da. 19 prefabın dışbükey şekilleri `Prefabs/Yerlesim/YerlesimCarpisma.asset` içinde. Sahnede nesne silince görüntüsü kalırsa (GPU Resident Drawer) `EditorUtility.RequestScriptReload()` ile yenilenir.
+- **Silinen nesnenin görüntüsü (Oturum 20):** Sahnede nesne silince görüntüsü kalırsa (GPU Resident Drawer) `EditorUtility.RequestScriptReload()` ile yenilenir.
 - **Bulutlar (Oturum 16):** Eski 5 bulut silindi. Safa'nın isteğiyle 4 boy × 2 şekil = 8 yeni bulut: Küçük ~30 m, Orta ~62 m, Büyük ~115 m, Çok büyük ~205 m. Üretici `Kaynak/Blender/BulutUret.py` (Bulutlar.blend açıkken `uret()` ve `disaAktar(klasör)`; metaball kümesi → düz taban → sadeleştirme). Her şekil bir prefab: `Prefabs/Bulutlar/` (Bulut materyali, gölge ve ışık sondası kapalı, Mesh LOD kapalı). Sahnede `Bulutlar` altında 64 örnek: 6 çok büyük (260–360 m), 12 büyük (230–330), 20 orta (200–300), 26 küçük (180–270); üst üste binmeden, rastgele yönle (tohum 16, yerleştirme betiği oturumda geçici). Üçgen: 100 / 160 / 240 / 320 (64 bulut toplam ~13.000); Safa onayıyla MODEL_STANDARDI bölüm 4 ve 9'a işlendi.
 - **Çatı ve ağaçtan düşüşte eski yanma sebebi (Oturum 15'te düzeltildi):** Kanatsız düşüş önceden düşme hızına bakıyordu; ~8 m'lik çatıdan düşen leylek yere ~14 m/s ile değip o zamanki 10 m/s sınırını geçtiği için yanıyordu. Artık düşülen yüksekliğe bakılıyor: 10 m'den alçak düşüş güvenli.
 - **Su sıyırma uyarısı:** `LeylekSuUyarisi` bileşeni (Leylek nesnesinde): damlacık sayısı, şerit, sönme süresi, titreşim gücü Inspector'da. Burun düzelmesi 35°/sn; 3 m/s altında burun −20°'ye düşer (fren basılıyken değil). Dönüş (Oturum 16): çubuk 45°/sn, 45° yatıkta aynı yöne 135°/sn; hız kaybı 1 m/s² (45° yatıkta 0,3 katı). Air Roll: L1/R1 basılıyken 45°, bırakınca düze döner (180°/sn, ~0,25 sn); ara açı ve mıknatıs yok. Fren (ayar 7): 3 m/s², ek alçalma +1 m/s (0,7 sn'de devreye girer); 18 m/s'den ~6 sn'de durur, ~13 m alçalır; çubuk ileri 6, geri 6 m/s (6 m/s² ile ~1 sn'de), dönüş 90°/sn; Air Roll kilitli. Su: sıyırma bölgesi modelin alt noktası suyun boyun %20'si kadar üstünden (`suYaklasmaOrani`) %20'si kadar altına (`suSiyirmaOrani`) kadar; uçuş pozunda boy ~0,63 m, bölge %75 üst / %50 iç (~80 cm), yer etkisi alçalmayı azaltmadığı için kendi hâlinde ~0,9 sn sürer. Yer etkisindeyken stamina barı görünür kalır ve yanında iki yukarı ok nabız gibi parlar. Batma 1,2 m/s. Konma hızı 10 m/s (dikey dahil toplam hız). Havada kamera 4–5,5 m. Hepsi Inspector'da `Leylek` nesnesindeki bileşenlerde.
