@@ -2,7 +2,7 @@
 // Adacığın ortasında en az 8 m'lik açık çim kalır: konma ve kontrol noktasıdır.
 
 import { katalog } from "./evBilgi.mjs";
-import { yukseklikOku, uzak } from "./Koyucu.mjs";
+import { yukseklikOku, uzak, gorevKapali } from "./Koyucu.mjs";
 
 const CICEK = ["CicekObekBeyaz01", "CicekObekSari01", "CicekObekMor01", "CicekObekKirmizi01"];
 // her adacığın kendi havası: [model, kıyıdan içeri en az, adet, ölçek]
@@ -18,6 +18,7 @@ const CIZME_KAYASI = 38; // balıkçının "dev balığı": limandan görünen k
 export function denizKur({ deniz, adaciklar, kayaliklar, rnd }) {
   const gruplar = {}, olmadi = [];
   const yaz = (g, model, p, yaw, y, kural, olcek = 1, ek) => {
+    if (gorevKapali(g, model)) return;
     if (!katalog[model]) throw new Error("Katalogda yok: " + model);
     const s = [model, +p[0].toFixed(2), +y.toFixed(2), +p[1].toFixed(2), +(((yaw % 360) + 360) % 360).toFixed(1), +olcek.toFixed(2), kural]; if (ek) s.push(ek);
     (gruplar[g] ||= []).push(s);

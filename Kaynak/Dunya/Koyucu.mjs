@@ -12,6 +12,9 @@ const KL = path.dirname(fileURLToPath(import.meta.url));
 export const yonu = yaw => { const r = (yaw * Math.PI) / 180; return [Math.sin(r), Math.cos(r)]; };
 export const yawu = v => ((Math.atan2(v[0], v[1]) * 180) / Math.PI + 360) % 360;
 export const yerel = (m, yaw, a, b) => { const [s, c] = yonu(yaw); return [m[0] + c * a + s * b, m[1] - s * a + c * b]; };
+// Görev eşyaları şimdilik konmuyor; görevler yapılırken açılır (Safa, Oturum 35)
+export const GOREV_KAPALI = new Set(["PipBayragi01", "AdresSaksi01", "AdresBalik01", "AdresCan01", "Sise01", "EskiCizme01", "LuciaTablosu01", "SusIpi01", "CamasirIpi01", "DomatesSaksisi01", "DomatesSaksisi02", "Ucurtma01", "BalonKirmizi01", "BalonSari01", "BalonMavi01"]);
+export const gorevKapali = (kat, model) => /Gorev$/.test(kat) && GOREV_KAPALI.has(model);
 export const uzak = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 export const ara = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
 export const kutuKose = (m, yaw, k, o = 1) => [[k[0], k[1]], [k[2], k[1]], [k[2], k[3]], [k[0], k[3]]].map(([a, b]) => yerel(m, yaw, a * o, b * o));
@@ -65,6 +68,7 @@ export class Koyucu {
   }
   // kaydet: denetimsiz yaz
   yaz(kat, model, p, yaw, o = {}) {
+    if (gorevKapali(kat, model)) return null;
     if (!katalog[model]) throw new Error("Katalogda yok: " + model);
     const g = o.grup || this.bolge(p), ad = `${g}/${kat}`, kural = o.kural || "zemin";
     const y = o.y ?? (kural === "deniz" ? 0 : this.h.y(p[0], p[1]) + (o.ust || 0));
@@ -76,6 +80,7 @@ export class Koyucu {
   }
   // koy: denetler, uygunsa yazar. Dönüş: satır ya da null
   koy(kat, model, p, yaw = 0, o = {}) {
+    if (gorevKapali(kat, model)) return null;
     const k = katalog[model]; if (!k) throw new Error("Katalogda yok: " + model);
     const G = this.G, olc = o.olcek || 1, pts = kutuKose(p, yaw, o.taban || k.taban || k.kutu, olc), yuksek = k.y[1] * olc > 2.6;
     const red = n => { this.red[n] = (this.red[n] || 0) + 1; return null; };
@@ -99,6 +104,7 @@ export class Koyucu {
   }
   // yakında ilk uygun yere koy (elle verilen yerler için); olmazsa raporla
   yakin(kat, model, p, yaw = 0, o = {}) {
+    if (gorevKapali(kat, model)) return null;
     for (let r = 0; r <= (o.ara ?? 5); r += 0.5) for (let i = 0; i < (r ? 10 : 1); i++) {
       const a = (i / 10) * 6.2832 + r, s = this.koy(kat, model, [p[0] + Math.cos(a) * r, p[1] + Math.sin(a) * r], yaw, o); if (s) return s;
     }

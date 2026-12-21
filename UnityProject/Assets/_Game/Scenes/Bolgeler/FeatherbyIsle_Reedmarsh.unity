@@ -12893,68 +12893,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4599346606248867577, guid: 6b5175a055f41aa4d96cb709e9fb9172, type: 3}
   m_PrefabInstance: {fileID: 322020626}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &322690968
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 984820941}
-    m_Modifications:
-    - target: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2311.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.60646605
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 372.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.97456604
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.22410055
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9062979158337716154, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-      propertyPath: m_Name
-      value: PipBayragi01 (Skim King)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
---- !u!4 &322690969 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8542760227102827776, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
-  m_PrefabInstance: {fileID: 322690968}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &322988450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39884,8 +39822,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 322690969}
+  m_Children: []
   m_Father: {fileID: 1496869761}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &987132444
