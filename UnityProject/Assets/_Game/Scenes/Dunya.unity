@@ -1826,8 +1826,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 393630930}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.047783248, y: 0.39917454, z: -0.020836817, w: 0.9153919}
-  m_LocalPosition: {x: -2860, y: 22, z: -215}
+  m_LocalRotation: {x: 0.06215546, y: -0.4461325, z: 0.031077731, w: 0.89226496}
+  m_LocalPosition: {x: -1500, y: 220, z: -900}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1884,7 +1884,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 393630930}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ef7835a8b62ca194f8d5e8b2b0b3a67f, type: 3}
   m_Name: 
@@ -11488,6 +11488,7 @@ GameObject:
   - component: {fileID: 2125955768}
   - component: {fileID: 2125955769}
   - component: {fileID: 2125955770}
+  - component: {fileID: 2125955771}
   m_Layer: 0
   m_Name: Leylek
   m_TagString: Untagged
@@ -11828,6 +11829,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdb1333070e4fc3439d0885519f5b7df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LeylekEtkilesim
+--- !u!114 &2125955771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: bea6165db8fc3354593b7d963f919756, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 0}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
 --- !u!1001 &2132291335
 PrefabInstance:
   m_ObjectHideFlags: 0
