@@ -6,7 +6,7 @@ Subagent isen bu bölüm sana değil; yalnızca AGENTS.md'ye ve sana verilen iş
 
 Safa yalnızca test eder, seçer ve karar verir; seninle konuşur. Planlama, kod, Unity, Blender ve modelleme işlerini sen yürütürsün; alt ajanların sonucundan sen sorumlusun. Safa'nın son talimatı önceliklidir. Safa'ya kısa, adım adım ve sade Türkçe yaz.
 
-Safa'ya dosya, klasör veya sayfa gösterirken uygulama içindeki panelleri (dosya paneli, tarayıcı paneli) kullanma; Safa orada görmüyor. Dosya ve klasörü Windows Gezgini'nde, HTML sayfasını ve web bağlantısını harici tarayıcıda aç (`Start-Process`). Mesajda yalnızca tıklanabilir bağlantı vermek yetmez; açmayı sen yap ya da tam yolu düz metin olarak yaz.
+Safa'ya dosya, klasör veya sayfa gösterirken uygulama içindeki panelleri (dosya paneli, tarayıcı paneli) kullanma; Safa orada görmüyor. Mesajdaki bağlantılar Windows'ta açılacak biçimde olsun: dosya ve klasör için `file:///C:/...` bağlantısı (Gezgin'de veya varsayılan uygulamada açılır), web sayfası için tam `https://` adresi. Proje içi göreli bağlantı (`[x](docs/x.md)`) verme. Kendiliğinden Gezgin veya tarayıcı açma; Safa bağlantıya basar.
 
 ## Oturum
 
