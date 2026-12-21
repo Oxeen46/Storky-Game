@@ -12022,7 +12022,7 @@ MonoBehaviour:
   dunyaUzakligi: {x: 0.4, y: 1.2}
   yetersizSuresi: 1
   okRengi: {r: 1, g: 0.8, b: 0.06, a: 1}
-  bilgiGoster: 0
+  bilgiGoster: 1
 --- !u!114 &2125955764
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -40,8 +40,8 @@ public class LeylekHud : MonoBehaviour
 
     // Geliştirme bilgisi
     [Header("Geliştirme")]
-    [Tooltip("Sol üstteki geliştirme bilgisi; F2 açar/kapar. Test edenler için kapalı başlar (Oturum 29).")]
-    public bool bilgiGoster = false;
+    [Tooltip("Sol üstteki geliştirme bilgisi; F2 açar/kapar. Test sürümünde açık başlar (Safa, Oturum 35).")]
+    public bool bilgiGoster = true;
 
     // Stamina göstergesi durumu
     Texture2D okDoku;
