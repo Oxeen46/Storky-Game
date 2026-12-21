@@ -6,18 +6,21 @@ using UnityEngine;
 
 namespace Storky.Editor
 {
-    // Çarpışma üretimi (Oturum 36, MODEL_STANDARDI bölüm 10): prefab kurucu her modele buradaki tarifle çarpışma verir.
-    // Şekil görünüşten hesaplanır, Assets/_Game/Models/Carpisma/<Model>.asset içine yazılır; FBX'teki eski _Carpisma kapanır.
-    //   Mesh   : bina ve yapı. Pencere, panjur, saçak süsü gibi küçük ve ince parçalar atılır, gerçek çatı ve duvar kalır.
-    //   Dilim  : direk, heykel, masa, çeşme. Yükseklik boyunca benzer kesitler birleşir, her dilim dışbükey kabuktur.
-    //   Kabuk  : kasa, çuval, kaya. Tek dışbükey kabuk.
-    //   Govde  : ağaç. Yalnızca gövde katıdır; taç ayrı bir tetik alanıdır (AgacTaci).
-    //   Iskele : tahta yol ve iskele. FBX'teki yürüme yüzeyi ile görünüşteki direkler; halat katı değildir.
-    //   Mevcut : FBX'teki _Carpisma kalır, mümkünse dışbükey yapılır.
-    //   Yok    : duvar feneri gibi konulmayan ince eşya.
+    // Çarpışma üretimi (Oturum 36, MODEL_STANDARDI bölüm 10): prefab kurucu her modelin çarpışmasını buradan alır.
+    // Önce boyut, sonra kullanım sınıfı belirler. Her sınıfta en sade şekil denenir, görünüşle ölçülür;
+    // sınırı geçemezse bir parça daha eklenir. Mesh'ler Assets/_Game/Models/Carpisma/<Model>.asset içindedir.
+    //   Yok   : en uzun kenarı 70 cm'yi geçmeyen eşya, çiçek, ot, ip.
+    //   Basit : orta boy eşya (kasa, balya, varil). 1-3 dışbükey parça.
+    //   Konma : üstüne konulan eşya (masa, bank, çeşme, heykel, kaya). 1-12 dışbükey parça, üst yüzey en çok 10 cm sapar.
+    //   Yapi  : bina, tekne, tezgâh. Gerçek duvar ve çatı; pencere, panjur, saçak süsü gibi küçük çıkıntılar atılır.
+    //   Ince  : direk, lamba, tabela. 1-6 dışbükey parça.
+    //   Kit   : yan yana dizilen çit, duvar, rıhtım, köprü. FBX'teki _Carpisma uyuyorsa o, uymuyorsa Yapi.
+    //   Iskele: FBX'teki yürüme yüzeyi ile görünüşteki direkler; halat ve saz katı değildir.
+    //   Agac  : yalnızca gövde katıdır; taç ayrı bir tetik alanıdır (AgacTaci).
+    //   Bitki : çalı ve sırıklı ekin. FBX'te _Carpisma varsa o kalır, yoksa çarpışmasız.
     public static class CarpismaUretici
     {
-        public enum Tarif { Mevcut, Mesh, Dilim, Kabuk, Govde, Iskele, Yok }
+        public enum Sinif { Yok, Basit, Konma, Yapi, Ince, Kit, Iskele, Agac, Bitki }
 
         // ==================== Ayarlar ====================
 
@@ -30,75 +33,167 @@ namespace Storky.Editor
         const float susPanel = 1.6f;            // bundan geniş ince levha duvardır, kalır
         const float susOrta = 0.4f;             // iki kenarı da bundan küçük, zemine inmeyen çubuk (denizlik, oluk) atılır
         const float enCokUstKayip = 4f, enCokYanKayip = 7f;   // süs atınca siluetten yitebilecek pay (%)
-        const int enCokDilim = 7;
+        const float yokEnUzun = 0.705f;         // Safa: 70 cm ve altı çarpışmasız
+        const float yapiEnUzun = 4.6f;          // listede olmayan ve plana konmamış model bundan büyükse yapıdır
+        const float darEsya = 1.2f;             // bundan dar eşya yalnız yatay bölünür: ayaklarının arası kapalı kalır, leylek sıkışmaz
+        const float tekneTabani = 0.15f;        // m, tekne pivotu su çizgisindedir
+        const float hacimPayi = 1.2f;           // şekil, en ayrıntılı bölünmenin hacmini en çok bu kadar aşar (görünmez dolgu)
+
         const float tacOrani = 0.88f;
 
-        static readonly Dictionary<string, Tarif> ozel = Kur(
-            (Tarif.Dilim, "BalikciHeykeli01 KusAniti01 SokakSaati01 PostaKutusu01 PostaKutusu02 KusPostaKutusu01 KusLamba01 SokakLambasi01 AriKovani01 AriKovani02 Semsiye01 KafeMasasi01 Masa01 MeydanCesmesi01 YonDirek01 BoruVana01 BuharKazani01 Tabela01 BaglamaBabasi01 Samandira01 BayrakDirek01 Korkuluk01 PaketTartisi01 KusBanyosu01 KusBanyosu02 KucukBaca01 TunekDiregi01 Sandalye01 SallananSandalye01 CopKutusu01 DisliMakine01 BoruAyagi01"),
-            (Tarif.Kabuk, "AgYigini01 AgYigini02 BalikKasasi01 BalikKasasi02 BalikKovasi01 Bavul01 Bavul02 Besik01 HalatRulosu01 HalatRulosu02 IstakozKapani01 IstakozKapani02 KabakYigini01 KabakYigini02 KarpuzYigini01 KarpuzYigini02 KucukKaya01 KucukKaya02 KucukKaya03 KucukKaya04 KucukKaya05 KumKalesi01 KumKalesi02 Kova01 MeyveKasasi01 MeyveKasasi02 PeynirYigini01 PeynirYigini02 PiknikSepeti01 PiknikSepeti02 SamanBalyasi01 SamanBalyasi02 SebzeSepeti01 SebzeSepeti02 EkmekSepeti01 EkmekSepeti02 UnCuvali01 UnCuvali02 ZeytinKupu01 ZeytinKupu02 PaketYigini01 Palet01 Fici01 SulamaKabi01 SulamaKabi02 Merdiven01 TasBank01 CicekKasasi01"),
-            (Tarif.Mesh, "KiyiTasi01 KiyiTasi02 KiyiTasi03 EskiTop01 BuharMotoru01 BalikTezgahi01 CicekTezgahi01 MeyveTezgahi01 PazarCardagi01 TasKuyu01 Kayik01 Cardak01 Pergola01 Kaydirak01 Salincak01 MeyveArabasi01 DondurmaArabasi01 DuvarCesmesi01 DuvarCesmesi02 TasObegi01 DevrikKutuk01 YikikDuvar01 TasFirin01 DagitimMasasi01 LifeguardTower01 KargoArabasi01 ElArabasi01 BahceKulubesi01 Havuz01 Hamak01 CradleConveyor01 PipeBridge01 BoruDirsek01"),
-            (Tarif.Iskele, "YuruyusYoluDuz01 YuruyusYoluUc01 Iskele42x5 Iskele52x5 Iskele60x6"),
-            (Tarif.Mevcut, "RihtimDuz01 RihtimMerdiven01 CitAhsap01 IstinatDuvari01 IstinatDuvari02 AhsapKopru02 TasKopru02 KusTasKopru01 Basamak01"),
-            (Tarif.Yok, "DuvarFeneri01"));
-
-        static readonly System.Text.RegularExpressions.Regex tekneAdi = new System.Text.RegularExpressions.Regex("Tekne|Sandal|Yelkenli|Mavna");
-
-        static Dictionary<string, Tarif> Kur(params (Tarif t, string ad)[] L)
+        // sınıf → denenecek en çok parça, üst yüzey farkı (m), üstten eksik (%), yandan fark (m), yandan eksik (%)
+        struct Sinir { public int parca; public float ust, ustEksik, yan, yanEksik; }
+        static readonly Dictionary<Sinif, Sinir> sinirlar = new Dictionary<Sinif, Sinir>
         {
-            var d = new Dictionary<string, Tarif>();
+            { Sinif.Basit, new Sinir { parca = 3, ust = 0.15f, ustEksik = 6f, yan = 0.25f, yanEksik = 10f } },
+            { Sinif.Konma, new Sinir { parca = 12, ust = 0.10f, ustEksik = 6f, yan = 0.25f, yanEksik = 10f } },
+            { Sinif.Ince, new Sinir { parca = 6, ust = 0.15f, ustEksik = 10f, yan = 0.25f, yanEksik = 12f } },
+            { Sinif.Kit, new Sinir { ust = 0.20f, ustEksik = 10f, yan = 0.40f, yanEksik = 12f } },
+            { Sinif.Yapi, new Sinir { ust = 0.10f, ustEksik = 6f, yan = 0.35f, yanEksik = 9f } },
+        };
+
+        // Boyutun tek başına yetmediği modeller
+        static readonly Dictionary<string, Sinif> ozel = Kur(
+            // 70 cm'den biraz uzun ama hafif, ince ya da asılı: içinden geçilir
+            (Sinif.Yok, "SulamaKabi01 SulamaKabi02 EkmekSepeti01 Mandolin01 Mandolin02 CamasirIpi01 SusIpi01 Ucurtma01 BalonKirmizi01 BalonMavi01 BalonSari01 PipBayragi01 Tente01 Capa01 Capa02 Sise01"),
+            // 70 cm'den kısa ama katı: kutular palet üstünde yığılı durur, leylek üstlerine konar
+            (Sinif.Basit, "Koli01"),
+            (Sinif.Basit, "AgYigini01 AgYigini02 BalikKasasi01 BalikKasasi02 EskiSandik01 Fici01 HalatRulosu01 HalatRulosu02 IstakozKapani01 IstakozKapani02 KabakYigini01 KabakYigini02 MeyveKasasi01 MeyveKasasi02 PaketTartisi01 PaketYigini01 Palet01 PeynirYigini01 PeynirYigini02 SamanBalyasi01 SamanBalyasi02 UnCuvali01 UnCuvali02 ZeytinKupu01 ZeytinKupu02 Merdiven01"),
+            (Sinif.Ince, "SokakLambasi01 KusLamba01 BayrakDirek01 Tabela01 YonDirek01 KusPostaKutusu01 PostaKutusu01 PostaKutusu02 CopKutusu01 ElArabasi01"),
+            (Sinif.Yapi, "EskiTop01 BuharMotoru01 BalikTezgahi01 CicekTezgahi01 MeyveTezgahi01 PazarCardagi01 TasKuyu01 Kayik01 Cardak01 Pergola01 Kaydirak01 Salincak01 MeyveArabasi01 DondurmaArabasi01 DuvarCesmesi01 DuvarCesmesi02 YikikDuvar01 TasFirin01 DagitimMasasi01 LifeguardTower01 KargoArabasi01 BahceKulubesi01 Havuz01 Hamak01 CradleConveyor01 PipeBridge01 BoruDirsek01"),
+            (Sinif.Konma, "MeydanCesmesi01 KusAniti01 BalikciHeykeli01 BoruVana01 BoruAyagi01 BuharKazani01 DisliMakine01 KucukBaca01 Samandira01 AdacikFeneri01"),
+            // çiçeği katı olmayan saksı ve kasa: FBX'teki kutusu kalır
+            (Sinif.Bitki, "CicekKasasi01"),
+            (Sinif.Iskele, "YuruyusYoluDuz01 YuruyusYoluUc01 YuruyusYoluKose01 Iskele34x5 Iskele40x5 Iskele42x5 Iskele52x5 Iskele60x6"),
+            (Sinif.Kit, "RihtimDuz01 RihtimMerdiven01 RihtimKose01 CitAhsap01 CitBeyaz01 KusCit01 BahceKapisi01 KusBahceKapisi01 IstinatDuvari01 IstinatDuvari02 TasDuvar01 KaldirimDuz01 KaldirimKose01 KaldirimRampa01 AhsapKopru02 TasKopru02 KusTasKopru01 Basamak01 Basamak02 Dalga01"));
+
+        // görev eşyası ve toplanabilir: çarpışması görev yapılırken konuşulur
+        static readonly string[] tasOnleri = { "KiyiTasi", "TasObegi", "TasYigini" };
+        static readonly string[] gorevOnleri = { "Kartpostal", "Adres" };
+
+        static readonly System.Text.RegularExpressions.Regex tekneAdi = new System.Text.RegularExpressions.Regex("Tekne|Sandal(?!ye)|Yelkenli|Mavna");
+
+        static Dictionary<string, Sinif> Kur(params (Sinif t, string ad)[] L)
+        {
+            var d = new Dictionary<string, Sinif>();
             foreach (var (t, ad) in L) foreach (string a in ad.Split(' ')) d[a] = t;
             return d;
         }
 
-        public static Tarif TarifAl(string model, HashSet<string> turler)
+        public static Sinif SinifAl(string model, HashSet<string> turler, Vector3 boyut)
         {
-            if (ozel.TryGetValue(CarpismaOlcum.Aile(model), out Tarif t)) return t;
-            if (CarpismaOlcum.Bitki(model)) return Tarif.Mevcut;   // çalı ve sırıklı ekinin FBX'te çarpışması varsa kalır
-            if (tekneAdi.IsMatch(model) || turler != null && turler.Contains("Tekneler")) return Tarif.Mesh;
-            if (turler == null) return Tarif.Mevcut;
-            if (turler.Contains("Agaclar")) return Tarif.Govde;
-            if (turler.Contains("Evler") || turler.Contains("Yapilar")) return Tarif.Mesh;
-            return Tarif.Mevcut;
+            if (ozel.TryGetValue(CarpismaOlcum.Aile(model), out Sinif t)) return t;
+            if (gorevOnleri.Any(g => model.StartsWith(g, StringComparison.Ordinal))) return Sinif.Bitki;
+            if (CarpismaOlcum.Bitki(model)) return Sinif.Bitki;
+            float enUzun = Mathf.Max(boyut.x, boyut.y, boyut.z);
+            if (enUzun <= yokEnUzun) return Sinif.Yok;
+            if (tekneAdi.IsMatch(model)) return Sinif.Yapi;
+            if (turler == null) return model.StartsWith("BuyukAgac", StringComparison.Ordinal) ? Sinif.Agac : enUzun > yapiEnUzun ? Sinif.Yapi : Sinif.Konma;
+            if (turler.Contains("Tekneler")) return Sinif.Yapi;
+            if (turler.Contains("Agaclar")) return Sinif.Agac;
+            if (turler.Contains("Evler") || turler.Contains("Yapilar")) return Sinif.Yapi;
+            return Sinif.Konma;
         }
 
         // ==================== Kurulum ====================
 
-        // örnek: prefab olarak kaydedilmeden önceki model örneği (kökü birim dönüşümde)
-        public static Tarif Uygula(GameObject ornek, string model, HashSet<string> turler)
-        {
-            Tarif t = TarifAl(model, turler);
-            if (t == Tarif.Yok) { EskileriKaldir(ornek); AssetDatabase.DeleteAsset(Yol(model)); return t; }
+        // Son kurulumun sonucu; vitrin yalnız sınırı geçemeyenleri gösterir
+        public class Kayit { public string model; public Sinif sinif; public int parca, aday; public bool gecti, icbukey; public string neden = ""; public CarpismaOlcum.Sonuc olcum; }
 
+        // örnek: prefab olarak kaydedilmeden önceki model örneği (kökü birim dönüşümde)
+        public static Kayit Uygula(GameObject ornek, string model, HashSet<string> turler)
+        {
             List<Ada> adalar = Adalar(ornek);
+            var k = new Kayit { model = model, gecti = true };
+            if (adalar.Count == 0) return k;
+            Bounds kutu = Kutu(adalar); k.sinif = SinifAl(model, turler, kutu.size);
+            List<Ada> eski = EskiCarpisma(ornek);
             var sekiller = new List<(Mesh mesh, bool disbukey)>(); Mesh tac = null;
-            if (t == Tarif.Mesh) sekiller.Add((BinaSekli(ornek, adalar), false));
-            else if (t == Tarif.Kabuk) sekiller.Add((Kabuk(adalar.SelectMany(a => a.Noktalar())), true));
-            else if (t == Tarif.Dilim) foreach (Mesh m in Dilimle(adalar, enCokDilim)) sekiller.Add((m, true));
-            else
+            Mesh tam = MeshBirlestir(Adalar(ornek, false));
+            // taş öbeği: 70 cm'den küçük çakıl tek başına eşya gibi sayılır, katı değildir
+            if (tasOnleri.Any(t => model.StartsWith(t, StringComparison.Ordinal)))
             {
-                List<Ada> eski = EskiCarpisma(ornek);
-                if (t == Tarif.Iskele)
-                {
-                    if (eski.Count == 0) return t;
+                adalar = adalar.Where(a => Mathf.Max(a.k.size.x, a.k.size.y, a.k.size.z) > yokEnUzun).ToList();
+                if (adalar.Count == 0) k.sinif = Sinif.Yok; else tam = MeshBirlestir(adalar);
+            }
+
+            switch (k.sinif)
+            {
+                case Sinif.Yok: break;
+                case Sinif.Bitki: sekiller = Eskiden(eski); break;
+                case Sinif.Agac:
+                    List<Ada> govde = Govde(adalar, eski);
+                    foreach (Mesh m in Bol(govde, 4, true).Last()) sekiller.Add((m, true));
+                    tac = TacSekli(adalar, govde); break;
+                case Sinif.Iskele:
                     // direkler su altına iner; aynı modeldeki sazlar inmez ve katı olmaz (hata notu 36)
                     eski.AddRange(adalar.Where(a => a.k.size.y > 1.8f && a.k.min.y < -1f && Mathf.Max(a.k.size.x, a.k.size.z) < 0.6f));
-                    sekiller.Add((MeshBirlestir(eski), false));
-                }
-                else if (t == Tarif.Govde)
-                {
-                    List<Ada> govde = Govde(adalar, eski);
-                    foreach (Mesh m in Dilimle(govde, 4)) sekiller.Add((m, true));
-                    tac = TacSekli(adalar, govde);
-                }
-                else if (eski.Count > 0 && eski.Count <= 8 && eski.All(a => a.Disbukey())) foreach (Ada a in eski) sekiller.Add((Kabuk(a.Noktalar()), true));
-                else return t;   // dışbükey parçalara ayrılmıyor: FBX'teki çarpışma aynen kalır
+                    sekiller.Add((MeshBirlestir(eski), false)); break;
+                case Sinif.Kit:
+                    sekiller = Eskiden(eski);
+                    if (sekiller.Count > 0) Olc(k, tam, sekiller);
+                    if (sekiller.Count == 0 || !k.gecti) { sekiller = YapiSekli(k, ornek, adalar, tam); }
+                    break;
+                case Sinif.Yapi:
+                    sekiller = YapiSekli(k, ornek, adalar, tam);
+                    // teknenin içi deniz seviyesinin altındaysa leylek suya düşmüş sayılır: su çizgisinin üstüne taban
+                    if (!model.StartsWith("Batik", StringComparison.Ordinal) && (tekneAdi.IsMatch(model) || turler != null && turler.Contains("Tekneler")))
+                    {
+                        List<Vector3> kesit = Kesit(adalar, -tekneTabani, tekneTabani);
+                        if (kesit.Count > 3) sekiller.Add((Kabuk(kesit), true));
+                    }
+                    break;
+                default:
+                    sekiller = EnSade(k, tam, adalar, k.sinif != Sinif.Ince && Mathf.Max(kutu.size.x, kutu.size.z) < darEsya); break;
             }
 
             sekiller.RemoveAll(s => s.mesh == null);
-            if (sekiller.Count == 0) return t;
+            k.parca = sekiller.Count; k.icbukey = sekiller.Any(s => !s.disbukey);
             EskileriKaldir(ornek);
-            Yaz(ornek, model, sekiller, tac);
-            return t;
+            if (sekiller.Count > 0) Yaz(ornek, model, sekiller, tac); else AssetDatabase.DeleteAsset(Yol(model));
+            return k;
+        }
+
+        // Parça sayısını birer artırarak sınırı geçen ilk şekli al
+        static List<(Mesh mesh, bool disbukey)> EnSade(Kayit k, Mesh tam, List<Ada> adalar, bool yalnizYatay)
+        {
+            int enCok = sinirlar[k.sinif].parca;
+            List<List<Mesh>> adimlar = Bol(adalar, enCok, yalnizYatay);
+            float enAz = adimlar.Last().Sum(Hacim);
+            List<(Mesh, bool)> sonuc = null;
+            foreach (List<Mesh> a in adimlar)
+            {
+                sonuc = a.Select(m => (m, true)).ToList();
+                if (a != adimlar.Last() && a.Sum(Hacim) > enAz * hacimPayi) continue;
+                Olc(k, tam, sonuc); if (k.gecti) return sonuc;
+            }
+            // dışbükey parçalarla kurulamayan heykel ve makine: süssüz içbükey şekil (nadir)
+            if (k.sinif != Sinif.Konma) return sonuc;
+            var ice = new List<(Mesh, bool)> { (MeshBirlestir(adalar), false) };
+            string once = adimlar.Last().Count + " parcada " + k.neden;
+            Olc(k, tam, ice); if (!k.gecti) { ice = new List<(Mesh, bool)> { (UnityEngine.Object.Instantiate(tam), false) }; Olc(k, tam, ice); }
+            k.neden = "[" + once + "] " + k.neden; return ice;
+        }
+
+        static void Olc(Kayit k, Mesh tam, List<(Mesh mesh, bool disbukey)> sekiller)
+        {
+            Sinir s = sinirlar[k.sinif]; CarpismaOlcum.Sonuc o = k.olcum = CarpismaOlcum.Karsilastir(tam, sekiller);
+            var L = new List<string>();
+            // küçük kapların (kasa, varil, çöp kutusu) ağzı bilerek kapalıdır: yalnız gömülme sayılır
+            float ust = k.sinif == Sinif.Basit || k.sinif == Sinif.Ince ? o.ustBatma : o.ustFark;
+            if (ust > s.ust) L.Add("ust fark " + ust.ToString("0.00"));
+            if (o.ustEksik > s.ustEksik) L.Add("ustten eksik %" + o.ustEksik.ToString("0"));
+            if (o.yanFark > s.yan) L.Add("yan fark " + o.yanFark.ToString("0.00"));
+            if (o.yanEksik > s.yanEksik) L.Add("yandan eksik %" + o.yanEksik.ToString("0"));
+            k.neden = string.Join(", ", L); k.gecti = L.Count == 0;
+        }
+
+        // FBX'teki _Carpisma: dışbükey parçalardan kuruluysa parça parça, değilse tek içbükey şekil
+        static List<(Mesh mesh, bool disbukey)> Eskiden(List<Ada> eski)
+        {
+            if (eski.Count == 0) return new List<(Mesh, bool)>();
+            if (eski.Count <= 8 && eski.All(a => a.Disbukey())) return eski.Select(a => (Kabuk(a.Noktalar()), true)).ToList();
+            return new List<(Mesh, bool)> { (MeshBirlestir(eski), false) };
         }
 
         static string Yol(string model) => klasor + "/" + model + ".asset";
@@ -248,23 +343,51 @@ namespace Storky.Editor
             return L.Count > 0 ? L : adalar;
         }
 
-        // Süssüz hâl siluetten çok yitiriyorsa (ince parçalardan kurulu model) giderek daha az parça atılır
-        static Mesh BinaSekli(GameObject ornek, List<Ada> adalar)
+        // Ayıklamanın attığı baca gibi parçalar: leylek üstüne konabilir, geri alınır
+        // (YapiSekli) Süssüz hâl siluetten çok yitiriyorsa (ince parçalardan kurulu model) giderek daha az parça atılır
+        // ince direk ve kirişten kurulu yapı: yalnız panjur, çerçeve, denizlik boyundaki parçalar atılır
+        static List<Ada> HafifAyikla(List<Ada> adalar) => adalar.Where(a =>
+        {
+            var b = new[] { a.k.size.x, a.k.size.y, a.k.size.z }.OrderByDescending(q => q).ToArray();
+            return b[0] >= susEnUzun && !(b[2] < susKalinlik && b[0] < 1.7f && a.k.size.y > b[2] + 0.01f);
+        }).ToList();
+
+        static List<Ada> UsteCikanlariEkle(List<Ada> hepsi, List<Ada> kalan)
+        {
+            var atilan = hepsi.Except(kalan).Where(a => a.k.size.y >= 0.4f && Mathf.Min(a.k.size.x, a.k.size.z) >= 0.2f).ToList();
+            if (atilan.Count == 0) return kalan;
+            var o = new GameObject("o") { hideFlags = HideFlags.HideAndDontSave }; o.transform.position = Vector3.down * 5000f;
+            try
+            {
+                var c = o.AddComponent<MeshCollider>(); c.sharedMesh = MeshBirlestir(kalan); Physics.SyncTransforms();
+                foreach (Ada a in atilan)
+                {
+                    var tepe = new Vector3(a.k.center.x, a.k.max.y + 0.01f, a.k.center.z);
+                    // baca: altında çatı var, çatıdan en az 30 cm yükseliyor ve çatıya değiyor
+                    if (c.Raycast(new Ray(o.transform.position + tepe, Vector3.down), out RaycastHit h, 50f) && h.distance > 0.3f && h.distance < a.k.size.y + 0.15f) kalan.Add(a);
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(o); }
+            return kalan;
+        }
+
+        static List<(Mesh mesh, bool disbukey)> YapiSekli(Kayit k, GameObject ornek, List<Ada> adalar, Mesh tamMesh)
         {
             List<Ada> tam = Adalar(ornek, false);
             var adaylar = new Func<List<Ada>>[]
             {
-                () => BinaAyikla(adalar), () => BinaAyikla(tam), () => adalar,
+                () => UsteCikanlariEkle(adalar, BinaAyikla(adalar)), () => UsteCikanlariEkle(tam, BinaAyikla(tam)),
+                () => HafifAyikla(adalar), () => HafifAyikla(tam), () => adalar,
                 () => tam.Where(a => a.k.size.magnitude > susEnUzun).ToList(), () => tam,
             };
-            Mesh m = null;
+            List<(Mesh mesh, bool)> sonuc = null;
             foreach (var aday in adaylar)
             {
-                m = MeshBirlestir(aday()); if (m == null) continue;
-                CarpismaOlcum.SiluetKaybi(MeshBirlestir(tam), m, out float ust, out float yan);
-                if (ust <= enCokUstKayip && yan <= enCokYanKayip) break;
+                Mesh m = MeshBirlestir(aday()); if (m == null) continue;
+                sonuc = new List<(Mesh, bool)> { (m, false) }; Olc(k, tamMesh, sonuc); k.aday = Array.IndexOf(adaylar, aday);
+                if (k.gecti && k.olcum.ustEksik <= enCokUstKayip && k.olcum.yanEksik <= enCokYanKayip) break;
             }
-            return m;
+            return sonuc;
         }
 
         static Mesh MeshBirlestir(List<Ada> L)
@@ -295,29 +418,88 @@ namespace Storky.Editor
             return a;
         }
 
-        // Yükseklik boyunca kesitleri karşılaştır, benzer olanları birleştir
-        static List<Mesh> Dilimle(List<Ada> adalar, int enCok)
+        // ==================== Dışbükey parçalara bölme ====================
+
+        // Görünüş üçgenleri, kabuk hacmini en çok azaltan düzlemden art arda kesilir. Sonuç: 1, 2, 3... parçalı bütün adımlar.
+        class Parca { public List<Vector3> u; public float hacim, kazanc; public Parca a, b; }
+
+        static List<List<Mesh>> Bol(List<Ada> adalar, int enCok, bool yalnizYatay)
         {
-            Bounds k = Kutu(adalar); int n = Mathf.Clamp(Mathf.RoundToInt(k.size.y / 0.08f), 4, 40); float h = k.size.y / n;
-            var L = new List<(int a, int b, List<Vector3> p)>();
-            for (int i = 0; i < n; i++) { var p = Kesit(adalar, k.min.y + i * h, k.min.y + (i + 1) * h); if (p.Count >= 3) L.Add((i, i + 1, p)); }
-            if (L.Count == 0) return new List<Mesh>();
-            // en ucuz komşu birleşimi: birleşince boşa dolan hacim en az olan
-            float Alan(List<Vector3> p) { float x0 = p.Min(q => q.x), x1 = p.Max(q => q.x), z0 = p.Min(q => q.z), z1 = p.Max(q => q.z); return (x1 - x0) * (z1 - z0); }
-            float hacim = k.size.x * k.size.y * k.size.z;
-            while (L.Count > 1)
+            var u = new List<Vector3>(); foreach (Ada a in adalar) foreach (int i in a.t) u.Add(a.v[i]);
+            var L = new List<Parca> { new Parca { u = u, hacim = KabaHacim(u) } }; float tam = L[0].hacim;
+            var adimlar = new List<List<Mesh>>(); var onbellek = new Dictionary<Parca, Mesh>();
+            Mesh Al(Parca p) => onbellek.TryGetValue(p, out Mesh m) ? m : onbellek[p] = Kabuk(p.u);
+            while (true)
             {
-                int en = -1; float enAz = float.MaxValue;
-                for (int i = 0; i < L.Count - 1; i++)
-                {
-                    float A = Alan(L[i].p), B = Alan(L[i + 1].p), C = Alan(L[i].p.Concat(L[i + 1].p).ToList());
-                    float bos = (C - A) * (L[i].b - L[i].a) * h + (C - B) * (L[i + 1].b - L[i + 1].a) * h;
-                    if (bos < enAz) { enAz = bos; en = i; }
-                }
-                if (L.Count <= enCok && enAz > hacim * 0.012f) break;
-                L[en] = (L[en].a, L[en + 1].b, L[en].p.Concat(L[en + 1].p).ToList()); L.RemoveAt(en + 1);
+                adimlar.Add(L.Select(Al).Where(m => m != null).ToList());
+                if (L.Count >= enCok) break;
+                foreach (Parca p in L) if (p.a == null) EnIyiKesim(p, yalnizYatay);
+                Parca en = L.OrderByDescending(p => p.kazanc).First(); if (en.kazanc < tam * 0.01f) break;
+                L.Remove(en); L.Add(en.a); L.Add(en.b);
             }
-            return L.Select(d => Kabuk(d.p)).Where(m => m != null).ToList();
+            return adimlar;
+        }
+
+        static void EnIyiKesim(Parca p, bool yalnizYatay)
+        {
+            p.a = p; p.kazanc = 0f; if (p.u.Count < 6) return;
+            Bounds k = new Bounds(p.u[0], Vector3.zero); foreach (Vector3 q in p.u) k.Encapsulate(q);
+            for (int e = 0; e < 3; e++)
+            {
+                if (yalnizYatay && e != 1 || k.size[e] < 0.12f) continue;
+                for (int i = 1; i < 12; i++)
+                {
+                    float d = k.min[e] + k.size[e] * i / 12f; if (Mathf.Min(d - k.min[e], k.max[e] - d) < 0.04f) continue;
+                    List<Vector3> x = Kes(p.u, e, d, -1f), y = Kes(p.u, e, d, 1f); if (x.Count < 3 || y.Count < 3) continue;
+                    float hx = KabaHacim(x), hy = KabaHacim(y), kz = p.hacim - hx - hy;
+                    if (kz > p.kazanc) { p.kazanc = kz; p.a = new Parca { u = x, hacim = hx }; p.b = new Parca { u = y, hacim = hy }; }
+                }
+            }
+        }
+
+        static List<Vector3> Kes(List<Vector3> u, int e, float d, float yon)
+        {
+            var s = new List<Vector3>(u.Count); var p = new Vector3[4];
+            for (int i = 0; i < u.Count; i += 3)
+            {
+                int n = 0;
+                for (int j = 0; j < 3; j++)
+                {
+                    Vector3 a = u[i + j], b = u[i + (j + 1) % 3]; float da = (a[e] - d) * yon, db = (b[e] - d) * yon;
+                    if (da >= 0f) p[n++] = a;
+                    if (da >= 0f != db >= 0f) p[n++] = Vector3.Lerp(a, b, da / (da - db));
+                }
+                for (int j = 1; j + 1 < n; j++) { s.Add(p[0]); s.Add(p[j]); s.Add(p[j + 1]); }
+            }
+            return s;
+        }
+
+        // kabuk hacminin üst sınırı: üç yönde (izdüşüm alanı x kalınlık) değerlerinin en küçüğü
+        static float KabaHacim(List<Vector3> u)
+        {
+            float en = float.MaxValue;
+            for (int e = 0; e < 3; e++)
+            {
+                int x = (e + 1) % 3, y = (e + 2) % 3; float az = float.MaxValue, cok = float.MinValue;
+                var uc = new Vector2[16]; var deger = new float[16]; for (int j = 0; j < 16; j++) deger[j] = float.MinValue;
+                foreach (Vector3 q in u)
+                {
+                    float r = q[e]; if (r < az) az = r; if (r > cok) cok = r; float a = q[x], b = q[y];
+                    for (int j = 0; j < 16; j++) { float t = a * cos16[j] + b * sin16[j]; if (t > deger[j]) { deger[j] = t; uc[j] = new Vector2(a, b); } }
+                }
+                float alan = 0f; for (int j = 0; j < 16; j++) { Vector2 a = uc[j] - uc[0], b = uc[(j + 1) % 16] - uc[0]; alan += a.x * b.y - a.y * b.x; }
+                en = Mathf.Min(en, Mathf.Max(0.0004f, Mathf.Abs(alan) * 0.5f) * Mathf.Max(0.02f, cok - az));
+            }
+            return en;
+        }
+        static readonly float[] cos16 = Enumerable.Range(0, 16).Select(j => Mathf.Cos(j * Mathf.PI / 8f)).ToArray();
+        static readonly float[] sin16 = Enumerable.Range(0, 16).Select(j => Mathf.Sin(j * Mathf.PI / 8f)).ToArray();
+
+        static float Hacim(Mesh m)
+        {
+            var v = m.vertices; var t = m.triangles; Vector3 o = m.bounds.center; float h = 0f;
+            for (int i = 0; i < t.Length; i += 3) h += Mathf.Abs(Vector3.Dot(v[t[i]] - o, Vector3.Cross(v[t[i + 1]] - o, v[t[i + 2]] - o)));
+            return h / 6f;
         }
 
         static List<Vector3> Kesit(List<Ada> adalar, float y0, float y1)

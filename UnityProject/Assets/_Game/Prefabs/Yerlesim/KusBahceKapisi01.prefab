@@ -10,8 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7728959638164275059}
   - component: {fileID: 7707839923024565677}
-  - component: {fileID: 645449245316450721}
-  - component: {fileID: 7817591892802081591}
   m_Layer: 0
   m_Name: Carpisma
   m_TagString: Untagged
@@ -53,53 +51,9 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 388904d076d1cc04f9947233c3bcdc82, type: 2}
---- !u!64 &645449245316450721
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7884246026860030810}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 495464251907364235, guid: 388904d076d1cc04f9947233c3bcdc82, type: 2}
---- !u!64 &7817591892802081591
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7884246026860030810}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4374631721639171730, guid: 388904d076d1cc04f9947233c3bcdc82, type: 2}
 --- !u!1001 &7500270063697492586
 PrefabInstance:
   m_ObjectHideFlags: 0

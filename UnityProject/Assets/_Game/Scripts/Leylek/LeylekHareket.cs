@@ -632,7 +632,12 @@ public class LeylekHareket : MonoBehaviour
         takilmaSuresi = dusemiyor ? takilmaSuresi + dt : 0f;
         if (takilmaSuresi > 0.25f) { Kon(); return; }
 
-        if (transform.position.y < denizSeviyesi) Kapaklan(true);
+        if (transform.position.y < denizSeviyesi)
+        {
+            // küre ayağın üstünde başlar: alçak teknenin tabanına konarken ayak bir an denizin altına iner, bu suya düşme değildir
+            if (ZeminBul(transform.position, basamak, out RaycastHit taban) && !SuMu(taban.collider) && taban.point.y >= denizSeviyesi + 0.05f) Kon();
+            else Kapaklan(true);
+        }
     }
 
     void KanatAc()

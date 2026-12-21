@@ -11,7 +11,8 @@ using UnityEngine.SceneManagement;
 
 namespace Storky.Editor
 {
-    // Çarpışma vitrini (Safa, Oturum 36): iki ana adadaki her model ailesinden bir tane, ayrı sahnede yan yana.
+    // Çarpışma vitrini (Safa, Oturum 36): bütün modeller değil; yalnız sınırı geçemeyenler
+    // (Siniflar.csv "KALDI") ve her sınıftan birkaç örnek, ayrı sahnede yan yana.
     // Solda model ve üstünde turuncu çarpışması, sağda yalnız çarpışması. Ağaç tacının yavaşlatma alanı yeşildir.
     // Pencerede her modele işaret ve not konur; Others/Storky-Others/Carpisma/Isaretler.json içine anında yazılır.
     public class CarpismaVitrini : EditorWindow
@@ -22,6 +23,14 @@ namespace Storky.Editor
         const string materyalKlasoru = "Assets/_Game/Materials";
         const float satirGenisligi = 170f;
         static readonly string[] isaretler = { "Tamam", "Çok büyük", "Çok küçük", "Çatı yanlış", "Çıkıntı katı olmasın" };
+
+        // her sınıftan örnek (CarpismaUretici.Sinif sırasıyla)
+        static readonly string[] ornekler =
+        {
+            "Fici01", "MeyveKasasi01", "Koli01", "Masa01", "Bank01", "KucukKaya03", "KusAniti01", "MeydanCesmesi01",
+            "BalikTezgahi01", "VillaEv02_Beyaz", "KusEvi02_AcikSari", "BalikciTeknesi01", "FabrikaAnaBina01",
+            "SokakLambasi01", "KusLamba01", "CitAhsap01", "YuruyusYoluDuz01", "Elma01",
+        };
 
         class Isaret { public string model, isaret = "", not = ""; }
 
@@ -54,7 +63,8 @@ namespace Storky.Editor
         public static string Kur()
         {
             if (SceneManager.GetSceneByPath(sahneYolu).isLoaded) return "Önce vitrin sahnesini kapat (Dunya sahnesini aç), sonra yeniden kur.";
-            var olcum = CarpismaOlcum.HepsiniOlc().Where(s => s.carpismaVar).ToList();
+            var olcum = CarpismaOlcum.SinifOku().Values.Where(k => k[4] == "KALDI").Select(k => k[0]).Union(ornekler)
+                .Select(CarpismaOlcum.Olc).Where(s => s != null && s.carpismaVar).ToList();
             Scene onceki = SceneManager.GetActiveScene();
             Scene sahne = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
             try

@@ -22,12 +22,12 @@ namespace Storky.Editor
         const float icIceEsik = 0.25f;         // iç içe geçme derinliği
         const float sikismaEn = 0.2f, sikismaEnCok = 1f;
         const float sikismaBoy = 0.6f;         // bundan alçak eşya leyleği sıkıştırmaz
-        const float buyukEsya = 0.5f;          // çarpışmasız sayılacak en küçük boy
+        const float buyukEsya = 0.71f;         // 70 cm ve altı eşya bilerek çarpışmasızdır
         const float duvarArama = 0.6f;
         const float yolPayi = 0.2f;            // yol kenarından içeri bu kadar girerse "yolda"
         const float yolUcuBos = 15f;           // yol ucunun yakınında bina yoksa
 
-        static readonly string[] carpismasizKalir = { "CicekObek", "Kamis", "Bugday", "Aycicegi", "Nilufer", "Lavanta", "BahceCali", "Cali0", "KuruCali", "Agav", "DenizKabugu", "Cim", "LahanaSirasi", "KabakSirasi", "DuvarFeneri" };
+        static readonly string[] carpismasizKalir = { "CicekObek", "Kamis", "Bugday", "Aycicegi", "Nilufer", "Lavanta", "BahceCali", "Cali0", "KuruCali", "Agav", "DenizKabugu", "Cim", "LahanaSirasi", "KabakSirasi", "DuvarFeneri", "SulamaKabi", "EkmekSepeti", "PiknikSepeti", "SebzeSepeti", "KiyiTasi02", "CamasirIpi", "Bavul" };
         static readonly string[] yoldaSerbest = { "Kopru", "Basamak", "Kaldirim", "Rihtim", "Iskele", "YuruyusYolu", "Pergola", "Kemer" };
         static readonly string[] duvarEsyasi = { "DuvarFeneri", "DuvarCesmesi" };
 

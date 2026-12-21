@@ -16,6 +16,24 @@ public static class CimEngelHesaplayici
     const string klasor = "Assets/_Game/Veri/Cim";
     const int toplu = 48;   // bir seferde işlenen hücre sayısı (48 x 4096 ışın)
 
+    // 70 cm altı eşyanın çarpışması yok (MODEL_STANDARDI bölüm 10), ama içinden çim çıkmasın: hesap sırasında geçici collider alır
+    static readonly string[] kucukEsya = { "Kova", "BalikKovasi", "Bavul", "SebzeSepeti", "PiknikSepeti", "EkmekSepeti", "SulamaKabi", "KiyiTasi02" };
+
+    static List<GameObject> GeciciColliderlar()
+    {
+        var L = new List<GameObject>();
+        foreach (MeshFilter f in Object.FindObjectsByType<MeshFilter>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+        {
+            if (f.sharedMesh == null || f.GetComponentInParent<Collider>() != null) continue;
+            GameObject kok = PrefabUtility.GetNearestPrefabInstanceRoot(f.gameObject);
+            if (kok == null || !System.Array.Exists(kucukEsya, k => kok.name.StartsWith(k, System.StringComparison.Ordinal))) continue;
+            var g = new GameObject("CimGecici") { hideFlags = HideFlags.HideAndDontSave };
+            g.transform.SetPositionAndRotation(f.transform.position, f.transform.rotation); g.transform.localScale = f.transform.lossyScale;
+            g.AddComponent<MeshCollider>().sharedMesh = f.sharedMesh; L.Add(g);
+        }
+        return L;
+    }
+
     [MenuItem("Storky/Dunya/Cim engellerini hesapla")]
     static void Hesapla()
     {
@@ -34,6 +52,7 @@ public static class CimEngelHesaplayici
         var saat = Stopwatch.StartNew();
         Directory.CreateDirectory(klasor);
         AssetDatabase.Refresh();
+        List<GameObject> gecici = GeciciColliderlar();
         Physics.SyncTransforms();
 
         int parcaSayisi = 0, hucreSayisi = 0;
@@ -76,9 +95,9 @@ public static class CimEngelHesaplayici
                 bayt += veri.Length;
             }
         }
-        finally { EditorUtility.ClearProgressBar(); }
+        finally { EditorUtility.ClearProgressBar(); foreach (GameObject g in gecici) Object.DestroyImmediate(g); }
         saat.Stop();
-        Debug.Log("Cim engelleri: " + parcaSayisi + " parça, " + hucreSayisi + " hücre, " + bayt + " bayt, " + (saat.ElapsedMilliseconds / 1000f).ToString("0.0") + " sn. Sahneleri kaydet.");
+        Debug.Log("Cim engelleri: " + parcaSayisi + " parça, " + hucreSayisi + " hücre, " + bayt + " bayt, " + (saat.ElapsedMilliseconds / 1000f).ToString("0.0") + " sn, " + gecici.Count + " kucuk esya. Sahneleri kaydet.");
     }
 
     // Hücre kümesi için toplu ışın atar; en az bir engelli nokta olan hücreler kayda eklenir

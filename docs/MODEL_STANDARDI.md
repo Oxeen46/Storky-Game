@@ -187,24 +187,24 @@ Karakter listesi, görünüş, klipler, sıra ve onay kapıları [KARAKTERLER](K
 
 ## 10. Çarpışma (collider)
 
-Çarpışma şekli görünüşten sadedir; görüntü mesh'i hiçbir zaman olduğu gibi collider yapılmaz.
+Karar iki soruyla verilir: leylek buna çarpar mı, üstüne konar mı? Önce boyut, sonra kullanım sınıfı belirler (Safa, Oturum 36). Modelin önemi çarpışmayı değiştirmez, yalnızca kontrolün sıkılığını artırır.
 
-| Varlık | Çarpışma |
-| --- | --- |
-| Küçük veya narin eşya (en uzun kenarı yaklaşık 0,5 m'nin altında ya da leyleğin konamayacağı kadar ince) | Yok |
-| Kasa, sepet, balya, mobilya | Tek kutu |
-| İnsan, direk, heykel gibi dikey ve ince nesne | Kapsül |
-| Çuval, küp, ağ yığını gibi yuvarlak veya düzensiz orta boy eşya | Tek dışbükey kabuk (convex hull) |
-| Tezgâh, araba, tekne, kuyu, bina, kemer, kaya | Birkaç kutu, kapsül veya dışbükey kabuk; kemer ve kapının içinden geçilir |
-| Ağaç | Yalnızca gövde; yaprakta çarpışma yok |
-| Arazi | Kendi mesh'i veya sadeleştirilmiş hâli |
+| Sınıf | Hangi varlık | Çarpışma | Kabul sınırı |
+| --- | --- | --- | --- |
+| Yok | En uzun kenarı 70 cm ve altı eşya (kova, sepet, bavul), çiçek, ot, ip, bayrak | Yok; leylek içinden geçer | |
+| Basit | Orta boy eşya: kasa, balya, varil, çuval, küp | 1–3 dışbükey parça; açık ağız kapalı sayılır | Leylek en çok 15 cm gömülür |
+| Konma | Üstüne konulan eşya: masa, bank, çeşme, heykel, kaya | 1–12 dışbükey parça; yetmezse görünüşün kendi yüzeyi | Üst yüzey en çok 10 cm sapar |
+| Yapi | Bina, tekne, tezgâh, araba, kuyu | Gerçek duvar, çatı, baca, balkon, tente ve çardak; pencere, panjur, denizlik gibi küçük çıkıntılar yok | Üst yüzey en çok 10 cm sapar |
+| Ince | Direk, lamba, tabela, posta kutusu | 1–6 dışbükey parça | Leylek en çok 15 cm gömülür |
+| Kit, Iskele | Yan yana dizilen çit, duvar, rıhtım, köprü, iskele | Çitin arası kapalı; kenarlar komşu parçayla hizalı; sazlar ve halat katı değil | Üst yüzey en çok 20 cm sapar |
+| Agac | Ağaç | Yalnızca gövde; taç hızı yarıya indiren tetik alanı | |
+| Arazi | Arazi | Kendi mesh'i veya sadeleştirilmiş hâli | |
 
-- Önce en basit biçim denenir: kutu, küre, kapsül; yetmezse dışbükey kabuk. İçbükey (non-convex) mesh collider yalnızca arazi ve dışbükey parçalarla kurulamayan çatı veya kaya içindir.
-- Karar üçgen sayısına göre değil, boyuta ve oyuncunun konup çarpabilmesine göre verilir.
-- Leyleğin sığmayacağı dar aralık bırakılmaz: aralık ya çarpışmada kapatılır ya da en az 1 m olur.
-- Şekil iki yoldan biriyle kurulur: prefab üzerinde Unity'de, ya da Blender'dan ayrı, sade bir `_Carpisma` mesh'iyle (içe aktarma betiği bu mesh'i otomatik olarak collider yapar ve görüntüsünü kapatır).
+- 70 cm kuralının istisnaları: koli katıdır (palet üstünde yığılı durur, üstüne konulur). Sulama kabı ve alçak ekmek sepeti 70 cm'yi biraz geçse de katı değildir. Çiçek kasasının kutusu katı, çiçeği değildir. Taş öbeğinde 70 cm'den küçük çakıl katı değildir.
+- Leyleğin sığmayacağı dar aralık bırakılmaz: aralık ya çarpışmada kapatılır ya da en az 1 m olur. 1,2 m'den dar eşyanın ayak araları bu yüzden kapalıdır.
 - Arazi parçalarında ve modüler kitte çarpışma kenarları da birebir hizalıdır; leyleğin takılacağı basamak veya aralık kalmaz.
-- **Uygulama (Oturum 36):** Unity'de şekli prefab kurucu `CarpismaUretici.cs` tarifleriyle üretir; prefab'a elle collider eklenmez (sonraki kurulumda silinir). Binalarda ve dışbükey parçalarla kurulamayan açık yapılarda (pergola, tezgâh, tekne) süsleri atılmış içbükey mesh kullanılır. Kontrol: `Storky/Dunya/Carpisma vitrini`.
+- **Uygulama:** Şekli Unity'de prefab kurucu üretir (`CarpismaUretici.cs`): en sade şekli dener, görünüşle ölçer, sınırı geçene kadar parça ekler. Yeni model sınıfını boyutundan ve plandaki türünden kendisi alır; uymuyorsa `ozel` listesine yazılır. Prefab'a elle collider eklenmez (sonraki kurulumda silinir). FBX'teki `_Carpisma` mesh'i yalnızca kit, iskele, çalı ve gövdesi ayrılmayan ağaçta kullanılır.
+- **Kontrol:** Her kurulum sonucu `Others/Storky-Others/Carpisma/Siniflar.csv` dosyasına yazar. `Storky/Dunya/Carpisma vitrini` yalnızca sınırı geçemeyenleri ve her sınıftan birkaç örneği gösterir.
 
 ## 11. Dosyalar, isimler ve dışa aktarma
 

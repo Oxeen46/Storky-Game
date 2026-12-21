@@ -1,59 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &7486596169399771310
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2857728832145516336}
-  - component: {fileID: 3035155025595532887}
-  m_Layer: 0
-  m_Name: Carpisma
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2857728832145516336
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7486596169399771310}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8899612895226984391}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &3035155025595532887
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7486596169399771310}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 7f65a0d7eab84894cb138e3562a98d51, type: 2}
 --- !u!1001 &8938378330151850028
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -117,10 +63,7 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: -9064034886890963295, guid: 4c9ccc8202ca5914d87bfc22e82e582c, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4c9ccc8202ca5914d87bfc22e82e582c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2857728832145516336}
+    m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4c9ccc8202ca5914d87bfc22e82e582c, type: 3}
       insertIndex: -1
@@ -155,8 +98,3 @@ LODGroup:
     renderers:
     - renderer: {fileID: 7381845393174276813}
   m_Enabled: 1
---- !u!4 &8899612895226984391 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4c9ccc8202ca5914d87bfc22e82e582c, type: 3}
-  m_PrefabInstance: {fileID: 8938378330151850028}
-  m_PrefabAsset: {fileID: 0}

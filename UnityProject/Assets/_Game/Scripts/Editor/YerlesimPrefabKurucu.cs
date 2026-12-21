@@ -73,6 +73,7 @@ namespace Storky.Editor
             int uretilen = 0, kucuk = 0, tamamlanan = 0;
             var eksik = new List<string>();
             var hatalar = new List<string>();
+            var kayitlar = new List<CarpismaUretici.Kayit>();
             Scene onizleme = default;
             bool onizlemeAcik = false;
             var sure = System.Diagnostics.Stopwatch.StartNew();
@@ -117,7 +118,8 @@ namespace Storky.Editor
                         }
 
                         // Carpisma (Oturum 36): sekli CarpismaUretici tarifiyle gorunusten hesaplanir
-                        if (CarpismaUretici.Uygula(ornek, ad, Turler(ad)) != CarpismaUretici.Tarif.Mevcut) tamamlanan++;
+                        CarpismaUretici.Kayit carpisma = CarpismaUretici.Uygula(ornek, ad, Turler(ad));
+                        kayitlar.Add(carpisma); if (carpisma.parca > 0) tamamlanan++;
 
                         PrefabUtility.SaveAsPrefabAsset(ornek, prefabKlasoru + "/" + ad + ".prefab");
                         uretilen++;
@@ -141,10 +143,11 @@ namespace Storky.Editor
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
+            CarpismaOlcum.SinifYaz(kayitlar);
 
             var ozet = new StringBuilder();
             ozet.Append("Prefab: ").Append(uretilen).Append(" uretildi (").Append(kucuk).Append(" kucuk dekor), ");
-            ozet.Append(tamamlanan).Append(" modelde carpisma uretildi, ");
+            ozet.Append(tamamlanan).Append(" modelde carpisma var, ").Append(kayitlar.FindAll(k => !k.gecti).Count).Append(" sinirda kaldi, ");
             ozet.Append(eksik.Count).Append(" FBX bulunamadi, ").Append(hatalar.Count).Append(" hata, ");
             ozet.Append(sure.Elapsed.TotalSeconds.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append(" sn.");
             if (eksik.Count > 0) ozet.Append("\nFBX yok: ").Append(string.Join(", ", eksik));

@@ -30,14 +30,15 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 ### Oturum 36 · yapılanlar ve plan revizyonu (oturum kapatılmadı)
 
 - **P · prop ayıklama bitti** (commit b5778f0): parça 45.527 → 31.092, üçgen 47,8 M → 33,1 M. Zincirin son adımı `Kaynak/Dunya/PropAyikla.mjs` (kurallar ve gerekçeleri dosyanın başında); katalogda `kullanilmaz` işareti. Featherby'de kuş çiti yerine ahşap çit (0,63), bahçe kapısı yok (açıklık kalır), park çiti yok (demir çit M'de), tarlalar ahşap çitle çevrili (yol ve tarla yolu geçişi açık). 38 bölge yeniden dizildi, çim engelleri yeniden hesaplandı. Rapor ve görüntüler `Others/Storky-Others/HataNotlari/PropAyiklama/`. T'ye kalan: meydanlara kırmızı posta kutusu, duvar çeşmesi ve çamaşır ipi (kaldırıldı). Derlemede FPS ölçülmedi.
-- **A · çarpışma ve ağaçtan geçiş yapıldı; Safa'nın vitrin incelemesi bekleniyor:**
-  - **Çarpışma üretici** (`CarpismaUretici.cs`): prefab kurucu her modele tarifle çarpışma verir (bina ve çatı: süssüz mesh; masa, direk, heykel, çeşme: dışbükey dilimler; kasa, balya, kaya: tek kabuk; ağaç: gövde ve taç tetiği; iskele: yüzey ve direk). Şekiller `Models/Carpisma/`. Binada pencere, panjur, denizlik gibi küçük çıkıntı katı değildir. Yeni model tarife eklenmezse türüne göre alır.
-  - **Ölçüm** (`CarpismaOlcum.cs`): 231 çarpışmalı model ailesi üstten ve dört yandan ışınla karşılaştırıldı (`Others/Storky-Others/Carpisma/Olcum_Once.csv`, `Olcum_Sonra.csv`). Fabrika çatısı farkı ~4 m → 0. İki adada dışbükey olmayan çarpışma 15.416 → 1.512.
-  - **Çarpışma vitrini:** menü `Storky/Dunya/Carpisma vitrini`, sahne `CarpismaVitrini.unity` (derlemeye girmez). Her aileden bir model, çarpışması üstünde ve yanında. Safa'nın işaretleri `Others/Storky-Others/Carpisma/Isaretler.json`; "Tamam" olmayanlar sonraki oturumda düzeltilir. Tarif değişince "Prefablari kur" ve "Carpisma vitrinini yeniden kur".
+- **A · çarpışma ve ağaçtan geçiş yapıldı. Bütün çarpışmalar yeni standartla baştan üretildi (Safa onayladı):**
+  - **Standart:** MODEL_STANDARDI bölüm 10. Önce boyut, sonra kullanım sınıfı belirler; en uzun kenarı 70 cm ve altı eşya çarpışmasızdır (istisna: koli katı; sulama kabı ve ekmek sepeti katı değil). `CarpismaUretici.cs` en sade şekli dener, ölçer, sınırı geçene kadar parça ekler. Sonuç listesi `Others/Storky-Others/Carpisma/Siniflar.csv`.
+  - **Vitrin:** Safa bütün modellere bakmayacak. `Storky/Dunya/Carpisma vitrini` yalnızca sınırı geçemeyenleri ve her sınıftan örnekleri gösterir (~20 model).
+  - **Leylekle deneme:** 190 model ailesine kondurma (`KonmaDenemesi.txt`) ve 17 bin noktada sıkışma denemesi. Kalanlar: BalikciTeknesi02 ve BuharMotoru01'de birer dar nokta (zıplayarak çıkılır), YonDirek01'in ince tabelasına konulmuyor.
+  - **Tekne:** Tabanı deniz seviyesinin altında kalan teknelere su çizgisinin üstünde taban eklendi; `LeylekHareket` tekne içine konmayı suya düşme saymıyor.
   - **Ağaç tacı** (`AgacTaci.cs`, `LeylekHareket.TacYavaslat`): girişte hız 0,3 sn'de yarıya iner (en az 6 m/s), leylek kısaca sendeler. Yaprak sesi ses altyapısıyla gelecek.
   - **Yaslama** (`DunyaYaslama.cs`, dizimin son adımı): duvar feneri çıplak duvara oturur, merdiven eğik yaslanır, varil, küp, balya ve çuval grupları bitişir. Duvarı olmayan 20 fener kalktı (239 → 219).
-  - **Denetim** ayarlandı: 2.729 → 985 madde. Kalan: sıkışma 878 (çoğu çit–ev, çalı–posta kutusu, kulübe–çit), yolda eşya 55, iç içe 28 (sık ağaç, istinat duvarı), havada eşya 18 (Villamar kıyı taşları, koliler), bina köşesi 3 (VillaEv11, VillaEv08, Basamak01), duvardan uzak çeşme 1 (Old Town). Bunlar yerleşim işi: Y ve K.
-  - Play'de denendi: 21 modele konma, fabrika çatısı, taçtan uçuş, 15 varil/küp/balya grubunun ortası (sıkışma yok). His ayarını Safa dener.
+  - **Denetim** ayarlandı: 2.729 → 976 madde. Kalan: sıkışma 885 (çoğu çit–ev, çalı–posta kutusu, kulübe–çit), yolda eşya 42, iç içe 25 (sık ağaç, istinat duvarı), havada eşya 18 (Villamar kıyı taşları, koliler), bina köşesi 3 (VillaEv11, VillaEv08, Basamak01), duvardan uzak çeşme 1 (Old Town). Bunlar yerleşim işi: Y ve K.
+  - Ağaç tacından geçiş hissini Safa dener.
 - Push edilmemiş commit'ler var. Oturum notu ve KARARLAR (vitrin kararı) `oturum-kapat` ile yazılacak.
 
 ### Oturum 35'ten kalan yapılacaklar

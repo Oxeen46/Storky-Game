@@ -11,14 +11,14 @@ Mesh:
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
-    indexCount: 36
+    indexCount: 60
     topology: 0
     baseVertex: 0
     firstVertex: 0
-    vertexCount: 8
+    vertexCount: 16
     localAABB:
-      m_Center: {x: 0, y: 0.55, z: 0}
-      m_Extent: {x: 2, y: 0.55, z: 0.3}
+      m_Center: {x: 0, y: 0.60999995, z: 0}
+      m_Extent: {x: 2.05, y: 0.60999995, z: 0.35}
   m_Shapes:
     vertices: []
     shapes: []
@@ -35,10 +35,10 @@ Mesh:
   m_KeepVertices: 1
   m_KeepIndices: 1
   m_IndexFormat: 0
-  m_IndexBuffer: 020000000100020001000300010000000400010004000500040000000200040002000600070003000100070001000500070006000200070002000300070005000400070004000600
+  m_IndexBuffer: 000001000200000002000300030002000400030004000500050004000600050006000700070006000100070001000000030005000700030007000000080009000a0008000a000b000b000a000c000b000c000d000d000c000e000d000e000f000f000e0009000f00090008000b000d000f000b000f000800
   m_VertexData:
     serializedVersion: 3
-    m_VertexCount: 8
+    m_VertexCount: 16
     m_Channels:
     - stream: 0
       offset: 0
@@ -96,8 +96,8 @@ Mesh:
       offset: 0
       format: 0
       dimension: 0
-    m_DataSize: 96
-    _typelessdata: 000000c0000000009a9999be000000c0000000009a99993e000000c0cdcc8c3f9a9999be000000c0cdcc8c3f9a99993e00000040000000009a9999be00000040000000009a99993e00000040cdcc8c3f9a9999be00000040cdcc8c3f9a99993e
+    m_DataSize: 192
+    _typelessdata: 000000c0cdcc8c3f9a9999be000000c0000000009a9999be000000c0000000009a99993e000000c0cdcc8c3f9a99993e00000040000000009a99993e00000040cdcc8c3f9a99993e00000040000000009a9999be00000040cdcc8c3f9a9999be333303c0f5289c3f3333b3be333303c0cdcc8c3f3333b3be333303c0cdcc8c3f3333b33e333303c0f5289c3f3333b33e33330340cdcc8c3f3333b33e33330340f5289c3f3333b33e33330340cdcc8c3f3333b3be33330340f5289c3f3333b3be
   m_CompressedMesh:
     m_Vertices:
       m_NumItems: 0
@@ -151,8 +151,8 @@ Mesh:
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
-    m_Center: {x: 0, y: 0.55, z: 0}
-    m_Extent: {x: 2, y: 0.55, z: 0.3}
+    m_Center: {x: 0, y: 0.60999995, z: 0}
+    m_Extent: {x: 2.05, y: 0.60999995, z: 0.35}
   m_MeshUsageFlags: 0
   m_CookingOptions: 30
   m_BakedConvexCollisionMesh: 

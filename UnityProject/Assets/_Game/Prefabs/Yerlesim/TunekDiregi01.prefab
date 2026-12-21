@@ -16,6 +16,9 @@ GameObject:
   - component: {fileID: 6261224839371350186}
   - component: {fileID: 8728909123439729055}
   - component: {fileID: 8028799902768380430}
+  - component: {fileID: 7288145878688773320}
+  - component: {fileID: 8953120126986912339}
+  - component: {fileID: 2306089953188236964}
   m_Layer: 0
   m_Name: Carpisma
   m_TagString: Untagged
@@ -192,6 +195,72 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7343861716577388767, guid: 9d83f2df99f535c4eadfc4183ab21cf9, type: 2}
+--- !u!64 &7288145878688773320
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771457905875108142}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7064591655983199918, guid: 9d83f2df99f535c4eadfc4183ab21cf9, type: 2}
+--- !u!64 &8953120126986912339
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771457905875108142}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 9067970292699357896, guid: 9d83f2df99f535c4eadfc4183ab21cf9, type: 2}
+--- !u!64 &2306089953188236964
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771457905875108142}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6253766667738414740, guid: 9d83f2df99f535c4eadfc4183ab21cf9, type: 2}
 --- !u!1001 &2656863016542873556
 PrefabInstance:
   m_ObjectHideFlags: 0

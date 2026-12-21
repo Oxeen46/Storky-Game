@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2697415892183937366}
   - component: {fileID: 147367655771897380}
+  - component: {fileID: 5406962524806697814}
   m_Layer: 0
   m_Name: Carpisma
   m_TagString: Untagged
@@ -54,6 +55,28 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: badc68664d54f604da92effc2e4204b2, type: 2}
+--- !u!64 &5406962524806697814
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8467557750446108313}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5251521118981849962, guid: badc68664d54f604da92effc2e4204b2, type: 2}
 --- !u!1001 &159717454647360652
 PrefabInstance:
   m_ObjectHideFlags: 0
