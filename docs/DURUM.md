@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 33](oturumlar/Oturum-31-35/Oturum-33.md) · Optimizasyon ilk adımlar, ölçüm, uzak ada vekilleri, model standardı
+**Son oturum:** [Oturum 34](oturumlar/Oturum-31-35/Oturum-34.md) · Ses listesi, duvarda kayma, kısa zıplama, iç mekân camları
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 27 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; Storky'nin evine ve fabrikaya kapıdan girilip çıkılır (Oturum 32); havada serbest kamera. Featherby ve Villamar 800 m'den uzakta sade vekile geçer (Oturum 33). Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -8,12 +8,12 @@
 
 ## Sıradaki
 
-### Oturum 34 · başta yapılacaklar, sorulacaklar, konuşulacaklar
+### Oturum 35 · başta yapılacaklar, sorulacaklar, konuşulacaklar
 
 **Yapılacaklar (Safa'nın sırası)**
 1. **Ses (Oturum 34'te liste hazırlandı; üretim sonraya, Safa):** 277 ses: 260 ses efekti, ortam, arayüz, karakter konuşması (gibberish) ve kısa müzik parçası fal ile (temkinli tahmin ~6,3 $, 10 $ kredi yüklenecek, ~2 $ ileride eklenecek seslere kalır); 17 müzik parçasını Safa Gemini uygulamasıyla (Lyria 3 Pro) üretecek. Liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/` (`FalEfekt/`, `GeminiMuzik/`). Sesler gelince: Unity'de ses altyapısı (AudioMixer, ses yöneticisi, adım ve animasyon olayları) kurulur; projede şu an hiç ses yok.
 2. **Hata raporları:** Test edenlerin geri bildirimi ve `HataNotlari` klasörleri Safa'dan alınır (Unity'de `Storky/Dunya/Hata notlari`); maddeler hâlinde yazılır, önceliklendirilir. Onlarla birlikte: çarpışma şekilleri, yerleşimdeki çift nesne, yakın nesneler arasında sıkışma ve "git gel".
-3. **Oturum 34 değişikliklerini Safa dener:** (a) Yerde duvara değince: duvara 25°'den dik basınca leylek durur, daha eğik basınca açıyla orantılı yavaş kayar (`LeylekHareket.duvardaDurmaAcisi`; düz duvarda ölçüldü: 30° → 1,7, 45° → 2,5, 80° → 3,4 m/s). (b) Kısa zıplama ~0,3 m (`ziplamaKesmeHizi` 3,5; önce 0,6 m). (c) Fabrika ofis camı saydam (`Storky/Cam`, `OfisCami.mat`) ve çerçeveye 2 cm gömülü; lento altı kapatıldı (aradan salon görünüyordu). (d) Pencere arkası 360° görüntü: ev ve fabrika pencereleri ile fabrika çatı camı binanın oyundaki yerinden çekilmiş kup haritayı gösterir (`Storky/PencereKupHarita`, `Pencere_<Sahne>.mat`, `Textures/Pencere/`). Görüntüler geçici: yerleşim düzeltmeleri bitince Play'de menü "Storky/Ic mekan/Pencere goruntulerini cek" ile yeniden çekilir. Çocuk odası penceresi çekilmedi (Villamar'da yeri yok).
+3. **Pencere görüntüleri (Oturum 34):** Yerleşim düzeltmeleri bitince Play'de "Storky/Ic mekan/Pencere goruntulerini cek" ile yeniden çekilir. Çocuk odası penceresinin görüntüsü yok (Villamar'da binası yok).
    - **Yan bulgu (hata raporlarında bakılacak):** KusEvi04_Nane'nin arkasında arazi saçak hizasına kadar çıkıyor; leylek yürüyerek çatıya çıkabiliyor. Başka evlerde de olabilir (ev altları düzlenmedi).
 4. Sonra: ölçüm derlemesi (Safa derler, aynı yoldan uçar; dosyalar `Others/Storky-Others/Olcumler/`), ardından ağır modellerin sadeleşmesi, en son grafik kademeleri.
 5. Safa build alırsa değişen ayar dosyalarını (`URP_*`, `URP_GenelAyarlar`, `VarsayilanVolume`, `ProjectSettings`, `UnityConnectSettings`) geri al: `git restore`; Unity açıksa ForceUpdate yeniden içe aktarma + SaveAssets. `git status` temiz olmalı.
@@ -30,7 +30,7 @@
 
 **Safa'ya sorulacaklar**
 - Oturum 32'nin işlerine (kapı geçişi, simge, iç mekân kamerası, kadro) revizyonların neler? Safa hepsini kontrol edip söyleyecek (aşağıda "Bekleyen testler").
-- Yeni stamina göstergesi, zıplama, koşma 10 m/s ve konma sınırı 16 elde nasıl hissettirdi?
+- Yeni stamina göstergesi, koşma 10 m/s ve konma sınırı 16 elde nasıl hissettirdi?
 - Açılış ekranı 10 sn ve How to Play metni yeterli mi; eklenecek/çıkacak bir şey var mı?
 - Sıra: yerleşim düzeltmeleri mi, model oturumu mu, su derinliği mi, karakterlerin dizimi mi?
 
