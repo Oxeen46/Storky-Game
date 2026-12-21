@@ -1,5 +1,82 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &333847584155467979
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 11901553796036076}
+  - component: {fileID: 8861771759540642362}
+  - component: {fileID: 7113757924056111690}
+  m_Layer: 0
+  m_Name: Carpisma
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &11901553796036076
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333847584155467979}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4653800203512184187}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &8861771759540642362
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333847584155467979}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: b0042062c51edbe4ca692b0e7b15d073, type: 2}
+--- !u!64 &7113757924056111690
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333847584155467979}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3748671844280585176, guid: b0042062c51edbe4ca692b0e7b15d073, type: 2}
 --- !u!1001 &5124858734052809360
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60,9 +137,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: KanyonKayasi01
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -3369787478244487586, guid: 91ce09eda0ee4634eba3cfcea2b31292, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 91ce09eda0ee4634eba3cfcea2b31292, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 11901553796036076}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 91ce09eda0ee4634eba3cfcea2b31292, type: 3}
       insertIndex: -1
@@ -71,6 +152,11 @@ PrefabInstance:
 --- !u!23 &3437922010236179318 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -1681298380735034906, guid: 91ce09eda0ee4634eba3cfcea2b31292, type: 3}
+  m_PrefabInstance: {fileID: 5124858734052809360}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4653800203512184187 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 91ce09eda0ee4634eba3cfcea2b31292, type: 3}
   m_PrefabInstance: {fileID: 5124858734052809360}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &5466892812384184257 stripped

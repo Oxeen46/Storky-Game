@@ -196,6 +196,9 @@ namespace Storky.Editor
                     }
                 }
 
+                // duvar esyasi duvara, gruplu esya birbirine yaslanir (gercek carpismayla)
+                DunyaYaslama.Uygula(sahne);
+
                 EditorSceneManager.SaveScene(sahne, yol);
                 BuildListesiniGuncelle(yol, null);
                 BolgeHiyerarsi.Kur();

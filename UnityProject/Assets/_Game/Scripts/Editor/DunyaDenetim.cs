@@ -27,7 +27,7 @@ namespace Storky.Editor
         const float yolPayi = 0.2f;            // yol kenarından içeri bu kadar girerse "yolda"
         const float yolUcuBos = 15f;           // yol ucunun yakınında bina yoksa
 
-        static readonly string[] carpismasizKalir = { "CicekObek", "Kamis", "Bugday", "Aycicegi", "Nilufer", "Lavanta", "BahceCali", "Cali0", "KuruCali", "Agav", "DenizKabugu", "Cim" };
+        static readonly string[] carpismasizKalir = { "CicekObek", "Kamis", "Bugday", "Aycicegi", "Nilufer", "Lavanta", "BahceCali", "Cali0", "KuruCali", "Agav", "DenizKabugu", "Cim", "LahanaSirasi", "KabakSirasi", "DuvarFeneri" };
         static readonly string[] yoldaSerbest = { "Kopru", "Basamak", "Kaldirim", "Rihtim", "Iskele", "YuruyusYolu", "Pergola", "Kemer" };
         static readonly string[] duvarEsyasi = { "DuvarFeneri", "DuvarCesmesi" };
 
@@ -134,7 +134,7 @@ namespace Storky.Editor
 
         static Esya EsyaKur(string bolge, string tur, Transform ust)
         {
-            var e = new Esya { bolge = bolge, tur = tur, t = ust, model = ModelAdi(ust.name) };
+            var e = new Esya { bolge = bolge, tur = tur, t = ust, model = ModelAdi(ust.name.StartsWith("Egim") && ust.childCount > 0 ? ust.GetChild(0).name : ust.name) };
             foreach (var r in ust.GetComponentsInChildren<Renderer>())
             {
                 if (r is ParticleSystemRenderer) continue;
@@ -147,6 +147,9 @@ namespace Storky.Editor
 
         static string ModelAdi(string ad) { int i = ad.IndexOfAny(new[] { ' ', '(' }); return i > 0 ? ad.Substring(0, i) : ad; }
         static bool Iceren(string model, string[] liste) { foreach (var l in liste) if (model.StartsWith(l) || model.Contains(l)) return true; return false; }
+        // ayak ya da kazık üstünde duran, köşesinin altı bilerek boş yapılar
+        static readonly string[] ayakliYapi = { "Boru", "Rihtim", "Iskele", "Kopru", "PipeBridge", "Conveyor", "YuruyusYolu", "Kazikli" };
+
         static bool Bina(Esya e) => e.tur == "Evler" || e.tur == "Yapilar";
 
         static void Ekle(string tur, Esya e, string not, Vector3? yer = null)
@@ -169,14 +172,14 @@ namespace Storky.Editor
 
         static void Havada(Esya e)
         {
-            if (Bina(e) || e.tur == "Tekneler" || e.tur == "Deniz" || e.model.StartsWith("Nilufer")) return;
+            if (Bina(e) || e.tur == "Tekneler" || e.tur == "Deniz" || e.model.StartsWith("Nilufer") || Iceren(e.model, duvarEsyasi)) return;
             var alt = new Vector3(e.kutu.center.x, e.kutu.min.y + 0.02f, e.kutu.center.z);
             if (ZemineUzaklik(alt, e, out float d) && d > havadaEsik) Ekle("Havada eşya", e, d.ToString("0.00") + " m");
         }
 
         static void BinaKosesi(Esya e)
         {
-            if (!Bina(e)) return;
+            if (!Bina(e) || Iceren(e.model, ayakliYapi)) return;
             var k = e.kutu; float enCok = 0f;
             foreach (var (x, z) in new[] { (k.min.x, k.min.z), (k.min.x, k.max.z), (k.max.x, k.min.z), (k.max.x, k.max.z) })
             {
@@ -198,7 +201,7 @@ namespace Storky.Editor
         {
             if (!Iceren(e.model, duvarEsyasi)) return;
             var o = e.kutu.center;
-            foreach (var yon in new[] { -e.t.forward, e.t.forward })
+            foreach (var yon in new[] { -e.t.forward, e.t.forward, e.t.right, -e.t.right })
                 foreach (var h in Physics.RaycastAll(o, yon, duvarArama + e.kutu.extents.z, ~0, QueryTriggerInteraction.Ignore))
                     if (!e.carpKume.Contains(h.collider)) return;
             Ekle("Duvara değmeyen", e, "");
@@ -226,11 +229,27 @@ namespace Storky.Editor
                         derin = Mathf.Max(derin, d);
                     else aralik = Mathf.Min(aralik, Aralik(a, b));
                 }
+                if (Bina(e) && Bina(o)) derin = Mathf.Max(derin, SutunOrtusme(e, o));
                 bool onemli = Bina(e) || Bina(o) || e.tur == "Agaclar" || o.tur == "Agaclar";
-                if (derin > icIceEsik && onemli) Ekle("İç içe", e, "+ " + o.model + " (" + o.bolge + ") " + derin.ToString("0.00") + " m");
+                bool ayakli = Iceren(e.model, ayakliYapi) || Iceren(o.model, ayakliYapi);   // rıhtım, iskele, boru parçaları bilerek birbirine girer
+                if (derin > icIceEsik && onemli && !ayakli) Ekle("İç içe", e, "+ " + o.model + " (" + o.bolge + ") " + derin.ToString("0.00") + " m");
                 else if (derin == 0f && aralik >= sikismaEn && aralik <= sikismaEnCok)
                     Ekle("Sıkışma aralığı", e, "+ " + o.model + " " + aralik.ToString("0.00") + " m");
             }
+        }
+
+        // iki bina: üstten ışınla ortak alan. Dışbükey olmayan iki mesh'i Unity ölçemez. Sonuç: ortak alanın kısa kenarı (m)
+        static float SutunOrtusme(Esya a, Esya b)
+        {
+            Vector3 alt = Vector3.Max(a.kutu.min, b.kutu.min), ust = Vector3.Min(a.kutu.max, b.kutu.max);
+            if (alt.x >= ust.x || alt.z >= ust.z || alt.y >= ust.y) return 0f;
+            const int n = 10; int ortak = 0; float tepe = Mathf.Max(a.kutu.max.y, b.kutu.max.y) + 1f;
+            for (int i = 0; i < n; i++) for (int j = 0; j < n; j++)
+            {
+                var r = new Ray(new Vector3(Mathf.Lerp(alt.x, ust.x, (i + 0.5f) / n), tepe, Mathf.Lerp(alt.z, ust.z, (j + 0.5f) / n)), Vector3.down);
+                if (a.carp.Any(c => c.Raycast(r, out _, 60f)) && b.carp.Any(c => c.Raycast(r, out _, 60f))) ortak++;
+            }
+            return ortak / (float)(n * n) * Mathf.Min(ust.x - alt.x, ust.z - alt.z);
         }
 
         // iki collider arası yatay boşluk (dışbükey olmayan mesh'te kutu yaklaşımı)

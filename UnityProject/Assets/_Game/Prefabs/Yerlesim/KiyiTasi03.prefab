@@ -1,5 +1,59 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1499614197088348463
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 809793883721856451}
+  - component: {fileID: 5024264125924179987}
+  m_Layer: 0
+  m_Name: Carpisma
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &809793883721856451
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499614197088348463}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5135267754761208708}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &5024264125924179987
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499614197088348463}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: ae2d2a4d56479eb48a5a5ed9762704ba, type: 2}
 --- !u!1001 &4669841034513097839
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60,9 +114,13 @@ PrefabInstance:
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5194743508971540072, guid: f867538611bc1e2478f0bd9ec92f88ee, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f867538611bc1e2478f0bd9ec92f88ee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 809793883721856451}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f867538611bc1e2478f0bd9ec92f88ee, type: 3}
       insertIndex: -1
@@ -71,6 +129,11 @@ PrefabInstance:
 --- !u!23 &166530219563107864 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4792175215392023159, guid: f867538611bc1e2478f0bd9ec92f88ee, type: 3}
+  m_PrefabInstance: {fileID: 4669841034513097839}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5135267754761208708 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f867538611bc1e2478f0bd9ec92f88ee, type: 3}
   m_PrefabInstance: {fileID: 4669841034513097839}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &5480865886858320190 stripped

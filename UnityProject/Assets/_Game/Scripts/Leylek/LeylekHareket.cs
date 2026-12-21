@@ -190,6 +190,16 @@ public class LeylekHareket : MonoBehaviour
     public float yerEtkisiDolumCarpani = 3f;
     public bool YerEtkisinde { get; private set; }
 
+    // Ağaç tacı (Safa, Oturum 35): taca konulmaz; içinden geçerken hız yarıya düşer, leylek kısaca sendeler
+    [Header("Ağaç tacı")]
+    [Tooltip("Taca girince hızın kalan oranı ve bu hıza inme süresi (sn).")]
+    [Range(0f, 1f)] public float tacHizOrani = 0.5f;
+    public float tacYavaslamaSuresi = 0.3f;
+    [Tooltip("Taç hızı bunun altına indirmez (m/s); leylek ağacın içinde stall olmasın.")]
+    public float tacEnDusukHiz = 6f;
+    [Tooltip("Taçtan çıkınca bu süre içinde girilen taç aynı ağaç sayılır, yeniden yavaşlatmaz (sn).")]
+    public float tacAraligi = 0.5f;
+
     // Çarpma
     [Header("Çarpma")]
     [Tooltip("Konma ve yanma sınırı (m/s): bu hız ve altında konulur, üstünde yere değmek ve duvara dik çarpmak yanmadır.")]
@@ -234,6 +244,7 @@ public class LeylekHareket : MonoBehaviour
     public float TermikOrani { get; private set; }
     [Tooltip("Son su sıyırma temasının zamanı (Time.time); damlacık ve titreşim okur.")]
     public float SonSuTemasi { get; private set; } = -10f;
+    public float SonTacGirisi { get; private set; } = -10f;
     public bool SudaBatiyor { get; private set; }
     public float KanatVurusIlerleme => kanatT >= 0f ? kanatT / kanatVurusSuresi : -1f;
     public float KalkisIlerleme => durum == Durum.Kalkis ? durumT / kalkisSuresi : -1f;
@@ -273,6 +284,8 @@ public class LeylekHareket : MonoBehaviour
     float kanatT = -1f;
     float kanatItki, kanatYukselis;   // vuruş itkisi ve ondan doğan yumuşak yükselme (iki aşamalı sönüm)
     float kanatBitisSuresi = 10f;     // son kanat vuruşu biteli geçen süre (alçalma muafiyeti için)
+
+    float tacHedefHiz = -1f, tacIvmesi, tacSonTemas = -10f;   // taçta inilecek hız (−1: yok)
 
     float durmaSayaci;
     float kalkisYukseklik, kalkisHedefHiz, kalkisBaslangicHiz;
@@ -357,6 +370,7 @@ public class LeylekHareket : MonoBehaviour
         durumT = 0f;
         keskinDonuyor = false;
         kameraYawHazir = false;
+        tacHedefHiz = -1f;
         if (yeni == Durum.Yerde) { kaymaHizi = Vector3.zero; zeminDik = false; }
         if (yeni != Durum.Ucus) { kanatT = -1f; kanatItki = kanatYukselis = 0f; kanatBitisSuresi = 10f; }
         // kalkışın bitişi bir kanat vuruşunun bitişi sayılır: hemen ardından alçalma yok (Oturum 16)
@@ -750,6 +764,7 @@ public class LeylekHareket : MonoBehaviour
             bool yalnizYavaslama = hiz * hedefHiz >= 0f && Mathf.Abs(hedefHiz) < Mathf.Abs(hiz);
             hiz = Mathf.MoveTowards(hiz, hedefHiz, (yalnizYavaslama ? frenIvmesi : frenSurusIvmesi) * dt);
         }
+        TacYavaslat(dt);
         hiz = Mathf.Clamp(hiz, fren ? -frenGeriHiz : 0f, hizTavani);
 
         // Alçalma
@@ -858,6 +873,24 @@ public class LeylekHareket : MonoBehaviour
             if (hiz3.magnitude <= guvenliKonmaHizi) Kon();
             else Kapaklan(false);
         }
+    }
+
+    // Taca girişte bir kez: hız, giriş hızının tacHizOrani katına tacYavaslamaSuresi içinde iner
+    void TacYavaslat(float dt)
+    {
+        if (AgacTaci.Icinde(Merkez + Vector3.up * ucusMerkezEki, ucusYaricapi))
+        {
+            if (Time.time - tacSonTemas > tacAraligi && hiz > tacEnDusukHiz)
+            {
+                tacHedefHiz = Mathf.Max(hiz * tacHizOrani, tacEnDusukHiz);
+                tacIvmesi = (hiz - tacHedefHiz) / Mathf.Max(0.01f, tacYavaslamaSuresi);
+                SonTacGirisi = Time.time;
+            }
+            tacSonTemas = Time.time;
+        }
+        if (tacHedefHiz < 0f) return;
+        hiz = Mathf.Max(tacHedefHiz, hiz - tacIvmesi * dt);
+        if (hiz <= tacHedefHiz || Time.time - SonTacGirisi > tacYavaslamaSuresi * 2f) tacHedefHiz = -1f;
     }
 
     // Su (Safa, Oturum 15): modelin o anki pozundaki dikey kaplaması ölçülür (kanatlar hariç; açıya göre değişir).

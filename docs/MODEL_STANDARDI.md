@@ -204,7 +204,7 @@ Karakter listesi, görünüş, klipler, sıra ve onay kapıları [KARAKTERLER](K
 - Leyleğin sığmayacağı dar aralık bırakılmaz: aralık ya çarpışmada kapatılır ya da en az 1 m olur.
 - Şekil iki yoldan biriyle kurulur: prefab üzerinde Unity'de, ya da Blender'dan ayrı, sade bir `_Carpisma` mesh'iyle (içe aktarma betiği bu mesh'i otomatik olarak collider yapar ve görüntüsünü kapatır).
 - Arazi parçalarında ve modüler kitte çarpışma kenarları da birebir hizalıdır; leyleğin takılacağı basamak veya aralık kalmaz.
-- **Bilinen sapmalar (Oturum 33):** dünyada 19.845 dışbükey olmayan MeshCollider var (ör. KusCit01_Carpisma × 4.900); baca, tekne ve kuş banyosunda görünüş mesh'i çarpışma olarak kullanılıyor (Oturum 29). Hata raporlarıyla birlikte bu bölümün kurallarına çekilecek.
+- **Uygulama (Oturum 36):** Unity'de şekli prefab kurucu `CarpismaUretici.cs` tarifleriyle üretir; prefab'a elle collider eklenmez (sonraki kurulumda silinir). Binalarda ve dışbükey parçalarla kurulamayan açık yapılarda (pergola, tezgâh, tekne) süsleri atılmış içbükey mesh kullanılır. Kontrol: `Storky/Dunya/Carpisma vitrini`.
 
 ## 11. Dosyalar, isimler ve dışa aktarma
 

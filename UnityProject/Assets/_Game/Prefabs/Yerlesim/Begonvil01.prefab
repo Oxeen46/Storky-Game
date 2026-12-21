@@ -1,5 +1,59 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4147236442946106146
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2282629177116617396}
+  - component: {fileID: 5849360872615555548}
+  m_Layer: 0
+  m_Name: Carpisma
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2282629177116617396
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4147236442946106146}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4698413579536621588}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &5849360872615555548
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4147236442946106146}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 204de5807fcc92141b6125e7a43f226b, type: 2}
 --- !u!1001 &5097695707030849535
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49,6 +103,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -876364553312528299, guid: 9c645931116b6ec4286dc08ef2459d84, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -876364553312528299, guid: 9c645931116b6ec4286dc08ef2459d84, type: 3}
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
@@ -56,8 +114,49 @@ PrefabInstance:
       propertyPath: m_Name
       value: Begonvil01
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 9053846239893650574, guid: 9c645931116b6ec4286dc08ef2459d84, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c645931116b6ec4286dc08ef2459d84, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2282629177116617396}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c645931116b6ec4286dc08ef2459d84, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 859690932105187796}
   m_SourcePrefab: {fileID: 100100000, guid: 9c645931116b6ec4286dc08ef2459d84, type: 3}
+--- !u!23 &3848361239445741482 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -876364553312528299, guid: 9c645931116b6ec4286dc08ef2459d84, type: 3}
+  m_PrefabInstance: {fileID: 5097695707030849535}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4698413579536621588 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9c645931116b6ec4286dc08ef2459d84, type: 3}
+  m_PrefabInstance: {fileID: 5097695707030849535}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5368236800208190126 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c645931116b6ec4286dc08ef2459d84, type: 3}
+  m_PrefabInstance: {fileID: 5097695707030849535}
+  m_PrefabAsset: {fileID: 0}
+--- !u!205 &859690932105187796
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5368236800208190126}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.06524992, y: 1.3881226, z: 0.03510809}
+  m_Size: 3.386125
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.009774901
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3848361239445741482}
+  m_Enabled: 1

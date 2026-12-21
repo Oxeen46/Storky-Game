@@ -29,6 +29,9 @@ public class LeylekModel : MonoBehaviour
     [Tooltip("Air Roll düze oturunca sallantının açısı (derece) ve süresi (sn).")]
     public float oturmaGenligi = 6f;
     public float oturmaSuresi = 0.35f;
+    [Tooltip("Ağaç tacına girince sendelemenin açısı (derece) ve süresi (sn).")]
+    public float sendelemeGenligi = 14f;
+    public float sendelemeSuresi = 0.6f;
     [Tooltip("Keskin dönüşte (koşarken ters yöne basınca) fren sırasında gövdenin geriye yaslanması (derece).")]
     public float keskinEgilme = 12f;
     [Tooltip("Suda batarken başın kalkması (derece).")]
@@ -194,7 +197,10 @@ public class LeylekModel : MonoBehaviour
 
         float oturmaT = Time.time - hareket.DuzeOturmaZamani;
         float oturma = oturmaT < oturmaSuresi ? oturmaGenligi * Mathf.Sin(oturmaT / oturmaSuresi * Mathf.PI * 3f) * (1f - oturmaT / oturmaSuresi) : 0f;
-        pivot.localRotation = Quaternion.Euler(-gorselPitch + takla, 0f, -gorselRoll + oturma);
+        // ağaç tacına çarpınca kısa sendeleme: yana ve öne sönen sallantı
+        float tacT = (Time.time - hareket.SonTacGirisi) / sendelemeSuresi;
+        float sendeleme = ucuyor && tacT < 1f ? sendelemeGenligi * Mathf.Sin(tacT * Mathf.PI * 4f) * (1f - tacT) : 0f;
+        pivot.localRotation = Quaternion.Euler(-gorselPitch + takla + sendeleme * 0.5f, 0f, -gorselRoll + oturma + sendeleme);
 
         bool izAcik = ucuyor && hareket.Hiz > izHizi;
         if (izSag) izSag.emitting = izAcik;
