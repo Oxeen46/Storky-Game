@@ -13,7 +13,8 @@
 **Yapılacaklar (Safa'nın sırası)**
 1. **Ses (Oturum 34'te liste hazırlandı; üretim sonraya, Safa):** 277 ses: 260 ses efekti, ortam, arayüz, karakter konuşması (gibberish) ve kısa müzik parçası fal ile (temkinli tahmin ~6,3 $, 10 $ kredi yüklenecek, ~2 $ ileride eklenecek seslere kalır); 17 müzik parçasını Safa Gemini uygulamasıyla (Lyria 3 Pro) üretecek. Liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/` (`FalEfekt/`, `GeminiMuzik/`). Sesler gelince: Unity'de ses altyapısı (AudioMixer, ses yöneticisi, adım ve animasyon olayları) kurulur; projede şu an hiç ses yok.
 2. **Hata raporları:** Test edenlerin geri bildirimi ve `HataNotlari` klasörleri Safa'dan alınır (Unity'de `Storky/Dunya/Hata notlari`); maddeler hâlinde yazılır, önceliklendirilir. Onlarla birlikte: çarpışma şekilleri, yerleşimdeki çift nesne, yakın nesneler arasında sıkışma ve "git gel".
-3. **Nesneye temaslı yürürken kayma (Safa, Oturum 33):** Bir eve ya da başka bir nesneye doğru dümdüz yürürken, nesneye değince oyun leyleği yana kaydırıyor; bazen gidilmek istenen yönden başka bir yöne itiyor. Hata raporlarıyla birlikte bakılır (büyük olasılıkla `LeylekHareket.YerdeIlerle` içindeki duvar boyunca kaydırma ve dışbükey olmayan çarpışma şekilleri).
+3. **Duvara değince yana kayma (Oturum 34'te incelendi, düzeltme Safa'nın kararını bekliyor):** Sebep bulundu: `LeylekHareket.YerdeIlerle` duvara değince hızın duvara dönük kısmını siliyor, yan kısmı bırakıyor; sonraki karelerde hızlanma yan kısmı büyütüyor. 3° sapmada bile leylek 1 sn'de ~1,9 m yana akıyor (tam 90°'de kayma yok). Kuş evlerinin çarpışması 10 köşeli olduğu için orada daha sık. Önerilen: dik basınca durma, eğik basınca açıyla orantılı yavaş kayma.
+   - **Yan bulgu (hata raporlarında bakılacak):** KusEvi04_Nane'nin arkasında arazi saçak hizasına kadar çıkıyor; leylek yürüyerek çatıya çıkabiliyor. Başka evlerde de olabilir (ev altları düzlenmedi).
 4. Sonra: ölçüm derlemesi (Safa derler, aynı yoldan uçar; dosyalar `Others/Storky-Others/Olcumler/`), ardından ağır modellerin sadeleşmesi, en son grafik kademeleri.
 5. Safa build alırsa değişen ayar dosyalarını (`URP_*`, `URP_GenelAyarlar`, `VarsayilanVolume`, `ProjectSettings`, `UnityConnectSettings`) geri al: `git restore`; Unity açıksa ForceUpdate yeniden içe aktarma + SaveAssets. `git status` temiz olmalı.
 6. Push edilmemiş commit'leri hatırlat.
@@ -34,8 +35,8 @@
 - Sıra: yerleşim düzeltmeleri mi, model oturumu mu, su derinliği mi, karakterlerin dizimi mi?
 
 **Konuşulacaklar**
-- **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar").** HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
-- Model oturumu: yeni ağaçlar ve ek modellerin listesi (hangi bölge neye ihtiyaç duyuyor), yapım yolu ve harcama.
+- **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar"; Safa, Oturum 34: model yok, ek iş yok).** HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
+- Model oturumu: yeni ağaçlar ve ek modellerin listesi (hangi bölge neye ihtiyaç duyuyor), yapım yolu ve harcama; FıstıkÇamı gövdesi; **bayraklar yeniden yapılacak (Safa, Oturum 34):** BayrakDirek01 kumaşı dalgalanmaya yetecek kadar bölünecek, insan adalarında insan, kuş adalarında kuş simgesi (dünyada 17 direk).
 - Su derinliği nasıl yapılacak (shader, derinlik dokusu, kıyı geçişi) ve performansa etkisi.
 - Test sonuçlarından çıkan oyun hissi değişiklikleri.
 - "Alınacak kararlar"daki eski açık konular: eski evler, ev numarasının yeri, tabelalar, dolaşan canlılar.
