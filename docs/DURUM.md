@@ -27,6 +27,18 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 | T · Elle tasarlanan yerler | Unity | `HataNotlari/Tasarimlar.html` temel alınır. |
 | S · Son kontrol ve ölçüm | Unity; Safa build alır | Ölçüm derlemesi. |
 
+### Oturum 36 · yapılanlar ve plan revizyonu (oturum kapatılmadı, limit doldu)
+
+- **P · prop ayıklama bitti** (commit b5778f0): parça 45.527 → 31.092, üçgen 47,8 M → 33,1 M. Zincirin son adımı `Kaynak/Dunya/PropAyikla.mjs` (kurallar ve gerekçeleri dosyanın başında); katalogda `kullanilmaz` işareti. Featherby'de kuş çiti yerine ahşap çit (0,63), bahçe kapısı yok (açıklık kalır), park çiti yok (demir çit M'de), tarlalar ahşap çitle çevrili (yol ve tarla yolu geçişi açık). 38 bölge yeniden dizildi, çim engelleri yeniden hesaplandı. Rapor ve görüntüler `Others/Storky-Others/HataNotlari/PropAyiklama/`. T'ye kalan: meydanlara kırmızı posta kutusu, duvar çeşmesi ve çamaşır ipi (kaldırıldı). Derlemede FPS ölçülmedi.
+- **A · denetim aracı yapıldı** (commit 8abfe70): menü `Storky/Dunya/Denetim` (havada eşya, havada bina köşesi, iç içe, yolda eşya, 0,2–1 m sıkışma, çarpışmasız büyük eşya, duvara değmeyen, ucu boş yol); CSV `Others/Storky-Others/Denetim/`. Safa taradı, çok madde çıktı; eşikler henüz sonuca göre ayarlanmadı.
+- **Plan revizyonu (Safa onayladı, Oturum 36):** Denetim çarpışma şeklinin modele uygunluğunu görmüyor (modelden büyük/küçük çarpışma, fabrikanın üçgen çatısının düz çarpışması, çarpışmasız olması gereken küçük çıkıntılar). A'ya, M'den önce **çarpışma vitrini** eklenir:
+  1. Unity'de ayrı vitrin sahnesi: iki ana adada kullanılan her model ailesinden bir tane (318 model, ~276 aile; renk sürümü ve tekrarlar yok), ızgarada; çarpışma renkli yarı saydam, üstünde ad. Yalnızca çarpışması olan ve olması gereken modeller (bitkiler yok).
+  2. Önce otomatik ölçüm: çarpışma/model boyut oranı, yukarıdan ışınla çatı–çarpışma yükseklik farkı; şüpheliler öne alınır.
+  3. Safa her modele işaret koyar: tamam, büyük, küçük, çatı yanlış, çıkıntı çarpışmasız olsun, not. Kayıt dosyaya.
+  4. Düzeltme: basitler prefab kurucuda, model işi gerekenler M1'de.
+  - Yeni A sırası: denetim aracı (yapıldı) → vitrin ve Safa incelemesi → çarpışma düzeltmeleri → ağaçtan geçiş → notlarla kontrol. A 2–3 oturum olur. `DuzeltmePlani.md/.html` henüz güncellenmedi; sonraki oturumda güncellenir.
+- Push edilmemiş commit'ler var. Oturum notu ve KARARLAR (vitrin kararı) `oturum-kapat` ile yazılacak.
+
 ### Oturum 35'ten kalan yapılacaklar
 
 **Yapılacaklar (Safa'nın sırası)**
