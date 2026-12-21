@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 34](oturumlar/Oturum-31-35/Oturum-34.md) · Ses listesi, duvarda kayma, kısa zıplama, iç mekân camları
+**Son oturum:** [Oturum 35](oturumlar/Oturum-31-35/Oturum-35.md) · Hata notları ve dünya düzeltme planı
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 27 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; Storky'nin evine ve fabrikaya kapıdan girilip çıkılır (Oturum 32); havada serbest kamera. Featherby ve Villamar 800 m'den uzakta sade vekile geçer (Oturum 33). Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar basit şekillerle kurulu. Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -8,16 +8,33 @@
 
 ## Sıradaki
 
-### Oturum 35 · başta yapılacaklar, sorulacaklar, konuşulacaklar
+### Oturum 36 · başlangıç (Safa'nın isteği, Oturum 35)
+
+Dünya düzeltme planı uygulanmaya başlıyor. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
+1. Planın sırası ve bugün hangi adımın yapılacağı (Oturum 36: **P · prop ayıklama**), o adımda neler yapılacağı (kısa maddeler).
+2. Bu adım için gereken araçlar ve açık olması gerekenler; Safa açar.
+3. Varsa adımın başında Safa'ya sorulacaklar (numaralı liste, önerili).
+
+Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
+
+| Adım | Açık olmalı | Not |
+| --- | --- | --- |
+| P · Prop ayıklama | Unity (Storky-Game projesi, `Dunya` sahnesi; "Storky/Dunya/Butun bolgeleri ac") | Blender gerekmez. Silmeler Unity içinden. |
+| A · Denetim, çarpışma, ağaçtan geçiş | Unity | Ağaçtan geçişi Safa gamepad ile dener. |
+| M · Model oturumu (M1, M2, M3) | Blender (eklentide Connect), Unity | Yeni modeller: demir çit, giriş kemeri, oturma duvarı, büyük saksı, şezlong, direkli posta kutusu, kapı saksısı. Ücretli üretim eşik üstüyse önce sorulur. |
+| Y · Yol ve arazi | Blender (Connect), Unity | Arazi yeniden üretilir. |
+| K · Eşya kuralları (K1 Featherby, K2 Villamar) | Unity | Her bölge önce kuş bakışı planla Safa'ya sunulur. |
+| T · Elle tasarlanan yerler | Unity | `HataNotlari/Tasarimlar.html` temel alınır. |
+| S · Son kontrol ve ölçüm | Unity; Safa build alır | Ölçüm derlemesi. |
+
+### Oturum 35'ten kalan yapılacaklar
 
 **Yapılacaklar (Safa'nın sırası)**
 1. **Ses (Oturum 34'te liste hazırlandı; üretim sonraya, Safa):** 277 ses: 260 ses efekti, ortam, arayüz, karakter konuşması (gibberish) ve kısa müzik parçası fal ile (temkinli tahmin ~6,3 $, 10 $ kredi yüklenecek, ~2 $ ileride eklenecek seslere kalır); 17 müzik parçasını Safa Gemini uygulamasıyla (Lyria 3 Pro) üretecek. Liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/` (`FalEfekt/`, `GeminiMuzik/`). Sesler gelince: Unity'de ses altyapısı (AudioMixer, ses yöneticisi, adım ve animasyon olayları) kurulur; projede şu an hiç ses yok.
-2. **Dünya düzeltme planı (Oturum 35):** Test eden arkadaşın 96 hata notu incelendi; her notun nedeni ve önerisi, prop ayıklama, meydan ve park ilkeleri, DURUM'daki dünya ve model işleri tek planda: `Others/Storky-Others/HataNotlari/DuzeltmePlani.html` (Safa), `DuzeltmePlani.md` (ajanlar; her oturumdan önce okunur), üretici `PlanKaynak/`. Sıra: **P** prop ayıklama → **A** denetim aracı, çarpışma, ağaçtan geçiş → **M** model oturumu (M1 onarım, M2 yeni, M3 ağır modeller; ayrı model oturumu bunun içinde) → **Y** yol ve arazi → **K** eşya kuralları (K1 Featherby, K2 Villamar) → **T** elle tasarlanan yerler → **S** son kontrol ve ölçüm. Tahmini 11–14 oturum, yalnızca iki ana ada. Prop listesi onaylandı. Kuş bakışı tasarım örnekleri `HataNotlari/Tasarimlar.html` (meydan, park, meyve bahçesi, zeytinlik). Safa'nın onayı bekleniyor: tasarım sayfası.
+2. **Dünya düzeltme planı (Oturum 35):** Test eden arkadaşın 96 hata notu incelendi; her notun nedeni ve önerisi, prop ayıklama, meydan ve park ilkeleri, DURUM'daki dünya ve model işleri tek planda: `Others/Storky-Others/HataNotlari/DuzeltmePlani.html` (Safa), `DuzeltmePlani.md` (ajanlar; her oturumdan önce okunur), üretici `PlanKaynak/`. Sıra: **P** prop ayıklama → **A** denetim aracı, çarpışma, ağaçtan geçiş → **M** model oturumu (M1 onarım, M2 yeni, M3 ağır modeller; ayrı model oturumu bunun içinde) → **Y** yol ve arazi → **K** eşya kuralları (K1 Featherby, K2 Villamar) → **T** elle tasarlanan yerler → **S** son kontrol ve ölçüm. Tahmini 11–14 oturum, yalnızca iki ana ada. Prop listesi ve çit düzeni onaylandı. Kuş bakışı tasarım örnekleri `HataNotlari/Tasarimlar.html` (meydan, park, meyve bahçesi, zeytinlik); her alan uygulanırken Safa'ya ayrıca gösterilir.
    - **Görev eşyaları kaldırıldı (Safa, Oturum 35):** Balon, uçurtma, şişe, çizme, adres eşyaları, Lucia'nın tablosu, süs ipi, Laundry Limbo ipleri, Tomato Truce saksıları ve Pip bayrakları (99 parça) `Koyucu.mjs`'deki `GOREV_KAPALI` listesiyle konmuyor; 10 bölge sahnesinden silindi. Görevler yapılırken liste açılır.
    - **Kartpostallar kaldırıldı (Safa, Oturum 35):** Toplanabilirler şimdilik konmuyor. `DekorUret.mjs` kartpostal koymuyor, 8 bölge sahnesinden silindi; modeller ve prefab'lar duruyor, görevlerle geri gelir.
-   - **Safa'nın onayladıkları (Oturum 35; kapanışta KARARLAR'a):** ağaçlara konulmaz, taçtan geçerken hız yarıya düşer, kısa sendeleme ve yaprak sesi (animasyon yok); meyve bahçesi ve zeytinlik sıraları kalır, çevresi çit, girişte kapı ve adlı tabela; Old Town dükkânlı sokakları taş döşeme yaya sokağı, masalar doğal; evlerde direkli küçük posta kutusu, kırmızı kutu yalnızca meydanda; prop sayısı minimal ve mantıklı (elde model var diye konmaz); keşif adaları sonra.
-   - **Çitler (Safa, Oturum 35; kapanışta KARARLAR'a):** Konutta arka bahçenin yan ve arka sınırında çit, ön bahçe açık; iki adada tek model, Villamar'ın CitAhsap01'i (Featherby'de 0,63 ölçek). Çit kapısı hiç yok: KusCit01, KusBahceKapisi01 ve BahceKapisi01 (Villamar'daki mavi kapı, ahşap çitin içine geçiyor) tamamen kalkar. Çit kesintisiz, parçalar üst üste binmez. Park, meyve bahçesi, zeytinlik ve hobi bahçesinde yüksek demir çit (DemirCit01, yeni); girişte kapısız, hafif kavisli kemer, üstünde alanın adı (GirisKemeri01, yeni). Tarlalar ahşap çitle; CitBeyaz01 ve TasDuvar01 kalkar. Renkleri ajan seçer. Çim öbekleri ve Begonvil01 de çıkar.
-   - **F2 bilgisi açık başlar (Safa, Oturum 35; kapanışta KARARLAR "Test sürümü" satırı değişir):** `LeylekHud.bilgiGoster` kodda ve Dunya sahnesinde açık.
+   - **Oturum 35 kararları KARARLAR'da:** ağaçlar (Uçuş); villa sokağı çiti ve posta kutusu, parklar, bahçe-zeytinlik-tarla sınırı, Old Town sokakları, prop sayısı, görev eşyaları, düzeltme sırası (Dünya); test sürümünde F2 açık. Ayrıntılı liste ve yeni modeller planda.
    - **Safa'nın ek notu:** Fabrikanın dışarıdan görünen camları aynı değil, bazılarında çerçeve var cam yok; başka binalarda da olabilir (M1'de cam taraması).
 3. **Pencere görüntüleri (Oturum 34):** Yerleşim düzeltmeleri bitince Play'de "Storky/Ic mekan/Pencere goruntulerini cek" ile yeniden çekilir. Çocuk odası penceresinin görüntüsü yok (Villamar'da binası yok).
    - **Yan bulgu (hata raporlarında bakılacak):** KusEvi04_Nane'nin arkasında arazi saçak hizasına kadar çıkıyor; leylek yürüyerek çatıya çıkabiliyor. Başka evlerde de olabilir (ev altları düzlenmedi).
@@ -26,7 +43,7 @@
 6. Push edilmemiş commit'leri hatırlat.
 
 **Eskiden kalanlar (sırası Safa'ya sorulacak)**
-- Yerleşim düzeltmeleri (Safa'nın ilk izlenimi): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı; ev altlarının düzlenmesi.
+- Yerleşim düzeltmeleri (Safa'nın ilk izlenimi; Oturum 35'te düzeltme planına katıldı): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı; ev altlarının düzlenmesi.
 - Çarpışma ve görünüş: bazı bacalara hâlâ konulamıyor; kale kapısı benzeri modelde kamera açısıyla "git gel" (LOD).
 - Arazi: üçgenlerin belli olduğu ve taşma olan yerler.
 - Deniz bölgesi (M9, avcı tekneleri) dizilmedi; dizilip tekneye konma denenecek.
@@ -38,7 +55,6 @@
 - Oturum 32'nin işlerine (kapı geçişi, simge, iç mekân kamerası, kadro) revizyonların neler? Safa hepsini kontrol edip söyleyecek (aşağıda "Bekleyen testler").
 - Yeni stamina göstergesi, koşma 10 m/s ve konma sınırı 16 elde nasıl hissettirdi?
 - Açılış ekranı 10 sn ve How to Play metni yeterli mi; eklenecek/çıkacak bir şey var mı?
-- Sıra: yerleşim düzeltmeleri mi, model oturumu mu, su derinliği mi, karakterlerin dizimi mi?
 
 **Konuşulacaklar**
 - **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar"; Safa, Oturum 34: model yok, ek iş yok).** HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
