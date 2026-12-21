@@ -1,6 +1,6 @@
 # 🧱 Storky · Model ve optimizasyon standardı
 
-Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu standarda uyar. Sayılar başlangıç değeridir; hedef PC'deki ölçüme göre güncellenir. Oyun kararları [KARARLAR](KARARLAR.md)'dadır; bu belge yalnızca varlıkların nasıl üretileceğini söyler.
+Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu standarda uyar. Sayılar Oturum 33'te dünyadaki gerçek modeller ölçülerek yeniden yazıldı; derlemedeki ölçüme göre güncellenir. Oyun kararları [KARARLAR](KARARLAR.md)'dadır; bu belge yalnızca varlıkların nasıl üretileceğini söyler.
 
 ## 1. Temel ilkeler
 
@@ -21,7 +21,7 @@ Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu s
 | Su | Düz renkli, sığda açık turkuaz, derinde koyu mavi. Kıyıda ve kayaların çevresinde beyaz köpük şeridi. |
 | Işık | Gerçek zamanlı tek güneş ışığı, sabit öğleden sonra açısı; hafif kademeli geçiş. Ortam ışığı gök renginden. Lightmap yok (boyutu şişirir; gün döngüsü olmadığı için de gerek yok). |
 | Atmosfer | Uzaklık arttıkça renkler gök rengine karışır (yükseklik ve mesafe sisi). Adalar uzaktan yumuşak, yakından canlı görünür. |
-| Son işlem | Hafif renk ayarı ve ton eşleme, düşük bloom, hafif kenar kararması. Yüksek ayarda ekran alanı ortam kapatması (SSAO): köşeler ve ağaç altları hafif kararır. Uçuşta alan derinliği (bulanıklık) yok. |
+| Son işlem | Hafif renk ayarı ve ton eşleme, düşük bloom, hafif kenar kararması. Ekran alanı ortam kapatması (SSAO, derinlikten, opak çizimden sonra; sahne ikinci kez çizilmez): köşeler ve ağaç altları hafif kararır. Uçuşta alan derinliği (bulanıklık) yok. |
 | Yazı | Modellerde okunur yazı yok. Tabela, afiş ve dükkân işaretleri sembol, şekil ve renkle anlatılır; oyun dili değişse de model değişmez. |
 | Saydamlık | Mümkün olduğunca yok. Yapraklar, çitler ve camlar katı mesh'tir. Alpha yalnızca VFX, su ve arayüzde. |
 | Kenar yumuşatma | Fasetli dünyada kenarlar çok göze çarpar; kenar yumuşatma şart (bölüm 14). |
@@ -50,38 +50,43 @@ Oyundaki her 3D varlık (elle, Blender'da ya da yapay zekâyla üretilmiş) bu s
 
 ## 4. Üçgen bütçeleri
 
-Sayılar Unity'ye giren tam ayrıntılı modelin üçgenleridir. Alt sınır hedeftir; üst sınır ancak oyun kamerasında görünen bir gerekçeyle aşılır.
+Sayılar Unity'ye giren tam ayrıntılı hâlin (LOD0) üçgenleridir. Bütçe modelin kaç kez tekrarlandığına göre değişir: sahnede binlerce kopyası olan bir eşyanın her üçgeni binlerce kez çizilir, tek bir simge yapınınki bir kez. Görünüm için model bazında biraz aşılabilir; çok aşan model ağır modeller listesine girer ve indirilir. "Dünyada" sütunu Oturum 33 ölçümüdür.
 
-| Varlık | Üçgen | Uzakta sadeleşme | Not |
+| Varlık | Üçgen | Uzakta | Dünyada (Oturum 33) |
 | --- | ---: | --- | --- |
-| Oyuncu leyleği | 3.000–5.000 (hedef ~4.000) | Yok | Kamera hep yakın. |
-| Kuş NPC | 2.000–3.500 | Mesh LOD | Konuşurken yakından görünür (Oturum 32). Yavru kuş ve ördek yavrusu 500–1.200. |
-| İnsan NPC | 2.500–4.000 | Mesh LOD | Konuşurken yakından görünür (Oturum 32). |
-| Kundaktaki bebek | 150–400 | Yok | Yalnızca kundak (bohça); yüz yok. |
-| Standart ev (tüm dış kabuk) | 300–1.200 | Mesh LOD | İç mekân yok. |
-| Simge yapı (fabrika, fener, kule, meclis) | 1.500–5.000 | Mesh LOD | |
-| Ağaç | 150–600 | Mesh LOD | |
-| Kaya, çalı | 30–200 | Mesh LOD veya yok | |
-| Küçük dekor (çit, tabela, fıçı, bank) | 12–250 | Yok | Uzakta tamamen gizlenir. |
-| Arazi parçası (250 × 250 m) | 3.000–6.000 | Mesh LOD | Kenar uzunluğu ~4–6 m. |
-| Uzak ada vekili (adanın tamamı) | 2.000–5.000 | — | Yalnızca uzaktan görünür. |
-| Gök bulutu | Küçük ~100, orta ~160, büyük ~240, çok büyük ~320 | Yok | Boy 30 / 60 / 115 / 205 m; büyükler yakından görüldüğü için daha çok üçgen alır (Oturum 16). |
+| Oyuncu leyleği | 3.000–5.000 | Yok | Storky |
+| Leylek ve kuş NPC | 2.000–4.500 | Mesh LOD | Leylek kadrosu 4.048–4.466. Yavru kuş ve ördek yavrusu 500–1.200. |
+| İnsan NPC | 2.500–4.000 | Mesh LOD | Henüz yok |
+| Kundaktaki bebek | 150–400 | Yok | Yalnızca kundak; yüz yok |
+| İnsan evi (dış kabuk) | 400–2.000 | Mesh LOD | 370–2.078 |
+| Kuş evi | 250–1.200 | Mesh LOD | 250–350; KazikliKusEvi01/02 ~12.000 (indirilecek) |
+| Simge yapı (fabrika, fener, kule, meclis) | 1.000–6.000 | Mesh LOD | Fabrika 4.929, fener 4.059; BelediyeBinasi02 56.438 (indirilecek) |
+| Büyük yapı parçası (iskele, köprü, rıhtım, bant) | 500–3.000 | Mesh LOD | İskeleler 850–1.400; AhsapKopru02 10.444 (indirilecek) |
+| Ağaç | 150–1.500 | Mesh LOD | Orta değer ~200; Kiraz01 5.726 (indirilecek) |
+| Kaya, çalı | 30–300 | Mesh LOD | |
+| Çok tekrarlanan küçük dekor (100'den çok kopya: çit, lamba, saksı, posta kutusu) | 20–300 | Gizlenir | Orta değer ~900; KusCit01 1.512 × 4.900 kopya |
+| Az tekrarlanan küçük dekor (tezgâh, tekne, heykel, oyun aleti) | 100–1.500 | Gizlenir | MeyveTezgahi01 16.112, DaisyTeknesi02 24.042 |
+| Ekin, bitki sırası, çiçek öbeği (binlerce kopya) | 20–300 | Gizlenir | Orta değer ~800; DomatesSirasi01 5.722, Bugday01 2.432. Dünyanın en büyük üçgen yükü burada (20.000 kopya, LOD0'da ~21 milyon) |
+| Ana ada arazi parçası (250 × 250 m) | 6.000–13.000 | Mesh LOD | 83 parça, orta değer ~7.300; ağ ~5 m |
+| Keşif adası, adacık, kayalık (tek parça arazi) | 10.000–100.000 | Mesh LOD | Kayalıklar ~14–21 bin, keşif adaları 88–97 bin |
+| Uzak ada vekili (ana adanın tamamı) | En fazla 250.000 | — | Featherby ~131 bin, Villamar ~203 bin (bölüm 5) |
+| Gök bulutu | Küçük ~100, orta ~160, büyük ~240, çok büyük ~320 | Yok | Boy 30 / 60 / 115 / 205 m (Oturum 16) |
 | Termik bulutu | 50–200 | Yok | |
 
-**Bir karede görünen toplam:** en fazla ~1,5 milyon üçgen (gölge geçişleri dahil). Hesap yapılırken aynı kareye girecek kopya sayısı da sayılır: 400 ev × 800 üçgen = 320.000 üçgen.
+**Bir karede görünen toplam:** hedef en fazla ~1,5 milyon üçgen (gölge dahil). Hesapta kopya sayısı da sayılır: 4.900 çit × 1.500 üçgen = 7,3 milyon, 4.900 × 200 = 1 milyon.
 
 ## 5. LOD ve görünürlük
 
 | Konu | Kural |
 | --- | --- |
 | Yöntem | Her model tek parça teslim edilir. Unity içe aktarırken "Generate Mesh LODs" ile sade hâlleri kendisi üretir ve aynı mesh'in içinde saklar; uzaklığa göre geçişi de kendisi yapar. Blender'da ayrı sade hâl yapılmaz. |
-| İstisna | Otomatik sonuç bir modelin silüetini bozarsa yalnızca o model için Blender'da elle sade hâl yapılır ve LOD Group kullanılır. Aynı modelde Mesh LOD ile LOD Group birlikte kullanılmaz (Unity önermiyor). |
-| Sınır | Mesh LOD yalnızca üçgen topolojiyle çalışır; dışa aktarılan mesh zaten üçgenlenmiştir (bölüm 6). |
-| Küçük dekor | Uzakta tamamen gizlenir (mesafeler bölüm 14). Prefab'a tek kademeli LOD Group kurulur (`DekorGizleme.Kur`); bu modellerde Mesh LOD kapatılır. Kamera katman mesafesi kullanılmaz; GPU Resident Drawer kodunda desteği yok. |
+| İstisna | Otomatik sonuç bir modelin silüetini bozarsa yalnızca o model için Blender'da elle sade hâl yapılır ve LOD Group kullanılır. Unity'nin en sade hâli boydan bağımsız ~60 üçgene iner; büyük yapılarda bu yüzden geçiş göze batarsa (kale kapısı "git gel") önce o modelin en sade kademe sayısı azaltılır. |
+| Küçük dekor | Uzakta tamamen gizlenir. Prefab kurucu en uzun kenarı 4,6 m'ye kadar olan dekoru (yapı, ev, ağaç, tekne değil) seçer, tek kademeli LOD Group kurar (`DekorGizleme.Kur`) ve gölgesini kapatır. Bu modellerde Mesh LOD de açık kalır; ikisi birlikte çalışır (Oturum 28 denemesi): yalnızca gizleme olsaydı yakındaki tarla tam ayrıntıda çizilirdi. Gizlenme mesafesi şimdilik her boyda 300 m. Kamera katman mesafesi kullanılmaz; GPU Resident Drawer'da desteği yok. |
+| Sadeleşme gecikmesi | `meshLodSelectionBias` yalnızca yakından bozulan modelde kullanılır. Şimdi çiçek, buğday, lamba gibi dekorlarda −2 / −3 var; ağır modeller işinde gözden geçirilir. |
 | Geçiş kontrolü | Geçiş normal uçuş hızında (12–18 m/s) izlenir; göze batan sıçrama varsa Mesh LOD kalitesi veya eşiği ayarlanır. |
-| Uzak adalar | Her ana ve keşif adasının tek parça, tek materyal bir uzak vekili olur. ~800 m'den uzakta asıl ada yerine o görünür. |
+| Uzak adalar | Featherby ve Villamar'ın uzak vekili var (Oturum 33). Kamera adadan 800 m uzaklaşınca asıl ada (arazi ve bölge sahnelerindeki bütün modeller) gizlenir, vekil görünür; 700 m'de geri döner. Gizleme yalnızca renderer kapatarak, karede en fazla 1.500 parça ile yapılır (`AdaVekili`). Vekil iki parçadır: arazi (arazi parçalarının Mesh LOD 3 hâli, `Arazi` materyali) ve yapılar (4 m'den büyük modeller, boyuna göre seçilmiş LOD, Blender'da %45'e sadeleşmiş, `Dunya` materyali). Gölge düşürmez. Ada değişince menüden yeniden üretilir: "Storky/Dunya/Ada vekilleri" 1 → Blender `Kaynak/Blender/AdaVekilleri.blend` → 2 → 3. Keşif adaları, adacıklar ve kayalıklar tek arazi parçası olduğu için vekil almaz; Mesh LOD yeter. |
 | Uzak sınır | Kameranın görüş mesafesi ~6.000 m; diğer ana ada her yerden silüet olarak görünür ve yön bulmaya yardım eder. Uzaklık arttıkça atmosfer sisi renkleri gök rengine çeker; harita kenarındaki yoğun sis ayrıdır. |
-| Gölge | Yüksek ayarda gölge mesafesi ~300 m, 4 kademe (cascade); uçuş yüksekliğinde de yer gölgeleri görünür. Küçük dekor ve uzak ada vekilleri gölge düşürmez. |
+| Gölge | Gölge mesafesi 300 m, 4 kademe, 4096, yumuşak kenar; uçuş yüksekliğinde de yer gölgeleri görünür. Küçük dekor, yollar, bulutlar ve uzak ada vekilleri gölge düşürmez. |
 
 ## 6. Topoloji ve mesh temizliği
 
@@ -175,7 +180,7 @@ Karakter listesi, görünüş, klipler, sıra ve onay kapıları [KARAKTERLER](K
 | Arazi | Unity Terrain değil, Blender'da üretilen düz gölgeli mesh. Ada 250 × 250 m parçalara bölünür; parça kenarlarındaki vertex'ler komşusuyla birebir hizalıdır. |
 | Konma yüzeyi | Çatı, kaya ve arazi eğimi modelde neyse çarpışmada da odur; çatı eğimi ile konma yüzeyi örtüşür. |
 | Modüler bina kiti | Duvar, çatı, kapı, pencere, baca ve çit parçaları Blender'da kit olarak üretilir. Her ev tipi bu parçalardan kurulup tek mesh olarak birleştirilerek dışa aktarılır (12–15 ev tipi × 2–3 renk sürümü). |
-| Bitki örtüsü | Ağaçlar türe göre küçük 4–6, orta 7–10, büyük 11–14 m (bölüm 3). Her ağaç türünden 3–5 silüet. Çimen: arazinin çim ve çiçekli çayır hücreli, eğimi ~38°’den az üçgenlerinde, kameranın yakınında 3D çim öbekleri (`CimCizici`); uzakta seyrelip biter, geniş alanın rengi araziden gelir. Ev, yol ve ağaç gövdesinin altına çim konmaz. Mesafe ve sıklık grafik kademesine göre azalır. |
+| Bitki örtüsü | Ağaçlar türe göre küçük 4–6, orta 7–10, büyük 11–14 m (bölüm 3). Her ağaç türünden 3–5 silüet. Çimen: arazinin çim ve çiçekli çayır hücreli, eğimi ~38°’den az üçgenlerinde, kameranın yakınında 3D çim öbekleri (`CimCizici`); uzakta seyrelip biter, geniş alanın rengi araziden gelir. Ev, yol ve ağaç gövdesinin altına çim konmaz. Çimin engel testi önceden hesaplanır (`Veri/Cim/*.bytes`, menü "Storky/Dunya/Cim engellerini hesapla"); arazi parçası değişince yeniden hesaplanır. |
 | Deniz | Kameraya göre hareket eden düz gölgeli ızgara mesh ve deniz shader'ı; derinliğe göre renk ve kıyıda köpük şeridi. Engel dalgaları ayrı mesh ve ayrı çarpışmadır. |
 | Gökyüzü ve bulut | Gök rengi geçişi shader'la; bulutlar fasetli 3D model (4 boy × 2 şekil, her şekil bir prefab; üçgenler bölüm 4'te), gölge düşürmez. |
 | Yön bulma | Simge yapılar havadan, uçuş rotasından ayırt edilebilir silüete sahiptir. |
@@ -199,14 +204,15 @@ Karakter listesi, görünüş, klipler, sıra ve onay kapıları [KARAKTERLER](K
 - Leyleğin sığmayacağı dar aralık bırakılmaz: aralık ya çarpışmada kapatılır ya da en az 1 m olur.
 - Şekil iki yoldan biriyle kurulur: prefab üzerinde Unity'de, ya da Blender'dan ayrı, sade bir `_Carpisma` mesh'iyle (içe aktarma betiği bu mesh'i otomatik olarak collider yapar ve görüntüsünü kapatır).
 - Arazi parçalarında ve modüler kitte çarpışma kenarları da birebir hizalıdır; leyleğin takılacağı basamak veya aralık kalmaz.
+- **Bilinen sapmalar (Oturum 33):** dünyada 19.845 dışbükey olmayan MeshCollider var (ör. KusCit01_Carpisma × 4.900); baca, tekne ve kuş banyosunda görünüş mesh'i çarpışma olarak kullanılıyor (Oturum 29). Hata raporlarıyla birlikte bu bölümün kurallarına çekilecek.
 
 ## 11. Dosyalar, isimler ve dışa aktarma
 
 | Konu | Kural |
 | --- | --- |
 | Kaynak dosyalar | `.blend` kaynakları repo kökünde `Kaynak/Blender/` altında, Git LFS'te. Unity klasörüne `.blend` girmez. |
-| Unity'deki yer | `UnityProject/Assets/_Game/Models/<Tur>/` (Karakterler, Binalar, Dogal, Dekor, Arazi), materyaller `Materials/`, paletler `Textures/`. |
-| Ham çıktılar | Meshy ham modelleri, konsept görselleri ve referanslar repoya girmez; yerelde `Documents/Others/Storky-Others` altında tutulur (düzeni oradaki `OKUBENI.md`'de). Repoya yalnızca temizlenmiş, onaylı sürüm girer. |
+| Unity'deki yer | `UnityProject/Assets/_Game/Models/<Tur>/` (Karakterler, Binalar, Dogal, Dekor, Arazi, Vekil), materyaller `Materials/`, paletler `Textures/`. `Vekil` klasöründeki modeller Mesh LOD, collider ve materyal almaz. |
+| Ham çıktılar | Meshy ham modelleri, konsept görselleri ve referanslar repoya girmez; yerelde `Documents/Others/Storky-Others` altında tutulur (düzeni oradaki `OKUBENI.md`'de). Modeller `Others/Storky-Others/Modeller/` içinde Safa'nın kararına göre durur: `KararAlinmadi/<tarih>` → `Begendim` veya `Begenmedim`. Unity'ye yalnızca `Begendim`'den alınır; repoya yalnızca temizlenmiş, onaylı sürüm girer. |
 | Adlar | Türkçe, Türkçe karakter yok, PascalCase: `EvTip03_Kirmizi.fbx`, `FistikCami01`. Çarpışma mesh'i `_Carpisma` son ekiyle. Elle sade hâl gereken istisnalarda `_LOD0`, `_LOD1` son ekleri (Unity bunları LOD Group'a çevirir). |
 | `.blend` içeriği | Yalnızca model ve çarpışma mesh'i. Kontrol için kurulan kamera, ışık, zemin ve ölçü silüeti kaydetmeden önce silinir. Önizleme görseli ayrı PNG olarak saklanır. |
 | Format | FBX, bütün modellerde tek ayar: Blender'da Apply Scalings "FBX All", Forward −Z, Up Y, Apply Transform (`bake_space_transform`) açık, leaf bone eklenmez, yalnızca seçili nesneler; Unity'de "Bake Axis Conversion" açık (ikisi birlikte rotasyonu 0/0/0 yapar; biri kapanırsa model dönük gelir). Ayarlar bir Blender dışa aktarma ön ayarı olarak kaydedilir. Her dışa aktarmadan sonra bölüm 3'teki yön ve ölçek kuralı doğrulanır. |
@@ -250,40 +256,35 @@ Bir varlık repoya girmeden önce:
 6. **Kabul:** Bölüm 12'deki liste; ardından FBX dışa aktarma ve Unity'de oyun kamerasıyla son bakış.
 7. **Yedek:** Meshy sonucu kötüyse model konsepte bakılarak Blender'da elle yapılır.
 
-## 14. Performans ve boyut hedefleri
+## 14. Performans ve ölçüm
 
 | Hedef | Değer |
 | --- | --- |
-| En düşük sistem | RX 560 4 GB (Safa'nın masaüstü), 1080p, Orta: sabit 60 FPS. |
-| Ana hedef | RTX 4060 Laptop (Safa'nın dizüstü), 1080p, Yüksek: 120 FPS ve üstü. |
-| Ekrandaki üçgen | En fazla ~1,5 milyon (gölge dahil). |
+| En düşük sistem | RX 560 4 GB (Safa'nın masaüstü), 1080p: sabit 60 FPS. |
+| Ana hedef | RTX 4060 Laptop (Safa'nın dizüstü), 1080p: 120 FPS ve üstü. |
+| Ekrandaki üçgen | Hedef en fazla ~1,5 milyon (gölge dahil). |
 | Boyut | Sabit sınır yok; her varlık bu belgedeki bütçeye uyduğu sürece oyun kendiliğinden küçük kalır. |
-| Render ayarları (ilk değer) | URP Forward+, SRP Batcher açık, GPU Resident Drawer açık. Ölçümle doğrulanır. |
-| Ölçüm yeri | Kuş Adası kasabası üstünde alçak uçuş ve adanın tamamını gören yüksek uçuş. FPS, kare süresi (CPU/GPU) ve bellek kaydedilir; kesin karar Windows derlemesiyle verilir. |
+| Çizim düzeni | URP Forward+, SRP Batcher ve GPU Resident Drawer açık (BRG Keep All), static batching kapalı. Çevrenin tamamı tek materyal (`Dunya`) ve tek palet dokusu; arazi `Arazi`. |
+| Ölçüm | Karar yalnızca Windows derlemesindeki ölçümle verilir. Play modu (editör) sayıları karar için kullanılmaz ve kaydedilmez (Safa, Oturum 33). Derleme her açılışta exe'nin yanındaki `Olcumler/`'e saniyede bir satır CSV yazar (FPS, kare süresi, CPU ve GPU ms, takılma, konum, ada, bölge). Gelen dosyalar `Others/Storky-Others/Olcumler/`'e konur ve Unity'de "Storky/Olcum haritasi" ile açılır (uçuş yolu FPS rengiyle, takılmalar, en kötü 10 an, bölge tablosu). Oyunda Ayarlar > Graphics > FPS Counter ve Details anlık değeri gösterir. |
+| Ölçüm yeri | Her ölçümde aynı yol: Featherby kasabası üstünde alçak uçuş, adanın tamamını gören yüksek uçuş, ada dışından diğer adaya bakış. |
 
-### Grafik ayarları
+### Grafik ayarı
 
-Menüde grafik için yalnızca üç kademe var: **Yüksek**, **Orta**, **Düşük**. Oyun Yüksek'te açılır; Yüksek ana görsel hedeftir. Aşağıdaki ayarlar tek tek değiştirilemez. Her kademe bir öncekinden belirgin biçimde hafifler; dünyanın kendisi (adalar, binalar, görüş mesafesi, su) üçünde de aynıdır.
+Oyun şimdilik tek ayarla çalışır (Safa, Oturum 33): QualitySettings'te tek seviye `Oyun`, `Settings/URP_Oyun` + `Renderer_Oyun`. Menüde grafik için yalnızca VSync ve FPS sınırı var. Yüksek, Orta, Düşük kademeleri optimizasyon bittikten sonra en son, derleme ölçümlerine göre yeniden tasarlanır.
 
-| Ayar | Yüksek | Orta | Düşük |
-| --- | --- | --- | --- |
-| Kimin için | RTX 4060 Laptop ve üstü | RX 560 gibi eski kartlar | Daha eski ve dahili ekran kartları |
-| Çizim çözünürlüğü | %100 | %100 | %67, FSR 1 Kalite ile büyütülür |
-| Kenar yumuşatma | MSAA 4x | MSAA 2x | FXAA |
-| Gölge mesafesi | 300 m | 220 m | 150 m |
-| Gölge kalitesi | 4096, 4 kademe, yumuşak kenar (en iyi; Oturum 28) | 1024, 2 kademe, yumuşak kenar (hafif) | 1024, 1 kademe, sert kenar |
-| SSAO | Tam kalite | Yarım çözünürlük | Kapalı |
-| Bloom | Açık | Açık | Kapalı |
-| Renk ayarı ve ton eşleme | Açık | Açık | Açık |
-| Uzakta sadeleşme | Normal | %30 daha erken | %50 daha erken |
-| Küçük dekor (ev ve ağaç değil) | 300 m'de gizlenir | 200 m'de gizlenir | 120 m'de gizlenir |
-| Parçacıklar | %100 | %70 | %40 |
-| Görüş mesafesi | 6 km | 6 km | 6 km |
-| Su (derinlik rengi, kıyı köpüğü) | Açık | Açık | Açık |
-| Hedef | 120 FPS ve üstü | 60 FPS | 60 FPS hedeflenir |
+| Ayar | Değer |
+| --- | --- |
+| Çizim çözünürlüğü | %100, büyütme yok |
+| Kenar yumuşatma | MSAA 4x |
+| Gölge | 4096, 4 kademe, 300 m, yumuşak kenar |
+| SSAO | Açık; kaynak derinlik, opak çizimden sonra, 2 örnek |
+| Bloom, renk ayarı, ton eşleme | Açık |
+| Mesh LOD eşiği | 1 (büyüdükçe erken sadeleşir) |
+| Küçük dekor | 300 m'de gizlenir |
+| Uzak ada vekili | 800 m'den uzakta |
+| Görüş mesafesi | 6 km |
+| Su (derinlik rengi, kıyı köpüğü) | Açık |
 
-Ekran oranı 16:9 ve 21:9; çözünürlük ekranın kendi çözünürlüğüdür. Arayüz her ayarda tam çözünürlükte çizilir.
+Ekran oranı 16:9 ve 21:9; çözünürlük ekranın kendi çözünürlüğüdür. Arayüz tam çözünürlükte çizilir. VSync varsayılan açıktır; kapatılınca oyuncu FPS sınırını seçer. Hız ölçümü VSync kapalı ve sınırsız yapılır.
 
-VSync kademeden bağımsız ayrı bir ayardır ve varsayılan açıktır. Kapatılınca oyuncu FPS sınırını seçer. Hız ölçümü VSync kapalı ve sınırsız yapılır. Mesafeler ilk değerdir; ilk bölge dizilince ölçülür.
-
-**FSR ve kenar yumuşatma.** Unity'nin bu sürümündeki FSR, FSR 1'dir: yalnızca o anki kareyi büyütüp keskinleştirir, kendi kenar yumuşatması yoktur. Bu yüzden Düşük'te sıra şöyledir: %67 çizim → FXAA → FSR 1 büyütme. Zamansal yöntemler (FSR 2/3, DLSS, Unity STP) hızlı uçuşta iz bırakabildiği için kullanılmaz. FSR'ın Dengeli ve daha düşük modları fasetli kenarları bulanıklaştırdığı için kullanılmaz.
+**Kademeler yeniden kurulurken:** Unity'nin bu sürümündeki FSR, FSR 1'dir (yalnızca o anki kareyi büyütür, kendi kenar yumuşatması yoktur); sıra çizim → FXAA → FSR 1 olur, yalnızca Kalite modu. Zamansal yöntemler (FSR 2/3, DLSS, STP) hızlı uçuşta iz bırakabildiği için kullanılmaz.

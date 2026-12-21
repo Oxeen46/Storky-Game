@@ -6,7 +6,7 @@ using UnityEngine;
 
 // Sessiz ölçüm kaydı: oyun başında kendiliğinden başlar, ayar gerekmez.
 // Her saniye bir satır (konum, bölge, durum, FPS, kare süreleri); takılma olunca ayrıca hemen bir satır yazar.
-// Yer: derlemede exe'nin yanındaki Olcumler klasörü; editörde Others/Storky-Others/Olcumler/Editor.
+// Yer: derlemede exe'nin yanındaki Olcumler klasörü. Editörde kayıt tutulmaz.
 // Dosya: Olcum_YYYY-MM-DD_HH-mm-ss.csv, ayırıcı ";", ondalık nokta.
 public class OlcumKaydi : MonoBehaviour
 {
@@ -32,6 +32,7 @@ public class OlcumKaydi : MonoBehaviour
     static void Kur()
     {
         if (ornek != null) return;
+        if (Application.isEditor) return;   // editör ölçümü karar için kullanılmaz (Safa, Oturum 33); yalnızca derlemede kayıt
         var nesne = new GameObject("OlcumKaydi") { hideFlags = HideFlags.HideInHierarchy };
         DontDestroyOnLoad(nesne);
         ornek = nesne.AddComponent<OlcumKaydi>();
