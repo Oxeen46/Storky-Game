@@ -27,6 +27,14 @@
 - **Yeni ve yenilenen modeller Safa'nın onayını bekliyor:** KalkisKulesi01, DenizFeneri01, KazikliKusEvi01/02, FabrikaIc, LifeguardTower01, CanKulesi02, Sandalye02/03, Tabure01, KafeMasasi02/03.
 - **Denetimde kalanlar** (kabul edildi): Market Street'in dükkân önü eşyası, bitişik evler, koli istifi, 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter).
 
+**Safa'nın T testi (Oturum 39): dünya genel olarak güzel, yerleşimler çok daha iyi.** Düzeltilecekler (S'den ve build'den önce; henüz yapılmadı):
+1. **Kazıklı evler (Reedmarsh, KazikliKusEvi01/02):** Safa merdivenden çıkıp kapının önüne gelince evin altına düştü. Ölçüldü: verandanın çarpışmasında tahta aralarında her ~47 cm'de 2–3 cm'lik boydan boya yarık var; olası neden bu, Play'de doğrulanmadı. Öneri: veranda çarpışması yarıksız düz levha olur; iki evde de kapıya kadar ve verandanın çevresinde Play'de yürünür (önceki deneme yalnızca merdivenin başına kadardı). Tahta aralıklı başka model var mı taranır.
+2. **Launch Tower pencereleri (KalkisKulesi01):** Cam yüzeyi var ama rengi çok soluk, beyaz duvarda yok gibi duruyor. Evlerdeki cam görünümü verilecek.
+3. **Silo çatısı (Silo01, StorkWorks, 2 tane):** Model hatası: gövde 15 m'de bitiyor, koni 15,5 m'de başlıyor, arada 50 cm boşluk var. Çatı gövdeye oturtulacak.
+4. **Balık hali (FishMarket01 Featherby, FishHall01 Villamar; ikisi aynı kurucudan):** 4 tezgâhın üstündeki 3'er gri kutu yer tutucu gibi kalmış. Amacına uygun doldurulacak. Öneri: buzlu balık kasaları, terazi, asılı fiyat tabelası, kenarda kova ve kasa istifi.
+5. **Patikadaki taş basamaklar (Basamak01) tamamen kalkacak (Safa):** Highland Meadow 13, Launch Tower 18, Tower Green 2, Olive Groves 13. Patika düz rampa kalır; `EsyaKurallari.mjs` ve `DekorUret.mjs` artık basamak koymaz.
+- Beğenilenler: Plume Square (kuş banyosu dahil), fabrika, Reedmarsh, deniz feneri, Harbor Square, Riverside, Fountain Square, çan kulesinin basamakları, Old Town, Old Town Gardens. Çamaşır ipleri görülmedi; Safa eksikliğini aramadı.
+
 **S'de yapılacak:** ölçüm build'i (Safa alır), iç mekân pencere görüntüleri, arkadaşın yeniden testi. T'de FPS ölçülmedi.
 
 ### Oturum 39 · K adımı (K1 + K2)
