@@ -17,7 +17,9 @@
 - **Korular** öbekler ve açıklıklarla dağıldı. **Basamaklar** yalnızca eğimi uyan patikada art arda; daha dik yerde yol rampa.
 - **Old Town'da** dar boşluk kalan 14 ev komşusuna bitişti (ev en çok %12 genişledi).
 - **Denetim 909 → 71 madde, sıkışma 815 → 1.** Kalanlar: 48 yolda eşya (Market Street dükkân önü, istenen), 10 bitişik çatı, 6 koli istifi ve 2 L biçimli ev köşesi (yanlış alarm), 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter). Denetim aralığı artık gerçek duvardan ölçer.
-- **T'ye kalanlar:** River Green'in patikası nehrin içinden geçiyor; park planı nehrin kuzeyine çekilecek (yol değişir, arazi yeniden üretilir). Dükkân önündeki ekmek, peynir ve sebze sepetleri tezgâhsız, yerde duruyor. Old Town'da birçok mal böyle.
+- **Denendi:** Play'de leylek 35 kemerin hepsinden yürüyerek geçti. Çit boyları ve sokaklar oyunda tek tek gezilmedi, denetimle ölçüldü. 38 bölge, çim engelleri, harita ve uzak ada vekilleri yenilendi.
+- **Hobi bahçesi çiti** ahşap kaldı; Safa'nın kararı bekleniyor ("Alınacak kararlar").
+- **T'ye kalanlar:** River Green'in patikası nehrin içinden geçiyor; park planı nehrin kuzeyine çekilecek (yol değişir, arazi yeniden üretilir). Dükkân önündeki ekmek, peynir ve sebze sepetleri tezgâhsız, yerde duruyor.
 
 ### Oturum 38 · M kontrolü ve Y adımı bitti
 
