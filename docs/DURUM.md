@@ -8,9 +8,14 @@
 
 ## Sıradaki
 
-### Oturum 38 · önce M kontrolü, sonra Y · yol ve arazi
+### Oturum 38 · M kontrolü bitti, sırada Y · yol ve arazi
 
-**Safa Oturum 37'nin (M adımı) işlerini henüz kontrol etmedi.** Oturumun başında ona hatırlat; liste "Bekleyen testler"in ilk maddesinde. Notları varsa önce onlar düzeltilir.
+**Safa M adımını kontrol etti (Oturum 38):** camlar, panjurlar, fabrikanın dışı ve içi, bayraklar, ağaç sendelemesi iyi; yeni modeller genel olarak güzel. Notları düzeltildi:
+- Fabrika kapısının etkileşim noktası yeni kapının çarpışması içinde kalıp gizleniyordu; öne alındı (`simgeYeri` 0,6), Play'de görüldü.
+- 11 modelde havada duran parçalar bağlandı (BuyukSaksi01 ağacı ve çiçekleri, KapiSaksisi01/02, PostaKutusu03 bayrakçığı, BayrakDirek01/02 direk ve bez, Hus01 çentikleri, KusBanyosu01/02 serçesi, DenizFeneri01 simidi ve kapı topuzu, FabrikaAnaBina01 kapı kolu ve arma). Tarayıcı: `Kaynak/Blender/KopukTara.py`. Eski modellerde de çok işaret veriyor; çoğu 4–6 cm'lik gizli boşluk olabilir, tek tek bakılmadı.
+- **Öneri (Safa: düşünülebilir, onay bekliyor):** fabrika bacalarından duman.
+
+**Y adımı Safa'nın onayını bekliyor.**
 
 Dünya düzeltme planında P, A ve **M (M1, M2, M3; Oturum 37)** bitti. Sırada **Y · yol ağı ve arazi**. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
 1. Planın sırası, bugün hangi adımın yapılacağı ve o adımda neler yapılacağı (kısa maddeler).
@@ -28,7 +33,7 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 
 ### Oturum 37 · M adımı yapıldı
 
-Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); **Safa kontrol etmedi**.
+Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'de kontrol etti.
 
 - **Yeniden yapılanlar:** Deniz feneri (4.482 üçgen) ve fabrikanın dışı (8.196 üçgen; kapı yerde ve küçük, simge, 5 cephede camlı pencereler).
 - **Onarılanlar:** Kapı üstü gölgelikler ve tenteler kalınlaştı. Dış camlar yumuşak geçişli cam görünümünde (`Dunya` shader'ı `CamRengi`; yansıma yok, iç mekân hariç).
@@ -364,12 +369,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Bekleyen testler
 
-- **Oturum 37 · M adımı (Safa kontrol edecek, hiçbiri denenmedi):**
-  - Deniz feneri ve fabrikanın dışı (kapı, simge, pencereler).
-  - Ev camları ve panjurları, yakından ve uzaktan; kapı üstü gölgelikler ve tenteler.
-  - Fabrika içi: merdiven korkuluğu katı mı, ofis katından aşağı atlanıyor mu.
-  - Ağaca çarpınca sendelemenin süresi; dalgalanan bayraklar; buğday ve ayçiçeği tarlaları.
-  - Yeni modellerin onayı (18 önizleme): seçim sunucusu `secim` başlatılır, sayfa `http://localhost:8765/?klasor=ModelOturumu/Onay`.
+- **Oturum 37 · M adımından kalan:** deniz feneri, buğday ve ayçiçeği tarlaları (Safa Oturum 38'de değinmedi).
 - **Oturum 32 (Safa deneyecek):** eve ve fabrikaya birkaç kez girip çıkma; dışarıda duvar ve çit diplerinde yürüme (aynı düzeltme); gamepad ile giriş-çıkış; etkileşim noktası ve kola göre tuş (Oturum 33).
 - **Oturum 29:** test edenlerin geri bildirimi; tekneye konma, değişken zıplama, koşma 10 m/s, konma sınırı 16, yeni stamina göstergesi, açılış ekranı ve How to Play Safa'nın elinde.
 - **Dünya aktarımı (Oturum 23):** Unity'de uçarak zemin renklerine, yollara ve simge yapıların yerine bakılacak.

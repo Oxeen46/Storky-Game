@@ -83,8 +83,8 @@ def PostaKutusu03():
     B = [(a * 1.1, (b - 0.1) * 1.08 + 0.1) for a, b in P]
     n.prizma(B, 0.03, "D9.2", eksen='y', c=(0, 0.205, 1.01))
     n.kutu((0, 0.235, 1.17), (0.05, 0.035, 0.02), "D11.10")
-    n.kutu((0.13, -0.02, 1.2), (0.015, 0.02, 0.2), "D11.1")              # bayrakçık
-    n.kutu((0.13, -0.065, 1.27), (0.015, 0.11, 0.07), "D13.2")
+    n.kutu((0.12, -0.02, 1.2), (0.015, 0.02, 0.2), "D11.1")              # bayrakçık
+    n.kutu((0.12, -0.065, 1.27), (0.011, 0.11, 0.07), "D13.2")
     n.bitir("Esya", KOSE, True)
 
 
@@ -148,7 +148,7 @@ def KapiSaksisi01():
     n = Nesne("KapiSaksisi01", 55)
     n.torna([(0.15, 0), (0.2, 0.3), (0.235, 0.3), (0.235, 0.38), (0.195, 0.38), (0.185, 0.33), (0, 0.33)],
             ["D8.1", "D8.2", "D8.2", "D8.2", "D8.0", "D4.1"], 8, acik=True)
-    n.silindir((0, 0, 0.33), (0, 0, 0.5), 0.025, "D3.2", 4)
+    n.silindir((0, 0, 0.33), (0, 0, 0.6), 0.025, "D3.2", 4)
     kup_cali(n, (0, 0, 0.66), 0.235, 5)
     n.bitir("Esya", KOSE, True)
 
@@ -165,7 +165,7 @@ def KapiSaksisi02():
     for i in range(9):
         a, e = i * 2.4, 0.15 + 0.75 * (i / 9)
         p = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e) * 0.95))
-        n.kure(Vector((0, 0, 0.48)) + p * 0.22, g.uniform(0.045, 0.06), ("D12.2", "D12.2", "D12.3")[i % 3], 1, (1, 1, 0.8))
+        n.kure(Vector((0, 0, 0.48)) + p * 0.185, g.uniform(0.045, 0.06), ("D12.2", "D12.2", "D12.3")[i % 3], 1, (1, 1, 0.8))
     n.bitir("Esya", KOSE, True)
 
 
@@ -194,7 +194,7 @@ def BuyukSaksi01():
     n = Nesne("BuyukSaksi01", 58)
     n.torna([(0.82, -0.1), (0.8, 0.06), (0.72, 0.12), (0.76, 0.42), (0.92, 0.44), (0.92, 0.53), (0.68, 0.53), (0.66, 0.44), (0, 0.44)],
             ["D6.3", "D6.9", "D6.9", "D6.10", "D6.10", "D6.10", "D6.9", "D4.1"], 8, faz=0.5, acik=True)
-    n.boru(egri((0, 0, 0.42), (0.05, 0, 0.9), (0.0, 0.02, 1.35), 3), [0.06, 0.05, 0.045, 0.04], "D3.1", 5)
+    n.boru(egri((0, 0, 0.42), (0.05, 0, 0.95), (0.0, 0.02, 1.6), 3), [0.06, 0.05, 0.045, 0.04], "D3.1", 5)
     tepe(n, (0, 0, 1.75), 0.55, ("D1.1", "D1.2", "D1.3"), (1, 1, 0.9), 2, 0.08, 4)
     g = random.Random(12)
     for i in range(8):
@@ -202,7 +202,10 @@ def BuyukSaksi01():
         kup_cali(n, (math.cos(a) * 0.45, math.sin(a) * 0.45, 0.53), 0.19, i, bol=1)
         for k in range(3):
             b = a + (k - 1) * 0.28
-            n.cicek((math.cos(b) * (0.42 + 0.1 * (k % 2)), math.sin(b) * (0.42 + 0.1 * (k % 2)), 0.72 + 0.03 * (k % 2)), 0.075,
+            q, zc = 0.42 + 0.1 * (k % 2), 0.68 + 0.04 * (k % 2)
+            c = Vector((math.cos(b) * q, math.sin(b) * q, zc))
+            n.silindir(Vector((math.cos(a) * 0.45, math.sin(a) * 0.45, 0.56)), c + Vector((0, 0, 0.012)), 0.009, "D1.2", 3)      # sap: çalının içinden çiçeğe
+            n.cicek(tuple(c), 0.075,
                     ("D12.2", "D12.0", "D12.5", "D12.3")[(i + k) % 4], "D12.1", 4, (g.uniform(-20, 20), g.uniform(-20, 20), 0))
     n.bitir("Esya", KOSE, True)
 
@@ -212,10 +215,10 @@ def bayrak(ad, zemin_r, serit, simge, simge_r):
     """6 m direk ve 1,8 x 1,1 m bez. Bez ayrı parça ('Kumas', pivot direkte), 12 dilimli; dalgayı Unity'de shader verir.
     Simge bezin içine kesilir: üst üste yüz yoktur."""
     n = Nesne(ad, 60)
-    n.torna([(0.42, -0.1), (0.42, 0.14), (0.3, 0.14), (0.3, 0.3), (0.1, 0.36)], ["D6.9", "D6.10", "D6.9", "D6.10"], 8, faz=0.5, acik=True)
+    n.torna([(0.42, -0.1), (0.42, 0.14), (0.3, 0.14), (0.3, 0.3), (0.045, 0.37)], ["D6.9", "D6.10", "D6.9", "D6.10"], 8, faz=0.5, acik=True)
     n.torna([(0.06, 0.3), (0.045, 5.95), (0, 5.95)], "D7.5", 8, acik=True)
     n.torna([(0, 5.93), (0.1, 6.02), (0.1, 6.08), (0, 6.17)], "D11.10", 8, acik=True)
-    W, H, z0, x0, M = 1.8, 1.1, 4.7, 0.06, 12
+    W, H, z0, x0, M = 1.8, 1.1, 4.7, 0.04, 12
     P = [Vector((W * i / M, v)) for i in range(M + 1) for v in (0, H * 0.14, H * 0.86, H)]
     K = [(4 * i + a, 4 * i + a + 1) for i in range(M + 1) for a in range(3)] + [(4 * i + a, 4 * i + 4 + a) for i in range(M) for a in range(4)]
     sekil = []
@@ -274,7 +277,7 @@ def kus_banyosu(ad, koyu, acik):
             [koyu, acik, koyu, koyu, koyu, acik, koyu, acik, acik, koyu], 12, acik=True)
     n.torna([(0.51, 0.765), (0.34, 0.765), (0.31, 0.765), (0.16, 0.765), (0.13, 0.765), (0, 0.765)], ["D9.4", "D13.11", "D9.4", "D13.11", "D9.4"], 12, acik=True)
     n.torna([(0.07, 0.7), (0.05, 0.86), (0.09, 0.9), (0, 0.94)], acik, 6, acik=True)       # ortadaki küçük topuz
-    with n.yer((0.44, 0.36, 0.86), (0, 0, 40), 0.8):                     # kenarda taş serçe
+    with n.yer((0.44, 0.36, 0.845), (0, 0, 40), 0.8):                     # kenarda taş serçe
         n.kure((0, 0, 0.02), 0.085, acik, 1, (0.85, 1.25, 0.9))
         n.kure((0, 0.09, 0.1), 0.058, acik, 1)
         n.prizma([(-0.015, 0.13), (0.015, 0.13), (0, 0.19)], 0.025, koyu, c=(0, 0, 0.1))
@@ -404,11 +407,14 @@ def Hus01():
     """Huş: ince beyaz gövde, koyu çentikler, ince uzun açık yeşil taç. ~8,5 m."""
     n = Nesne("Hus01", 77)
     G = egri((0, 0, -0.35), (0.18, 0, 3.0), (-0.05, 0.05, 6.4), 5)
-    n.boru(G, [0.27, 0.19, 0.17, 0.15, 0.12, 0.07], "D7.5", 6)
+    RG = [0.27, 0.19, 0.17, 0.15, 0.12, 0.07]
+    n.boru(G, RG, "D7.5", 6)
     for i in range(7):
         z, a = 0.6 + i * 0.42, i * 2.1
-        x = 0.04 + 0.12 * math.sin(min(1, z / 6) * math.pi)
-        with n.yer((x + math.cos(a) * 0.17, math.sin(a) * 0.17, z), (0, 0, math.degrees(a) - 90)):
+        k = next(j for j in range(5) if G[j + 1].z >= z)                 # gövdenin o yükseklikteki merkezi ve yarıçapı
+        t = (z - G[k].z) / (G[k + 1].z - G[k].z)
+        m, q = G[k].lerp(G[k + 1], t), (RG[k] + (RG[k + 1] - RG[k]) * t) * 0.88
+        with n.yer((m.x + math.cos(a) * q, m.y + math.sin(a) * q, z), (0, 0, math.degrees(a) - 90)):
             n.kutu((0, 0, 0), (0.16, 0.06, 0.05), "D3.0")
     T = ("D1.3", "D1.4", "D1.5")
     for z, r, dx, b in ((4.6, 1.3, 0.25, 2), (6.0, 1.45, -0.2, 2), (7.3, 1.05, 0.1, 2), (5.1, 0.95, -0.75, 1), (5.7, 0.9, 0.85, 1)):

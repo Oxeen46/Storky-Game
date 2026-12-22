@@ -5126,7 +5126,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KapiGecisi
   alan: {x: 7, y: 3}
   simgeMesafesi: 22.5
-  simgeYeri: {x: 0.15, y: 1.5}
+  simgeYeri: {x: 0.6, y: 1.5}
   icSahne: FabrikaIc
   varisUzakligi: 4
 --- !u!1001 &924837255
