@@ -10,7 +10,7 @@
 
 ### Oturum 37 · başlangıç
 
-Dünya düzeltme planı sürüyor: P ve A bitti, sırada **M1 · model onarımı**. Safa Oturum 36'nın işlerini henüz denemedi; önce test notu var mı diye sorulur, varsa onlar düzeltilir. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
+Dünya düzeltme planı sürüyor: P ve A bitti, sırada **M1 · model onarımı**. Safa Oturum 36'nın işlerini denedi; notları aşağıda, plan adımlarına dağıtılacak. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
 1. Planın sırası ve bugün hangi adımın yapılacağı (Oturum 37: **M1 · model onarımı**), o adımda neler yapılacağı (kısa maddeler).
 2. Bu adım için gereken araçlar ve açık olması gerekenler; Safa açar.
 3. Varsa adımın başında Safa'ya sorulacaklar (numaralı liste, önerili).
@@ -25,14 +25,19 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 | T · Elle tasarlanan yerler | Unity | `HataNotlari/Tasarimlar.html` temel alınır. |
 | S · Son kontrol ve ölçüm | Unity; Safa build alır | Ölçüm derlemesi. |
 
-### Oturum 36 · Safa'nın testini bekleyenler
+### Safa'nın test notları (Oturum 37)
 
-Hiçbiri Safa tarafından oyunda denenmedi:
-- Prop ayıklama sonrası iki adanın görünüşü: eşya sayısı, ahşap çitler, tarla çitleri.
-- Ağaç tacından geçiş hissi (hız yarıya iner, kısa sendeleme), gamepad ile.
-- Yeni çarpışmalar: ev ve fabrika çatısı, baca, çeşme, kaya, bank, tekne içi; 70 cm altı eşyanın içinden geçmek göze batıyor mu.
-- Duvar fenerleri ve yaslanan eşyalar.
-- Derlemede FPS ölçülmedi.
+**İyi:** çitler, çarpışmalar, ev sayısı ve yerleşimi, küçük eşyanın içinden geçme, uçuş, termikler, ayarlar menüsü, fabrikanın içi.
+
+**Düzeltilecek** (adımlar öneri; Safa'nın onayı bekleniyor):
+- **M1:** Kapı üstü gölgelikler ve dükkân katındaki tenteler kâğıt gibi ince, kalınlaşacak. Dış camlar düz mavi; cam gibi görünecek, gerçek yansıma yok. Fabrikanın dış pencereleri baştan (çerçeve var, cam yok); dış kapısı çok büyük ve yüksekte; kapının üstündeki simge bozuk. Deniz feneri kötü. Fabrika içi: merdiven korkuluğunun içinden geçiliyor (çarpışması yok); ofis katı korkuluğunda 3,2 m'lik görünmez duvar var (`IcMekanFabrika.py`, `c_kutu`), aşağı atlanabilecek.
+- **M1 başında kod:** Ağaç sendelemesi daha uzun sürecek (`LeylekModel.sendelemeSuresi`, şimdi 0,6 sn).
+- **M2 ve K:** Evlerin önündeki kırmızı büyük posta kutusu (`PostaKutusu01`, Villamar'da 168) evden kalkacak; direkli küçük kutu gelecek, ev başına bir tane.
+- **Y:** Yolların orta çizgisi kalkacak (`AraziUret.py` `CIZGI_*`); araba yok.
+- **K:** Arka bahçe havuzları (`Havuz01`, 32) kaldırılacak; havuz için yeni model yapılmayacak.
+- **K ve T:** Yerleşim hâlâ mükemmel değil, bazı meydanlar boş.
+
+Denenmedi: duvar fenerleri ve yaslanan eşyalar; derlemede FPS (S adımı).
 
 ### Oturum 36 · yapılanlar
 
@@ -128,7 +133,7 @@ Hiçbiri Safa tarafından oyunda denenmedi:
 
 **Çarpışma ve modeller**
 - ✓ Denizdeki teknelere konunca suya düşülüyordu: balıkçı teknelerinde çarpışma yoktu, avcı teknesininki su seviyesinde düzdü. Oturum 29'da bütün teknelere görünüşlerinden çarpışma verildi (prefab kurucu); limandaki iki tekneye konma denendi. Avcı tekneleri (M9) deniz bölgesi dizilmediği için henüz oyunda yok.
-- Bacalar: çarpışma Oturum 36'da modelden yeniden üretildi, bacalar katı; Safa deneyecek.
+- Bacalar: çarpışma Oturum 36'da modelden yeniden üretildi, bacalar katı.
 - Kale kapısı benzeri modelde kamera açısı değişince model bozuluyor, "git gel" oluyor (büyük olasılıkla LOD veya sadeleşme geçişi).
 - Ek modeller gerekecek; yeni ağaçlar da gerekiyor. **Ayrı bir model yapma oturumu gerekecek.**
 
@@ -260,7 +265,7 @@ Safa üç alanlı denemede **C**’yi seçti (KARARLAR "Arazi görünüşü"); b
 1. **Storky'de kalan sorunlar (Safa, Oturum 17):** Safa "başka sorunlar da var" dedi; kanat, koşma, yürüme, kamera, kapaklanma ve inişte kayma düzeltildi, Oturum 18'de kapaklanma sonrası bozulma, keskin dönüş ve kamera gecikmesi de düzeltildi; ayrıntılı polish ileride (Safa). Seçim sayfasındaki yürüme ve kapaklanma videoları eski (istenirse yenilenir). Kullanılmayan `LeylekGorunus.cs` istenirse silinir. Sonra B grubu animasyonlar (KARARLAR Genel "Leylek animasyonları").
 2. **Hız ve yükseklik dönüşümü (Safa, Oturum 18):** Hızlıyken burun yukarı kaldırılınca leylek yükseliyor ama aşırı hız kaybediyor; yükseklik kazancı yeterli, sorun hız kaybı. Hız ↔ yükseklik dönüşümü düzeltilecek: hızın tamamı yüksekliğe dönüşmemeli (iyi olmuyor) ve kanat çırpma gereksiz hale gelmemeli. İlgili kod: `LeylekHareket.UcusGuncelle` (`hiz -= yercekimi * sinP`, sürüklenme, yavaş süzülme); eski ölçüm: 18 → 12 m/s yavaşlarken ~13 m kazanılır (g = 6).
 3. **Derinlik algısı (Safa, Oturum 16):** Zeminde ve suda derinlik algısı düzeltilmeli (yükseklik ve uzaklık zor seziliyor). Olası yollar: leyleğin yere ve suya düşen gölgesi / iniş noktası işareti, su derinlik renginin ve kıyı köpüğünün belirginleşmesi, mesafe sisi ve SSAO ayarı, zeminde ayrıntı nesneleri. Safa ile seçilecek.
-4. **Uçuş ayarı 12'yi Safa dener (Oturum 16; KARARLAR'a işlendi):** Air Roll basılıyken 45°, bırakınca düz; dönüş 45 / 135°/sn; stall ve yavaş süzülme (asılı kalma yok); hız kaybı yarıya; kanat vuruşunda ve sonraki 0,5 sn'de alçalma yok; zıplama tamponu 2 katı. Ayrıntı ve sayılar aşağıdaki "Uçuş ayarı 12" notunda. Beğenilmeyen KARARLAR'da düzeltilir.
+4. **Uçuş ayarı 12 (Oturum 16; Safa denedi, iyi; Oturum 37):** Air Roll basılıyken 45°, bırakınca düz; dönüş 45 / 135°/sn; stall ve yavaş süzülme (asılı kalma yok); hız kaybı yarıya; kanat vuruşunda ve sonraki 0,5 sn'de alçalma yok; zıplama tamponu 2 katı. Ayrıntı ve sayılar aşağıdaki "Uçuş ayarı 12" notunda. Beğenilmeyen KARARLAR'da düzeltilir.
 5. Doğal süs: ağaç, kaya, çalı, çimen öbeği ve çiçek nesneleri (arazi yakından ancak bunlarla zenginleşir). Öncesinde uzak ada vekilleri önerildi (bekleyen testlerdeki uzak ayrıntı notu).
 
 ## Modeller
@@ -353,17 +358,14 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 - **Oturum 32 (Safa deneyecek):** eve ve fabrikaya birkaç kez girip çıkma; dışarıda duvar ve çit diplerinde yürüme (aynı düzeltme); gamepad ile giriş-çıkış; etkileşim noktası ve kola göre tuş (Oturum 33).
 - **Oturum 29:** test edenlerin geri bildirimi; tekneye konma, değişken zıplama, koşma 10 m/s, konma sınırı 16, yeni stamina göstergesi, açılış ekranı ve How to Play Safa'nın elinde.
-- **Dünya aktarımı (Oturum 23):** Unity'de uçarak termiklerin yeni görünüşüne ve saydamlığına, zemin renklerine, yollara ve simge yapıların yerine bakılacak.
-- **Takılma denemesi (Oturum 20):** Modellerin yanında yürü, üstlerine zıpla. Yeni davranışlar: kenarın ucunda konulmaz, dışarı kayılır; iki yüzey arasında düşemezse olduğu yere konulur. Kodla yapılan deneme yalnızca tam sıkışmayı yakalar.
-- **Oturum 18 testleri tamam (Safa, Oturum 19):** yerde hareket, eğim ve kayma, termik. Rüzgâr çizgilerinin ayarı polish olarak sonra. Doğrulanmamış şüphe: termikte ileri hız `yavasBurunAcisi` yüzünden kendiliğinden artıyor olabilir.
-- **Oturum 17 testleri tamam (Safa, Oturum 18); ayrıntılı polish ileride.** Kapaklanma ve ragdoll ayrıntısı aşağıdaki notlarda.
-- Uçuş ayarı 12 (yukarıda madde 4): Air Roll ve dönüş hızları, burnu dik tutup hızı sıfıra indirme (asılı kalmamalı), yavaş süzülmede toparlanma, duruştan kalkış ve ilk vuruş (alçalma artık 4,5 m/sn'den başlıyor ama kalkış ve vuruşta 0,5 sn muaf), vuruş başına kazanılan yükseklik (artık daha fazla; çok güçlüyse vuruş yüksekliği düşürülür), zıplama tamponu (çift zıplama hissi, istemeden uçuşa geçmeme). Önceki ayarlardan kalanlar: ağaçtan kendini bırakma, karada alçak uçuş, R2'ye karşı kanadın değeri.
+- **Dünya aktarımı (Oturum 23):** Unity'de uçarak zemin renklerine, yollara ve simge yapıların yerine bakılacak.
+- Doğrulanmamış şüphe (Oturum 18): termikte ileri hız `yavasBurunAcisi` yüzünden kendiliğinden artıyor olabilir. Rüzgâr çizgilerinin ayarı polish olarak sonra.
 - Yeni bulutlar oyunda uçarak görülecek (boy, yükseklik, sıklık).
 - **Uzak ayrıntı fazla mı? (Safa, Oturum 16):** Çok uzaktaki bulutlar bile çiziliyor, çok uzaktaki nesneler de fazla ayrıntılı geliyor gibi. Bakılacaklar: Mesh LOD eşikleri (arazi), uzak ada vekilleri (henüz yok), bulutların görünme mesafesi (şu an 6 km görüş mesafesinin tamamı, LOD yok), kamera uzak düzlemi. Performans ölçümüyle birlikte karar verilecek.
 - Kayalık yüzeylerine konma ve su sıyırma elle denenecek; su damlacıkları ajan tarafından görülemedi (kamera görüntüsü arayüzü içermiyor), yalnızca hatasız çalıştığı ölçüldü.
 - Klavyedeki takılma (sonraya): Safa build alıp deneyecek; bilgi yazısındaki (F2) kare süresi satırı yardımcı olur.
 - Mesh LOD geçişleri normal uçuş hızında (12–18 m/s) izlenecek; arazi parça sınırlarında çatlak olmadığına bakılacak.
-- Ayarlar menüsü (Oturum 28): Safa gerçek klavye, fare ve gamepad ile deneyecek; VSync ve FPS sınırı build'de de görülecek.
+- Ayarlar menüsü: VSync ve FPS sınırı build'de görülecek (menüyü Safa denedi, iyi; Oturum 37).
 - Orta ve Düşük ayarda deniz, sis ve faset görünümü RX 560'ta denenecek.
 - Nehirler ve 2 katına çıkan keşif adaları oyunda uçarak görülecek.
 - `kasif` ilk gerçek işte denenecek (`kodcu` Oturum 11'de, `usta` Oturum 13'te çalıştı).
