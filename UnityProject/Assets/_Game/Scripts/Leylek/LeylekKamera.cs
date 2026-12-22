@@ -22,6 +22,12 @@ public class LeylekKamera : MonoBehaviour
     public float yerEnAzPitch = -30f;
     public float yerEnFazlaPitch = 65f;
     public float yerBaslangicPitch = 15f;
+    [Tooltip("Yürürken kamera yüksekliğinin leyleği izleme sertliği (1/sn); küçüldükçe merdiven ve tümsekte kamera daha az oynar.")]
+    public float yerYukseklikSertligi = 8f;
+    [Tooltip("Yerdeyken saçak ya da korkuluk geçilince kameranın geri açılma sertliği (1/sn).")]
+    public float yerAcilmaSertligi = 5f;
+    [Tooltip("Kamera yüksekliği leylekten en çok bu kadar geride kalır (m).")]
+    public float yerYukseklikGecikmesi = 0.5f;
 
     // Havada
     [Header("Havada")]
@@ -99,6 +105,10 @@ public class LeylekKamera : MonoBehaviour
     readonly List<Renderer> gizlenenler = new List<Renderer>();
     float icMesafe, icAnlikMesafe, icEkPitch, disYakinKirpma;
 
+    // Yerde yükseklik süzgeci
+    float yukseklikOfseti, oncekiY, oncekiMesafe = float.MaxValue;
+    bool oncekiYerde;
+
     // Yaşam döngüsü
     void Awake()
     {
@@ -140,6 +150,9 @@ public class LeylekKamera : MonoBehaviour
         havaRot = Quaternion.Euler(yorungePitch, yorungeYaw, 0f);
         icEkPitch = 0f;
         icAnlikMesafe = icMesafe;
+        yukseklikOfseti = 0f;
+        oncekiYerde = false;
+        oncekiMesafe = float.MaxValue;
     }
 
     // İç mekân kamerası açılır ve kapanır (IcMekanGecisi)
@@ -172,6 +185,19 @@ public class LeylekKamera : MonoBehaviour
         float govdeye = Vector3.Distance(pivot + poz * Vector3.back * mesafe, leylek.transform.position + Vector3.up * yerPivotYuksekligi);
         LeylekGizle(govdeye < icGizlemeMesafesi + (leylekGizli ? 0.1f : 0f));
         return poz;
+    }
+
+    // Merdivenin basamakları kameraya geçmez: yürürken yükseklik farkı birikir ve yumuşakça kapanır.
+    // Zıplama ve uçuşta birikmez, kalan pay söner.
+    float YukseklikSuz(bool yerde, float dt)
+    {
+        float y = leylek.transform.position.y, dy = y - oncekiY;
+        if (yerde && oncekiYerde && Mathf.Abs(dy) < 1f)
+            yukseklikOfseti = Mathf.Clamp(yukseklikOfseti - dy, -yerYukseklikGecikmesi, yerYukseklikGecikmesi);
+        yukseklikOfseti *= Mathf.Exp(-yerYukseklikSertligi * dt);
+        oncekiY = y;
+        oncekiYerde = yerde;
+        return yukseklikOfseti;
     }
 
     Vector3 IcYukselme(float ekPitch) => Vector3.up * (icEkYukseklik * Mathf.Clamp01(ekPitch / 40f));
@@ -271,10 +297,15 @@ public class LeylekKamera : MonoBehaviour
         float mesafe = Mathf.Lerp(yerMesafe, Mathf.Lerp(havaMesafeYavas, havaMesafeHizli, hizOran) + frenEkMesafe * frenW, w);
         Vector3 pivot = leylek.transform.position + Vector3.up * Mathf.Lerp(yerPivotYuksekligi, havaPivotYuksekligi, w);
 
+        pivot.y += YukseklikSuz(durum == LeylekHareket.Durum.Yerde, dt);
+
         if (icMekan) rot = IcMekanPozu(ref pivot, rot, dt, out mesafe);
         Vector3 geri = rot * Vector3.back;
         if (!icMekan && Physics.SphereCast(pivot, carpismaYaricapi, geri, out RaycastHit hit, mesafe, carpismaKatmanlari, QueryTriggerInteraction.Ignore))
             mesafe = Mathf.Max(0.3f, hit.distance);
+        // Yerde: engel (saçak, korkuluk) kamerayı hemen yaklaştırır, bitince kamera zıplamadan açılır
+        if (!icMekan && w <= 0f && mesafe > oncekiMesafe) mesafe = Mathf.Lerp(oncekiMesafe, mesafe, 1f - Mathf.Exp(-yerAcilmaSertligi * dt));
+        oncekiMesafe = mesafe;
 
         Vector3 konum = pivot + geri * mesafe;
         konum.y = Mathf.Max(konum.y, denizUstuEnAz);

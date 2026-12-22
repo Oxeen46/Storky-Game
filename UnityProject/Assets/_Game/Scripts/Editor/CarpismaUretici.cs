@@ -149,6 +149,9 @@ namespace Storky.Editor
             }
 
             sekiller.RemoveAll(s => s.mesh == null);
+            // merdivende basamakların üstüne görünmez düz rampa (Safa, Oturum 39)
+            if (MerdivenRampasi.merdivenliler.Contains(CarpismaOlcum.Aile(model)))
+                foreach (Mesh r in MerdivenRampasi.Uret(MeshBirlestir(Adalar(ornek, false)), model)) sekiller.Add((r, true));
             k.parca = sekiller.Count; k.icbukey = sekiller.Any(s => !s.disbukey);
             EskileriKaldir(ornek);
             if (sekiller.Count > 0) Yaz(ornek, model, sekiller, tac); else AssetDatabase.DeleteAsset(Yol(model));
@@ -543,7 +546,7 @@ namespace Storky.Editor
         }
 
         // Noktalardan en çok ~50 köşeli kabuk (PhysX'in 255 yüz sınırının çok altında)
-        static Mesh Kabuk(IEnumerable<Vector3> kaynak)
+        public static Mesh Kabuk(IEnumerable<Vector3> kaynak)
         {
             var hepsi = kaynak.ToList(); if (hepsi.Count < 4) return null;
             var P = new List<Vector3>();

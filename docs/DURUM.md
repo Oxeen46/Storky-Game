@@ -8,7 +8,28 @@
 
 ## Sıradaki
 
-### Oturum 39 · K adımı yapıldı (K1 + K2), sırada T
+### Oturum 39 · T adımı, merdivenler ve 96 hata notu bitti; sırada S
+
+**Safa test edecek:** build alıp aynı arkadaşa verir. 96 notun yerine tek tek bakıldı, açık kalan yok; hepsi `HataNotlari/Tamamlananlar.txt`te işaretli (Unity "Hata notlari" penceresinde gizlenebilir).
+
+**Merdiven standardı uygulandı (Safa onayladı; MODEL_STANDARDI bölüm 10a).**
+- Basamakların üstünde görünmez düz rampa var (`Editor/MerdivenRampasi.cs`, prefab kurucu ekler; merdivenli model `merdivenliler` listesine yazılır). Leylek basamakta yumuşak yükselir, kamera küçük iniş çıkışı izlemez (`LeylekHareket.GorselOfset`, `LeylekKamera.YukseklikSuz`).
+- Yeniden yapılan merdivenler: Launch Tower, deniz feneri, iki kazıklı ev, fabrikanın içi, cankurtaran kulesi (basamaklar 69 cm'ydi), çan kulesinin kaidesi (34 cm'ydi). Duvara yaslanan el merdivenleri dekordur.
+- Yerdeyken saçak ya da korkuluk geçilince kamera zıplamadan açılır (`yerAcilmaSertligi`). Kamera saçağa ilk değdiğinde yine hemen yaklaşır (evin içine girmesin diye; kazıklı evin kapısından inerken ~30 cm).
+- **Denendi (Play):** 9 merdiven türü ve bina, yürüyerek ve koşarak, inerek ve çıkarak: takılma ve havada kalma yok.
+
+**T1 ve T2 · meydan, liman, fabrika, plaj, park (`Kaynak/Dunya/MeydanPark.mjs`, zincirin yeni son adımı).**
+- **Featherby:** Plume Square, Harbor Square, rıhtım, StorkWorks (kazan → motor → boru hattı → fabrika, yükleme alanı), Launch Tower (yeni kapı ve pencereler, tepede kuş bayrağı), deniz feneri çevresi, güney çayırında South Meadow Rest.
+- **Villamar:** Fountain Square, Nonna's Corner, Fisherman's Corner, South Beach (21 şemsiye, 42 şezlong; cankurtaran kulesi denize bakar, merdiveni karada).
+- **Parklar:** Patikalar ve banklar düzeldi; River Green nehrin kuzeyine çekildi, Old Town Gardens küçüldü.
+- **Genel:** Tezgâhsız duran pazar eşyası ve tek başına kalan kısa çitler kalktı; 3 sandalye, 3 kafe masası ve tabure çeşidi; çeşmelerin suyu akıyor; çamaşır ipi yalnızca iki ev arasında (10).
+- **Keşif adaları (not 43–45):** Rookstone Fort (kapı, sur, avlu, kışla, toplar) ve Windmill Knoll (değirmen terası, patikalar, seyir yeri) dizildi. Twisty Canyon ve Sunny Lagoon planda hazır, Unity'de dizili değil.
+- **Yeni ve yenilenen modeller Safa'nın onayını bekliyor:** KalkisKulesi01, DenizFeneri01, KazikliKusEvi01/02, FabrikaIc, LifeguardTower01, CanKulesi02, Sandalye02/03, Tabure01, KafeMasasi02/03.
+- **Denetimde kalanlar** (kabul edildi): Market Street'in dükkân önü eşyası, bitişik evler, koli istifi, 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter).
+
+**S'de yapılacak:** ölçüm build'i (Safa alır), iç mekân pencere görüntüleri, arkadaşın yeniden testi. T'de FPS ölçülmedi.
+
+### Oturum 39 · K adımı (K1 + K2)
 
 **K · eşya kuralları iki ana adada uygulandı (Safa test edecek).** Plan onayı beklenmedi (Safa: tek seferde bitir). Önce/sonra çizimleri: `Others/Storky-Others/BolgePlani/K_EsyaYerlesimi/Onizleme.html`. Kurallar `Kaynak/Dunya/EsyaKurallari.mjs`te (zincirin son adımı, YERLESTIRME "Dosyalar").
 - **Konut çitleri:** Arka bahçenin yan ve arka sınırında tek sıra, kesintisiz; ön bahçe açık, kapı yok. Komşuyla çift çit kalmadı.
@@ -19,14 +40,6 @@
 - **Denetim 909 → 71 madde, sıkışma 815 → 1.** Kalanlar: 48 yolda eşya (Market Street dükkân önü, istenen), 10 bitişik çatı, 6 koli istifi ve 2 L biçimli ev köşesi (yanlış alarm), 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter). Denetim aralığı artık gerçek duvardan ölçer.
 - **Denendi:** Play'de leylek 35 kemerin hepsinden yürüyerek geçti. Çit boyları ve sokaklar oyunda tek tek gezilmedi, denetimle ölçüldü. 38 bölge, çim engelleri, harita ve uzak ada vekilleri yenilendi.
 - **Hobi bahçesi çiti** ahşap kaldı; Safa'nın kararı bekleniyor ("Alınacak kararlar").
-- **T'ye kalanlar:** River Green'in patikası nehrin içinden geçiyor; park planı nehrin kuzeyine çekilecek (yol değişir, arazi yeniden üretilir). Dükkân önündeki ekmek, peynir ve sebze sepetleri tezgâhsız, yerde duruyor.
-
-**Safa'nın K sonrası notları (Oturum 39):** Kuş Adası önceki sürüme göre gayet iyi. T'ye eklenenler:
-- Meydanlarda hâlâ alakasız eşya var, bazı meydanlar boş duruyor; bir kısmı model eksikliğinden. Meydandaki sandalyeler dümdüz, sandalye çeşidi artırılabilir.
-- Hareket etmesi gereken modeller duruyor: meydan çeşmesinin suyu (`MeydanCesmesi01_Su` ayrı parça, hareketi yok).
-- **Launch Tower** (`KalkisKulesi01`): kapı ve pencere yerleri kötü; tepedeki üçgen bayrak sallanmıyor. Yeni bayrak yapılmaz, yerine kuş bayrağı (`BayrakDirek02`) konur. Bayrak kule modelinin parçası, önce modelden çıkarılır.
-- **96 hata notu:** Açık kalanlar T'de 11, 24, 27, 28, 29, 32, 72; keşif adalarında (L) 43, 44, 45. Diğerleri biten adımlarda ele alındı; hepsi oyunda tek tek yeniden gezilmedi. S'de build'den önce 96 yerin hepsine bakılır.
-- **Merdiven:** Araştırma yapılmadı. Kodda görülen neden: `LeylekHareket` yürürken yüksekliği tek karede yeni basamağa eşitliyor (0,5 m'ye kadar). Öneri: T'den sonra, build'den önce ayrı adım.
 
 ### Oturum 38 · M kontrolü ve Y adımı bitti
 
@@ -45,9 +58,8 @@
 - **Yenilenenler:** 38 bölge, çim engelleri, harita, uzak ada vekilleri. Denetim 953 → 909 madde; "yolda eşya"nın hepsi Market Street'in dükkân önü eşyası (istenen). Kalan "sıkışma" 815 → K.
 - **Deniz feneri** camları cam standardına uydu.
 - **Bilinen:** Bölge dizildikten sonra Unity editöründe silinen parçalar ekranda kalabiliyor (çizim önbelleği); Play'e girince ya da kod yenilenince düzelir, oyunu etkilemez.
-- **Parklar:** Yerleri, patikaları ve ağaçları var; asıl tasarımları (demir çit, giriş kemeri, meydan düzeni) T adımında.
 
-Dünya düzeltme planında P, A, M, Y ve **K (Oturum 39)** bitti. Sırada **T · elle tasarlanan yerler**. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
+Dünya düzeltme planında P, A, M, Y, K ve **T (Oturum 39)** bitti. Sırada **S · son kontrol ve ölçüm**. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
 1. Planın sırası, bugün hangi adımın yapılacağı ve o adımda neler yapılacağı (kısa maddeler).
 2. Bu adım için gereken araçlar ve açık olması gerekenler; Safa açar.
 3. Varsa adımın başında Safa'ya sorulacaklar (numaralı liste, önerili).
@@ -56,7 +68,6 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 
 | Adım | Açık olmalı | Not |
 | --- | --- | --- |
-| T · Elle tasarlanan yerler | Unity | `HataNotlari/Tasarimlar.html` temel alınır. |
 | S · Son kontrol ve ölçüm | Unity; Safa build alır | Ölçüm derlemesi. |
 
 ### Oturum 37 · M adımı yapıldı
@@ -77,9 +88,6 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
 
 ### Safa'nın test notlarından kalanlar (Oturum 37)
 
-- **K:** Evlerin önündeki kırmızı büyük posta kutusu (`PostaKutusu01`, Villamar'da 168) kalkacak; yerine ev başına bir `PostaKutusu03`.
-- **K:** Arka bahçe havuzları (`Havuz01`, 32) kaldırılacak; havuz için yeni model yapılmayacak.
-- **K ve T:** Yerleşim hâlâ mükemmel değil, bazı meydanlar boş.
 - Denenmedi: duvar fenerleri ve yaslanan eşyalar; derlemede FPS (S adımı).
 
 ### Oturum 36 · yapılanlar
@@ -123,7 +131,6 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
 - **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar"; Safa, Oturum 34: model yok, ek iş yok).** HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
 - FıstıkÇamı gövdesi ortada kırık gibi görünüyor (M'de ele alınmadı).
 - **Su ve leylek (Safa, Oturum 38; yalnızca fikir, karar değil):** Kıyıdan suya yürüyerek girme ayrı konuşulacak. Suya batma derinliği de değişecek: şimdi suya biraz değince düşülüyor; fikir, leylek ancak tamamen batınca düşmesi.
-- **Merdiven standardı (Safa, Oturum 38; şimdilik yalnızca not):** Deniz fenerinin merdivenini çıkarken kamera çok sarsılıyor; merdivenlerde iniş çıkış çok sert, leylek basamaktan basamağa bir anda ışınlanıyor gibi. Oyunda başka merdivenler de var ve standardımız yok. Önce 3D oyunlarda merdivenin ve karakterin merdivende nasıl yapıldığı araştırılacak (rampa çarpışması, basamak yumuşatma, kamera yüksekliğini süzme, ayak yerleştirme), sonra bütün merdivenler için bir standart yazılıp uygulanacak.
 - Su derinliği nasıl yapılacak (shader, derinlik dokusu, kıyı geçişi) ve performansa etkisi.
 - Test sonuçlarından çıkan oyun hissi değişiklikleri.
 - "Alınacak kararlar"daki eski açık konular: eski evler, ev numarasının yeri, tabelalar, dolaşan canlılar.

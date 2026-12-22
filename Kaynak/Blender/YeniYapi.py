@@ -582,8 +582,9 @@ def CanKulesi02():
     yassi(n)
     mahya_hafif(n)
     KASA, SIVA = ["D6.10", "D6.9"], "D7.12"
-    for i, (w, z0, z1) in enumerate(((9.0, -1.5, 0.35), (8.2, 0.35, 0.7), (7.4, 0.7, 1.035))):   # üst üste: aynı düzlemde taban yok
-        n.kutu((0, 0, (z0 + z1) / 2), (w, w, z1 - z0), ["D6.8", "D6.9", "D6.10"][i], pah=0.06, alt=(i == 0))
+    for i in range(6):                                           # merdiven standardı: 17 cm basamak, 25 cm derinlik; üst üste, aynı düzlemde taban yok
+        w, z0, z1 = 9.9 - i * 0.5, -1.5 if i == 0 else i * 0.1725, (i + 1) * 0.1725
+        n.kutu((0, 0, (z0 + z1) / 2), (w, w, z1 - z0), ["D6.8", "D6.9", "D6.10"][i % 3], pah=0.03, alt=(i == 0))
     ALT, UST, w0 = 1.05, 17.2, 6.4
     k = 0.17
 
@@ -1050,7 +1051,7 @@ def kazikli_ev(ad, tohum, W, D, siva, kepenk, kapi, yuk=1.9, ikinci=False):
             blok(n, (x, (y0 + y1) / 2, (z0k + z1k) / 2 + 0.05), ((W + 0.5) / mm - 0.02, math.hypot(y0 - y1, 0.25), 0.07), SAMAN, (-16, 0, 0))
     X, Yo = PW / 2 - 0.12, py + PD / 2 - 0.12
     mer = -PW / 2 + 0.95 if not ikinci else PW / 2 - 0.95  # merdiven boşluğu
-    ips = [((-X, Yo), (mer - 0.5, Yo)), ((mer + 0.5, Yo), (X, Yo)), ((X, Yo), (X, D / 2 + 0.2)), ((-X, Yo), (-X, D / 2 + 0.2))]
+    ips = [((-X, Yo), (mer - 0.58, Yo)), ((mer + 0.58, Yo), (X, Yo)), ((X, Yo), (X, D / 2 + 0.2)), ((-X, Yo), (-X, D / 2 + 0.2))]
     for a, b in ips:
         L = math.dist(a, b)
         if L < 0.3:
@@ -1063,11 +1064,35 @@ def kazikli_ev(ad, tohum, W, D, siva, kepenk, kapi, yuk=1.9, ikinci=False):
             for i in range(kk):
                 P = [(a[0] + (b[0] - a[0]) * (i + t) / kk, a[1] + (b[1] - a[1]) * (i + t) / kk, zf + zz - sark * 4 * t * (1 - t)) for t in (0, 0.5, 1)]
                 n.boru(P, 0.018, "D5.8", 3, kapak=False)
-    for s in (-1, 1):                                      # merdiven
-        n.boru([(mer + s * 0.34, Yo + 0.1, zf), (mer + s * 0.34, Yo + 1.15, -0.5)], 1.0, "D3.3", kesit=[(-0.04, -0.07), (0.04, -0.07), (0.04, 0.07), (-0.04, 0.07)], yukari=(0, 0, 1))
-    for i in range(8):
-        t = (i + 0.5) / 8
-        blok(n, (mer, Yo + 0.1 + 1.05 * t, zf - (zf + 0.5) * t), (0.64, 0.2, 0.05), "D3.4")
+    # merdiven: platformun önünde sahanlık, sonra ön kenar boyunca yana iner. Basamak ~11,5 cm, eğim ~28 derece,
+    # genişlik 1,2 m: kuş boyu merdiven standardı (Safa, Oturum 39)
+    yan = 1 if not ikinci else -1                          # iniş yönü
+    MG, YK = 1.2, py + PD / 2
+    ym = YK + MG / 2 + 0.02
+    blok(n, (mer, ym, zf - 0.045), (1.24, MG, 0.09), "D3.4")
+    for q in (-0.52, 0.52):
+        n.silindir((mer - yan * 0.5, ym + q, -1.8), (mer - yan * 0.5, ym + q, zf - 0.08), 0.09, "D3.7", 6, kapak=(False, False))
+        n.silindir((mer + yan * 0.5, ym + q, -1.8), (mer + yan * 0.5, ym + q, zf - 0.08), 0.09, "D3.6", 6, kapak=(False, False))
+    inis = zf + 0.7
+    adet = round(inis / 0.115)
+    yuks, der = inis / adet, 0.215
+    xb = mer + yan * 0.62
+    for i in range(adet):
+        blok(n, (xb + yan * der * (i + 0.5), ym, zf - yuks * (i + 1) - 0.025), (der + 0.03, MG - 0.1, 0.05), ("D3.4", "D3.5", "D3.9")[i % 3])
+    xe, ze = xb + yan * der * adet, zf - inis
+    for q in (-MG / 2 + 0.05, MG / 2 - 0.05):              # limon kirişi
+        n.boru([(xb - yan * 0.02, ym + q, zf - 0.13), (xe, ym + q, ze - 0.13)], 1.0, "D3.3", kesit=[(-0.04, -0.11), (0.04, -0.11), (0.04, 0.09), (-0.04, 0.09)], yukari=(0, 0, 1))
+    orta = adet // 2
+    for q in (-MG / 2 + 0.1, MG / 2 - 0.1):
+        n.silindir((xb + yan * der * orta, ym + q, -1.8), (xb + yan * der * orta, ym + q, zf - yuks * orta - 0.12), 0.07, "D3.7", 6, kapak=(False, False))
+    # dış yanda ve sahanlığın ucunda korkuluk
+    yd = ym + MG / 2 - 0.05
+    noktalar = [(mer - yan * 0.57, YK + 0.08, zf), (mer - yan * 0.57, yd, zf), (xb, yd, zf)]
+    noktalar += [(xb + yan * der * adet * t, yd, zf - inis * t) for t in (0.33, 0.66, 0.97)]
+    for q in noktalar:
+        n.silindir(q, (q[0], q[1], q[2] + 0.62), 0.045, "D3.3", 4, kapak=(False, True))
+    for zz in (0.58, 0.32):
+        n.boru([(q[0], q[1], q[2] + zz) for q in noktalar], 0.03 if zz > 0.5 else 0.02, "D3.4", 4)
     # yaşam izleri: fener, balık sepeti, saksılar
     n.boru([(W / 2 - 0.05, yv, zf + 1.35), (W / 2 - 0.05, yv + 0.3, zf + 1.42)], 0.02, "D11.1", 5)
     n.torna([(0.03, -0.22), (0.07, -0.19), (0.085, -0.03), (0.1, -0.01), (0.02, 0.05), (0, 0.06)], ["D11.1", "D14.1", "D11.1", "D11.1", "D11.1"], 6, (W / 2 - 0.05, yv + 0.3, zf + 1.38), acik=True)

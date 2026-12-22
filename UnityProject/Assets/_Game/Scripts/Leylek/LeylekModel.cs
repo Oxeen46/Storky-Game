@@ -202,6 +202,9 @@ public class LeylekModel : MonoBehaviour
         float sendeleme = ucuyor && tacT < 1f ? sendelemeGenligi * Mathf.Sin(tacT * Mathf.PI * 6f) * (1f - tacT) : 0f;
         pivot.localRotation = Quaternion.Euler(-gorselPitch + takla + sendeleme * 0.5f, 0f, -gorselRoll + oturma + sendeleme);
 
+        // basamakta gövde yeni yüksekliğe yumuşak oturur
+        if (!yigilma.Acik) pivot.localPosition = new Vector3(0f, hareket.merkezYuksekligi + hareket.GorselOfset, 0f);
+
         bool izAcik = ucuyor && hareket.Hiz > izHizi;
         if (izSag) izSag.emitting = izAcik;
         if (izSol) izSol.emitting = izAcik;

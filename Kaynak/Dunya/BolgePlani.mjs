@@ -563,6 +563,14 @@ export function adaPlani(adaAd, eskiGruplar) {
             const a = ekle(q, n, -Math.min(5, iceri * 0.5));
             if (girisUzak(a, 7) && serbest(a, 2.2, { sinir: 2.2 })) P_koy(pk.agac[i % 2], a, t * 13, "Ağaç sırası: halka patikanın dış yanında gölge, iç taraf açık çim", { olcek: pk.agacOlcek, r: 2.2 });
         }
+        // Büyük parkta çimin kenarına iki ağaç kümesi: orta açık kalır, geniş çim boş durmaz (Oturum 39)
+        if (A > 6000) for (const kay of [0.2, 0.62]) {
+            const h = boyunca(halka, s0 + halkaL * kay, true).q, k = [h[0] + (M[0] - h[0]) * 0.42, h[1] + (M[1] - h[1]) * 0.42];
+            const kume = [[0, 0], [5.6, 1.4], [1.6, 5.8]].map(([a, b]) => ekle(k, [a, b]));
+            if (!kume.every((q) => serbest(q, 2.4, { sinir: 6 }))) continue;
+            kume.forEach((q, i) => P_koy([F ? "Yaprak03" : "Yaprak01", "Yaprak02", pk.agac[1]][i], q, i * 97, "Ağaç kümesi: geniş çimde gölge", { olcek: (F ? 0.85 : 1) * (i ? 1 : 1.05), r: 2.4 }));
+            const b = ekle(k, [2.4, 2.4]); if (dolu.bos(b, 0.5)) P_koy(pk.bank, b, bakis(fark(M, b)), "Bank: ağaç kümesinin gölgesinde");
+        }
         // Çit dibinde çalı: sınırı yeşille doldurur
         for (let t = 3; t < cizgiBoyu([...sinir, sinir[0]]); t += 7) {
             const { q, yon } = boyunca(sinir, t, true), n = icYon(q, yon), c = ekle(q, n, 1.6);
@@ -571,10 +579,10 @@ export function adaPlani(adaAd, eskiGruplar) {
         // Bank, çöp kutusu ve lamba: halka boyunca; banklar iç yana, açık çime bakar
         for (let t = 15, i = 0; t < halkaL - 5; t += 22, i++) {
             const { q, yon } = boyunca(halka, s0 + t, true), n = icYon(q, yon);
-            const b2 = ekle(q, n, yolGen / 2 + 1.0);
+            const b2 = ekle(q, n, -(yolGen / 2 + 1.35));   // ağaç sırasının altında, patikanın dış yanında (Oturum 39)
             if (girisUzak(b2, 8) && serbest(b2, 0.8)) {
-                P_koy(pk.bank, b2, bakis(n), "Bank: halka patika kenarında, açık çime bakar");
-                const c = ekle(b2, birim(yon), 1.6);
+                P_koy(pk.bank, b2, bakis(n), "Bank: patika kenarında ağaç gölgesinde, açık çime bakar");
+                const c = ekle(b2, birim(yon), F ? 1.2 : 1.3);
                 if (i % 2 === 0 && serbest(c, 0.35)) P_koy("CopKutusu01", c, 0, "Çöp kutusu: bankın yanında");
             }
             const l = ekle(boyunca(halka, s0 + t + 11, true).q, n, -(yolGen / 2 + 0.9));

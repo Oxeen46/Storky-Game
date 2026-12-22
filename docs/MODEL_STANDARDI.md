@@ -207,6 +207,17 @@ Karar iki soruyla verilir: leylek buna çarpar mı, üstüne konar mı? Önce bo
 - **Uygulama:** Şekli Unity'de prefab kurucu üretir (`CarpismaUretici.cs`): en sade şekli dener, görünüşle ölçer, sınırı geçene kadar parça ekler. Yeni model sınıfını boyutundan ve plandaki türünden kendisi alır; uymuyorsa `ozel` listesine yazılır. Prefab'a elle collider eklenmez (sonraki kurulumda silinir). FBX'teki `_Carpisma` mesh'i yalnızca kit, iskele, çalı ve gövdesi ayrılmayan ağaçta kullanılır.
 - **Kontrol:** Her kurulum sonucu `Others/Storky-Others/Carpisma/Siniflar.csv` dosyasına yazar. `Storky/Dunya/Carpisma vitrini` yalnızca sınırı geçemeyenleri ve her sınıftan birkaç örneği gösterir.
 
+## 10a. Merdivenler (Safa, Oturum 39)
+
+| Konu | Kural |
+| --- | --- |
+| Basamak yüksekliği | İnsan adasında 15–18 cm, Kuş Adası'nda 10–12 cm. Patikadaki taş basamak (Basamak01) kuş ölçeğinde 8 cm olabilir. |
+| Eğim ve genişlik | Eğim en çok ~35°. Genişlik en az 1,2 m; Kuş Adası'ndaki evlerde 1,1 m olabilir. |
+| Baş ve son | Zeminle ve üst katla aynı hizada; arada boşluk kalmaz. Uzun merdivende düz sahanlık olur. |
+| Çarpışma | Her zaman basamakların üstünde düz rampa; korkuluk katıdır. Rampayı prefab kurucu üretir: modelin adı `MerdivenRampasi.cs`'deki `merdivenliler` listesine yazılır. |
+| El merdiveni | Duvara yaslanan ve dik olan merdiven dekordur, rampa almaz. |
+| Kontrol | Yeni merdiven Play'de yürüyerek ve koşarak inilip çıkılarak denenir. |
+
 ## 11. Dosyalar, isimler ve dışa aktarma
 
 | Konu | Kural |

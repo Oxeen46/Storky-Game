@@ -13,6 +13,7 @@ Shader "Storky/Dunya"
         _OrtamGucu ("Ortam ışığı gücü", Range(0, 2)) = 1
         [Toggle(_IC_MEKAN)] _IcMekan ("İç mekân (lamba ışığı, sis yok)", Float) = 0
         [Toggle(_DALGA)] _Dalga ("Bez: rüzgârda dalgalanır", Float) = 0
+        [Toggle(_AKAN_SU)] _AkanSu ("Çeşme suyu: ortadan dışa ve aşağı akar", Float) = 0
     }
 
     SubShader
@@ -33,6 +34,7 @@ Shader "Storky/Dunya"
             half _FasetGucu;
             half _IcMekan;
             half _Dalga;
+            half _AkanSu;
         CBUFFER_END
 
         TEXTURE2D(_BaseMap);
@@ -69,6 +71,7 @@ Shader "Storky/Dunya"
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             // iç mekân: nokta ışıklar yalnızca IcMekan materyalinde hesaplanır (Oturum 32)
             #pragma shader_feature_local_fragment _IC_MEKAN
+            #pragma shader_feature_local_fragment _AKAN_SU
             #pragma multi_compile_fragment _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_instancing
             #pragma shader_feature_local_vertex _DALGA
@@ -114,6 +117,20 @@ Shader "Storky/Dunya"
                 return lerp(cam, half3(0.50, 0.64, 0.72), 0.55 * yan * yan * yan);
             }
 
+            // Çeşme suyu (KARARLAR "Meydan çeşmesi"): parçanın pivotu çeşmenin ortasıdır. Açık renkli çizgiler havuzda
+            // ortadan dışa halka halka, dökülen suda aşağı doğru akar.
+            half3 AkanSuRengi(half3 albedo, float3 os, float3 n)
+            {
+                float r = length(os.xz), aci = atan2(os.x, os.z);
+                half dik = smoothstep(0.75, 0.45, n.y);
+                float yol = r * 5.0 - os.y * 5.5 - _Time.y * 5.0;
+                float dalgali = yol + 0.7 * sin(aci * 5.0 + _Time.y * 0.6) + 0.4 * sin(aci * 11.0 - _Time.y * 0.9);
+                half serit = smoothstep(0.55, 0.95, sin(dalgali));
+                half parca = saturate(0.6 + 0.7 * sin(aci * 7.0 + floor(dalgali / 6.2832) * 2.4));   // halka kesik kesik
+                half beyazlik = serit * parca * lerp(0.38, 0.8, dik);
+                return lerp(albedo, half3(0.80, 0.95, 0.97), beyazlik);
+            }
+
             Cikti Kose(Girdi g)
             {
                 Cikti c = (Cikti)0;
@@ -136,6 +153,9 @@ Shader "Storky/Dunya"
                 float3 n = normalize(c.normalWS);
                 #if !defined(_IC_MEKAN)
                     albedo = CamRengi(albedo, c.uv, c.uvYuzey, n, c.positionWS);
+                #endif
+                #if defined(_AKAN_SU)
+                    albedo = AkanSuRengi(albedo, TransformWorldToObject(c.positionWS), n);
                 #endif
 
                 // güneş ve gölge

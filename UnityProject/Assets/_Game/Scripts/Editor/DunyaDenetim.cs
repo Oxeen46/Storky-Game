@@ -148,7 +148,7 @@ namespace Storky.Editor
         static string ModelAdi(string ad) { int i = ad.IndexOfAny(new[] { ' ', '(' }); return i > 0 ? ad.Substring(0, i) : ad; }
         static bool Iceren(string model, string[] liste) { foreach (var l in liste) if (model.StartsWith(l) || model.Contains(l)) return true; return false; }
         // ayak ya da kazık üstünde duran, köşesinin altı bilerek boş yapılar
-        static readonly string[] ayakliYapi = { "Boru", "Rihtim", "Iskele", "Kopru", "PipeBridge", "Conveyor", "YuruyusYolu", "Kazikli" };
+        static readonly string[] ayakliYapi = { "Boru", "Rihtim", "Iskele", "Kopru", "PipeBridge", "Conveyor", "YuruyusYolu", "Kazikli", "SurDuvari", "KaleKapisi", "DegirmenKanat" };
 
         static bool Bina(Esya e) => e.tur == "Evler" || e.tur == "Yapilar";
 
@@ -171,7 +171,7 @@ namespace Storky.Editor
         // masa ile sandalyesi, tezgâh ile malı: birlikte duran takım sıkışma sayılmaz (EsyaKurallari.mjs ile aynı liste)
         static readonly string[][] takimlar =
         {
-            new[] { "Masa01", "Sandalye01", "Cardak01", "PiknikSepeti", "SallananSandalye01", "KafeMasasi01", "Semsiye01" },
+            new[] { "Masa01", "Sandalye0", "Tabure01", "Sezlong01", "Pergola01", "KafeMasasi", "Cardak01", "PiknikSepeti", "SallananSandalye01", "KafeMasasi01", "Semsiye01" },
             new[] { "MeyveTezgahi", "BalikTezgahi", "CicekTezgahi", "PazarCardagi", "MeyveKasasi", "SebzeSepeti", "EkmekSepeti", "UnCuvali", "PeynirYigini", "BalikKasasi", "BalikKovasi", "KarpuzYigini", "KabakYigini", "ZeytinKupu", "CicekKasasi", "MeyveArabasi" },
         };
         // yan yana dizilen rıhtım, iskele ve yol parçaları: aralarına ve yanaşan tekneye olan boşluk bilerek var

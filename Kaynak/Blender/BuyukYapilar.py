@@ -96,13 +96,17 @@ def DenizFeneri01():
                 if g.random() < 0.6:
                     n.tas(g.uniform(-0.3, 0.3), 3.56 * ap, z, g.uniform(0.45, 0.75), 0.28, 0.05, ["D6.2", "D6.4", "D6.5"], 0.04)
     # merdiven
-    for i in range(5):
-        n.kutu((0, 3.55 + 0.3 * i, (1.52 - 0.3 * i - 1.0) / 2), (1.7, 0.32, 1.52 - 0.3 * i + 1.0), ("D6.9", "D6.10")[i % 2], alt=False)
+    # basamak 11,5 cm, genişliği 25 cm, eğim ~25 derece: kuş boyu merdiven standardı (Safa, Oturum 39)
+    B, YB, YS = 1.5 / 13, 0.25, 3.55
+    for i in range(13):
+        ust = 1.5 - B * i
+        n.kutu((0, YS + YB * i, (ust - 1.0) / 2), (1.7, YB + 0.02, ust + 1.0), ("D6.9", "D6.10")[i % 2], alt=False)
+    yson = YS + YB * 13
     for s in (-1, 1):
-        n.ag([(s * 0.85, 3.4, -1), (s * 1.1, 3.4, -1), (s * 1.1, 5.0, -1), (s * 0.85, 5.0, -1),
-              (s * 0.85, 3.4, 1.62), (s * 1.1, 3.4, 1.62), (s * 1.1, 5.0, 0.42), (s * 0.85, 5.0, 0.42)],
+        n.ag([(s * 0.85, 3.4, -1), (s * 1.1, 3.4, -1), (s * 1.1, yson, -1), (s * 0.85, yson, -1),
+              (s * 0.85, 3.4, 1.66), (s * 1.1, 3.4, 1.66), (s * 1.1, yson, 0.14), (s * 0.85, yson, 0.14)],
              [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "D6.10")
-        n.torna([(0.17, 0.4), (0.17, 0.62), (0.2, 0.66), (0.12, 0.8), (0, 0.84)], "D7.5", 8, (s * 0.975, 4.9, 0), acik=True)
+        n.torna([(0.17, -0.6), (0.17, 0.34), (0.2, 0.38), (0.12, 0.52), (0, 0.56)], "D7.5", 8, (s * 0.975, yson - 0.1, 0), acik=True)
     # teras kenarı: beyaz babalar ve halat
     aci = sorted((a + 360) % 360 for a in (57, 28, 0, -30, -60, -90, -120, -150, 180, 152, 123))
     pts = [Vector((math.cos(math.radians(a)) * 3.45, math.sin(math.radians(a)) * 3.45, 0)) for a in aci]
@@ -195,6 +199,144 @@ def DenizFeneri01():
     n.prizma([(-0.75, 19.45), (-1.0, 19.4), (-0.92, 19.55), (-1.0, 19.7), (-0.75, 19.65)], 0.05, "D11.1", eksen='y')
     n.prizma([(-0.45, 20.12), (-0.15, 19.98), (0.18, 20.0), (0.3, 20.12), (0.42, 20.3), (0.78, 20.27), (0.45, 20.4), (0.34, 20.36), (0.2, 20.2), (-0.1, 20.25)], 0.06, "D11.10", eksen='y')
     n.bitir("Yapilar", [((0.75, 1, 0.35), 1.05), ((-1, -0.7, 0.55), 1.05), ((0.12, 1, 0.12), 1.0)], True)
+
+
+# ---------------------------------------------------------------- Kalkış kulesi
+@model
+def KalkisKulesi01():
+    """Launch Tower: taş kaideli, sekiz yüzlü, kırmızı beyaz şeritli kule; tepede çepeçevre ahşap kalkış platformu,
+    +Y yönünde kalkış rampası. Kapı ve pencereler yüzlerin tam ortasında, üst üste sıralıdır. Kuş boyu. Bayrak ayrı
+    modeldir (BayrakDirek02), platformun arka kenarına dünya planından konur. Platform üstü z = 15,4 m."""
+    n = Nesne("KalkisKulesi01", 39)
+    K = 8
+    ap = math.cos(math.pi / K)
+    Z0, Z1, PZ = 0.9, 13.2, 15.4
+
+    def r(z):
+        t = min(1, max(0, (z - Z0) / (Z1 - Z0)))
+        return 2.05 + 0.85 * (1 - t) ** 1.5
+
+    # kaide: iki kademeli taş, önde alçak basamaklar
+    n.torna([(4.0, -1.2), (3.95, 0.42), (4.05, 0.45), (4.05, 0.55), (3.55, 0.55)], ["D6.3", "D6.9", "D6.10", "D6.9"], K, faz=0.5, acik=True)
+    n.torna([(3.45, 0.5), (3.4, 0.8), (3.5, 0.82), (3.5, 0.92), (0, 0.92)], ["D6.4", "D6.9", "D6.10", "D6.9"], K, faz=0.5, acik=True)
+    g = random.Random(6)
+    for i in range(K):
+        with n.yer((0, 0, 0), (0, 0, 360 * i / K)):
+            if i == 0: continue
+            for x in (-1.0, -0.35, 0.4, 1.05):
+                if g.random() < 0.65:
+                    n.tas(x + g.uniform(-0.1, 0.1), 3.96 * ap, g.uniform(0.02, 0.2), g.uniform(0.4, 0.6), 0.22, 0.05, ["D6.2", "D6.4", "D6.5"], 0.04)
+    B, YB, YS = 0.92 / 8, 0.25, 3.5 * ap
+    for i in range(8):
+        ust = 0.92 - B * (i + 1) + B
+        n.kutu((0, YS + YB * (i + 0.5), (ust - 1.2) / 2), (1.9, YB + 0.02, ust + 1.2), ("D6.9", "D6.10")[i % 2], alt=False)
+    yson = YS + YB * 8
+    for s in (-1, 1):
+        n.ag([(s * 0.95, YS - 0.1, -1.2), (s * 1.2, YS - 0.1, -1.2), (s * 1.2, yson, -1.2), (s * 0.95, yson, -1.2),
+              (s * 0.95, YS - 0.1, 1.08), (s * 1.2, YS - 0.1, 1.08), (s * 1.2, yson, 0.2), (s * 0.95, yson, 0.2)],
+             [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "D6.10")
+
+    # gövde: yedi şerit, beyazla başlar beyazla biter
+    n.torna([(r(0.9) + 0.18, 0.9), (r(0.9) + 0.18, 1.2), (r(1.3) + 0.02, 1.32)], ["D6.10", "D6.9"], K, faz=0.5, acik=True)
+    sinir = [1.2, 3.75, 5.0, 6.9, 8.15, 10.05, 11.3, 13.2]
+    prof, renk = [], []
+    for i in range(7):
+        for z in ([sinir[i], (sinir[i] + sinir[i + 1]) / 2] if i % 2 == 0 else [sinir[i]]):
+            prof.append((r(z), z)); renk.append(("D7.5", "D13.0")[i % 2])
+    prof.append((r(13.2), 13.2))
+    n.torna(prof, renk, K, faz=0.5, acik=True)
+
+    def duvar(z):
+        for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
+            if z <= z1:
+                return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+        return prof[-1][0]
+
+    def yuzde(a, z, boy):
+        r0, r1 = duvar(z), duvar(z + boy)
+        e = math.degrees(math.atan2((r0 - r1) * ap, boy))
+        return n.yer((-math.sin(math.radians(a)) * r0 * ap, math.cos(math.radians(a)) * r0 * ap, z), (e, 0, a))
+    # pencereler yalnız beyaz şeritlerde, dört ana yüzde aynı hizada; önde altta kapı var
+    for a in (0, 90, 180, 270):
+        for z in (5.35, 8.5, 11.65):
+            if a == 0 and z == 5.35: z = 5.45
+            with yuzde(a, z, 1.0):
+                kemerli_pencere(n, 0, 0, 0.6, 1.05, 0.02, t=0.1, d=0.14, renk="D9.2", dik=1, yatay=1, k=4)
+    for a in (90, 180, 270):
+        with yuzde(a, 2.1, 1.0):
+            kemerli_pencere(n, 0, 0, 0.6, 1.05, 0.02, t=0.1, d=0.14, renk="D9.2", dik=1, yatay=1, k=4)
+
+    # giriş: taş portal, beşik çatı, kemerli mavi çift kanat kapı
+    yk = r(0.92) * ap
+    n.kutu((0, yk + 0.05, 0.92 + 1.02), (1.62, 0.9, 2.04), "D7.4", alt=False)
+    n.prizma([(-0.98, 2.92), (0.98, 2.92), (0, 3.5)], 1.12, "D7.4", eksen='y', c=(0, yk + 0.05, 0))
+    for s in (-1, 1):
+        n.ag([(0, yk - 0.55, 3.7), (0, yk + 0.75, 3.7), (s * 1.12, yk + 0.75, 3.02), (s * 1.12, yk - 0.55, 3.02),
+              (0, yk - 0.55, 3.56), (0, yk + 0.75, 3.56), (s * 1.12, yk + 0.75, 2.88), (s * 1.12, yk - 0.55, 2.88)],
+             [(0, 1, 2, 3), (4, 5, 6, 7), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (0, 1, 5, 4)], "D8.2")
+    yf = yk + 0.5
+    kemer_cerceve(n, 0, 0.92, 0.9, 1.6, 0.14, 0.1, "D6.10", yf)
+    levha(n, [(a, 0.92 + b) for a, b in kemer(0.9, 1.6)], yf + 0.03, "D9.1")
+    n.kutu((0, yf + 0.05, 1.6), (0.035, 0.03, 1.32), "D9.0")
+    for z in (1.25, 1.95):
+        n.kutu((0, yf + 0.05, z), (0.8, 0.035, 0.06), "D11.2")
+    for s in (-1, 1):
+        n.kure((s * 0.1, yf + 0.07, 1.6), 0.045, "D11.10", 1)
+        n.kutu((s * 0.66, yf + 0.1, 2.35), (0.05, 0.22, 0.05), "D11.1")  # kapı fenerleri
+        n.torna([(0.05, 2.02), (0.1, 2.07), (0.12, 2.24), (0.02, 2.34)], ["D11.1", "D14.2", "D11.1"], 6, (s * 0.66, yf + 0.2, 0))
+    with n.yer((0, yk + 0.63, 3.13), (0, 0, 0)):                         # alınlıkta pirinç kanat arması
+        n.kure((0, 0, 0), 0.1, "D11.10", 1, (1, 0.5, 1))
+        for s in (-1, 1):
+            n.prizma([(s * 0.06, -0.05), (s * 0.42, 0.1), (s * 0.3, -0.04), (s * 0.06, 0.07)][::s], 0.05, "D11.10", eksen='y')
+
+    # boyun ve taş silme
+    n.torna([(r(13.2), 13.2), (r(13.2) + 0.2, 13.28), (r(13.2) + 0.2, 13.46), (r(13.2) - 0.05, 13.52), (r(13.2) - 0.05, 14.95)], ["D6.10", "D6.10", "D6.10", "D9.10"], K, faz=0.5, acik=True)
+    # eliböğründeler ve platform
+    PR = 5.2
+    for i in range(K):
+        with n.yer((0, 0, 0), (0, 0, 360 * (i + 0.5) / K)):
+            n.boru([(0, 1.95, 13.5), (0, 3.2, 14.35), (0, 4.75, 14.95)], 1.0, "D3.2", kesit=[(-0.11, -0.13), (0.11, -0.13), (0.11, 0.13), (-0.11, 0.13)], yukari=(0, 0, 1))
+            n.kutu((0, 3.35, 14.98), (0.2, 3.4, 0.2), "D3.3")
+    n.torna([(1.6, 15.05), (PR, 15.05), (PR + 0.06, 15.1), (PR + 0.06, 15.36), (PR - 0.02, 15.4)], ["D3.2", "D3.3", "D3.3", "D3.4"], K, faz=0.5, acik=True)
+    # döşeme tahtaları (x boyunca), sekizgene kırpılır
+    ap5 = PR * ap
+    m = 17
+    for i in range(m):
+        y0, y1 = -ap5 + 2 * ap5 * i / m, -ap5 + 2 * ap5 * (i + 1) / m
+        def yarim(y):
+            return min(ap5, ap5 * math.sqrt(2) - abs(y))
+        a0, a1 = yarim(y0), yarim(y1)
+        n.ag([(-a0, y0 + 0.015, 15.4), (a0, y0 + 0.015, 15.4), (a1, y1 - 0.015, 15.4), (-a1, y1 - 0.015, 15.4)], [(0, 1, 2, 3)], ("D3.4", "D3.5", "D3.9")[i * 7 % 3], kapali=False)
+    n.torna([(PR - 0.02, 15.385), (0, 15.385)], "D3.2", K, faz=0.5, acik=True)
+    # kalkış hedefi: beyaz halka ve ortada ok
+    n.halka(1.55, 1.8, 15.39, 15.41, "D7.5", 24)
+    n.ag([(-0.7, -0.45, 15.412), (0, 0.15, 15.412), (0.7, -0.45, 15.412), (0.7, 0.05, 15.412), (0, 0.75, 15.412), (-0.7, 0.05, 15.412)], [(0, 1, 4, 5), (1, 2, 3, 4)], "D13.0", kapali=False)
+    # kalkış rampası: önde, hafif yukarı
+    yr = ap5 - 0.02
+    n.ag([(-0.85, yr, 15.22), (0.85, yr, 15.22), (0.7, yr + 2.2, 15.52), (-0.7, yr + 2.2, 15.52),
+          (-0.85, yr, 15.4), (0.85, yr, 15.4), (0.7, yr + 2.2, 15.68), (-0.7, yr + 2.2, 15.68)],
+         [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "D3.9")
+    n.ag([(-0.68, yr + 1.95, 15.66), (0.68, yr + 1.95, 15.66), (0.67, yr + 2.15, 15.69), (-0.67, yr + 2.15, 15.69)], [(0, 1, 2, 3)], "D13.0", kapali=False)
+    n.boru([(0, yr - 0.6, 14.5), (0, yr + 1.6, 15.48)], 1.0, "D3.2", kesit=[(-0.09, -0.09), (0.09, -0.09), (0.09, 0.09), (-0.09, 0.09)], yukari=(0, 0, 1))
+    # korkuluk: önde rampa ağzı açık
+    KR = PR - 0.18
+    kose = [Vector((math.cos(2 * math.pi * (i + 0.5) / K) * KR, math.sin(2 * math.pi * (i + 0.5) / K) * KR, 0)) for i in range(K)]
+    for i in range(K):
+        a, b = kose[i], kose[(i + 1) % K]
+        on = (a + b).y / 2 > KR * 0.9
+        parcalar = [(a, b)] if not on else [(a, a + (b - a) * 0.26), (b, b + (a - b) * 0.26)]
+        for p, q in parcalar:
+            adet = 4 if not on else 1
+            for j in range(adet + 1):
+                if j == adet and not on: continue
+                k = p + (q - p) * j / adet
+                n.kutu((k.x, k.y, 15.4 + 0.42), (0.1, 0.1, 0.84), ("D7.5" if j == 0 or on else "D3.3"), alt=False)
+                if j == 0 or on: n.kure((k.x, k.y, 15.4 + 0.9), 0.085, "D13.0", 1)
+            for zz, rr in ((0.76, 0.045), (0.42, 0.03)):
+                n.boru([p + Vector((0, 0, 15.4 + zz)), q + Vector((0, 0, 15.4 + zz))], rr, "D3.4", 4)
+    # bayrak direğinin oturduğu taş yuva (arka kenar)
+    n.torna([(0.34, 15.4), (0.34, 15.62), (0.26, 15.7), (0, 15.7)], ["D6.9", "D6.10", "D6.9"], 8, (0, -ap5 + 0.75, 0), acik=True)
+    n.bitir("Yapilar", [((0.75, 1, 0.3), 1.05), ((-1, -0.7, 0.45), 1.05), ((0.05, 1, 0.75), 1.0)], True)
 
 
 # ---------------------------------------------------------------- Fabrika dışı

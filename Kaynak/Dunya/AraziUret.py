@@ -1449,6 +1449,18 @@ class SeritKur:
                 self.yuz([[m, k[i], k[(i + 1) % n]] for i in range(n)], renk)
             onceki = k
 
+    def tarh(self, t):
+        """Meydandaki çim tarh (MeydanPark.mjs): yay ya da düz şerit {c, w} veya yuvarlak {x, z, r}; kenarında taş bordür."""
+        if "r" in t:
+            self.halka(t["x"], t["z"], [t["r"] * 0.5, t["r"] - 0.1], 0.10, (0, 12), 16)
+            return
+        pts = np.array(t["c"], dtype=np.float64)
+        L = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+        s = np.linspace(0, L[-1], max(2, int(L[-1] / 1.6) + 1))
+        p = np.stack([np.interp(s, L, pts[:, 0]), np.interp(s, L, pts[:, 1])], 1)
+        w = t["w"]
+        self.serit(p, [-w, -w / 2, 0.0, w / 2, w], 0.10, (0, 12))
+
     def tasmaGider(self, tur=3):
         """Tümsekte arazi yüzün ortasından yola taşmasın: o yüzün köşeleri gerektiği kadar yükselir (katman sırası korunur)."""
         for _ in range(tur):
@@ -1500,6 +1512,7 @@ def yolSeritleri(sadece=None):
         S = SeritKur(BVHTree.FromPolygons(V, P))
         kopru = [(k["x"], k["z"], math.radians(k["yaw"]), k["uzunluk"] / 2 - 0.6, k["genislik"] / 2 + 2) for k in Y.get("kopruler", [])]
         tas = [np.array(al["noktalar"], dtype=np.float64) for al in Y["alanlar"] if al["tur"] in TAS_ZEMIN] if ana else []
+        meydan = [np.array(al["noktalar"], dtype=np.float64) for al in Y["alanlar"] if al["tur"] == "meydan"] if ana else []
         renk = YOL_RENK.get(ada["ad"], YOL_VARSAYILAN)
 
         def kopruDisi(q):
@@ -1508,6 +1521,8 @@ def yolSeritleri(sadece=None):
                 if abs(dx * math.sin(ky) + dz * math.cos(ky)) < ku and abs(dx * math.cos(ky) - dz * math.sin(ky)) < kg:
                     return False
             return True
+        def yolOlur(q):       # meydanın döşemesi bütündür, içinden geçen yol ayrıca çizilmez (Safa, Oturum 39)
+            return kopruDisi(q) and not any(alanIci(q[None, 0], q[None, 1], t)[0] for t in meydan)
         def toprakOlur(q):
             return kopruDisi(q) and not any(alanIci(q[None, 0], q[None, 1], t)[0] for t in tas)
 
@@ -1525,7 +1540,7 @@ def yolSeritleri(sadece=None):
             enler = [-w, -w / 2, 0.0, w / 2, w] if w > 2.5 else [-w, 0.0, w]
             banliyo = ada["ad"] == "Villamar" and any(q["yol"] == y["ad"] for q in Y.get("parseller", []))
             yolRengi = (6, 4) if banliyo else (6, 9) if y.get("yaya") else renk.get(y["sinif"], (6, 8))   # yaya: dükkânlı sokak, taş döşeme
-            S.serit(p, enler, YOL_YUKSEK.get(y["sinif"], 0.12), yolRengi, kopruDisi)
+            S.serit(p, enler, YOL_YUKSEK.get(y["sinif"], 0.12), yolRengi, yolOlur)
             yollar.append((y, p, w))
             if y.get("yaya"):       # masaların durduğu kenar şeridini ayıran koyu taş bant
                 for yn in (-1, 1):
@@ -1546,14 +1561,16 @@ def yolSeritleri(sadece=None):
                 dis = w + KENAR_GENIS + 0.16 * np.sin(i * 1.7) + 0.16 * np.sin(i * 0.63)
                 S.serit(p, [w - 0.15, dis], KENAR_YUKSEK, (4, 4), toprakOlur)
                 S.serit(p, [-dis, -w + 0.15], KENAR_YUKSEK, (4, 4), toprakOlur)
+        for t in Y.get("teraslar", []):
+            S.halka(t["x"], t["z"], [t["r"] * q for q in np.linspace(0, 1, max(3, int(t["r"] / 2.2)) + 1)[1:-1]] + [t["r"] - 0.35], 0.15, (6, 9), 20)
+            S.halka(t["x"], t["z"], [t["r"] - 0.35, t["r"]], 0.18, (6, 10), 20, True)
+        for t in Y.get("tarhlar", []):   # meydan ve avlulardaki çim tarhlar (Oturum 39)
+            S.tarh(t)
         if ana:
             for d in Y.get("donusler", []):
                 yakin = min(Y["yollar"], key=lambda y: cizgiyeUzaklik(np.array([d["x"]]), np.array([d["z"]]), np.array(y["noktalar"]))[0])
                 asfalt = any(q["yol"] == yakin["ad"] for q in Y.get("parseller", []))
                 S.daire(d["x"], d["z"], d["r"], 0.14, (6, 4) if asfalt else renk.get(yakin["sinif"], (6, 8)), 24)
-            for t in Y.get("teraslar", []):
-                S.halka(t["x"], t["z"], [t["r"] * 0.4, t["r"] * 0.75, t["r"] - 0.35], 0.15, (6, 9), 20)
-                S.halka(t["x"], t["z"], [t["r"] - 0.35, t["r"]], 0.18, (6, 10), 20, True)
             patika = daire = 0
             yolN = {y["ad"]: (p, w) for y, p, w in yollar}
             for e in Y["evler"]:

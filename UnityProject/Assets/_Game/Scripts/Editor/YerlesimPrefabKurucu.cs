@@ -52,6 +52,15 @@ namespace Storky.Editor
         const string bezParcasi = "Kumas";
         const string bezMateryali = "Assets/_Game/Materials/DunyaBez.mat";
 
+        // Akan cesme suyu: modelde "_Su" ile biten parca (KARARLAR "Meydan cesmesi"; Safa, Oturum 39)
+        const string suParcasiSonu = "_Su";
+        const string suMateryali = "Assets/_Game/Materials/CesmeSu.mat";
+        // Suyun havuza dustugu halkalar: yaricap, y, damla boyu, saniyede damla (modele gore, m)
+        static readonly Dictionary<string, Vector4[]> sicramalar = new Dictionary<string, Vector4[]>
+        {
+            { "MeydanCesmesi01", new[] { new Vector4(0.56f, 1.5f, 0.05f, 24f), new Vector4(1.38f, 0.44f, 0.055f, 30f) } },
+        };
+
         // Baca dumani (Safa, Oturum 38): yalniz evden buyuk yapilarda. Baca agzi: x, y, z, yaricap (modele gore, m).
         // Model yeniden yapilip bacasi degisirse buradaki olcu de degisir.
         const string dumanMateryali = "Assets/_Game/Materials/Duman.mat";
@@ -87,6 +96,7 @@ namespace Storky.Editor
             Dictionary<string, string> fbxler = FbxYollari();
             KlasorHazirla(prefabKlasoru);
             Material bez = AssetDatabase.LoadAssetAtPath<Material>(bezMateryali);
+            Material su = AssetDatabase.LoadAssetAtPath<Material>(suMateryali);
             // sade hali rengi bozan modellerde sadelesme erken durdurulur; toplu islemden once (yeniden ice aktarir)
             var secilenler = new List<string>();
             foreach (var oge in kat)
@@ -135,6 +145,7 @@ namespace Storky.Editor
                         {
                             r.meshLodSelectionBias = gecikme;
                             if (r.name == bezParcasi && bez != null) r.sharedMaterial = bez;
+                            if (sicramalar.ContainsKey(ad) && r.name.EndsWith(suParcasiSonu, StringComparison.Ordinal) && su != null) r.sharedMaterial = su;
                             // tarla dolu bir kutledir; disli golgesi yalniz maliyet
                             if (ad.StartsWith("Tarla", StringComparison.Ordinal)) r.shadowCastingMode = ShadowCastingMode.Off;
                         }
@@ -152,6 +163,13 @@ namespace Storky.Editor
                             var duman = ornek.AddComponent<BacaDumani>();
                             duman.bacalar = bacalar;
                             duman.malzeme = AssetDatabase.LoadAssetAtPath<Material>(dumanMateryali);
+                        }
+
+                        if (sicramalar.TryGetValue(ad, out Vector4[] halkalar))
+                        {
+                            var sicrama = ornek.AddComponent<CesmeSicramasi>();
+                            sicrama.halkalar = halkalar;
+                            sicrama.malzeme = AssetDatabase.LoadAssetAtPath<Material>(dumanMateryali);
                         }
 
                         // Carpisma (Oturum 36): sekli CarpismaUretici tarifiyle gorunusten hesaplanir

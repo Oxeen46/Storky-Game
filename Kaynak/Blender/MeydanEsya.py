@@ -69,6 +69,110 @@ def Sezlong01():
     n.bitir("Esya", KOSE, True)
 
 
+# ---------------------------------------------------------------- Sandalye çeşitleri (Oturum 39)
+# Hepsi leylek ve insan için ortak boy: oturma 0,45 m. Yüz +Y (oturan +Y'ye bakar), sırtlık -Y'de.
+def bistro_sandalye(n, renk="D9.2", koyu="D9.1"):
+    """Kıvrık demir ayaklı, delikli sırtlı kahve sandalyesi."""
+    n.torna([(0.0, 0.435), (0.19, 0.435), (0.205, 0.45), (0.19, 0.468), (0, 0.472)], [koyu, renk, renk, renk], 10, acik=True)
+    for sx in (-1, 1):
+        n.boru([(sx * 0.13, 0.13, 0.44), (sx * 0.18, 0.2, 0.0)], 0.014, koyu, 4)
+        n.boru([(sx * 0.19, -0.24, 0.0), (sx * 0.15, -0.15, 0.45), (sx * 0.165, -0.22, 0.78), (sx * 0.1, -0.245, 0.9), (0, -0.25, 0.935)], 0.015, koyu, 4)
+    n.halka(0.135, 0.155, 0.2, 0.22, koyu, 10)
+    for z, w in ((0.64, 0.155), (0.76, 0.16)):
+        y = -0.15 - 0.07 * (z - 0.45) / 0.33
+        n.kutu((0, y, z), (w * 2, 0.018, 0.055), renk)
+    n.kutu((0, -0.215, 0.7), (0.05, 0.016, 0.34), renk)
+
+
+def hasir_sandalye(n, cerceve="D3.4", hasir="D5.8"):
+    """Yuvarlatılmış sırtlı, hasır oturaklı ahşap sandalye."""
+    for sx in (-1, 1):
+        n.boru([(sx * 0.185, 0.18, 0), (sx * 0.175, 0.17, 0.44)], 0.02, cerceve, 5)
+        n.boru([(sx * 0.19, -0.21, 0), (sx * 0.175, -0.17, 0.44), (sx * 0.185, -0.22, 0.86)], 0.021, cerceve, 5)
+        n.kutu((sx * 0.182, -0.01, 0.2), (0.022, 0.36, 0.022), cerceve)
+    n.kutu((0, 0.176, 0.26), (0.35, 0.022, 0.022), cerceve)
+    n.kutu((0, 0.0, 0.445), (0.41, 0.4, 0.05), cerceve, pah=0.015)
+    for i, (a, b) in enumerate((((-0.17, -0.165), (0.17, -0.165)), ((0.17, -0.165), (0.17, 0.165)), ((0.17, 0.165), (-0.17, 0.165)), ((-0.17, 0.165), (-0.17, -0.165)))):
+        n.ag([(*a, 0.474), (*b, 0.474), (0, 0, 0.462)], [(0, 1, 2)], (hasir, "D5.7")[i % 2], kapali=False)   # örgü dört üçgen
+    for z, k in ((0.84, 0.03), (0.72, 0.024), (0.6, 0.02)):
+        y = -0.17 - 0.05 * (z - 0.44) / 0.42
+        n.boru([(-0.18, y, z), (-0.09, y - 0.03, z + 0.012), (0.09, y - 0.03, z + 0.012), (0.18, y, z)], 1.0, cerceve, kesit=[(-0.012, -k), (0.012, -k), (0.012, k), (-0.012, k)], yukari=(0, 0, 1))
+
+
+@model
+def Sandalye02():
+    """Hasır oturaklı ahşap sandalye."""
+    n = Nesne("Sandalye02", 61)
+    hasir_sandalye(n)
+    n.bitir("Esya", KOSE, True)
+
+
+@model
+def Sandalye03():
+    """Mavi demir kahve sandalyesi."""
+    n = Nesne("Sandalye03", 62)
+    bistro_sandalye(n)
+    n.bitir("Esya", KOSE, True)
+
+
+@model
+def Tabure01():
+    """Üç ayaklı, minderli yuvarlak tabure."""
+    n = Nesne("Tabure01", 63)
+    for i in range(3):
+        a = 2 * math.pi * i / 3 + 0.5
+        n.boru([(math.cos(a) * 0.12, math.sin(a) * 0.12, 0.4), (math.cos(a) * 0.19, math.sin(a) * 0.19, 0)], 0.022, "D3.3", 5)
+    n.halka(0.13, 0.15, 0.17, 0.19, "D3.2", 9)
+    n.torna([(0, 0.39), (0.18, 0.39), (0.19, 0.43), (0.18, 0.44)], ["D3.2", "D3.4", "D3.5"], 10, acik=True)
+    n.torna([(0.17, 0.435), (0.185, 0.47), (0.15, 0.5), (0, 0.505)], ["D13.2", "D13.0", "D13.2"], 10, acik=True)
+    n.bitir("Esya", KOSE, True)
+
+
+@model
+def KafeMasasi02():
+    """İki kişilik kahve masası: mermer tabla, demir ayak, birbirine bakan ama hafif dönük iki mavi sandalye. Şemsiyesiz."""
+    n = Nesne("KafeMasasi02", 64)
+    n.torna([(0, 0.7), (0.34, 0.7), (0.36, 0.715), (0.36, 0.735), (0.34, 0.75), (0, 0.75)], ["D11.1", "D7.5", "D7.5", "D7.6", "D7.5"], 12, acik=True)
+    n.silindir((0, 0, 0.05), (0, 0, 0.7), 0.028, "D11.1", 6, kapak=(False, False))
+    for i in range(3):
+        a = 2 * math.pi * i / 3 + 0.3
+        n.boru([(0, 0, 0.16), (math.cos(a) * 0.14, math.sin(a) * 0.14, 0.12), (math.cos(a) * 0.26, math.sin(a) * 0.26, 0.01)], 0.02, "D11.1", 4)
+    for (x, y, d) in ((0.05, -0.66, 8), (-0.1, 0.7, 197)):
+        with n.yer((x, y, 0), (0, 0, d)):
+            bistro_sandalye(n)
+    n.torna([(0.035, 0.75), (0.05, 0.83), (0.04, 0.83), (0, 0.78)], "D7.5", 8, (0.14, -0.1, 0), acik=True)
+    n.torna([(0.05, 0.75), (0.035, 0.86), (0, 0.86)], ["D9.2", "D9.2"], 7, (-0.08, 0.12, 0), acik=True)
+    for i in range(3):
+        a = i * 2.1
+        n.kure((-0.08 + math.cos(a) * 0.035, 0.12 + math.sin(a) * 0.035, 0.92), 0.036, ("D12.0", "D12.2", "D12.1")[i], 1)
+    n.bitir("Esya", KOSE, True)
+
+
+@model
+def KafeMasasi03():
+    """Dört kişilik meyhane masası: kareli örtülü ahşap masa, dört hasır sandalye; biri geri çekilmiş."""
+    n = Nesne("KafeMasasi03", 65)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            n.kutu((sx * 0.4, sy * 0.4, 0.35), (0.06, 0.06, 0.7), "D3.3", alt=False)
+    n.kutu((0, 0, 0.715), (0.94, 0.94, 0.04), "D3.4")
+    for i in range(4):
+        for j in range(4):
+            n.kutu((-0.36 + 0.24 * i, -0.36 + 0.24 * j, 0.742), (0.24, 0.24, 0.014), ("D13.0", "D7.5")[(i + j) % 2], alt=False)
+    for s, d in ((1, 0), (-1, 180), (1, 90), (-1, 270)):                  # örtünün sarkan kenarı
+        with n.yer((0, 0, 0), (0, 0, d)):
+            for i in range(4):
+                n.kutu((-0.36 + 0.24 * i, 0.484, 0.655), (0.24, 0.012, 0.18), ("D7.5", "D13.0")[i % 2])
+    for (x, y, d) in ((0.04, -0.74, -4), (-0.06, 0.92, 168), (-0.76, 0.03, -96), (0.78, -0.05, 84)):
+        with n.yer((x, y, 0), (0, 0, d)):
+            hasir_sandalye(n)
+    n.torna([(0.05, 0.75), (0.06, 0.86), (0.028, 0.93), (0.028, 1.0), (0, 1.0)], "D1.1", 7, (0.1, 0.08, 0), acik=True)
+    n.torna([(0.1, 0.75), (0.13, 0.775), (0, 0.765)], ["D7.5", "D7.6"], 9, (-0.2, -0.18, 0), acik=True)
+    for (x, y) in ((0.22, -0.2), (-0.14, 0.26)):
+        n.torna([(0.03, 0.75), (0.036, 0.83), (0, 0.8)], "D9.10", 6, (x, y, 0), acik=True)
+    n.bitir("Esya", KOSE, True)
+
+
 # ---------------------------------------------------------------- Direkli posta kutusu
 @model
 def PostaKutusu03():

@@ -267,7 +267,7 @@ def korkuluk(n, yol, z=ASMA_Z, boy=1.05, aralik=0.28):
 
 def merdiven(n):
     x0, x1, y0, y1 = MERDIVEN
-    adim = 14
+    adim = 24                                                         # basamak 11,7 cm: kuş boyu merdiven standardı (Oturum 39)
     rise, run = ASMA_Z / adim, (x1 - x0) / adim
     for i in range(adim):
         xa = x0 + run * i
@@ -279,7 +279,7 @@ def merdiven(n):
     # açık taraftaki korkuluk: eğik tırabzan ve her basamakta bir dikme
     boy = 1.0
     cubuk(n, (x0, y1 - 0.06, boy), (x1, y1 - 0.06, ASMA_Z + boy), "D3.13", 0.05)
-    for i in range(0, adim + 1, 1):
+    for i in range(0, adim + 1, 2):
         xa = x0 + run * i
         za = rise * i
         cubuk(n, (xa, y1 - 0.06, za), (xa, y1 - 0.06, za + boy), "D3.12", 0.025 if i % 4 else 0.05)

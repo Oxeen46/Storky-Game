@@ -401,30 +401,41 @@ def beach_kiosk(m):
 
 
 def lifeguard_tower(m):
-    h = 3.6
+    # Merdiven standardı (Safa, Oturum 39): basamak 17 cm, eğim 34°, en 1,3 m. Pencere denize, merdiven karaya bakar.
+    h, r, g = 3.1, 0.168, 0.25
+    ust = h + 0.1
     for x in (-1.6, 1.6):
         for y in (-1.6, 1.6):
             m.kutu((x, y, h / 2 - 0.3), (0.2, 0.2, h + 0.6), "D7.5", ust=False)
     m.kutu((0, 0, h), (4.0, 4.0, 0.2), AHSAP, alt=True)
     m.kutu((0, -0.3, h + 1.2), (3.0, 2.6, 2.2), "D13.0")
-    hafif_pencere(m, (0, 1.0, h + 0.9), "+y", 1.8, 0.9, "D7.5")
+    hafif_pencere(m, (0, -1.6, h + 0.9), "-y", 1.8, 0.9, "D7.5")
+    m.kutu((0, 1.01, h + 1.05), (1.0, 0.08, 1.9), "D7.5")
+    m.kutu((0, 1.04, h + 1.0), (0.8, 0.08, 1.8), "D13.2")
+    m.kutu((0.28, 1.1, h + 1.0), (0.07, 0.07, 0.07), PIRINC, alt=True)
     cati(m, 0, -0.3, 3.0, 2.6, h + 2.3, "piramit", "D13.7", egim=0.35, sacak=0.4)
-    for i in range(5):
-        m.kutu((0, 2.2 + i * 0.45, h - 0.6 - i * 0.7), (1.1, 0.35, 0.08), AHSAP, alt=True)
-    for s in (-1, 1):                                     # merdivenin yan dikmeleri ve korkuluğu
-        a = math.atan2(0.45, 0.7)
-        bas, son = Vector((s * 0.58, 1.95, h - 0.02)), Vector((s * 0.58, 1.95 + (h + 0.28) * 0.45 / 0.7, -0.3))
-        m.kutu(tuple((bas + son) / 2), (0.08, 0.36, (son - bas).length), AHSAP_GRI_K, alt=True, don_x=a)
-        for p in (Vector((s * 0.62, 2.0, h)), Vector((s * 0.62, 2.0 + 2.8 * 0.45 / 0.7, h - 2.8))):
-            m.kutu((p.x, p.y, p.z + 0.4), (0.08, 0.08, 1.0), "D7.5")
-        o = Vector((s * 0.62, 2.0 + 1.4 * 0.45 / 0.7, h - 1.4 + 0.9))
-        m.kutu(tuple(o), (0.09, 0.09, 2.8 / math.cos(a) + 0.1), "D7.5", alt=True, don_x=a)
+    n = 21
+    for i in range(n):
+        m.kutu((0, 2.0 + (i + 0.5) * g, ust - r * (i + 1) - 0.035), (1.32, g + 0.04, 0.07), AHSAP, alt=True)
+    a, son_y, son_z = math.atan2(g, r), 2.0 + n * g, ust - r * n
+    for s in (-1, 1):                                     # merdivenin yan kirişi ve korkuluğu
+        bas, son = Vector((s * 0.7, 2.0, ust - 0.17)), Vector((s * 0.7, son_y, son_z - 0.17))
+        m.kutu(tuple((bas + son) / 2), (0.08, 0.3, (son - bas).length), AHSAP_GRI_K, alt=True, don_x=a)
+        for t in (0.0, 0.42, 0.84):
+            m.kutu((s * 0.7, 2.0 + n * g * t + 0.05, ust - r * n * t + 0.35), (0.08, 0.08, 1.1), "D7.5")
+        for yk in (0.45, 0.88):
+            b0, b1 = Vector((s * 0.7, 2.05, ust + yk)), Vector((s * 0.7, 2.05 + n * g * 0.84, ust - r * n * 0.84 + yk))
+            m.kutu(tuple((b0 + b1) / 2), (0.07, 0.07, (b1 - b0).length + 0.05), "D7.5", alt=True, don_x=a)
+        m.carpisma_kabuk([(s * 0.7 + dx, y, z + dz) for dx in (-0.04, 0.04) for y, z in ((2.0, ust), (2.0 + n * g * 0.86, ust - r * n * 0.86)) for dz in (-0.3, 0.92)])
         for yk in (0.45, 0.9):                            # platform korkuluğu
             m.kutu((s * 1.93, 0, h + 0.1 + yk), (0.07, 3.9, 0.07), "D7.5", alt=True)
-            m.kutu((s * 1.28, 1.93, h + 0.1 + yk), (1.36, 0.07, 0.07), "D7.5", alt=True)
-        for px, py in ((1.93, 1.93), (1.93, 0), (1.93, -1.93), (0.62, 1.93)):
+            m.kutu((s * 1.32, 1.93, h + 0.1 + yk), (1.2, 0.07, 0.07), "D7.5", alt=True)
+            if s > 0:
+                m.kutu((0, -1.93, h + 0.1 + yk), (3.86, 0.07, 0.07), "D7.5", alt=True)
+        for px, py in ((1.93, 1.93), (1.93, 0), (1.93, -1.93)):
             m.kutu((s * px, py, h + 0.55), (0.08, 0.08, 1.0), "D7.5")
-    m.carpisma_kabuk([(s * 0.6, y, z) for s in (-1, 1) for y, z in ((1.95, h), (1.95, h - 0.4), (4.4, -0.2), (4.1, -0.2))])
+    m.carpisma_kabuk([(s * 0.65, y, z) for s in (-1, 1) for y, z in ((2.0, ust), (2.0, ust - 0.3), (son_y, son_z), (son_y - 0.1, son_z - 0.2))])
+    m.carpisma_kutu((0, 0, h), (4.0, 4.0, 0.2))
     m.carpisma_kutu((0, -0.3, h + 1.2), (3.0, 2.6, 2.8))
 
 

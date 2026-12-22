@@ -70,6 +70,8 @@ public class LeylekHareket : MonoBehaviour
     public float havadaKontrol = 15f;
     [Tooltip("Yürürken çıkılabilen / inilebilen en büyük basamak (m).")]
     public float basamak = 0.5f;
+    [Tooltip("Basamakta görünüşün yeni yüksekliğe oturma sertliği (1/sn). Çarpışma anında oturur, model yumuşak izler (Safa, Oturum 39).")]
+    public float basamakYumusatma = 14f;
     [Tooltip("Yürünebilen en dik eğim (derece).")]
     public float enDikEgim = 50f;
     [Tooltip("Duvara bu açıdan (derece) daha dik basılınca leylek durur, kaymaz; daha eğik basınca açıyla orantılı kayar (Safa, Oturum 34).")]
@@ -312,6 +314,9 @@ public class LeylekHareket : MonoBehaviour
     const float deri = 0.02f;
     float egimCos;
 
+    // Modelin kök konumuna göre anlık dikey kayması (m); basamakta dolar, sıfıra söner
+    public float GorselOfset { get; private set; }
+
     // Yaşam döngüsü
     void Reset()
     {
@@ -350,6 +355,7 @@ public class LeylekHareket : MonoBehaviour
         Itiyor = false;
         CubukDonus = 0f;
         TermikOrani = 0f;
+        GorselOfset *= Mathf.Exp(-basamakYumusatma * dt);
 
         switch (durum)
         {
@@ -551,6 +557,11 @@ public class LeylekHareket : MonoBehaviour
             DusmeyeGec();
             return false;
         }
+
+        // Basamak: eğimin açıklamadığı yükseklik farkı görünüşe aktarılmaz, GorselOfset ile yumuşakça kapanır
+        float egimFarki = zn.y > 0.2f ? -(zn.x * adim.x + zn.z * adim.z) / zn.y : 0f;
+        float sicrama = fark - egimFarki;
+        if (Mathf.Abs(sicrama) > 0.03f) GorselOfset = Mathf.Clamp(GorselOfset - sicrama, -basamak, basamak);
 
         yeni.y = zemin.point.y;
         transform.position = yeni;
@@ -1064,6 +1075,7 @@ public class LeylekHareket : MonoBehaviour
 
     void CheckpointeDon()
     {
+        GorselOfset = 0f;
         transform.position = ZemineOtur(checkpointKonum);
         yaw = checkpointYaw;
         pitch = 0f;

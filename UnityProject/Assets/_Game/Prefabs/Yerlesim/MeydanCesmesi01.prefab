@@ -106,6 +106,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MeydanCesmesi01
       objectReference: {fileID: 0}
+    - target: {fileID: 5273390151096273794, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1a63863c57a037d4fb2ad5e41961785b, type: 2}
     m_RemovedComponents:
     - {fileID: -1765065159997393602, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
     m_RemovedGameObjects: []
@@ -113,10 +117,35 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3748167965016175471}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4101691086929328083}
   m_SourcePrefab: {fileID: 100100000, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
 --- !u!4 &2614926863024990287 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
   m_PrefabInstance: {fileID: 2576251804556087204}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3387206700339262197 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2a357e86421f02a428828dc616c8f180, type: 3}
+  m_PrefabInstance: {fileID: 2576251804556087204}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4101691086929328083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3387206700339262197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e65cddbc4ad4f449bdd6b4b26ee7443, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CesmeSicramasi
+  halkalar:
+  - {x: 0.56, y: 1.5, z: 0.05, w: 24}
+  - {x: 1.38, y: 0.44, z: 0.055, w: 30}
+  malzeme: {fileID: 2100000, guid: 720bfd93be7bbfe4f9a7293e520428b0, type: 2}
+  gorusMesafesi: 70
