@@ -117,8 +117,36 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3c4fceb3ec7cb3144baacad404ea8195, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7109193396648840046}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3c4fceb3ec7cb3144baacad404ea8195, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2772313552487717134}
   m_SourcePrefab: {fileID: 100100000, guid: 3c4fceb3ec7cb3144baacad404ea8195, type: 3}
+--- !u!1 &4785638915932145550 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3c4fceb3ec7cb3144baacad404ea8195, type: 3}
+  m_PrefabInstance: {fileID: 5668739922881084127}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2772313552487717134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4785638915932145550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acaf32066de602c40a33a208bf0918c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BacaDumani
+  bacalar:
+  - {x: 11, y: 13.5, z: -4, w: 0.65}
+  - {x: -11, y: 13.5, z: -4, w: 0.65}
+  malzeme: {fileID: 2100000, guid: 720bfd93be7bbfe4f9a7293e520428b0, type: 2}
+  siklik: 1.8
+  omur: {x: 5, y: 7}
+  boyOrani: {x: 2.4, y: 3.4}
+  ruzgar: {x: 1.1, y: 0, z: 0.5}
 --- !u!4 &5269723462080634164 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3c4fceb3ec7cb3144baacad404ea8195, type: 3}

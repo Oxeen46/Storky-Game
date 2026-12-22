@@ -209,6 +209,7 @@ public class AdaVekili : MonoBehaviour
     void Ekle(Renderer r)
     {
         if (r == null || !r.enabled) return; // bugun kapali olanlar listeye alinmaz
+        if (r is ParticleSystemRenderer) return; // baca dumani vekil acikken de gorunsun
         if (!bilinenler.Add(r)) return;
         yeniListe.Add(r);
     }

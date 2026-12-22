@@ -12,8 +12,12 @@
 
 **Safa M adımını kontrol etti (Oturum 38):** camlar, panjurlar, fabrikanın dışı ve içi, bayraklar, ağaç sendelemesi iyi; yeni modeller genel olarak güzel. Notları düzeltildi:
 - Fabrika kapısının etkileşim noktası yeni kapının çarpışması içinde kalıp gizleniyordu; öne alındı (`simgeYeri` 0,6), Play'de görüldü.
-- 11 modelde havada duran parçalar bağlandı (BuyukSaksi01 ağacı ve çiçekleri, KapiSaksisi01/02, PostaKutusu03 bayrakçığı, BayrakDirek01/02 direk ve bez, Hus01 çentikleri, KusBanyosu01/02 serçesi, DenizFeneri01 simidi ve kapı topuzu, FabrikaAnaBina01 kapı kolu ve arma). Tarayıcı: `Kaynak/Blender/KopukTara.py`. Eski modellerde de çok işaret veriyor; çoğu 4–6 cm'lik gizli boşluk olabilir, tek tek bakılmadı.
-- **Öneri (Safa: düşünülebilir, onay bekliyor):** fabrika bacalarından duman.
+- 11 modelde havada duran parçalar bağlandı (BuyukSaksi01 ağacı ve çiçekleri, KapiSaksisi01/02, PostaKutusu03 bayrakçığı, BayrakDirek01/02 direk ve bez, Hus01 çentikleri, KusBanyosu01/02 serçesi, DenizFeneri01 simidi ve kapı topuzu, FabrikaAnaBina01 kapı kolu ve arma). Tarayıcı: `Kaynak/Blender/KopukTara.py`. Eski modeller için aşağıdaki "Dünya bitince" maddesine bak.
+- **Baca dumanı (Safa onayladı):** yalnızca evden büyük yapılarda: FabrikaAnaBina01, BoilerHouse01, HeadOffice01, StaffLounge01, BelediyeBinasi02 (10 baca). Kod `BacaDumani.cs`, baca ölçüleri `YerlesimPrefabKurucu` `dumanliBacalar`, renk `Duman.mat`.
+
+**Dünya bitince (S'den sonra; Safa, Oturum 38) · bütün modellerin son kontrolü:** `KopukTara.py` bütün modellerde yeniden çalıştırılır (Oturum 38'de eski modellerin çoğunda, ~230 modelde işaret verdi; çoğu birkaç cm'lik gizli boşluk olabilir, tek tek bakılmadı). Her modelin farklı açılardan PNG'si çıkarılır ya da hepsi bir Blender sahnesinde yan yana dizilir; hangisi olacağına o zaman karar verilir. Safa kendi bakar, düzeltilecekleri seçer.
+
+**Y'de yol uçları:** Önce tek haritada her yol ucuna ne yapılacağı Safa'ya gösterilir; onaydan sonra arazi üretilir (Safa, Oturum 38). Kıyıdan suya yürüme Y'nin dışında, ayrı konuşulacak ("Konuşulacaklar").
 
 **Y adımı Safa'nın onayını bekliyor.**
 
@@ -97,6 +101,7 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
 **Konuşulacaklar**
 - **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar"; Safa, Oturum 34: model yok, ek iş yok).** HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
 - FıstıkÇamı gövdesi ortada kırık gibi görünüyor (M'de ele alınmadı).
+- **Su ve leylek (Safa, Oturum 38; yalnızca fikir, karar değil):** Kıyıdan suya yürüyerek girme ayrı konuşulacak. Suya batma derinliği de değişecek: şimdi suya biraz değince düşülüyor; fikir, leylek ancak tamamen batınca düşmesi.
 - Su derinliği nasıl yapılacak (shader, derinlik dokusu, kıyı geçişi) ve performansa etkisi.
 - Test sonuçlarından çıkan oyun hissi değişiklikleri.
 - "Alınacak kararlar"daki eski açık konular: eski evler, ev numarasının yeri, tabelalar, dolaşan canlılar.

@@ -1,0 +1,136 @@
+using UnityEngine;
+
+// Büyük yapıların bacasından çıkan çizgi film dumanı (Safa, Oturum 38: evlerin bacasında duman yok).
+// Duman yuvarlak, low poly topaklardan oluşur: ağızdan küçük doğar, yükselirken büyür, rüzgârla yana kayar, küçülüp kaybolur.
+// Topaklar saydam değildir; sıralama ve üst üste çizim maliyeti yoktur. Prefab'a YerlesimPrefabKurucu ekler.
+public class BacaDumani : MonoBehaviour
+{
+    // Ayarlar
+    [Tooltip("Baca ağızları: modele göre konum (x, y, z) ve ağız yarıçapı (w), metre.")]
+    public Vector4[] bacalar;
+    public Material malzeme;
+    [Tooltip("Baca başına saniyede çıkan topak.")]
+    public float siklik = 1.8f;
+    [Tooltip("Topağın ömrü (sn).")]
+    public Vector2 omur = new Vector2(5f, 7f);
+    [Tooltip("Ağız yarıçapına göre topağın en büyük çapı.")]
+    public Vector2 boyOrani = new Vector2(2.4f, 3.4f);
+    [Tooltip("Rüzgârın dumanı ittiği yön ve hız (dünya, m/sn).")]
+    public Vector3 ruzgar = new Vector3(1.1f, 0f, 0.5f);
+
+    // Kurulum
+    void Awake()
+    {
+        if (bacalar == null || malzeme == null) return;
+        foreach (Vector4 b in bacalar) BacaKur(new Vector3(b.x, b.y, b.z), b.w);
+    }
+
+    void BacaKur(Vector3 yer, float yaricap)
+    {
+        var go = new GameObject("Duman");
+        go.transform.SetParent(transform, false);
+        go.transform.localPosition = yer + Vector3.down * (yaricap * 0.5f);   // topak ağzın içinden çıksın
+        go.transform.rotation = Quaternion.identity;
+        var ps = go.AddComponent<ParticleSystem>();
+        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+        var ana = ps.main;
+        ana.loop = true;
+        ana.prewarm = true;
+        ana.simulationSpace = ParticleSystemSimulationSpace.Local;
+        ana.startLifetime = new ParticleSystem.MinMaxCurve(omur.x, omur.y);
+        ana.startSpeed = 0f;
+        ana.startSize = new ParticleSystem.MinMaxCurve(yaricap * boyOrani.x, yaricap * boyOrani.y);
+        ana.startRotation3D = true;
+        var aci = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+        ana.startRotationX = aci;
+        ana.startRotationY = aci;
+        ana.startRotationZ = aci;
+        ana.maxParticles = Mathf.CeilToInt(siklik * omur.y) + 4;
+
+        var salim = ps.emission;
+        salim.rateOverTime = siklik;
+
+        var sekil = ps.shape;
+        sekil.enabled = true;
+        sekil.shapeType = ParticleSystemShapeType.Circle;
+        sekil.radius = yaricap * 0.25f;
+        sekil.rotation = new Vector3(-90f, 0f, 0f);
+
+        // Yükselme yukarı çıktıkça yavaşlar; rüzgâr yukarıda etkili olur
+        float yukselme = 1.5f + yaricap * 1.3f;
+        var hiz = ps.velocityOverLifetime;
+        hiz.enabled = true;
+        hiz.space = ParticleSystemSimulationSpace.World;
+        // x, y, z aynı eğri türünde olmalı; yoksa Unity hızı uygulamaz
+        hiz.x = Egri(ruzgar.x, 0.1f, 1f);
+        hiz.y = Egri(yukselme, 0.75f, 0.5f);
+        hiz.z = Egri(ruzgar.z, 0.1f, 1f);
+
+        var boy = ps.sizeOverLifetime;
+        boy.enabled = true;
+        boy.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
+            new Keyframe(0f, 0.55f), new Keyframe(0.2f, 0.68f), new Keyframe(0.65f, 1f), new Keyframe(1f, 0f)));
+
+        var donme = ps.rotationOverLifetime;
+        donme.enabled = true;
+        donme.z = new ParticleSystem.MinMaxCurve(-0.35f, 0.35f);
+
+        var r = go.GetComponent<ParticleSystemRenderer>();
+        r.renderMode = ParticleSystemRenderMode.Mesh;
+        r.mesh = Topak();
+        r.enableGPUInstancing = false;   // Bulut shader'ı parçacık örneklemesini bilmez
+        r.alignment = ParticleSystemRenderSpace.World;
+        r.sharedMaterial = malzeme;
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+
+        ps.Play();
+    }
+
+    static ParticleSystem.MinMaxCurve Egri(float deger, float bas, float son)
+        => new ParticleSystem.MinMaxCurve(deger, AnimationCurve.EaseInOut(0f, bas, 1f, son));
+
+    // Duman topağı: çapı 1 m, bir kez bölünmüş ikosahedron (80 üçgen), hafif girintili
+    static Mesh topak;
+    static Mesh Topak()
+    {
+        if (topak != null) return topak;
+        float t = (1f + Mathf.Sqrt(5f)) * 0.5f;
+        var kose = new System.Collections.Generic.List<Vector3>
+        {
+            new Vector3(-1, t, 0), new Vector3(1, t, 0), new Vector3(-1, -t, 0), new Vector3(1, -t, 0),
+            new Vector3(0, -1, t), new Vector3(0, 1, t), new Vector3(0, -1, -t), new Vector3(0, 1, -t),
+            new Vector3(t, 0, -1), new Vector3(t, 0, 1), new Vector3(-t, 0, -1), new Vector3(-t, 0, 1),
+        };
+        int[] yuz =
+        {
+            0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8,
+            3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1,
+        };
+        for (int i = 0; i < 12; i++) kose[i] = kose[i].normalized;
+
+        var orta = new System.Collections.Generic.Dictionary<int, int>();
+        int Orta(int a, int b)
+        {
+            int k = Mathf.Min(a, b) * 100 + Mathf.Max(a, b);
+            if (orta.TryGetValue(k, out int s)) return s;
+            kose.Add((kose[a] + kose[b]).normalized);
+            return orta[k] = kose.Count - 1;
+        }
+        var ucgen = new System.Collections.Generic.List<int>();
+        for (int i = 0; i < yuz.Length; i += 3)
+        {
+            int a = yuz[i], b = yuz[i + 1], c = yuz[i + 2], ab = Orta(a, b), bc = Orta(b, c), ca = Orta(c, a);
+            ucgen.AddRange(new[] { a, ab, ca, b, bc, ab, c, ca, bc, ab, bc, ca });
+        }
+        for (int i = 0; i < kose.Count; i++) kose[i] *= 0.5f * (1f - 0.1f * Mathf.Repeat(i * 0.618f, 1f));
+
+        topak = new Mesh { name = "DumanTopagi", hideFlags = HideFlags.DontSave };
+        topak.SetVertices(kose);
+        topak.SetTriangles(ucgen, 0);
+        topak.RecalculateNormals();
+        topak.RecalculateBounds();
+        return topak;
+    }
+}

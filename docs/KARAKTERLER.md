@@ -182,7 +182,7 @@ Hiçbiri iskelet istemez. "Parça" = Blender'da ayrı nesne yapılır, Unity'de 
 
 | Grup | Modeller | Hareket veya efekt |
 | --- | --- | --- |
-| Buhar ve duman | BoilerHouse01, FabrikaAnaBina01, BuharMotoru01, BuharKazani01, PipeBridge01, az sayıda ev bacası | Buhar efekti; motorun volanı döner |
+| Buhar ve duman | BoilerHouse01, FabrikaAnaBina01, BuharMotoru01, BuharKazani01, PipeBridge01; evden büyük yapıların bacaları (ev bacasında duman yok; Safa, Oturum 38) | Buhar efekti; motorun volanı döner |
 | Ateş | TasFirin01, Soba01 | Küçük alev veya kor parıltısı |
 | Makineler | DisliMakine01, SarmaMakinesi01, KumandaPaneli01 | Çark ve makara döner; panel ışıkları yanıp söner |
 | Su | MeydanCesmesi01, DuvarCesmesi01–02, KusBanyosu01–02 | Akan su ve sıçrama; kuş banyosunda durgun, hafif dalga |

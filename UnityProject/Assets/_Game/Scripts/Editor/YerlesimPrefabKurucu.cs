@@ -52,6 +52,18 @@ namespace Storky.Editor
         const string bezParcasi = "Kumas";
         const string bezMateryali = "Assets/_Game/Materials/DunyaBez.mat";
 
+        // Baca dumani (Safa, Oturum 38): yalniz evden buyuk yapilarda. Baca agzi: x, y, z, yaricap (modele gore, m).
+        // Model yeniden yapilip bacasi degisirse buradaki olcu de degisir.
+        const string dumanMateryali = "Assets/_Game/Materials/Duman.mat";
+        static readonly Dictionary<string, Vector4[]> dumanliBacalar = new Dictionary<string, Vector4[]>
+        {
+            { "FabrikaAnaBina01", new[] { new Vector4(37f, 27.4f, -14f, 1.2f), new Vector4(-37f, 27.4f, -14f, 1.2f) } },
+            { "BoilerHouse01", new[] { new Vector4(10f, 25.5f, -9f, 1.5f), new Vector4(0f, 25.5f, -9f, 1.5f), new Vector4(-10f, 25.5f, -9f, 1.5f) } },
+            { "HeadOffice01", new[] { new Vector4(11f, 13.5f, -4f, 0.65f), new Vector4(-11f, 13.5f, -4f, 0.65f) } },
+            { "StaffLounge01", new[] { new Vector4(-7f, 6.82f, -3f, 0.33f) } },
+            { "BelediyeBinasi02", new[] { new Vector4(9.5f, 14.2f, -5.5f, 0.38f), new Vector4(-9.5f, 14.2f, -5.5f, 0.38f) } },
+        };
+
         // JSON onbellegi (dosya degisince yeniden okunur)
         static JObject katalog;
         static DateTime katalogZamani;
@@ -133,6 +145,13 @@ namespace Storky.Editor
                             foreach (MeshRenderer r in ornek.GetComponentsInChildren<MeshRenderer>(true))
                                 r.shadowCastingMode = ShadowCastingMode.Off;
                             kucuk++;
+                        }
+
+                        if (dumanliBacalar.TryGetValue(ad, out Vector4[] bacalar))
+                        {
+                            var duman = ornek.AddComponent<BacaDumani>();
+                            duman.bacalar = bacalar;
+                            duman.malzeme = AssetDatabase.LoadAssetAtPath<Material>(dumanMateryali);
                         }
 
                         // Carpisma (Oturum 36): sekli CarpismaUretici tarifiyle gorunusten hesaplanir
