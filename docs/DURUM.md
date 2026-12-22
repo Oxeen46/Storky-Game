@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 37](oturumlar/Oturum-36-40/Oturum-37.md) · Çalışma düzeni ve M (model oturumu)
+**Son oturum:** [Oturum 38](oturumlar/Oturum-36-40/Oturum-38.md) · M kontrolü ve Y (yol ve arazi)
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 27 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; Storky'nin evine ve fabrikaya kapıdan girilip çıkılır (Oturum 32); havada serbest kamera. Featherby ve Villamar 800 m'den uzakta sade vekile geçer (Oturum 33). Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar boyut ve kullanım sınıfına göre otomatik üretilir (Oturum 36). Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -374,8 +374,18 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Ev numarasının yeri:** Biçim karar oldu (KARARLAR "Ev numaraları"). Numara nerede görünecek: öneri posta kutusunda ve kapının yanında küçük levhada; teslimat hedefi ve harita bu numarayı kullanır.
 - **Tabelalar (Safa, Oturum 28; sonra düşünülecek):** Dükkânlara ve ev dışındaki yapılara (kafe, fırın, balıkçı, liman ofisi...) kendi tabelası. Yazılı mı simgeli mi olacağı MODEL_STANDARDI bölüm 2'deki "okunur yazı yok" kuralıyla birlikte konuşulacak.
 - **Mini oyunlar:** 8 mini oyun şimdilik kabul; yapım sırasında değişebilir.
+- **Hobi bahçesi çiti (Oturum 38, Safa cevaplamadı):** KARARLAR'da demir çit ve kemer yazıyor; dünyada şu an ahşap çit ve 2 çitlik boşluk var. Öneri: ahşap kalsın, demir çit yalnızca parklarda. T'den önce sorulacak.
 
 ## Bekleyen testler
+
+**Oturum 38 · Y (Safa test edecek):**
+1. Market Street ve kale kapısı (Old Town)
+2. South Gardens: ayçiçeği ve sebze tarlalarının çiti, kumsal
+3. South Villas: buğday tarlasının çiti
+4. Seyir terasları (North Lookout, Cove Lookout ve ötekiler) ve yeniden çizilen yollar
+5. Reedmarsh tahta yolu
+6. Kayalıklara uçarak konma (ajan yalnızca yukarıdan bırakarak denedi)
+7. The Lighthouse camları; fabrika kapısının etkileşim noktası; baca dumanı
 
 - **Oturum 37 · M adımından kalan:** deniz feneri, buğday ve ayçiçeği tarlaları (Safa Oturum 38'de değinmedi).
 - **Oturum 32 (Safa deneyecek):** eve ve fabrikaya birkaç kez girip çıkma; dışarıda duvar ve çit diplerinde yürüme (aynı düzeltme); gamepad ile giriş-çıkış; etkileşim noktası ve kola göre tuş (Oturum 33).
