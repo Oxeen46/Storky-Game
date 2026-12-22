@@ -1,6 +1,6 @@
 ---
 name: oturum-kapat
-description: Safa "oturumu kapat" dediğinde Storky oturumunu kapatmak için kullan; oturum notu, DURUM ve KARARLAR güncellemesi, commit ve push hatırlatması.
+description: Safa "oturumu kapat" dediğinde Storky oturumunu kapatmak için kullan; oturum notu, DURUM ve KARARLAR güncellemesi, commit ve push izni.
 ---
 
 # Oturumu kapat
@@ -10,4 +10,4 @@ description: Safa "oturumu kapat" dediğinde Storky oturumunu kapatmak için kul
 3. Bu oturumda Safa'nın açıkça onayladığı kararlar varsa [KARARLAR](../../../docs/KARARLAR.md)'a ilgili bölüme ekle; onaylanan maddeyi DURUM'daki "Alınacak kararlar"dan sil. Onaylanmamış hiçbir şeyi KARARLAR'a yazma.
 4. Kural dosyaları, okuma tablosu (AGENTS.md) veya tarifler bu oturumda eskidiyse Safa'ya söyle; onayıyla güncelle.
 5. `git status` ve diff'e bak; kapsam dışı değişiklik yoksa Türkçe kısa mesajla commit at.
-6. Push edilmemiş commit varsa Safa'ya hatırlat. Yalnızca Safa açıkça "pushla" derse push et.
+6. Push edilmemiş commit varsa Safa'dan push izni iste; onaylarsa push et.

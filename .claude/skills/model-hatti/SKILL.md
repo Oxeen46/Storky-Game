@@ -5,7 +5,9 @@ description: Storky için bir 3D model (çevre, bina, dekor, karakter, hayvan) �
 
 # Model hattı
 
-Her model bu sırayla üretilir. Adım atlanmaz.
+Yeni model bu sırayla üretilir, adım atlanmaz.
+
+**Onarım** (var olan modelde yüz, cam, normal, boya, küçük parça düzeltmesi): yalnızca standardın ilgili bölümünü oku, 4. adımdan başla; biçim belirgin değişmiyorsa konsept ve ayrı onay gerekmez, sonuç Safa'ya topluca gösterilir. Sonra 7. adım.
 
 ## 0. Hazırlık
 1. [MODEL_STANDARDI](../../../docs/MODEL_STANDARDI.md)'nı baştan sona oku. Karakterse [HIKAYE](../../../docs/HIKAYE.md) bölüm 4 ve 23'ü, KARARLAR'da "Karakter görünüşü"nü de oku.
@@ -23,12 +25,12 @@ Safa'ya tek satır yaz: "Yol: …, çünkü …". Sırayla bak:
 | C · Meshy | Karakterler, organik biçimler, simge yapılar ve elle yapılması uzun sürecek karmaşık modeller. |
 
 ## 2. Konsept (yalnızca C yolunda)
-- `gorsel-istek` tarifiyle Safa'dan konsept iste. Karakterde önden, yandan ve arkadan görünüm; insan T-pozunda, kuş kanatları açık.
-- Safa seçim sayfasından seçer; seçilen dosyanın adına `_SECILDI` eklenir.
+- `gorsel-istek` tarifiyle konsept üret. Karakterde önden, yandan ve arkadan görünüm; insan T-pozunda, kuş kanatları açık.
+- Safa seçip onaylar; seçilen dosyanın adına `_SECILDI` eklenir. Onaydan önce Meshy'ye geçme.
 
 ## 3. Meshy (yalnızca C yolunda)
 - `meshy_image_to_3d`, `file_path` ile seçilen konsept. `model_type: smart-topology`; dekor ve yapı `meshy-t2`, karakter `meshy-t2.5`; `target_polycount` bütçenin üst sınırı; `should_texture: false` (5 kredi). İnsan karakterde `pose_mode: t-pose`.
-- Harcama eşiği (KARARLAR, Çalışma düzeni): eşiğin altında sormadan, üstünde Safa'ya sorarak.
+- Harcama: bakiye 200 krediye inene kadar sormadan; altına düşürecek işlemi önce Safa'ya sor (KARARLAR "Harcama").
 - Hata veya zaman aşımında yeni görev açmadan önce `meshy_list_tasks` ile eski görevi kontrol et.
 - Çıktıyı `meshy_download_model` ile `save_to` vererek varlık klasörüne GLB olarak indir: `<tarih>_<VarlikAdi>_Meshy_Ham.glb`.
 

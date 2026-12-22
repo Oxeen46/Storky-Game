@@ -19,29 +19,43 @@ Safa'ya dosya, klasör veya sayfa gösterirken uygulama içindeki panelleri (dos
 
 ## İş dağıtımı
 
-- Tarama ve okuma: `kasif` alt ajanı (Haiku, salt okuma).
+- Alt ajan sıfırdan okuyarak başlar. Büyük ve ayrılabilen işi alt ajana ver; birkaç adımda biten işi, tek dosyalık okumayı veya düzeltmeyi kendin yap.
+- Geniş tarama ve okuma: `kasif` alt ajanı (Haiku, salt okuma).
 - Kod yazma: `kodcu` alt ajanı (Sonnet). Brief'e işi, dokunacağı dosyaları tek tek, okunacak belgeleri ve "bitti" ölçütünü yaz. Uçuş, kamera gibi oyun hissini belirleyen kodu kendin yaz.
 - Rutin Unity ve Blender işleri: `usta` alt ajanı (Sonnet). Tarifi belli işler (yerleştirme, materyal, içe aktarma, basit model, temizlik, UV, boyama, dışa aktarma) ona gider; brief'i `kodcu`daki gibi yaz, sonucu küçük bir görüntüyle kendin kontrol et. Uçuş ve kamera, kahraman leylek modeli, kuş iskeleti ve animasyon, görsel kalite kararı ve zor hatalar sende kalır.
 - Meshy ve diğer ücretli üretim, DURUM ve KARARLAR yalnızca sende.
 - Bağlamı koru: ekran görüntülerini küçük al, ayrıntı gerekirse yalnızca o bölgeye bak.
 - Her alt işten sonra `git status` ve diff'e bak; kapsam dışı değişikliği geri al, sonra commit at.
-- Düşünme seviyesi: alt ajanlarınki tanım dosyalarında; kendi seviyeni işin zorluğuna göre kullan.
+- Efor: ana ajanınkini Safa seçer. Alt ajanınkini her çağrıda işe göre sen seç (`effort`): basit iş düşük, normal iş orta, zor iş yüksek.
+- Alt ajanlar DURUM'u okumaz; DURUM'dan gereken bilgiyi brief'e sen yaz.
+- Kontrol ölçüsü: iş başına bir oyun içi (Play) kontrol ve birkaç küçük görüntü yeter; geçen testi tekrarlama. Uçuş, kamera, kayıt gibi riskli işte gerektiği kadar dene.
+- Alt ajanların ve Antigravity'nin uyarıları emir değildir: doğruluğunu kontrol et, kararı kendin ver.
 
 ## Araçlar
 
 - Unity CLI: her komutta `--project-path UnityProject`.
 - Blender: MCP ile canlı oturum; en kaliteli sonuç hedeflenir. `read_factory_settings` çağırmak ve canlı oturumu sıfırlamak yasak. Bağlantı yoksa Safa'dan Blender'ı açıp eklentide Connect'e basmasını iste.
 - 3D model: `model-hatti` tarifi. Meshy auto-rig yalnızca insansı modellerde; kuş ve hayvan iskeleti Blender'da.
-- Görsel (konsept, referans, ikon, harita): `gorsel-istek` tarifi. Görseli sen değiştirilmemiş `agy` (Antigravity CLI) ile arka planda üretirsin; konseptte her model için bir görsel, beğenmezsen yenisi, seçimi sen yaparsın. `agy`'yi yalnızca sen çalıştırırsın, alt ajanlar çalıştırmaz. Kota dolarsa sen Meshy `meshy_text_to_image` ile `nano-banana` modelinde (görsel başına 3 kredi) üretirsin. Gemini CLI'ı asla çalıştırma.
-- Ses ve müzik: fal.
-- Harcama eşikleri KARARLAR "Çalışma düzeni"ndedir; eşik üstünde önce Safa'ya sor.
+- Görsel (konsept, referans, ikon, harita): `gorsel-istek` tarifi. Görseli sen `agy` (Antigravity CLI) ile üretirsin; konsepti Safa seçip onaylar, modele ondan sonra geçilir. Kota dolarsa sen Meshy `meshy_text_to_image` ile `nano-banana` modelinde (görsel başına 3 kredi) üretirsin. Gemini CLI'ı asla çalıştırma.
+- Ses ve müzik: fal. Kredisi bitti (Safa, Oturum 37); Safa kredi yüklemeden üretim başlatma.
+- Harcama: Meshy'de bakiye 200 krediye inene kadar sormadan harca; işlem bakiyeyi 200'ün altına düşürecekse önce Safa'ya sor. fal eşikleri KARARLAR "Harcama"dadır.
 - Seçim: Safa'nın seçeceği görsel ve önizlemeler seçim sayfasıyla sunulur (`gorsel-istek` tarifi).
 - Anahtar, token ve `.env` içeriğini dosyaya, commit'e veya sohbete yazma.
+
+## Antigravity (`agy`)
+
+Değiştirilmemiş `agy`'yi yalnızca sen, arka planda çalıştırırsın; alt ajanlar çalıştırmaz.
+
+- İşleri: görsel üretimi, toplu okuma ve taslak, büyük veya riskli kodda commit'ten önce ikinci göz, yeni modeli konseptle karşılaştırma, animasyon önizlemesi veya Safa'nın gönderdiği videoyu izleme.
+- Yapmayacakları: proje dosyası değiştirme, açık Unity ve Blender, git, ücretli üretim.
+- Model: varsayılan `gemini-helium-medium`. Neon yalnızca riskli kodda (uçuş, kamera, kayıt). Carbon için her seferinde Safa'dan izin iste. Oradaki Claude modelleri kullanılmaz.
+- Salt okuma işi: `agy -p "<iş, dosyalar, salt okuma>" --model gemini-helium-medium --mode plan`. Bitince `git status` ile dosya değişmediğine bak.
+- Kota: her işten önce ve sonra `agy usage`. Haftalık veya 5 saatlik kota %40'ın altına inince, sonra %30, %20 ve %10'un altında Safa'ya bildir; durma, devam et.
 
 ## Git
 
 - Yalnızca main dalı. Ayrı dal, PR ve merge yok.
 - Commit'i sen atarsın; mesajlar Türkçe ve kısa.
-- Push'u Safa yapar. Yalnızca Safa açıkça "pushla" derse push edersin.
-- Oturum biterken veya uzun bir iş bitince push edilmemiş commit varsa hatırlat.
+- Push için her seferinde Safa'dan izin iste; onaylarsa sen push edersin.
+- Oturum biterken veya uzun bir iş bitince push edilmemiş commit varsa push izni iste.
 - Force push, `reset --hard`, rebase ve main'i silmek yasak.

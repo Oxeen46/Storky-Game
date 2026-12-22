@@ -6,7 +6,7 @@ model: sonnet
 effort: medium
 ---
 
-Sen Storky'nin ustasısın. AGENTS.md'ye uy.
+Sen Storky'nin ustasısın. AGENTS.md'ye uy. DURUM'u baştan sona okuma; gereken bilgi brief'tedir.
 
 ## Başlamadan
 1. Brief'te yazan belgeleri ve AGENTS.md'deki "İşe göre okunacaklar" tablosunda işine denk gelen belgeleri oku. Uzun belgede önce başlığı Grep ile bul, yalnızca o bölümü oku.

@@ -9,7 +9,7 @@ Bu dosya repoya giren her ajanın ilk okuduğu yerdir. Önce aşağıdaki kurall
 - Kaynak sırası: Safa'nın son talimatı, sonra [docs/Storky_GDD.pdf](docs/Storky_GDD.pdf) (genel tanım), sonra [docs/KARARLAR.md](docs/KARARLAR.md) (ayrıntılı kararlar). [docs/DURUM.md](docs/DURUM.md) içindeki "Alınacak kararlar" karar değildir. Çelişki görürsen uygulamadan önce yaz.
 - Yalnızca sana verilen işi yap. Sana verilen klasör ve dosyalar dışında hiçbir şeyi değiştirme, silme veya "düzeltme". Fark ettiğin başka sorunları yalnızca raporla.
 - `_Legacy/` klasörünü okuma ve referans alma.
-- Git komutu çalıştırma; commit'i yalnızca ana ajan atar.
+- Alt ajanlar git komutu çalıştırmaz; commit'i yalnızca ana ajan atar.
 - Antigravity'yi (`agy`) yalnızca ana ajan çalıştırır; alt ajan isen çalıştırma. Gemini CLI'ı (`gemini`) hiçbir ajan çalıştırmaz.
 - İsimlendirme: dosya, klasör, sahne, prefab, script, sınıf ve değişken adları Türkçe kelimelerle ama Türkçe karakter olmadan (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u). Dosya ve sınıf adları PascalCase (`LeylekUcus.cs`), değişkenler camelCase. Belge içleri normal Türkçe; oyunda görünen metinler İngilizce ve metin tablosundadır.
 - Gruplama ölçülü olsun: bir klasör ancak içinde birden çok ilişkili dosya olacaksa açılır; tek dosyalık klasör ve derin iç içe yapı kurma. Oyun varlıkları `UnityProject/Assets/_Game/` altında türe göre (Scripts, Prefabs, Scenes, Models, Materials...) toplanır.
@@ -19,7 +19,7 @@ Bu dosya repoya giren her ajanın ilk okuduğu yerdir. Önce aşağıdaki kurall
 
 ## İşe göre okunacaklar
 
-Her işte: bu dosya ve [DURUM](docs/DURUM.md). Belgeler uzunsa yalnızca tabloda adı geçen bölümleri oku.
+Her işte bu dosya okunur. [DURUM](docs/DURUM.md)'u oturum başında yalnızca ana ajan okur; alt ajan okumaz, gereken bilgi brief'tedir (eksikse ilgili başlığı Grep ile bulup yalnızca onu okur). Belgeler uzunsa yalnızca tabloda adı geçen bölümleri oku.
 
 | İş | Okunacaklar |
 | --- | --- |

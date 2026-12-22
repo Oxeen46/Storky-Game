@@ -49,7 +49,7 @@ Hiçbiri Safa tarafından oyunda denenmedi:
 ### Oturum 35'ten kalan yapılacaklar
 
 **Yapılacaklar (Safa'nın sırası)**
-1. **Ses (Oturum 34'te liste hazırlandı; üretim sonraya, Safa):** 277 ses: 260 ses efekti, ortam, arayüz, karakter konuşması (gibberish) ve kısa müzik parçası fal ile (temkinli tahmin ~6,3 $, 10 $ kredi yüklenecek, ~2 $ ileride eklenecek seslere kalır); 17 müzik parçasını Safa Gemini uygulamasıyla (Lyria 3 Pro) üretecek. Liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/` (`FalEfekt/`, `GeminiMuzik/`). Sesler gelince: Unity'de ses altyapısı (AudioMixer, ses yöneticisi, adım ve animasyon olayları) kurulur; projede şu an hiç ses yok.
+1. **Ses (Oturum 34'te liste hazırlandı; üretim sonraya, Safa):** 277 ses: 260 ses efekti, ortam, arayüz, karakter konuşması (gibberish) ve kısa müzik parçası fal ile (temkinli tahmin ~6,3 $, fal kredisi bitti (Oturum 37), 10 $ kredi yüklenecek, ~2 $ ileride eklenecek seslere kalır); 17 müzik parçasını Safa Gemini uygulamasıyla (Lyria 3 Pro) üretecek. Liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/` (`FalEfekt/`, `GeminiMuzik/`). Sesler gelince: Unity'de ses altyapısı (AudioMixer, ses yöneticisi, adım ve animasyon olayları) kurulur; projede şu an hiç ses yok.
 2. **Dünya düzeltme planı (Oturum 35):** Test eden arkadaşın 96 hata notu incelendi; her notun nedeni ve önerisi, prop ayıklama, meydan ve park ilkeleri, DURUM'daki dünya ve model işleri tek planda: `Others/Storky-Others/HataNotlari/DuzeltmePlani.html` (Safa), `DuzeltmePlani.md` (ajanlar; her oturumdan önce okunur), üretici `PlanKaynak/`. Sıra: **P** prop ayıklama → **A** denetim aracı, çarpışma, ağaçtan geçiş → **M** model oturumu (M1 onarım, M2 yeni, M3 ağır modeller; ayrı model oturumu bunun içinde) → **Y** yol ve arazi → **K** eşya kuralları (K1 Featherby, K2 Villamar) → **T** elle tasarlanan yerler → **S** son kontrol ve ölçüm. Tahmini 11–14 oturum, yalnızca iki ana ada. Prop listesi ve çit düzeni onaylandı. Kuş bakışı tasarım örnekleri `HataNotlari/Tasarimlar.html` (meydan, park, meyve bahçesi, zeytinlik); her alan uygulanırken Safa'ya ayrıca gösterilir.
    - **Görev eşyaları kaldırıldı (Safa, Oturum 35):** Balon, uçurtma, şişe, çizme, adres eşyaları, Lucia'nın tablosu, süs ipi, Laundry Limbo ipleri, Tomato Truce saksıları ve Pip bayrakları (99 parça) `Koyucu.mjs`'deki `GOREV_KAPALI` listesiyle konmuyor; 10 bölge sahnesinden silindi. Görevler yapılırken liste açılır.
    - **Kartpostallar kaldırıldı (Safa, Oturum 35):** Toplanabilirler şimdilik konmuyor. `DekorUret.mjs` kartpostal koymuyor, 8 bölge sahnesinden silindi; modeller ve prefab'lar duruyor, görevlerle geri gelir.
@@ -59,7 +59,7 @@ Hiçbiri Safa tarafından oyunda denenmedi:
    - **Yan bulgu (hata raporlarında bakılacak):** KusEvi04_Nane'nin arkasında arazi saçak hizasına kadar çıkıyor; leylek yürüyerek çatıya çıkabiliyor. Başka evlerde de olabilir (ev altları düzlenmedi).
 4. Sonra: ölçüm derlemesi (Safa derler, aynı yoldan uçar; dosyalar `Others/Storky-Others/Olcumler/`), ardından ağır modellerin sadeleşmesi, en son grafik kademeleri.
 5. Safa build alırsa değişen ayar dosyalarını (`URP_*`, `URP_GenelAyarlar`, `VarsayilanVolume`, `ProjectSettings`, `UnityConnectSettings`) geri al: `git restore`; Unity açıksa ForceUpdate yeniden içe aktarma + SaveAssets. `git status` temiz olmalı.
-6. Push edilmemiş commit'leri hatırlat.
+6. Push edilmemiş commit varsa Safa'dan push izni iste.
 
 **Eskiden kalanlar (sırası Safa'ya sorulacak)**
 - Yerleşim düzeltmeleri (Safa'nın ilk izlenimi; Oturum 35'te düzeltme planına katıldı): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı; ev altlarının düzlenmesi.
@@ -348,7 +348,6 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Ev numarasının yeri:** Biçim karar oldu (KARARLAR "Ev numaraları"). Numara nerede görünecek: öneri posta kutusunda ve kapının yanında küçük levhada; teslimat hedefi ve harita bu numarayı kullanır.
 - **Tabelalar (Safa, Oturum 28; sonra düşünülecek):** Dükkânlara ve ev dışındaki yapılara (kafe, fırın, balıkçı, liman ofisi...) kendi tabelası. Yazılı mı simgeli mi olacağı MODEL_STANDARDI bölüm 2'deki "okunur yazı yok" kuralıyla birlikte konuşulacak.
 - **Mini oyunlar:** 8 mini oyun şimdilik kabul; yapım sırasında değişebilir.
-- **Düşünme seviyesi (öneri):** Varsayılan orta, zor işlerde (uçuş, kamera, zor hata) yüksek; her büyük iş için yeni oturum. Onaylanırsa KARARLAR "Çalışma düzeni"ndeki "oturumlar yüksek düşünme seviyesinde" satırı değişir.
 
 ## Bekleyen testler
 
