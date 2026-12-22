@@ -51,7 +51,7 @@ function adaBilgi(adAd) {
     return {
         h, alanlar, tur, yap,
         alanda: (p, t, pay = 0) => tur(t).some((q) => icinde(p, q.noktalar) || (pay > 0 && sinirUzak(p, q.noktalar) < pay)),
-        yolda: (p, pay) => (a?.yollar || []).some((y) => y.noktalar?.length > 1 && cizgiUzak(p, y.noktalar) < (y.genislik || 2) / 2 + pay),
+        yolda: (p, pay, yayaHaric) => (a?.yollar || []).some((y) => y.noktalar?.length > 1 && !(yayaHaric && y.yaya && cizgiUzak(p, y.noktalar) > 2.4) && cizgiUzak(p, y.noktalar) < (y.genislik || 2) / 2 + pay),
         yolPuani: (p) => (a?.yollar || []).filter((y) => y.noktalar?.length > 1 && cizgiUzak(p, y.noktalar) < (y.genislik || 2) / 2 + 12).reduce((s, y) => s + (y.genislik || 2), 0),
         // su kenarı: 18 m içinde deniz (0 m altı) var mı; rıhtımdaki kızak kayıkları da girer
         suKenari: (p) => { for (let r = 0; r <= 18; r += 1.5) for (let k = 0; k < 12; k++) if (h.y(p[0] + Math.cos(k * 0.5236) * r, p[1] + Math.sin(k * 0.5236) * r) < 0.05) return true; return false; },
@@ -88,10 +88,12 @@ const KURALLAR = [
     { ad: "Taş fırın", m: (s) => s === "TasFirin01", not: "Yalnızca Nonna's Corner ve Hammock House (not 83, 85, 89)",
         k: (r, b) => b.tur === "Sokak" || b.firin.some((q) => uzak(q, r.p) < 22) },
     { ad: "Duvar çeşmesi", m: (s) => s === "DuvarCesmesi02", not: "Avlu ortasında duvarsız duruyor; duvara konan T'de (not 87)", k: () => false },
+    { ad: "Yolun içinde kalan çit ve lamba", m: (s) => /^(Cit|KusCit|KusLamba|SokakLamba)/.test(s), not: "Patika iki bahçenin ortak çitinin üstünden geçiyorsa orası açık geçit kalır (Oturum 38)",
+        k: (r, b) => !b.A.yolda(r.p, -0.2) },
     { ad: "Masa, sandalye, şemsiye", m: (s) => MASA.has(s), not: "Yalnızca kafe, meydan, piknik ve plajda; yoldaki kafe masası ve masanın üstündeki fazla şemsiye çıkar (not 75, 90–92)",
         k: (r, b) => {
             if (["Bahce", "Tarla"].includes(b.tur)) return false;
-            if (r[0] === "KafeMasasi01" && b.A.yolda(r.p, 0.9)) return false;
+            if (r[0] === "KafeMasasi01" && b.A.yolda(r.p, 0.9, true)) return false; // yaya sokağının kenarındaki masa kalır
             if (r[0] === "Semsiye01" && b.kafe.some((q) => uzak(q, r.p) < 1.6)) return false;
             return true;
         } },

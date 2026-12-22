@@ -8,7 +8,7 @@
 
 ## Sıradaki
 
-### Oturum 38 · M kontrolü bitti, sırada Y · yol ve arazi
+### Oturum 38 · M kontrolü ve Y adımı bitti, sırada K
 
 **Safa M adımını kontrol etti (Oturum 38):** camlar, panjurlar, fabrikanın dışı ve içi, bayraklar, ağaç sendelemesi iyi; yeni modeller genel olarak güzel. Notları düzeltildi:
 - Fabrika kapısının etkileşim noktası yeni kapının çarpışması içinde kalıp gizleniyordu; öne alındı (`simgeYeri` 0,6), Play'de görüldü.
@@ -17,11 +17,17 @@
 
 **Dünya bitince (S'den sonra; Safa, Oturum 38) · bütün modellerin son kontrolü:** `KopukTara.py` bütün modellerde yeniden çalıştırılır (Oturum 38'de eski modellerin çoğunda, ~230 modelde işaret verdi; çoğu birkaç cm'lik gizli boşluk olabilir, tek tek bakılmadı). Her modelin farklı açılardan PNG'si çıkarılır ya da hepsi bir Blender sahnesinde yan yana dizilir; hangisi olacağına o zaman karar verilir. Safa kendi bakar, düzeltilecekleri seçer.
 
-**Y'de yol uçları:** Önce tek haritada her yol ucuna ne yapılacağı Safa'ya gösterilir; onaydan sonra arazi üretilir (Safa, Oturum 38). Kıyıdan suya yürüme Y'nin dışında, ayrı konuşulacak ("Konuşulacaklar").
+**Y · yol ve arazi yapıldı (Oturum 38; Safa test edecek).** Harita onayı beklenmedi, yol değişiklikleri sonunda sunuldu (Safa: tek seferde bitir).
+- **Yol uçları:** Boşlukta biten yollar başka yola bağlandı ya da seyir terasında biter (taş daire, 2 bank, lamba; `Yerlesim.json` `teraslar`): Villamar'da North Lookout, East Lookout, Ridge Lookout, Well Terrace; Featherby'de Cove Lookout, Spring Terrace. Evin içinden geçen Tinker Lane, Clover Lane ve park patikaları yeniden çizildi.
+- **Orta çizgiler kalktı.** Market Street taş döşeli yaya sokağı (`yaya: true`), kenar bandında kafe masaları; Harbor Arch sokağın ucuna, meydan kenarına taşındı. Reedmarsh tahta yolu iki düz kol, tek kotta.
+- **Tarla çiti kuralı (Safa):** tarla ve hobi bahçelerinin çiti tam kapalı, her kenarın ortasında 2 çitlik boşluk, kapı modeli yok; çit ve ekin kuma gelmez (`DekorUret.mjs` `tarlaCiti`). Ayçiçeği tarlası küçüldü, kumsal önce biter. Buğdayın görünüşü Safa'nın hoşuna gitmedi ama böyle kalıyor.
+- **Arazi:** Evlerin arkasında 2,5 m düz pay; kulübe, havuz, dondurma arabası gibi geniş eşyanın altı düz (`DUZLUK_ESYA`); hiçbir evin 2 m çevresinde arazi 1,2 m'den fazla yükselmiyor. 40 kayalığın hepsinde en az 3 × 3 m düz tepe (oyunda 40'ına da leylek kondu, kaymadı). Tümsekte yola taşan arazi giderildi (`tasmaGider`).
+- **Yenilenenler:** 38 bölge, çim engelleri, harita, uzak ada vekilleri. Denetim 953 → 909 madde; "yolda eşya"nın hepsi Market Street'in dükkân önü eşyası (istenen). Kalan "sıkışma" 815 → K.
+- **Deniz feneri** camları cam standardına uydu.
+- **Bilinen:** Bölge dizildikten sonra Unity editöründe silinen parçalar ekranda kalabiliyor (çizim önbelleği); Play'e girince ya da kod yenilenince düzelir, oyunu etkilemez.
+- **Parklar:** Yerleri, patikaları ve ağaçları var; asıl tasarımları (demir çit, giriş kemeri, meydan düzeni) T adımında.
 
-**Y adımı Safa'nın onayını bekliyor.**
-
-Dünya düzeltme planında P, A ve **M (M1, M2, M3; Oturum 37)** bitti. Sırada **Y · yol ağı ve arazi**. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
+Dünya düzeltme planında P, A, M ve **Y (Oturum 38)** bitti. Sırada **K · eşya kuralları**. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
 1. Planın sırası, bugün hangi adımın yapılacağı ve o adımda neler yapılacağı (kısa maddeler).
 2. Bu adım için gereken araçlar ve açık olması gerekenler; Safa açar.
 3. Varsa adımın başında Safa'ya sorulacaklar (numaralı liste, önerili).
@@ -30,7 +36,6 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 
 | Adım | Açık olmalı | Not |
 | --- | --- | --- |
-| Y · Yol ve arazi | Blender (Connect), Unity | Arazi yeniden üretilir. |
 | K · Eşya kuralları (K1 Featherby, K2 Villamar) | Unity | Her bölge önce kuş bakışı planla Safa'ya sunulur. |
 | T · Elle tasarlanan yerler | Unity | `HataNotlari/Tasarimlar.html` temel alınır. |
 | S · Son kontrol ve ölçüm | Unity; Safa build alır | Ölçüm derlemesi. |
@@ -53,7 +58,6 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
 
 ### Safa'nın test notlarından kalanlar (Oturum 37)
 
-- **Y:** Yolların orta çizgisi kalkacak (`AraziUret.py` `CIZGI_*`); araba yok.
 - **K:** Evlerin önündeki kırmızı büyük posta kutusu (`PostaKutusu01`, Villamar'da 168) kalkacak; yerine ev başına bir `PostaKutusu03`.
 - **K:** Arka bahçe havuzları (`Havuz01`, 32) kaldırılacak; havuz için yeni model yapılmayacak.
 - **K ve T:** Yerleşim hâlâ mükemmel değil, bazı meydanlar boş.
@@ -80,14 +84,12 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
    - **Kartpostallar kaldırıldı (Safa, Oturum 35):** Toplanabilirler şimdilik konmuyor. `DekorUret.mjs` kartpostal koymuyor, 8 bölge sahnesinden silindi; modeller ve prefab'lar duruyor, görevlerle geri gelir.
    - **Oturum 35 kararları KARARLAR'da:** ağaçlar (Uçuş); villa sokağı çiti ve posta kutusu, parklar, bahçe-zeytinlik-tarla sınırı, Old Town sokakları, prop sayısı, görev eşyaları, düzeltme sırası (Dünya); test sürümünde F2 açık. Ayrıntılı liste ve yeni modeller planda.
 3. **Pencere görüntüleri (Oturum 34):** Yerleşim düzeltmeleri bitince Play'de "Storky/Ic mekan/Pencere goruntulerini cek" ile yeniden çekilir. Çocuk odası penceresinin görüntüsü yok (Villamar'da binası yok).
-   - **Yan bulgu (hata raporlarında bakılacak):** KusEvi04_Nane'nin arkasında arazi saçak hizasına kadar çıkıyor; leylek yürüyerek çatıya çıkabiliyor. Başka evlerde de olabilir (ev altları düzlenmedi).
 4. Sonra: ölçüm derlemesi (Safa derler, aynı yoldan uçar; dosyalar `Others/Storky-Others/Olcumler/`), ardından ağır modellerin sadeleşmesi, en son grafik kademeleri.
 5. Safa build alırsa değişen ayar dosyalarını (`URP_*`, `URP_GenelAyarlar`, `VarsayilanVolume`, `ProjectSettings`, `UnityConnectSettings`) geri al: `git restore`; Unity açıksa ForceUpdate yeniden içe aktarma + SaveAssets. `git status` temiz olmalı.
 6. Push edilmemiş commit varsa Safa'dan push izni iste.
 
 **Eskiden kalanlar (sırası Safa'ya sorulacak)**
-- Yerleşim düzeltmeleri (Safa'nın ilk izlenimi; Oturum 35'te düzeltme planına katıldı): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı; ev altlarının düzlenmesi.
-- Arazi: üçgenlerin belli olduğu ve taşma olan yerler.
+- Yerleşim düzeltmeleri (Safa'nın ilk izlenimi; Oturum 35'te düzeltme planına katıldı): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı.
 - Deniz bölgesi (M9, avcı tekneleri) dizilmedi; dizilip tekneye konma denenecek.
 - Su derinliği: sığda açık, derinde koyu, kıyıda geçiş (deniz, nehir, göl).
 - Oturum 30 denetiminden açık kalanlar: uçuşta yükseklik tavanı (120 / 150 m) ve hızlıyken zayıf kanat vuruşu hâlâ kodda (aşağıda Sıradaki madde 0 b–d); FistikCami01/02 gövdesi ortada kırık gibi; kıyıdan suya yürüyerek girilemiyor (nasıl olacağı konuşulacak).
@@ -102,6 +104,7 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
 - **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar"; Safa, Oturum 34: model yok, ek iş yok).** HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
 - FıstıkÇamı gövdesi ortada kırık gibi görünüyor (M'de ele alınmadı).
 - **Su ve leylek (Safa, Oturum 38; yalnızca fikir, karar değil):** Kıyıdan suya yürüyerek girme ayrı konuşulacak. Suya batma derinliği de değişecek: şimdi suya biraz değince düşülüyor; fikir, leylek ancak tamamen batınca düşmesi.
+- **Merdiven standardı (Safa, Oturum 38; şimdilik yalnızca not):** Deniz fenerinin merdivenini çıkarken kamera çok sarsılıyor; merdivenlerde iniş çıkış çok sert, leylek basamaktan basamağa bir anda ışınlanıyor gibi. Oyunda başka merdivenler de var ve standardımız yok. Önce 3D oyunlarda merdivenin ve karakterin merdivende nasıl yapıldığı araştırılacak (rampa çarpışması, basamak yumuşatma, kamera yüksekliğini süzme, ayak yerleştirme), sonra bütün merdivenler için bir standart yazılıp uygulanacak.
 - Su derinliği nasıl yapılacak (shader, derinlik dokusu, kıyı geçişi) ve performansa etkisi.
 - Test sonuçlarından çıkan oyun hissi değişiklikleri.
 - "Alınacak kararlar"daki eski açık konular: eski evler, ev numarasının yeri, tabelalar, dolaşan canlılar.

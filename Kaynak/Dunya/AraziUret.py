@@ -297,7 +297,8 @@ def kucukProfil(ada):
 def kayaProfil(k):
     return {"tur": "kaya", "kumsal": [], "ucurum": [], "nehir": None, "bolge": None, "kuru": False,
             "tepeler": [{"konum": [0, 0], "yukseklik": k["yukseklik"], "yaricap": k["yaricap"] * 1.15, "bicim": "kubbe"}],
-            "rafGenislik": 14.0, "sigSinir": -4.0, "tepeKiyi": 3.0, "ucurumKiyi": 3.0}
+            "rafGenislik": 14.0, "sigSinir": -4.0, "tepeKiyi": 3.0, "ucurumKiyi": 3.0,
+            "duzTepe": 5.0 if k["tur"] == "buyuk" else 3.4}   # leylek konsun: tepede en az 4 x 4 m yatay yer (not 42, Oturum 38)
 
 # ---------- Yükseklik ----------
 
@@ -330,6 +331,11 @@ def yukseklik(px, pz, poly, merkez, pr, tohum):
     if pr["tur"] == "kaya":
         gurultu = fbm(px, pz, 7.0, tohum) * 1.5 * yumusak(0.0, 4.0, s)
     kara = kara + gurultu
+    if pr.get("duzTepe"):
+        rd = pr["duzTepe"]
+        ust = 1.1 + tepeYuksekligi(np.array([merkez[0] + rd * 0.6]), np.array([merkez[1]]), merkez, pr["tepeler"])[0]
+        w = 1.0 - yumusak(rd, rd + 2.0, np.hypot(px - merkez[0], pz - merkez[1]))
+        kara = kara * (1 - w) + ust * w
     # tepecikler: kıyıdan içeri doğru başlayan yuvarlak tepeler
     tg = None
     if pr["bolge"] is not None:
@@ -466,6 +472,7 @@ def sec(secenekler, r):
 
 YERLESIM = json.load(open(os.path.join(KOK, "Yerlesim_Uretilen.json"), encoding="utf-8"))
 YER_ADA = {a["ad"]: a for a in YERLESIM["adalar"]}
+YERLESTIRME = json.load(open(os.path.join(KOK, "Yerlestirme.json"), encoding="utf-8"))["adalar"]
 
 ALAN_RENK = {
     "meydan": [(6, 9, 1)],
@@ -487,6 +494,7 @@ YOL_RENK = {
     "Featherby Isle": {"cadde": (6, 9), "sokak": (6, 8), "aralik": (6, 8), "patika": (4, 4)},
     "Villamar": {"cadde": (6, 4), "sokak": (6, 9), "aralik": (6, 9), "patika": (4, 4)},
 }
+YAYA_EK = 2.0   # dükkânlı yaya sokağının taşı yolun kenarından ev duvarına kadar uzanır (m)
 YOL_VARSAYILAN = {"cadde": (6, 8), "sokak": (6, 8), "aralik": (4, 4), "patika": (4, 4)}
 
 def cizgiyeUzaklik(px, pz, pts):
@@ -580,6 +588,9 @@ def izgaraMesh(xs, zs, poly, merkez, pr, tohum, kenarSabit):
         kenar[:, 0] = kenar[:, -1] = True
         jx = np.where(kenar, 0.0, jx)
         jz = np.where(kenar, 0.0, jz)
+    if pr.get("duzTepe"):   # konma düzlüğünün köşeleri yerinde kalır
+        tepe = np.hypot(X - merkez[0], Z - merkez[1]) < pr["duzTepe"]
+        jx, jz = np.where(tepe, 0.0, jx), np.where(tepe, 0.0, jz)
     PX, PZ = (X + jx).ravel(), (Z + jz).ravel()
     for rpts in pr.get("rihtimlar", []):   # rıhtım kenarına yakın köşeler tam kenar çizgisine oturur
         ix = np.nonzero(alanIci(PX, PZ, rpts) & ((jx != 0) | (jz != 0)).ravel())[0]
@@ -691,7 +702,7 @@ def yolAgaci(ada, poly, pr, tohum):
         p = nehirOrnekle(y["noktalar"], YOL_ORNEK)
         gruplar.append((len(pts), len(p)))
         pts += p.tolist()
-        yari += [y["genislik"] / 2 + y.get("kaldirim", 0.0)] * len(p)
+        yari += [y["genislik"] / 2 + (YAYA_EK if y.get("yaya") else y.get("kaldirim", 0.0))] * len(p)
     if not pts:
         return None
     P = np.array(pts)
@@ -720,6 +731,11 @@ def egimBoya(V, T, sat, sut, haric=None):
 
 DUZLUK_TUR = ("simge", "yapi", "kule", "ozelEv", "harabe", "park", "havuz", "kulube", "heykel", "kemer")
 DUZLUK_ESIK = 0.45     # taban köşeleri arasındaki fark bundan azsa arazi olduğu gibi kalır (m)
+EV_ARKA_PAY = 2.5      # evin arkasında düz kalan ek derinlik: yamaç saçağa dayanmasın (Oturum 34 notu)
+# Tabanı geniş bahçe eşyası da düz yere oturur (notlar 60, 76); ölçüsü: en, boy
+DUZLUK_ESYA = {"BahceKulubesi01": (3.8, 3.4), "Havuz01": (6.9, 3.8), "Pergola01": (4.8, 3.4), "Cardak01": (3.2, 3.2), "DondurmaArabasi01": (1.4, 2.6),
+               "PazarCardagi01": (4.7, 4.7), "MeydanCesmesi01": (4.8, 4.7), "TasKuyu01": (2.5, 2.5), "TasFirin01": (2.1, 2.1), "Salincak01": (4.1, 2.1), "Kaydirak01": (1.6, 4.7)}
+DUZLUK_ESYA_ESIK = 0.25
 
 def duzlukleriBul(ada, poly, pr, tohum):
     """Eğimli yere gelen ev ve yapıların altındaki düzlükler, köprü başlarının ortak yüksekliği.
@@ -729,7 +745,10 @@ def duzlukleriBul(ada, poly, pr, tohum):
     def yuk(noktalar):
         q = np.array(noktalar, dtype=np.float64)
         return yukseklik(q[:, 0], q[:, 1], poly, ada["merkez"], pr, tohum)[0]
-    isler = [(e, 3.0, 8.5) for e in Y["evler"]] + [(e, 3.6, 11.0) for e in Y["yapilar"] if e["tur"] in DUZLUK_TUR and not e["ad"].startswith("Reed")]
+    def arkali(e):
+        a = math.radians(e["yaw"])
+        return dict(e, x=e["x"] - math.sin(a) * EV_ARKA_PAY / 2, z=e["z"] - math.cos(a) * EV_ARKA_PAY / 2, d=e["d"] + EV_ARKA_PAY)
+    isler = [(arkali(e), 3.0, 9.0) for e in Y["evler"]] + [(e, 3.6, 11.0) for e in Y["yapilar"] if e["tur"] in DUZLUK_TUR and not e["ad"].startswith("Reed")]
     for e, pay, sev in isler:
         a = math.radians(e["yaw"])
         f, s = (math.sin(a), math.cos(a)), (math.cos(a), -math.sin(a))
@@ -737,6 +756,19 @@ def duzlukleriBul(ada, poly, pr, tohum):
                  for u in (-0.5, 0.0, 0.5) for v in (-0.5, 0.0, 0.5)])
         if h.max() - h.min() > DUZLUK_ESIK and h.min() > 0.5:
             sonuc.append((e["x"], e["z"], a, e["w"], e["d"], float(h.mean()), pay, sev))
+    # bahçe eşyası: evin ya da yolun düzlüğüne değmiyorsa kendi küçük düzlüğü
+    for tur, satirlar in YERLESTIRME.get(ada["ad"], {}).items():
+        for r in satirlar:
+            if r[0] not in DUZLUK_ESYA or r[6] not in ("zemin", "yatik", "bina"):
+                continue
+            en, boy = (o * r[5] for o in DUZLUK_ESYA[r[0]])
+            a = math.radians(r[4])
+            h = yuk([(r[1] + math.cos(a) * u * en + math.sin(a) * v * boy, r[3] - math.sin(a) * u * en + math.cos(a) * v * boy) for u in (-0.5, 0.0, 0.5) for v in (-0.5, 0.0, 0.5)])
+            if h.max() - h.min() > DUZLUK_ESYA_ESIK and h.min() > 0.5:
+                sonuc.append((r[1], r[3], a, en, boy, float(h.mean()), 2.2, 7.5))
+    for t in Y.get("teraslar", []):   # seyir terası: yolun sonundaki taş daire
+        h = yuk([(t["x"], t["z"])] + [(t["x"] + math.cos(b) * t["r"] * 0.6, t["z"] + math.sin(b) * t["r"] * 0.6) for b in np.arange(8) * math.pi / 4])
+        sonuc.append((t["x"], t["z"], 0.0, t["r"] * 1.7, t["r"] * 1.7, float(h.mean()), 2.5, 11.0))
     for k in Y["kopruler"]:
         a = math.radians(k["yaw"])
         uc = [(k["x"] + math.sin(a) * t, k["z"] + math.cos(a) * t) for t in (-k["uzunluk"] / 2 - 3.5, k["uzunluk"] / 2 + 3.5)]
@@ -1141,8 +1173,10 @@ def kucukBoya(alan, V, T):
 
 def kucukYaz(ad, kol, kolC, ada, pr, poly, adim, pay, tohum, konum):
     """Küçük adayı üretir: görünen kesilmiş ağ ve kesilmemiş çarpışma ağı."""
-    xs = np.arange(poly[:, 0].min() - pay, poly[:, 0].max() + pay + 0.01, adim)
-    zs = np.arange(poly[:, 1].min() - pay, poly[:, 1].max() + pay + 0.01, adim)
+    # kayalıkta ızgara merkeze oturur: düz tepe tam karelere denk gelsin
+    bas = [konum[i] - math.ceil((konum[i] - poly[:, i].min() + pay) / adim) * adim if pr.get("duzTepe") else poly[:, i].min() - pay for i in (0, 1)]
+    xs = np.arange(bas[0], poly[:, 0].max() + pay + 0.01, adim)
+    zs = np.arange(bas[1], poly[:, 1].max() + pay + 0.01, adim)
     V, T, H, S, KUM = izgaraMesh(xs, zs, poly, konum, pr, tohum, False)
     alan = KucukAlanlari(ada, pr, xs, zs, V, T, H, S, KUM, tohum)
     tut = H[T].max(1) > pr.get("sigSinir", SIG_SINIR)
@@ -1347,8 +1381,6 @@ def golSulari(ada, kol):
 YOL_YUKSEK = {"cadde": 0.16, "sokak": 0.13, "aralik": 0.12, "patika": 0.10}
 YOL_ADIM = 2.0
 KENAR_GENIS = 0.9      # toprak kenar (m)
-CIZGI_EN, CIZGI_BOY, CIZGI_ARALIK = 0.16, 2.5, 6.0   # asfaltın kesik orta çizgisi (m); 6 m ve daha geniş yollarda
-CIZGI_UC_PAY = 8.0     # yol ucunda ve kavşakta çizgi başlamaz (m)
 KENAR_YUKSEK = 0.05
 PATIKA_RENK = {"Featherby Isle": (6, 9), "Villamar": (6, 9)}
 
@@ -1357,7 +1389,7 @@ class SeritKur:
     def __init__(self, agac):
         from mathutils import Vector
         self.agac, self.Vector = agac, Vector
-        self.verts, self.tris, self.us, self.vs = [], [], [], []
+        self.verts, self.tris, self.us, self.vs, self.ofs = [], [], [], [], []
 
     def yuk(self, x, z):
         h = self.agac.ray_cast(self.Vector((x, z, 400.0)), self.Vector((0, 0, -1)))
@@ -1368,6 +1400,7 @@ class SeritKur:
         if h is None or h < enAz:
             return -1
         self.verts.append([x, z, h + ofs])
+        self.ofs.append(ofs)
         return len(self.verts) - 1
 
     def yuz(self, ucgenler, renk):
@@ -1403,7 +1436,39 @@ class SeritKur:
         k = [self.kose(x + math.cos(don + i * 2 * math.pi / n) * r, z + math.sin(don + i * 2 * math.pi / n) * r, ofs) for i in range(n)]
         self.yuz([[m, k[i], k[(i + 1) % n]] for i in range(n)], renk)
 
+    def halka(self, x, z, yaricaplar, ofs, renk, n=20, delik=False):
+        """İç içe çemberlerden daire (araziye oturur); delik: ortası boş halka."""
+        nok = lambda r: [self.kose(x + math.cos(i * 2 * math.pi / n) * r, z + math.sin(i * 2 * math.pi / n) * r, ofs) for i in range(n)]
+        onceki = None
+        for r in yaricaplar:
+            k = nok(r)
+            if onceki:
+                self.yuz([u for i in range(n) for j in [(i + 1) % n] for u in ([onceki[i], k[i], k[j]], [onceki[i], k[j], onceki[j]])], renk)
+            elif not delik:
+                m = self.kose(x, z, ofs)
+                self.yuz([[m, k[i], k[(i + 1) % n]] for i in range(n)], renk)
+            onceki = k
+
+    def tasmaGider(self, tur=3):
+        """Tümsekte arazi yüzün ortasından yola taşmasın: o yüzün köşeleri gerektiği kadar yükselir (katman sırası korunur)."""
+        for _ in range(tur):
+            ek = {}
+            for t in self.tris:
+                p = [self.verts[i] for i in t]
+                for ag in ((1, 1, 1), (1, 1, 0), (0, 1, 1), (1, 0, 1)):
+                    n = sum(ag)
+                    x, z, y = (sum(a * q[e] for a, q in zip(ag, p)) / n for e in (0, 1, 2))
+                    h = self.yuk(x, z)
+                    fark = 0.0 if h is None else h + 0.4 * self.ofs[t[0]] - y
+                    if fark > 0.005:
+                        for a, i in zip(ag, t):
+                            if a:
+                                ek[i] = max(ek.get(i, 0.0), min(fark, 0.4))
+            for i, e in ek.items():
+                self.verts[i][2] += e
+
     def nesne(self, ad, kol):
+        self.tasmaGider()
         verts, tris = np.array(self.verts), np.array(self.tris)
         v0, v1, v2 = verts[tris[:, 0]], verts[tris[:, 1]], verts[tris[:, 2]]
         ters = np.cross(v1 - v0, v2 - v0)[:, 2] < 0
@@ -1455,18 +1520,17 @@ def yolSeritleri(sadece=None):
             t = np.linspace(0, L[-1], max(2, int(L[-1] / YOL_ADIM) + 1))
             p = np.stack([np.interp(t, L, pts[:, 0]), np.interp(t, L, pts[:, 1])], 1)
             w = y["genislik"] / 2.0
+            if y.get("yaya"):
+                w += YAYA_EK
             enler = [-w, -w / 2, 0.0, w / 2, w] if w > 2.5 else [-w, 0.0, w]
             banliyo = ada["ad"] == "Villamar" and any(q["yol"] == y["ad"] for q in Y.get("parseller", []))
-            yolRengi = (6, 4) if banliyo else renk.get(y["sinif"], (6, 8))
+            yolRengi = (6, 4) if banliyo else (6, 9) if y.get("yaya") else renk.get(y["sinif"], (6, 8))   # yaya: dükkânlı sokak, taş döşeme
             S.serit(p, enler, YOL_YUKSEK.get(y["sinif"], 0.12), yolRengi, kopruDisi)
             yollar.append((y, p, w))
-            asfalt = yolRengi[0] == 6 and not 6 <= yolRengi[1] <= 10
-            if asfalt and y["genislik"] >= 6.0:     # kesik orta çizgi (Safa, Oturum 28)
-                for t0 in np.arange(CIZGI_UC_PAY, L[-1] - CIZGI_UC_PAY - CIZGI_BOY, CIZGI_ARALIK):
-                    tc = np.linspace(t0, t0 + CIZGI_BOY, 3)
-                    pc = np.stack([np.interp(tc, L, pts[:, 0]), np.interp(tc, L, pts[:, 1])], 1)
-                    S.serit(pc, [-CIZGI_EN / 2, CIZGI_EN / 2], YOL_YUKSEK.get(y["sinif"], 0.12) + 0.04, (7, 4), kopruDisi)
-            if banliyo:
+            if y.get("yaya"):       # masaların durduğu kenar şeridini ayıran koyu taş bant
+                for yn in (-1, 1):
+                    S.serit(p, sorted([yn * (w - 3.1), yn * (w - 2.8)]), YOL_YUKSEK["cadde"] + 0.03, (6, 7), lambda q: kopruDisi(q) and not any(alanIci(q[None, 0], q[None, 1], t)[0] for t in tas))
+            elif banliyo:
                 kd = lambda q: kopruDisi(q) and all(cizgiyeUzaklik(q[None, 0], q[None, 1], np.array(o["noktalar"]))[0] > o["genislik"] / 2 + 0.3 for o in Y["yollar"] if o is not y) \
                     and all(math.hypot(q[0] - d["x"], q[1] - d["z"]) > d["r"] + 0.2 for d in Y.get("donusler", []))
                 for yn in (-1, 1):      # bordür ve kaldırım
@@ -1487,6 +1551,9 @@ def yolSeritleri(sadece=None):
                 yakin = min(Y["yollar"], key=lambda y: cizgiyeUzaklik(np.array([d["x"]]), np.array([d["z"]]), np.array(y["noktalar"]))[0])
                 asfalt = any(q["yol"] == yakin["ad"] for q in Y.get("parseller", []))
                 S.daire(d["x"], d["z"], d["r"], 0.14, (6, 4) if asfalt else renk.get(yakin["sinif"], (6, 8)), 24)
+            for t in Y.get("teraslar", []):
+                S.halka(t["x"], t["z"], [t["r"] * 0.4, t["r"] * 0.75, t["r"] - 0.35], 0.15, (6, 9), 20)
+                S.halka(t["x"], t["z"], [t["r"] - 0.35, t["r"]], 0.18, (6, 10), 20, True)
             patika = daire = 0
             yolN = {y["ad"]: (p, w) for y, p, w in yollar}
             for e in Y["evler"]:

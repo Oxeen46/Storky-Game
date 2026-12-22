@@ -12,7 +12,9 @@ Dış dünyadaki her modelin yeri, yönü ve ölçeği hesaplandı. Unity'de ell
 | `Yerlesim_Uretilen.json` | Yollar, alanlar, parseller, görev ve teslimat noktaları, kapı yerleri |
 | `ModelKatalog.json` | Her modelin kaynak FBX'i, taban ölçüsü, yüksekliği, üçgeni ve çarpışması olup olmadığı. Hangi sürümün kullanılacağını da bu dosya söyler |
 
-Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P YukseklikHaritasi.py` → `node PlanCiz.mjs` → gerekiyorsa `AraziUret.py`.
+Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P YukseklikHaritasi.py` → `node PlanCiz.mjs` → gerekiyorsa `AraziUret.py`. Arazi değişince Unity'de bölgeler yeniden dizilir, çim engelleri, harita ve uzak ada vekilleri yenilenir.
+
+`Yerlesim.json` alanları (Oturum 38): yolda `yaya: true` taş döşeli dükkân sokağıdır; `teraslar` yolun sonundaki seyir dairesidir. Tarla ve hobi bahçesi çiti kendiliğinden kapalı çizilir, her kenarın ortasında 2 çitlik boşluk kalır; çit ve ekin kuma gelmemelidir.
 
 Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs`. Son adım prop ayıklamadır (Oturum 36): katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
 

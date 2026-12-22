@@ -130,6 +130,18 @@ class Izgara {
   }
 }
 
+// Çitli alan mı (tarla, hobi bahçesi, ayçiçeği) ve çitinin köşeleri: yumuşatılmamış çokgen, neredeyse düz (<30°) köşeler
+// kenara sayılır; her kenarın ortasında bir kapı boşluğu kalır (Safa, Oturum 38). Dönen: kenar başına nokta dizisi.
+export const citliMi = a => ["tarla", "bahce"].includes(a.tur) || /Sunflower/.test(a.ad);
+function citKenarlari(ham) {
+  const n = ham.length, kose = ham.map((p, i) => {
+    const a = ham[(i - 1 + n) % n], b = ham[(i + 1) % n], u = [p[0] - a[0], p[1] - a[1]], v = [b[0] - p[0], b[1] - p[1]];
+    return (Math.abs(Math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1])) * 180) / Math.PI >= 30;
+  }), bas = Math.max(0, kose.indexOf(true)), out = [];
+  for (let i = 0; i < n; i++) { const k = (bas + i) % n; if (kose[k] || !out.length) out.push([ham[k]]); else out[out.length - 1].push(ham[k]); }
+  return out.map((L, i) => [...L, out[(i + 1) % out.length][0]]);
+}
+
 // ---------- Sabitler ----------
 
 const ENGEL_ALANLAR = new Set(["meydan", "avlu", "rihtim", "park", "orman", "cayir", "cicek", "sazlik", "gol", "kumsal", "zeytinlik", "tarla", "bahce", "meyve", "kanyon", "lagun"]);
@@ -154,12 +166,18 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
     const rnd = tohumluRastgele(metinTohum(adAd));
 
     // yollar
-    const yollar = (d.yollar || []).map(y => ({ ...y, gen: genislik[y.sinif], pts: yumusat(y.noktalar.map(W)) }));
+    const yolKur = y => ({ ...y, gen: genislik[y.sinif], pts: yumusat(y.noktalar.map(W)) });
+    const yollar = (d.yollar || []).filter(y => !y.sonradan).map(yolKur);
     const yolIzgara = new Izgara(20);
-    for (const y of yollar) for (let i = 0; i < y.pts.length - 1; i++) {
-      const a = y.pts[i], b = y.pts[i + 1];
-      yolIzgara.ekle([Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])], { a, b, yari: y.gen / 2, yol: y });
-    }
+    const teraslar = (d.teraslar || []).map(t => ({ ...t, m: W(t.konum) }));
+    const yolIzgaraKur = () => {
+      yolIzgara.m.clear();
+      for (const y of yollar) for (let i = 0; i < y.pts.length - 1; i++) {
+        const a = y.pts[i], b = y.pts[i + 1];
+        yolIzgara.ekle([Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])], { a, b, yari: y.gen / 2, yol: y });
+      }
+    };
+    yolIzgaraKur();
     const yolaUzaklik = (p, r = 20) => {
       let en = Infinity, enYari = 0;
       for (const s of yolIzgara.sorgu([p[0] - r, p[1] - r, p[0] + r, p[1] + r])) { const dd = parcaUzaklik(p, s.a, s.b) - s.yari; if (dd < en) { en = dd; enYari = s.yari; } }
@@ -187,7 +205,7 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
       }
       const ham = a.noktalar.map(W);
       const pts = DOGAL_ALANLAR.has(a.tur) && !a.duz ? yumusatKapali(ham) : ham;
-      return { ...a, pts, kutu: sinirKutusu(pts), icinde: p => icindeMi(p, pts) };
+      return { ...a, pts, cit: citliMi(a) ? citKenarlari(ham) : null, kutu: sinirKutusu(pts), icinde: p => icindeMi(p, pts) };
     });
     const engelAlan = p => alanlar.some(a => ENGEL_ALANLAR.has(a.tur) && !a.alta && p[0] >= a.kutu[0] && p[0] <= a.kutu[2] && p[1] >= a.kutu[1] && p[1] <= a.kutu[3] && a.icinde(p));
 
@@ -290,6 +308,26 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
       }
     }
 
+    // ---------- Yolların son hâli ----------
+    // Evler ilk çizgiye göre dizildi (ev tipleri ve teslimat numaraları kaymasın); uçlar şimdi kırpılır, uzatılır, bağlanır (Oturum 38)
+    for (const y of yollar) {
+      if (y.cizimTam) { const c = y.cizimTam.map(W); y.pts = [c[0]]; for (let i = 1; i < c.length; i++) { const n = Math.ceil(Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]) / 4); for (let j = 1; j <= n; j++) y.pts.push([c[i - 1][0] + (c[i][0] - c[i - 1][0]) * j / n, c[i - 1][1] + (c[i][1] - c[i - 1][1]) * j / n]); } }
+      const uc = (pts, kirp, ek) => { // pts'nin sonunu işler
+        if (kirp) { const q = W(kirp); let en = Infinity, k = 0; pts.forEach((p, i) => { const u = Math.hypot(p[0] - q[0], p[1] - q[1]); if (u < en) { en = u; k = i; } }); pts = [...pts.slice(0, Math.max(k, 1)), q]; }
+        if (!ek) return pts;
+        const son = pts[pts.length - 1], geri = pts[Math.max(0, pts.length - 4)], c = yumusat([geri, son, ...ek.map(W)]);
+        return [...pts, ...c.slice(c.findIndex(p => p[0] === son[0] && p[1] === son[1]) + 1)];
+      };
+      y.pts = uc(y.pts, y.kirpSon, y.ekSon);
+      y.pts = uc([...y.pts].reverse(), y.kirpBas, y.ekBas && [...y.ekBas].reverse()).reverse();
+    }
+    yollar.push(...(d.yollar || []).filter(y => y.sonradan).map(yolKur));
+    yolIzgaraKur();
+    for (const t of teraslar) yolIzgara.ekle([t.m[0] - t.r, t.m[1] - t.r, t.m[0] + t.r, t.m[1] + t.r], { a: t.m, b: t.m, yari: t.r, yol: t });
+    for (const a of alanlar) for (const k of a.cit || []) for (let i = 1; i < k.length; i++) { const p = k[i - 1], q = k[i]; yolIzgara.ekle([Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])], { a: p, b: q, yari: 0.2, yol: a }); }
+    // son yeri ayrı yazılan yapı (Harbor Arch: evler eski yerine göre dizildi)
+    for (const y of yapilar) if (y.sonKonum) { const r = (y.sonAci * Math.PI) / 180; y.m = W(y.sonKonum); y.u = [Math.cos(r), Math.sin(r)]; y.koseler = dikdortgen(y.m, y.boyut[0], y.boyut[1], y.u); doluIzgara.ekle(sinirKutusu(y.koseler), y.koseler); }
+
     // ---------- Ağaçlar ----------
     const agaclar = [];
     const evKutu = new Izgara(25); // saçaklarıyla birlikte binalar: ağaç tacı duvara girmesin
@@ -374,12 +412,8 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
       kopruler.push({ m: [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])], u: [(b[0] - a[0]) / l, (b[1] - a[1]) / l], uzunluk: NEHIR_YARI * 2 + 6, gen: y.gen + 2, yol: y.ad });
     }
 
-    // ---------- Çıkmaz sokak dönüşleri ----------
-    const donusler = [];
-    if (adAd === "Villamar") for (const y of yollar.filter(y => y.sinif === "sokak")) for (const uc of [y.pts[0], y.pts[y.pts.length - 1]]) {
-      let en = Infinity; for (const o of yollar) if (o !== y && o.sinif !== "patika") en = Math.min(en, cizgiUzaklik(uc, o.pts));
-      if (en > 20) donusler.push({ m: uc, r: y.gen * 1.3 });
-    }
+    // ---------- Çıkmaz sokak dönüşü: yalnız tasarımda istenen sokağın sonunda (ucu bir yere varan yer) ----------
+    const donusler = yollar.filter(y => y.donus).map(y => ({ m: y.pts[y.pts.length - 1], r: y.gen * 1.3 }));
 
     // ---------- Noktalar ----------
     const noktalar = (d.noktalar || []).map(n => ({ ...n, m: W(n.konum) }));
@@ -407,9 +441,9 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
     if (ana) for (const e of evler) { const b = ana.harita.bolgeler[e.bolge]; if (b) bolgeEv[b.ad] = (bolgeEv[b.ad] || 0) + 1; }
 
     const balonYeri = balonlar;
-    const dekor = dekorKur({ rihtimKenari, adAd, W, d, kara, ana, yollar, kopruler, donusler, alanlar, duvarlar, yapilar, evler, agaclar, noktalar, rotalar, balonlar: balonYeri, nehir, kiyi, parselAlan, karadaMi, yolaUzaklik, bolgeAt,
+    const dekor = dekorKur({ rihtimKenari, adAd, W, d, kara, ana, yollar, kopruler, donusler, teraslar, alanlar, duvarlar, yapilar, evler, agaclar, noktalar, rotalar, balonlar: balonYeri, nehir, kiyi, parselAlan, karadaMi, yolaUzaklik, bolgeAt,
       rnd: tohumluRastgele(metinTohum(adAd + "dekor")), arac: { icindeMi, sinirKutusu, parcaUzaklik, cizgiUzaklik, yolOlcer, dikdortgen, Izgara } });
-    sonuc.push({ arkaBahce, rihtimKenari, dekor, parselAlan, ad: adAd, kara, ada, ana, d, yollar, kopruler, donusler, alanlar, duvarlar, yapilar, evler, agaclar, noktalar, rotalar, balonlar, nehir, bolgeEv, notlar: (tasarim.bolgeNotlari[adAd] || {}), kesifNot: tasarim.bolgeNotlari.kesif[adAd] });
+    sonuc.push({ arkaBahce, rihtimKenari, dekor, parselAlan, ad: adAd, kara, ada, ana, d, yollar, kopruler, donusler, teraslar, alanlar, duvarlar, yapilar, evler, agaclar, noktalar, rotalar, balonlar, nehir, bolgeEv, notlar: (tasarim.bolgeNotlari[adAd] || {}), kesifNot: tasarim.bolgeNotlari.kesif[adAd] });
   }
   const deniz = tasarim.deniz.noktalar.map(n => ({ ...n, m: n.konum }));
   const denizDekor = denizKur({ deniz, adaciklar: plan.adalar.filter(a => a.tur === "adacik"), kayaliklar: plan.kayaliklar, rnd: tohumluRastgele(metinTohum("deniz")) });
@@ -423,11 +457,12 @@ export function yerlesimKur({ klasor, plan, karalar, anaAdalar }) {
       ad: a.ad,
       evler: a.evler.map(e => ({ model: e.model, kapiX: r1(e.kapi[0]), kapiZ: r1(e.kapi[1]), set: e.set, tip: e.tip + 1, x: r1(e.m[0]), z: r1(e.m[1]), yaw: yaw(e.on), w: e.w, d: e.d, bolge: a.ana?.harita.bolgeler[e.bolge]?.ad ?? null, yol: e.yol, parsel: !!e.parsel, teslimat: e.teslimat ?? null })),
       yapilar: a.yapilar.map(y => ({ ad: y.ad, tur: y.tur, model: y.model ?? null, x: r1(y.m[0]), z: r1(y.m[1]), yaw: yaw([-y.u[1], y.u[0]]), w: y.boyut[0], d: y.boyut[1], oneri: !!y.oneri })),
-      yollar: a.yollar.map(y => ({ ad: y.ad, sinif: y.sinif, genislik: y.gen, kaldirim: y.kaldirim ?? 0, noktalar: y.pts.filter((_, i) => i % 2 === 0 || i === y.pts.length - 1).map(p => [r1(p[0]), r1(p[1])]) })),
+      yollar: a.yollar.map(y => ({ ad: y.ad, sinif: y.sinif, genislik: y.gen, kaldirim: y.kaldirim ?? 0, ...(y.yaya ? { yaya: true } : {}), noktalar: y.pts.filter((_, i) => i % 2 === 0 || i === y.pts.length - 1).map(p => [r1(p[0]), r1(p[1])]) })),
       kopruler: a.kopruler.map(k => ({ yol: k.yol, x: r1(k.m[0]), z: r1(k.m[1]), yaw: yaw(k.u), uzunluk: k.uzunluk, genislik: k.gen })),
       agaclar: a.agaclar.map(t => ({ tur: t.tur, model: t.model, x: r1(t.m[0]), z: r1(t.m[1]) })),
       rihtimKenari: a.rihtimKenari.map(L => L.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)])),
       donusler: a.donusler.map(k => ({ x: r1(k.m[0]), z: r1(k.m[1]), r: +k.r.toFixed(1) })),
+      teraslar: a.teraslar.map(t => ({ ad: t.ad, x: r1(t.m[0]), z: r1(t.m[1]), r: t.r })),
       ...(a.duvarlar.length ? { duvarlar: a.duvarlar.map(d => ({ ad: d.ad, noktalar: d.pts.map(p => [r1(p[0]), r1(p[1])]), bosluklar: d.bosluklar })) } : {}),
       arkaBahceler: a.arkaBahce.map(l => l.pts.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)])),
       parseller: a.parselAlan.map(l => ({ yol: l.P.yol, noktalar: l.pts.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]) })),
@@ -508,6 +543,7 @@ export function adaSembolu(a, bolgeKatmani, adaRengi) {
   for (const t of a.donusler) s += `<circle cx="${t.m[0]}" cy="${-t.m[1]}" r="${t.r + 0.8}" fill="${renk.yolKenar}"/>`;
   for (const y of sirali.filter(y => y.sinif !== "patika")) s += `<polyline points="${P(y.pts)}" fill="none" stroke="${y.sinif === "aralik" ? renk.aralik : renk.yol}" stroke-width="${y.gen}" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (const t of a.donusler) s += `<circle cx="${t.m[0]}" cy="${-t.m[1]}" r="${t.r}" fill="${renk.yol}"/>`;
+  for (const t of a.teraslar) s += `<circle cx="${t.m[0]}" cy="${-t.m[1]}" r="${t.r}" fill="${renk.meydan}" stroke="#bfa985" stroke-width="0.8"/>`;
   for (const y of a.yollar.filter(y => y.sinif === "patika")) s += `<polyline points="${P(y.pts)}" fill="none" stroke="${renk.patika}" stroke-width="${y.gen}" stroke-dasharray="${y.gen * 1.6} ${y.gen}" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (const k of a.kopruler) { const kk = dikdortgen(k.m, k.uzunluk, k.gen, k.u); s += `<polygon points="${P(kk)}" fill="${renk.kopru}" stroke="#5e4a33" stroke-width="0.8"/>`; }
   // meydanları yolların üstüne yeniden boya

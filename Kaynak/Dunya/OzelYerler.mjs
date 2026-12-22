@@ -79,9 +79,7 @@ export function ozelYerler(T) {
     const of = (a, b) => yapiNok("Olive Farm", a, b), ah = (a, b) => yapiNok("Barn", a, b);
     koyL("Tarla", "Olive Farm", [["ZeytinPresi01", ...of(12, 2), yY("Olive Farm", 270)], ["ZeytinKupu01", ...of(12, 5), 0], ["ZeytinKupu02", ...of(12.9, 5.2), 0], ["ZeytinKupu01", ...of(13.7, 4.9), 0], ["ZeytinKupu02", ...of(12.5, 6.1), 0], ["ElArabasi01", ...of(-12, 4), 60], ["Fici01", ...of(-11.4, 0), 0], ["Fici01", ...of(-11.5, -1.1), 0], ["TasKuyu01", ...of(-14, 9), 0], ["KopekKulubesi01", ...of(11.5, -4), 200], ["TasFirin01", ...of(-12, -5), yY("Olive Farm", 90)], ["Masa01", ...of(5.5, 8.6), 0], ["Sandalye01", ...of(4.6, 8.6), 90], ["Sandalye01", ...of(6.4, 8.6), 270], ["PostaKutusu01", ...of(-4, 14), yY("Olive Farm")]]);
     koyL("Tarla", "ahır", [["SamanBalyasi01", ...ah(-9.5, 3), 0], ["SamanBalyasi02", ...ah(-9.5, 1.2), 20], ["SamanBalyasi01", ...ah(-9.6, -1), 40], ["SamanBalyasi02", ...ah(9.6, 2), 90], ["ElArabasi01", ...ah(9.6, 5), 10], ["Merdiven01", ...ah(5.6, 7), yY("Barn"), { pay: 0 }], ["Kova01", ...ah(3.5, 7.6), 0]]);
-    const ag = [[480, -238], [520, -238], [520, -208], [480, -208]];
-    citle("CitAhsap01", 4, ag, { kapali: true, kosul: (o, a, b) => { const k = W([480, -223]); return uzak(o, k) > 2.1 && citUygun(o, a, b); } });
-    // bahçe kapısı yok (Safa, Oturum 35); W([480, -223]) açık kalır
+    // ağılın çiti DekorUret tarlaCiti'nde: dört kenarın ortasında 2 çitlik boşluk
     koyL("Tarla", "keçi ağılı", [["SamanBalyasi01", 515, -213, 0], ["SamanBalyasi02", 513, -212.6, 30], ["Fici01", 516, -233, 0], ["Kova01", 500, -220, 0], ["BahceKulubesi01", 514, -226, 270], ["DevrikKutuk01", 494, -230, 50]]);
 
     // --- South Beach: şemsiye sıraları, büfe önü, cankurtaran
@@ -164,9 +162,12 @@ export function ozelYerler(T) {
     ev("Omar's House", [["BuharMotoru01", -7.4, -5, 90, { olcek: 0.6, ara: 9 }], ["DisliMakine01", -7, 2, 90, { olcek: 0.7 }], ["Fici01", 6, 1], ["Koli01", 6.2, 2.4], ["KusPostaKutusu01", 0.6, 6.4], ["TunekDiregi01", 4, -6.6], ["ElArabasi01", 6, -2, 30]]);
     ev("Janice's House", [["KusPostaKutusu01", 1.8, 7], ["CicekKasasi01", -2.4, 4.8], ["CicekKasasi01", 2.8, 4.8], ["KusBank01", -4, 6], ["KusBanyosu01", 4.6, 7], ["CicekTezgahi01", -6.8, 2, 90, { olcek: 0.85 }], ["SulamaKabi01", -3.6, 5], ["LahanaSirasi01", 2, -6.4], ["DomatesSirasi01", 2, -8]]);
 
-    // --- Gizli göl ve sazlık yolu: 4 m'lik tahta yol parçaları, iki ucunda basamaklı uç
-    const rb = olcer.get(yolu("Reed Boardwalk")), n = Math.floor(rb.toplam / 4);
-    for (let i = 0; i < n; i++) { const a = rb.at((i * rb.toplam) / n).p, b = rb.at(((i + 1) * rb.toplam) / n).p, yaw = yawu([b[0] - a[0], b[1] - a[1]]), bas = i === 0, son = i === n - 1; K.yaz("Yapilar", bas || son ? "YuruyusYoluUc01" : "YuruyusYoluDuz01", bas ? b : a, bas ? yaw + 180 : yaw, { kural: "sazlik", y: Math.max(0.1, K.h.y(...ara(a, b, 0.5))) }); }
+    // --- Gizli göl ve sazlık yolu: tahta yol düz iki kol ve bir köşe parçası; hepsi aynı kotta, iki ucu toprakla hizada (not 34, Oturum 38)
+    const rb = yolu("Reed Boardwalk").pts, bas = rb[0], son = rb[rb.length - 1], kose = [son[0], bas[1]], kot = Math.max(K.h.y(...bas), K.h.y(...son)) - 0.6;
+    const tahta = (m, p, yaw) => K.yaz("Yapilar", m, p, yaw, { kural: "sazlik", y: kot });
+    for (let x = kose[0] - 2; x - 4 > bas[0] - 2.1; x -= 4) tahta("YuruyusYoluDuz01", [x - 4, bas[1]], 90);
+    tahta("YuruyusYoluKose01", [kose[0] - 2, kose[1]], 90);
+    for (let z = kose[1] - 2; z - 4 > son[1] - 2.1; z -= 4) tahta("YuruyusYoluDuz01", [kose[0], z], 180);
     koyL("Bahce", "Hidden Pond", [["KusBank01", 384, 330, 30], ["DevrikKutuk01", 400, 390, 60], ["Kayik01", 448, 398, 140, { enAzY: 0, ara: 25 }], ["KusBank01", 482, 356, 270]], { enAzY: 0.2 });
 
     // --- Üç uzun ağaçtaki uçurtmalar

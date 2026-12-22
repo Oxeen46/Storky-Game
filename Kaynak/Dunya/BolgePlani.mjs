@@ -400,14 +400,6 @@ export function adaPlani(adaAd, eskiGruplar) {
         }
         const oncelik = { cadde: 0, sokak: 1, aralik: 2, patika: 3 };
         degenler.sort((a, c) => oncelik[a.yol.sinif] - oncelik[c.yol.sinif] || a.d - c.d);
-        const girisler = [];
-        for (const d of degenler) if (girisler.length < 3 && [...girisler, ...gecenler].every((o) => uzun(fark(o.q, d.q)) > 30)) girisler.push(d);
-        if (!girisler.length && !gecenler.length) {
-            let en = null;
-            for (const y of yollar) for (const q of yenidenOrnekle(y.noktalar, 3)) { const b = enYakin(q, sinir, true); if (!en || b.uz < en.uz) en = { q: b.q, uz: b.uz, dis: q, yol: y }; }
-            if (en) girisler.push({ q: en.q, d: en.uz, yol: en.yol, dis: en.dis });
-        }
-
         // Halka patika: sınırın içinde, içe doğru öteleme
         const ext = Math.min(...[0, 1].map((k) => Math.max(...P.map((q) => q[k])) - Math.min(...P.map((q) => q[k]))));
         const iceri = Math.max(6, Math.min(12, ext * 0.16));
@@ -420,15 +412,30 @@ export function adaPlani(adaAd, eskiGruplar) {
         halka = yenidenOrnekle(chaikin(yenidenOrnekle(halka, 6, true), 2, true), 4, true).map((q) => [+q[0].toFixed(1), +q[1].toFixed(1)]);
         const halkaL = cizgiBoyu([...halka, halka[0]]);
 
+        // Giriş patikasının çizgisi: yol kenarı, kapı, halka. Evin içinden geçen giriş seçilmez (Oturum 38)
+        const girisCizgi = (gi) => {
+            const h = enYakin(gi.q, halka, true), yolKenari = enYakin(gi.dis, gi.yol.noktalar);
+            const bas = ekle(yolKenari.q, birim(fark(gi.q, yolKenari.q)), gi.yol.genislik / 2 - 0.3);
+            return { h, pts: uzun(fark(bas, gi.q)) > 1 ? [bas, gi.q, h.q] : [gi.q, h.q] };
+        };
+        const eveGirer = (gi) => yenidenOrnekle(girisCizgi(gi).pts, 1).some((q) => evler.some((e) => {
+            const r = (e.yaw * Math.PI) / 180, dx = q[0] - e.x, dz = q[1] - e.z, pay = yolGen / 2 + 0.5;
+            return Math.abs(dx * Math.cos(r) - dz * Math.sin(r)) < e.w / 2 + pay && Math.abs(dx * Math.sin(r) + dz * Math.cos(r)) < e.d / 2 + pay;
+        }));
+        const girisler = [];
+        for (const d of degenler) if (girisler.length < 3 && !eveGirer(d) && [...girisler, ...gecenler].every((o) => uzun(fark(o.q, d.q)) > 30)) girisler.push(d);
+        if (!girisler.length && !gecenler.length) {
+            let en = null;
+            for (const y of yollar) for (const q of yenidenOrnekle(y.noktalar, 3)) { const b = enYakin(q, sinir, true), a = { q: b.q, uz: b.uz, dis: q, yol: y }; if ((!en || b.uz < en.uz) && !eveGirer(a)) en = a; }
+            if (en) girisler.push({ q: en.q, d: en.uz, yol: en.yol, dis: en.dis });
+        }
+
+
         // Giriş patikaları: yol kenarından kapıya, kapıdan halkaya
         const patikalar = [{ ad: `${ad} Loop`, sinif: "patika", genislik: yolGen, kaldirim: 0, parkYolu: true, noktalar: [...halka, halka[0]] }];
         const girisBilgi = [];
         girisler.forEach((gi, k) => {
-            const h = enYakin(gi.q, halka, true);
-            const dIc = birim(fark(h.q, gi.q));
-            const yolKenari = enYakin(gi.dis, gi.yol.noktalar);
-            const bas = ekle(yolKenari.q, birim(fark(gi.q, yolKenari.q)), gi.yol.genislik / 2 - 0.3);
-            const pts = uzun(fark(bas, gi.q)) > 1 ? [bas, gi.q, h.q] : [gi.q, h.q];
+            const { h, pts } = girisCizgi(gi), dIc = birim(fark(h.q, gi.q));
             patikalar.push({ ad: `${ad} Path ${k + 1}`, sinif: "patika", genislik: yolGen, kaldirim: 0, parkYolu: true, noktalar: yenidenOrnekle(pts, 2).map((q) => [+q[0].toFixed(1), +q[1].toFixed(1)]) });
             girisBilgi.push({ q: gi.q, dIc, s: h.s, kemer: true });
         });

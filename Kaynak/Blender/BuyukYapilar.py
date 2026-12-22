@@ -124,13 +124,20 @@ def DenizFeneri01():
     prof.append((r(12.7), 12.7))
     n.torna(prof, renk, K, faz=0.5, acik=True)
 
-    def yuzde(aci_, z):                                                  # kule yüzüne yaslanan yer: yerel +Y dışarı
-        e = math.degrees(math.atan2(r(z) - r(z + 1.0), 1.0))
-        return n.yer((-math.sin(math.radians(aci_)) * r(z) * ap, math.cos(math.radians(aci_)) * r(z) * ap, z), (e, 0, aci_))
+    def duvar(z):                                                        # çizilen duvarın yarıçapı (halkalar arası düz)
+        for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
+            if z <= z1:
+                return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+        return prof[-1][0]
+
+    def yuzde(aci_, z, boy=0.95):                                        # kule yüzüne yaslanan yer: yerel +Y dışarı
+        r0, r1 = duvar(z), duvar(z + boy)
+        e = math.degrees(math.atan2((r0 - r1) * ap, boy))
+        return n.yer((-math.sin(math.radians(aci_)) * r0 * ap, math.cos(math.radians(aci_)) * r0 * ap, z), (e, 0, aci_))
     # pencereler: merdiveni izleyerek döner
     for a, z in ((0, 5.1), (90, 5.7), (180, 7.0), (270, 8.3), (0, 9.2), (90, 10.0), (180, 10.9)):
         with yuzde(a, z):
-            kemerli_pencere(n, 0, 0, 0.4, 0.86, -0.03, t=0.09, d=0.14, renk="D9.2", dik=1, yatay=1, k=4)
+            kemerli_pencere(n, 0, 0, 0.44, 0.92, 0.02, t=0.09, d=0.13, renk="D9.2", dik=1, yatay=1, k=4)
     # giriş: beşik çatılı taş portal, kemerli mavi kapı
     yk = r(1.5) * ap
     n.kutu((0, yk + 0.12, 1.5 + 0.98), (1.5, 0.85, 1.96), "D7.4", alt=False)

@@ -53,9 +53,16 @@ export function dekorKur(G) {
   // ahşap çit; Featherby'de kuş ölçeğinde (0,63). Kuş çiti kullanılmıyor (Safa, Oturum 36)
   const ahsapCit = (a, b, o = {}) => dizi(o.kat || "Citler", "CitAhsap01", a, b, F ? 2.52 : 4, { olcek: F ? 0.63 : undefined, ...o });
   const kusCiti = (a, b, o = {}) => dizi("Citler", "CitAhsap01", a, b, 2.52, { olcek: 0.63, ...o });
-  // tarlanın çevresi: yolun ve tarla yolunun geçtiği parça açık kalır (citUygun yolu atlar)
+  // Çitli alan (tarla, hobi bahçesi, ayçiçeği, ağıl): çevre tam kapalı, dört kenarın her birinin ortasında 2 çitlik boşluk
+  // (kapı mantığı, kapı modeli yok; Safa, Oturum 38). Alanlar yola, kuma ve binaya değmeyecek biçimde çizilir; çit parça atlamaz.
   // "Tarla" grubunda: bölge planı (BolgePlani kalsinMi) yerleşim bölgelerinde sebepsiz "Citler"i siler, tarla eşyasını korur
-  const tarlaCiti = a => a.pts.forEach((p, i) => ahsapCit(p, a.pts[(i + 1) % a.pts.length], { kosul: citUygun, kat: "Tarla" }));
+  const tarlaCiti = a => {
+    const boy = F ? 2.52 : 4;
+    for (const kenar of a.cit) {
+      const o = yolOlcer(kenar), n = 2 * Math.max(2, Math.round(o.toplam / boy / 2)), s = o.toplam / n;
+      for (let i = 0; i < n; i++) if (i !== n / 2 - 1 && i !== n / 2) ahsapCit(o.at(i * s).p, o.at((i + 1) * s).p, { kat: "Tarla", enAz: 0, kosul: q => yollar.every(y => cizgiUzaklik(q, y.pts) > y.gen / 2 + 0.6) });
+    }
+  };
 
   // çit parçası buraya gelir mi: yol, kapı yolu, bina ve ağaç boş kalsın
   const citUygun = (o, a, b) => G.yolaUzaklik(o) > 0.4 && G.yolaUzaklik(a) > 0.2 && G.yolaUzaklik(b) > 0.2 && G.karadaMi(o, 2) && K.h.egim(o[0], o[1], 2) < 32
@@ -265,6 +272,15 @@ export function dekorKur(G) {
     adresEsyasi(e);
   }
 
+  // Dükkân önü masaları: kafeler sokak köşelerinde (2–3 masa), öbür dükkânların dörtte birinde tek masa, çoğunda hiç;
+  // masa ön duvarın dibinde durur, yaya sokağının ortası boş kalır (Safa, notlar 90–92; Oturum 38)
+  function kafeMasalari(e, i, N, g, s, u, kx, on) {
+    const kapi = N(kx, on), kose = yollar.some(y => y.ad !== e.yol && y.sinif !== "patika" && cizgiUzaklik(kapi, y.pts) < 15) || alanlar.some(a => a.tur === "meydan" && Math.min(...a.pts.map((p, j) => parcaUzaklik(kapi, p, a.pts[(j + 1) % a.pts.length]))) < 15);
+    const z = Math.abs(Math.sin(e.m[0] * 12.9898 + e.m[1] * 78.233) * 43758.5453) % 1, n = kose ? 2 + (z > 0.5 ? 1 : 0) : z < 0.26 ? 1 : 0;
+    const yer = [[-s * (u - 0.75), 1.5], [-s * (u - 1.1), 4], [s * (u - 0.9), 3.6]].slice(0, n);
+    yer.forEach(([a, b], j) => { if (Math.abs(a - kx) > 1.5 || b > 2.5) K.koy("Sokak", "KafeMasasi01", N(a, on + b), e.yaw + [0, 20, -15][j], { ...g, yol: -3.4, pay: 0.05 }); });
+  }
+
   // Sıra evlerin önü: dar sokakta yalnız duvar dibi (saksı, bank, kasa), duvarda fener; Market Street'te dükkân malı ve kafe masası
   function siraEvOnu(e, i) {
     const N = (a, b) => yerel(e.m, e.yaw, a, b), g = { grup: K.bolge(e.m) }, [kx, kz] = kapiYerel(e);
@@ -275,7 +291,7 @@ export function dekorKur(G) {
       if (i % 3 === 0) K.yaz("Sokak", "DuvarFeneri01", N(kx + (s > 0 ? 1.05 : -1.05), kz), e.yaw, { ...g, kural: "duvar", y: K.h.y(...e.m) + 2.5 });
     } else if (e.set === "S") {
       [["MeyveKasasi01", "MeyveKasasi02", "KarpuzYigini01"], ["CicekKasasi01", "CicekKasasi01", "SulamaKabi01"], ["EkmekSepeti01", "PeynirYigini02", "SebzeSepeti01"], ["ZeytinKupu01", "ZeytinKupu02", "UnCuvali01"], ["BalikKasasi01", "BalikKasasi02", "BalikKovasi01"]][i % 5].forEach((m, j) => D(m, s * (u - 0.2 - j * 0.95), { b: 1.0 }));
-      if (i % 4 === 1 && K.koy("Sokak", "KafeMasasi01", N(-s * 1.8, kz + 3.2), e.yaw, { ...g, yol: -2.6 })) K.koy("Sokak", "KafeMasasi01", N(-s * 4.4, kz + 3.2), e.yaw, { ...g, yol: -2.6 });
+      kafeMasalari(e, i, N, g, s, u, kx, kz + onu);
     } else {
       if (rnd() < 0.5) D(sec(["CicekKasasi01", "DomatesSaksisi02", "CicekKasasi01", "ZeytinKupu02"]), s * (u - 0.4), { olcek: 0.85 });
       if (i % 6 === 2) D("KusBank01", -s * (u - 1.1), { b: 0.5, olcek: 0.9 });
@@ -326,6 +342,13 @@ export function dekorKur(G) {
         if (K.koy("Sokak", kutuk ? "DevrikKutuk01" : bank, c, yawu([-n[0], -n[1]]), { pay: 0.4, yol: 0.3, olcek: kutuk ? 0.8 : 1 })) cicekler([c[0] + t[0] * 2.4, c[1] + t[1] * 2.4], 1, 3);
       }, 30, 12);
     }
+    // seyir terası: yolun denize bakan sonu; taş daire, dışa bakan iki bank, bir lamba (Oturum 38)
+    for (const t of G.teraslar) {
+      const kiyi = t.bak ? W(t.bak) : G.kiyi.reduce((en, p) => (uzak(p, t.m) < uzak(en, t.m) ? p : en)), L = uzak(kiyi, t.m), n = [(kiyi[0] - t.m[0]) / L, (kiyi[1] - t.m[1]) / L], yw = yawu(n), g = { yol: -99, bosaGirer: true };
+      for (const s of [-1, 1]) K.koy("Esya", bank, yerel(t.m, yw, s * t.r * 0.36, t.r * 0.42), yw, g);
+      K.koy("Esya", lamba, yerel(t.m, yw, t.r * 0.78, t.r * 0.2), yw + (F ? 90 : 0), g);
+      K.koy("Esya", "CopKutusu01", yerel(t.m, yw, -t.r * 0.8, 0), yw, g);
+    }
     // taş basamak: patikanın dikleştiği yerde, inişe bakar
     for (const y of yollar.filter(y => /Steps|Hill Path|Ridge Trail|Cape Path|Headland Walk/.test(y.ad))) {
       const o = olcer.get(y); let son = -9;
@@ -359,8 +382,8 @@ export function dekorKur(G) {
 
   function alanDoldur(a) {
     const ad = a.ad, tas = (m, p, o = {}) => K.koy("Kaya", m, p, rnd() * 360, { kural: "yatik", yol: 0.8, ...o }), ot = (m, p, o = {}) => K.koy("Bitki", m, p, rnd() * 360, { hayalet: true, yol: 0.6, ...o });
-    if (/Goat Pen/.test(ad)) return; // OzelYerler
-    if (a.tur === "tarla" || /Sunflower/.test(ad)) tarlaCiti(a);
+    if (a.cit) tarlaCiti(a);
+    if (/Goat Pen/.test(ad)) return; // içi OzelYerler'de
     if (/Sunflower/.test(ad)) return izgara(a, 1.7, 3, 2.5, (p, yaw, j, i) => { if (i % 14 !== 5) K.koy("Tarla", "Aycicegi01", [p[0] + r(-0.2, 0.2), p[1] + r(-0.2, 0.2)], rnd() * 360, { pay: -0.3, yol: 0.8, olcek: r(0.85, 1.1), egim: 25 }); });
 
     if (a.tur === "tarla") {
@@ -385,7 +408,6 @@ export function dekorKur(G) {
         else if (tip === 5) { B("AriKovani01", -1.2, 3.8); B("AriKovani02", 0.4, 3.8); }
         else { B("SulamaKabi02", 2.4, 3.7, rnd() * 360); B(sec(["KabakYigini02", "SebzeSepeti02", "KarpuzYigini02", "KabakYigini01"]), -1.6, 3.8); }
       });
-      a.pts.forEach((p, i) => { const q = a.pts[(i + 1) % a.pts.length], o = ara(p, q, 0.5); ahsapCit(p, q, { kosul: (c, x, y) => citUygun(c, x, y) && uzak(c, o) > 2.2 }); });
       return;
     }
 
