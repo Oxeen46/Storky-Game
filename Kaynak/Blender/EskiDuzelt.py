@@ -14,6 +14,133 @@ def ureticiler(dosya):
     return k
 
 
+# ---------------------------------------------------------------- Balık hali (Oturum 40)
+HAL = {"FishMarket01": (18, 12, 3.4), "FishHall01": (20, 12, 4.2)}      # W, D, H: OzelYapilar.fish_market ile aynı
+
+
+def balik(n, L, en, sirt, karin, goz=True):
+    """Yan yatmış balık: burnu +X, sırtı +Y. 12 üçgen gövde, kuyruk ve göz."""
+    b, e = L * 0.08, L * en / 2
+    P = [(L / 2, 0, b * 0.6), (L * 0.12, e, b * 0.5), (L * 0.12, -e * 0.35, b * 1.7), (L * 0.12, -e, b * 0.5), (-L * 0.32, 0, b * 0.7)]
+    n.ag(P, [(0, 1, 2), (4, 2, 1)], sirt, kapali=False)
+    n.ag(P, [(0, 2, 3), (4, 3, 2)], karin, kapali=False)
+    n.ag([(-L * 0.28, 0, b * 0.9), (-L / 2, e * 1.05, b), (-L * 0.42, 0, b * 0.9), (-L / 2, -e * 1.05, b)], [(0, 1, 2), (0, 2, 3)], sirt, kapali=False)
+    if goz:
+        r = L * 0.022
+        x, y, z = L * 0.33, e * 0.12, b * 1.28
+        n.ag([(x - r, y - r, z), (x + r, y - r, z - b * 0.05), (x + r, y + r, z - b * 0.05), (x - r, y + r, z)], [(0, 1, 2, 3)], "D13.8", kapali=False)
+
+
+def balik_kasasi(n, tur, en=1.18, der=0.82):
+    """Buz dolu alçak ahşap kasa; içinde tek tür balık. Pivot tabanın ortası."""
+    ahsap = ["D3.4", "D3.5", "D3.9"]
+    for s in (-1, 1):
+        n.kutu((0, s * (der / 2 - 0.02), 0.09), (en, 0.04, 0.18), ahsap, alt=False)
+        n.kutu((s * (en / 2 - 0.02), 0, 0.09), (0.04, der - 0.08, 0.18), ahsap, alt=False)
+    g, a, b, m, k = n.rng, en / 2 - 0.04, der / 2 - 0.04, 6, 4            # buz: hafif tümsekli yüzey
+    Z = [[0.12 + (g.uniform(0.0, 0.045) if 0 < i < m and 0 < j < k else 0) for i in range(m + 1)] for j in range(k + 1)]
+    n.ag([(-a + 2 * a * i / m, -b + 2 * b * j / k, Z[j][i]) for j in range(k + 1) for i in range(m + 1)],
+         [(j * (m + 1) + i, j * (m + 1) + i + 1, (j + 1) * (m + 1) + i + 1, (j + 1) * (m + 1) + i) for j in range(k) for i in range(m)],
+         lambda i: ("D7.5", "D13.7", "D11.15")[(i * 7 + i // 5) % 3], kapali=False)
+    if tur == "sardalya":
+        for j in range(2):
+            for i in range(8):
+                with n.yer((-0.44 + i * 0.125, -0.17 + j * 0.34, 0.15), (0, 0, 90 + g.uniform(-9, 9))):
+                    balik(n, 0.32, 0.26, "D13.5", "D11.5", False)
+    elif tur == "mercan":
+        for i in range(5):
+            with n.yer((-0.42 + i * 0.21, g.uniform(-0.03, 0.03), 0.155), (0, 0, 68 + g.uniform(-6, 6))):
+                balik(n, 0.56, 0.42, "D12.2", "D12.11")
+    elif tur == "levrek":
+        for i in range(4):
+            with n.yer((g.uniform(-0.03, 0.03), -0.27 + i * 0.18, 0.165), (0, 0, g.uniform(-2, 2))):
+                balik(n, 0.84, 0.19, "D11.4", "D13.7")
+    elif tur == "somon":
+        for i in range(3):
+            with n.yer((g.uniform(-0.04, 0.04), -0.24 + i * 0.24, 0.165), (0, 0, g.uniform(-2, 2))):
+                balik(n, 0.94, 0.23, "D10.8", "D12.11")
+    elif tur == "midye":
+        for i in range(22):
+            with n.yer((g.uniform(-0.44, 0.44), g.uniform(-0.27, 0.27), 0.16 + g.uniform(0, 0.04)), (g.uniform(-25, 25), 0, g.uniform(0, 360))):
+                n.ag([(0.075, 0, 0), (0, 0.04, 0), (-0.06, 0, 0), (0, -0.04, 0), (0, 0, 0.04)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], ["D13.12", "D11.0", "D6.12"], kapali=False)
+
+
+def fiyat_levhasi(n, x, y, z, tavan, renk):
+    """Kirişten iki iple asılı kara tahta: iki yüzünde balık simgesi ve fiyat çizgileri (yazı yok)."""
+    for s in (-1, 1):
+        n.boru([(x + s * 0.36, y, z + 0.24), (x + s * 0.36, y, tavan)], 0.014, "D5.7", 3, kapak=False)
+    n.kutu((x, y, z), (0.96, 0.05, 0.56), "D3.3")
+    for a in (0, 180):
+        with n.yer((x, y, z), (0, 0, a)):
+            n.kutu((0, 0.03, 0), (0.84, 0.012, 0.44), "D13.8")
+            with n.yer((0, 0.037, 0.07), (-90, 0, 0)):
+                balik(n, 0.5, 0.36, renk, renk, False)
+            for i in range(3):
+                n.kutu((-0.2 + i * 0.2, 0.04, -0.14), (0.12, 0.008, 0.035), "D7.5")
+
+
+def terazi(n):
+    """Tezgâh üstü terazi: dökme gövde, yuvarlak kadran, pirinç kefe."""
+    n.kutu((0, 0, 0.05), (0.34, 0.3, 0.1), "D9.2", konik=(0.8, 0.8), alt=False)
+    n.kutu((0, -0.04, 0.24), (0.1, 0.1, 0.3), "D9.2", konik=(0.8, 0.8), alt=False)
+    n.silindir((0, -0.08, 0.5), (0, 0.02, 0.5), 0.17, "D11.10", 12)
+    n.silindir((0, -0.1, 0.5), (0, 0.035, 0.5), 0.14, "D7.5", 12)
+    for a in (0, 180):
+        with n.yer((0, -0.032, 0.5), (0, 0, a)):
+            n.kutu((0.03, 0.072, 0.03), (0.02, 0.008, 0.13), "D13.0", don=(0, 40, 0))
+    n.torna([(0.05, 0.68), (0.09, 0.7), (0.24, 0.78), (0.22, 0.78), (0, 0.72)], "D11.10", 10, (0, -0.03, 0), acik=True)
+
+
+def kova(n, balikli):
+    n.torna([(0.17, 0), (0.22, 0.38), (0.235, 0.38), (0.235, 0.41), (0.205, 0.41), (0.19, 0.3), (0, 0.3)], ["D11.3", "D11.3", "D11.5", "D11.5", "D11.2", "D7.5" if balikli else "D13.11"], 10, acik=True)
+    n.boru([(-0.225, 0, 0.39), (-0.17, 0.12, 0.34), (0, 0.24, 0.3), (0.17, 0.12, 0.34), (0.225, 0, 0.39)], 0.012, "D11.1", 4)
+    if balikli:
+        for i in range(3):
+            with n.yer((-0.08 + i * 0.08, 0.02 * i, 0.4), (0, -62 + i * 9, 50 * i)):
+                balik(n, 0.36, 0.3, "D13.5", "D11.5", False)
+
+
+def hal_doldur(n, W, D, H):
+    """Dört tezgâh: buzlu balık kasaları, terazi, asılı fiyat levhası, ön örtü; tezgâh ucunda kasa istifi ve kovalar."""
+    L, z = W / 3, 1.21
+    TUR = [["levrek", "sardalya", "midye", "mercan"], ["somon", "mercan", "sardalya", "levrek"],
+           ["sardalya", "somon", "levrek", "midye"], ["mercan", "midye", "somon", "sardalya"]]
+    no = 0
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            with n.yer((sx * W / 4, sy * D / 4, 0), (0, 0, 0 if sy > 0 else 180)):   # yerel +Y: müşteri tarafı (dışarı)
+                x0 = -L / 2 + 0.85
+                for i, t in enumerate(TUR[no]):
+                    with n.yer((x0 + i * 1.27, 0.03, z), (7, 0, 0)):                 # kasalar öne hafif eğik
+                        with n.yer((0, 0, 0.045)):
+                            balik_kasasi(n, t)
+                with n.yer((L / 2 - 0.42, 0, z)):
+                    terazi(n)
+                fiyat_levhasi(n, x0 + 1.9, 0.35, min(H - 0.75, 2.75), H + 0.16, ("D13.4", "D13.2", "D13.1", "D13.11")[no])
+                m = round(L / 0.36)                                                  # ön örtü: mavi beyaz dilimler
+                for i in range(m):
+                    a, b, h = -L / 2 + L * i / m, -L / 2 + L * (i + 1) / m, ("D13.5", "D7.5")[i % 2]
+                    n.ag([(a, 0.625, 1.1), (b, 0.625, 1.1), (b, 0.635, 0.86), ((a + b) / 2, 0.64, 0.79), (a, 0.635, 0.86)], [(0, 1, 2, 3, 4)], h, kapali=False)
+                u = -sx if sy > 0 else sx                                            # orta geçide bakan uç
+                with n.yer((u * (L / 2 + 0.34), -0.12, 0.2), (0, 0, 90)):
+                    for k in range(2 + no % 2):
+                        with n.yer((0.03 * (k % 2), 0, 0.2 * k), (0, 0, (-4, 5, -2)[k])):
+                            bos_kasa(n)
+                for k, y in enumerate((0.55, 0.3)):
+                    with n.yer((-u * (L / 2 + 0.3 + 0.02 * k), y - 0.55 * k, 0.2), (0, 0, 40 * k)):
+                        kova(n, k == no % 2)
+            no += 1
+
+
+def bos_kasa(n):
+    ahsap = ["D3.4", "D3.5", "D3.9", "D3.8"]
+    n.kutu((0, 0, 0.025), (0.86, 0.52, 0.03), ahsap)
+    for s in (-1, 1):
+        for q in (0.06, 0.145):
+            n.kutu((0, s * 0.25, q), (0.86, 0.025, 0.07), ahsap)
+        n.kutu((s * 0.42, 0, 0.1), (0.03, 0.48, 0.17), ahsap)
+
+
 def aktar(m, grup):
     """Eski Model nesnesini yeni teslim düzenine (YeniVarliklar, parça ve çarpışma adları) taşır."""
     bm = m.bm
@@ -29,6 +156,8 @@ def aktar(m, grup):
         else:
             n.c_kutu(c, b, (0, 0, math.degrees(dz)))
     bm.free()
+    if m.ad in HAL:
+        hal_doldur(n, *HAL[m.ad])
     n.bitir(grup, [((0.8, 1, 0.5), 1.12), ((-1, -0.8, 0.6), 1.12), ((0.12, 1, 0.1), 1.05)])
 
 
@@ -94,6 +223,18 @@ def Hamak01():
     for u0, u1 in ((-1, -0.45), (-0.45, 0.45), (0.45, 1)):
         n.c_kabuk([Vector(P(u, v)) + Vector((0, 0, dz)) for u in (u0, u1) for v in (-1, 0, 1) for dz in (0, -0.06)])
     n.bitir("Duzeltilen", [((0.5, 1, 0.4), 1.12), ((-0.7, 0.8, 1.0), 1.12), ((0.1, 1, 0.1), 1.05)], True)
+
+
+@model
+def Silo01():
+    """Çatı ve tepe kapağı gövdenin ağzına indirildi: arada 50 cm boşluk vardı (Oturum 40)."""
+    n = Nesne("Silo01", 44)
+    n.fbx(os.path.join(os.path.dirname(CIKTI), "Modeller", "Begenmedim", "2026-12-22_OncekiSurumler_Oturum40", "Silo01.fbx"))
+    for y, a, b in n.adalar():
+        if a.z > 15.2:
+            for v in {v for f in y for v in f.verts}:
+                v.co.z -= 0.55
+    n.bitir("Duzeltilen", [((0.5, 1, 0.2), 1.1), ((-0.8, -1, 0.3), 1.1), ((0.1, 1, 0.6), 1.0)], True)
 
 
 @model

@@ -138,13 +138,13 @@ def silo(m):
     m.silindir((0, 0, 7.5), 4.0, 15.0, BAKIR, kenar=12, kapak=False)
     for z in (4.0, 9.0, 14.0):
         m.silindir((0, 0, z), 4.08, 0.35, PIRINC, kenar=12, kapak=False)
-    m.silindir((0, 0, 16.6), 4.2, 2.2, "D13.0", kenar=12, ust_yaricap=0.6)
-    m.silindir((0, 0, 18.0), 0.7, 0.6, METAL_K, kenar=8)
+    m.silindir((0, 0, 16.05), 4.2, 2.2, "D13.0", kenar=12, ust_yaricap=0.6)   # çatı gövdenin ağzına oturur (Oturum 40)
+    m.silindir((0, 0, 17.45), 0.7, 0.6, METAL_K, kenar=8)
     # merdiven
     for x in (-0.35, 0.35):
         m.kutu((x, 4.25, 7.5), (0.08, 0.08, 15), METAL_K)
     m.carpisma_kabuk([(4.0 * math.cos(a), 4.0 * math.sin(a), z) for a in [i * math.pi / 6 for i in range(12)]
-                      for z in (-1, 15)] + [(0, 0, 17.8)])
+                      for z in (-1, 15)] + [(0, 0, 17.25)])
 
 
 def swaddle_store(m):
@@ -245,9 +245,7 @@ def fish_market(m, W=18, D=12, cati_hucre="D5.7", kus=True):
     for i, x in enumerate((-W / 4, W / 4)):
         for y in (-D / 4, D / 4):
             m.kutu((x, y, 0.65), (W / 3, 1.2, 0.9), "D3.12")
-            m.kutu((x, y, 1.15), (W / 3 - 0.3, 1.0, 0.12), "D13.11")
-            for k in range(3):
-                m.kutu((x - W / 9 + k * W / 9, y, 1.3), (0.5, 0.3, 0.18), "D13.15")
+            m.kutu((x, y, 1.15), (W / 3 - 0.3, 1.0, 0.12), "D13.11")   # üstündeki balıklar: EskiDuzelt.py hal_doldur
     m.carpisma_kutu((0, 0, H + 0.5), (W, D, 1.0))
 
 

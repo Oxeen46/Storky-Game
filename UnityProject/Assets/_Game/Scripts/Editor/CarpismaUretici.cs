@@ -72,6 +72,14 @@ namespace Storky.Editor
         static readonly string[] tasOnleri = { "KiyiTasi", "TasObegi", "TasYigini" };
         static readonly string[] gorevOnleri = { "Kartpostal", "Adres" };
 
+        // görünüşten üretilen şekle FBX'teki _Carpisma parçaları da eklenir: düz veranda döşemesi ve katı ip korkuluk (Oturum 40)
+        static readonly HashSet<string> fbxEkli = new HashSet<string> { "KazikliKusEvi01", "KazikliKusEvi02" };
+
+        // Tahta döşeme: yürüyen leyleğin zemin ışını tahta aralığından aşağı kaçmasın diye dar aralıklar doldurulur (Oturum 40)
+        const float tahtaKalinlik = 0.2f;       // bundan kalın parça tahta sayılmaz
+        const float araEnCok = 0.09f;           // bundan geniş aralık gerçek boşluktur, açık kalır
+        const float araUstFark = 0.06f;         // iki tahtanın üst yüzü en çok bu kadar farklı
+
         static readonly System.Text.RegularExpressions.Regex tekneAdi = new System.Text.RegularExpressions.Regex("Tekne|Sandal(?!ye)|Yelkenli|Mavna");
 
         static Dictionary<string, Sinif> Kur(params (Sinif t, string ad)[] L)
@@ -148,7 +156,14 @@ namespace Storky.Editor
                     sekiller = EnSade(k, tam, adalar, k.sinif != Sinif.Ince && Mathf.Max(kutu.size.x, kutu.size.z) < darEsya); break;
             }
 
+            if (fbxEkli.Contains(CarpismaOlcum.Aile(model))) foreach (Ada a in eski) sekiller.Add((Kabuk(a.Noktalar()), true));
             sekiller.RemoveAll(s => s.mesh == null);
+            int ic = sekiller.FindIndex(s => !s.disbukey);
+            if (ic >= 0)
+            {
+                List<Ada> ara = TahtaAralari(Adalar(ornek, false));
+                if (ara.Count > 0) { ara.AddRange(Ayir(sekiller[ic].mesh, Matrix4x4.identity)); sekiller[ic] = (MeshBirlestir(ara), false); }
+            }
             // merdivende basamakların üstüne görünmez düz rampa (Safa, Oturum 39)
             if (MerdivenRampasi.merdivenliler.Contains(CarpismaOlcum.Aile(model)))
                 foreach (Mesh r in MerdivenRampasi.Uret(MeshBirlestir(Adalar(ornek, false)), model)) sekiller.Add((r, true));
@@ -373,6 +388,38 @@ namespace Storky.Editor
             }
             finally { UnityEngine.Object.DestroyImmediate(o); }
             return kalan;
+        }
+
+        // Yan yana yatay tahtaların dar aralığına ince kutu: üst yüzü alçak tahtayla aynı hizada
+        static List<Ada> TahtaAralari(List<Ada> hepsi)
+        {
+            var T = hepsi.Where(a => a.k.size.y < tahtaKalinlik && Mathf.Max(a.k.size.x, a.k.size.z) > 0.5f).OrderBy(a => a.k.min.x).ToList();
+            var L = new List<Ada>();
+            for (int i = 0; i < T.Count; i++)
+                for (int j = i + 1; j < T.Count && T[j].k.min.x < T[i].k.max.x + araEnCok; j++)
+                {
+                    Bounds a = T[i].k, b = T[j].k; if (Mathf.Abs(a.max.y - b.max.y) > araUstFark) continue;
+                    foreach (int e in new[] { 0, 2 })
+                    {
+                        int o = 2 - e; Bounds x = a.center[e] < b.center[e] ? a : b, y = a.center[e] < b.center[e] ? b : a;
+                        float bosluk = y.min[e] - x.max[e], o0 = Mathf.Max(a.min[o], b.min[o]), o1 = Mathf.Min(a.max[o], b.max[o]);
+                        // hafif çarpık dizilen tahtaların kutuları az biner, arası yine de açıktır
+                        float enAz = Mathf.Min(a.size[o], b.size[o]) > 1f ? -Mathf.Min(0.06f, 0.25f * Mathf.Min(a.size[e], b.size[e])) : 0.001f;
+                        if (bosluk < enAz || bosluk > araEnCok || o1 - o0 < 0.05f) continue;
+                        float ust = Mathf.Min(a.max.y, b.max.y); Vector3 en = default, cok = default;
+                        en[e] = Mathf.Min(x.max[e], y.min[e]) - 0.06f; cok[e] = Mathf.Max(x.max[e], y.min[e]) + 0.06f; en[o] = o0; cok[o] = o1; en.y = ust - 0.04f; cok.y = ust;
+                        L.Add(KutuAda(en, cok));
+                    }
+                }
+            return L;
+        }
+
+        static Ada KutuAda(Vector3 en, Vector3 cok)
+        {
+            var a = new Ada { k = new Bounds((en + cok) * 0.5f, cok - en) };
+            for (int i = 0; i < 8; i++) a.v.Add(new Vector3((i & 1) == 0 ? en.x : cok.x, (i & 2) == 0 ? en.y : cok.y, (i & 4) == 0 ? en.z : cok.z));
+            a.t.AddRange(new[] { 2, 6, 7, 2, 7, 3, 0, 1, 5, 0, 5, 4, 0, 2, 3, 0, 3, 1, 4, 5, 7, 4, 7, 6, 0, 4, 6, 0, 6, 2, 1, 3, 7, 1, 7, 5 });
+            return a;
         }
 
         static List<(Mesh mesh, bool disbukey)> YapiSekli(Kayit k, GameObject ornek, List<Ada> adalar, Mesh tamMesh)

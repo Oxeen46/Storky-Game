@@ -27,12 +27,13 @@
 - **Yeni ve yenilenen modeller Safa'nın onayını bekliyor:** KalkisKulesi01, DenizFeneri01, KazikliKusEvi01/02, FabrikaIc, LifeguardTower01, CanKulesi02, Sandalye02/03, Tabure01, KafeMasasi02/03.
 - **Denetimde kalanlar** (kabul edildi): Market Street'in dükkân önü eşyası, bitişik evler, koli istifi, 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter).
 
-**Safa'nın T testi (Oturum 39): dünya genel olarak güzel, yerleşimler çok daha iyi.** Düzeltilecekler (S'den ve build'den önce; henüz yapılmadı):
-1. **Kazıklı evler (Reedmarsh, KazikliKusEvi01/02):** Safa merdivenden çıkıp kapının önüne gelince evin altına düştü. Ölçüldü: verandanın çarpışmasında tahta aralarında her ~47 cm'de 2–3 cm'lik boydan boya yarık var; olası neden bu, Play'de doğrulanmadı. Öneri: veranda çarpışması yarıksız düz levha olur; iki evde de kapıya kadar ve verandanın çevresinde Play'de yürünür (önceki deneme yalnızca merdivenin başına kadardı). Tahta aralıklı başka model var mı taranır.
-2. **Launch Tower pencereleri (KalkisKulesi01):** Cam yüzeyi var ama rengi çok soluk, beyaz duvarda yok gibi duruyor. Evlerdeki cam görünümü verilecek.
-3. **Silo çatısı (Silo01, StorkWorks, 2 tane):** Model hatası: gövde 15 m'de bitiyor, koni 15,5 m'de başlıyor, arada 50 cm boşluk var. Çatı gövdeye oturtulacak.
-4. **Balık hali (FishMarket01 Featherby, FishHall01 Villamar; ikisi aynı kurucudan):** 4 tezgâhın üstündeki 3'er gri kutu yer tutucu gibi kalmış. Amacına uygun doldurulacak. Öneri: buzlu balık kasaları, terazi, asılı fiyat tabelası, kenarda kova ve kasa istifi.
-5. **Patikadaki taş basamaklar (Basamak01) tamamen kalkacak (Safa):** Highland Meadow 13, Launch Tower 18, Tower Green 2, Olive Groves 13. Patika düz rampa kalır; `EsyaKurallari.mjs` ve `DekorUret.mjs` artık basamak koymaz.
+**Safa'nın T testi (Oturum 39): dünya genel olarak güzel, yerleşimler çok daha iyi.** İstediği 5 düzeltme Oturum 40'ta yapıldı; Safa'nın bakması bekleniyor:
+1. **Kazıklı evler (KazikliKusEvi01/02):** Neden Play'de doğrulandı: zemin ışını tahta aralığına giriyor, ayrıca ip korkulukların arasından geçiliyordu. Veranda düz levha, korkuluk katı oldu (`CarpismaUretici` `fbxEkli`). Kapıya, boydan boya, korkuluğa ve merdivenden inip çıkarak denendi: düşme yok. Çarpışma üreticisi artık bütün tahta döşemelerde dar aralıkları kapatır (`TahtaAralari`); aynı yarıklar AhsapKopru02'de de vardı, düzeldi. Bütün modeller tarandı; kalan aralıklar parapet, havuz kenarı, makine üstü ve kazıklı evin saman saçağında.
+2. **Launch Tower pencereleri:** Cam vardı ama pencere küçük, çıtalar kalındı. Pencere 0,6 × 1,05 m'den 0,95 × 1,38 m'ye büyüdü, çıtalar inceldi.
+3. **Silo01:** Çatı 55 cm indi, gövdeye oturuyor.
+4. **Balık halleri (FishMarket01, FishHall01):** Tezgâhlarda buzlu balık kasaları (levrek, somon, mercan, sardalya, midye), terazi, balık simgeli asılı levha, mavi beyaz örtü; yanlarda kova ve boş kasa istifi. Tarif: `EskiDuzelt.py` `hal_doldur`.
+5. **Patikadaki taş basamaklar kalktı** (46 adet); iki kural da artık basamak koymaz.
+- **Yenilenmedi:** Uzak ada vekilleri (`Models/Vekil`) kule, silo ve hallerin eski hâlini içerir; 800 m'den uzakta fark edilmez, bir sonraki vekil üretiminde düzelir. `docs/DunyaPlani` model sayıları da eski.
 - Beğenilenler: Plume Square (kuş banyosu dahil), fabrika, Reedmarsh, deniz feneri, Harbor Square, Riverside, Fountain Square, çan kulesinin basamakları, Old Town, Old Town Gardens. Çamaşır ipleri görülmedi; Safa eksikliğini aramadı.
 
 **S'de yapılacak:** ölçüm build'i (Safa alır), iç mekân pencere görüntüleri, arkadaşın yeniden testi. T'de FPS ölçülmedi.
@@ -43,7 +44,7 @@
 - **Konut çitleri:** Arka bahçenin yan ve arka sınırında tek sıra, kesintisiz; ön bahçe açık, kapı yok. Komşuyla çift çit kalmadı.
 - **Park, meyve bahçesi, zeytinlik:** Demir çit ve 35 kapısız kemer; tabelada alanın adı yazar (`TabelaYazisi.cs`, ad plandan gelir).
 - **Lambalar** ~30 m arayla, kolu yola bakar; kavşakta ve kapı önünde yok. **Posta kutuları** direkli küçük kutu; bahçe havuzları ve sokaktaki kırmızı kutular kalktı.
-- **Korular** öbekler ve açıklıklarla dağıldı. **Basamaklar** yalnızca eğimi uyan patikada art arda; daha dik yerde yol rampa.
+- **Korular** öbekler ve açıklıklarla dağıldı. Patikadaki taş basamaklar Oturum 40'ta kalktı.
 - **Old Town'da** dar boşluk kalan 14 ev komşusuna bitişti (ev en çok %12 genişledi).
 - **Denetim 909 → 71 madde, sıkışma 815 → 1.** Kalanlar: 48 yolda eşya (Market Street dükkân önü, istenen), 10 bitişik çatı, 6 koli istifi ve 2 L biçimli ev köşesi (yanlış alarm), 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter). Denetim aralığı artık gerçek duvardan ölçer.
 - **Denendi:** Play'de leylek 35 kemerin hepsinden yürüyerek geçti. Çit boyları ve sokaklar oyunda tek tek gezilmedi, denetimle ölçüldü. 38 bölge, çim engelleri, harita ve uzak ada vekilleri yenilendi.

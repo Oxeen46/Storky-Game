@@ -211,7 +211,7 @@ Karar iki soruyla verilir: leylek buna çarpar mı, üstüne konar mı? Önce bo
 
 | Konu | Kural |
 | --- | --- |
-| Basamak yüksekliği | İnsan adasında 15–18 cm, Kuş Adası'nda 10–12 cm. Patikadaki taş basamak (Basamak01) kuş ölçeğinde 8 cm olabilir. |
+| Basamak yüksekliği | İnsan adasında 15–18 cm, Kuş Adası'nda 10–12 cm. Patikaya taş basamak konmaz. |
 | Eğim ve genişlik | Eğim en çok ~35°. Genişlik en az 1,2 m; Kuş Adası'ndaki evlerde 1,1 m olabilir. |
 | Baş ve son | Zeminle ve üst katla aynı hizada; arada boşluk kalmaz. Uzun merdivende düz sahanlık olur. |
 | Çarpışma | Her zaman basamakların üstünde düz rampa; korkuluk katıdır. Rampayı prefab kurucu üretir: modelin adı `MerdivenRampasi.cs`'deki `merdivenliler` listesine yazılır. |

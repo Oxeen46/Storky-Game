@@ -1060,6 +1060,10 @@ def kazikli_ev(ad, tohum, W, D, siva, kepenk, kapi, yuk=1.9, ikinci=False):
         for i in range(kk + 1):
             q = (a[0] + (b[0] - a[0]) * i / kk, a[1] + (b[1] - a[1]) * i / kk)
             n.silindir((*q, zf), (*q, zf + 0.62), 0.045, "D3.3", 4, kapak=(False, True))
+        # ip korkuluk çarpışmada katıdır: ince duvar (Oturum 40; CarpismaUretici "fbxEkli")
+        # yan kutu biraz kısadır: köşesi ön kutuyla çakışırsa Unity ikisini tek parça sayıp verandayı görünmez blokla doldurur
+        yan = 0.02 if a[0] == b[0] else 0
+        n.c_kutu(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, zf + 0.33), (abs(a[0] - b[0]) + 0.09 - yan, abs(a[1] - b[1]) + 0.09 - yan, 0.66 - yan))
         for zz, sark in ((0.56, 0.05), (0.3, 0.05)):
             for i in range(kk):
                 P = [(a[0] + (b[0] - a[0]) * (i + t) / kk, a[1] + (b[1] - a[1]) * (i + t) / kk, zf + zz - sark * 4 * t * (1 - t)) for t in (0, 0.5, 1)]
@@ -1121,10 +1125,7 @@ def kazikli_ev(ad, tohum, W, D, siva, kepenk, kapi, yuk=1.9, ikinci=False):
             blok(n, (0, 0.3, 1.1), (1.3, 0.85, 0.09), "D5.7", (-18, 0, 0))
         n.silindir((PW / 2 - 0.2, py - PD / 2 + 0.2, zf), (PW / 2 - 0.2, py - PD / 2 + 0.2, zf + 2.1), 0.055, "D3.3", 7)
         n.boru([(PW / 2 - 0.65, py - PD / 2 + 0.2, zf + 2.0), (PW / 2 + 0.25, py - PD / 2 + 0.2, zf + 2.0)], 0.04, "D3.4", 6)
-    n.c_kutu((0, py, yuk - 0.2), (PW, PD, 0.35))
-    n.c_kutu((0, 0, zf + H / 2), (W, D, H))
-    w = W / 2 + 0.5
-    n.c_kabuk([(s * w, y, z0) for s in (-1, 1) for y in (-D / 2 - 0.4, D / 2 + 0.4)] + [(0, y, zt + 0.15) for y in (-D / 2 - 0.4, D / 2 + 0.4)])
+    n.c_kutu((0, py, zf - 0.05), (PW, PD, 0.1))              # tahta aralığı bırakmayan düz döşeme; gövde ve çatı görünüşten gelir
     n.bitir("Yapilar", [((0.75, 1, 0.5), 1.1), ((-1, -0.7, 0.5), 1.1), ((0.1, 1, 0.1), 1.1)], True, zemin=(0.16, 0.30, 0.32, 1))
 
 

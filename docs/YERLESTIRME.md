@@ -18,7 +18,7 @@ Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P 
 
 Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs` → `node EsyaKurallari.mjs` → `node MeydanPark.mjs`. Dördüncü adım prop ayıklamadır (Oturum 36): katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
 
-Beşinci adım eşya kurallarıdır (Oturum 39, `EsyaKurallari.mjs`): konut çitleri, park ve bahçe demir çitleri ile isimli giriş kemerleri, lambalar, posta kutuları, koruların dağılımı, art arda basamaklar, dar aralıklar. Kurallar dosyanın içindeki numaralı bölümlerdedir. Önceki adımların taze çıktısına bir kez uygulanır; kendi çıktısının üstünde ikinci kez çalıştırılmaz, önce zincir baştan çalıştırılır. Aralıkları gerçek çarpışmadan ölçer (`CarpismaIzi.json`); model ya da çarpışma değişince Unity'de `Storky/Dunya/Carpisma izlerini yaz` ile yenilenir.
+Beşinci adım eşya kurallarıdır (Oturum 39, `EsyaKurallari.mjs`): konut çitleri, park ve bahçe demir çitleri ile isimli giriş kemerleri, lambalar, posta kutuları, koruların dağılımı, dar aralıklar. Kurallar dosyanın içindeki numaralı bölümlerdedir. Önceki adımların taze çıktısına bir kez uygulanır; kendi çıktısının üstünde ikinci kez çalıştırılmaz, önce zincir baştan çalıştırılır. Aralıkları gerçek çarpışmadan ölçer (`CarpismaIzi.json`); model ya da çarpışma değişince Unity'de `Storky/Dunya/Carpisma izlerini yaz` ile yenilenir.
 
 Son adım elle tasarlanan yerlerdir (Oturum 39, `MeydanPark.mjs`): meydanlar, limanlar, StorkWorks, plaj, fener ve kule çevresi, Rookstone Fort, Windmill Knoll. Her yer kendi eski eşyasını kaldırıp yenisini koyar; çakışmaları sonunda "BAK" listesiyle yazar. Çiçek tarhı, teras ve patika çizimini `AraziUret.py yolSeritleri()` yapar; bunlar değişirse o adanın `Yol_<Ada>.fbx` dosyası yeniden üretilir. İşlenmiş dosyada ikinci kez çalışmaz.
 
@@ -57,7 +57,7 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 - Yollar, kapı önleri, teslimat kapıları, görev noktaları, konma yerleri ve parkur rotaları boştur.
 - Beş adacığın ortasında 8 m yarıçaplı açık çim vardır.
 - Ana caddelerde (North Avenue, East, South, Harbor, Bell Tower Road) ev yoktur. Araba yoktur.
-- Çit ve duvarlar bahçe kapısında, yolda ve patikada açıktır. Taş basamaklar patikanın dik yerlerine, istinat duvarları yolun yamaç tarafına konur.
+- Çit ve duvarlar bahçe kapısında, yolda ve patikada açıktır. Patikaya taş basamak konmaz, yol düz rampadır (Safa, Oturum 40); istinat duvarları yolun yamaç tarafına konur.
 
 ## Unity'de sıra
 

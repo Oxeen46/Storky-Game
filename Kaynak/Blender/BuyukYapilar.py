@@ -28,11 +28,11 @@ def kemer_cerceve(n, x, z, w, h, t, d, renk, y=0.0, k=6):
     n.ag(P, F, renk, kapali=False)
 
 
-def kemerli_pencere(n, x, z, w, h, y=0.0, t=0.3, d=0.26, renk="D7.5", dik=1, yatay=2, k=6, esik=True):
+def kemerli_pencere(n, x, z, w, h, y=0.0, t=0.3, d=0.26, renk="D7.5", dik=1, yatay=2, k=6, esik=True, cita=None):
     """Çerçeve, tek parça cam ve kayıtlar. Cam duvarın 3 cm önünde, çerçevenin içinde gömük görünür."""
     kemer_cerceve(n, x, z, w, h, t, d, renk, y, k)
     levha(n, [(x + a, z + b) for a, b in kemer(w, h, k)], y + 0.03, "D11.13")
-    c = max(0.05, w * 0.03)
+    c = cita or max(0.05, w * 0.03)                                       # çıtanın yarı kalınlığı
     for i in range(dik):
         xx = x - w / 2 + w * (i + 1) / (dik + 1)
         u = h - w / 2 + math.sqrt(max(0, (w / 2) ** 2 - (xx - x) ** 2))
@@ -259,12 +259,12 @@ def KalkisKulesi01():
     # pencereler yalnız beyaz şeritlerde, dört ana yüzde aynı hizada; önde altta kapı var
     for a in (0, 90, 180, 270):
         for z in (5.35, 8.5, 11.65):
-            if a == 0 and z == 5.35: z = 5.45
-            with yuzde(a, z, 1.0):
-                kemerli_pencere(n, 0, 0, 0.6, 1.05, 0.02, t=0.1, d=0.14, renk="D9.2", dik=1, yatay=1, k=4)
+            if a == 0 and z == 5.35: z = 5.4
+            with yuzde(a, z, 1.3):
+                kemerli_pencere(n, 0, 0, 0.95, 1.38, 0.02, t=0.09, d=0.12, renk="D9.2", dik=1, yatay=1, k=6, cita=0.025)
     for a in (90, 180, 270):
-        with yuzde(a, 2.1, 1.0):
-            kemerli_pencere(n, 0, 0, 0.6, 1.05, 0.02, t=0.1, d=0.14, renk="D9.2", dik=1, yatay=1, k=4)
+        with yuzde(a, 1.95, 1.3):
+            kemerli_pencere(n, 0, 0, 0.95, 1.38, 0.02, t=0.09, d=0.12, renk="D9.2", dik=1, yatay=1, k=6, cita=0.025)
 
     # giriş: taş portal, beşik çatı, kemerli mavi çift kanat kapı
     yk = r(0.92) * ap

@@ -448,29 +448,8 @@ for (const adAd of ANA) {
 
     // ---------- 6 · Taş basamak ----------
 
-    at((e) => /^Basamak0/.test(e.model) && !/Lookout|Terrace/.test(e.ek.ad || ""), "6 kalkan tek basamak");
-    {
-        const o = F ? 0.63 : 0.9, D = 3.0 * o;        // bir basamak takımının yatay boyu; ~1,2 × ölçek yükselir
-        for (const y of yollar.filter((q) => q.sinif === "patika" && !q.parkYolu)) {
-            const Ly = boy(y.noktalar), dik = []; let kos = [];
-            for (let s = 3; s < Ly - 3; s += D) {
-                const a = boyunca(y.noktalar, s).q, b = boyunca(y.noktalar, s + D).q, f = H.y(...b) - H.y(...a);
-                if (Math.abs(f) / D > 0.33 && Math.abs(f) / D < 0.54) {   // basamağın kendi eğimi ~0,42; daha dik yerde havada ya da gömülü kalır, yol rampa olur
-                    if (kos.length && Math.sign(kos[0].f) !== Math.sign(f)) { dik.push(kos); kos = []; } kos.push({ s, a, b, f }); }
-                else { if (kos.length) dik.push(kos); kos = []; }
-            }
-            if (kos.length) dik.push(kos);
-            for (const K of dik) {
-                if (K.length < 2) { not("6 kısa kaldığı için konmayan basamak", K.length); continue; }
-                for (const k of K) {
-                    const asagi = k.f > 0 ? birim(k.b, k.a) : birim(k.a, k.b), alt = k.f > 0 ? k.a : k.b;
-                    const bolge = L.reduce((en, e) => (e.bolge !== "Ada" && uzak(e.p, k.a) < en.u ? { u: uzak(e.p, k.a), b: e.bolge } : en), { u: 1e9, b: "Ada" }).b;
-                    const m = [alt[0] - asagi[0] * 0.51 * o, alt[1] - asagi[1] * 0.51 * o];
-                    yeni(`${bolge}/Yapilar`, "Basamak01", m, bakis(asagi), o, "zemin", { ad: y.ad, sebep: `${y.ad}: dik yerde art arda basamak` }); not("6 art arda basamak");
-                }
-            }
-        }
-    }
+    // Patikaya basamak konmaz, yol düz rampadır (Safa, Oturum 40)
+    at((e) => /^Basamak0/.test(e.model), "6 kalkan basamak");
 
     // ---------- Ortak denetim (7 ve 8) ----------
 

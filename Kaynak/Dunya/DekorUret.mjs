@@ -349,15 +349,7 @@ export function dekorKur(G) {
       K.koy("Esya", lamba, yerel(t.m, yw, t.r * 0.78, t.r * 0.2), yw + (F ? 90 : 0), g);
       K.koy("Esya", "CopKutusu01", yerel(t.m, yw, -t.r * 0.8, 0), yw, g);
     }
-    // taş basamak: patikanın dikleştiği yerde, inişe bakar
-    for (const y of yollar.filter(y => /Steps|Hill Path|Ridge Trail|Cape Path|Headland Walk/.test(y.ad))) {
-      const o = olcer.get(y); let son = -9;
-      for (let s = 5; s < o.toplam - 5; s += 0.5) {
-        const { p, t } = o.at(s), q = u => K.h.y(p[0] + t[0] * u, p[1] + t[1] * u), fark = q(1.6) - q(-1.6); if (Math.abs(fark) < 0.62 || s - son < 10) continue;
-        const asagi = fark > 0 ? [-t[0], -t[1]] : t, on = [p[0] + asagi[0] * 1.2, p[1] + asagi[1] * 1.2];
-        K.yaz("Yapilar", "Basamak01", on, yawu(asagi), { olcek: 0.9, ek: { ad: y.ad } }); K.katiEkle(kutuKose(on, yawu(asagi), katalog.Basamak01.taban, 0.9), "Basamak01"); son = s;
-      }
-    }
+    // patikaya taş basamak konmaz, yol düz rampadır (Safa, Oturum 40)
     // istinat duvarı: yolun yamaç tarafında toprağı tutar (4 m'lik parçalar, yüzü yola bakar)
     for (const y of yollar.filter(y => y.sinif !== "patika" && y.cephe?.duzen !== "parsel" && !y.cephe)) {
       const o = olcer.get(y);
