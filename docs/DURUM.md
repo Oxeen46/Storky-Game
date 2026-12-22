@@ -21,6 +21,13 @@
 - **Hobi bahçesi çiti** ahşap kaldı; Safa'nın kararı bekleniyor ("Alınacak kararlar").
 - **T'ye kalanlar:** River Green'in patikası nehrin içinden geçiyor; park planı nehrin kuzeyine çekilecek (yol değişir, arazi yeniden üretilir). Dükkân önündeki ekmek, peynir ve sebze sepetleri tezgâhsız, yerde duruyor.
 
+**Safa'nın K sonrası notları (Oturum 39):** Kuş Adası önceki sürüme göre gayet iyi. T'ye eklenenler:
+- Meydanlarda hâlâ alakasız eşya var, bazı meydanlar boş duruyor; bir kısmı model eksikliğinden. Meydandaki sandalyeler dümdüz, sandalye çeşidi artırılabilir.
+- Hareket etmesi gereken modeller duruyor: meydan çeşmesinin suyu (`MeydanCesmesi01_Su` ayrı parça, hareketi yok).
+- **Launch Tower** (`KalkisKulesi01`): kapı ve pencere yerleri kötü; tepedeki üçgen bayrak sallanmıyor. Yeni bayrak yapılmaz, yerine kuş bayrağı (`BayrakDirek02`) konur. Bayrak kule modelinin parçası, önce modelden çıkarılır.
+- **96 hata notu:** Açık kalanlar T'de 11, 24, 27, 28, 29, 32, 72; keşif adalarında (L) 43, 44, 45. Diğerleri biten adımlarda ele alındı; hepsi oyunda tek tek yeniden gezilmedi. S'de build'den önce 96 yerin hepsine bakılır.
+- **Merdiven:** Araştırma yapılmadı. Kodda görülen neden: `LeylekHareket` yürürken yüksekliği tek karede yeni basamağa eşitliyor (0,5 m'ye kadar). Öneri: T'den sonra, build'den önce ayrı adım.
+
 ### Oturum 38 · M kontrolü ve Y adımı bitti
 
 **Safa M adımını kontrol etti (Oturum 38):** camlar, panjurlar, fabrikanın dışı ve içi, bayraklar, ağaç sendelemesi iyi; yeni modeller genel olarak güzel. Notları düzeltildi:
