@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 36](oturumlar/Oturum-36-40/Oturum-36.md) · Prop ayıklama, denetim aracı ve çarpışma standardı
+**Son oturum:** [Oturum 37](oturumlar/Oturum-36-40/Oturum-37.md) · Çalışma düzeni ve M (model oturumu)
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 27 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; Storky'nin evine ve fabrikaya kapıdan girilip çıkılır (Oturum 32); havada serbest kamera. Featherby ve Villamar 800 m'den uzakta sade vekile geçer (Oturum 33). Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar boyut ve kullanım sınıfına göre otomatik üretilir (Oturum 36). Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -8,7 +8,9 @@
 
 ## Sıradaki
 
-### Sırada: Y · yol ve arazi
+### Oturum 38 · önce M kontrolü, sonra Y · yol ve arazi
+
+**Safa Oturum 37'nin (M adımı) işlerini henüz kontrol etmedi.** Oturumun başında ona hatırlat; liste "Bekleyen testler"in ilk maddesinde. Notları varsa önce onlar düzeltilir.
 
 Dünya düzeltme planında P, A ve **M (M1, M2, M3; Oturum 37)** bitti. Sırada **Y · yol ağı ve arazi**. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
 1. Planın sırası, bugün hangi adımın yapılacağı ve o adımda neler yapılacağı (kısa maddeler).
@@ -26,7 +28,7 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 
 ### Oturum 37 · M adımı yapıldı
 
-Yapılanlar oyunda denendi; Safa henüz bakmadı.
+Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); **Safa kontrol etmedi**.
 
 - **Yeniden yapılanlar:** Deniz feneri (4.482 üçgen) ve fabrikanın dışı (8.196 üçgen; kapı yerde ve küçük, simge, 5 cephede camlı pencereler).
 - **Onarılanlar:** Kapı üstü gölgelikler ve tenteler kalınlaştı. Dış camlar yumuşak geçişli cam görünümünde (`Dunya` shader'ı `CamRengi`; yansıma yok, iç mekân hariç).
@@ -37,8 +39,6 @@ Yapılanlar oyunda denendi; Safa henüz bakmadı.
 - **Ağır modeller:** Bölge sahnelerinde 31.092 parça / 33,1 M üçgen → 22.136 / 7,5 M. Buğday ve ayçiçeği tarla bloğu oldu (`TarlaBirlestir.mjs`). Uzak vekiller yenilendi. Denetim: 976 → 953 madde.
 - **Yeni modeller (Unity'de prefab, dünyaya K ve T'de konacak):** DemirCit01, GirisKemeri01, OturmaDuvari01, BuyukSaksi01, KapiSaksisi01/02, PostaKutusu03 (direkli küçük kutu), Sezlong01, ağaçlar Cinar01, Hus01, Sogut01. Onay sayfası klasörü `Others/Storky-Others/ModelOturumu/Onay/`.
 - Eski sürümler `Modeller/Begenmedim/2026-12-22_OncekiSurumler/`te; geri alınabilir.
-
-**Safa'nın bakacakları:** fener ve fabrikanın dışı; ev camları (yakın ve uzak); gölgelikler; fabrika merdiveni ve ofis korkuluğu; ağaca çarpınca sendeleme; bayraklar; buğday tarlaları; yeni modellerin onayı.
 
 **Bilinen:** Bütçeyi hâlâ aşan ama az kopyalı modeller: BelediyeBinasi02 13.499, YikikDegirmen01 7.459, DaisyTeknesi02 6.972. Keşif adalarındaki tarlalar yalnızca planda güncel (sahneleri dizilmedi).
 
@@ -364,6 +364,12 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Bekleyen testler
 
+- **Oturum 37 · M adımı (Safa kontrol edecek, hiçbiri denenmedi):**
+  - Deniz feneri ve fabrikanın dışı (kapı, simge, pencereler).
+  - Ev camları ve panjurları, yakından ve uzaktan; kapı üstü gölgelikler ve tenteler.
+  - Fabrika içi: merdiven korkuluğu katı mı, ofis katından aşağı atlanıyor mu.
+  - Ağaca çarpınca sendelemenin süresi; dalgalanan bayraklar; buğday ve ayçiçeği tarlaları.
+  - Yeni modellerin onayı (18 önizleme): seçim sunucusu `secim` başlatılır, sayfa `http://localhost:8765/?klasor=ModelOturumu/Onay`.
 - **Oturum 32 (Safa deneyecek):** eve ve fabrikaya birkaç kez girip çıkma; dışarıda duvar ve çit diplerinde yürüme (aynı düzeltme); gamepad ile giriş-çıkış; etkileşim noktası ve kola göre tuş (Oturum 33).
 - **Oturum 29:** test edenlerin geri bildirimi; tekneye konma, değişken zıplama, koşma 10 m/s, konma sınırı 16, yeni stamina göstergesi, açılış ekranı ve How to Play Safa'nın elinde.
 - **Dünya aktarımı (Oturum 23):** Unity'de uçarak zemin renklerine, yollara ve simge yapıların yerine bakılacak.
