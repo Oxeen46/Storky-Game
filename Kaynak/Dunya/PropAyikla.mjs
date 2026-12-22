@@ -9,6 +9,7 @@ import fs from "fs";
 import path from "path";
 import { katalog } from "./evBilgi.mjs";
 import { yukseklikOku } from "./Koyucu.mjs";
+import { tarlaBirlestir } from "./TarlaBirlestir.mjs";
 
 const kok = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1"));
 const dosya = path.join(kok, "Yerlestirme.json");
@@ -169,6 +170,12 @@ rapor.push(`Parça: ${once.n} → ${sonra.n} (${sonra.n - once.n})`, `Üçgen (L
 for (const K of KURALLAR) { const s = kuralSay[K.ad] || { kalan: 0, cikan: 0, donen: 0 }; rapor.push(`${K.ad} | ${s.kalan} | ${s.cikan} | ${s.donen || ""}  · ${K.not}`); }
 rapor.push("", "Model | önce | sonra");
 for (const m of Object.keys({ ...once.c, ...sonra.c }).sort()) if ((once.c[m] || 0) !== (sonra.c[m] || 0)) rapor.push(`${m} | ${once.c[m] || 0} | ${sonra.c[m] || 0}`);
+
+// kuş adasında kuş simgeli yeşil bayrak dalgalanır (Oturum 37)
+for (const rows of Object.values(plan.adalar["Featherby Isle"])) for (const r of rows) if (r[0] === "BayrakDirek01") r[0] = "BayrakDirek02";
+
+// buğday ve ayçiçeği tarlaları bloklara çevrilir (Oturum 37)
+rapor.push("", "Tarla: " + JSON.stringify(tarlaBirlestir(plan.adalar)));
 
 fs.writeFileSync(dosya, JSON.stringify(plan).replace(/\],\[/g, "],\n["));
 console.log(rapor.join("\n"));

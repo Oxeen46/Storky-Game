@@ -102,10 +102,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -6086497197953510697, guid: 38a6c3a6099977c4ea6f49c6c8e8cec9, type: 3}
-      propertyPath: m_MeshLodSelectionBias
-      value: -3
-      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 38a6c3a6099977c4ea6f49c6c8e8cec9, type: 3}
       propertyPath: m_Name
       value: SimoneVilla

@@ -891,7 +891,8 @@ public class LeylekHareket : MonoBehaviour
                 tacIvmesi = (hiz - tacHedefHiz) / Mathf.Max(0.01f, tacYavaslamaSuresi);
                 SonTacGirisi = Time.time;
             }
-            tacSonTemas = Time.time;
+            // yavaş (tacEnDusukHiz altı) temas sayılmaz: içeride hızlanınca yavaşlama yine başlar
+            if (hiz > tacEnDusukHiz || tacHedefHiz >= 0f) tacSonTemas = Time.time;
         }
         if (tacHedefHiz < 0f) return;
         hiz = Mathf.Max(tacHedefHiz, hiz - tacIvmesi * dt);

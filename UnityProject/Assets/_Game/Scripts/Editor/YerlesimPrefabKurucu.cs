@@ -45,6 +45,12 @@ namespace Storky.Editor
         const int hafifModelUcgeni = 1500;
         const float hafifModelGecikmesi = -3f;
         const float inceBitkiGecikmesi = -2f;
+        // Sade hali gozle secilen modeller: esik mesafesinde gidip gelmesin diye hep ayrintili kalir (Oturum 37)
+        static readonly HashSet<string> hepAyrintili = new HashSet<string> { "KaleKapisi01", "DenizFeneri01", "FabrikaAnaBina01" };
+
+        // Ruzgarda dalgalanan bez: modelde "Kumas" adli ayri parca
+        const string bezParcasi = "Kumas";
+        const string bezMateryali = "Assets/_Game/Materials/DunyaBez.mat";
 
         // JSON onbellegi (dosya degisince yeniden okunur)
         static JObject katalog;
@@ -68,6 +74,13 @@ namespace Storky.Editor
 
             Dictionary<string, string> fbxler = FbxYollari();
             KlasorHazirla(prefabKlasoru);
+            Material bez = AssetDatabase.LoadAssetAtPath<Material>(bezMateryali);
+            // sade hali rengi bozan modellerde sadelesme erken durdurulur; toplu islemden once (yeniden ice aktarir)
+            var secilenler = new List<string>();
+            foreach (var oge in kat)
+                if (!oge.Key.StartsWith(atlananOn, StringComparison.Ordinal) && (secim == null || secim(oge.Key)) && fbxler.TryGetValue(oge.Key, out string yol))
+                    secilenler.Add(yol);
+            string lodSonucu = LodRenkSiniri.Uygula(secilenler);
             KlasorHazirla(CarpismaUretici.klasor);   // toplu islemden once: icinde acilan klasor taninmaz
 
             int uretilen = 0, kucuk = 0, tamamlanan = 0;
@@ -107,7 +120,12 @@ namespace Storky.Editor
 
                         float gecikme = SadelesmeGecikmesi(ad, kat);
                         foreach (MeshRenderer r in ornek.GetComponentsInChildren<MeshRenderer>(true))
+                        {
                             r.meshLodSelectionBias = gecikme;
+                            if (r.name == bezParcasi && bez != null) r.sharedMaterial = bez;
+                            // tarla dolu bir kutledir; disli golgesi yalniz maliyet
+                            if (ad.StartsWith("Tarla", StringComparison.Ordinal)) r.shadowCastingMode = ShadowCastingMode.Off;
+                        }
 
                         if (KucukDekorMu(ad))
                         {
@@ -146,7 +164,7 @@ namespace Storky.Editor
             CarpismaOlcum.SinifYaz(kayitlar);
 
             var ozet = new StringBuilder();
-            ozet.Append("Prefab: ").Append(uretilen).Append(" uretildi (").Append(kucuk).Append(" kucuk dekor), ");
+            ozet.Append(lodSonucu).Append(" Prefab: ").Append(uretilen).Append(" uretildi (").Append(kucuk).Append(" kucuk dekor), ");
             ozet.Append(tamamlanan).Append(" modelde carpisma var, ").Append(kayitlar.FindAll(k => !k.gecti).Count).Append(" sinirda kaldi, ");
             ozet.Append(eksik.Count).Append(" FBX bulunamadi, ").Append(hatalar.Count).Append(" hata, ");
             ozet.Append(sure.Elapsed.TotalSeconds.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append(" sn.");
@@ -165,7 +183,8 @@ namespace Storky.Editor
         // Kucuk dekor sinifi: boyut <= 4.6 m, plandaki turleri buyuk degil, istisna degil
         public static bool KucukDekorMu(string ad)
         {
-            if (istisnalar.Contains(ad)) return false;
+            // tarla parcalari uzaktan da gorunur, yoksa tarla bosalir
+            if (istisnalar.Contains(ad) || ad.StartsWith("Tarla", StringComparison.Ordinal)) return false;
 
             JObject kat = KatalogAl();
             if (kat == null || !(kat[ad] is JObject girdi)) return false;
@@ -226,6 +245,7 @@ namespace Storky.Editor
         static float SadelesmeGecikmesi(string ad, JObject kat)
         {
             if (ad.StartsWith("Bugday") || ad.StartsWith("Lavanta")) return inceBitkiGecikmesi;
+            if (hepAyrintili.Contains(ad)) return hafifModelGecikmesi;
             int ucgen = (int?)kat[ad]?["ucgen"] ?? int.MaxValue;
             return ucgen <= hafifModelUcgeni ? hafifModelGecikmesi : 0f;
         }

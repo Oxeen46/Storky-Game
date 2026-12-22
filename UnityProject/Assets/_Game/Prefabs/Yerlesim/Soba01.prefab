@@ -129,10 +129,6 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: 3699c77d4ea341f4eb259b871864f62f, type: 3}
-      propertyPath: m_MeshLodSelectionBias
-      value: -3
-      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3699c77d4ea341f4eb259b871864f62f, type: 3}
       propertyPath: m_Name
       value: Soba01
@@ -171,13 +167,13 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4456806569848647110}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 0.7, z: 0}
-  m_Size: 1.4
+  m_LocalReferencePoint: {x: 0, y: 0.70011777, z: 0}
+  m_Size: 1.4002355
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.004041452
+  - screenRelativeHeight: 0.004042132
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 2799336291183561747}

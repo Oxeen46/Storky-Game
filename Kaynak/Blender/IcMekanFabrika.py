@@ -12,8 +12,8 @@
 
 exec(open(r"C:\Users\SafaMaras\Documents\GitHub\Storky-Game\Kaynak\Blender\KaliteKiti.py", encoding="utf-8").read())
 
-CIKTI = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\KararAlinmadi\2026-12-17"
-TARIH = "2026-12-17"
+CIKTI = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\KararAlinmadi\2026-12-22"
+TARIH = "2026-12-22"
 BEGENDIM = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\Begendim"
 
 
@@ -90,7 +90,7 @@ def kapi(n, x, w, h):
         n.kutu((x, -0.26, z), (w - 0.1, 0.04, 0.14), "D11.1")
     for s in (-1, 1):
         n.halka(0.1, 0.13, 0, 0.03, "D11.2", kenar=8, c=(x + s * 0.3, -0.24, h * 0.45), don=(-90, 0, 0))
-    n.kutu((x, -0.16, h + 0.15), (w + 0.5, 0.3, 0.3), "D3.12")   # lento
+    n.kutu((x, -0.16, h + 0.135), (w + 0.5, 0.3, 0.3), "D3.12")   # lento
 
 
 def duvar_kur(n, L, delikler, kapilar, bantlar=True, ust=DUVAR, cam_parca=""):
@@ -242,8 +242,9 @@ def asma_kat(n):
     # korkuluk: ön kenar (ofise kadar) ve sol kenar (merdiven ağzına kadar)
     korkuluk(n, [(x0, y1 - 0.06), (x1 - 0.3, y1 - 0.06)])
     korkuluk(n, [(x0 + 0.06, MERDIVEN[3]), (x0 + 0.06, y1 - 0.06)])
-    n.c_kutu(((x0 + x1) / 2, y1 - 0.06, z + 1.6), (x1 - x0, 0.2, 3.2))               # zıplayınca aşılmasın
-    n.c_kutu((x0 + 0.06, (MERDIVEN[3] + y1) / 2, z + 1.6), (0.2, y1 - MERDIVEN[3], 3.2))
+    kb = 1.1                                                          # çarpışma korkuluk boyunda: yürürken durdurur, zıplayınca aşılır (Oturum 37)
+    n.c_kutu(((x0 + x1) / 2, y1 - 0.06, z + kb / 2), (x1 - x0, 0.14, kb))
+    n.c_kutu((x0 + 0.06, (MERDIVEN[3] + y1) / 2, z + kb / 2), (0.14, y1 - MERDIVEN[3], kb))
     n.c_kutu(((x0 + x1) / 2, (y0 + y1) / 2, z - 0.15), (x1 - x0, y1 - y0, 0.3))
     merdiven(n)
 
@@ -282,6 +283,8 @@ def merdiven(n):
         xa = x0 + run * i
         za = rise * i
         cubuk(n, (xa, y1 - 0.06, za), (xa, y1 - 0.06, za + boy), "D3.12", 0.025 if i % 4 else 0.05)
+    # korkuluğun çarpışması: tırabzan boyunca eğik ince levha (Oturum 37)
+    n.c_kabuk([(x, y, z) for x, zt in ((x0, 0.0), (x1, ASMA_Z)) for y in (y1 - 0.12, y1) for z in (zt, zt + boy + 0.05)])
     # görünmez rampa
     n.c_kabuk([(x0 - 0.2, y0, 0), (x0 - 0.2, y1, 0), (x1, y0, ASMA_Z), (x1, y1, ASMA_Z), (x1, y0, 0), (x1, y1, 0)])
 

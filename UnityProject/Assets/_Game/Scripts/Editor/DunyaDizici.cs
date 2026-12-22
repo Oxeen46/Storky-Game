@@ -219,6 +219,61 @@ namespace Storky.Editor
             return ozet.Yaz(ada, bolge, sure.Elapsed.TotalSeconds);
         }
 
+        // Yalniz secilen modelleri yeniler: eskileri siler, plandaki satirlari yeniden koyar.
+        // Bolgenin geri kalanina dokunmaz; elle yapilan yerlesim korunur (Oturum 37, tarlalar)
+        public static string ModelleriYenile(string ada, string bolge, Func<string, bool> silinecek, Func<string, bool> konacak)
+        {
+            if (Application.isPlaying) return "Play modunda dizilemez.";
+            Scene dunya = SceneManager.GetSceneByPath(dunyaYolu);
+            Scene sahne = SceneManager.GetSceneByPath(BolgeYolu(ada, bolge));
+            if (!dunya.isLoaded || !sahne.isLoaded) return ada + "/" + bolge + ": sahne acik degil";
+
+            JObject katalog = YerlesimPrefabKurucu.KatalogAl();
+            if (!(YerlesimPrefabKurucu.PlanAl()?["adalar"]?[ada] is JObject gruplar) || katalog == null) return "Plan okunamadi.";
+
+            GameObject arazi = Array.Find(dunya.GetRootGameObjects(), k => k.name == araziAdi);
+            if (arazi == null) return "Arazi yok.";
+
+            var ozet = new DizimOzeti();
+            var prefabOnbellegi = new Dictionary<string, GameObject>();
+            int silinen = 0;
+            try
+            {
+                Physics.SyncTransforms();
+                ZeminHazirla(arazi);
+                Transform kok = sahne.GetRootGameObjects()[0].transform;
+                foreach (Transform tur in kok)
+                    for (int i = tur.childCount - 1; i >= 0; i--)
+                    {
+                        Transform c = tur.GetChild(i);
+                        Transform m = c.name == "Egim" && c.childCount == 1 ? c.GetChild(0) : c;
+                        if (!silinecek(m.name)) continue;
+                        UnityEngine.Object.DestroyImmediate(c.gameObject);
+                        silinen++;
+                    }
+
+                foreach (var grup in gruplar)
+                {
+                    if (BolgeAdi(grup.Key) != bolge || !(grup.Value is JArray satirlar)) continue;
+                    Transform tur = null;
+                    foreach (JToken jt in satirlar)
+                    {
+                        if (!(jt is JArray satir) || satir.Count < 7 || !konacak((string)satir[0])) continue;
+                        if (tur == null) tur = kok.Find(TurAdi(grup.Key));
+                        if (tur == null) { tur = new GameObject(TurAdi(grup.Key)).transform; tur.SetParent(kok, false); }
+                        SatirYerlestir(satir, tur, katalog, prefabOnbellegi, ozet);
+                    }
+                }
+                if (silinen + ozet.toplam > 0) EditorSceneManager.SaveScene(sahne);
+            }
+            finally
+            {
+                araziColliderlari = null;
+                araziSinirlari = null;
+            }
+            return ada + "/" + bolge + ": " + silinen + " silindi, " + ozet.toplam + " kondu";
+        }
+
         // Silme
         public static string Sil(string ada, string bolge)
         {

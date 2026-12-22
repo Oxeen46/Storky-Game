@@ -47,92 +47,133 @@ def yuvarlak(W, H, r, k=3):
     return P
 
 
+# ---------------------------------------------------------------- Hafif parçalar (bütçe: pahsız, görünmeyen yüzü olmayan)
+YUZLER = {"z-": (0, 2, 3, 1), "z+": (4, 5, 7, 6), "y-": (0, 1, 5, 4), "y+": (2, 6, 7, 3), "x-": (0, 4, 6, 2), "x+": (1, 3, 7, 5)}
+
+
+def blok8(n, P, h, at=""):
+    """Sekiz köşeli (sıra: x | y << 1 | z << 2) katı; at: konmayacak yüzler, ör. "y- z-"."""
+    return n.ag(P, [f for k, f in YUZLER.items() if k not in at], n._renk(h), kapali=False)
+
+
+def blok(n, c, b, h, don=(0, 0, 0), at=""):
+    """Pahsız kutu (12 üçgen, at ile daha az)."""
+    M = Matrix.Translation(Vector(c)) @ R(*don)
+    P = [M @ Vector((((i & 1) - 0.5) * b[0], (((i >> 1) & 1) - 0.5) * b[1], (((i >> 2) & 1) - 0.5) * b[2])) for i in range(8)]
+    return blok8(n, P, h, at)
+
+
+def duz(n, x, y, z, w, h, renk):
+    """XZ düzleminde +Y'ye bakan düz levha (taş rengi, doğrama çıtası): 2 üçgen."""
+    a, b = w / 2, h / 2
+    return n.ag([(x - a, y, z - b), (x - a, y, z + b), (x + a, y, z + b), (x + a, y, z - b)], [(0, 1, 2, 3)], n._renk(renk), kapali=False)
+
+
+def iri(n, c, r, renk, boy=1.0, don=(0, 0, 0), kenar=6, uc=1.0):
+    """İri, yuvarlak tek meyve (30 üçgen; kenar=5: 25). boy: yükseklik oranı, uc: üst halkanın genişliği."""
+    z = r * boy
+    n.torna([(r * 0.72, -z * 0.62), (r, z * 0.05), (r * 0.68 * uc, z * 0.68), (0, z * 0.9)], renk, kenar, c, don, acik=True)
+
+
 # ---------------------------------------------------------------- Meyve tezgâhı
 @model
 def MeyveTezgahi01():
-    """2,8 x 2,3 m pazar tezgâhı. Meyveler ortak setten, kasalara tek tek dizilir. Tente ayrı parça (Tente)."""
+    """2,8 x 2,3 m pazar tezgâhı. Kasalarda üstte tek kat iri meyve, altı tek renk dolgu. Tente ayrı parça (Tente)."""
     n = Nesne("MeyveTezgahi01", 17)
     g = n.rng
     W = 2.6
     for sx in (-1, 1):                                                  # ayaklar ve tente direkleri
-        n.kutu((sx * (W / 2 - 0.05), -0.45, 1.22), (0.09, 0.09, 2.44), "D3.3", pah=0.012)
-        n.kutu((sx * (W / 2 - 0.05), 0.64, 1.09), (0.075, 0.075, 2.18), "D3.4", pah=0.012)
-        n.kutu((sx * (W / 2 - 0.05), 0.05, 0.28), (0.06, 1.1, 0.08), "D3.3", pah=0.01)
-        n.boru([(sx * (W / 2 - 0.05), 0.68, 2.14), (sx * (W / 2 - 0.05), -0.5, 2.40)], 0.03, "D3.4", 6)
-    n.kutu((0, 0.5, 0.28), (W, 0.05, 0.08), "D3.3", pah=0.01)
+        blok(n, (sx * (W / 2 - 0.05), -0.45, 1.22), (0.09, 0.09, 2.44), "D3.3", at="z-")
+        blok(n, (sx * (W / 2 - 0.05), 0.64, 1.09), (0.075, 0.075, 2.18), "D3.4", at="z-")
+        blok(n, (sx * (W / 2 - 0.05), 0.05, 0.28), (0.06, 1.1, 0.08), "D3.3")
+        n.boru([(sx * (W / 2 - 0.05), 0.68, 2.14), (sx * (W / 2 - 0.05), -0.5, 2.40)], 0.03, "D3.4", 4)
+    blok(n, (0, 0.5, 0.28), (W, 0.05, 0.08), "D3.3", at="x- x+")
     for i in range(4):                                                  # alt raf
-        n.kutu((0, -0.36 + i * 0.22, 0.34), (W - 0.06, 0.2, 0.035), ["D3.4", "D3.5"], pah=0.008)
+        blok(n, (0, -0.36 + i * 0.22, 0.34), (W - 0.06, 0.2, 0.035), ["D3.4", "D3.5"])
     eg = 20                                                             # eğimli tezgâh, iki sıra kasa
 
     def kasa(x, y, z, w, d, icerik):
         with n.yer((x, y, z), (-eg, 0, 0)):
-            n.kutu((0, 0, 0.02), (w, d, 0.025), "D3.2")
             for s in (-1, 1):
-                n.kutu((0, s * d / 2, 0.075), (w, 0.02, 0.13), ["D3.4", "D3.5"], pah=0.005)
-                n.kutu((s * w / 2, 0, 0.075), (0.02, d, 0.13), ["D3.4", "D3.5"], pah=0.005)
-            ad, r, (ax, ay), don, o = icerik
-            nx, ny = max(1, int((w - 0.05) / ax)), max(1, int((d - 0.05) / ay))
-            for kat in range(2):
-                for i in range(nx - kat):
-                    for j in range(max(1, ny - kat) if ny > 2 else ny):
-                        mm = max(1, ny - kat) if ny > 2 else ny
-                        xx = (i - (nx - kat - 1) / 2) * (w - 0.05) / nx
-                        yy = (j - (mm - 1) / 2) * (d - 0.05) / ny
-                        n.esya(ad, (xx + g.uniform(-0.004, 0.004), yy + g.uniform(-0.004, 0.004), 0.045 + kat * r),
-                               (don[0] + g.uniform(-9, 9), don[1] + g.uniform(-9, 9), don[2] + g.uniform(-14, 14)), o)
-    on = [("KirmiziElma", 0.07, (0.096, 0.096), (0, 0, 0), 1.12), ("Portakal", 0.07, (0.096, 0.096), (0, 0, 0), 1.12),
-          ("YesilElma", 0.07, (0.096, 0.096), (0, 0, 0), 1.12), ("Domates", 0.06, (0.09, 0.09), (0, 0, 0), 1.12)]
-    arka = [("Limon", 0.055, (0.085, 0.115), (0, 0, 0), 1.12), ("Patlican", 0.06, (0.088, 0.2), (0, 0, 0), 1.0),
-            ("YesilBiber", 0.06, (0.09, 0.13), (70, 0, 0), 1.05), ("Havuc", 0.04, (0.052, 0.2), (0, 0, 0), 0.85)]
+                blok(n, (0, s * d / 2, 0.075), (w, 0.02, 0.13), ["D3.4", "D3.5"], at="z-")
+                blok(n, (s * w / 2, 0, 0.075), (0.02, d, 0.13), ["D3.4", "D3.5"], at="z- y- y+")
+            tur, renk, r, (nx, ny), dolgu = icerik
+            blok(n, (0, 0, 0.056), (w - 0.03, d - 0.03, 0.09), dolgu, at="x- x+ y- y+")          # meyve altı dolgu ve taban
+            for i in range(nx):
+                for j in range(ny):
+                    xx = (i - (nx - 1) / 2) * (w - 0.04) / nx + g.uniform(-0.006, 0.006)
+                    yy = (j - (ny - 1) / 2) * (d - 0.03) / ny + g.uniform(-0.006, 0.006)
+                    k = (g.uniform(-9, 9), g.uniform(-9, 9), g.uniform(0, 60))
+                    if tur == "yuvarlak":
+                        iri(n, (xx, yy, 0.145), r, renk, 1.0, k, 5)
+                    elif tur == "limon":
+                        iri(n, (xx, yy, 0.14), r, renk, 1.45, (90 + k[0], 0, k[2] - 30), 5, 0.75)
+                    else:                                                      # uzun sebze: yatık, ucu incelen
+                        uzun, uc = (d / 2 - 0.035, 0.75) if tur != "havuc" else (d / 2 - 0.03, 0.2)
+                        n.silindir((xx, yy - uzun, 0.135), (xx + k[0] * 0.002, yy + uzun, 0.14), r, renk, 5, r2=r * uc, kapak=(tur != "patlican", True))
+                        sap = "D15.13"
+                        if tur != "biber":
+                            n.torna([(r * 0.6, 0), (0, 0.05)], sap, 4, (xx, yy - uzun, 0.135), (90, 0, 0), acik=True)
+    on = [("yuvarlak", "D15.1", 0.083, (3, 3), "D3.2"), ("yuvarlak", "D15.3", 0.083, (3, 3), "D3.2"),
+          ("yuvarlak", "D15.2", 0.083, (3, 3), "D3.2"), ("yuvarlak", "D15.0", 0.08, (3, 3), "D3.2")]
+    arka = [("limon", "D15.4", 0.058, (4, 3), "D3.2"), ("patlican", "D15.7", 0.06, (4, 1), "D3.2"),
+            ("biber", "D15.11", 0.045, (5, 2), "D3.2"), ("havuc", "D15.10", 0.042, (6, 1), "D3.2")]
     for i in range(4):
         x = -0.945 + i * 0.63
         kasa(x, 0.36, 0.74, 0.61, 0.5, on[i])
         kasa(x, -0.13, 0.94, 0.61, 0.46, arka[i])
     for s in (-1, 1):                                                   # tezgâh yanları ve önü
-        n.prizma([(0.62, 0.42), (0.62, 0.78), (-0.37, 1.14), (-0.42, 1.14), (-0.42, 0.42)], 0.035, "D3.4", 'x', (s * (W / 2 - 0.01), 0, 0), pah=0.008)
+        n.prizma([(0.62, 0.42), (0.62, 0.78), (-0.37, 1.14), (-0.42, 1.14), (-0.42, 0.42)], 0.035, "D3.4", 'x', (s * (W / 2 - 0.01), 0, 0))
     for i in range(3):
-        n.kutu((0, 0.63, 0.48 + i * 0.115), (W + 0.04, 0.035, 0.105), ["D9.12", "D9.13", "D9.12"][i], pah=0.01)
-    n.kutu((0, 0.1, 0.62), (W - 0.06, 1.0, 0.04), "D3.2")
-    n.kutu((0, -0.40, 1.05), (W, 0.035, 0.22), "D3.4", pah=0.01)
-    n.kutu((0, 0.12, 2.2), (W, 0.05, 0.05), "D3.3", pah=0.008)          # asılı muzlar ve terazi
+        blok(n, (0, 0.63, 0.48 + i * 0.115), (W + 0.04, 0.035, 0.105), ["D9.12", "D9.13", "D9.12"][i])
+    blok(n, (0, 0.1, 0.62), (W - 0.06, 1.0, 0.04), "D3.2", at="x- x+")
+    blok(n, (0, -0.40, 1.05), (W, 0.035, 0.22), "D3.4")
+    blok(n, (0, 0.12, 2.2), (W, 0.05, 0.05), "D3.3")          # asılı muzlar ve terazi
     for x in (-0.95, -0.7, -0.45):
-        n.boru([(x, 0.12, 2.18), (x, 0.12, 2.0)], 0.007, "D5.8", 4)
-        for k in range(5):
-            n.esya("Muz", (x + 0.04 * math.cos(k * 1.26), 0.12 + 0.04 * math.sin(k * 1.26), 1.81), (72, 0, k * 72), 1.05)
-    n.boru([(0.75, 0.12, 2.18), (0.75, 0.12, 2.0)], 0.008, "D11.3", 4)
-    n.torna([(0.12, -0.02), (0.13, 0), (0.12, 0.02)], "D13.0", 14, (0.75, 0.12, 1.88), (-90, 0, 0))
-    n.torna([(0.1, 0.022), (0, 0.024)], "D7.5", 14, (0.75, 0.12, 1.88), (-90, 0, 0), acik=True)
-    n.kutu((0.77, 0.148, 1.905), (0.012, 0.006, 0.08), "D11.0", (0, 30, 0))
+        n.boru([(x, 0.12, 2.18), (x, 0.12, 1.98)], 0.008, "D5.8", 3, kapak=False)
+        for k in range(4):
+            c, s_ = math.cos(k * 1.57), math.sin(k * 1.57)
+            n.boru([(x + 0.015 * c, 0.12 + 0.015 * s_, 1.99), (x + 0.085 * c, 0.12 + 0.085 * s_, 1.92), (x + 0.075 * c, 0.12 + 0.075 * s_, 1.82)], [0.02, 0.038, 0.008], "D15.5", 3)
+    n.boru([(0.75, 0.12, 2.18), (0.75, 0.12, 2.0)], 0.008, "D11.3", 3, kapak=False)
+    n.torna([(0.12, -0.02), (0.13, 0), (0.12, 0.02)], "D13.0", 10, (0.75, 0.12, 1.88), (-90, 0, 0))
+    n.torna([(0.1, 0.022), (0, 0.024)], "D7.5", 10, (0.75, 0.12, 1.88), (-90, 0, 0), acik=True)
+    blok(n, (0.77, 0.148, 1.905), (0.012, 0.006, 0.08), "D11.0", (0, 30, 0), "y-")
     for a in (0, 120, 240):
         a = math.radians(a)
-        n.boru([(0.75, 0.12, 1.76), (0.75 + math.cos(a) * 0.16, 0.12 + math.sin(a) * 0.16, 1.55)], 0.005, "D11.4", 3)
-    n.torna([(0.06, 1.49), (0.14, 1.51), (0.18, 1.56), (0.17, 1.56), (0.13, 1.525), (0, 1.51)], "D11.5", 14, (0.75, 0.12, 0), acik=True)
+        n.boru([(0.75, 0.12, 1.76), (0.75 + math.cos(a) * 0.16, 0.12 + math.sin(a) * 0.16, 1.55)], 0.006, "D11.4", 3, kapak=False)
+    n.torna([(0.06, 1.49), (0.14, 1.51), (0.18, 1.56), (0.17, 1.56), (0.13, 1.525), (0, 1.51)], "D11.5", 9, (0.75, 0.12, 0), acik=True)
     for k in range(3):
-        n.esya("Uzum", (0.75 + 0.05 * math.cos(k * 2.1), 0.12 + 0.05 * math.sin(k * 2.1), 1.52), (0, 0, k * 90), 1.1)
+        iri(n, (0.75 + 0.06 * math.cos(k * 2.1), 0.12 + 0.06 * math.sin(k * 2.1), 1.575), 0.055, "D15.6", 1.0, (0, 0, k * 40), 5)
     for (x, y, d, ad) in ((-0.95, 1.0, 6, "Karpuz"), (0.92, 0.98, -8, "Kabak")):      # yerdeki kasalar
         with n.yer((x, y, 0), (0, 0, d)):
             w, dd, h = 0.72, 0.46, 0.22
             for z in (0.055, 0.165):
                 for s in (-1, 1):
-                    n.kutu((0, s * dd / 2, z), (w, 0.02, 0.09), ["D3.4", "D3.5"], pah=0.006)
-                    n.kutu((s * w / 2, 0, z), (0.02, dd, 0.09), ["D3.4", "D3.5"], pah=0.006)
-            for s in (-1, 1):
-                for t in (-1, 1):
-                    n.kutu((s * (w / 2 - 0.03), t * (dd / 2 - 0.03), h / 2), (0.04, 0.04, h), "D3.2")
-            n.kutu((0, 0, 0.02), (w, dd, 0.02), "D3.2")
-            for i in range(2):
-                n.esya(ad, ((i - 0.5) * 0.33, 0, 0.05), (g.uniform(-8, 8), 0, g.uniform(-20, 20)), 1.05)
+                    blok(n, (0, s * dd / 2, z), (w, 0.02, 0.09), ["D3.4", "D3.5"])
+                    blok(n, (s * w / 2, 0, z), (0.02, dd, 0.09), ["D3.4", "D3.5"], at="y- y+")
+            blok(n, (0, 0, 0.02), (w, dd, 0.02), "D3.2", at="z-")
+            for i in range(2):                                            # karpuz (çizgili) ve kabak
+                xx = (i - 0.5) * 0.33
+                if ad == "Karpuz":
+                    n.torna([(0.06, 0.03), (0.14, 0.09), (0.16, 0.18), (0.13, 0.27), (0, 0.32)], ["D15.8", "D15.8", "D15.8", "D15.8"], 8, (xx, 0, 0), (0, 0, g.uniform(0, 45)))
+                    for k in range(3):
+                        a = g.uniform(0, 1) + k * 2.1
+                        with n.yer((xx, 0, 0), (0, 0, math.degrees(a))):
+                            n.ag([(0.166, -0.02, 0.18), (0.135, 0.015, 0.275), (0.01, 0, 0.333), (0.135, -0.015, 0.275)], [(0, 1, 2, 3)], "D15.13", kapali=False)
+                else:
+                    n.torna([(0.09, 0.03), (0.16, 0.08), (0.155, 0.17), (0.08, 0.22), (0, 0.19)], "D15.10", 9, (xx, 0, 0), (g.uniform(-6, 6), 0, g.uniform(0, 45)))
+                    n.silindir((xx, 0, 0.18), (xx + 0.02, 0, 0.27), 0.022, "D15.13", 4)
     # tente: çizgili, sarkık kumaş ve dilimli etek
     n.parca("Tente", (0, -0.5, 2.44))
-    m, k = 10, 6
+    m, k = 10, 3
     G = []
     for j in range(k + 1):
         t = j / k
-        G.append([(W / 2 + 0.12 - i * (W + 0.24) / (m * 2), -0.56 + 1.62 * t, 2.47 - 0.31 * t - 0.05 * math.sin(math.pi * t)) for i in range(m * 2 + 1)])
-    n.bez(G, lambda i, j: "D13.0" if (j // 2) % 2 else "D7.5", 0.02)
+        G.append([(W / 2 + 0.12 - i * (W + 0.24) / (m * 2), -0.56 + 1.62 * t, 2.47 - 0.31 * t - 0.05 * math.sin(math.pi * t)) for i in range(0, m * 2 + 1, 2)])
+    n.bez(G, lambda i, j: "D13.0" if j % 2 else "D7.5", 0.02)
     for i in range(m):
         x1, x0 = W / 2 + 0.12 - i * (W + 0.24) / m, W / 2 + 0.12 - (i + 1) * (W + 0.24) / m
-        P = [(x0, 0), (x0, -0.12)] + [(x0 + (x1 - x0) * t, -0.12 - 0.07 * math.sin(math.pi * t)) for t in (0.2, 0.4, 0.6, 0.8)] + [(x1, -0.12), (x1, 0)]
+        P = [(x0, 0), (x0, -0.12)] + [(x0 + (x1 - x0) * t, -0.12 - 0.07 * math.sin(math.pi * t)) for t in (0.3, 0.7)] + [(x1, -0.12), (x1, 0)]
         n.prizma(P, 0.02, "D13.0" if i % 2 else "D7.5", 'y', (0, 1.06, 2.165))
     n.govde()
     n.c_kutu((0, 0.1, 0.55), (W + 0.1, 1.1, 1.1))

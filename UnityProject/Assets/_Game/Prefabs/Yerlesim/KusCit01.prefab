@@ -106,6 +106,10 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7260244112581137675, guid: ca917eb0bde75e045a6a0e489b0e81f9, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ca917eb0bde75e045a6a0e489b0e81f9, type: 3}
       propertyPath: m_Name
       value: KusCit01
@@ -140,7 +144,7 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8259120460347989715}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 1, y: 0.40977687, z: 0}
+  m_LocalReferencePoint: {x: 1, y: 0.425, z: 0}
   m_Size: 2.1599998
   m_FadeMode: 0
   m_AnimateCrossFading: 0

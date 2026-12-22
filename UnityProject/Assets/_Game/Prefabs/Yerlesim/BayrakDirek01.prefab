@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4798245218840838239}
   - component: {fileID: 7477279135992545130}
   - component: {fileID: 8642591861941332571}
+  - component: {fileID: 1197222352348631683}
   m_Layer: 0
   m_Name: Carpisma
   m_TagString: Untagged
@@ -100,6 +101,28 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -433611473475478761, guid: 0df210f3d8cc33a44ad7d072589a7b28, type: 2}
+--- !u!64 &1197222352348631683
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6704288629869738270}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 1154926104279635185, guid: 0df210f3d8cc33a44ad7d072589a7b28, type: 2}
 --- !u!1001 &1483974084844651351
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -156,6 +179,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: BayrakDirek01
       objectReference: {fileID: 0}
+    - target: {fileID: 6262465944557742929, guid: b056a7fb433318140ba476bbf522031d, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6262465944557742929, guid: b056a7fb433318140ba476bbf522031d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 74cc02203c6da5b4ea4b093a5b1a88e2, type: 2}
     m_RemovedComponents:
     - {fileID: 8123599127692076738, guid: b056a7fb433318140ba476bbf522031d, type: 3}
     m_RemovedGameObjects: []

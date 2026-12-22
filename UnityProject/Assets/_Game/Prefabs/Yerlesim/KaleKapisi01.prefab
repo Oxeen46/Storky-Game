@@ -106,6 +106,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: KaleKapisi01
       objectReference: {fileID: 0}
+    - target: {fileID: 5157246905871618477, guid: 750cba1e5014f8c4da571493b2a8f1a4, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7383724402934643700, guid: 750cba1e5014f8c4da571493b2a8f1a4, type: 3}
     m_RemovedGameObjects: []

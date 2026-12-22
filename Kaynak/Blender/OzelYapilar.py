@@ -82,8 +82,8 @@ def boru(m, p0, p1, r, hucre, kenar=8):
     m.silindir(tuple(orta), r, L, hucre, kenar=kenar, don_y=math.pi / 2 - pitch, don_z=yaw)
 
 
-def buyuk_kapi(m, x, y, yon, gen, yuk, kanat=AHSAP, kasa=SILME):
-    P, aci = _P((x, y, 0), yon)
+def buyuk_kapi(m, x, y, yon, gen, yuk, kanat=AHSAP, kasa=SILME, z=0.0):
+    P, aci = _P((x, y, z), yon)
     m._kutu_r(P(0, 0.06, yuk / 2), (gen + 0.4, 0.12, yuk + 0.2), aci, kasa)
     m._levha(P(0, 0.14, yuk / 2), gen, yuk, aci, kanat)
     m._levha(P(0, 0.15, yuk / 2), 0.12, yuk, aci, kasa)
@@ -176,6 +176,12 @@ def depot_shed(m):
     for x in (-W / 2 + 0.3, -W / 6, W / 6, W / 2 - 0.3):
         m.kutu((x, D / 2 - 0.3, H / 2), (0.4, 0.4, H), AHSAP)
     cati(m, 0, 0, W, D, H, "bes", METAL, egim=0.18, yon="x", alin=AHSAP_GRI)
+    # duvar çıtaları ve üst pencere şeridi (Oturum 37: dış duvarlar boş kalmasın)
+    citalar(m, -W / 2 + 0.3, W / 2 - 0.3, -D / 2, 0.1, H - 0.1, "-y", AHSAP_GRI_K, 2.4)
+    for i in range(6):
+        m.pencere((-W / 2 + 2.35 + i * (W - 4.7) / 5 * 1.0, -D / 2, H - 1.9), "-y", 1.5, 0.9, cerceve="D11.2", denizlik=None)
+    for yon, x in (("+x", W / 2), ("-x", -W / 2)):
+        citalar(m, -D / 2 + 0.3, D / 2 - 0.3, x, 0.1, H - 0.1, yon, AHSAP_GRI_K, 2.3)
     # içerde kundak kasaları
     for i, x in enumerate((-7, -3, 2, 6)):
         m.kutu((x, -2, 0.6 + 0.0), (2.2, 1.6, 1.2), "D3.3")
@@ -325,6 +331,31 @@ def olive_farm(m):
     ev_kur(m, tanim, vrenk("D6.4", "D9.7", "D3.2", "D12.4", cati="D8.4"))
 
 
+def balya(m, x, y, z, don=0.0, hucre="D5.8"):
+    """İki ipli saman balyası (kapı önü kümeleri için)."""
+    m.kutu((x, y, z + 0.24), (1.05, 0.55, 0.48), hucre, don_z=don, alt=True)
+    for s in (-1, 1):
+        c, k = math.cos(don), math.sin(don)
+        m.kutu((x + c * 0.28 * s, y + k * 0.28 * s, z + 0.243), (0.05, 0.57, 0.5), "D3.4", don_z=don, alt=True)
+
+
+def balya_kumesi(m, x, y, don=0.0):
+    c, k = math.cos(don), math.sin(don)
+    for dx, dy, dz, h in ((-0.55, 0, 0, "D5.8"), (0.55, 0.05, 0, "D5.7"), (0, 0, 0.48, "D5.9")):
+        balya(m, x + c * dx - k * dy, y + k * dx + c * dy, dz, don + (0.12 if dz else 0), h)
+
+
+def citalar(m, x0, x1, y, z0, z1, yon, hucre, ara=2.0):
+    """Tahta duvarın dikey çıtaları; yon '+y' / '-y' cephesi için x boyunca, '+x' / '-x' için y boyunca dizilir."""
+    n = max(1, round((x1 - x0) / ara))
+    for i in range(n + 1):
+        t = x0 + (x1 - x0) * i / n
+        if yon in ("+y", "-y"):
+            m.kutu((t, y + (0.03 if yon == "+y" else -0.03), (z0 + z1) / 2), (0.14, 0.08, z1 - z0), hucre)
+        else:
+            m.kutu((y + (0.03 if yon == "+x" else -0.03), t, (z0 + z1) / 2), (0.08, 0.14, z1 - z0), hucre)
+
+
 def barn(m):
     W, D, H = 14, 9, 5.0
     blok(m, 0, 0, W, D, H, "D3.3")
@@ -332,8 +363,19 @@ def barn(m):
         m.kutu((x, D / 2 + 0.02, H / 2), (0.12, 0.06, H - 0.4), "D3.1")
     cati(m, 0, 0, W, D, H, "bes", "D8.4", egim=0.38, yon="y", alin="D3.3")
     buyuk_kapi(m, 0, D / 2, "+y", 4.0, 3.8, kanat="D13.13", kasa="D7.5")
-    m.kutu((5.5, D / 2 + 1.2, 0.6), (2.0, 1.5, 1.2), "D5.7")
-    m.kutu((-5.5, D / 2 + 1.2, 0.5), (1.6, 1.6, 1.0), "D5.8")
+    balya_kumesi(m, 5.3, D / 2 + 1.1, 0.15)
+    balya_kumesi(m, -5.4, D / 2 + 1.2, -0.3)
+    # arka ve yan duvarlar: çıtalar, pencereler, küçük kapı, alınlıkta yükleme kapağı (Oturum 37)
+    citalar(m, -W / 2 + 0.1, W / 2 - 0.1, -D / 2, 0.2, H - 0.1, "-y", "D3.1")
+    for yon, x in (("+x", W / 2), ("-x", -W / 2)):
+        citalar(m, -D / 2 + 0.1, D / 2 - 0.1, x, 0.2, H - 0.1, yon, "D3.1", 2.2)
+        for y in (-2.2, 2.2):
+            m.pencere((x, y, 1.9), yon, 1.3, 1.2, cerceve="D7.5", denizlik="D7.5")
+    m.kapi((-3.0, -D / 2, 0.0), "-y", gen=1.3, yuk=2.3, kanat="D13.13", kasa="D7.5")
+    for x in (0.9, 4.4):
+        m.pencere((x, -D / 2, 1.9), "-y", 1.3, 1.2, cerceve="D7.5", denizlik="D7.5")
+    buyuk_kapi(m, 0, -D / 2 - 0.5, "-y", 1.5, 1.5, kanat="D3.1", kasa="D7.5", z=H + 0.7)
+    buyuk_kapi(m, 0, D / 2 + 0.5, "+y", 1.5, 1.5, kanat="D3.1", kasa="D7.5", z=H + 0.7)
 
 
 def beach_kiosk(m):
@@ -345,6 +387,17 @@ def beach_kiosk(m):
     cati(m, 0, 0, W - 1, D - 1, H, "duz", "D7.1")
     m.silindir((-2.5, (D - 1) / 2 + 1.8, 1.2), 0.06, 2.4, "D7.5", kenar=6)
     m.silindir((-2.5, (D - 1) / 2 + 1.8, 2.5), 1.4, 0.6, "D13.0", kenar=8, ust_yaricap=0.05)
+    # arka ve yan duvarlar: turkuaz kuşak, servis kapısı, pencereler, kasa ve sörf tahtası (Oturum 37)
+    x, y = (W - 1) / 2, (D - 1) / 2
+    for yon, c, b in (("-y", (0, -y - 0.03, 0.75), (2 * x, 0.06, 0.3)), ("+x", (x + 0.03, 0, 0.75), (0.06, 2 * y, 0.3)), ("-x", (-x - 0.03, 0, 0.75), (0.06, 2 * y, 0.3))):
+        m.kutu(c, b, "D9.12", alt=True)
+    m.kapi((-1.9, -y - 0.061, 0.0), "-y", gen=1.1, yuk=2.2, kanat="D9.12", kasa="D7.5")
+    m.pencere((1.4, -y, 1.3), "-y", 1.6, 1.1, cerceve="D9.2", denizlik="D7.5")
+    for yon, s in (("+x", 1), ("-x", -1)):
+        m.pencere((s * x, 0.2, 1.3), yon, 1.5, 1.1, cerceve="D9.2", denizlik="D7.5")
+    m.kutu((2.7, -y - 0.5, 0.3), (0.9, 0.7, 0.6), "D3.4")
+    m.kutu((2.6, -y - 0.5, 0.85), (0.7, 0.6, 0.5), "D3.5")
+    m.cokgen_prizma([(x + 0.10, -1.95), (x + 0.18, -1.95), (x + 0.18, -1.45), (x + 0.10, -1.45)], 0.05, 1.95, "D13.1", alt=True)
 
 
 def lifeguard_tower(m):
@@ -532,8 +585,17 @@ def grain_shed(m):
     blok(m, 0, 0, W, D, H, AHSAP_GRI)
     cati(m, 0, 0, W, D, H, "bes", "D5.7", egim=0.45, yon="x", alin=AHSAP_GRI)
     buyuk_kapi(m, 0, D / 2, "+y", 2.6, 2.6, kanat="D3.3", kasa=AHSAP_GRI_K)
-    for x in (-3.6, 3.6):
-        m.kutu((x, D / 2 + 0.8, 0.45), (1.2, 0.8, 0.9), "D5.7")
+    balya_kumesi(m, -3.5, D / 2 + 0.8, 0.1)
+    balya_kumesi(m, 3.6, D / 2 + 0.85, -0.15)
+    # duvar çıtaları, havalandırma pencereleri ve arka kapı (Oturum 37)
+    citalar(m, -W / 2 + 0.1, W / 2 - 0.1, -D / 2, 0.2, H - 0.1, "-y", AHSAP_GRI_K, 1.6)
+    for yon, x in (("+x", W / 2), ("-x", -W / 2)):
+        citalar(m, -D / 2 + 0.1, D / 2 - 0.1, x, 0.2, H - 0.1, yon, AHSAP_GRI_K, 1.7)
+        m.pencere((x + (0.5 if x > 0 else -0.5), 0, H + 0.35), yon, 1.0, 0.9, cerceve="D3.3", denizlik=None)
+    m.kapi((2.4, -D / 2, 0.0), "-y", gen=1.1, yuk=2.1, kanat="D3.3", kasa=AHSAP_GRI_K)
+    for x in (-3.2, -0.8):
+        m.pencere((x, -D / 2, 1.8), "-y", 1.0, 0.8, cerceve="D3.3", denizlik=None)
+    balya_kumesi(m, -2.0, -D / 2 - 0.7, 0.05)
 
 
 # ---------------------------------------------------------------- Liste

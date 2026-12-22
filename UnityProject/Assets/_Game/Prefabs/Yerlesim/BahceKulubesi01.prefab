@@ -102,6 +102,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4387777931823203716, guid: 0e76e21650d73d048a35ea2a956259b4, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0e76e21650d73d048a35ea2a956259b4, type: 3}
       propertyPath: m_Name
       value: BahceKulubesi01

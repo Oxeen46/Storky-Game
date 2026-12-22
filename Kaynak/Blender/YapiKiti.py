@@ -213,7 +213,7 @@ class Model:
 
     # -------------------------------------------------- pencere ve kapı (ortak kit)
     def pencere(self, duvar_nokta, yon, gen, yuk, cerceve="D9.2", cam="D11.13",
-                kemer=False, kepenk=None, denizlik="D7.4", ayrac=None, parilti="D11.14", cita=False):
+                kemer=False, kepenk=None, denizlik="D7.4", ayrac=None, parilti=None, cita=False):
         """Duvar yüzeyine opak pencere: dışa çıkan çerçeve, hafif geride koyu cam,
         orta kayıt, denizlik; istenirse iki kanat kepenk. yon: duvarın dış normali
         ('+x','-x','+y','-y'). duvar_nokta: pencerenin duvar yüzeyindeki alt-orta noktası.
@@ -232,8 +232,9 @@ class Model:
         if ayrac:
             self._kutu_r(P(0, c / 2, yuk / 2), (0.06, c, yuk - t), aci, cerceve)
             self._kutu_r(P(0, c / 2, yuk * 0.62), (gen - t, c, 0.06), aci, cerceve)
-        # parıltı: camın sol üst köşesinde küçük açık leke
-        self._levha(P(-gen * 0.22, 0.035, yuk * 0.80), gen * 0.16, yuk * 0.14, aci, parilti)
+        # parıltıyı Dunya.shader çizer (Oturum 37); istenirse sol üst köşeye açık leke konur
+        if parilti:
+            self._levha(P(-gen * 0.22, 0.035, yuk * 0.80), gen * 0.16, yuk * 0.14, aci, parilti)
         # çerçeve
         self._kutu_r(P(0, c / 2, yuk - t / 2), (gen, c, t), aci, cerceve)
         self._kutu_r(P(-gen / 2 + t / 2, c / 2, yuk / 2), (t, c, yuk), aci, cerceve)
@@ -363,6 +364,18 @@ class Model:
         self._boya(yuzler, hucre)
         self._boya(yuzler[1:2], alt_hucre or hucre)
         return yuzler
+
+    def kalin_levha(self, ust, kal, ust_h, yan_h, alt_h=None):
+        """Kapalı kalın levha (gölgelik, saçak). ust: üst yüzün dört köşesi; kal kadar aşağı kalınlaşır."""
+        U = [Vector(p) for p in ust]
+        if (U[1] - U[0]).cross(U[2] - U[0]).z < 0:
+            U = [U[0], U[3], U[2], U[1]]
+        A = [p - Vector((0, 0, kal)) for p in U]
+        u = [self.bm.verts.new(p) for p in U]
+        a = [self.bm.verts.new(p) for p in A]
+        self._boya([self.bm.faces.new(u)], ust_h)
+        self._boya([self.bm.faces.new((a[i], a[(i + 1) % 4], u[(i + 1) % 4], u[i])) for i in range(4)], yan_h)
+        self._boya([self.bm.faces.new(list(reversed(a)))], alt_h or yan_h)
 
     def carpisma_kabuk(self, noktalar):
         """Noktaların dışbükey kabuğu (çatı gibi eğimli konma yüzeyleri için)."""

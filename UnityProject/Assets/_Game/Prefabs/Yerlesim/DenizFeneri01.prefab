@@ -102,12 +102,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 1e9ee37b399b1534b89933a5c33f8232, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1e9ee37b399b1534b89933a5c33f8232, type: 3}
       propertyPath: m_Name
       value: DenizFeneri01
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: -6979974079166743698, guid: 1e9ee37b399b1534b89933a5c33f8232, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1e9ee37b399b1534b89933a5c33f8232, type: 3}

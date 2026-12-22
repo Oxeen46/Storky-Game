@@ -19,7 +19,7 @@ from mathutils import Vector, Matrix, Euler, noise
 KOK = r"C:\Users\SafaMaras\Documents\GitHub\Storky-Game"
 DOKU = os.path.join(KOK, "UnityProject", "Assets", "_Game", "Textures")
 CIKTI = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\YeniVarliklar"
-TARIH = "2026-12-13"
+TARIH = "2026-12-22"
 ONIZLE = "--onizlemesiz" not in sys.argv
 
 
@@ -761,6 +761,23 @@ def carpisma_kur(ad, carp):
 
 
 # ---------------------------------------------------------------- Teslim ve önizleme
+YUKARI_ISIK = False                                                       # True: ince bitki yüzleri yukarı bakıyormuş gibi ışık alır
+
+
+def yukari_isiklandir(objs):
+    """Yan yüzlerin normali yukarı yatırılır: güneşi arkadan alan başaklar gri-yeşile dönmez (Oturum 37)."""
+    for o in objs:
+        if o.name.endswith("_Carpisma"):
+            continue
+        me = o.data
+        N = [None] * len(me.loops)
+        for f in me.polygons:
+            v = Vector((f.normal.x * 0.3, f.normal.y * 0.3, 1.0)).normalized()
+            for i in f.loop_indices:
+                N[i] = v
+        me.normals_split_custom_set(N)
+
+
 def teslim(ad, objs, grup, tri, gorunus=None, leylek=None, zemin=True):
     kl = os.path.join(CIKTI, grup)
     os.makedirs(kl, exist_ok=True)
@@ -768,6 +785,8 @@ def teslim(ad, objs, grup, tri, gorunus=None, leylek=None, zemin=True):
     taban = os.path.join(kl, f"{TARIH}_{ad}")
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(CIKTI, "_Blend", f"{TARIH}_{ad}.blend"), compress=True)
+    if YUKARI_ISIK:
+        yukari_isiklandir(objs)
     for o in bpy.context.scene.objects:
         o.select_set(o in objs)
     bpy.context.view_layer.objects.active = objs[0]

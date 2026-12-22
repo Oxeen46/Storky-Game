@@ -8,10 +8,10 @@
 
 ## Sıradaki
 
-### Oturum 37 · başlangıç
+### Sırada: Y · yol ve arazi
 
-Dünya düzeltme planı sürüyor: P ve A bitti, sırada **M1 · model onarımı**. Safa Oturum 36'nın işlerini denedi; notları aşağıda, plan adımlarına dağıtılacak. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
-1. Planın sırası ve bugün hangi adımın yapılacağı (Oturum 37: **M1 · model onarımı**), o adımda neler yapılacağı (kısa maddeler).
+Dünya düzeltme planında P, A ve **M (M1, M2, M3; Oturum 37)** bitti. Sırada **Y · yol ağı ve arazi**. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
+1. Planın sırası, bugün hangi adımın yapılacağı ve o adımda neler yapılacağı (kısa maddeler).
 2. Bu adım için gereken araçlar ve açık olması gerekenler; Safa açar.
 3. Varsa adımın başında Safa'ya sorulacaklar (numaralı liste, önerili).
 
@@ -19,25 +19,36 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 
 | Adım | Açık olmalı | Not |
 | --- | --- | --- |
-| M · Model oturumu (M1, M2, M3) | Blender (eklentide Connect), Unity | Yeni modeller: demir çit, giriş kemeri, oturma duvarı, büyük saksı, şezlong, direkli posta kutusu, kapı saksısı. Ücretli üretim eşik üstüyse önce sorulur. |
 | Y · Yol ve arazi | Blender (Connect), Unity | Arazi yeniden üretilir. |
 | K · Eşya kuralları (K1 Featherby, K2 Villamar) | Unity | Her bölge önce kuş bakışı planla Safa'ya sunulur. |
 | T · Elle tasarlanan yerler | Unity | `HataNotlari/Tasarimlar.html` temel alınır. |
 | S · Son kontrol ve ölçüm | Unity; Safa build alır | Ölçüm derlemesi. |
 
-### Safa'nın test notları (Oturum 37)
+### Oturum 37 · M adımı yapıldı
 
-**İyi:** çitler, çarpışmalar, ev sayısı ve yerleşimi, küçük eşyanın içinden geçme, uçuş, termikler, ayarlar menüsü, fabrikanın içi.
+Yapılanlar oyunda denendi; Safa henüz bakmadı.
 
-**Düzeltilecek** (adımlar öneri; Safa'nın onayı bekleniyor):
-- **M1:** Kapı üstü gölgelikler ve dükkân katındaki tenteler kâğıt gibi ince, kalınlaşacak. Dış camlar düz mavi; cam gibi görünecek, gerçek yansıma yok. Fabrikanın dış pencereleri baştan (çerçeve var, cam yok); dış kapısı çok büyük ve yüksekte; kapının üstündeki simge bozuk. Deniz feneri kötü. Fabrika içi: merdiven korkuluğunun içinden geçiliyor (çarpışması yok); ofis katı korkuluğunda 3,2 m'lik görünmez duvar var (`IcMekanFabrika.py`, `c_kutu`), aşağı atlanabilecek.
-- **M1 başında kod:** Ağaç sendelemesi daha uzun sürecek (`LeylekModel.sendelemeSuresi`, şimdi 0,6 sn).
-- **M2 ve K:** Evlerin önündeki kırmızı büyük posta kutusu (`PostaKutusu01`, Villamar'da 168) evden kalkacak; direkli küçük kutu gelecek, ev başına bir tane.
+- **Yeniden yapılanlar:** Deniz feneri (4.482 üçgen) ve fabrikanın dışı (8.196 üçgen; kapı yerde ve küçük, simge, 5 cephede camlı pencereler).
+- **Onarılanlar:** Kapı üstü gölgelikler ve tenteler kalınlaştı. Dış camlar yumuşak geçişli cam görünümünde (`Dunya` shader'ı `CamRengi`; yansıma yok, iç mekân hariç).
+- **Fabrika içi:** Merdiven korkuluğu katı; ofis katı korkuluğu yürürken durdurur, zıplayınca aşağı atlanır.
+- **Ağaç sendelemesi** 0,6 → 1,2 sn (değer `Dunya` sahnesinde).
+- **Bayraklar dalgalanıyor** (`DunyaBez.mat`, ayrı parça `Kumas`): Villamar mavi, insan simgesi (`BayrakDirek01`); Featherby yeşil, kuş simgesi (`BayrakDirek02`).
+- **Uzakta kaybolan cam ve panjur:** Unity'nin sade hâlleri palet renklerini siliyordu; evler 14 m'den camsız görünüyordu. `LodRenkSiniri.cs` sadeleşmeyi rengin bozulduğu yerden önce durdurur (MODEL_STANDARDI bölüm 5). Kale kapısı, fener ve fabrika hep ayrıntılı kalır ("git gel" sorunu).
+- **Ağır modeller:** Bölge sahnelerinde 31.092 parça / 33,1 M üçgen → 22.136 / 7,5 M. Buğday ve ayçiçeği tarla bloğu oldu (`TarlaBirlestir.mjs`). Uzak vekiller yenilendi. Denetim: 976 → 953 madde.
+- **Yeni modeller (Unity'de prefab, dünyaya K ve T'de konacak):** DemirCit01, GirisKemeri01, OturmaDuvari01, BuyukSaksi01, KapiSaksisi01/02, PostaKutusu03 (direkli küçük kutu), Sezlong01, ağaçlar Cinar01, Hus01, Sogut01. Onay sayfası klasörü `Others/Storky-Others/ModelOturumu/Onay/`.
+- Eski sürümler `Modeller/Begenmedim/2026-12-22_OncekiSurumler/`te; geri alınabilir.
+
+**Safa'nın bakacakları:** fener ve fabrikanın dışı; ev camları (yakın ve uzak); gölgelikler; fabrika merdiveni ve ofis korkuluğu; ağaca çarpınca sendeleme; bayraklar; buğday tarlaları; yeni modellerin onayı.
+
+**Bilinen:** Bütçeyi hâlâ aşan ama az kopyalı modeller: BelediyeBinasi02 13.499, YikikDegirmen01 7.459, DaisyTeknesi02 6.972. Keşif adalarındaki tarlalar yalnızca planda güncel (sahneleri dizilmedi).
+
+### Safa'nın test notlarından kalanlar (Oturum 37)
+
 - **Y:** Yolların orta çizgisi kalkacak (`AraziUret.py` `CIZGI_*`); araba yok.
+- **K:** Evlerin önündeki kırmızı büyük posta kutusu (`PostaKutusu01`, Villamar'da 168) kalkacak; yerine ev başına bir `PostaKutusu03`.
 - **K:** Arka bahçe havuzları (`Havuz01`, 32) kaldırılacak; havuz için yeni model yapılmayacak.
 - **K ve T:** Yerleşim hâlâ mükemmel değil, bazı meydanlar boş.
-
-Denenmedi: duvar fenerleri ve yaslanan eşyalar; derlemede FPS (S adımı).
+- Denenmedi: duvar fenerleri ve yaslanan eşyalar; derlemede FPS (S adımı).
 
 ### Oturum 36 · yapılanlar
 
@@ -59,7 +70,6 @@ Denenmedi: duvar fenerleri ve yaslanan eşyalar; derlemede FPS (S adımı).
    - **Görev eşyaları kaldırıldı (Safa, Oturum 35):** Balon, uçurtma, şişe, çizme, adres eşyaları, Lucia'nın tablosu, süs ipi, Laundry Limbo ipleri, Tomato Truce saksıları ve Pip bayrakları (99 parça) `Koyucu.mjs`'deki `GOREV_KAPALI` listesiyle konmuyor; 10 bölge sahnesinden silindi. Görevler yapılırken liste açılır.
    - **Kartpostallar kaldırıldı (Safa, Oturum 35):** Toplanabilirler şimdilik konmuyor. `DekorUret.mjs` kartpostal koymuyor, 8 bölge sahnesinden silindi; modeller ve prefab'lar duruyor, görevlerle geri gelir.
    - **Oturum 35 kararları KARARLAR'da:** ağaçlar (Uçuş); villa sokağı çiti ve posta kutusu, parklar, bahçe-zeytinlik-tarla sınırı, Old Town sokakları, prop sayısı, görev eşyaları, düzeltme sırası (Dünya); test sürümünde F2 açık. Ayrıntılı liste ve yeni modeller planda.
-   - **Safa'nın ek notu:** Fabrikanın dışarıdan görünen camları aynı değil, bazılarında çerçeve var cam yok; başka binalarda da olabilir (M1'de cam taraması).
 3. **Pencere görüntüleri (Oturum 34):** Yerleşim düzeltmeleri bitince Play'de "Storky/Ic mekan/Pencere goruntulerini cek" ile yeniden çekilir. Çocuk odası penceresinin görüntüsü yok (Villamar'da binası yok).
    - **Yan bulgu (hata raporlarında bakılacak):** KusEvi04_Nane'nin arkasında arazi saçak hizasına kadar çıkıyor; leylek yürüyerek çatıya çıkabiliyor. Başka evlerde de olabilir (ev altları düzlenmedi).
 4. Sonra: ölçüm derlemesi (Safa derler, aynı yoldan uçar; dosyalar `Others/Storky-Others/Olcumler/`), ardından ağır modellerin sadeleşmesi, en son grafik kademeleri.
@@ -68,7 +78,6 @@ Denenmedi: duvar fenerleri ve yaslanan eşyalar; derlemede FPS (S adımı).
 
 **Eskiden kalanlar (sırası Safa'ya sorulacak)**
 - Yerleşim düzeltmeleri (Safa'nın ilk izlenimi; Oturum 35'te düzeltme planına katıldı): sık sokak lambaları, boş meydanlar, rastgele duran modeller, kale kapısının yeri, çamaşır iplerinin yalnızca binalar arasına taşınması; dar parklarda (River Green) ağaç sırası ve yol kesişmesi, Crescent Green oyun alanı; ev altlarının düzlenmesi.
-- Görünüş: kale kapısı benzeri modelde kamera açısıyla "git gel" (LOD).
 - Arazi: üçgenlerin belli olduğu ve taşma olan yerler.
 - Deniz bölgesi (M9, avcı tekneleri) dizilmedi; dizilip tekneye konma denenecek.
 - Su derinliği: sığda açık, derinde koyu, kıyıda geçiş (deniz, nehir, göl).
@@ -82,7 +91,7 @@ Denenmedi: duvar fenerleri ve yaslanan eşyalar; derlemede FPS (S adımı).
 
 **Konuşulacaklar**
 - **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar"; Safa, Oturum 34: model yok, ek iş yok).** HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
-- Model oturumu: yeni ağaçlar ve ek modellerin listesi (hangi bölge neye ihtiyaç duyuyor), yapım yolu ve harcama; FıstıkÇamı gövdesi; **bayraklar yeniden yapılacak (Safa, Oturum 34):** BayrakDirek01 kumaşı dalgalanmaya yetecek kadar bölünecek, insan adalarında insan, kuş adalarında kuş simgesi (dünyada 17 direk).
+- FıstıkÇamı gövdesi ortada kırık gibi görünüyor (M'de ele alınmadı).
 - Su derinliği nasıl yapılacak (shader, derinlik dokusu, kıyı geçişi) ve performansa etkisi.
 - Test sonuçlarından çıkan oyun hissi değişiklikleri.
 - "Alınacak kararlar"daki eski açık konular: eski evler, ev numarasının yeri, tabelalar, dolaşan canlılar.
@@ -134,7 +143,6 @@ Denenmedi: duvar fenerleri ve yaslanan eşyalar; derlemede FPS (S adımı).
 **Çarpışma ve modeller**
 - ✓ Denizdeki teknelere konunca suya düşülüyordu: balıkçı teknelerinde çarpışma yoktu, avcı teknesininki su seviyesinde düzdü. Oturum 29'da bütün teknelere görünüşlerinden çarpışma verildi (prefab kurucu); limandaki iki tekneye konma denendi. Avcı tekneleri (M9) deniz bölgesi dizilmediği için henüz oyunda yok.
 - Bacalar: çarpışma Oturum 36'da modelden yeniden üretildi, bacalar katı.
-- Kale kapısı benzeri modelde kamera açısı değişince model bozuluyor, "git gel" oluyor (büyük olasılıkla LOD veya sadeleşme geçişi).
 - Ek modeller gerekecek; yeni ağaçlar da gerekiyor. **Ayrı bir model yapma oturumu gerekecek.**
 
 **Arazi**

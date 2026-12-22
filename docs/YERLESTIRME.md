@@ -61,7 +61,11 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 4. Safa onaylayınca bölge bölge devam et.
 5. Hareketli parçaları bağla (aşağıda).
 
-**LOD şart olanlar** (dünyadaki toplam yük sırasıyla): Bugday01 ve Bugday02, DomatesSirasi01, çiçek öbekleri, KusCit01, AsmaSirasi01 ve 02, LahanaSirasi01, Kaktus01, Lavanta01, Kiraz01. Yalnız buğday, bütün eşya yükünün üçte biridir. Model model sayılar: [ModelSayim.md](DunyaPlani/ModelSayim.md).
+**Tarlalar:** Buğday ve ayçiçeği tek tek öbek değil, tarla bloğudur (TarlaBugday01–03, TarlaAycicegi01–02). `Kaynak/Dunya/TarlaBirlestir.mjs` öbekleri bloğa çevirir; `PropAyikla.mjs` sonunda kendiliğinden çalışır.
+
+**Bayraklar:** İnsan adasında BayrakDirek01 (mavi, insan simgesi), kuş adasında BayrakDirek02 (yeşil, kuş simgesi).
+
+**Sadeleşme:** Uzaktaki sadeleşmeyi prefab kurucu ayarlar (MODEL_STANDARDI bölüm 5). Model model sayılar: [ModelSayim.md](DunyaPlani/ModelSayim.md) (Oturum 27, eski).
 
 **Hareketli parçalar:** CanKulesi02 (can), AvciTekne01 (projektör), YelkenliKus01 (yelken), MeyveTezgahi01 (tente), PipBayragi01 ve Hamak01 (kumaş), Salincak01 (oturaklar), BoruVana01 (çark), KusBahceKapisi01 (kanatlar), DegirmenKanat01. Pivot ayrıntısı: `Others/Storky-Others/YeniVarliklar/2026-12-13_OKUBENI.md`.
 

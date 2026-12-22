@@ -242,6 +242,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kiraz01
       objectReference: {fileID: 0}
+    - target: {fileID: 3104195066473204490, guid: 281dc238dc118e64c9fdd7e6d02a8cba, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: -8151206430104329662, guid: 281dc238dc118e64c9fdd7e6d02a8cba, type: 3}
     m_RemovedGameObjects: []

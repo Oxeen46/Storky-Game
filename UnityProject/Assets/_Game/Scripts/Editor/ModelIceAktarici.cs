@@ -35,7 +35,7 @@ namespace Storky.Editor
         const bool meshLodUret = true;
 
         // Surum: ayarlar degisince artirilir, modeller yeniden ice aktarilir
-        const uint surum = 4;
+        const uint surum = 5;
 
         // Katmanlar
         const int suKatmani = 4; // Water
@@ -96,7 +96,9 @@ namespace Storky.Editor
             // Unity 6.2+ Mesh LOD uretimi
             // bulutlarda kapalı: üçgen sayısı zaten çok az, uzakta silüet bozulmasın (Oturum 16)
             bool bulut = System.IO.Path.GetFileName(assetPath).StartsWith(bulutOnEki);
-            importer.generateMeshLods = meshLodUret && !bulut;
+            // buğday bloğunda kapalı: sadeleşince başaklar yitip tarla düz levhaya dönüyor; blok zaten 1.300 üçgen (Oturum 37)
+            bool bugday = System.IO.Path.GetFileName(assetPath).StartsWith("TarlaBugday");
+            importer.generateMeshLods = meshLodUret && !bulut && !bugday;
 
             // Materyal sonradan olusturulur veya degisirse model yeniden ice aktarilsin
             context.DependsOnSourceAsset(dunyaMateryalYolu);
@@ -129,6 +131,10 @@ namespace Storky.Editor
 
                 MeshRenderer renderer = t.GetComponent<MeshRenderer>();
                 if (renderer == null) continue;
+
+                // cam yüzeyler: panel içindeki yer uv'ye işlenir (Dunya.shader cam görünüşü)
+                MeshFilter camFiltre = t.GetComponent<MeshFilter>();
+                if (camFiltre != null) CamUv.Isle(camFiltre.sharedMesh);
 
                 if (t.name.StartsWith(nehirOnEki))
                 {

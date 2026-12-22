@@ -164,8 +164,6 @@ def pencere_yuvarlak(m, c, n, z, renk, r=0.5):
     P, aci = yuz_cercevesi(c, n)
     disk(m, P, r, 0.03, renk["cerceve"], n=8, dz=z)
     disk(m, P, r * 0.7, 0.06, "D11.13", n=8, dz=z)
-    # parıltı
-    m._levha(P(-r * 0.22, 0.065, z + r * 0.25), r * 0.22, r * 0.22, aci, "D11.14")
 
 
 def kapi_kus(m, c, n, renk, w=0.75, h=1.4, sacak=True):
@@ -176,21 +174,13 @@ def kapi_kus(m, c, n, renk, w=0.75, h=1.4, sacak=True):
     m._kutu_r(P(0, 0.35, TABAN / 2), (w + 0.6, 0.7, TABAN), aci, renk["taban"])
     if sacak:
         # küçük saz saçak (kapı üstü)
-        z = h + 0.35
-        v = [P(-w / 2 - 0.35, 0.0, z + 0.25), P(w / 2 + 0.35, 0.0, z + 0.25),
-             P(w / 2 + 0.35, 0.75, z - 0.15), P(-w / 2 - 0.35, 0.75, z - 0.15)]
-        f = m.bm.faces.new([m.bm.verts.new(p) for p in v])
-        f.normal_update()
-        if f.normal.z < 0:
-            f.normal_flip()
-        m._boya([f], renk["saz"])
-        v2 = [P(-w / 2 - 0.35, 0.75, z - 0.15), P(w / 2 + 0.35, 0.75, z - 0.15),
-              P(w / 2 + 0.35, 0.75, z - 0.35), P(-w / 2 - 0.35, 0.75, z - 0.35)]
-        f2 = m.bm.faces.new([m.bm.verts.new(p) for p in v2])
-        f2.normal_update()
-        if f2.normal.dot(P(0, 1, 0) - P(0, 0, 0)) < 0:
-            f2.normal_flip()
-        m._boya([f2], renk["saz_koyu"])
+        z, g = h + 0.35, w / 2 + 0.35
+        m.kalin_levha([P(-g, 0.0, z + 0.32), P(g, 0.0, z + 0.32), P(g, 0.8, z - 0.1), P(-g, 0.8, z - 0.1)], 0.17,
+                      renk["saz"], renk["saz_koyu"], "D3.2")
+        for s in (-1, 1):                                   # ahşap payanda
+            m.kalin_levha([P(s * (g - 0.16) - 0.04, 0.0, z - 0.12), P(s * (g - 0.16) + 0.04, 0.0, z - 0.12),
+                           P(s * (g - 0.16) + 0.04, 0.55, z - 0.12), P(s * (g - 0.16) - 0.04, 0.55, z - 0.12)], 0.08, "D3.2", "D3.2")
+            m._kutu_r(P(s * (g - 0.16), 0.05, z - 0.36), (0.08, 0.1, 0.5), aci, "D3.2")
 
 
 def kus_deligi(m, c, n, z, renk):

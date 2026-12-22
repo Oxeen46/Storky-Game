@@ -106,6 +106,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BoruDuz01
       objectReference: {fileID: 0}
+    - target: {fileID: 8963114450325421198, guid: 7b13d5f398aad634f94c9c7d54325389, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: -3233736530616750384, guid: 7b13d5f398aad634f94c9c7d54325389, type: 3}
     m_RemovedGameObjects: []

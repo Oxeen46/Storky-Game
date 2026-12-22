@@ -106,6 +106,10 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -1190893359354200037, guid: 0656cbca278298649bf5f3ecde75b7c3, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0656cbca278298649bf5f3ecde75b7c3, type: 3}
       propertyPath: m_Name
       value: RihtimKose01

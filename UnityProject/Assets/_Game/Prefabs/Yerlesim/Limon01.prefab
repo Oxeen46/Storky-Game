@@ -238,6 +238,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7235401827787508240, guid: 46651f50e2719384aab0613f2b318008, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 46651f50e2719384aab0613f2b318008, type: 3}
       propertyPath: m_Name
       value: Limon01

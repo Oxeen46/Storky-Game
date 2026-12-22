@@ -48,7 +48,7 @@ def ev_listesi(istek):
                           lambda a, g=g, e=ek, r=rn: (lambda m: (K["kus_evi"](m, g(), K["R"][r], ekler=e), m)[1])(K["Model"](a))))
     Z = ureticiler("OzelYapilar.py")
     for ad in ("HeadOffice01", "BoilerHouse01", "SwaddleStore01", "StaffLounge01", "HarborOffice01", "NetLoft01", "MayorsHouse01", "TimmysHouse01",
-               "HammockHouse01", "OliveFarm01", "BeachKiosk01", "LifeguardTower01", "HarborMaster01", "MillersHouse01"):
+               "HammockHouse01", "OliveFarm01", "BeachKiosk01", "LifeguardTower01", "HarborMaster01", "MillersHouse01", "Barn01", "GrainShed01", "DepotShed01", "FishMarket01", "FishHall01"):
         L.append(("Ozel", ad, lambda a, f=Z["YAPILAR"][ad][1]: (lambda m: (f(m), m)[1])(Z["Model"](a))))
     return [t for t in L if not istek or t[0] in istek or t[1] in istek]
 

@@ -51,7 +51,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: a65b1309403589144b19f67eaa3a7106, type: 2}
 --- !u!1001 &6108187326024569343
@@ -149,7 +149,7 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6342701957571013806}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0.9969955, y: -0.0925, z: 0.9969955}
+  m_LocalReferencePoint: {x: 0.9969955, y: -0.096000075, z: 0.9969955}
   m_Size: 1.993991
   m_FadeMode: 0
   m_AnimateCrossFading: 0

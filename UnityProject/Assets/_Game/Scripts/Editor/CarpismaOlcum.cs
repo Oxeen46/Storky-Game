@@ -23,7 +23,7 @@ namespace Storky.Editor
         // Çarpışması bilerek olmayanlar: çiçek, ot, ekin, sığ süs (KARARLAR, MODEL_STANDARDI bölüm 10)
         static readonly string[] bitkiler =
         {
-            "CicekObek", "Kamis", "Bugday", "Aycicegi", "Nilufer", "Lavanta", "BahceCali", "Cali0", "KuruCali", "Agav",
+            "CicekObek", "Kamis", "Bugday", "Aycicegi", "Tarla", "Nilufer", "Lavanta", "BahceCali", "Cali0", "KuruCali", "Agav",
             "DenizKabugu", "LahanaSirasi", "KabakSirasi", "DomatesSirasi", "AsmaSirasi", "CimenObek", "Begonvil",
         };
 

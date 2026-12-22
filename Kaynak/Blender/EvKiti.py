@@ -82,33 +82,36 @@ def vitrin(m, nokta, yon, gen, yuk, cerceve, cam="D11.13"):
 
 
 def tente(m, nokta, yon, gen, cikis, dusus, renkler, serit=5):
-    """Duvardan eğimli çıkan çizgili tente; nokta: tentenin duvardaki üst-orta noktası."""
+    """Duvardan eğimli çıkan çizgili tente: 8 cm kalın kumaş, önde sarkan dilimli etek, iki yanda metal kol (Oturum 37).
+    nokta: tentenin duvardaki üst-orta noktası."""
     P, aci = _P(nokta, yon)
+    kal, etek = 0.08, 0.3
+    on = lambda x, dn, dz: P(x, cikis + dn, -dusus + dz)
     for i in range(serit):
-        a = -gen / 2 + gen * i / serit
-        b = -gen / 2 + gen * (i + 1) / serit
+        a, b = -gen / 2 + gen * i / serit, -gen / 2 + gen * (i + 1) / serit
         h = renkler[i % len(renkler)]
-        v = [P(a, 0, 0), P(b, 0, 0), P(b, cikis, -dusus), P(a, cikis, -dusus)]
-        f = m.bm.faces.new([m.bm.verts.new(p) for p in v])
+        m.kalin_levha([P(a, 0, 0), P(b, 0, 0), on(b, 0, 0), on(a, 0, 0)], kal, h, h)
+        # etek: ortası daha uzun üç köşeli dilim, 6 cm kalın
+        c = (a + b) / 2
+        cev = [(a, 0.0), (a, -etek * 0.72), (c, -etek), (b, -etek * 0.72), (b, 0.0)]
+        dis = [m.bm.verts.new(on(x, 0.002, z)) for x, z in cev]
+        ic = [m.bm.verts.new(on(x, -0.06, z)) for x, z in cev]
+        yon_v = P(0, 1, 0) - P(0, 0, 0)
+        f = m.bm.faces.new(dis)
         f.normal_update()
-        if f.normal.z < 0:
-            f.normal_flip()
-        m._boya([f], h)
-        v2 = [P(a, cikis, -dusus), P(b, cikis, -dusus), P(b, cikis, -dusus - 0.3), P(a, cikis, -dusus - 0.3)]
-        f2 = m.bm.faces.new([m.bm.verts.new(p) for p in v2])
-        f2.normal_update()
-        if f2.normal.dot((P(0, 1, 0) - P(0, 0, 0))) < 0:
-            f2.normal_flip()
-        m._boya([f2], h)
-    # yan üçgenler
-    for s in (-1, 1):
-        v = [P(s * gen / 2, 0, 0), P(s * gen / 2, cikis, -dusus), P(s * gen / 2, cikis, -dusus - 0.3)]
-        f = m.bm.faces.new([m.bm.verts.new(p) for p in v])
-        nx = (P(s, 0, 0) - P(0, 0, 0))
-        f.normal_update()
-        if f.normal.dot(nx) < 0:
-            f.normal_flip()
-        m._boya([f], renkler[0])
+        ters = f.normal.dot(yon_v) < 0
+        g = m.bm.faces.new(list(reversed(ic)))
+        y = [m.bm.faces.new((dis[(k + 1) % 5], dis[k], ic[k], ic[(k + 1) % 5])) for k in range(5)]
+        if ters:
+            for q in [f, g] + y:
+                q.normal_flip()
+        m._boya([f, g] + y, h)
+    for s in (-1, 1):                                       # taşıyıcı kollar
+        p, q = P(s * (gen / 2 - 0.12), 0.0, -dusus - 0.25), P(s * (gen / 2 - 0.12), cikis - 0.08, -dusus - 0.1)
+        d = q - p
+        r = bmesh.ops.create_cone(m.bm, cap_ends=False, segments=5, radius1=0.035, radius2=0.035, depth=d.length)
+        bmesh.ops.transform(m.bm, matrix=Matrix.Translation((p + q) / 2) @ d.to_track_quat('Z', 'Y').to_matrix().to_4x4(), verts=r["verts"])
+        m._boya(list({f for v in r["verts"] for f in v.link_faces}), "D11.2")
 
 
 def saksi(m, x, y, z, cicek, olcek=1.0):
@@ -228,7 +231,7 @@ def ev_kur(m, tanim, renk, olcek=1.0):
         m.kutu((bx, ana.y1 + 1.14, bz + 0.45), (bg, 0.12, 0.9), renk.get("silme", renk["duvar"]))
         for s in (-1, 1):
             m.kutu((bx + s * (bg / 2 - 0.06), ana.y1 + 0.6, bz + 0.45), (0.12, 0.96, 0.9), renk.get("silme", renk["duvar"]))
-        hafif_pencere(m, (bx, ana.y1, bz + 0.05), "+y", 1.0, 2.1, renk["cerceve"], kepenk=renk.get("kepenk"))
+        hafif_pencere(m, (bx, ana.y1, bz + 0.14), "+y", 1.0, 2.0, renk["cerceve"], kepenk=renk.get("kepenk"))
         kg = min(1.1, bg / 2 - 0.35)
         for s in (-1, 1):
             balkon_kasasi(m, bx + s * (bg / 2 - kg / 2 - 0.15), ana.y1 + 1.2, bz + 0.55, kg, renk.get("cicek", "D12.2"))
@@ -303,8 +306,8 @@ def ev_kur(m, tanim, renk, olcek=1.0):
             return True
         if blk and yon == "+y" and kat == blk[1] and abs(x - blk[0]) < blk[2] / 2 + 0.6:
             return True
-        if mer and yon == "-x" and abs(x - ana.x0) < 0.01:
-            return True
+        if mer and yon == "-x" and abs(x - ana.x0) < 0.01:      # merdivenin yaslandığı yüz: yalnızca üst katta, kapıdan uzakta (not 57)
+            return kat == 0 or y < sah_y + 1.3 * olcek
         return False
 
     for b in bloklar:

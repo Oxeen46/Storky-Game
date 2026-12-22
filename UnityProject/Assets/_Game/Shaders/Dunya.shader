@@ -12,6 +12,7 @@ Shader "Storky/Dunya"
         _FasetGucu ("Faset belirginliği", Range(1, 5)) = 2.5
         _OrtamGucu ("Ortam ışığı gücü", Range(0, 2)) = 1
         [Toggle(_IC_MEKAN)] _IcMekan ("İç mekân (lamba ışığı, sis yok)", Float) = 0
+        [Toggle(_DALGA)] _Dalga ("Bez: rüzgârda dalgalanır", Float) = 0
     }
 
     SubShader
@@ -31,10 +32,25 @@ Shader "Storky/Dunya"
             half _OrtamGucu;
             half _FasetGucu;
             half _IcMekan;
+            half _Dalga;
         CBUFFER_END
 
         TEXTURE2D(_BaseMap);
         SAMPLER(sampler_BaseMap);
+
+        // Bez dalgası (Oturum 37): kumaş parçasının pivotu direktedir; direkten uzaklaştıkça genlik büyür,
+        // dalga direkten uca yürür. Yerine göre faz değişir, bayraklar aynı anda sallanmaz.
+        float3 BezDalgasi(float3 os)
+        {
+            #if defined(_DALGA)
+                float3 k = TransformObjectToWorld(float3(0, 0, 0));
+                float t = _Time.y * 4.2 + (k.x + k.z) * 0.7;
+                float u = abs(os.x);
+                os.z += u * (0.105 * sin(u * 4.4 - t) + 0.045 * sin(u * 7.1 - t * 1.63 + os.y * 1.7) + 0.05 * sin(t * 0.21));
+                os.y -= u * u * 0.03;
+            #endif
+            return os;
+        }
         ENDHLSL
 
         // Ana çizim
@@ -55,6 +71,7 @@ Shader "Storky/Dunya"
             #pragma shader_feature_local_fragment _IC_MEKAN
             #pragma multi_compile_fragment _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _DALGA
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -75,9 +92,27 @@ Shader "Storky/Dunya"
                 nointerpolation float2 uv : TEXCOORD0;
                 float3 positionWS : TEXCOORD1;
                 float3 normalWS : TEXCOORD2;
+                // aynı uv, yüzey boyunca akar: cam hücrelerinde panelin içindeki yeri verir (CamUv.cs)
+                float2 uvYuzey : TEXCOORD3;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
+
+            // Cam (palet satır 11, sütun 13-15): üstü koyu, altı açık; çapraz iki hafif parıltı ve yandan bakınca
+            // ufuk rengine yaklaşma. Gerçek yansıma ve saydamlık yok. Yalnızca dış mekânda (Oturum 37).
+            half3 CamRengi(half3 albedo, float2 uv, float2 uvYuzey, float3 n, float3 konumWS)
+            {
+                float2 hucre = floor(float2(uv.x, 1.0 - uv.y) * 16.0);
+                if (hucre.y != 11.0 || hucre.x < 13.0) return albedo;
+                float2 yer = saturate((frac(uvYuzey * 16.0) - 0.1) / 0.8);   // x: sol-sağ, y: alt-üst (0..1)
+                half3 cam = lerp(half3(0.30, 0.46, 0.54), half3(0.055, 0.105, 0.165), smoothstep(0.0, 1.0, yer.y));
+                half capraz = yer.x * 0.62 + yer.y;
+                half parilti = smoothstep(0.80, 0.86, capraz) * smoothstep(1.06, 1.00, capraz)
+                             + 0.55 * smoothstep(1.13, 1.16, capraz) * smoothstep(1.25, 1.22, capraz);
+                cam += parilti * half3(0.05, 0.065, 0.075);
+                half yan = 1.0 - saturate(dot(n, normalize(_WorldSpaceCameraPos - konumWS)));
+                return lerp(cam, half3(0.50, 0.64, 0.72), 0.55 * yan * yan * yan);
+            }
 
             Cikti Kose(Girdi g)
             {
@@ -85,11 +120,12 @@ Shader "Storky/Dunya"
                 UNITY_SETUP_INSTANCE_ID(g);
                 UNITY_TRANSFER_INSTANCE_ID(g, c);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(c);
-                VertexPositionInputs p = GetVertexPositionInputs(g.positionOS.xyz);
+                VertexPositionInputs p = GetVertexPositionInputs(BezDalgasi(g.positionOS.xyz));
                 c.positionCS = p.positionCS;
                 c.positionWS = p.positionWS;
                 c.normalWS = TransformObjectToWorldNormal(g.normalOS);
                 c.uv = TRANSFORM_TEX(g.uv, _BaseMap);
+                c.uvYuzey = g.uv;
                 return c;
             }
 
@@ -98,6 +134,9 @@ Shader "Storky/Dunya"
                 UNITY_SETUP_INSTANCE_ID(c);
                 half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, c.uv).rgb * _BaseColor.rgb;
                 float3 n = normalize(c.normalWS);
+                #if !defined(_IC_MEKAN)
+                    albedo = CamRengi(albedo, c.uv, c.uvYuzey, n, c.positionWS);
+                #endif
 
                 // güneş ve gölge
                 float4 golgeKoord = TransformWorldToShadowCoord(c.positionWS);
@@ -160,6 +199,7 @@ Shader "Storky/Dunya"
             #pragma vertex Kose
             #pragma fragment Parca
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _DALGA
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
 
@@ -184,7 +224,7 @@ Shader "Storky/Dunya"
             {
                 Cikti c;
                 UNITY_SETUP_INSTANCE_ID(g);
-                float3 konum = TransformObjectToWorld(g.positionOS.xyz);
+                float3 konum = TransformObjectToWorld(BezDalgasi(g.positionOS.xyz));
                 float3 normal = TransformObjectToWorldNormal(g.normalOS);
                 #if defined(_CASTING_PUNCTUAL_LIGHT_SHADOW)
                     float3 isikYonu = normalize(_LightPosition - konum);
@@ -213,6 +253,7 @@ Shader "Storky/Dunya"
             #pragma vertex Kose
             #pragma fragment Parca
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _DALGA
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
 
             struct Girdi
@@ -230,7 +271,7 @@ Shader "Storky/Dunya"
             {
                 Cikti c;
                 UNITY_SETUP_INSTANCE_ID(g);
-                c.positionCS = TransformObjectToHClip(g.positionOS.xyz);
+                c.positionCS = TransformObjectToHClip(BezDalgasi(g.positionOS.xyz));
                 return c;
             }
 
@@ -250,6 +291,7 @@ Shader "Storky/Dunya"
             #pragma vertex Kose
             #pragma fragment Parca
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _DALGA
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
 
             struct Girdi
@@ -269,7 +311,7 @@ Shader "Storky/Dunya"
             {
                 Cikti c;
                 UNITY_SETUP_INSTANCE_ID(g);
-                c.positionCS = TransformObjectToHClip(g.positionOS.xyz);
+                c.positionCS = TransformObjectToHClip(BezDalgasi(g.positionOS.xyz));
                 c.normalWS = TransformObjectToWorldNormal(g.normalOS);
                 return c;
             }

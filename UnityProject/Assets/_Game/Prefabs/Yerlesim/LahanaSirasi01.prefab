@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8412150e978681a4db90bb7e0ccd22dc, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8412150e978681a4db90bb7e0ccd22dc, type: 3}
       propertyPath: m_Name
       value: LahanaSirasi01
@@ -82,13 +86,13 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3916884086394915312}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: -0.004160404, y: 0.18747175, z: 0}
-  m_Size: 2.6083207
+  m_LocalReferencePoint: {x: 0, y: 0.205623, z: 0}
+  m_Size: 2.6
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.0075295735
+  - screenRelativeHeight: 0.0075055533
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 3268325950694926373}

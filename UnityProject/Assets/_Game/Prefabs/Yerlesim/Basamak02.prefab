@@ -106,6 +106,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Basamak02
       objectReference: {fileID: 0}
+    - target: {fileID: 3428420141515775649, guid: 0aeafdbdc7a689d4299f6a0b4ac7f5a3, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2056367975391077079, guid: 0aeafdbdc7a689d4299f6a0b4ac7f5a3, type: 3}
     m_RemovedGameObjects: []

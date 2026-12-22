@@ -106,6 +106,10 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8168871426662527741, guid: ebb7d3e01ba3564408226a3ae3806d52, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ebb7d3e01ba3564408226a3ae3806d52, type: 3}
       propertyPath: m_Name
       value: CicekKasasi01
@@ -140,13 +144,13 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 270873512140473050}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: -0.027989626, y: 0.31335306, z: -0.0026049316}
-  m_Size: 1.2186716
+  m_LocalReferencePoint: {x: 0.0036574602, y: 0.30719668, z: 0.0029831827}
+  m_Size: 1.157315
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.0035180019
+  - screenRelativeHeight: 0.0033408809
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 117490926457074312}

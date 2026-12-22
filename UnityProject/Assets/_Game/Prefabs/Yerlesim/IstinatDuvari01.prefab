@@ -110,6 +110,10 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3826338792322905085, guid: bd5225548a3963048aedb6ae9358e9c5, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3422875325600989554, guid: bd5225548a3963048aedb6ae9358e9c5, type: 3}
     m_RemovedGameObjects: []
@@ -140,7 +144,7 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3907347929688281926}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 2, y: 0.4625306, z: -0.034531116}
+  m_LocalReferencePoint: {x: 2, y: 0.41987288, z: -0.055199742}
   m_Size: 4
   m_FadeMode: 0
   m_AnimateCrossFading: 0

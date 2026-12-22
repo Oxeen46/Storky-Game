@@ -27,7 +27,7 @@ namespace Storky.Editor
         const float yolPayi = 0.2f;            // yol kenarından içeri bu kadar girerse "yolda"
         const float yolUcuBos = 15f;           // yol ucunun yakınında bina yoksa
 
-        static readonly string[] carpismasizKalir = { "CicekObek", "Kamis", "Bugday", "Aycicegi", "Nilufer", "Lavanta", "BahceCali", "Cali0", "KuruCali", "Agav", "DenizKabugu", "Cim", "LahanaSirasi", "KabakSirasi", "DuvarFeneri", "SulamaKabi", "EkmekSepeti", "PiknikSepeti", "SebzeSepeti", "KiyiTasi02", "CamasirIpi", "Bavul" };
+        static readonly string[] carpismasizKalir = { "CicekObek", "Kamis", "Bugday", "Aycicegi", "Tarla", "Nilufer", "Lavanta", "BahceCali", "Cali0", "KuruCali", "Agav", "DenizKabugu", "Cim", "LahanaSirasi", "KabakSirasi", "DuvarFeneri", "SulamaKabi", "EkmekSepeti", "PiknikSepeti", "SebzeSepeti", "KiyiTasi02", "CamasirIpi", "Bavul" };
         static readonly string[] yoldaSerbest = { "Kopru", "Basamak", "Kaldirim", "Rihtim", "Iskele", "YuruyusYolu", "Pergola", "Kemer" };
         static readonly string[] duvarEsyasi = { "DuvarFeneri", "DuvarCesmesi" };
 

@@ -242,6 +242,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Elma01
       objectReference: {fileID: 0}
+    - target: {fileID: 2958539321029486032, guid: 3674f737f7cc94d40af83634280a9801, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8851591233061900165, guid: 3674f737f7cc94d40af83634280a9801, type: 3}
     m_RemovedGameObjects: []

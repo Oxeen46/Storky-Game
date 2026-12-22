@@ -106,13 +106,25 @@ PrefabInstance:
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4874498946415245045, guid: ff57200850b1ba94bb9c497619020591, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: -2850262436504878931, guid: ff57200850b1ba94bb9c497619020591, type: 3}
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2850262436504878931, guid: ff57200850b1ba94bb9c497619020591, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 602553535351497341, guid: ff57200850b1ba94bb9c497619020591, type: 3}
       propertyPath: m_CastShadows
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 602553535351497341, guid: ff57200850b1ba94bb9c497619020591, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ff57200850b1ba94bb9c497619020591, type: 3}
       propertyPath: m_Name
@@ -163,13 +175,13 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9141675459224825759}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0.0039200783, y: 1.1279465, z: 0}
-  m_Size: 4.13216
+  m_LocalReferencePoint: {x: 0.006437063, y: 1.1280675, z: 0}
+  m_Size: 4.127126
   m_FadeMode: 0
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.011928519
+  - screenRelativeHeight: 0.011913988
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 5640448179144629189}

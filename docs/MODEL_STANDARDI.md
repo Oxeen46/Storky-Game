@@ -59,17 +59,17 @@ Sayılar Unity'ye giren tam ayrıntılı hâlin (LOD0) üçgenleridir. Bütçe m
 | İnsan NPC | 2.500–4.000 | Mesh LOD | Henüz yok |
 | Kundaktaki bebek | 150–400 | Yok | Yalnızca kundak; yüz yok |
 | İnsan evi (dış kabuk) | 400–2.000 | Mesh LOD | 370–2.078 |
-| Kuş evi | 250–1.200 | Mesh LOD | 250–350; KazikliKusEvi01/02 ~12.000 (indirilecek) |
-| Simge yapı (fabrika, fener, kule, meclis) | 1.000–6.000 | Mesh LOD | Fabrika 4.929, fener 4.059; BelediyeBinasi02 56.438 (indirilecek) |
-| Büyük yapı parçası (iskele, köprü, rıhtım, bant) | 500–3.000 | Mesh LOD | İskeleler 850–1.400; AhsapKopru02 10.444 (indirilecek) |
-| Ağaç | 150–1.500 | Mesh LOD | Orta değer ~200; Kiraz01 5.726 (indirilecek) |
+| Kuş evi | 250–1.200 | Mesh LOD | 250–350; KazikliKusEvi01/02 ~3.300 (Oturum 37) |
+| Simge yapı (fabrika, fener, kule, meclis) | 1.000–6.000 | Mesh LOD | Fabrika 8.196 ve fener 4.482 (Oturum 37), BelediyeBinasi02 13.499 |
+| Büyük yapı parçası (iskele, köprü, rıhtım, bant) | 500–3.000 | Mesh LOD | İskeleler 850–1.400; AhsapKopru02 2.808 |
+| Ağaç | 150–1.500 | Mesh LOD | Orta değer ~200; Kiraz01 983 |
 | Kaya, çalı | 30–300 | Mesh LOD | |
-| Çok tekrarlanan küçük dekor (100'den çok kopya: çit, lamba, saksı, posta kutusu) | 20–300 | Gizlenir | Orta değer ~900; KusCit01 1.512 × 4.900 kopya |
-| Az tekrarlanan küçük dekor (tezgâh, tekne, heykel, oyun aleti) | 100–1.500 | Gizlenir | MeyveTezgahi01 16.112, DaisyTeknesi02 24.042 |
-| Ekin, bitki sırası, çiçek öbeği (binlerce kopya) | 20–300 | Gizlenir | Orta değer ~800; DomatesSirasi01 5.722, Bugday01 2.432. Dünyanın en büyük üçgen yükü burada (20.000 kopya, LOD0'da ~21 milyon) |
+| Çok tekrarlanan küçük dekor (100'den çok kopya: çit, lamba, saksı, posta kutusu) | 20–300 | Gizlenir | CitAhsap01 82 × 6.589 kopya (Oturum 37) |
+| Az tekrarlanan küçük dekor (tezgâh, tekne, heykel, oyun aleti) | 100–1.500 | Gizlenir | MeyveTezgahi01 3.374, DaisyTeknesi02 6.972 |
+| Ekin, bitki sırası, çiçek öbeği (binlerce kopya) | 20–300 | Gizlenir | DomatesSirasi01 760, CicekObekBeyaz01 212. Buğday ve ayçiçeği tek tek bitki değil tarla bloğudur (TarlaBugday01 9 × 6 m, 1.322 üçgen) |
 | Ana ada arazi parçası (250 × 250 m) | 6.000–13.000 | Mesh LOD | 83 parça, orta değer ~7.300; ağ ~5 m |
 | Keşif adası, adacık, kayalık (tek parça arazi) | 10.000–100.000 | Mesh LOD | Kayalıklar ~14–21 bin, keşif adaları 88–97 bin |
-| Uzak ada vekili (ana adanın tamamı) | En fazla 250.000 | — | Featherby ~131 bin, Villamar ~203 bin (bölüm 5) |
+| Uzak ada vekili (ana adanın tamamı) | En fazla 250.000 | — | Featherby ~141 bin, Villamar ~202 bin (bölüm 5) |
 | Gök bulutu | Küçük ~100, orta ~160, büyük ~240, çok büyük ~320 | Yok | Boy 30 / 60 / 115 / 205 m (Oturum 16) |
 | Termik bulutu | 50–200 | Yok | |
 
@@ -83,8 +83,9 @@ Sayılar Unity'ye giren tam ayrıntılı hâlin (LOD0) üçgenleridir. Bütçe m
 | İstisna | Otomatik sonuç bir modelin silüetini bozarsa yalnızca o model için Blender'da elle sade hâl yapılır ve LOD Group kullanılır. Unity'nin en sade hâli boydan bağımsız ~60 üçgene iner; büyük yapılarda bu yüzden geçiş göze batarsa (kale kapısı "git gel") önce o modelin en sade kademe sayısı azaltılır. |
 | Küçük dekor | Uzakta tamamen gizlenir. Prefab kurucu en uzun kenarı 4,6 m'ye kadar olan dekoru (yapı, ev, ağaç, tekne değil) seçer, tek kademeli LOD Group kurar (`DekorGizleme.Kur`) ve gölgesini kapatır. Bu modellerde Mesh LOD de açık kalır; ikisi birlikte çalışır (Oturum 28 denemesi): yalnızca gizleme olsaydı yakındaki tarla tam ayrıntıda çizilirdi. Gizlenme mesafesi şimdilik her boyda 300 m. Kamera katman mesafesi kullanılmaz; GPU Resident Drawer'da desteği yok. |
 | Sadeleşme gecikmesi | `meshLodSelectionBias` yalnızca yakından bozulan modelde kullanılır. Şimdi çiçek, buğday, lamba gibi dekorlarda −2 / −3 var; ağır modeller işinde gözden geçirilir. |
+| Renk sınırı | Unity'nin en sade hâlleri palet renklerini siler (cam, panjur, çiçek kaybolur). `LodRenkSiniri` her modelde sade hâlin yüzey rengini tam hâlle karşılaştırır ve rengin bozulduğu kademeden önce durdurur (`maximumMeshLod`, modelin `.meta`sında). Prefab kurucu kendiliğinden uygular; model değişip sınır gevşetilecekse menü "Storky/Dunya/LOD renk sinirini bastan hesapla". Bu yüzden çoğu model uzakta da tam ayrıntıda çizilir; üçgen bütçesine uymak daha da önemlidir (Oturum 37). |
 | Geçiş kontrolü | Geçiş normal uçuş hızında (12–18 m/s) izlenir; göze batan sıçrama varsa Mesh LOD kalitesi veya eşiği ayarlanır. |
-| Uzak adalar | Featherby ve Villamar'ın uzak vekili var (Oturum 33). Kamera adadan 800 m uzaklaşınca asıl ada (arazi ve bölge sahnelerindeki bütün modeller) gizlenir, vekil görünür; 700 m'de geri döner. Gizleme yalnızca renderer kapatarak, karede en fazla 1.500 parça ile yapılır (`AdaVekili`). Vekil iki parçadır: arazi (arazi parçalarının Mesh LOD 3 hâli, `Arazi` materyali) ve yapılar (4 m'den büyük modeller, boyuna göre seçilmiş LOD, Blender'da %45'e sadeleşmiş, `Dunya` materyali). Gölge düşürmez. Ada değişince menüden yeniden üretilir: "Storky/Dunya/Ada vekilleri" 1 → Blender `Kaynak/Blender/AdaVekilleri.blend` → 2 → 3. Keşif adaları, adacıklar ve kayalıklar tek arazi parçası olduğu için vekil almaz; Mesh LOD yeter. |
+| Uzak adalar | Featherby ve Villamar'ın uzak vekili var (Oturum 33). Kamera adadan 800 m uzaklaşınca asıl ada (arazi ve bölge sahnelerindeki bütün modeller) gizlenir, vekil görünür; 700 m'de geri döner. Gizleme yalnızca renderer kapatarak, karede en fazla 1.500 parça ile yapılır (`AdaVekili`). Vekil iki parçadır: arazi (arazi parçalarının Mesh LOD 3 hâli, `Arazi` materyali) ve yapılar (4 m'den büyük modeller, boyuna göre seçilmiş LOD, `AdaVekilSadelestir.py` ile %45'e sadeleşmiş, `Dunya` materyali). Gölge düşürmez. Ada değişince menüden yeniden üretilir: "Storky/Dunya/Ada vekilleri" 1 → Blender `Kaynak/Blender/AdaVekilleri.blend` → 2 → 3. Keşif adaları, adacıklar ve kayalıklar tek arazi parçası olduğu için vekil almaz; Mesh LOD yeter. |
 | Uzak sınır | Kameranın görüş mesafesi ~6.000 m; diğer ana ada her yerden silüet olarak görünür ve yön bulmaya yardım eder. Uzaklık arttıkça atmosfer sisi renkleri gök rengine çeker; harita kenarındaki yoğun sis ayrıdır. |
 | Gölge | Gölge mesafesi 300 m, 4 kademe, 4096, yumuşak kenar; uçuş yüksekliğinde de yer gölgeleri görünür. Küçük dekor, yollar, bulutlar ve uzak ada vekilleri gölge düşürmez. |
 
