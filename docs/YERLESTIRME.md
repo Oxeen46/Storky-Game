@@ -16,7 +16,9 @@ Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P 
 
 `Yerlesim.json` alanları (Oturum 38): yolda `yaya: true` taş döşeli dükkân sokağıdır; `teraslar` yolun sonundaki seyir dairesidir. Tarla ve hobi bahçesi çiti kendiliğinden kapalı çizilir, her kenarın ortasında 2 çitlik boşluk kalır; çit ve ekin kuma gelmemelidir.
 
-Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs`. Son adım prop ayıklamadır (Oturum 36): katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
+Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs` → `node EsyaKurallari.mjs`. Dördüncü adım prop ayıklamadır (Oturum 36): katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
+
+Son adım eşya kurallarıdır (Oturum 39, `EsyaKurallari.mjs`): konut çitleri, park ve bahçe demir çitleri ile isimli giriş kemerleri, lambalar, posta kutuları, koruların dağılımı, art arda basamaklar, dar aralıklar. Kurallar dosyanın içindeki numaralı bölümlerdedir. Önceki adımların taze çıktısına bir kez uygulanır; kendi çıktısının üstünde ikinci kez çalıştırılmaz, önce zincir baştan çalıştırılır. Aralıkları gerçek çarpışmadan ölçer (`CarpismaIzi.json`); model ya da çarpışma değişince Unity'de `Storky/Dunya/Carpisma izlerini yaz` ile yenilenir.
 
 ## Satırın okunuşu
 

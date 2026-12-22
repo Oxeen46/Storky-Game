@@ -508,6 +508,15 @@ namespace Storky.Editor
                 }
             }
             ornek.name = ad;
+
+            // giriş kemerinin tabelasında alanın adı yazar (KARARLAR "Parklar")
+            if (model == "GirisKemeri01" && ek != null && ek["ad"] != null)
+            {
+                var t = ornek.AddComponent<TabelaYazisi>();
+                t.yazi = (string)ek["ad"];
+                t.kaynakMalzeme = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Materials/TabelaYazi.mat");
+                t.enabled = false; t.enabled = true;   // yazı alanlar dolduktan sonra kurulsun
+            }
         }
 
         // Zemin isini

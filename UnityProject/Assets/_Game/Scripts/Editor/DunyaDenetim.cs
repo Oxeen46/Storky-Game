@@ -86,7 +86,7 @@ namespace Storky.Editor
         public static string Tara()
         {
             if (Application.isPlaying) return "Play modunda taranmaz.";
-            maddeler.Clear();
+            maddeler.Clear(); kesitler.Clear();
 
             // bölge sahneleri açık olmalı
             var esyalar = new List<Esya>();
@@ -168,6 +168,16 @@ namespace Storky.Editor
             d = en - 0.5f; return true;
         }
 
+        // masa ile sandalyesi, tezgâh ile malı: birlikte duran takım sıkışma sayılmaz (EsyaKurallari.mjs ile aynı liste)
+        static readonly string[][] takimlar =
+        {
+            new[] { "Masa01", "Sandalye01", "Cardak01", "PiknikSepeti", "SallananSandalye01", "KafeMasasi01", "Semsiye01" },
+            new[] { "MeyveTezgahi", "BalikTezgahi", "CicekTezgahi", "PazarCardagi", "MeyveKasasi", "SebzeSepeti", "EkmekSepeti", "UnCuvali", "PeynirYigini", "BalikKasasi", "BalikKovasi", "KarpuzYigini", "KabakYigini", "ZeytinKupu", "CicekKasasi", "MeyveArabasi" },
+        };
+        // yan yana dizilen rıhtım, iskele ve yol parçaları: aralarına ve yanaşan tekneye olan boşluk bilerek var
+        static bool Kit(string ad) => ad.StartsWith("Rihtim") || ad.StartsWith("Iskele") || ad.StartsWith("YuruyusYolu") || ad.StartsWith("Basamak");
+        static bool AyniTakim(string a, string b) => takimlar.Any(t => t.Any(a.StartsWith) && t.Any(b.StartsWith));
+
         // ==================== Maddeler ====================
 
         static void Havada(Esya e)
@@ -221,6 +231,7 @@ namespace Storky.Editor
                 if (o.GetHashCode() < e.GetHashCode()) continue;   // her çift bir kez
                 if (o.model == e.model && o.tur == "Citler") continue;   // uç uca çit
                 if (e.tur == "Citler" && o.tur == "Citler") continue;
+                if (AyniTakim(e.model, o.model) || Kit(e.model) || Kit(o.model)) continue;
 
                 float derin = 0f, aralik = float.MaxValue;
                 foreach (var a in e.carp) foreach (var b in o.carp)
@@ -252,17 +263,54 @@ namespace Storky.Editor
             return ortak / (float)(n * n) * Mathf.Min(ust.x - alt.x, ust.z - alt.z);
         }
 
-        // iki collider arası yatay boşluk (dışbükey olmayan mesh'te kutu yaklaşımı)
+        // iki collider arası yatay boşluk, yalnız leyleğin gövdesinin geçtiği yükseklikte (saçak ve taç sıkıştırmaz).
+        // Dışbükey olmayan mesh'te gerçek üçgenlerle ölçülür; kutu yaklaşımı dönük evlerde yanlış sonuç veriyordu (Oturum 39)
+        const float bantAlt = 0.2f, bantUst = 1.9f;
+        static readonly Dictionary<Collider, List<(Vector2 a, Vector2 b)>> kesitler = new Dictionary<Collider, List<(Vector2, Vector2)>>();
+
         static float Aralik(Collider a, Collider b)
         {
-            Vector3 p = NoktaAl(a, b.bounds.center), q = NoktaAl(b, p);
-            p = NoktaAl(a, q);
-            var d = q - p; d.y = 0f; return d.magnitude;
+            float zemin = Mathf.Max(a.bounds.min.y, b.bounds.min.y);
+            if (Mathf.Min(a.bounds.max.y, b.bounds.max.y) < zemin + bantAlt) return float.MaxValue;
+            var A = Kesit(a); var B = Kesit(b); float en = float.MaxValue;
+            foreach (var p in A) foreach (var q in B) en = Mathf.Min(en, ParcaUzak(p.a, p.b, q.a, q.b));
+            return en;
         }
-        static Vector3 NoktaAl(Collider c, Vector3 p)
+
+        // collider'ın ayağından 0,2–1,9 m yukarıdaki dış çizgisi (yatay düzlemde parçalar)
+        static List<(Vector2 a, Vector2 b)> Kesit(Collider c)
         {
-            bool destekli = !(c is MeshCollider mc) || mc.convex;
-            return destekli ? c.ClosestPoint(p) : c.ClosestPointOnBounds(p);
+            if (kesitler.TryGetValue(c, out var L)) return L;
+            kesitler[c] = L = new List<(Vector2, Vector2)>();
+            Mesh m = c is MeshCollider mc ? mc.sharedMesh : null;
+            if (m == null)
+            {
+                var k = c.bounds; Vector2 p = new Vector2(k.min.x, k.min.z), q = new Vector2(k.max.x, k.min.z), r = new Vector2(k.max.x, k.max.z), s = new Vector2(k.min.x, k.max.z);
+                L.Add((p, q)); L.Add((q, r)); L.Add((r, s)); L.Add((s, p)); return L;
+            }
+            Transform kok = c.transform; while (kok.parent != null && kok.parent.parent != null) kok = kok.parent;
+            float ayak = kok.position.y; var T = c.transform.localToWorldMatrix; var V = m.vertices.Select(v => T.MultiplyPoint3x4(v)).ToArray(); var U = m.triangles;
+            foreach (float yuk in new[] { 0.25f, 0.8f, 1.4f, bantUst })
+                for (int i = 0; i < U.Length; i += 3)
+                {
+                    Vector2 ilk = default; int n = 0;
+                    for (int j = 0; j < 3; j++)
+                    {
+                        Vector3 p = V[U[i + j]], q = V[U[i + (j + 1) % 3]]; float y = ayak + yuk;
+                        if (p.y > y == q.y > y) continue;
+                        Vector3 o = Vector3.Lerp(p, q, (y - p.y) / (q.y - p.y)); var o2 = new Vector2(o.x, o.z);
+                        if (n++ == 0) ilk = o2; else L.Add((ilk, o2));
+                    }
+                }
+            return L;
+        }
+
+        static float ParcaUzak(Vector2 a, Vector2 b, Vector2 c, Vector2 d)
+        {
+            float Yon(Vector2 p, Vector2 q, Vector2 r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+            if (Yon(a, b, c) * Yon(a, b, d) < 0f && Yon(c, d, a) * Yon(c, d, b) < 0f) return 0f;
+            float N(Vector2 p, Vector2 q, Vector2 r) { Vector2 e = r - q; float L = e.sqrMagnitude; return Vector2.Distance(p, q + e * (L > 0f ? Mathf.Clamp01(Vector2.Dot(p - q, e) / L) : 0f)); }
+            return Mathf.Min(Mathf.Min(N(a, c, d), N(b, c, d)), Mathf.Min(N(c, a, b), N(d, a, b)));
         }
 
         // ==================== Yollar ====================

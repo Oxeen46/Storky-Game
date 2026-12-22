@@ -8,7 +8,18 @@
 
 ## Sıradaki
 
-### Oturum 38 · M kontrolü ve Y adımı bitti, sırada K
+### Oturum 39 · K adımı yapıldı (K1 + K2), sırada T
+
+**K · eşya kuralları iki ana adada uygulandı (Safa test edecek).** Plan onayı beklenmedi (Safa: tek seferde bitir). Önce/sonra çizimleri: `Others/Storky-Others/BolgePlani/K_EsyaYerlesimi/Onizleme.html`. Kurallar `Kaynak/Dunya/EsyaKurallari.mjs`te (zincirin son adımı, YERLESTIRME "Dosyalar").
+- **Konut çitleri:** Arka bahçenin yan ve arka sınırında tek sıra, kesintisiz; ön bahçe açık, kapı yok. Komşuyla çift çit kalmadı.
+- **Park, meyve bahçesi, zeytinlik:** Demir çit ve 35 kapısız kemer; tabelada alanın adı yazar (`TabelaYazisi.cs`, ad plandan gelir).
+- **Lambalar** ~30 m arayla, kolu yola bakar; kavşakta ve kapı önünde yok. **Posta kutuları** direkli küçük kutu; bahçe havuzları ve sokaktaki kırmızı kutular kalktı.
+- **Korular** öbekler ve açıklıklarla dağıldı. **Basamaklar** yalnızca eğimi uyan patikada art arda; daha dik yerde yol rampa.
+- **Old Town'da** dar boşluk kalan 14 ev komşusuna bitişti (ev en çok %12 genişledi).
+- **Denetim 909 → 71 madde, sıkışma 815 → 1.** Kalanlar: 48 yolda eşya (Market Street dükkân önü, istenen), 10 bitişik çatı, 6 koli istifi ve 2 L biçimli ev köşesi (yanlış alarm), 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter). Denetim aralığı artık gerçek duvardan ölçer.
+- **T'ye kalanlar:** River Green'in patikası nehrin içinden geçiyor; park planı nehrin kuzeyine çekilecek (yol değişir, arazi yeniden üretilir). Dükkân önündeki ekmek, peynir ve sebze sepetleri tezgâhsız, yerde duruyor. Old Town'da birçok mal böyle.
+
+### Oturum 38 · M kontrolü ve Y adımı bitti
 
 **Safa M adımını kontrol etti (Oturum 38):** camlar, panjurlar, fabrikanın dışı ve içi, bayraklar, ağaç sendelemesi iyi; yeni modeller genel olarak güzel. Notları düzeltildi:
 - Fabrika kapısının etkileşim noktası yeni kapının çarpışması içinde kalıp gizleniyordu; öne alındı (`simgeYeri` 0,6), Play'de görüldü.
@@ -27,7 +38,7 @@
 - **Bilinen:** Bölge dizildikten sonra Unity editöründe silinen parçalar ekranda kalabiliyor (çizim önbelleği); Play'e girince ya da kod yenilenince düzelir, oyunu etkilemez.
 - **Parklar:** Yerleri, patikaları ve ağaçları var; asıl tasarımları (demir çit, giriş kemeri, meydan düzeni) T adımında.
 
-Dünya düzeltme planında P, A, M ve **Y (Oturum 38)** bitti. Sırada **K · eşya kuralları**. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
+Dünya düzeltme planında P, A, M, Y ve **K (Oturum 39)** bitti. Sırada **T · elle tasarlanan yerler**. **Ajan doğrudan işe başlamaz.** İlk mesajda Safa'ya kısaca şunları verir, sonra Safa "başla" deyene kadar bekler:
 1. Planın sırası, bugün hangi adımın yapılacağı ve o adımda neler yapılacağı (kısa maddeler).
 2. Bu adım için gereken araçlar ve açık olması gerekenler; Safa açar.
 3. Varsa adımın başında Safa'ya sorulacaklar (numaralı liste, önerili).
@@ -36,7 +47,6 @@ Her plan adımında aynı başlangıç yapılır. Adımlara göre gerekenler:
 
 | Adım | Açık olmalı | Not |
 | --- | --- | --- |
-| K · Eşya kuralları (K1 Featherby, K2 Villamar) | Unity | Her bölge önce kuş bakışı planla Safa'ya sunulur. |
 | T · Elle tasarlanan yerler | Unity | `HataNotlari/Tasarimlar.html` temel alınır. |
 | S · Son kontrol ve ölçüm | Unity; Safa build alır | Ölçüm derlemesi. |
 
