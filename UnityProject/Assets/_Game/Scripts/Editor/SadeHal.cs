@@ -9,7 +9,7 @@ namespace Storky.Editor
 {
     // Agir modellerin orta mesafe hali (Oturum 41). Unity'nin kendi sadelestirmesi palet renklerini sildigi icin bu modellerde
     // durduruluyor (LodRenkSiniri) ve model uzakta da tam ayrintida ciziliyordu. Burada rengi koruyan sade hal uretilir:
-    // 1) menu asil modeli OBJ yazar -> Kaynak/Blender/UzakVekil.py (sade) -> Models/Sade/<Ad>.obj, 2) prefab kurucu Ekle'yi cagirir.
+    // Menu 4 asil modeli OBJ yazar -> Kaynak/Blender/UzakVekil.py -- i/n sade -> menu 5 Models/Sade'ye alir ve prefablari kurar.
     public static class SadeHal
     {
         // Ayarlar
@@ -23,7 +23,8 @@ namespace Storky.Editor
         // Bundan yakinda asil model cizilir
         public static float Mesafe(float boy) => Mathf.Clamp(boy * metreBasinaMesafe, enYakin, enUzak);
 
-        static string CalismaKlasoru => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../Others/Storky-Others/Vekil/SadeGirdi"));
+        static string AraKlasor(string ad) => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../Others/Storky-Others/Vekil", ad));
+        static string CalismaKlasoru => AraKlasor("SadeGirdi");
 
         // Acik bolge sahnelerinde cok yer tutan ve kendiliginden sadelesmeyen modelleri yazar
         [MenuItem("Storky/Dunya/Uzak vekiller/4 Agir modelleri disa aktar (sade hal)")]
@@ -40,6 +41,7 @@ namespace Storky.Editor
                 foreach (GameObject kok in s.GetRootGameObjects())
                     foreach (MeshRenderer r in kok.GetComponentsInChildren<MeshRenderer>())
                     {
+                        if (r.name == nesneAdi) continue;
                         string yol = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(r);
                         if (!yol.StartsWith(YerlesimPrefabKurucu.prefabKlasoru)) continue;
                         kopya.TryGetValue(yol, out int n);
@@ -70,6 +72,14 @@ namespace Storky.Editor
                 Object.DestroyImmediate(ornek);
             }
             Debug.Log("[SadeHal] " + yazilan + " model yazildi: " + CalismaKlasoru);
+        }
+
+        [MenuItem("Storky/Dunya/Uzak vekiller/5 Sade halleri iceri al ve prefablara kur")]
+        static void PrefablaraKur()
+        {
+            if (!AssetDatabase.IsValidFolder(klasor)) AssetDatabase.CreateFolder(Path.GetDirectoryName(klasor).Replace('\\', '/'), Path.GetFileName(klasor));
+            int alinan = UzakVekilKurucu.IceriAl(AraKlasor("SadeCikti"), klasor);
+            Debug.Log("[SadeHal] " + alinan + " sade hal alindi. " + YerlesimPrefabKurucu.KurHepsi(ad => File.Exists(klasor + "/" + ad + ".obj")));
         }
 
         // Prefab'a sade kademeyi ekler (varsa). gizleme: bundan uzakta hic cizilmez, 0 ise hep cizilir

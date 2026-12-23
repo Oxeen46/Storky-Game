@@ -66,10 +66,10 @@ Sayılar Unity'ye giren tam ayrıntılı hâlin (LOD0) üçgenleridir. Bütçe m
 | Kaya, çalı | 30–300 | Mesh LOD | |
 | Çok tekrarlanan küçük dekor (100'den çok kopya: çit, lamba, saksı, posta kutusu) | 20–300 | Gizlenir | CitAhsap01 82 × 6.589 kopya (Oturum 37) |
 | Az tekrarlanan küçük dekor (tezgâh, tekne, heykel, oyun aleti) | 100–1.500 | Gizlenir | MeyveTezgahi01 3.374, DaisyTeknesi02 6.972 |
-| Ekin, bitki sırası, çiçek öbeği (binlerce kopya) | 20–300 | Gizlenir | DomatesSirasi01 760, CicekObekBeyaz01 212. Buğday ve ayçiçeği tek tek bitki değil tarla bloğudur (TarlaBugday01 9 × 6 m, 1.322 üçgen) |
+| Ekin, bitki sırası, çiçek öbeği (binlerce kopya) | 20–300 | Gizlenir | DomatesSirasi01 760, CicekObekBeyaz01 212. Buğday ve ayçiçeği tek tek bitki değil tarla bloğudur (TarlaBugday01 9 × 6 m, 1.322 üçgen; uzakta düz kütle) |
 | Ana ada arazi parçası (250 × 250 m) | 6.000–13.000 | Mesh LOD | 83 parça, orta değer ~7.300; ağ ~5 m |
 | Keşif adası, adacık, kayalık (tek parça arazi) | 10.000–100.000 | Mesh LOD | Kayalıklar ~14–21 bin, keşif adaları 88–97 bin |
-| Uzak ada vekili (ana adanın tamamı) | En fazla 250.000 | — | Featherby ~141 bin, Villamar ~202 bin (bölüm 5) |
+| Uzak vekil (bir bölgenin bütün modelleri tek parça) | En fazla ~30.000 | — | 34 bölge ve 2 ana ada arazisi, toplam ~568 bin (Oturum 41, bölüm 5) |
 | Gök bulutu | Küçük ~100, orta ~160, büyük ~240, çok büyük ~320 | Yok | Boy 30 / 60 / 115 / 205 m (Oturum 16) |
 | Termik bulutu | 50–200 | Yok | |
 
@@ -79,15 +79,17 @@ Sayılar Unity'ye giren tam ayrıntılı hâlin (LOD0) üçgenleridir. Bütçe m
 
 | Konu | Kural |
 | --- | --- |
-| Yöntem | Her model tek parça teslim edilir. Unity içe aktarırken "Generate Mesh LODs" ile sade hâlleri kendisi üretir ve aynı mesh'in içinde saklar; uzaklığa göre geçişi de kendisi yapar. Blender'da ayrı sade hâl yapılmaz. |
-| İstisna | Otomatik sonuç bir modelin silüetini bozarsa yalnızca o model için Blender'da elle sade hâl yapılır ve LOD Group kullanılır. Unity'nin en sade hâli boydan bağımsız ~60 üçgene iner; büyük yapılarda bu yüzden geçiş göze batarsa (kale kapısı "git gel") önce o modelin en sade kademe sayısı azaltılır. |
-| Küçük dekor | Uzakta tamamen gizlenir. Prefab kurucu en uzun kenarı 4,6 m'ye kadar olan dekoru (yapı, ev, ağaç, tekne değil) seçer, tek kademeli LOD Group kurar (`DekorGizleme.Kur`) ve gölgesini kapatır. Bu modellerde Mesh LOD de açık kalır; ikisi birlikte çalışır (Oturum 28 denemesi): yalnızca gizleme olsaydı yakındaki tarla tam ayrıntıda çizilirdi. Gizlenme mesafesi şimdilik her boyda 300 m. Kamera katman mesafesi kullanılmaz; GPU Resident Drawer'da desteği yok. |
+| Yöntem | Her model tek parça teslim edilir. Uzaklaştıkça dört basamak vardır: tam model → Unity'nin kendi sade hâli (Mesh LOD, "Generate Mesh LODs") → orta mesafe hâli (yalnızca ağır modellerde, aşağıda) → bölge vekili. Hepsi üretilir; teslim edilen modele elle sade hâl eklenmez. |
+| Orta mesafe hâli | Ağır ve çok kopyalı modelde Mesh LOD renk sınırı yüzünden duruyorsa (en az 400 üçgen, kopyalarıyla en az 12.000) rengi koruyan bir sade hâl üretilir (`SadeHal`, `Models/Sade/<Ad>.obj`, üçgenin ~%15–45'i) ve LOD Group'la bağlanır. Geçiş mesafesi boyun 12 katı, 45–130 m. Üretim: menü "Storky/Dunya/Uzak vekiller" 4 → `UzakVekil.py -- i/n sade` → 5. Model değişirse sade hâli de yenilenir. |
+| İstisna | Bu yol bir modelin silüetini bozarsa o modelin sade hâli `Models/Sade`'den silinir ve prefabı yeniden kurulur. Unity'nin en sade hâli boydan bağımsız ~60 üçgene iner; büyük yapılarda bu yüzden geçiş göze batarsa (kale kapısı "git gel") önce o modelin en sade kademe sayısı azaltılır. |
+| Küçük dekor | Uzakta tamamen gizlenir. Prefab kurucu en uzun kenarı 4,6 m'ye kadar olan dekoru (yapı, ev, ağaç, tekne değil) seçer, LOD Group kurar (`DekorGizleme.Kur`) ve gölgesini kapatır. Gizlenme mesafesi boya göredir (Oturum 41): en uzun kenarın 120 katı, en az 80 m, en çok 300 m; eşya o uzaklıkta ekranda ~8 piksele inmiştir. Son %12'lik payda noktalanarak silinir, birden kaybolmaz. Bu modellerde Mesh LOD de açık kalır; ikisi birlikte çalışır. Kamera katman mesafesi kullanılmaz; GPU Resident Drawer'da desteği yok. |
+| Buğday tarlası | Gizlenmez; 160 m'den sonra üstü alçak piramitli düz bir kütleye geçer (`TarlaSade`). |
 | Sadeleşme gecikmesi | `meshLodSelectionBias` yalnızca yakından bozulan modelde kullanılır. Şimdi çiçek, buğday, lamba gibi dekorlarda −2 / −3 var; ağır modeller işinde gözden geçirilir. |
 | Renk sınırı | Unity'nin en sade hâlleri palet renklerini siler (cam, panjur, çiçek kaybolur). `LodRenkSiniri` her modelde sade hâlin yüzey rengini tam hâlle karşılaştırır ve rengin bozulduğu kademeden önce durdurur (`maximumMeshLod`, modelin `.meta`sında). Prefab kurucu kendiliğinden uygular; model değişip sınır gevşetilecekse menü "Storky/Dunya/LOD renk sinirini bastan hesapla". Bu yüzden çoğu model uzakta da tam ayrıntıda çizilir; üçgen bütçesine uymak daha da önemlidir (Oturum 37). |
 | Geçiş kontrolü | Geçiş normal uçuş hızında (12–18 m/s) izlenir; göze batan sıçrama varsa Mesh LOD kalitesi veya eşiği ayarlanır. |
-| Uzak adalar | Featherby ve Villamar'ın uzak vekili var (Oturum 33). Kamera adadan 800 m uzaklaşınca asıl ada (arazi ve bölge sahnelerindeki bütün modeller) gizlenir, vekil görünür; 700 m'de geri döner. Gizleme yalnızca renderer kapatarak, karede en fazla 1.500 parça ile yapılır (`AdaVekili`). Vekil iki parçadır: arazi (arazi parçalarının Mesh LOD 3 hâli, `Arazi` materyali) ve yapılar (4 m'den büyük modeller, boyuna göre seçilmiş LOD, `AdaVekilSadelestir.py` ile %45'e sadeleşmiş, `Dunya` materyali). Gölge düşürmez. Ada değişince menüden yeniden üretilir: "Storky/Dunya/Ada vekilleri" 1 → Blender `Kaynak/Blender/AdaVekilleri.blend` → 2 → 3. Keşif adaları, adacıklar ve kayalıklar tek arazi parçası olduğu için vekil almaz; Mesh LOD yeter. |
+| Uzak vekiller | Her bölge sahnesinin tek parça sade hâli (vekil) var; keşif adaları dahil (Oturum 41). Kamera bölgenin sınırından 450 m uzaklaşınca bölgedeki bütün modeller kapanır, vekil görünür; 400 m'de geri döner. İki ana adanın arazisi için mesafe 800 m, dönüş 750 m. Yalnızca renderer kapanır (çarpışma kalır), karede en fazla 300 parça işlenir; vekil, asılların hepsi açılana kadar durur (`UzakVekiller`, `Dunya` sahnesinde). Gölge düşürmez. Bir bölge gözle görülür değişince yeniden üretilir: menü "Storky/Dunya/Uzak vekiller" 1 → `blender -b --factory-startup -P Kaynak/Blender/UzakVekil.py -- i/n` (n parça aynı anda çalışabilir) → 2 → 3. |
 | Uzak sınır | Kameranın görüş mesafesi ~6.000 m; diğer ana ada her yerden silüet olarak görünür ve yön bulmaya yardım eder. Uzaklık arttıkça atmosfer sisi renkleri gök rengine çeker; harita kenarındaki yoğun sis ayrıdır. |
-| Gölge | Gölge mesafesi 300 m, 4 kademe, 4096, yumuşak kenar; uçuş yüksekliğinde de yer gölgeleri görünür. Küçük dekor, yollar, bulutlar ve uzak ada vekilleri gölge düşürmez. |
+| Gölge | Gölge mesafesi 300 m, 4 kademe, 4096, yumuşak kenar; uçuş yüksekliğinde de yer gölgeleri görünür. Küçük dekor, tarlalar, yollar, bulutlar ve uzak vekiller gölge düşürmez. |
 
 ## 6. Topoloji ve mesh temizliği
 
@@ -278,7 +280,7 @@ Bir varlık repoya girmeden önce:
 | Boyut | Sabit sınır yok; her varlık bu belgedeki bütçeye uyduğu sürece oyun kendiliğinden küçük kalır. |
 | Çizim düzeni | URP Forward+, SRP Batcher ve GPU Resident Drawer açık (BRG Keep All), static batching kapalı. Çevrenin tamamı tek materyal (`Dunya`) ve tek palet dokusu; arazi `Arazi`. |
 | Ölçüm | Karar yalnızca Windows derlemesindeki ölçümle verilir. Play modu (editör) sayıları karar için kullanılmaz ve kaydedilmez (Safa, Oturum 33). Derleme her açılışta exe'nin yanındaki `Olcumler/`'e saniyede bir satır CSV yazar (FPS, kare süresi, CPU ve GPU ms, takılma, konum, ada, bölge). Gelen dosyalar `Others/Storky-Others/Olcumler/`'e konur ve Unity'de "Storky/Olcum haritasi" ile açılır (uçuş yolu FPS rengiyle, takılmalar, en kötü 10 an, bölge tablosu). Oyunda Ayarlar > Graphics > FPS Counter ve Details anlık değeri gösterir. |
-| Ölçüm yeri | Her ölçümde aynı yol: Featherby kasabası üstünde alçak uçuş, adanın tamamını gören yüksek uçuş, ada dışından diğer adaya bakış. |
+| Ölçüm yeri | Derleme `-olcumTuru` ile açılınca kendi kendine 14 sabit noktada ve 4 uçuş yolunda ölçer, sonucu yazıp kapanır (`OlcumTuru`, Oturum 41). İki derleme hep bu turla karşılaştırılır. |
 
 ### Grafik ayarı
 
@@ -292,8 +294,11 @@ Oyun şimdilik tek ayarla çalışır (Safa, Oturum 33): QualitySettings'te tek 
 | SSAO | Açık; kaynak derinlik, opak çizimden sonra, 2 örnek |
 | Bloom, renk ayarı, ton eşleme | Açık |
 | Mesh LOD eşiği | 1 (büyüdükçe erken sadeleşir) |
-| Küçük dekor | 300 m'de gizlenir |
-| Uzak ada vekili | 800 m'den uzakta |
+| Küçük dekor | Boyuna göre 80–300 m'de gizlenir |
+| Uzak vekil | Bölge 450 m'den, ana ada arazisi 800 m'den uzakta |
+| Çok küçük görünen mesh | Ekranın %0,4'ünden küçükse çizilmez |
+| Kameranın görmediği yer | Kamera açısının dışı çizilmez (GPU Resident Drawer). GPU occlusion culling kapalı: üçgeni 1,3 milyon azalttı ama kareyi yavaşlattı (Oturum 41) |
+| Kapalı URP özellikleri | Opak doku kopyası, ek ışık gölgesi, light cookie ve layer, lens flare, yansıma karıştırma, adaptive performance (oyunda kullanan yok) |
 | Görüş mesafesi | 6 km |
 | Su (derinlik rengi, kıyı köpüğü) | Açık |
 

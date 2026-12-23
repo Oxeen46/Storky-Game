@@ -86,11 +86,13 @@ namespace Storky.Editor
             EditorUtility.ClearProgressBar();
         }
 
-        [MenuItem("Storky/Dunya/Uzak vekiller/3 Vekilleri sahneye kur")]
+        [MenuItem("Storky/Dunya/Uzak vekiller/3 Vekilleri iceri al ve sahneye kur")]
         static void VekilleriSahneyeKur()
         {
             Scene dunya = DunyaSahnesi();
             if (!dunya.IsValid()) return;
+            KlasorHazirla();
+            IceriAl(Path.Combine(Path.GetDirectoryName(CalismaKlasoru()), "Cikti"), vekilKlasoru);
 
             GameObject kok = System.Array.Find(dunya.GetRootGameObjects(), g => g.name == vekilKokAdi);
             if (kok != null) Object.DestroyImmediate(kok);
@@ -115,6 +117,16 @@ namespace Storky.Editor
             }
             EditorSceneManager.MarkSceneDirty(dunya);
             Debug.Log("[UzakVekil] " + bilesen.vekiller.Count + " vekil kuruldu.");
+        }
+
+        // Blender'in yazdigi OBJ'leri projeye kopyalar; klasor yoksa projedekiler kalir
+        public static int IceriAl(string kaynak, string hedef)
+        {
+            if (!Directory.Exists(kaynak)) return 0;
+            string[] dosyalar = Directory.GetFiles(kaynak, "*.obj");
+            foreach (string dosya in dosyalar) File.Copy(dosya, hedef + "/" + Path.GetFileName(dosya), true);
+            AssetDatabase.Refresh();
+            return dosyalar.Length;
         }
 
         // Golge dusurmez, statik bayrak almaz, editorde kapalidir (oyunda UzakVekiller acar)

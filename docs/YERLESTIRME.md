@@ -12,7 +12,7 @@ Dış dünyadaki her modelin yeri, yönü ve ölçeği hesaplandı. Unity'de ell
 | `Yerlesim_Uretilen.json` | Yollar, alanlar, parseller, görev ve teslimat noktaları, kapı yerleri |
 | `ModelKatalog.json` | Her modelin kaynak FBX'i, taban ölçüsü, yüksekliği, üçgeni ve çarpışması olup olmadığı. Hangi sürümün kullanılacağını da bu dosya söyler |
 
-Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P YukseklikHaritasi.py` → `node PlanCiz.mjs` → gerekiyorsa `AraziUret.py`. Arazi değişince Unity'de bölgeler yeniden dizilir, çim engelleri, harita ve uzak ada vekilleri yenilenir.
+Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P YukseklikHaritasi.py` → `node PlanCiz.mjs` → gerekiyorsa `AraziUret.py`. Arazi değişince Unity'de bölgeler yeniden dizilir, çim engelleri, harita ve uzak vekiller yenilenir (MODEL_STANDARDI bölüm 5).
 
 `Yerlesim.json` alanları (Oturum 38): yolda `yaya: true` taş döşeli dükkân sokağıdır; `teraslar` yolun sonundaki seyir dairesidir. Tarla ve hobi bahçesi çiti kendiliğinden kapalı çizilir, her kenarın ortasında 2 çitlik boşluk kalır; çit ve ekin kuma gelmemelidir.
 
@@ -77,12 +77,13 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 
 **Sadeleşme:** Uzaktaki sadeleşmeyi prefab kurucu ayarlar (MODEL_STANDARDI bölüm 5). Model model sayılar: [ModelSayim.md](DunyaPlani/ModelSayim.md) (Oturum 27, eski).
 
-**Hareketli parçalar:** CanKulesi02 (can), AvciTekne01 (projektör), YelkenliKus01 (yelken), MeyveTezgahi01 (tente), PipBayragi01 ve Hamak01 (kumaş), Salincak01 (oturaklar), BoruVana01 (çark), KusBahceKapisi01 (kanatlar), DegirmenKanat01. Pivot ayrıntısı: `Others/Storky-Others/YeniVarliklar/2026-12-13_OKUBENI.md`.
+**Hareketli parçalar:** CanKulesi02 (can), AvciTekne01 (projektör), YelkenliKus01 (yelken), MeyveTezgahi01 (tente), PipBayragi01 ve Hamak01 (kumaş), Salincak01 (oturaklar), DegirmenKanat01. Pivot ayrıntısı: `Others/Storky-Others/YeniVarliklar/2026-12-13_OKUBENI.md`.
 
 ## Bilerek yerleştirilmeyenler
 
-- **Yol araziye çizildiği için yedek:** KaldirimDuz01, KaldirimKose01, KaldirimRampa01, RihtimKose01, YuruyusYoluKose01.
-- **Aynı işin ikinci modeli:** Basamak02, BatikTekne02, EskiCizme02, BuyukAgac02, Yelkenli01, Tente01.
+- **Yol araziye çizildiği için yedek:** YuruyusYoluKose01.
+- **Aynı işin ikinci modeli:** BatikTekne02, EskiCizme02.
+- **Projeden çıkarılanlar (Oturum 41, 39 model):** hiçbir sahnede, betikte veya görevde kullanılmıyordu. `ModelKatalog.json`'da `"kullanilmaz": true`. Biri gerekirse FBX'i `Others/Storky-Others/Modeller`'den geri konur, işaret kaldırılır, prefab yeniden kurulur.
 - **Efekt ve oyun nesnesi:** bulutlar (sahnede zaten var); Dalga01, deniz üstünde engel olarak oyun sırasında çıkar.
 - **İç mekân ve görev anında çıkanlar:** Gardirop01, Kitaplik01, Koltuk01, Yatak01, Soba01, MudurMasasi01, MudurKoltugu01, BesikMakinesi01, KumandaPaneli01, MasaLambasi01, MantarPano01, DosyaYigini01, Damga01, Mektup01, Caydanlik01, PipKupasi01, FizzberrySisesi01, Mandolin01 ve 02, Tuba01.
 
