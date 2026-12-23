@@ -5,27 +5,28 @@
 #   blender -b --factory-startup -P Kaynak/Blender/IcMekanFabrika.py -- [Ad1 Ad2 ...]
 # Çıktı: Others/Storky-Others/Modeller/KararAlinmadi/2026-12-17/ (FBX + önizleme), .blend'ler _Blend/ içinde.
 #
-# Salon 44 x 26 m, duvar 9 m, üstünde 3 bölmeli testere dişi cam çatı (tepe 13 m). Giriş kapısı ön (+Y)
-# duvarın ortasında; sol (-X) duvarda girilmeyen büyük kapı. Arka duvar boyunca sağda asma kat (taban 2,8 m),
+# Salon 44 x 26 m, duvar 9 m. Dış modelle (BuyukYapilar.py, FabrikaAnaBina01) aynı düzen, küçük ölçüde (Oturum 42):
+# 6 bölmeli testere dişi çatı (eğik yüz kapalı, yalnızca +X'e bakan dik yüz cam; tepe 12 m), tuğla alınlıklar,
+# tek kapı ön (+Y) duvarın ortasında (kemerli, çift kanat), pencereler yüksekte. Ofisin arkasındaki 3 pencere yok. Arka duvar boyunca sağda asma kat (taban 2,8 m),
 # ucunda Simoné'nin ofisi (kapısız geçit, salona bakan açık pencereli duvar). Pivot zeminin ortası.
 # Duvarlar ve çatı tek yüzlü, içe bakar (kamera hep içeride).
 
 exec(open(r"C:\Users\SafaMaras\Documents\GitHub\Storky-Game\Kaynak\Blender\KaliteKiti.py", encoding="utf-8").read())
 
-CIKTI = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\KararAlinmadi\2026-12-22"
-TARIH = "2026-12-22"
+CIKTI = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\KararAlinmadi\2026-12-23"
+TARIH = "2026-12-23"
 BEGENDIM = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\Begendim"
 
 
 # ---------------------------------------------------------------- Ölçüler
 GX, GY = 44.0, 26.0              # salon iç ölçüsü
 DUVAR = 9.0                      # duvar yüksekliği
-TEPE = 13.0                      # testere dişinin tepesi
-BOLME = 3
+TEPE = 12.0                      # testere dişinin tepesi
+BOLME = 6
 DERIN = 0.45                     # pencere ve kapı açıklığının duvardaki derinliği
 TUGLA, TUGLA_KOYU, KREM, TAS = "D8.8", "D8.7", "D7.2", "D6.8"
-PENCERE = (2.5, 5.7, 1.5)        # genişlik, kemer tepesine kadar boy, eşik
-YUKSEK_PENCERE = (2.5, 4.5, 3.8) # asma kat hizasında arka duvar
+PENCERE = (2.1, 4.3, 3.25)       # genişlik, kemer tepesine kadar boy, eşik (dıştaki gibi kapıdan yüksekte)
+KAPI = (2.9, 3.75)               # dıştaki kapıyla aynı ölçü
 ASMA_Z = 2.8                     # asma kat tabanı
 ASMA = (2.0, GX / 2, -GY / 2, -7.5)          # x0, x1, y0, y1
 OFIS = (15.5, GX / 2 - 0.3, -GY / 2 + 0.3, -8.0)   # x0, x1, y0, y1 (salon duvar ayaklarının önünde)
@@ -78,29 +79,56 @@ def pencere(n, x, z, w, h, cam_parca):
     n.govde()
 
 
-def kapi(n, x, w, h):
-    """Çift kanatlı büyük tahta kapı (açılmaz): tahtalar, demir kuşaklar, halka kulplar."""
-    pano(n, x - w / 2, x + w / 2, 0, h, -0.32, "D3.2", (0, 1, 0))
-    m = max(4, round(w / 0.45))
-    for i in range(m):
-        a = x - w / 2 + w * i / m
-        n.kutu((a + w / m / 2, -0.3, h / 2), (w / m - 0.03, 0.04, h - 0.05), ("D3.2", "D3.3", "D3.1")[i % 3])
-    n.kutu((x, -0.27, h / 2), (0.08, 0.05, h), "D3.0")
-    for z in (0.6, h / 2, h - 0.6):
-        n.kutu((x, -0.26, z), (w - 0.1, 0.04, 0.14), "D11.1")
+def kemer_cerceve(n, x, z, w, h, t, d, renk, k=10):
+    """Kemerli açıklığın duvardan d kadar çıkan kalın çerçevesi (dış modeldeki gibi)."""
+    I = kemer_cev(x, z, w, h)
+    D = kemer_cev(x, z, w + 2 * t, h + t)
+    m = len(I)
+    P = [(a, d, b) for a, b in I] + [(a, d, b) for a, b in D] + [(a, 0, b) for a, b in I] + [(a, 0, b) for a, b in D]
+    F = []
+    for i in range(m - 1):
+        j = i + 1
+        F += [(m + i, m + j, j, i), (i, j, 2 * m + j, 2 * m + i), (3 * m + i, 3 * m + j, m + j, m + i)]
+    n.ag(P, F, renk, kapali=False)
+
+
+def kapi(n, x, w, h, cam_parca):
+    """Dıştaki kapının iç yüzü (açılmaz): kemerli, çift kanat, kanatlarda küçük camlar, üstte yelpaze cam."""
+    y, r = -0.3, w / 2
+    zc = h - r                                                        # kemerin başladığı yer: kanatların üstü
+    kw = r - 0.03                                                     # kanat genişliği
     for s in (-1, 1):
-        n.halka(0.1, 0.13, 0, 0.03, "D11.2", kenar=8, c=(x + s * 0.3, -0.24, h * 0.45), don=(-90, 0, 0))
-    n.kutu((x, -0.16, h + 0.135), (w + 0.5, 0.3, 0.3), "D3.12")   # lento
+        c = x + s * (0.015 + kw / 2)
+        z0, z1, a = 1.2, zc - 0.28, kw / 2 - 0.22                     # cam boşluğu
+        n.kutu((c, y, z0 / 2 + 0.01), (kw, 0.1, z0 - 0.02), "D3.3", alt=False)
+        n.kutu((c, y, (z1 + zc) / 2), (kw, 0.1, zc - z1), "D3.3")
+        for q in (-1, 1):
+            n.kutu((c + q * (a + 0.11), y, (z0 + z1) / 2), (0.22, 0.1, z1 - z0), "D3.3", alt=False)
+        n.kutu((c, y, (z0 + z1) / 2), (0.07, 0.08, z1 - z0), "D3.2", alt=False)
+        n.kutu((c, y + 0.07, 0.62), (kw - 0.36, 0.05, 0.72), "D3.2")  # tabla
+        for zz in (0.14, z0 - 0.08):
+            n.kutu((c, y + 0.065, zz), (kw - 0.04, 0.04, 0.09), "D11.1")
+        n.silindir((x + s * 0.14, y + 0.13, 0.95), (x + s * 0.14, y + 0.13, 1.4), 0.035, "D11.10", 6)
+        for zz in (1.0, 1.35):
+            n.kutu((x + s * 0.14, y + 0.09, zz), (0.04, 0.1, 0.04), "D11.9")
+    n.kutu((x, y + 0.02, zc + 0.06), (w, 0.16, 0.14), KREM)
+    for i in (1, 2, 3):                                               # yelpaze kayıtları
+        q = math.pi * i / 4
+        cubuk(n, (x, y, zc + 0.1), (x + math.cos(q) * r, y, zc + math.sin(q) * r), KREM, 0.045)
+    kemer_cerceve(n, x, 0, w, h, 0.24, 0.12, KREM)
+    n.parca(cam_parca)
+    yuz(n, [(a, y - 0.02, b) for a, b in kemer_cev(x, 0.02, w, h - 0.02)], "D11.14", (0, 1, 0))
+    n.govde()
 
 
 def duvar_kur(n, L, delikler, kapilar, bantlar=True, ust=DUVAR, cam_parca=""):
     """delikler: [(x, z, w, h)] kemerli pencereler; kapilar: [(x, w, h)]."""
-    hepsi = [(x, z, w, h, True) for x, z, w, h in delikler] + [(x, 0.0, w, h, False) for x, w, h in kapilar]
+    hepsi = [(x, z, w, h, True) for x, z, w, h in delikler] + [(x, 0.0, w, h, True) for x, w, h in kapilar]
     n.duvar(-L / 2, L / 2, 0, ust, hepsi, TUGLA, derin=DERIN, cam=None, pervaz=TUGLA_KOYU)
     for x, z, w, h in delikler:
         pencere(n, x, z, w, h, cam_parca)
     for x, w, h in kapilar:
-        kapi(n, x, w, h)
+        kapi(n, x, w, h, cam_parca)
     # ayaklar (pilastr): açıklıkların arasına ve köşelere
     acik = sorted([(x, w / 2) for x, z, w, h in delikler] + [(x, w / 2) for x, w, h in kapilar])
     yerler = [-L / 2 + 0.35, L / 2 - 0.35]
@@ -116,7 +144,7 @@ def duvar_kur(n, L, delikler, kapilar, bantlar=True, ust=DUVAR, cam_parca=""):
         n.kutu((x, 0.14, ust / 2), (0.7, 0.28, ust), TUGLA_KOYU, alt=False)
     if not bantlar:
         return
-    bosluk = sorted([(x - w / 2 - 0.05, x + w / 2 + 0.05) for x, w, h in kapilar])
+    bosluk = sorted([(x - w / 2 - 0.24, x + w / 2 + 0.24) for x, w, h in kapilar])
     parcalar, bas = [], -L / 2
     for a, b in bosluk:
         parcalar.append((bas, a))
@@ -126,7 +154,7 @@ def duvar_kur(n, L, delikler, kapilar, bantlar=True, ust=DUVAR, cam_parca=""):
         if b - a < 0.05:
             continue
         n.kutu(((a + b) / 2, 0.05, 0.225), (b - a, 0.1, 0.45), TAS, alt=False)       # taş süpürgelik
-        n.kutu(((a + b) / 2, 0.06, 1.42), (b - a, 0.12, 0.1), KREM, alt=False)       # eşik kuşağı
+        n.kutu(((a + b) / 2, 0.06, PENCERE[2] - 0.17), (b - a, 0.12, 0.1), KREM, alt=False)       # eşik kuşağı
     n.kutu((0, 0.16, ust - 0.2), (L, 0.32, 0.4), KREM)                               # üst korniş
 
 
@@ -143,69 +171,19 @@ def FabrikaIc():
         yuz(n, [(x, -hy, 0), (pano_x1, -hy, 0), (pano_x1, hy, 0), (x, hy, 0)], ("D3.3", "D3.4")[i % 2], (0, 0, 1))
         x, i = pano_x1, i + 1
     w, h, z = PENCERE
-    yw, yh, yz = YUKSEK_PENCERE
-    # ön duvar (giriş kapısı ortada); yerel x = -dünya x
+    # ön duvar: tek giriş kapısı ortada, iki yanında 5'er pencere; yerel x = -dünya x
     with n.yer((0, hy, 0), (0, 0, 180)):
-        duvar_kur(n, GX, [(s * a, z, w, h) for a in (6.5, 12.5, 18.5) for s in (-1, 1)], [(0.0, 4.5, 5.0)], cam_parca=cam)
-    # arka duvar: solda alçak pencereler, asma kat hizasında yüksek pencereler
+        duvar_kur(n, GX, [(s * (4.3 + 3.8 * k), z, w, h) for k in range(5) for s in (-1, 1)], [(0.0, *KAPI)], cam_parca=cam)
+    # arka duvar: dışta 11 pencere; en sağdaki ikisi ofisin arkasında kalır
     with n.yer((0, -hy, 0), (0, 0, 0)):
-        duvar_kur(n, GX, [(-18.5, z, w, h), (-12.5, z, w, h), (-6.5, z, w, h), (4.5, yz, yw, yh), (10.5, yz, yw, yh)], [],
-                  cam_parca=cam)
-    # sol duvar (girilmeyen büyük kapı); yerel x = -dünya y
+        duvar_kur(n, GX, [(3.8 * k, z, w, h) for k in range(-5, 4)], [], cam_parca=cam)
+    # sol duvar: 5 pencere; yerel x = -dünya y
     with n.yer((-hx, 0, 0), (0, 0, -90)):
-        duvar_kur(n, GY, [(-3.0, z, w, h), (-9.5, z, w, h)], [(5.0, 4.5, 5.0)], cam_parca=cam)
-    # sağ duvar; yerel x = dünya y
+        duvar_kur(n, GY, [(4.8 * k, z, w, h) for k in range(-2, 3)], [], cam_parca=cam)
+    # sağ duvar: arkadaki pencere ofisin arkasında kalır; yerel x = dünya y
     with n.yer((hx, 0, 0), (0, 0, 90)):
-        duvar_kur(n, GY, [(-3.5, z, w, h), (3.0, z, w, h), (9.5, z, w, h)], [], cam_parca=cam)
-    # cam sırtlı çatı: her bölme önden arkaya uzanan simetrik bir cam beşik, altında üçgen çelik makaslar
-    B = [-hx + GX * k / BOLME for k in range(BOLME + 1)]
-    kesit = [(-0.05, -0.12), (0.05, -0.12), (0.05, 0), (-0.05, 0)]
-    for k in range(BOLME):
-        x0, x1 = B[k], B[k + 1]
-        xm = (x0 + x1) / 2
-        for xa, za, xb, zb in ((x0, DUVAR, xm, TEPE), (xm, TEPE, x1, DUVAR)):
-            nd = Vector((zb - za, 0, -(xb - xa))).normalized()       # camın içe (aşağı) bakan normali
-            if nd.z > 0:
-                nd = -nd
-            n.parca(cam)                                            # çatı camı pencere parçasında: arkasında gök görüntüsü (Oturum 34)
-            yuz(n, [(xa, -hy, za), (xb, -hy, zb), (xb, hy, zb), (xa, hy, za)], "D11.15", tuple(nd))
-            n.govde()
-            for j in range(1, 12):                                  # kayıtlar: eğim boyunca
-                y = -hy + GY * j / 12
-                n.boru([(xa, y, za), (xb, y, zb)], 1.0, "D11.2", kesit=kesit, yukari=tuple(-nd))
-            p = Vector(((xa + xb) / 2, 0, (za + zb) / 2))           # kayıt: enine
-            n.boru([tuple(p - Vector((0, hy, 0))), tuple(p + Vector((0, hy, 0)))], 1.0, "D11.2", kesit=kesit,
-                   yukari=tuple(-nd))
-        for y in (hy, -hy):                                         # ön ve arka cam alınlık
-            s = -math.copysign(1, y)
-            n.parca(cam)
-            yuz(n, [(x0, y, DUVAR), (x1, y, DUVAR), (xm, y, TEPE)], "D11.15", (0, s, 0))
-            n.govde()
-            for a, b in (((x0, DUVAR), (xm, TEPE)), ((xm, TEPE), (x1, DUVAR)), ((xm, DUVAR), (xm, TEPE))):
-                cubuk(n, (a[0], y + s * 0.06, a[1]), (b[0], y + s * 0.06, b[1]), "D11.2", 0.08)
-            for t in (0.25, 0.75):
-                xx = x0 + (x1 - x0) * t
-                cubuk(n, (xx, y + s * 0.06, DUVAR), (xx, y + s * 0.06, DUVAR + (TEPE - DUVAR) * 0.5), "D11.2", 0.05)
-        n.kutu((xm, 0, TEPE - 0.12), (0.22, GY, 0.24), "D11.1")      # mahya kirişi
-        for x in (x0, x1):                                          # dere ve saçak kirişleri
-            n.kutu((x, 0, DUVAR + 0.02), (0.5, GY, 0.3), "D11.1")
-        for y in (-8.7, -2.9, 2.9, 8.7):                            # makaslar
-            zb = DUVAR - 0.15
-
-            def P(t):                                               # üst başlık üstünde nokta (t: 0 sol, 0.5 mahya, 1 sağ)
-                return (x0 + (x1 - x0) * t, y, DUVAR + (TEPE - DUVAR) * (1 - abs(2 * t - 1)) - 0.18)
-
-            def A(t):                                               # alt başlık üstünde nokta
-                return (x0 + (x1 - x0) * t, y, zb)
-            cubuk(n, A(0.02), A(0.98), "D11.2", 0.1)
-            cubuk(n, P(0.0), P(0.5), "D11.2", 0.11)
-            cubuk(n, P(0.5), P(1.0), "D11.2", 0.11)
-            cubuk(n, A(0.5), P(0.5), "D11.2", 0.07)
-            for t in (0.25, 0.75):
-                cubuk(n, A(t), P(t), "D11.2", 0.05)
-                cubuk(n, A(t), P(0.5 + (t - 0.5) * 0.02), "D11.2", 0.05)
-            for t in (0.0, 1.0):                                    # duvara oturan dökme ayaklar
-                n.kutu((x0 + (x1 - x0) * t, y, DUVAR - 0.35), (0.5, 0.45, 0.4), "D11.1")
+        duvar_kur(n, GY, [(4.8 * k, z, w, h) for k in range(-1, 3)], [], cam_parca=cam)
+    cati(n, cam)
     asma_kat(n)
     ofis(n)
     # çarpışma
@@ -216,6 +194,48 @@ def FabrikaIc():
         n.c_kutu(c, b)
     n.bitir("", gorunus=[((0.35, 0.75, 1.0), 1.1), ((-0.45, -0.7, 1.0), 1.1), ((0.02, 0.03, 1), 1.0)],
             leylek=False, zemin=False)
+
+
+def cati(n, cam):
+    """Testere dişi çatının içi: her bölmede sırttan (x1) dereye (x0) inen tahta kaplı kapalı yüz, x1'de dik cam."""
+    hx, hy, G = GX / 2, GY / 2, GX / BOLME
+    egim = (TEPE - DUVAR) / G
+    zc0, zc1 = DUVAR + 0.45, TEPE - 0.3                                # camın altı ve üstü
+    for k in range(BOLME):
+        x0, x1 = -hx + G * k, -hx + G * (k + 1)
+        asagi = Vector((egim, 0, -1)).normalized()
+
+        def E(x):
+            return DUVAR + (x - x0) * egim
+        for i in range(8):                                             # kaplama tahtaları (önden arkaya)
+            a, b = x0 + G * i / 8, x0 + G * (i + 1) / 8
+            yuz(n, [(a, -hy, E(a)), (b, -hy, E(b)), (b, hy, E(b)), (a, hy, E(a))], ("D3.5", "D3.4")[i % 2], tuple(asagi))
+        for y in (hy, -hy):                                            # tuğla alınlıklar
+            yuz(n, [(x0, y, DUVAR), (x1, y, DUVAR), (x1, y, TEPE)], TUGLA, (0, -math.copysign(1, y), 0))
+        # dik cam: alt ve üst kiriş, kayıtlar
+        n.kutu((x1 - 0.06, 0, (DUVAR + zc0) / 2), (0.24, GY, zc0 - DUVAR), KREM)
+        n.kutu((x1 - 0.06, 0, (zc1 + TEPE) / 2), (0.24, GY, TEPE - zc1), KREM)
+        n.kutu((x1 - 0.04, 0, (zc0 + zc1) / 2), (0.08, GY, 0.09), KREM)
+        for i in range(12):
+            y = -hy + GY * i / 11
+            n.kutu((x1 - 0.05, max(-hy + 0.06, min(hy - 0.06, y)), (zc0 + zc1) / 2), (0.12, 0.12, zc1 - zc0), KREM, alt=False)
+        n.parca(cam)
+        yuz(n, [(x1, -hy, zc0), (x1, hy, zc0), (x1, hy, zc1), (x1, -hy, zc1)], "D11.15", (-1, 0, 0))
+        n.govde()
+        n.kutu((x0 + (0.25 if k == 0 else 0), 0, DUVAR - 0.05), (0.5, GY, 0.3), "D11.1")    # dere kirişi
+        for y in (-8.7, -2.9, 2.9, 8.7):                               # çelik makas
+            zb = DUVAR - 0.15
+            ust = lambda x: (x, y, E(x) - 0.14)
+            cubuk(n, (x0, y, zb), (x1, y, zb), "D11.2", 0.1)
+            cubuk(n, ust(x0 + 0.1), ust(x1 - 0.2), "D11.2", 0.1)
+            cubuk(n, (x1 - 0.25, y, zb), (x1 - 0.25, y, TEPE - 0.2), "D11.2", 0.09)
+            for t in (1 / 3, 2 / 3):
+                cubuk(n, (x0 + G * t, y, zb), ust(x0 + G * t), "D11.2", 0.055)
+                cubuk(n, (x0 + G * t, y, zb), ust(x0 + G * (t + 1 / 3) - 0.25), "D11.2", 0.05)
+    n.kutu((hx - 0.25, 0, DUVAR - 0.05), (0.5, GY, 0.3), "D11.1")
+    for y in (-8.7, -2.9, 2.9, 8.7):                                   # duvara oturan dökme ayaklar
+        for s in (-1, 1):
+            n.kutu((s * (hx - 0.25), y, DUVAR - 0.4), (0.5, 0.45, 0.45), "D11.1")
 
 
 def asma_kat(n):
@@ -552,16 +572,16 @@ KABLOLAR = [
     ([(1.4, 4.2, 0.3), (1.8, 6.0, None), (2.4, 10.0, None), (2.75, 12.5, None), (2.75, 12.86, 0.3), (2.75, 12.86, 3.7)], 0.05, "D11.0"),
     ([(1.7, 4.0, 0.4), (2.2, 5.8, None), (2.8, 9.8, None), (3.05, 12.5, None), (3.05, 12.86, 0.3), (3.05, 12.86, 3.7)], 0.04, "D13.2"),
     ([(-1.3, 0.3, 0.3), (-1.6, -3.0, None), (-2.1, -9.0, None), (-2.5, -12.4, None), (-2.5, -12.86, 0.3), (-2.5, -12.86, 4.3)], 0.05, "D13.8"),
-    ([(-8.2, -0.55, 0.7), (-8.5, -1.6, None), (-9.6, -7.0, None), (-10.4, -12.4, None), (-10.4, -12.86, 0.3), (-10.4, -12.86, 4.3)], 0.06, "D11.0"),
+    ([(-8.2, -0.55, 0.7), (-8.5, -1.6, None), (-9.6, -7.0, None), (-10.1, -12.4, None), (-10.1, -12.86, 0.3), (-10.1, -12.86, 4.3)], 0.06, "D11.0"),
     ([(-9.5, 0.4, 0.5), (-10.4, -2.6, None), (-11.8, -6.8, None), (-12.4, -8.4, 0.6)], 0.05, "D13.8"),
     ([(-14.5, -9.4, 0.7), (-15.4, -9.0, None), (-16.4, -8.7, 0.9)], 0.06, "D11.0"),
-    ([(16.6, 1.2, 0.45), (18.0, 1.1, None), (21.0, 0.85, None), (21.5, 0.8, None), (21.86, 0.8, 0.3), (21.86, 0.8, 4.3)], 0.05, "D13.8"),
+    ([(16.6, 1.2, 0.45), (18.0, 1.1, None), (21.0, 1.25, None), (21.5, 1.3, None), (21.86, 1.3, 0.3), (21.86, 1.3, 4.3)], 0.05, "D13.8"),
     ([(14.6, 1.9, 0.35), (12.0, 2.6, None), (6.0, 3.3, None), (2.3, 3.8, 0.35)], 0.045, "D11.0"),
     ([(-21.86, -8.3, 4.4), (-21.0, -8.3, 3.5), (-20.4, -8.1, 3.2)], 0.05, "D13.8"),
-    ([(-8.6, -12.86, 6.6), (-8.2, -7.0, 5.0), (-7.4, -1.5, 4.5), (-7.2, -0.2, 4.1)], 0.045, "D11.0"),
+    ([(-8.9, -12.86, 6.6), (-8.2, -7.0, 5.0), (-7.4, -1.5, 4.5), (-7.2, -0.2, 4.1)], 0.045, "D11.0"),
 ]
-KUTULAR = [(2.9, 13.0, 3.95, 180), (-2.5, -13.0, 4.55, 0), (-10.4, -13.0, 4.55, 0), (22.0, 0.8, 4.55, 90),
-           (-22.0, -8.3, 4.65, -90), (-8.6, -13.0, 6.85, 0)]
+KUTULAR = [(2.9, 13.0, 3.95, 180), (-2.5, -13.0, 4.55, 0), (-10.1, -13.0, 4.55, 0), (22.0, 1.3, 4.55, 90),
+           (-22.0, -8.3, 4.65, -90), (-8.9, -13.0, 6.85, 0)]
 
 def egri(P, adim=0.6):
     """Catmull-Rom: noktalardan yumuşak yol; düz uzun parçalar az noktayla geçer."""

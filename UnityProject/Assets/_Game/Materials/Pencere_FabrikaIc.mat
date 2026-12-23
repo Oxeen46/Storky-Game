@@ -27,12 +27,20 @@ Material:
         m_Texture: {fileID: 8900000, guid: a86c0c256c5ca054ea66a15c0ed33ae9, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Uzaklik:
+        m_Texture: {fileID: 8900000, guid: c5fe79fb2a0cb964e857b5936e65fb83, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _CekimYuksekligi: 5.3030663
     - _Donus: 179.0168
+    - _Kayma: 1
     - _KenarParlama: 0.25
     - _Parlaklik: 1
+    - _Pus: 0.05
     m_Colors:
+    - _DisPay: {r: 0, g: 0, b: 0, a: 0}
     - _Renk: {r: 0.92, g: 0.96, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

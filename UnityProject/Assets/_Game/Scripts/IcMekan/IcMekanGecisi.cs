@@ -38,6 +38,7 @@ public class IcMekanGecisi : MonoBehaviour
     readonly List<GameObject> kapatilanlar = new List<GameObject>();
 
     // Leylek içerideyken lamba ışığı alan materyal kopyaları kullanır
+    static readonly int idIcKonum = Shader.PropertyToID("_StorkyIcKonum");   // pencere manzarası (PencereKupHarita)
     static readonly int idIcMekan = Shader.PropertyToID("_IcMekan");
     readonly Dictionary<Material, Material> icMateryaller = new Dictionary<Material, Material>();
     readonly List<(Renderer cizici, Material[] eski)> degisenler = new List<(Renderer, Material[])>();
@@ -92,6 +93,7 @@ public class IcMekanGecisi : MonoBehaviour
             disKapi = kapi;
             sahne = yeni;
             DunyayiKapat(ic);
+            Shader.SetGlobalVector(idIcKonum, Vector3.up * icYukseklik);
             SceneManager.SetActiveScene(ic);
             leylek.IcMekan = true;
             leylek.KosmaKapali = !sahne.kosmaAcik;
@@ -129,6 +131,7 @@ public class IcMekanGecisi : MonoBehaviour
         kapatilanlar.Clear();
         SceneManager.SetActiveScene(dunyaSahnesi);
         SceneManager.UnloadSceneAsync(ic);
+        Shader.SetGlobalVector(idIcKonum, Vector4.zero);
         sahne = null;
         disKapi = null;
 

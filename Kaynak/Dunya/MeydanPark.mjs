@@ -242,9 +242,9 @@ if (Object.values(plan.adalar).some((g) => Object.values(g).some((rs) => rs.some
 {
     const y = new Yer(F, "StorkWorks", "StorkWorks", 0.63), P = genislet(alanNok(F, "Factory Yard"), -0.5), B = genislet(alanNok(F, "StorkWorks Garden"), 3);
     y.temizle(P, (r, tur, p) => !icinde(p, B) && (EV_DEGIL(r, tur) || /^(Boru|BuharKazani|BuharMotoru|DisliMakine|KucukBaca)/.test(r[0])));
-    // giriş yolu: iki yanda ağaçlı tarh, salonun önünde bayraklar
+    // giriş yolu: iki yanda ağaçlı tarh, salonun ön köşelerinde bayraklar
     for (const x of [-2626, -2606]) { y.tarh([[x, 344], [x, 371]], 2, { agac: [["Kiraz01", 1], ["Yaprak02", 0.85]], adet: 4, cicek: 12 }); y.lamba([x + Math.sign(x + 2616) * -3.6, 357.5], [-2616, 357.5]); }
-    y.koy("BayrakDirek02", [-2629.5, 374.8], 180); y.koy("BayrakDirek02", [-2602.5, 374.8], 180);
+    y.koy("BayrakDirek02", [-2662, 375.5], 180); y.koy("BayrakDirek02", [-2578, 375.5], 180);   // ön köşelerde: kapıya iniş hattı boş (Oturum 42)
     for (const [x, z] of [[-2621, 300], [-2611, 318], [-2621, 332]]) y.lamba([x, z], [-2616, z]);
     // güney çimi: çitin içinde ağaç sırası
     y.tarh([[-2686, 299], [-2627, 299]], 3.6, { duvar: false, agac: [["Yaprak03", 0.75], ["Kiraz01", 1], ["Yaprak02", 0.9]], adet: 6 });

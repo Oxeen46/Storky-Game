@@ -154,11 +154,12 @@ namespace Storky.Editor
                     Nokta(kok, "Soba", new Vector3(-1.95f, 0.55f, -2.3f), new Color(1f, 0.5f, 0.2f), 1.6f, 3.5f);
                     break;
                 case "FabrikaIc":
-                    Ortam(new Color(0.78f, 0.8f, 0.84f), new Color(0.72f, 0.7f, 0.7f), new Color(0.58f, 0.5f, 0.46f));
-                    Gunes(kok, new Vector3(52f, 205f, 0f), new Color(1f, 0.93f, 0.8f), 1.4f);
-                    Nokta(kok, "Salon1", new Vector3(-14.7f, 7.5f, 0f), new Color(1f, 0.9f, 0.75f), 14f, 18f);
-                    Nokta(kok, "Salon2", new Vector3(0f, 7.5f, 0f), new Color(1f, 0.9f, 0.75f), 14f, 18f);
-                    Nokta(kok, "Salon3", new Vector3(14.7f, 7.5f, 0f), new Color(1f, 0.9f, 0.75f), 14f, 18f);
+                    Ortam(new Color(0.8f, 0.82f, 0.86f), new Color(0.76f, 0.74f, 0.74f), new Color(0.72f, 0.66f, 0.62f));
+                    // pencereden görünen dünyanın güneşiyle aynı yön (dünya 225, bina 179 derece dönük): arka ve sol pencerelerden girer
+                    Gunes(kok, new Vector3(38f, 46f, 0f), new Color(1f, 0.93f, 0.8f), 1.4f);
+                    Nokta(kok, "Salon1", new Vector3(-14.7f, 4.6f, 0f), new Color(1f, 0.92f, 0.8f), 11f, 18f);
+                    Nokta(kok, "Salon2", new Vector3(0f, 4.6f, 0f), new Color(1f, 0.92f, 0.8f), 11f, 18f);
+                    Nokta(kok, "Salon3", new Vector3(14.7f, 4.6f, 0f), new Color(1f, 0.92f, 0.8f), 11f, 18f);
                     Nokta(kok, "Ofis", new Vector3(18.8f, 4.5f, -10.4f), new Color(1f, 0.85f, 0.65f), 1.5f, 6f);
                     break;
                 default:

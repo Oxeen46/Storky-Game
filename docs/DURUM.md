@@ -8,10 +8,15 @@
 
 ## Sıradaki
 
-### Oturum 42 · pencere görüntüleri ve build uyarısı
+### Oturum 42 · pencere manzarası, fabrikanın içi, duman, bayraklar
 
 - **İç mekân pencere görüntüleri yeniden çekildi:** Storky'nin evi ve fabrika güncel dünyayı gösteriyor; Play'de iki yapının içinden bakıldı. Çekerken Play'e girip ana menüde de Play'e basılır, sonra "Storky/Ic mekan/Pencere goruntulerini cek".
 - **Konsol uyarısı giderildi:** Her build'de çıkan `Hidden/Core/DebugOccluder` uyarısı Unity paketinin kendi shader'ındandı; oyuna girmiyor ama saklı mesajı her build'de yeniden yazılıyordu. `Scripts/Editor/BuildUyariTemizligi.cs` build başlarken siler (deneme build'i 0 uyarı).
+- **Pencere manzarası (Safa test edecek):** Eskiden düz görüntüydü, yürüyünce hepsi birlikte kayıyordu. Şimdi görüntüyle birlikte her noktanın uzaklığı da çekiliyor (`Textures/Pencere/<Ad>_Uzaklik.exr`); yakın hızlı, uzak yavaş kayar. Yüz başına 1024 piksel; duman ve canlılar çekime girmez. Evde kayma 0,55 (`_Kayma`): çit çok yakın, tam ölçüde kenarlar bozuluyor. Fabrikada batı pencerelerinden görünen ince boru ayaklarının kenarı yakından hafif pürüzlü.
+- **Fabrikanın içi dışına uyduruldu (Safa test edecek):** 6 bölmeli testere dişi; eğik yüzler ve alınlıklar kapalı, cam yalnızca dik yüzlerde; tek kapı (kemerli, dıştakiyle aynı ölçü); girilmeyen yan kapı kalktı; pencereler önde 5+5, arkada 9, solda 5, sağda 4 (ofisin arkasındakiler yok). Salonun boyu aynı, çatı tepesi 13 → 12 m. Güneş dışarıdakiyle aynı yönden girer. Model `KararAlinmadi/2026-12-23`te; Safa beğenirse `Begendim`e.
+- **Baca dumanı (Safa test edecek):** Hareket ediyordu ama eşit boyda ve aralıkta topaklar yüzünden donuk görünüyordu. Şimdi boylar farklı, çıkış dalgalı, yükseldikçe genişler, rüzgâra yatar, göğün rengine karışır (`Duman.shader`).
+- **Fabrikanın bayrakları** kapının iki yanından binanın ön köşelerine alındı; kapıya iniş hattı boş. Direğe 16 m/s üstünde çarpmanın yanma olması değişmedi (karar gerekirse Safa'da).
+- **KARARLAR'da eskiyen iki satır (Safa'nın onayı bekleniyor):** "İç mekânlar" (arkada girilmeyen kapalı kapı) ve "Pencereden dışarısı" (fabrikanın çatı camı).
 - **S'den kalan:** Safa'nın build'i (menü, geçişler, RX 560 FPS) ve arkadaşın yeniden testi.
 
 ### Oturum 41 · optimizasyon ve ana menü yapıldı; Safa test edecek

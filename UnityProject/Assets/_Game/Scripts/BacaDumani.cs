@@ -1,7 +1,8 @@
 using UnityEngine;
 
 // Büyük yapıların bacasından çıkan çizgi film dumanı (Safa, Oturum 38: evlerin bacasında duman yok).
-// Duman yuvarlak, low poly topaklardan oluşur: ağızdan küçük doğar, yükselirken büyür, rüzgârla yana kayar, küçülüp kaybolur.
+// Duman yuvarlak, low poly topaklardan oluşur: ağızdan puf puf çıkar, hızla yükselir, büyüyerek rüzgâra yatar, göğün rengine
+// karışıp dağılır. Topaklar eşit boyda ve aralıkla çıkarsa sütun hareket ettiği hâlde donuk görünür; onun için boyları farklıdır, çıkış dalgalanır (Oturum 42).
 // Topaklar saydam değildir; sıralama ve üst üste çizim maliyeti yoktur. Prefab'a YerlesimPrefabKurucu ekler.
 public class BacaDumani : MonoBehaviour
 {
@@ -10,13 +11,13 @@ public class BacaDumani : MonoBehaviour
     public Vector4[] bacalar;
     public Material malzeme;
     [Tooltip("Baca başına saniyede çıkan topak.")]
-    public float siklik = 1.8f;
+    public float siklik = 5.5f;
     [Tooltip("Topağın ömrü (sn).")]
-    public Vector2 omur = new Vector2(5f, 7f);
+    public Vector2 omur = new Vector2(5f, 8f);
     [Tooltip("Ağız yarıçapına göre topağın en büyük çapı.")]
-    public Vector2 boyOrani = new Vector2(2.4f, 3.4f);
+    public Vector2 boyOrani = new Vector2(2.4f, 5.6f);
     [Tooltip("Rüzgârın dumanı ittiği yön ve hız (dünya, m/sn).")]
-    public Vector3 ruzgar = new Vector3(1.1f, 0f, 0.5f);
+    public Vector3 ruzgar = new Vector3(3.2f, 0f, 1.5f);
     [Tooltip("Kamera bundan uzaktaysa duman hesaplanmaz (m); topak orada birkaç pikseldir.")]
     public float gorusMesafesi = 2000f;
 
@@ -51,40 +52,60 @@ public class BacaDumani : MonoBehaviour
         ana.startRotationX = aci;
         ana.startRotationY = aci;
         ana.startRotationZ = aci;
-        ana.maxParticles = Mathf.CeilToInt(siklik * omur.y) + 4;
+        ana.maxParticles = Mathf.CeilToInt(siklik * omur.y * 1.2f) + 4;
 
         var salim = ps.emission;
-        salim.rateOverTime = siklik;
+        // puflar: her döngüde üç kez yoğunlaşır, arada seyrelir ama kopmaz (ortalaması yaklaşık siklik)
+        ana.duration = Random.Range(5.5f, 7f);
+        salim.rateOverTime = new ParticleSystem.MinMaxCurve(siklik * 1.5f, new AnimationCurve(
+            new Keyframe(0f, 0.4f), new Keyframe(0.12f, 1f), new Keyframe(0.28f, 0.35f), new Keyframe(0.42f, 0.95f),
+            new Keyframe(0.6f, 0.4f), new Keyframe(0.78f, 1f), new Keyframe(1f, 0.4f)));
 
         var sekil = ps.shape;
         sekil.enabled = true;
         sekil.shapeType = ParticleSystemShapeType.Circle;
-        sekil.radius = yaricap * 0.25f;
+        sekil.radius = yaricap * 0.45f;
         sekil.rotation = new Vector3(-90f, 0f, 0f);
 
         // Yükselme yukarı çıktıkça yavaşlar; rüzgâr yukarıda etkili olur
-        float yukselme = 1.5f + yaricap * 1.3f;
+        float yukselme = 2f + yaricap * 1.9f;
         var hiz = ps.velocityOverLifetime;
         hiz.enabled = true;
         hiz.space = ParticleSystemSimulationSpace.World;
         // x, y, z aynı eğri türünde olmalı; yoksa Unity hızı uygulamaz
         hiz.x = Egri(ruzgar.x, 0.1f, 1f);
-        hiz.y = Egri(yukselme, 0.75f, 0.5f);
+        hiz.y = Egri(yukselme, 1f, 0.35f);
         hiz.z = Egri(ruzgar.z, 0.1f, 1f);
 
         var boy = ps.sizeOverLifetime;
         boy.enabled = true;
         boy.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
-            new Keyframe(0f, 0.55f), new Keyframe(0.2f, 0.68f), new Keyframe(0.65f, 1f), new Keyframe(1f, 0f)));
+            new Keyframe(0f, 0.4f), new Keyframe(0.3f, 0.68f), new Keyframe(0.75f, 1f), new Keyframe(1f, 0f)));
+
+        // savrulma: topaklar aynı çizgide gitmez
+        var savrulma = ps.noise;
+        savrulma.enabled = true;
+        savrulma.strength = 0.7f + yaricap * 0.5f;
+        savrulma.frequency = 0.16f;
+        savrulma.scrollSpeed = 0.35f;
+        savrulma.quality = ParticleSystemNoiseQuality.Low;
+
+        // dağılma: yaşlandıkça göğün rengine karışır (Duman shader'ı köşe renginin saydamlığını okur)
+        var renk = ps.colorOverLifetime;
+        renk.enabled = true;
+        var gecis = new Gradient();
+        gecis.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+            new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.35f), new GradientAlphaKey(0.2f, 1f) });
+        renk.color = gecis;
 
         var donme = ps.rotationOverLifetime;
         donme.enabled = true;
-        donme.z = new ParticleSystem.MinMaxCurve(-0.35f, 0.35f);
+        donme.z = new ParticleSystem.MinMaxCurve(-0.9f, 0.9f);
 
         var r = go.GetComponent<ParticleSystemRenderer>();
         r.renderMode = ParticleSystemRenderMode.Mesh;
         r.mesh = Topak();
-        r.enableGPUInstancing = false;   // Bulut shader'ı parçacık örneklemesini bilmez
+        r.enableGPUInstancing = false;   // Duman shader'ı parçacık örneklemesini bilmez
         r.alignment = ParticleSystemRenderSpace.World;
         r.sharedMaterial = malzeme;
         r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;

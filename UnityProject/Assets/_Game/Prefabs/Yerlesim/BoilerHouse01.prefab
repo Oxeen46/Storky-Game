@@ -144,10 +144,11 @@ MonoBehaviour:
   - {x: 0, y: 25.5, z: -9, w: 1.5}
   - {x: -10, y: 25.5, z: -9, w: 1.5}
   malzeme: {fileID: 2100000, guid: 720bfd93be7bbfe4f9a7293e520428b0, type: 2}
-  siklik: 1.8
-  omur: {x: 5, y: 7}
-  boyOrani: {x: 2.4, y: 3.4}
-  ruzgar: {x: 1.1, y: 0, z: 0.5}
+  siklik: 5.5
+  omur: {x: 5, y: 8}
+  boyOrani: {x: 2.4, y: 5.6}
+  ruzgar: {x: 3.2, y: 0, z: 1.5}
+  gorusMesafesi: 2000
 --- !u!4 &8962020196458492957 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2944ee0d25a88374a9a0dfa7d29cf2b2, type: 3}

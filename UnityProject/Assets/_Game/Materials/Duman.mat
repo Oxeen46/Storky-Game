@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Duman
-  m_Shader: {fileID: 4800000, guid: cf0b00c16748e074b96fedf74f670689, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0d7b6561f4d82584781d167a566de263, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
