@@ -4,36 +4,102 @@
 
 ### Küçük bir leylek. Büyük bir terfi yarışı.
 
-![Aşama](https://img.shields.io/badge/Aşama-Temiz%20başlangıç-f59e0b?style=flat-square)
+![Aşama](https://img.shields.io/badge/Aşama-Dünya%20ve%20uçuş%20hazır-f59e0b?style=flat-square)
 ![Windows PC](https://img.shields.io/badge/Hedef-Windows%20PC-38bdf8?style=flat-square)
 ![Unity](https://img.shields.io/badge/Unity-6000.3.27f1-a78bfa?style=flat-square)
-![Git LFS](https://img.shields.io/badge/Sanat%20varlıkları-Git%20LFS-34d399?style=flat-square)
+
+<img width="1280" alt="Storky kapak görseli" src="https://github.com/user-attachments/assets/8a022a4e-3405-4034-9600-f150240b5e19" />
 
 </div>
 
-Storky, bebek üretim ve kargolama şirketinde işe başlayan bir leyleğin terfi yarışını anlatan, Windows PC için stilize low poly bir 3D uçuş ve keşif oyunu. Proje temiz bir başlangıçla yeniden kuruluyor; güncel aşama ve sıradaki işler [durum sayfasında](docs/DURUM.md).
+"Seni leylekler getirdi" sözü doğru. Bebekler gizli bir fabrikada üretilir, leylekler de onları kapıya kadar taşır. Storky bu işe yeni girmiş, kirasını zor ödeyen alıngan bir kuryedir ve tek derdi kuryelikten kurtulup terfi almaktır.
 
-<img width="1280" height="640" alt="Storky_GitHub_Kapak" src="https://github.com/user-attachments/assets/8a022a4e-3405-4034-9600-f150240b5e19" />
+**Storky**, Windows için stilize low poly bir 3D uçuş ve keşif oyunu. Mizahı yetişkinlere göre: vardiya, prim, fazla mesai ve şirket bürokrasisi.
 
-## 🎮 Projeyi aç
+> **In English:** Storky is a stylized low poly 3D flying and exploration game for Windows. You play a rookie delivery stork who will do anything for a promotion. In development.
 
-1. Git, Git LFS ve Unity Hub'ı kur. Unity sürümünü [ProjectVersion.txt](UnityProject/ProjectSettings/ProjectVersion.txt) dosyasından doğrula.
+## Oyundan görüntüler
+
+![Storky limanın üstünde süzülüyor](docs/Gorseller/Ucus.jpg)
+
+| Windmill Knoll | Sunny Lagoon |
+| :---: | :---: |
+| ![Tepedeki yel değirmeni](docs/Gorseller/WindmillKnoll.jpg) | ![Palmiyeli lagün](docs/Gorseller/SunnyLagoon.jpg) |
+| **Twisty Canyon** | **Rookstone Fort** |
+| ![Kanyonun içindeki kemer kaya](docs/Gorseller/TwistyCanyon.jpg) | ![Kalenin kapısı ve surları](docs/Gorseller/RookstoneFort.jpg) |
+
+## Öne çıkanlar
+
+- **Uçmak bir denge işi.** Burnunu indir hızlan, kaldır yüksel. Kanat çırpmak ve hızlanmak stamina harcar, termikler seni bedavaya yukarı taşır.
+- **Yaklaşık 10 × 6 km açık dünya.** Kuşların yaşadığı Featherby, insanların yaşadığı Villamar, dört keşif adası ve denizde konacak onlarca kayalık.
+- **Sudan başka her sabit yüzeye konabilirsin.** Çatıya, kayalığa, iskeleye... Hızlı gelirsen kapaklanırsın.
+- **Girilebilen mekânlar.** Storky'nin evi ve bebek fabrikası.
+
+## Kontroller
+
+| Hareket | Gamepad (Xbox) | Klavye ve fare |
+| --- | --- | --- |
+| Yürüme, havada yön | Sol çubuk | W A S D |
+| Kamera | Sağ çubuk | Fare |
+| Zıplama, kalkış, kanat çırpma | A | Sol tık |
+| Koşma, havada hızlanma | RT | Sol Shift |
+| Fren ve konma | LT | Sağ tık |
+| Yana yatma (Air Roll) | LB / RB | Q / E |
+| Etkileşim | X | F |
+| Menü | Start | Esc |
+
+Gamepad önerilir. PlayStation ve Nintendo kolları da tanınır; tuşlar ayarlardan değiştirilebilir.
+
+## Nerede kaldık
+
+- [x] Uçuş, yerde hareket ve kamera
+- [x] Ana adalar ve keşif adaları
+- [x] Ana menü, ayarlar, harita, iki iç mekân
+- [ ] Yaşayan dünya: kuşlar, insanlar, karakterler
+- [ ] Ses ve müzik
+- [ ] Görevler ve hikâye
+- [ ] Son rötuşlar
+
+Ayrıntılı durum: [docs/DURUM.md](docs/DURUM.md)
+
+## Projeyi aç
+
+1. Git, Git LFS ve Unity Hub'ı kur. Gereken sürüm: Unity 6000.3.27f1.
 2. Depoyu klonla; repo kökünde `git lfs install` ve `git lfs pull` çalıştır.
 3. Unity Hub'da **Add project from disk** ile `UnityProject/` klasörünü ekle.
+4. `Assets/_Game/Scenes/Dunya.unity` sahnesini aç ve Play'e bas.
 
-> [!NOTE]
-> Henüz oynanabilir bir sahne yok.
+<details>
+<summary><b>Belgeler ve repo düzeni</b></summary>
 
-## 📂 Belgeler
+<br>
 
-[Durum](docs/DURUM.md) · [Kararlar](docs/KARARLAR.md) · [Model standardı](docs/MODEL_STANDARDI.md) · [Hikâye](docs/HIKAYE.md) · [GDD](docs/Storky_GDD.pdf) · [Gantt şeması](docs/Gantt_Semasi.pdf)
+| Belge | İçerik |
+| --- | --- |
+| [GDD](docs/Storky_GDD.pdf) · [Gantt şeması](docs/Gantt_Semasi.pdf) | Oyunun genel tanımı ve takvim |
+| [Hikâye](docs/HIKAYE.md) · [Karakterler](docs/KARAKTERLER.md) | Hikâye, görevler, karakter listesi (hikâyenin tamamını açık eder) |
+| [Durum](docs/DURUM.md) · [Kararlar](docs/KARARLAR.md) · [Oturum notları](docs/oturumlar/) | Şu anki durum, onaylı kararlar, geçmiş |
+| [Model standardı](docs/MODEL_STANDARDI.md) · [Yerleştirme](docs/YERLESTIRME.md) · [Teknik notlar](docs/TEKNIK.md) | Modellerin, dünyanın ve sistemlerin nasıl yapıldığı |
 
-## 🤖 Ajanlarla çalışma
+| Klasör | İçerik |
+| --- | --- |
+| `UnityProject/` | Oyunun kendisi |
+| `Kaynak/` | Dünyayı ve modelleri üreten betikler ile veriler |
+| `docs/` | Belgeler |
+| `_Legacy/` | Projenin ilk hâli; yalnızca geçmişi görmek için |
 
-Bu repoya giren her ajan önce [AGENTS.md](AGENTS.md)'yi okur: ortak kurallar ve yapılacak işe göre hangi belgelerin okunacağı orada. Ana ajanın (Claude Code) ek kuralları [CLAUDE.md](CLAUDE.md)'de.
+</details>
+
+<details>
+<summary><b>Yapay zekâ ajanlarıyla çalışma</b></summary>
+
+<br>
+
+Bu repoya giren her ajan önce [AGENTS.md](AGENTS.md)'yi okur: ortak kurallar ve işe göre okunacak belgeler oradadır. Ana ajanın ek kuralları [CLAUDE.md](CLAUDE.md)'dedir.
 
 | Yer | İçerik |
 | --- | --- |
-| `.claude/agents/` | Alt ajanlar: `usta` (rutin Unity ve Blender işleri), `kodcu` (C# kodu), `kasif` (salt okuma araştırma) |
-| `.claude/skills/` | İş akışları: `model-hatti`, `gorsel-istek` (istek dosyası ve seçim sayfası), `oturum-kapat` |
-| `.claude/settings.json` | İzinler ve yasaklar |
+| `.claude/agents/` | Alt ajanlar: `usta` (Unity ve Blender), `kodcu` (C#), `kasif` (araştırma) |
+| `.claude/skills/` | İş akışları: `model-hatti`, `gorsel-istek`, `oturum-kapat` |
+
+</details>
