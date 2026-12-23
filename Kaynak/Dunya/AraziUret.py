@@ -277,6 +277,81 @@ def nehirYakin(px, pz, profil):
         dr[i:i + 4096] = np.sqrt(d2[np.arange(len(e)), e])
     return dr, su[en], yari[en]
 
+# Twisty Canyon'ın biçimi (Oturum 40). Koordinatlar ada merkezine göre (x doğu, z kuzey, m).
+KANYON_YARI = 14.0      # kanyon tabanının yarı genişliği; uçuş hattı bundan dar olmaz (m)
+KANYON_DUVAR = 21.0     # duvarın tabandan düzlüğe yatay boyu (m)
+KANYON_TABAN = 3.0      # taban yüksekliği (m)
+KANYON_X = np.arange(-345.0, 345.1, 3.0)
+KANYON_CIZGI = np.stack([KANYON_X, 76.0 * np.sin(KANYON_X / 84.0) + 24.0 * np.sin(KANYON_X / 34.0)], axis=1)
+KANYON_GENIS = [(-320, 45, 12.0), (95, 34, 9.0), (320, 45, 10.0)]   # orta çizgide x, etki yarıçapı, tabana eklenen genişlik: iki ağız ve geniş viraj
+# konma rafları: orta çizgide x, yan (+1 kuzey, -1 güney), yükseklik, boy
+KANYON_RAF = [(-196, 1, 20.0, 30.0), (-92, -1, 27.0, 34.0), (-34, 1, 15.0, 24.0), (128, 1, 24.0, 32.0), (212, -1, 17.0, 30.0)]
+KANYON_MESA = [(118, -66, 25.0, 15.0), (-172, -152, 19.0, 11.0), (232, 104, 17.0, 10.0)]   # düz tepeli kaya: x, z, yarıçap, yükseklik
+KANYON_OMUZ = [(281, 62, 40.0, 19.0), (97, 46, 34.0, 23.0)]   # yalının üstündeki alçak basamak: açı, açı genişliği, kıyıdan boy, yükseklik
+
+def kanyonOlc(px, pz, merkez):
+    """Kanyonun orta çizgisine gerçek uzaklık, en yakın noktanın x'i, yan (+1 kuzey) ve oradaki tabanın yarı genişliği."""
+    lx, lz = px - merkez[0], pz - merkez[1]
+    d, u, yan = np.full(px.shape, np.inf), np.zeros(px.shape), np.ones(px.shape)
+    for (ax, az), (bx, bz) in zip(KANYON_CIZGI[:-1], KANYON_CIZGI[1:]):
+        dx, dz = bx - ax, bz - az
+        t = np.clip(((lx - ax) * dx + (lz - az) * dz) / (dx * dx + dz * dz), 0.0, 1.0)
+        q = np.hypot(ax + t * dx - lx, az + t * dz - lz)
+        m = q < d
+        d[m], u[m], yan[m] = q[m], (ax + t * dx)[m], np.where(dx * (lz - az) - dz * (lx - ax) >= 0, 1.0, -1.0)[m]
+    yari = np.full(px.shape, KANYON_YARI)
+    for gx, r, ek in KANYON_GENIS:
+        yari += ek * (1.0 - yumusak(0.2 * r, r, np.abs(u - gx)))
+    # duvardaki girinti ve çıkıntılar: yalnız dışa doğru, uçuş hattı daralmaz
+    yari += 6.0 * np.clip(fbm(px, pz, 34.0, 811, 2) * 1.6, 0.0, 1.0)
+    return d, u, yan, yari
+
+def kanyonDuzluk(px, pz, merkez, s, kara, tohum):
+    """Kanyon oyulmadan önceki düzlük: güney yanı alçak, düz tepeli kayalar, yalının üstünde basamak."""
+    lx, lz = px - merkez[0], pz - merkez[1]
+    guney = 1.0 - yumusak(-14.0, 14.0, lz - np.interp(lx, KANYON_CIZGI[:, 0], KANYON_CIZGI[:, 1]))
+    kara = 3.0 + (kara - 3.0) * (1.0 - 0.20 * guney)
+    for i, (mx, mz, r, h) in enumerate(KANYON_MESA):
+        d = np.hypot(lx - mx, lz - mz) + 7.0 * fbm(px, pz, 24.0, 830 + i, 2)
+        etek = 1.0 - yumusak(r + 5.0, r + 17.0, d)
+        govde = 1.0 - yumusak(r, r + 6.0, d)
+        kara = kara + h * (0.26 * etek + 0.74 * govde)
+    for i, (aci, genis, boy, h) in enumerate(KANYON_OMUZ):
+        w = aciPenceresi(px, pz, merkez, [{"aci": aci, "genislik": genis}])
+        ic = yumusak(boy - 9.0, boy, s + 7.0 * fbm(px, pz, 40.0, 850 + i, 2) + (1.0 - w) * (boy + 12.0))
+        kara = np.where(w > 0.0, np.minimum(kara, h + 1.2 * fbm(px, pz, 30.0, 860 + i, 2) + np.maximum(kara - h, 0.0) * ic), kara)
+    return kara
+
+def kanyonOy(px, pz, merkez, kara):
+    """Dar yarık: düz taban, dik duvar, seçilen yerlerde konulabilen düz raf."""
+    d, u, yan, yari = kanyonOlc(px, pz, merkez)
+    ust = np.maximum(kara - KANYON_TABAN, 0.0)
+    e = d - yari
+    duvar = ust * yumusak(0.0, KANYON_DUVAR, e)
+    for rx, ry, h, boy in KANYON_RAF:
+        i = int(np.argmin(np.abs(KANYON_CIZGI[:, 0] - rx)))
+        yol = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(KANYON_CIZGI, axis=0).T))])
+        w = (1.0 - yumusak(boy / 2.0, boy / 2.0 + 7.0, np.abs(np.interp(u, KANYON_CIZGI[:, 0], yol) - yol[i]))) * (yan == ry)
+        g = np.minimum(h - KANYON_TABAN, ust)
+        rafli = g * yumusak(0.0, 7.0, e) + (ust - g) * yumusak(17.0, 28.0, e)
+        duvar = duvar * (1.0 - w) + rafli * w
+    return np.minimum(kara, KANYON_TABAN + duvar)
+
+# Sunny Lagoon'un biçimi (Oturum 40)
+LAGUN_KUMUL = [(176, -40, 46.0, 3.8), (-176, 62, 40.0, 3.0), (128, 118, 38.0, 2.6), (-122, -118, 36.0, 2.4)]   # kum tepesi: x, z, yarıçap, yükseklik
+LAGUN_PLAJ = (-14, 106, 70.0, 25.0, 1.9)   # iskelenin başındaki kuş plajı: x, z, yarı en, yarı boy, düz kumun yüksekliği
+LAGUN_ADACIK = (-62, -34, 13.0, 1.35)   # lagündeki kum adacığı: x, z, yarıçap, yükseklik
+
+def lagunIci(px, pz, merkez, tohum):
+    """1: lagün ve kanal suyu, 0: kara. İç kıyı yuvarlak değil, girintili koylardan oluşur."""
+    lx, lz = px - merkez[0], pz - merkez[1]
+    a = np.arctan2(lz, lx / 1.15)
+    k = 1.0 + 0.10 * np.sin(2.0 * a + 2.4) + 0.075 * np.sin(3.0 * a + 0.9) + 0.045 * np.sin(5.0 * a + 1.7)
+    dn = np.hypot(lx / 1.15, lz) / k + 9.0 * fbm(px, pz, 62.0, tohum + 71, 2) + 4.0 * fbm(px, pz, 26.0, tohum + 75, 2)
+    ic = 1.0 - yumusak(80.0, 124.0, dn)
+    agiz = (1.0 - yumusak(16.0, 32.0, np.abs(lx - 20.0 - 9.0 * np.sin(lz / 31.0)) + 5.0 * fbm(px, pz, 34.0, tohum + 73, 2))) * (lz < 0)
+    return np.maximum(ic, agiz)
+
 def kucukProfil(ada):
     R = max(ada["yaricap"])
     ad, H = ada["ad"], ada["yukseklik"]
@@ -355,6 +430,16 @@ def yukseklik(px, pz, poly, merkez, pr, tohum):
     if pr["bolge"] is not None:  # içeride deniz seviyesinin altına inen çukur kalmasın
         taban = (1.2 - 0.8 * np.clip(sazlik, 0.0, 1.0)) * yumusak(6.0, 34.0, s)
         kara = np.where(s > 6.0, np.maximum(kara, taban), kara)
+    if pr.get("kanyon"):
+        kara = kanyonDuzluk(px, pz, merkez, s, kara, tohum)
+    if pr.get("lagun"):
+        kara = kara + 1.3 * fbm(px, pz, 38.0, tohum + 79, 2) * yumusak(8.0, 40.0, s)
+        for kx, kz, r, h in LAGUN_KUMUL:
+            kara = kara + h * (1.0 - yumusak(0.15 * r, r, np.hypot(px - merkez[0] - kx, (pz - merkez[1] - kz) * 1.25) + 0.24 * r * fbm(px, pz, 34.0, tohum + 81, 2))) * yumusak(4.0, 26.0, s)
+        bx, bz, bw, bd, bh = LAGUN_PLAJ
+        g = 0.16 * fbm(px, pz, 28.0, tohum + 83, 2)   # iki uçta geçiş uzundur, su yanında düzlük suya kadar sürer: kıyı basamak yapmaz
+        w = (1.0 - yumusak(0.45, 1.35, np.abs(px - merkez[0] - bx) / bw + g)) * (1.0 - yumusak(0.72, 1.2, np.maximum(pz - merkez[1] - bz, 0.0) / bd + g)) * yumusak(8.0, 52.0, pz - merkez[1])
+        kara = kara + (bh + 0.012 * (pz - merkez[1] - bz) - kara) * w
     if pr.get("hamKara"):
         return kara, s, kumsal, ucurum
 
@@ -429,19 +514,16 @@ def yukseklik(px, pz, poly, merkez, pr, tohum):
 
     # kanyon: adayı kıvrılarak geçen dar yarık
     if pr.get("kanyon"):
-        lx, lz = px - merkez[0], pz - merkez[1]
-        kz = 76.0 * np.sin(lx / 84.0) + 24.0 * np.sin(lx / 34.0)
-        dk = np.abs(lz - kz)
-        kara = np.minimum(kara, 3.0 + (kara - 3.0) * yumusak(14.0, 36.0, dk))
+        kara = kanyonOy(px, pz, merkez, kara)
 
     # lagün: içte deniz suyuyla dolan çukur, güneye açılan ağız
     if pr.get("lagun"):
-        lx, lz = px - merkez[0], pz - merkez[1]
-        dn = np.hypot(lx / 1.15, lz) + 9.0 * fbm(px, pz, 62.0, tohum + 71, 2)
-        ic = 1.0 - yumusak(80.0, 124.0, dn)
-        agiz = (1.0 - yumusak(16.0, 32.0, np.abs(lx - 20.0 - 9.0 * np.sin(lz / 31.0)) + 5.0 * fbm(px, pz, 34.0, tohum + 73, 2))) * (lz < 0)
-        cukur = np.maximum(ic, agiz)
+        cukur = lagunIci(px, pz, merkez, tohum)
         kara = kara * (1 - cukur) + (-2.5) * cukur
+        deniz = np.minimum(deniz, -0.6 - 1.9 * cukur)   # ağzın önünde sığ eşik kalmaz
+        ax, az, ar, ah = LAGUN_ADACIK
+        da = np.hypot(px - merkez[0] - ax, (pz - merkez[1] - az) * 1.35) + 3.0 * fbm(px, pz, 18.0, tohum + 77, 2)
+        kara = np.maximum(kara, -2.5 + (ah + 2.5) * (1.0 - yumusak(ar * 0.45, ar * 1.9, da)))
 
     h = np.where(s > 0, kara, deniz)
     # rıhtım kıyının RIHTIM_KENAR açığına kadar düz uzar, sonra dik iner; kenarı duvar modelinin içinde kalır
@@ -769,6 +851,9 @@ def duzlukleriBul(ada, poly, pr, tohum):
     for t in Y.get("teraslar", []):   # seyir terası: yolun sonundaki taş daire
         h = yuk([(t["x"], t["z"])] + [(t["x"] + math.cos(b) * t["r"] * 0.6, t["z"] + math.sin(b) * t["r"] * 0.6) for b in np.arange(8) * math.pi / 4])
         sonuc.append((t["x"], t["z"], 0.0, t["r"] * 1.7, t["r"] * 1.7, float(h.mean()), 2.5, 11.0))
+    for t in Y.get("duzler", []):     # elle seçilen düz yer: kamp, yıkıntı, kaya altı (taş zemini yoktur)
+        h = yuk([(t["x"], t["z"])] + [(t["x"] + math.cos(b) * t["r"] * 0.6, t["z"] + math.sin(b) * t["r"] * 0.6) for b in np.arange(8) * math.pi / 4])
+        sonuc.append((t["x"], t["z"], 0.0, t["r"] * 1.7, t["r"] * 1.7, float(h.mean()), 2.0, t.get("sev", 9.0)))
     for k in Y["kopruler"]:
         a = math.radians(k["yaw"])
         uc = [(k["x"] + math.sin(a) * t, k["z"] + math.cos(a) * t) for t in (-k["uzunluk"] / 2 - 3.5, k["uzunluk"] / 2 + 3.5)]
@@ -1075,16 +1160,20 @@ class KucukAlanlari(AdaAlanlari):
             boya("ton0", 0.02 - genis, (4, 9))
             boya("kumlu", 0.30 - genis - 0.2 * dar, (4, 4))
             boya("kuruOt", 0.44 - dar, (4, 5))
-            lx = x - self.ada["merkez"][0]
-            dk = np.abs(z - self.ada["merkez"][1] - 76.0 * np.sin(lx / 84.0) - 24.0 * np.sin(lx / 34.0))
-            boya("taban", np.maximum(dk - 17.5 - 2 * dar, (H - 9.0) * 2), (4, 5))
-            boya("yatak", np.maximum(dk - 6.5 - 5 * dar, (H - 6.0) * 2), (7, 13))
+            dk, ku, _, kyari = kanyonOlc(x, z, self.ada["merkez"])
+            gol = 7.0 * (1.0 - yumusak(8.0, 30.0, np.abs(ku - 95.0)))   # geniş virajdaki kuru göl
+            boya("taban", np.maximum(dk - kyari - 3.0 - 2 * dar, (H - 9.0) * 2), (4, 5))
+            boya("yatak", np.maximum(dk - 5.5 - gol - 4 * dar, (H - 6.0) * 2), (7, 13))
             boya("kum", np.maximum(S - 13 - 5 * dar, (H - 4.0) * 5), (4, 5))
             boya("etek", 29.0 - egim, (4, 9), dik)
             boya("yamac", 35.0 - egim, (4, 8), dik)
         elif ad == "Sunny Lagoon":
             self.zemin = (5, 4)
             cim = np.maximum((2.55 + 0.5 * genis - H) * 8, 30 + 9 * dar - S)
+            for kx, kz, r, _ in LAGUN_KUMUL[:1]:   # tek palmiyenin tepesi çıplak kum
+                cim = np.maximum(cim, 0.62 * r + 7.0 * dar - np.hypot(x - self.ada["merkez"][0] - kx, (z - self.ada["merkez"][1] - kz) * 1.25))
+            bx, bz, bw, bd, _ = LAGUN_PLAJ                # plajın kumu
+            cim = np.maximum(cim, 26.0 * (0.98 + 0.2 * dar - np.hypot((x - self.ada["merkez"][0] - bx) / bw, (z - self.ada["merkez"][1] - bz) / bd)))
             boya("gecis", cim - 5.5, (5, 3))
             boya("seyrek", cim - 2.0, (1, 15))
             boya("cim0", cim, (0, 11))
@@ -1538,6 +1627,9 @@ def yolSeritleri(sadece=None):
             if y.get("yaya"):
                 w += YAYA_EK
             enler = [-w, -w / 2, 0.0, w / 2, w] if w > 2.5 else [-w, 0.0, w]
+            if y.get("sivri"):     # ayak izinden oluşan yol: iki ucu kesik durmasın, daralarak kaybolur
+                dar = np.sqrt(np.clip(np.minimum(t, L[-1] - t) / 7.0, 0.012, 1.0))
+                enler = [e * dar for e in enler]
             banliyo = ada["ad"] == "Villamar" and any(q["yol"] == y["ad"] for q in Y.get("parseller", []))
             yolRengi = (6, 4) if banliyo else (6, 9) if y.get("yaya") else renk.get(y["sinif"], (6, 8))   # yaya: dükkânlı sokak, taş döşeme
             S.serit(p, enler, YOL_YUKSEK.get(y["sinif"], 0.12), yolRengi, yolOlur)

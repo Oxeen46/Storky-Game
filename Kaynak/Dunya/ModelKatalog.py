@@ -1,5 +1,5 @@
 # Storky model kataloğu: oyunda kullanılacak her modelin dosyası ve gerçek ölçüsü -> ModelKatalog.json
-# Çalıştırma: blender -b --factory-startup -P ModelKatalog.py
+# Çalıştırma: blender -b --factory-startup -P ModelKatalog.py [-- Ad1,Ad2: yalnız bu modeller yenilenir]
 # Ölçüler Unity eksenindedir: x sağ, y yukarı, z ön (Blender X, Z, Y). "taban" yalnızca yerden 2,2 m'ye kadar olan kısımdır.
 # Kullanılacak her modelin tek sürümü Others/Storky-Others/Modeller/Begendim/<Ad>.fbx dosyasındadır; kararlar DURUM.md "Modeller"de.
 
@@ -18,8 +18,10 @@ for f in sorted(glob.glob(O + "Modeller/Begendim/*.fbx")):
     if not re.match(r"\d{4}-", ad):   # tarihli olanlar Storky'nin kendisi
         dosya[ad] = f.replace("\\", "/")
 
-katalog = {}
+SADECE = [a for a in ",".join(sys.argv[sys.argv.index("--") + 1:]).split(",") if a] if "--" in sys.argv else []
+katalog = {ad: k for ad, k in ONCEKI.items() if ad in dosya} if SADECE else {}
 for ad, f in sorted(dosya.items()):
+    if SADECE and ad not in SADECE: continue
     bpy.ops.wm.read_factory_settings(use_empty=True)   # arka planda, canlı oturum değil
     bpy.ops.import_scene.fbx(filepath=f)
     bpy.context.view_layer.update()
@@ -40,5 +42,5 @@ for ad, f in sorted(dosya.items()):
     if ONCEKI.get(ad, {}).get("kullanilmaz"): k["kullanilmaz"] = ONCEKI[ad]["kullanilmaz"]   # dünyaya konmaz; dosya Begendim'de kalır
     katalog[ad] = k
 with open(os.path.join(KOK, "ModelKatalog.json"), "w", encoding="utf-8", newline="\n") as h:
-    h.write("{\n" + ",\n".join('"%s": %s' % (a, json.dumps(k, ensure_ascii=False)) for a, k in katalog.items()) + "\n}\n")
+    h.write("{\n" + ",\n".join('"%s": %s' % (a, json.dumps(k, ensure_ascii=False)) for a, k in sorted(katalog.items())) + "\n}\n")
 print("KATALOG", len(katalog))

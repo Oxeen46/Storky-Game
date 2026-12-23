@@ -134,5 +134,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Bolgeler/WindmillKnoll_Ada.unity
     guid: 9302544c651794b44b4bcd0f3847a250
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/TwistyCanyon_Ada.unity
+    guid: a29d122c3f33ea54487d60430ed131b6
+  - enabled: 1
+    path: Assets/_Game/Scenes/Bolgeler/SunnyLagoon_Ada.unity
+    guid: e692db64ba69d4140987d5f93ddd867b
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

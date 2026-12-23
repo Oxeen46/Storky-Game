@@ -27,7 +27,7 @@ namespace Storky.Editor
         const float yolPayi = 0.2f;            // yol kenarından içeri bu kadar girerse "yolda"
         const float yolUcuBos = 15f;           // yol ucunun yakınında bina yoksa
 
-        static readonly string[] carpismasizKalir = { "CicekObek", "Kamis", "Bugday", "Aycicegi", "Tarla", "Nilufer", "Lavanta", "BahceCali", "Cali0", "KuruCali", "Agav", "DenizKabugu", "Cim", "LahanaSirasi", "KabakSirasi", "DuvarFeneri", "SulamaKabi", "EkmekSepeti", "PiknikSepeti", "SebzeSepeti", "KiyiTasi02", "CamasirIpi", "Bavul" };
+        static readonly string[] carpismasizKalir = { "CicekObek", "Kamis", "Bugday", "Aycicegi", "Tarla", "Nilufer", "Lavanta", "BahceCali", "Cali0", "KuruCali", "Agav", "DenizKabugu", "Cim", "LahanaSirasi", "KabakSirasi", "DuvarFeneri", "SulamaKabi", "EkmekSepeti", "PiknikSepeti", "SebzeSepeti", "KiyiTasi02", "CamasirIpi", "Bavul", "Battaniye" };
         static readonly string[] yoldaSerbest = { "Kopru", "Basamak", "Kaldirim", "Rihtim", "Iskele", "YuruyusYolu", "Pergola", "Kemer" };
         static readonly string[] duvarEsyasi = { "DuvarFeneri", "DuvarCesmesi" };
 
@@ -171,7 +171,7 @@ namespace Storky.Editor
         // masa ile sandalyesi, tezgâh ile malı: birlikte duran takım sıkışma sayılmaz (EsyaKurallari.mjs ile aynı liste)
         static readonly string[][] takimlar =
         {
-            new[] { "Masa01", "Sandalye0", "Tabure01", "Sezlong01", "Pergola01", "KafeMasasi", "Cardak01", "PiknikSepeti", "SallananSandalye01", "KafeMasasi01", "Semsiye01" },
+            new[] { "Masa01", "Sandalye0", "Tabure01", "Sezlong01", "Pergola01", "KafeMasasi", "Cardak01", "PiknikSepeti", "SallananSandalye01", "KafeMasasi01", "Semsiye01", "HasirSemsiye01" },
             new[] { "MeyveTezgahi", "BalikTezgahi", "CicekTezgahi", "PazarCardagi", "MeyveKasasi", "SebzeSepeti", "EkmekSepeti", "UnCuvali", "PeynirYigini", "BalikKasasi", "BalikKovasi", "KarpuzYigini", "KabakYigini", "ZeytinKupu", "CicekKasasi", "MeyveArabasi" },
         };
         // yan yana dizilen rıhtım, iskele ve yol parçaları: aralarına ve yanaşan tekneye olan boşluk bilerek var

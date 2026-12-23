@@ -198,39 +198,10 @@ export function ozelYerler(T) {
     for (const [x, z] of [[-130, 20], [-122, 34], [40, 136], [128, -30], [56, -116], [-60, -110]]) K.yakin("Agaclar", sec(["FistikCami02", "Selvi03", "FistikCami01"]), W([x, z]), rnd() * 360, { not: "sur dışı ağaç", ara: 10, egim: 28 });
   }
 
-  // ==================== Twisty Canyon ====================
-  function canyon() {
-    const k = { egim: 30, enAzY: 1 }, kx = x => 76 * Math.sin(x / 84) + 24 * Math.sin(x / 34); // kanyonun orta çizgisi
-    const al = { kutu: [...W([-300, -235]), ...W([300, 235])], icinde: p => G.karadaMi(p, 9) }, m = W([0, 0]), kanyonda = p => Math.abs(p[1] - m[1] - kx(p[0] - m[0])) < 40;
-    serp(al, 21, (p, i) => {
-      const t = i % 9; if (kanyonda(p)) return;
-      if (t < 3) { K.koy("Bitki", "Kaktus01", p, rnd() * 360, { ...k, olcek: r(0.8, 1.35) }); if (t === 0) K.koy("Bitki", "Kaktus01", [p[0] + 2.6, p[1] + 1], rnd() * 360, { ...k, olcek: 0.6 }); }
-      else if (t === 3) K.koy("Kaya", "KanyonKayasi02", p, rnd() * 360, { ...k, kural: "yatik" }); else if (t === 4) K.koy("Kaya", "KanyonKayasi01", p, rnd() * 360, { ...k, kural: "yatik" });
-      else if (t === 5) K.koy("Bitki", "Agav01", p, rnd() * 360, k); else if (t === 6) { K.koy("Kaya", "KanyonKayasi04", p, rnd() * 360, { ...k, kural: "yatik" }); K.koy("Kaya", "KanyonKayasi04", [p[0] + 1.9, p[1] - 1], rnd() * 360, { ...k, kural: "yatik" }); }
-      else if (t === 7) K.koy("Agaclar", sec(["KuruAgac01", "KuruAgac02"]), p, rnd() * 360, k); else K.koy("Kaya", "KanyonKayasi03", p, rnd() * 360, { ...k, kural: "yatik" });
-    });
-    // kanyon tabanı: yarış hattı boş, kaya yalnız duvar dibinde
-    for (let x = -290, i = 0; x < 300; x += 17, i++) { const s = i % 2 ? 1 : -1, p = W([x, kx(x) + s * r(10.5, 12.5)]); K.koy("Kaya", ["KanyonKayasi01", "KanyonKayasi03", "KanyonKayasi04", "KanyonKayasi02"][i % 4], p, rnd() * 360, { egim: 40, enAzY: 0.4, kural: "yatik", pay: 0.4 }); if (i % 5 === 2) K.koy("Bitki", "KuruCali01", W([x + 6, kx(x + 6) + s * 11]), rnd() * 360, { egim: 35, enAzY: 0.4 }); }
-    koyL("Sokak", "kanyon ağzı", [["YonDirek01", -292, -22, 270], ["DevrikKutuk01", -284, -16, 30]], { ara: 14, egim: 30, kiyi: 1 });
-    koyL("Harabe", "mesa", [["KirikSutun01", 92, 176, 0], ["YikikDuvar01", 108, 190, 30], ["EskiSandik01", 99, 188, 200]], { ara: 10, egim: 28 });
-  }
-
-  // ==================== Sunny Lagoon ====================
-  function lagoon() {
-    const k = { enAzY: 0.5 };
-    koyL("Kiyi", "iskele kumsalı", [["Semsiye01", -44, 118, 0], ["Sandalye01", -42, 118, 180], ["Semsiye01", 8, 120, 0], ["Sandalye01", 10, 120, 180], ["Kayik01", -70, 100, 200], ["KumKalesi01", -54, 104, 0], ["KumKalesi02", 22, 106, 0], ["Tabela01", -26, 108, 0], ["YonDirek01", -14, 116, 180], ["PiknikSepeti01", -46, 116, 0], ["DondurmaArabasi01", 14, 126, 180], ["HalatRulosu02", -16, 102, 0], ["Kova01", -24, 102, 0]], { ...k, ara: 8 });
-    koyL("Kiyi", "ıssız kumsal", [["EskiSandik01", -206, -70, 60], ["DevrikKutuk01", -200, -58, 20], ["Kayik01", 196, 56, 120], ["KumKalesi02", 168, 52, 0], ["DevrikKutuk01", 130, -118, 80], ["TasYigini01", 150, 100, 0], ["TasYigini01", -144, 126, 0], ["TasYigini01", 114, -132, 0], ["Semsiye01", 190, 8, 0], ["Sandalye01", 192, 8, 90]], { ...k, ara: 10 });
-    const al = { kutu: [...W([-260, -200]), ...W([260, 200])], icinde: p => G.karadaMi(p, 4) };
-    serp(al, 17, (p, i) => { const t = i % 8, o = { ...k, yol: 0.8 }; if (t === 0) K.koy("Kiyi", "DenizKabugu02", p, rnd() * 360, { ...o, hayalet: true }); else if (t === 1) K.koy("Kaya", "KiyiTasi01", p, rnd() * 360, { ...o, kural: "yatik" }); else if (t === 2) { K.koy("Bitki", "CimenObek02", p, rnd() * 360, { ...o, hayalet: true }); K.koy("Bitki", "CimenObek01", [p[0] + 1.4, p[1] + 0.6], rnd() * 360, { ...o, hayalet: true }); } else if (t === 4) K.koy("Kaya", "KiyiTasi03", p, rnd() * 360, { ...o, kural: "yatik" }); else if (t === 5) K.koy("Bitki", "Agav01", p, rnd() * 360, o); else if (t === 7) K.koy("Bitki", "Cali02", p, rnd() * 360, o); });
-    // palmiye koruları: kumla çimin birleştiği yerde öbek öbek
-    serp(al, 8.5, (p, i) => { K.koy("Agaclar", ["Palmiye01", "Palmiye02", "Palmiye04", "Palmiye03"][i % 4], p, rnd() * 360, { enAzY: 1.5, yol: 1.4, egim: 20, olcek: r(0.8, 1.15), pay: 0.4 }); if (i % 3 === 0) K.koy("Bitki", "Cali02", [p[0] + 2.4, p[1] - 1.6], rnd() * 360, { enAzY: 1.2, yol: 1, olcek: 0.8 }); }, p => Math.sin(p[0] / 23 + 1.3) + Math.cos(p[1] / 19 + p[0] / 41) > 0.95);
-    // 30 balon: altısı termikte yüksekte, ötekiler suyun ve kumun üstünde
-    const B = ["BalonKirmizi01", "BalonSari01", "BalonMavi01"], m = [178, 40]; let i = 0;
-    const balon = (x, z, ust) => { const p = W([x, z]); K.yaz("Gorev", B[i % 3], p, 0, { kural: "sabit", y: Math.max(0, K.h.y(...p)) + ust, ek: { ad: `Balon ${++i}` } }); };
-    for (let j = 0; j < 8; j++) balon(m[0] + Math.sin(j * 1.05) * 14, m[1] + Math.cos(j * 1.05) * 14, 12 + j * 8);
-    for (let j = 0; j < 12; j++) balon(Math.sin((j / 12) * 6.283) * 66 - 5, Math.cos((j / 12) * 6.283) * 52 - 18, 2.2 + (j % 3) * 1.6);
-    for (const [x, z, y] of [[32, -130, 3], [32, -160, 4], [32, -190, 3], [-150, 70, 12], [-110, 120, 14], [-60, 140, 12], [60, 130, 13], [120, 90, 12], [-190, 0, 6], [150, -60, 8]]) balon(x, z, y);
-  }
+  // ==================== Twisty Canyon ve Sunny Lagoon ====================
+  // Bu iki adayı KesifAdalari.mjs elle dizer (zincirin son adımı); burada kuralla serpilen bir şey yok.
+  function canyon() {}
+  function lagoon() {}
 
   // ==================== Windmill Knoll ====================
   function knoll() {

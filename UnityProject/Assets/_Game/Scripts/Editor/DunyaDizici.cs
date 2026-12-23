@@ -356,6 +356,8 @@ namespace Storky.Editor
                 case "zemin":
                 case "bina":
                     if (ZeminBul(x, z, out float zy)) y = zy; else ozet.zeminYok++;
+                    // yamacta dik duran kaya ve agac: alcak yani havada kalmasin diye bu kadar gomulur
+                    if (ek != null && ek.TryGetValue("gom", out JToken gomJt) && gomJt.Type != JTokenType.Null) y -= (float)gomJt;
                     break;
 
                 case "ustunde":
