@@ -29,7 +29,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Donus: -179.60356
+    - _Donus: 179.0168
     - _KenarParlama: 0.25
     - _Parlaklik: 1
     m_Colors:

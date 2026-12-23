@@ -8,6 +8,12 @@
 
 ## Sıradaki
 
+### Oturum 42 · pencere görüntüleri ve build uyarısı
+
+- **İç mekân pencere görüntüleri yeniden çekildi:** Storky'nin evi ve fabrika güncel dünyayı gösteriyor; Play'de iki yapının içinden bakıldı. Çekerken Play'e girip ana menüde de Play'e basılır, sonra "Storky/Ic mekan/Pencere goruntulerini cek".
+- **Konsol uyarısı giderildi:** Her build'de çıkan `Hidden/Core/DebugOccluder` uyarısı Unity paketinin kendi shader'ındandı; oyuna girmiyor ama saklı mesajı her build'de yeniden yazılıyordu. `Scripts/Editor/BuildUyariTemizligi.cs` build başlarken siler (deneme build'i 0 uyarı).
+- **S'den kalan:** Safa'nın build'i (menü, geçişler, RX 560 FPS) ve arkadaşın yeniden testi.
+
 ### Oturum 41 · optimizasyon ve ana menü yapıldı; Safa test edecek
 
 - **Sıra (Safa, Oturum 41):** pencere görüntülerinden ve S'den önce optimizasyon; "bütün kontrol sende" dedi. Yapıldı, sırada S.
@@ -69,7 +75,7 @@
 - **Yenilenmedi:** `docs/DunyaPlani` model sayıları eski (uzak vekiller Oturum 41'de yenilendi).
 - Beğenilenler: Plume Square (kuş banyosu dahil), fabrika, Reedmarsh, deniz feneri, Harbor Square, Riverside, Fountain Square, çan kulesinin basamakları, Old Town, Old Town Gardens. Çamaşır ipleri görülmedi; Safa eksikliğini aramadı.
 
-**S'de yapılacak:** ölçüm build'i (Safa alır), iç mekân pencere görüntüleri, arkadaşın yeniden testi. T'de FPS ölçülmedi.
+**S'de yapılacak:** ölçüm build'i (Safa alır), arkadaşın yeniden testi. T'de FPS ölçülmedi.
 
 ### Oturum 39 · K adımı (K1 + K2)
 
@@ -152,7 +158,7 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
    - **Görev eşyaları kaldırıldı (Safa, Oturum 35):** Balon, uçurtma, şişe, çizme, adres eşyaları, Lucia'nın tablosu, süs ipi, Laundry Limbo ipleri, Tomato Truce saksıları ve Pip bayrakları (99 parça) `Koyucu.mjs`'deki `GOREV_KAPALI` listesiyle konmuyor; 10 bölge sahnesinden silindi. Görevler yapılırken liste açılır.
    - **Kartpostallar kaldırıldı (Safa, Oturum 35):** Toplanabilirler şimdilik konmuyor. `DekorUret.mjs` kartpostal koymuyor, 8 bölge sahnesinden silindi; modeller ve prefab'lar duruyor, görevlerle geri gelir.
    - **Oturum 35 kararları KARARLAR'da:** ağaçlar (Uçuş); villa sokağı çiti ve posta kutusu, parklar, bahçe-zeytinlik-tarla sınırı, Old Town sokakları, prop sayısı, görev eşyaları, düzeltme sırası (Dünya); test sürümünde F2 açık. Ayrıntılı liste ve yeni modeller planda.
-3. **Pencere görüntüleri (Oturum 34):** Yerleşim düzeltmeleri bitince Play'de "Storky/Ic mekan/Pencere goruntulerini cek" ile yeniden çekilir. Çocuk odası penceresinin görüntüsü yok (Villamar'da binası yok).
+3. ✓ **Pencere görüntüleri:** Oturum 42'de yeniden çekildi. Çocuk odası penceresinin görüntüsü yok (Villamar'da binası yok).
 4. Sonra: ölçüm derlemesi (Safa derler, aynı yoldan uçar; dosyalar `Others/Storky-Others/Olcumler/`), ardından ağır modellerin sadeleşmesi, en son grafik kademeleri.
 5. Safa build alırsa değişen ayar dosyalarını (`URP_*`, `URP_GenelAyarlar`, `VarsayilanVolume`, `ProjectSettings`, `UnityConnectSettings`) geri al: `git restore`; Unity açıksa ForceUpdate yeniden içe aktarma + SaveAssets. `git status` temiz olmalı.
 6. Push edilmemiş commit varsa Safa'dan push izni iste.
