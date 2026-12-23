@@ -460,7 +460,7 @@ const hepsiniSil = (G) => { for (const g of Object.keys(G)) delete G[g]; };
 
   // boşta duran tarla duvarları, kopuk bahçe çiti, seyir terasının dışında kalan banklar, ikinci yön direği ve düzenli aralıklı ağaçlar kalkar
   G["Ada/Citler"] = []; G["Ada/Agaclar"] = [];
-  for (const g of Object.keys(G)) G[g] = G[g].filter((r) => r[7]?.tasarim !== T
+  for (const g of Object.keys(G)) G[g] = G[g].filter((r) => r[7]?.tasarim !== T && r[0] !== "Merdiven01"   // merdiven yuvarlak gövdeye yaslanamıyor, boşlukta duruyordu
     && !(r[0] === "Bank01" && yakin(r, [[-30, 168], [14, 46], [-12, 48]])) && !(r[0] === "YonDirek01" && yakin(r, [[18, 38]]))
     && !(g === "Ada/Bahce" && /^(Masa01|Sandalye0|CamasirIpi|LahanaSirasi|DomatesSirasi)/.test(r[0]) && uzak(p0(r), ev) < 20));
 

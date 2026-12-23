@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 38](oturumlar/Oturum-36-40/Oturum-38.md) · M kontrolü ve Y (yol ve arazi)
+**Son oturum:** [Oturum 40](oturumlar/Oturum-36-40/Oturum-40.md) · T düzeltmeleri ve 4 keşif adası
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 27 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; Storky'nin evine ve fabrikaya kapıdan girilip çıkılır (Oturum 32); havada serbest kamera. Featherby ve Villamar 800 m'den uzakta sade vekile geçer (Oturum 33). Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar boyut ve kullanım sınıfına göre otomatik üretilir (Oturum 36). Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -8,14 +8,16 @@
 
 ## Sıradaki
 
-### Oturum 40 · 4 keşif adası dizildi
+### Oturum 40 · 4 keşif adası dizildi; sırada S
+
+**Safa dört adayı gezdi, beğendi.** Tek notu Windmill'deki boşlukta duran merdivendi; kaldırıldı. Sırada S (ölçüm build'ini Safa alır), sonra "Alınacak kararlar"daki keşif adası soruları.
 
 **Kapsam (Safa):** dizilim ve genel hatlar; kalite ölçüsü iki ana ada. Etkileşim, insan, canlı, kuş, toplanabilir ve görev eşyası yok, yerleri boş. Betik `Kaynak/Dunya/KesifAdalari.mjs` (YERLESTIRME "Dosyalar"), yazılı plan `Others/Storky-Others/BolgePlani/KesifAdalari/Plan.md`.
 - **Twisty Canyon (759 parça):** batıdan doğuya uçulan kanyon, 5 konma rafı, ortada kemer kaya, 3 mesa, kamp, kızıl yıkıntı, 3 Echo Rock, Rim Trail ve Echo Trail. Yarış rotası ve kanyon alanı artık gerçek kanyonu izler.
 - **Sunny Lagoon (433):** lagün ve denize açılan kanal, plaj, iskele, plaj barı, yüzen sal, kum adacığı, batık, ~150 palmiyelik korular, Dune Path ve Wreck Path. Eski balonlar ve kabuklar kalktı (toplanabilir işi).
 - **Rookstone Fort (403):** kulenin dibine müzik köşesi (Fort Ghost için); Jetty Path dış kapının ortasından girer.
-- **Windmill Knoll (1.785):** boşta duran tarla duvarları kalktı, değirmenci bahçesi kapalı çitle ve sebze yataklarıyla yenilendi, yollar ev ve ambar kapısına varır, düzenli aralıklı ağaçlar 22 koru ve tek ağaçlar oldu.
-- **11 yeni model Safa'nın onayını bekliyor:** Battaniye01, NotaSehpasi01, KampCadiri01, KampAtesi01, Durbun01, HasirSemsiye01, PlajBari01, YuzenSal01, KumtasiDuvar01, KumtasiKose01, KumtasiSutun01 (`Kaynak/Blender/KesifEsya.py`).
+- **Windmill Knoll (1.784):** boşta duran tarla duvarları kalktı, değirmenci bahçesi kapalı çitle ve sebze yataklarıyla yenilendi, yollar ev ve ambar kapısına varır, düzenli aralıklı ağaçlar 22 koru ve tek ağaçlar oldu.
+- **11 yeni model (Safa adaları gezerken not vermedi, ayrıca onay da vermedi):** Battaniye01, NotaSehpasi01, KampCadiri01, KampAtesi01, Durbun01, HasirSemsiye01, PlajBari01, YuzenSal01, KumtasiDuvar01, KumtasiKose01, KumtasiSutun01 (`Kaynak/Blender/KesifEsya.py`).
 - **Denendi (Play, otopilot):** kanyon iki yönde uçuldu (kemerin altında yanlarda 8 m boşluk); dört adada patikaların hepsi yüründü; raf, kemer, mesa, burç, kule, çatı, sal ve iskeleye konuldu: takılıp kalınan yer yok. Dünya denetiminde dört adada 0 madde. FPS ölçülmedi.
 - **Harita:** ada parçaları yeniden çizildi; Twisty kızıl. Işınlanma Twisty'de kampa, Sunny'de iskele başına iner.
 - **Yenilenmedi:** `docs/DunyaPlani` çizimleri keşif adalarının eski hâlini gösterir.
@@ -30,17 +32,17 @@
 - Yerdeyken saçak ya da korkuluk geçilince kamera zıplamadan açılır (`yerAcilmaSertligi`). Kamera saçağa ilk değdiğinde yine hemen yaklaşır (evin içine girmesin diye; kazıklı evin kapısından inerken ~30 cm).
 - **Denendi (Play):** 9 merdiven türü ve bina, yürüyerek ve koşarak, inerek ve çıkarak: takılma ve havada kalma yok.
 
-**T1 ve T2 · meydan, liman, fabrika, plaj, park (`Kaynak/Dunya/MeydanPark.mjs`, zincirin yeni son adımı).**
+**T1 ve T2 · meydan, liman, fabrika, plaj, park (`Kaynak/Dunya/MeydanPark.mjs`, zincirde `KesifAdalari.mjs`ten önce).**
 - **Featherby:** Plume Square, Harbor Square, rıhtım, StorkWorks (kazan → motor → boru hattı → fabrika, yükleme alanı), Launch Tower (yeni kapı ve pencereler, tepede kuş bayrağı), deniz feneri çevresi, güney çayırında South Meadow Rest.
 - **Villamar:** Fountain Square, Nonna's Corner, Fisherman's Corner, South Beach (21 şemsiye, 42 şezlong; cankurtaran kulesi denize bakar, merdiveni karada).
 - **Parklar:** Patikalar ve banklar düzeldi; River Green nehrin kuzeyine çekildi, Old Town Gardens küçüldü.
 - **Genel:** Tezgâhsız duran pazar eşyası ve tek başına kalan kısa çitler kalktı; 3 sandalye, 3 kafe masası ve tabure çeşidi; çeşmelerin suyu akıyor; çamaşır ipi yalnızca iki ev arasında (10).
-- **Şu anki odak 4 keşif adasının içeriği; 5 adacık sonra (Safa, Oturum 40).** Dizilim bitti (aşağıda "Oturum 40"); etkileşim, insan, canlı, kuş, toplanabilir ve görev eşyası sonraki aşama.
+- **Şu anki odak 4 keşif adasının içeriği; 5 adacık sonra (Safa, Oturum 40).** Dizilim bitti (yukarıda "Oturum 40"); etkileşim, insan, canlı, kuş, toplanabilir ve görev eşyası sonraki aşama.
 - **Keşif adaları (not 43–45):** Dördü de Unity'de dizili (Oturum 40).
 - **Yeni ve yenilenen modeller Safa'nın onayını bekliyor:** KalkisKulesi01, DenizFeneri01, KazikliKusEvi01/02, FabrikaIc, LifeguardTower01, CanKulesi02, Sandalye02/03, Tabure01, KafeMasasi02/03.
 - **Denetimde kalanlar** (kabul edildi): Market Street'in dükkân önü eşyası, bitişik evler, koli istifi, 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter).
 
-**Safa'nın T testi (Oturum 39): dünya genel olarak güzel, yerleşimler çok daha iyi.** İstediği 5 düzeltme Oturum 40'ta yapıldı; Safa'nın bakması bekleniyor:
+**Safa'nın T testi (Oturum 39): dünya genel olarak güzel, yerleşimler çok daha iyi.** İstediği 5 düzeltme Oturum 40'ta yapıldı:
 1. **Kazıklı evler (KazikliKusEvi01/02):** Neden Play'de doğrulandı: zemin ışını tahta aralığına giriyor, ayrıca ip korkulukların arasından geçiliyordu. Veranda düz levha, korkuluk katı oldu (`CarpismaUretici` `fbxEkli`). Kapıya, boydan boya, korkuluğa ve merdivenden inip çıkarak denendi: düşme yok. Çarpışma üreticisi artık bütün tahta döşemelerde dar aralıkları kapatır (`TahtaAralari`); aynı yarıklar AhsapKopru02'de de vardı, düzeldi. Bütün modeller tarandı; kalan aralıklar parapet, havuz kenarı, makine üstü ve kazıklı evin saman saçağında.
 2. **Launch Tower pencereleri:** Cam vardı ama pencere küçük, çıtalar kalındı. Pencere 0,6 × 1,05 m'den 0,95 × 1,38 m'ye büyüdü, çıtalar inceldi.
 3. **Silo01:** Çatı 55 cm indi, gövdeye oturuyor.
@@ -448,7 +450,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - Mesh LOD geçişleri normal uçuş hızında (12–18 m/s) izlenecek; arazi parça sınırlarında çatlak olmadığına bakılacak.
 - Ayarlar menüsü: VSync ve FPS sınırı build'de görülecek (menüyü Safa denedi, iyi; Oturum 37).
 - Orta ve Düşük ayarda deniz, sis ve faset görünümü RX 560'ta denenecek.
-- Nehirler ve 2 katına çıkan keşif adaları oyunda uçarak görülecek.
+- Nehirler oyunda uçarak görülecek.
 - `kasif` ilk gerçek işte denenecek (`kodcu` Oturum 11'de, `usta` Oturum 13'te çalıştı).
 
 ## Sonraki oturum için notlar
