@@ -16,7 +16,7 @@ Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P 
 
 `Yerlesim.json` alanları (Oturum 38): yolda `yaya: true` taş döşeli dükkân sokağıdır; `teraslar` yolun sonundaki seyir dairesidir. Tarla ve hobi bahçesi çiti kendiliğinden kapalı çizilir, her kenarın ortasında 2 çitlik boşluk kalır; çit ve ekin kuma gelmemelidir.
 
-Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs` → `node EsyaKurallari.mjs` → `node MeydanPark.mjs` → `node KesifAdalari.mjs`. Dördüncü adım prop ayıklamadır (Oturum 36): katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
+Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs` → `node EsyaKurallari.mjs` → `node MeydanPark.mjs` → `node KesifAdalari.mjs`. Dördüncü adım prop ayıklamadır: katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
 
 Beşinci adım eşya kurallarıdır (Oturum 39, `EsyaKurallari.mjs`): konut çitleri, park ve bahçe demir çitleri ile isimli giriş kemerleri, lambalar, posta kutuları, koruların dağılımı, dar aralıklar. Kurallar dosyanın içindeki numaralı bölümlerdedir. Önceki adımların taze çıktısına bir kez uygulanır; kendi çıktısının üstünde ikinci kez çalıştırılmaz, önce zincir baştan çalıştırılır. Aralıkları gerçek çarpışmadan ölçer (`CarpismaIzi.json`); model ya da çarpışma değişince Unity'de `Storky/Dunya/Carpisma izlerini yaz` ile yenilenir.
 
@@ -65,10 +65,10 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 
 ## Unity'de sıra
 
-1. `Others/Storky-Others/Modeller/Begendim/` içindeki 431 FBX'i al, prefab yap. Dosya adı = satırdaki model adı. Üçgeni çok ve sayısı fazla olanlara (aşağıda) LOD kur.
-2. Arazi FBX'lerini koy: `Others/Storky-Others/Modeller/Begendim/Arazi/` (iki ana ada, 4 keşif adası, 5 adacık, 40 kayalık, yollar, nehirler).
-3. Başlangıç yerini Safa söyler (öneri: South Villas). Dizince hızı ölç.
-4. Safa onaylayınca bölge bölge devam et.
+1. Yeni ya da değişen model varsa FBX'i `Others/Storky-Others/Modeller/Begendim/`den al, `Storky/Dunya/Prefablari kur` çalıştır. Dosya adı = satırdaki model adı.
+2. Arazi değiştiyse yeni arazi FBX'lerini içe aktar.
+3. `Storky/Dunya/Bolge dizici` ile değişen bölgeleri diz; elle yapılan değişiklik silinir.
+4. Çim engelleri, harita ve uzak vekilleri yenile; `Storky/Dunya/Denetim` ile kontrol et ([TEKNIK](TEKNIK.md) bölüm 1).
 5. Hareketli parçaları bağla (aşağıda).
 
 **Tarlalar:** Buğday ve ayçiçeği tek tek öbek değil, tarla bloğudur (TarlaBugday01–03, TarlaAycicegi01–02). `Kaynak/Dunya/TarlaBirlestir.mjs` öbekleri bloğa çevirir; `PropAyikla.mjs` sonunda kendiliğinden çalışır.

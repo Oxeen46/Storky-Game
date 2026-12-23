@@ -10,9 +10,9 @@ Yeni model bu sırayla üretilir, adım atlanmaz.
 **Onarım** (var olan modelde yüz, cam, normal, boya, küçük parça düzeltmesi): yalnızca standardın ilgili bölümünü oku, 4. adımdan başla; biçim belirgin değişmiyorsa konsept ve ayrı onay gerekmez, sonuç Safa'ya topluca gösterilir. Sonra 7. adım.
 
 ## 0. Hazırlık
-1. [MODEL_STANDARDI](../../../docs/MODEL_STANDARDI.md)'nı baştan sona oku. Karakterse [HIKAYE](../../../docs/HIKAYE.md) bölüm 4 ve 23'ü, KARARLAR'da "Karakter görünüşü"nü de oku.
+1. [MODEL_STANDARDI](../../../docs/MODEL_STANDARDI.md)'nın ilk sayfasını ve oradaki tabloda işine denk gelen bölümleri oku. Karakterse [HIKAYE](../../../docs/HIKAYE.md) bölüm 4 ve 23'ü, KARARLAR'da "Karakter görünüşü"nü de oku.
 2. Bütçeyi (bölüm 4), ölçüyü (bölüm 3) ve palet satırını (bölüm 7) belirle.
-3. Renk yalnızca paletten alınır; "boya", "texture'la", "renklendir" her zaman palete boyamak demektir. Çevre, bina ve dekor `UnityProject/Assets/_Game/Textures/Palet_Dunya.png`; leylek, kuş, insan ve hayvan `Palet_Karakter.png`. Hangi hücrenin ne olduğu [etiketli paletlerde](../../../docs/Paletler/) ve bölüm 7'de; renk kodları ve adlar `Kaynak/Blender/PaletUret.py`'de. Gereken renk yoksa modele başka renk ya da doku verilmez: önce `PaletUret.py`'de boş hücreye eklenir, `uret()` çalıştırılır, etiketli paletler yenilenir. Meshy dokusu, vertex rengi, ayrı materyal veya elle çizilmiş doku kullanılmaz.
+3. Renk yalnızca paletten alınır; "boya", "texture'la", "renklendir" her zaman palete boyamak demektir. Çevre, bina ve dekor `UnityProject/Assets/_Game/Textures/Palet_Dunya.png`; leylek, kuş, insan ve hayvan `Palet_Karakter.png`. Hangi hücrenin ne olduğu [Palet düzeni](../../../docs/Paletler/PaletDuzeni.md)'nde ve aynı klasördeki etiketli paletlerde; renk kodları ve adlar `Kaynak/Blender/PaletUret.py`'de. Gereken renk yoksa modele başka renk ya da doku verilmez: önce `PaletUret.py`'de boş hücreye eklenir, `uret()` çalıştırılır, etiketli paletler yenilenir. Meshy dokusu, vertex rengi, ayrı materyal veya elle çizilmiş doku kullanılmaz.
 4. Varlık klasörü: `Documents/Others/Storky-Others/Varliklar/<VarlikAdi>/`. Bu varlığın bütün ham dosyaları (konsept, Meshy çıktısı, `.blend`, `.fbx`, önizleme) bu klasörde, alt klasör açmadan, OKUBENI'deki adlandırmayla durur.
 
 ## 1. Yol kararı
@@ -56,7 +56,7 @@ Safa'ya tek satır yaz: "Yol: …, çünkü …". Sırayla bak:
 Önizleme görselini (ve varsa animasyon videolarını) seçim sayfasıyla göster. Onay gelmeden Unity'ye geçme.
 
 ## 7. Unity ve teslim
-1. FBX → `UnityProject/Assets/_Game/Models/<Tur>/`; `.blend` → repo kökünde `Kaynak/Blender/`.
+1. FBX → `UnityProject/Assets/_Game/Models/<Tur>/`; `.blend` repoya girmez → `Others/Storky-Others/KaynakBlend/`. Modeli üreten betik varsa `Kaynak/Blender/`'e.
 2. İçe aktarma ayarları bölüm 11'deki tabloya göre; materyal projedeki `Dunya` veya `Karakter`.
 3. Bölüm 12'deki kabul listesini tek tek kontrol et; oyun kamerasından ekran görüntüsü al.
 4. Commit at.

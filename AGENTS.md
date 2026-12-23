@@ -13,7 +13,7 @@ Bu dosya repoya giren her ajanın ilk okuduğu yerdir. Önce aşağıdaki kurall
 - Antigravity'yi (`agy`) yalnızca ana ajan çalıştırır; alt ajan isen çalıştırma. Gemini CLI'ı (`gemini`) hiçbir ajan çalıştırmaz.
 - İsimlendirme: dosya, klasör, sahne, prefab, script, sınıf ve değişken adları Türkçe kelimelerle ama Türkçe karakter olmadan (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u). Dosya ve sınıf adları PascalCase (`LeylekUcus.cs`), değişkenler camelCase. Belge içleri normal Türkçe; oyunda görünen metinler İngilizce ve metin tablosundadır.
 - Gruplama ölçülü olsun: bir klasör ancak içinde birden çok ilişkili dosya olacaksa açılır; tek dosyalık klasör ve derin iç içe yapı kurma. Oyun varlıkları `UnityProject/Assets/_Game/` altında türe göre (Scripts, Prefabs, Scenes, Models, Materials...) toplanır.
-- Unity varlıklarını `.meta` dosyalarıyla birlikte taşı. `.blend` ve `.fbx` Git LFS'tedir. Library, Temp, Logs ve `.blend1` depoya girmez.
+- Unity varlıklarını `.meta` dosyalarıyla birlikte taşı. `.fbx` ve görseller Git LFS'tedir. Repoya `.blend` girmez (tek istisna `Kaynak/Blender/Storky.blend`); diğerleri `Others/Storky-Others/KaynakBlend/`'dedir. Library, Temp, Logs ve `.blend1` depoya girmez.
 - Kod: sınıf alanlarını ve metotları sorumluluğa göre grupla; her grubun başına kısa Türkçe yorum başlığı koy, gruplar arasında boş satır bırak.
 - Bitince kısa Türkçe özet yaz: ne değişti (dosya listesi), nasıl kontrol edildi, ne kaldı.
 
@@ -23,22 +23,24 @@ Her işte bu dosya okunur. [DURUM](docs/DURUM.md)'u oturum başında yalnızca a
 
 | İş | Okunacaklar |
 | --- | --- |
-| 3D model, doku, palet, iskelet, animasyon | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) (tamamı) · Karakter veya animasyonsa [KARAKTERLER](docs/KARAKTERLER.md) · [KARARLAR](docs/KARARLAR.md): Genel (görsel yön, renk paleti, ölçek, karakter görünüşü, hazır modeller, model teslimi) ve Dünya · Karakterse [HIKAYE](docs/HIKAYE.md) bölüm 4 ve 23 |
-| Uçuş, yerde hareket, kamera, kontroller | [KARARLAR](docs/KARARLAR.md): Uçuş, Stamina ve termik, Kontroller ve kamera, Yerde hareket, Başarısızlık ve kayıt, Reddedilenler |
+| 3D model, doku, palet, iskelet, animasyon | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) ilk sayfası ve oradaki tabloda işine denk gelen bölümler · Storky ve leyleklerde [TEKNIK](docs/TEKNIK.md) bölüm 2 · Karakter veya animasyonsa [KARAKTERLER](docs/KARAKTERLER.md) · [KARARLAR](docs/KARARLAR.md): Genel (görsel yön, renk paleti, ölçek, karakter görünüşü, hazır modeller, model teslimi) ve Dünya · Karakterse [HIKAYE](docs/HIKAYE.md) bölüm 4 ve 23 |
+| Uçuş, yerde hareket, kamera, kontroller | [KARARLAR](docs/KARARLAR.md): Uçuş, Stamina ve termik, Kontroller ve kamera, Yerde hareket, Başarısızlık ve kayıt, Reddedilenler · [TEKNIK](docs/TEKNIK.md) bölüm 3 |
 | Görev, diyalog, hikâye, mini oyun | [HIKAYE](docs/HIKAYE.md) ilgili bölüm ve bölüm 13 (yapı taşları) · [KARARLAR](docs/KARARLAR.md): Oyun ve görevler |
-| Arayüz, menü, harita | [KARARLAR](docs/KARARLAR.md): Arayüz, Genel (oyun dili, geniş ekran) · [HIKAYE](docs/HIKAYE.md) bölüm 15–16 |
-| Dünya, ada, yerleşim, arazi | [KARARLAR](docs/KARARLAR.md): Dünya · [YERLESTIRME](docs/YERLESTIRME.md) (Unity'de dizme kuralları) · [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 3, 4, 9, 10 · [HIKAYE](docs/HIKAYE.md) bölüm 3 ve 20 |
-| Işık, son işlem, grafik ayarları, performans | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 2, 5, 14 · [KARARLAR](docs/KARARLAR.md): Genel (gün saati, grafik ayarları, test donanımı) |
+| Arayüz, menü, harita | [KARARLAR](docs/KARARLAR.md): Arayüz, Genel (oyun dili, geniş ekran) · [HIKAYE](docs/HIKAYE.md) bölüm 15–16 · [TEKNIK](docs/TEKNIK.md) bölüm 4 |
+| Dünya, ada, yerleşim, arazi | [KARARLAR](docs/KARARLAR.md): Dünya · [YERLESTIRME](docs/YERLESTIRME.md) (Unity'de dizme kuralları) · [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 3, 4, 9, 10 · [TEKNIK](docs/TEKNIK.md) bölüm 1 · [HIKAYE](docs/HIKAYE.md) bölüm 3 ve 20 |
+| Işık, son işlem, grafik ayarları, performans | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 2, 5, 14 · [KARARLAR](docs/KARARLAR.md): Genel (gün saati, grafik ayarları, test donanımı) · [TEKNIK](docs/TEKNIK.md) bölüm 5 |
+| Test, ölçüm, build | [TEKNIK](docs/TEKNIK.md) bölüm 5, 6, 8 |
 | Ses ve müzik | [KARARLAR](docs/KARARLAR.md): Ses ve uyarı · [GDD](docs/Storky_GDD.pdf) bölüm 10 |
 | Çizgi roman sayfaları | [HIKAYE](docs/HIKAYE.md) bölüm 6 ve ilgili görev · [KARARLAR](docs/KARARLAR.md): Genel (anlatım) |
 | Konsept ve referans görsel | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 2 · [KARARLAR](docs/KARARLAR.md): Genel (görsel yön, ada renk kimliği, karakter görünüşü) |
-| Çalışma düzeni, araçlar, harcama | [KARARLAR](docs/KARARLAR.md): Çalışma düzeni |
+| Çalışma düzeni, araçlar, harcama | [CLAUDE.md](CLAUDE.md) · [KARARLAR](docs/KARARLAR.md): Çalışma düzeni |
 
 ## Belgelerin görevi
 
 | Belge | Ne içerir |
 | --- | --- |
 | [DURUM](docs/DURUM.md) | Şu anki aşama, sıradaki işler, henüz karar olmayan konular |
+| [TEKNIK](docs/TEKNIK.md) | Nasıl üretilir, nerede ayarlanır, nelere dikkat edilir |
 | [KARARLAR](docs/KARARLAR.md) | Onaylı bütün oyun ve çalışma kararları, konulara göre; sonunda reddedilenler |
 | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) | Her 3D varlığın nasıl üretilip teslim edileceği |
 | [KARAKTERLER](docs/KARAKTERLER.md) | Karakter listesi, iskeletler, klipler, üretim sırası |

@@ -1,0 +1,135 @@
+# Storky · Teknik notlar
+
+Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat edildiği. Karar değildir (kararlar [KARARLAR](KARARLAR.md)'da). Yalnızca işine denk gelen bölümü oku. Dünyayı dizme zinciri [YERLESTIRME](YERLESTIRME.md)'dedir.
+
+| Bölüm | Ne zaman |
+| --- | --- |
+| 1 | Dünya, arazi, prefab, bölge sahnesi |
+| 2 | Storky, leylek kadrosu, klipler |
+| 3 | Uçuş, yerde hareket, kamera, su, termik |
+| 4 | Menü, HUD, harita, etkileşim, iç mekân |
+| 5 | Test ve ölçüm |
+| 6 | Build |
+| 7 | Hata bildirimini kaldırma |
+| 8 | Unity ve Blender tuzakları |
+
+## 1. Dünya
+
+**Sahne yapısı:** `Dunya` sahnesi arazi, deniz, gökyüzü, bulutlar, termikler, kapılar ve Storky'yi tutar. Eşyalar 38 ayrı bölge sahnesindedir (`Scenes/Bolgeler/<Ada>_<Bolge>.unity`); `BolgeYukleyici` oyun başlarken yükler. Scene'de adalar boş görünürse `Storky/Dunya/Butun bolgeleri ac`.
+
+| İş | Nasıl |
+| --- | --- |
+| Bölge dizme | `Storky/Dunya/Bolge dizici`. Yeniden dizmek o sahnedeki elle yapılan her değişikliği siler; bu yüzden karakterler bölge sahnesine değil ayrı sahneye konur. |
+| Prefab kurma | Model ya da katalog değişince `Storky/Dunya/Prefablari kur`. Çarpışma, gizleme, LOD ve renk sınırını da kurar (MODEL_STANDARDI bölüm 5 ve 10). |
+| Çim engelleri | Arazi parçası veya yerleşim değişince `Storky/Dunya/Cim engellerini hesapla` (`Veri/Cim/*.bytes`). |
+| Uzak vekiller | Bölge gözle görülür değişince yeniden üretilir (MODEL_STANDARDI bölüm 5). |
+| Harita | Dizim değişince `node Kaynak/Dunya/HaritaCiz.mjs` (`Textures/Harita`, `Arayuz/HaritaVeri.json`). |
+| Pencere görüntüleri | Play'e gir, ana menüde de Play'e bas, sonra `Storky/Ic mekan/Pencere goruntulerini cek`. Uzaklık da çekilir (`<Ad>_Uzaklik.exr`); kayma miktarı `_Kayma` (evde 0,55). |
+| Dünya denetimi | `DunyaDenetim.cs` sıkışma, havada duran ve yoldaki eşyayı listeler. |
+
+**Arazi:** `Kaynak/Dunya/AraziUret.py`; Blender'da `Arazi.blend` açıkken `uret()` + `yolSeritleri()` + `disaAktar()`. Yol şeritleri `uret(sadece=...)` ile üretilmez. FBX'ler `Assets/_Game/Models/Arazi/`'ye yazılır.
+- Boya kuralları `renkle()` ve `ALAN_RENK`'te, nehir ayarları `NEHIR_*` sabitlerinde. Arazi ağı 5 m'dir; nehrin en dar yeri bundan ince olamaz.
+- Tepeler bölge türüne göredir (doğa 9 m, zeytinlik 6 m, yerleşim 2,5 m, meydan ve liman düz). Geniş eşyanın altı `DUZLUK_ESYA` ile düzlenir; yola taşan arazi `tasmaGider` ile giderilir.
+- Yollar araziye oturtulmuş ayrı şerit mesh'lerdir (`Yol_<Ada>.fbx`), çarpışmaları vardır, gölge düşürmezler.
+- Park ve patika eklemeleri `Yerlesim.json`'a yazılmaz (rastgele dizilim bütün adada kayar); üretilmiş dosyaya bölge betiğinden eklenir.
+
+**Bulutlar:** `Kaynak/Blender/BulutUret.py`, `Bulutlar.blend` açıkken `uret()` ve `disaAktar(klasör)`. 4 boy × 2 şekil; `Prefabs/Bulutlar/`, sahnede 64 örnek (gölge, ışık sondası ve Mesh LOD kapalı).
+
+**Atmosfer:** gök renkleri, sis ve harita kenarı `Atmosfer` nesnesinde; su `Deniz.mat` ve `Su.mat`'ta; baca dumanı `BacaDumani.cs`, `Duman.shader`, bacalar `YerlesimPrefabKurucu` `dumanliBacalar`'da.
+
+**`.blend` dosyaları:** repoda yalnızca `Storky.blend` durur. Diğerleri (Arazi, Bulutlar, modeller, kadro) `Others/Storky-Others/KaynakBlend/`'dedir.
+
+**Paletler:** tek kaynak `Kaynak/Blender/PaletUret.py`; dolu hücre değişirse yazmaz. Yeni ton boş hücreye eklenir.
+
+## 2. Storky ve leylek kadrosu
+
+**Storky'yi yeniden üretme:** Blender'da `Kaynak/Blender/Storky.blend` açıkken sırayla:
+1. `LeylekUret.py` → `uret()` ve `esyalari_uret()`.
+2. `LeylekAnimasyon.py` → `hepsini_uret()`. Ters sırada üretici bozulur (iki betikte de `govde` ve `kuyruk` adı var).
+
+Ölçüler `OLCU`, renkler `PALET` / `RENK`, katlı kanat `KATLI_KANAT` içindedir. MCP çağrıları arasında Python ad alanı kalıcı değildir; her çağrıda betik yeniden çalıştırılır.
+
+**Dışa aktarma:** `Storky.fbx` (gövde, iskelet, aksesuar) ve `Leylek_Animasyonlar.fbx` (iskelet, klipler) → `Assets/_Game/Models/Karakterler/`; ayarlar MODEL_STANDARDI bölüm 11. Animasyon FBX'ine boş bir `AnimKok` nesnesi eklenir; yoksa klip yolları `Iskelet/` ile başlamaz ve avatar eşleşmez.
+
+**Unity tarafı:** içe aktarma `KarakterIceAktarici`; sonra `Storky > Leylek Animator kur`. Kurucu denetleyiciyi yerinde yeniler; denetleyici silinirse prefab ve sahneler bağını kaybeder.
+
+**Kadro:** `LeylekKadro.py`, Unity kapalıyken arka planda, `Kaynak/Blender` içinde:
+- Modeller: `blender -b --factory-startup --python LeylekKadro.py -- uret [adlar]`
+- Klipler: `blender -b Storky.blend --python LeylekKadro.py -- klipler`
+- Sonra Unity'de `Storky > Leylek Animator kur`, ardından `Storky > Leylek kadrosunu kur`.
+
+Renk, ölçü ve aksesuar `KADRO` sözlüğündedir. Percy'nin ölçüsü farklıdır: klipleri `Percy_Animasyonlar.fbx`, bağlantısı `Percy.overrideController`. Davranış `LeylekNpc`'dedir (Bekleme, Konusma, Calisma, Sevinc; göz kırpma).
+
+**Adım klipleri:** `Yurume` ve `Kosma` IK ile üretilir (`ADIM`, `adim_klibi`). Klibin doğal hızı yürümede 1,94, koşmada 4,38 m/s'dir; `ADIM` değişirse `LeylekModel`'deki `yurumeDogalHiz` ve `kosmaDogalHiz` de güncellenir.
+
+**Önizleme videosu:** geçici kamera ve güneşle EEVEE, 480 px, `media_type` VIDEO + MPEG4/H264; bitince geçici nesneler silinir, blend kaydedilmez. Örnekler `Others/Storky-Others/Varliklar/Storky/Animasyonlar/`.
+
+## 3. Uçuş, yerde hareket, kamera
+
+**Geçerli değer her zaman `Dunya` sahnesindeki `Leylek` nesnesindedir.** Koddaki varsayılan değişince sahnedeki eski değer kalır; ikisi birlikte güncellenir. Aşağıdaki sayılar 23 Aralık 2026'da sahneden okundu.
+
+| Bileşen | Görevi | Başlıca değerler |
+| --- | --- | --- |
+| `LeylekHareket` | Yer, uçuş, çarpma, su, checkpoint | Yürüme 3,5, koşma 10, koşarak kalkış 13,5, hız tavanı 30, konma sınırı 16 m/s |
+| `LeylekStamina` | Stamina | Havuz 100; vuruş 10; itme 12/sn, 18 m/s üstünde 30/sn; süzülme dolumu 1/sn, yer etkisinde 3 katı; konunca 2 sn |
+| `LeylekKamera` | Kamera | Yerde 4,5 m; havada 4–5,5 m; FOV 60 → 75 |
+| `LeylekModel` | Animasyon geçişleri, eğim, yatış, takla, iz çizgileri | Geçişler kodla (CrossFade); üst katmanlar Vurus, Tasima, Goz |
+| `LeylekYigilma` | Kazada fizikle yığılma | Eklem sınırları `parcalar` |
+| `LeylekSuUyarisi` | Su damlacıkları ve titreşim | |
+| `Termik` | Yükselten hava | Güç 15 m/s, kenar oranı 1 |
+
+**Zıplama ve kalkış:** zıplama 9,9 m/s, erken bırakınca 3,5'e kesilir; tampon 0,5 m / 0,5 sn. Yükselirken yer çekimi 20, düşerken 12 m/s². Kalkış duruştan 6 m, koşarak 4 m.
+
+**Süzülme:** burun açısında hız ↔ yükseklik için g = 6. Sürüklenme 0,015 + 0,00125 × (hız − 15)². 10 m/s altında burun −15°'ye doğru iner; 3 m/s altında stall (burun −20°, alçalma 5 m/sn'ye kadar).
+
+**Kanat vuruşu:** 0,55 sn, 14 m/s'ye kadar +7 m, 30 m/s'de +5 m; vuruş boyunca ve 0,5 sn sonrasında alçalma yok. **İtme:** 8 m/s², 18 üstünde 30'da 0,35 katına iner. **Fren:** 3 m/s², alçalma 2 sn'de 5 m/sn'ye.
+
+**Dönüş:** çubuk 45°/sn, 45° yatıkta aynı yöne 135°/sn; dönüş hız kaybı 0,5 m/s². Air Roll 180°/sn.
+
+**Yerde:** hız yüzün yönünü izler; dönüş yürümede 540, koşuda 170°/sn. Eğim 5 ışının ortalamasıyla ölçülür, sınır 50°. Merdivende leylek ve kamera yumuşatılır (`GorselOfset`, `YukseklikSuz`).
+
+**Kaza:** taklayı `LeylekModel` kodla yapar; en az bir tam takladan sonra yere değince `LeylekYigilma` Animator'ı kapatıp fiziği devreye alır. Fizik parçaları yığılma başlarken kurulur, ışınlanınca silinir ve Animator Rebind edilir. `keepAnimatorStateOnDisable` açık olmalıdır; yoksa iskelet dinlenme pozuna sıfırlanır. Elle yapılmış `Yigilma` klibi denendi, Safa beğenmedi. `Tasi` her taramadan önce leyleği yüzeylerden dışarı iter (`DisariIt`).
+
+**Su:** sıyırma bölgesi modelin boyuna oranla hesaplanır (`suYaklasmaOrani` 0,75, `suSiyirmaOrani` 0,5). `YerdeIlerle` suya giren adımı bilerek durdurur. Tekne içine konmak suya düşme sayılmaz.
+
+**Ağaç tacı:** `AgacTaci.cs` ve `TacYavaslat`: hız 0,3 sn'de yarıya, en az 6 m/s.
+
+**Termik görünüşü:** parçacık izleriyle sarmal şeritler. Hız eğrisinin x, y ve z'si aynı türde olmalı; yoksa Unity hızı uygulamaz.
+
+## 4. Arayüz, etkileşim, iç mekân
+
+- **Menüler:** UI Toolkit; görünüm `Assets/_Game/Arayuz/`, kod `Scripts/Arayuz/`. `AnaMenu`, `AyarlarMenusu` (Esc / Start), `OyunAyarlari` (VSync, FPS sınırı; PlayerPrefs), `Tuslar` (değiştirilebilir tuşlar, kol tanıma), `Metinler` (metin tablosu; tuş `{buttonSouth}` gibi yer tutucuyla yazılır).
+- **HUD:** stamina halkası, etkileşim noktası, tuş kutusu ve F2 bilgisi `LeylekHud`'dadır; ayrı panel ayarı `PanelAyarlari_Hud.asset`.
+- **Harita:** `HaritaEkrani`, Select / F3. Son sürümde `testSurumu` kapatılır.
+- **Etkileşim:** temel sınıf `EtkilesimNoktasi`; mektup ve karakter konuşması da bundan türetilir. Seçimi `LeylekEtkilesim` yapar.
+- **İç mekân:** `Scripts/IcMekan/` (`KapiGecisi`, `IcMekanSahnesi`, `IcMekanGecisi`). Sahneler `Scenes/IcMekan/`; `Storky/Ic mekan/Sahneleri kur` yerleşimi `Kaynak/Dunya/IcMekanYerlesim.json`'dan baştan kurar, elle değişikliği siler. Lambalar yalnızca `IcMekan.mat` ile görünür. İç sahne oyunda 200 m yukarı taşınır (0 m ve altı su sayılır). Çocuk odasında `Kiz` açık, `Timmy` kapalı gruptur. Plan ve eşya listesi `Others/Storky-Others/IcMekanPlani.md`'de; iç mekân işinden önce okunur.
+
+## 5. Test ve ölçüm
+
+- **Karar ölçümü yalnızca derlemede yapılır** (MODEL_STANDARDI bölüm 14). Derleme `-olcumTuru` ile açılınca kendi kendine ölçüp kapanır; ek bayraklar `-goruntu`, `-ucus`, `-denemeler`. Kayıtlar `Others/Storky-Others/Olcumler/`'e konur, `Storky/Olcum haritasi` ile açılır.
+- **Son ölçüm (Oturum 41, 1080p, VSync kapalı, RTX 4060 Laptop):** kare ortalaması 2,18 ms, GPU 0,71 ms, en ağır yer 1,39 M üçgen, bellek ~1.115 MB, yükleme 3,1 sn, build 384 MB. RX 560'ta ölçülmedi.
+- **Kademeler kurulurken kullanılacak GPU kazançları:** MSAA 4x → 2x %10, SSAO kapalı %7, gölge 2048 %6, çim kapalı %10.
+- **Uçuşu ajan nasıl dener:** Play'de `script eval` ile sanal gamepad eklenir (`InputSystem.AddDevice<Gamepad>`), tetikler `leftTrigger` / `rightTrigger` değeriyle verilir. Komutlar arası gecikme ~0,5 sn'dir; kısa basış böyle denenemez, kalkış yansımayla `KalkisBaslat` çağrılarak başlatılır. Tekrarlanabilir ölçüm için bileşenler kapatılıp `UcusGuncelle` sabit adımla çağrılır. Bitince sanal gamepad silinir, Run In Background kapatılır.
+- **Hata notları:** test edenlerin klasörü `Others/Storky-Others/HataNotlari/<kişi>/`'ye açılır, `Storky/Dunya/Hata notlari` penceresinde listelenir.
+
+## 6. Build
+
+Build'i Safa alır: Windows, normal **Build**, Development Build ve Diagnostics kapalı, sıkıştırma LZ4HC. Test sürümleri Mono, son sürüm IL2CPP (modülü henüz kurulu değil).
+
+**Build sonrası temizlik:** build bazı ayar dosyalarını değiştirir ve boş `Assets/Resources` klasörü bırakır. `URP_*`, `VarsayilanVolume`, `GraphicsSettings`, `ProjectSettings` ve `UnityConnectSettings` `git restore` ile geri alınır; Unity açıksa ardından ForceUpdate yeniden içe aktarma + SaveAssets. `git status` temiz olmalıdır.
+
+## 7. Hata bildirimini kaldırma (son sürümden önce)
+
+F4 / D-pad aşağı raporu kaldırılırken: `HataBildirimi.cs`, `HataNotlariPenceresi.cs`, `Arayuz/HataBildirimi.uxml` ve `.uss`, `Dunya` sahnesindeki `HataBildirimi` nesnesi, `Metinler`'deki `hata.*` ve `nasil.6` F4 satırı, `HaritaEkrani`, `AyarlarMenusu`, `LeylekHud` ve `LeylekKamera`'daki `HataBildirimi` koşulları.
+
+## 8. Tuzaklar
+
+- **Geçici kamera ve nesne** iş bitince silinir; unutulan 6 kamera editörü yavaşlatmıştı (Oturum 42).
+- **Silinen nesnenin görüntüsü kalırsa** (GPU Resident Drawer önbelleği) `EditorUtility.RequestScriptReload()` ya da Play'e girmek düzeltir.
+- **Play modunda** yeni FBX sahnede görünmez; önce Play'den çıkılır, sonra `ImportAsset(ForceUpdate)`.
+- **Satır sonu gürültüsü:** `EditorPipelineConfig.json` ve `ProjectSettings.asset` yalnızca satır sonu farkıyla değişmiş görünebilir; içerik farkı yoksa commit'e alınmaz.
+- **Static batching** Mesh LOD'u bozar; hiçbir nesnede static bayrağı bırakılmaz.
+- **Eksen:** Blender'da Apply Transform ve Unity'de Bake Axis Conversion birlikte açıktır; biri kapanırsa model dönük gelir.
+- **Timeline ve uGUI** paketleri ara sahneler için durur. Play'e girişte kod yenilemesi açık kalır (Safa).
+- **Blender MCP** eski sürüm uyarısı verirse Safa eklentiyi günceller (`uvx mcp-for-blender install-addon`, sonra eklentiyi kapatıp açar).
+- **HIKAYE'de** düz metin "✅ Karar" ile çelişirse karar geçerlidir.

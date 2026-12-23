@@ -4,13 +4,15 @@ Oturum 25'te hazırlandı, Oturum 32'de Safa'nın onayıyla kesinleşti. Storky 
 
 Kapsam: iskeleti ve animasyonu olan bütün canlılar. Bitkiler ve eşyalar bölüm 3'te.
 
-**Oyunda yalnızca kuş ve insan var.** Keçi, kedi ve yengeç yapılmaz (Safa, Oturum 32). HIKAYE'de bunların geçtiği yerler (*Bella the Goat*, *Sleepy Biscotti*, M3'teki yengeç şakası) ayrıca ele alınacak; o zamana kadar bu görevlerin karakterleri de yapılmaz (bölüm 1e).
+**Oyunda yalnızca kuş ve insan var.** Keçi, kedi ve yengeç yapılmaz (Safa, Oturum 32). HIKAYE'de bunların geçtiği yerler (*Bella the Goat*, *Sleepy Biscotti*) ayrıca ele alınacak; o zamana kadar bu görevlerin karakterleri de yapılmaz (bölüm 1e).
 
 ## 1. Canlı listesi
 
 34 model; Storky hazır, sayıya dahil değil. Öncelik: **1** ana hikâye, **2** kalabalık ve satıcılar, **3** yan görevler.
 
 ### 1a. Leylek gövdesi (7) · Storky'nin betiği, iskeleti ve animasyonları
+
+Hepsi hazır ve Unity'de (Oturum 32, Safa onayladı); sahneye dizilmedi.
 
 | Dosya adı | Karakter | Görünüş | Nerede | Öncelik |
 | --- | --- | --- | --- | --- |
@@ -153,7 +155,7 @@ Göstermeden önce elenir: göz görünmüyor veya yanlış yerde · boya taşm�
 
 ### 2h. Sıra
 
-1. Stil görseli → 2. **`Pip01`** (kuşların denemesi) → 3. **`HamakBaba01`** (insanların denemesi) → 4. öncelik 1'in kalanı → 5. öncelik 2 → 6. öncelik 3.
+Leylek gövdesi bitti. Kalanlar: 1. Stil görseli → 2. **`Pip01`** (kuşların denemesi) → 3. **`HamakBaba01`** (insanların denemesi) → 4. öncelik 1'in kalanı → 5. öncelik 2 → 6. öncelik 3.
 
 Deneme karakteri üç kapıdan da geçmeden o grubun diğerlerine başlanmaz.
 
