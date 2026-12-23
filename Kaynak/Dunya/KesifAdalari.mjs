@@ -465,7 +465,7 @@ const hepsiniSil = (G) => { for (const g of Object.keys(G)) delete G[g]; };
     && !(g === "Ada/Bahce" && /^(Masa01|Sandalye0|CamasirIpi|LahanaSirasi|DomatesSirasi)/.test(r[0]) && uzak(p0(r), ev) < 20));
 
   // evin ve ambarın düzlüğü yamaca yumuşak iner (sev: geçiş boyu); yollar kapıya kadar gelir
-  for (const y of Y.yapilar) { if (y.ad === "Miller's House") y.sev = 18; if (y.ad === "Grain Shed") y.sev = 15; }
+  for (const y of Y.yapilar) { if (y.ad === "Miller's House") y.sev = 27; if (y.ad === "Grain Shed") y.sev = 24; }
   const uc = (ad, p) => { const N = Y.yollar.find((q) => q.ad === ad).noktalar, w = A.d(p).map((v) => +v.toFixed(1)); if (uzak(N[N.length - 1], w) > 0.3) N.push(w); };
   uc("Mill Yard", B(0, 5.6)); uc("Shed Path", yerel(ambar, yaw, 0, 5.4));
   for (const y of Y.yollar) A.yollar.push({ ad: y.ad, P: y.noktalar.map((n) => [n[0] - A.m[0], n[1] - A.m[1]]), genislik: y.genislik });
