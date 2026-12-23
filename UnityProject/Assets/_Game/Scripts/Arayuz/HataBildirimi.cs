@@ -135,7 +135,7 @@ public class HataBildirimi : MonoBehaviour
         if (!Acik)
         {
             if (!acilisBekliyor) FpsGuncelle();
-            if (acilisBekliyor || AyarlarMenusu.Acik || AcilisEkrani.Acik || AnaMenu.Acik || HaritaEkrani.Mesgul || IcMekanGecisi.Mesgul || Mesgul) return;
+            if (acilisBekliyor || AyarlarMenusu.Acik || AnaMenu.Acik || HaritaEkrani.Mesgul || IcMekanGecisi.Mesgul || Mesgul) return;
             bool ac = (klavye != null && klavye.f4Key.wasPressedThisFrame) || (gamepad != null && gamepad.dpad.down.wasPressedThisFrame);
             if (ac) StartCoroutine(AcRutini());
             return;

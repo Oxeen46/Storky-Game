@@ -214,7 +214,7 @@ public class HaritaEkrani : MonoBehaviour
             giristeBekleyenVar = false;
             giris.etkin = saklananGirisEtkin;
         }
-        if (AyarlarMenusu.Acik || AcilisEkrani.Acik || AnaMenu.Acik || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
+        if (AyarlarMenusu.Acik || AnaMenu.Acik || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
 
         var klavye = Keyboard.current;
         var gamepad = Gamepad.current;

@@ -51,6 +51,30 @@
     border-color: rgb(30, 122, 140);
 }
 
+/* Sağ alt köşe: ekranın 1/4 genişlik x 1/6 yükseklik dilimi (Safa, Oturum 42) */
+.ana-gamepad {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 480px;
+    height: 180px;
+    align-items: center;
+}
+
+.ana-gamepad-simge {
+    width: 100%;
+    height: 132px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ana-gamepad-yazi {
+    font-size: 32px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+    text-shadow: 0 3px 6px rgba(12, 28, 40, 0.7);
+}
+
 .ana-yukleniyor {
     position: absolute;
     right: 70px;

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Cursor = UnityEngine.Cursor;
 
-// Ana menü (Safa, Oturum 41): açılış ekranından sonra gelir. Arkasında oyundan alınmış bir görüntü durur.
+// Ana menü (Safa, Oturum 41): oyun bununla açılır; sağ altta gamepad simgesi durur (Oturum 42). Arkasında oyundan alınmış bir görüntü durur.
 // Bölgeler bu sırada arkada yüklenir; dünya çizilmez. Play'e basılınca yükleme beklenir ve ekran solarak oyuna geçilir.
 // Duraklatma menüsünden de açılır (Ac); oyun kapanmaz, Play leyleği bıraktığı yerden sürdürür.
 [RequireComponent(typeof(UIDocument))]
@@ -16,6 +16,8 @@ public class AnaMenu : MonoBehaviour
     [SerializeField] BolgeYukleyici yukleyici;
     [Tooltip("Oyundan alınan arka plan görüntüsü.")]
     [SerializeField] Texture2D arkaPlan;
+    [Tooltip("Sağ alttaki gamepad silüeti.")]
+    [SerializeField] Texture2D gamepadSimgesi;
 
     // Ayarlar
     [Tooltip("Dünya yeniden çizilmeye başladıktan sonra beklenen kare; ilk takılma menünün arkasında kalır.")]
@@ -35,7 +37,7 @@ public class AnaMenu : MonoBehaviour
     int kameraMaskesi;
 
     // Arayüz öğeleri
-    VisualElement kok, icerik;
+    VisualElement kok, icerik, gamepad;
     Button oyna;
     Label yukleniyor;
 
@@ -53,11 +55,14 @@ public class AnaMenu : MonoBehaviour
             return false;
         }
         icerik = kok.Q<VisualElement>("icerik");
+        gamepad = kok.Q<VisualElement>("gamepad");
         yukleniyor = kok.Q<Label>("yukleniyor");
         oyna = kok.Q<Button>("oyna");
         if (arkaPlan != null) kok.style.backgroundImage = new StyleBackground(arkaPlan);
+        if (gamepadSimgesi != null) kok.Q<VisualElement>("gamepadSimge").style.backgroundImage = new StyleBackground(gamepadSimgesi);
 
         kok.Q<Label>("ad").text = Metinler.Al("anaMenu.ad");
+        kok.Q<Label>("gamepadYazi").text = Metinler.Al("anaMenu.gamepad");
         yukleniyor.text = Metinler.Al("anaMenu.yukleniyor");
         Bagla(oyna, "anaMenu.oyna", Oyna);
         Bagla(kok.Q<Button>("nasil"), "menu.nasil", () => ayarlar.NasilAc());
@@ -74,7 +79,7 @@ public class AnaMenu : MonoBehaviour
             enabled = false;
             return;
         }
-        icerik.RemoveFromClassList("gizli");
+        IcerigiGoster(true);
         yukleniyor.AddToClassList("gizli");
         kok.style.opacity = 1f;
         kok.style.display = DisplayStyle.Flex;
@@ -99,14 +104,20 @@ public class AnaMenu : MonoBehaviour
         if (Acik) Bitir();
     }
 
-    // Açılış ekranı ya da ayarlar üstteyken basışlar yok sayılır
+    // Ayarlar üstteyken basışlar yok sayılır
     void Bagla(Button dugme, string metin, Action islem)
     {
         dugme.text = Metinler.Al(metin);
         dugme.clicked += () =>
         {
-            if (Acik && asama == Asama.Menu && !AcilisEkrani.Acik && !AyarlarMenusu.Acik) islem();
+            if (Acik && asama == Asama.Menu && !AyarlarMenusu.Acik) islem();
         };
+    }
+
+    void IcerigiGoster(bool goster)
+    {
+        icerik.EnableInClassList("gizli", !goster);
+        gamepad.EnableInClassList("gizli", !goster);
     }
 
     // Duraklatma menüsünün "Main Menu" düğmesi
@@ -126,7 +137,6 @@ public class AnaMenu : MonoBehaviour
 
     void MenuGuncelle()
     {
-        if (AcilisEkrani.Acik) return;
         if (Cursor.lockState != CursorLockMode.None || !Cursor.visible)
         {
             Cursor.lockState = CursorLockMode.None;
@@ -138,7 +148,7 @@ public class AnaMenu : MonoBehaviour
         if (ayarlarAcik != ayarlarAcikti)
         {
             ayarlarAcikti = ayarlarAcik;
-            icerik.EnableInClassList("gizli", ayarlarAcik);
+            IcerigiGoster(!ayarlarAcik);
             odakBekliyor = !ayarlarAcik;
         }
         else if (odakBekliyor)
@@ -153,7 +163,7 @@ public class AnaMenu : MonoBehaviour
         if (!Acik || asama != Asama.Menu) return;
         asama = Asama.Bekleme;
         cizilenKare = 0;
-        icerik.AddToClassList("gizli");
+        IcerigiGoster(false);
         yukleniyor.RemoveFromClassList("gizli");
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

@@ -86,8 +86,6 @@ public class OlcumTuru : MonoBehaviour
         while (yukleyici != null && !yukleyici.Hazir) yield return null;
         float yukleme = Time.realtimeSinceStartup;
 
-        var acilis = FindAnyObjectByType<AcilisEkrani>();
-        if (acilis != null) acilis.enabled = false;
         var menu = FindAnyObjectByType<AnaMenu>();
         if (menu != null) menu.enabled = false;
         var giris = FindAnyObjectByType<LeylekGiris>();

@@ -1,12 +1,20 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 41](oturumlar/Oturum-41-45/Oturum-41.md) · Optimizasyon ve ana menü
+**Son oturum:** [Oturum 42](oturumlar/Oturum-41-45/Oturum-42.md) · Pencere manzarası, fabrikanın içi, duman, menüde gamepad simgesi
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 27 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; Storky'nin evine ve fabrikaya kapıdan girilip çıkılır (Oturum 32); havada serbest kamera. Bölgeler 450 m'den uzakta tek parça sade hâle geçer (Oturum 41). Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar boyut ve kullanım sınıfına göre otomatik üretilir (Oturum 36). Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
 **Dünya bir temeldir, son hali değil (Safa, Oturum 13):** İleride kayalıklar, yeni adacıklar ve başka ayrıntılar eklenecek. Yeni bir yer eklemek `DunyaPlani.json`'a girdi eklemek ve araziyi yeniden üretmektir.
 
 ## Sıradaki
+
+### Yol haritası (Safa, Oturum 42)
+
+0. **Önce (öneri):** oyunun tamamıyla yeni build ve test. Güncel build yok; masaüstündeki `StorkyBuild-2` 17 Aralık'tan kalma.
+1. **Yaşayan dünya:** bütün NPC'ler (kuşlar, insanlar, dolaşan canlılar). Model, iskelet, animasyon; liste ve sıra [KARAKTERLER](KARAKTERLER.md)'de.
+2. **Ses ve müzik** (fal kredisi bitti; üretimden önce Safa yükler).
+3. **Görev ve hikâyenin oyuna bağlanması.**
+4. **Son rötuşlar**, sonra bitiş. Grafik kademeleri (Yüksek/Orta/Düşük) ve F4 hata bildiriminin kaldırılması da bitişten önce.
 
 ### Oturum 42 · pencere manzarası, fabrikanın içi, duman, bayraklar
 
@@ -17,12 +25,14 @@
 - **Baca dumanı (Safa test edecek):** Hareket ediyordu ama eşit boyda ve aralıkta topaklar yüzünden donuk görünüyordu. Şimdi boylar farklı, çıkış dalgalı, yükseldikçe genişler, rüzgâra yatar, göğün rengine karışır (`Duman.shader`).
 - **Fabrikanın bayrakları** kapının iki yanından binanın ön köşelerine alındı; kapıya iniş hattı boş. Direğe 16 m/s üstünde çarpmanın yanma olması değişmedi (karar gerekirse Safa'da).
 - **KARARLAR'da eskiyen iki satır (Safa'nın onayı bekleniyor):** "İç mekânlar" (arkada girilmeyen kapalı kapı) ve "Pencereden dışarısı" (fabrikanın çatı camı).
+- **Gamepad önerisi menüye taşındı:** 10 saniyelik açılış ekranı kalktı, oyun doğrudan ana menüyle açılır. Sağ alt köşede (ekranın 1/4 × 1/6 dilimi) gamepad simgesi ve "Gamepad Recommended" yazısı durur; ayar sayfaları ve yükleme sırasında gizlenir.
+- **Unity'deki yavaşlama çözüldü:** Sebep oyun değildi; ajanın bir önceki denemelerinden kalan 6 gizli geçici kamera dünyayı her karede yeniden çiziyordu (14,4 → 4,5 ms). Silindi; build'i etkilemiyordu. Kural: geçici kamera iş bitince silinir.
 - **S'den kalan:** Safa'nın build'i (menü, geçişler, RX 560 FPS) ve arkadaşın yeniden testi.
 
 ### Oturum 41 · optimizasyon ve ana menü yapıldı; Safa test edecek
 
 - **Sıra (Safa, Oturum 41):** pencere görüntülerinden ve S'den önce optimizasyon; "bütün kontrol sende" dedi. Yapıldı, sırada S.
-- **Ana menü (Safa test edecek):** Açılış ekranından sonra gelir: Play, How to Play, Graphics, Controls, Quit. Kod `Scripts/Arayuz/AnaMenu.cs`, arka plan `Textures/AnaMenuArka.png` (oyundan çekildi). Menüdeyken bölgeler arkada yüklenir, dünya çizilmez; Play yükleme bitene kadar "Loading..." gösterir. **Duraklatma menüsünde Main Menu düğmesi var;** Play'e basınca leylek kaldığı yerden sürer. Play modunda sanal gamepad'le denendi; fareyle ve build'de menü denenmedi.
+- **Ana menü (Safa test edecek):** Oyun bununla açılır: Play, How to Play, Graphics, Controls, Quit. Kod `Scripts/Arayuz/AnaMenu.cs`, arka plan `Textures/AnaMenuArka.png` (oyundan çekildi). Menüdeyken bölgeler arkada yüklenir, dünya çizilmez; Play yükleme bitene kadar "Loading..." gösterir. **Duraklatma menüsünde Main Menu düğmesi var;** Play'e basınca leylek kaldığı yerden sürer. Play modunda sanal gamepad'le denendi; fareyle ve build'de menü denenmedi.
 - **Uzakta ne çizilir (MODEL_STANDARDI bölüm 5 ve 14):** 34 bölgenin her birine tek parça uzak hâl, keşif adaları dahil (450 m) · eşya boyuna göre 80–300 m'de noktalanarak silinir · buğday 160 m'den sonra düz kütle · 52 ağır modele (meyve ağaçları, lavanta, kayalar, sıra evler) rengi koruyan orta mesafe hâli · kullanılmayan URP özellikleri kapalı.
 - **Harita resimleri** boyutları yüzünden hiç sıkışmıyordu (build'in %39'u, 181 MB); şimdi sıkışıyor, görüntü aynı.
 - **Ölçüm (build, 1080p, VSync kapalı, RTX 4060 Laptop, 14 nokta ve 4 uçuş; önce → sonra):**
@@ -178,7 +188,7 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
 **Safa'ya sorulacaklar**
 - Oturum 32'nin işlerine (kapı geçişi, simge, iç mekân kamerası, kadro) revizyonların neler? Safa hepsini kontrol edip söyleyecek (aşağıda "Bekleyen testler").
 - Yeni stamina göstergesi, koşma 10 m/s ve konma sınırı 16 elde nasıl hissettirdi?
-- Açılış ekranı 10 sn ve How to Play metni yeterli mi; eklenecek/çıkacak bir şey var mı?
+- How to Play metni yeterli mi; eklenecek/çıkacak bir şey var mı?
 
 **Konuşulacaklar**
 - **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar"; Safa, Oturum 34: model yok, ek iş yok).** Yengeç şakası HIKAYE'den çıktı (Oturum 40); *Bella the Goat* ve *Sleepy Biscotti* ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
@@ -245,7 +255,7 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
 **Leylek hareketi**
 - ✓ Zıplama basma süresine bağlı (Oturum 29): kısa basış 0,58 m, basılı tutunca 2,40 m ölçüldü; tampon 0,5 m.
 - ✓ Koşma 10 m/s; koşarak kalkışta hız yine 13,5'e çıkıyor (ölçüldü). Konma sınırı ve adrenalin eşiği 16 m/s (Oturum 29).
-- ✓ Test build'i için (Oturum 29): Unity logosu kapalı, "Gamepad recommended" açılış ekranı, duraklatma menüsünde How to Play, geliştirme bilgisi kapalı başlar, harita normal build'de de açık (testSurumu). Build'i Safa alacak.
+- ✓ Test build'i için (Oturum 29): Unity logosu kapalı, "Gamepad recommended" açılış ekranı (Oturum 42'de ana menüye taşındı), duraklatma menüsünde How to Play, geliştirme bilgisi kapalı başlar, harita normal build'de de açık (testSurumu). Build'i Safa alacak.
 - ✓ Stamina göstergesi Zelda gibi küçük ve yuvarlak, Zelda görseline göre kalın ve içi dolu, leyleğin sol üstünde; kenarı düz çizgi; malzemeyi Safa seçti: çizgi film; renkler canlı; stamina yetmeyince kırmızı yanıp söner; adrenalin okları 2 kat kalın, canlı altın sarısı (Oturum 29). Diğer malzeme seçenekleri kodda duruyor (LeylekHud.malzeme).
 
 **Önceki plan (Safa, Oturum 28 sonu):** Dünya planı Safa ile birlikte gözden geçirilir (aşağıdaki "Dünya planını toparlama" tablosu ve KARARLAR "Dünya"). Sonra **tek istekle iki ana adanın (Featherby ve Villamar) bütün bölge yerleşimleri bitirilir**: kurallar düşünüldü, yalnızca yerleşimler kaldı. Örnek ve kural kaynağı South Villas (`Kaynak/Dunya/VillaPlani.mjs`, `VillaPlaniUygula.mjs`, `VillaPlaniCiz.mjs`); `VillaPlani.mjs` şimdi yalnızca South Villas'ı biliyor, bütün bölgelere genellenecek. Her bölge Unity'de ayrı sahne (Bolge dizici); ajan oyunda kontrol eder.
@@ -458,6 +468,13 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Bekleyen testler
 
+**Oturum 42 (Safa test edecek):**
+1. Ev ve fabrika pencerelerinden manzara, yürürken
+2. Fabrikanın yeni içi (beğenilirse model `Begendim`e)
+3. Baca dumanı; fabrikanın kapısına uçarak konma (bayraklar çekildi)
+4. Ana menüde gamepad simgesinin boyu ve yeri
+5. Unity'de FPS düzeldi mi
+
 **Oturum 41 (Safa test edecek):**
 1. Ana menü ve duraklatmadaki Main Menu düğmesi: build'de ve fareyle
 2. Adalar arasında uçuş: uzak bölge, küçük eşya, ağaç ve buğday geçişleri göze batıyor mu
@@ -474,7 +491,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 - **Oturum 37 · M adımından kalan:** deniz feneri, buğday ve ayçiçeği tarlaları (Safa Oturum 38'de değinmedi).
 - **Oturum 32 (Safa deneyecek):** eve ve fabrikaya birkaç kez girip çıkma; dışarıda duvar ve çit diplerinde yürüme (aynı düzeltme); gamepad ile giriş-çıkış; etkileşim noktası ve kola göre tuş (Oturum 33).
-- **Oturum 29:** test edenlerin geri bildirimi; tekneye konma, değişken zıplama, koşma 10 m/s, konma sınırı 16, yeni stamina göstergesi, açılış ekranı ve How to Play Safa'nın elinde.
+- **Oturum 29:** test edenlerin geri bildirimi; tekneye konma, değişken zıplama, koşma 10 m/s, konma sınırı 16, yeni stamina göstergesi ve How to Play Safa'nın elinde.
 - **Dünya aktarımı (Oturum 23):** Unity'de uçarak zemin renklerine, yollara ve simge yapıların yerine bakılacak.
 - Doğrulanmamış şüphe (Oturum 18): termikte ileri hız `yavasBurunAcisi` yüzünden kendiliğinden artıyor olabilir. Rüzgâr çizgilerinin ayarı polish olarak sonra.
 - Yeni bulutlar oyunda uçarak görülecek (boy, yükseklik, sıklık).
@@ -489,7 +506,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 
 ## Sonraki oturum için notlar
 
-- **Oturum 29 değişiklikleri:** Koşma 10, koşarak kalkış 13,5 (`kosarakKalkisHizi`), konma sınırı 16, zıplama 9,9 m/s ve erken bırakınca 4,95'e kesilir (`ziplamaKesmeHizi`), tampon 0,5 m; aşağıdaki eski uçuş ayarı notlarındaki bu değerler geçersiz. Stamina göstergesi `LeylekHud` (malzeme seçimi `malzeme`, Toon), yetmeyen hareket `LeylekStamina.SonYetersizZaman`. Açılış `AcilisEkrani` (sahnede `Acilis`), How to Play metinleri `Metinler` `nasil.*`. Harita `HaritaEkrani`, son sürümde `testSurumu` kapatılır.
+- **Oturum 29 değişiklikleri:** Koşma 10, koşarak kalkış 13,5 (`kosarakKalkisHizi`), konma sınırı 16, zıplama 9,9 m/s ve erken bırakınca 4,95'e kesilir (`ziplamaKesmeHizi`), tampon 0,5 m; aşağıdaki eski uçuş ayarı notlarındaki bu değerler geçersiz. Stamina göstergesi `LeylekHud` (malzeme seçimi `malzeme`, Toon), yetmeyen hareket `LeylekStamina.SonYetersizZaman`. How to Play metinleri `Metinler` `nasil.*`. Harita `HaritaEkrani`, son sürümde `testSurumu` kapatılır.
 - **Ayarlar menüsü (Oturum 28):** Esc / Start ile açılır; sahnede `AyarlarMenusu` nesnesi, görünüm `Assets/_Game/Arayuz/`, kod `Scripts/Arayuz/`. `OyunAyarlari` VSync ve FPS sınırını uygular ve kaydeder (PlayerPrefs); `Tuslar` değiştirilebilir tuşlardır, oyun kodu tuşu buradan okur; `Metinler` metin tablosudur. Play'de seçilen VSync Play'den çıkınca proje ayarlarına yazılmaz. Görüntü değerleri `Settings/URP_Oyun` ve QualitySettings'te (Oturum 33'ten beri tek seviye): `meshLodThreshold` büyüdükçe Mesh LOD erken sadeleşir (eskiden ters girilmişti), `lodBias` yalnızca küçük dekorun gizlenme mesafesini belirler.
 - **Dizme aracı (Oturum 28):** Unity menüsü `Storky/Dunya/Bolge dizici`: bölge başına "Diz" (silip yeniden dizer) ve "Sil". Her bölge ayrı sahnedir (`Scenes/Bolgeler/<Ada>_<Bolge>.unity`); yeniden dizmek bölge sahnesindeki elle yapılan değişiklikleri siler. `Dunya` sahnesindeki `BolgeYukleyici` Build Settings'teki bölgeleri oyun başlarken yükler.
 - **Prefab kurucu (Oturum 28):** `Storky/Dunya/Prefablari kur` model ya da katalog değişince çalıştırılır. Küçük dekor (en uzun kenar ≤ 4,6 m; yapı, ev, ağaç, tekne değil) uzakta gizlenir ve gölge düşürmez; Mesh LOD ile LODGroup bu modellerde birlikte kullanılıyor (MODEL_STANDARDI bölüm 5'e Oturum 33'te kural olarak yazıldı). Sebep: yalnız gizleme olsaydı yakındaki buğday tarlası tam ayrıntıda çizilirdi. Denemede ikisi birlikte çalıştı. Sadeleşme gecikmesi (`meshLodSelectionBias`): 1.500 üçgene kadar modellerde -3, buğday ve lavantada -2; yoksa Orta ve Düşük'te evlerin panjurları yakında kayboluyor. Lavanta Düşük'te uzaktan hâlâ küçük koyu noktalar gibi.

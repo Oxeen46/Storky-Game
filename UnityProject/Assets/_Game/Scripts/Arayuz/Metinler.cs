@@ -20,9 +20,7 @@ public static class Metinler
         ["anaMenu.ad"] = "Storky",
         ["anaMenu.oyna"] = "Play",
         ["anaMenu.yukleniyor"] = "Loading...",
-
-        // Açılış ekranı
-        ["acilis.gamepad"] = "Gamepad recommended",
+        ["anaMenu.gamepad"] = "Gamepad Recommended",
 
         // How to Play: ilk oynayışta kendiliğinden anlaşılmayanlar (Safa, Oturum 29). Satırlar \n ile ayrılır.
         ["nasil.sayi"] = "9",

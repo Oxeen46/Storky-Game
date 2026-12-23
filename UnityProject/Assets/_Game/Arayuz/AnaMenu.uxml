@@ -9,6 +9,10 @@
             <ui:Button name="tuslar" class="ana-dugme" />
             <ui:Button name="cikis" class="ana-dugme" />
         </ui:VisualElement>
+        <ui:VisualElement name="gamepad" class="ana-gamepad" picking-mode="Ignore">
+            <ui:VisualElement name="gamepadSimge" class="ana-gamepad-simge" picking-mode="Ignore" />
+            <ui:Label name="gamepadYazi" class="ana-gamepad-yazi" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:Label name="yukleniyor" class="ana-yukleniyor gizli" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>
