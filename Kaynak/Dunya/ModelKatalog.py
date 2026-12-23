@@ -1,7 +1,7 @@
 # Storky model kataloğu: oyunda kullanılacak her modelin dosyası ve gerçek ölçüsü -> ModelKatalog.json
 # Çalıştırma: blender -b --factory-startup -P ModelKatalog.py [-- Ad1,Ad2: yalnız bu modeller yenilenir]
 # Ölçüler Unity eksenindedir: x sağ, y yukarı, z ön (Blender X, Z, Y). "taban" yalnızca yerden 2,2 m'ye kadar olan kısımdır.
-# Kullanılacak her modelin tek sürümü Others/Storky-Others/Modeller/Begendim/<Ad>.fbx dosyasındadır; kararlar DURUM.md "Modeller"de.
+# Kullanılacak her modelin tek sürümü Others/Storky-Others/Modeller/Begendim/<Ad>.fbx dosyasındadır; kararlar Others/Storky-Others/Modeller/MODEL_TAKIP.md'de.
 
 import bpy, glob, json, os, re, sys
 

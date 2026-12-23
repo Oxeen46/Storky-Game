@@ -74,6 +74,10 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
+# Repoda yalnizca Storky.blend durur; digerleri Others/Storky-Others/KaynakBlend
+/Kaynak/Blender/*.blend
+!/Kaynak/Blender/Storky.blend
+
 # Blender otomatik yedekleri
 *.blend1
 *.blend2

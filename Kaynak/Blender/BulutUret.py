@@ -1,5 +1,5 @@
 # Storky bulut üretici (Oturum 16).
-# Bulutlar.blend açıkken Blender'da çalıştırılır: uret() 8 bulutu yeniden yapar, disaAktar() FBX'leri yazar.
+# Bulutlar.blend (Others/Storky-Others/KaynakBlend) açıkken Blender'da çalıştırılır: uret() 8 bulutu yeniden yapar, disaAktar() FBX'leri yazar.
 # Yöntem: metaball topları (alt halka, orta halka, tepe) -> mesh -> yalnızca en büyük parça
 # -> alt %25 kesilip düz taban -> pivot taban ortası -> üçgen hedefine sadeleştirme -> düz gölge.
 

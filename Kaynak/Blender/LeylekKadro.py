@@ -13,6 +13,8 @@ from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
+# Kadro .blend'leri repoya girmez (Documents/Others/Storky-Others/KaynakBlend)
+BLEND_KLASORU = os.path.normpath(os.path.join(KLASOR, "../../../../Others/Storky-Others/KaynakBlend"))
 KARAKTERLER = os.path.normpath(os.path.join(KLASOR, "../../UnityProject/Assets/_Game/Models/Karakterler"))
 PALET_YOLU = os.path.normpath(os.path.join(KLASOR, "../../UnityProject/Assets/_Game/Textures/Palet_Karakter.png"))
 
@@ -638,7 +640,7 @@ def _ana(args):
                 animasyon_fbx(os.path.join(KARAKTERLER, "Percy_Animasyonlar.fbx"))
             fbx_yaz(os.path.join(KARAKTERLER, ad + ".fbx"), [ob, ia])
             bpy.context.preferences.filepaths.save_version = 0
-            bpy.ops.wm.save_as_mainfile(filepath=os.path.join(KLASOR, ad + ".blend"), compress=True)
+            bpy.ops.wm.save_as_mainfile(filepath=os.path.join(BLEND_KLASORU, ad + ".blend"), compress=True)
     elif args[0] == "klipler":
         hikaye_klipleri()
         dinlenme(bpy.data.objects[ISKELET_ADI])
