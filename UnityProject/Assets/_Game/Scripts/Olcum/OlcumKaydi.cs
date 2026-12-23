@@ -115,7 +115,7 @@ public class OlcumKaydi : MonoBehaviour
 
         // Leylek yoksa (açılış ekranı, iç mekân geçişi) konum boş kalır
         bool konumVar = leylek != null && !IcMekanGecisi.Mesgul;
-        bool menu = AyarlarMenusu.Acik || HaritaEkrani.Acik || AcilisEkrani.Acik || HataBildirimi.Acik;
+        bool menu = AyarlarMenusu.Acik || HaritaEkrani.Acik || AcilisEkrani.Acik || AnaMenu.Acik || HataBildirimi.Acik;
 
         satir.Clear();
         satir.Append(Time.realtimeSinceStartup.ToString("0.0", kultur)).Append(';');

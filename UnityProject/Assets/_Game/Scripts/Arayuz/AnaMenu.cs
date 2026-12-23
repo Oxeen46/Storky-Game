@@ -1,0 +1,175 @@
+using System;
+using UnityEngine;
+using UnityEngine.UIElements;
+using Cursor = UnityEngine.Cursor;
+
+// Ana menü (Safa, Oturum 41): açılış ekranından sonra gelir. Arkasında oyundan alınmış bir görüntü durur.
+// Bölgeler bu sırada arkada yüklenir; dünya çizilmez. Play'e basılınca yükleme beklenir ve ekran solarak oyuna geçilir.
+[RequireComponent(typeof(UIDocument))]
+public class AnaMenu : MonoBehaviour
+{
+    enum Asama { Menu, Bekleme, Solma }
+
+    // Bağlantılar
+    [SerializeField] AyarlarMenusu ayarlar;
+    [SerializeField] BolgeYukleyici yukleyici;
+    [Tooltip("Oyundan alınan arka plan görüntüsü.")]
+    [SerializeField] Texture2D arkaPlan;
+
+    // Ayarlar
+    [Tooltip("Dünya yeniden çizilmeye başladıktan sonra beklenen kare; ilk takılma menünün arkasında kalır.")]
+    [SerializeField, Min(1)] int isinmaKaresi = 20;
+    [SerializeField, Min(0.01f)] float cikisSolmasi = 0.8f;
+
+    // Durum
+    public static bool Acik { get; private set; }
+
+    Asama asama;
+    int cizilenKare;
+    float solma;
+    bool odakBekliyor;
+    bool ayarlarAcikti;
+    LeylekGiris giris;
+    Camera kamera;
+    int kameraMaskesi;
+
+    // Arayüz öğeleri
+    VisualElement kok, icerik;
+    Button oyna;
+    Label yukleniyor;
+
+    // Kurulum
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void DegerleriSifirla() => Acik = false;
+
+    void OnEnable()
+    {
+        kok = GetComponent<UIDocument>().rootVisualElement.Q<VisualElement>("kok");
+        if (kok == null)
+        {
+            Debug.LogError("AnaMenu: UXML içinde 'kok' bulunamadı (UIDocument'a AnaMenu.uxml atanmış mı?).", this);
+            enabled = false;
+            return;
+        }
+        icerik = kok.Q<VisualElement>("icerik");
+        yukleniyor = kok.Q<Label>("yukleniyor");
+        oyna = kok.Q<Button>("oyna");
+        if (arkaPlan != null) kok.style.backgroundImage = new StyleBackground(arkaPlan);
+
+        kok.Q<Label>("ad").text = Metinler.Al("anaMenu.ad");
+        yukleniyor.text = Metinler.Al("anaMenu.yukleniyor");
+        Bagla(oyna, "anaMenu.oyna", Oyna);
+        Bagla(kok.Q<Button>("nasil"), "menu.nasil", () => ayarlar.NasilAc());
+        Bagla(kok.Q<Button>("grafik"), "menu.grafik", () => ayarlar.GrafikAc());
+        Bagla(kok.Q<Button>("tuslar"), "menu.tuslar", () => ayarlar.TuslarAc());
+        Bagla(kok.Q<Button>("cikis"), "menu.cikis", AyarlarMenusu.Cik);
+
+        Acik = true;
+        asama = Asama.Menu;
+        odakBekliyor = true;
+        Time.timeScale = 0f;
+        giris = FindAnyObjectByType<LeylekGiris>();
+        if (giris != null) giris.etkin = false;
+
+        kamera = Camera.main;
+        if (kamera != null)
+        {
+            kameraMaskesi = kamera.cullingMask;
+            kamera.cullingMask = 0;
+        }
+    }
+
+    void OnDisable()
+    {
+        if (Acik) Bitir();
+    }
+
+    // Açılış ekranı ya da ayarlar üstteyken basışlar yok sayılır
+    void Bagla(Button dugme, string metin, Action islem)
+    {
+        dugme.text = Metinler.Al(metin);
+        dugme.clicked += () =>
+        {
+            if (Acik && asama == Asama.Menu && !AcilisEkrani.Acik && !AyarlarMenusu.Acik) islem();
+        };
+    }
+
+    // Akış
+    void Update()
+    {
+        if (!Acik) return;
+        if (asama == Asama.Menu) MenuGuncelle();
+        else if (asama == Asama.Bekleme) BeklemeGuncelle();
+        else SolmaGuncelle();
+    }
+
+    void MenuGuncelle()
+    {
+        if (AcilisEkrani.Acik) return;
+        if (Cursor.lockState != CursorLockMode.None || !Cursor.visible)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        // Ayar sayfası açıkken menü gizlenir; iki ekran aynı panelde olduğu için gezinme karışmasın
+        bool ayarlarAcik = AyarlarMenusu.Acik;
+        if (ayarlarAcik != ayarlarAcikti)
+        {
+            ayarlarAcikti = ayarlarAcik;
+            icerik.EnableInClassList("gizli", ayarlarAcik);
+            odakBekliyor = !ayarlarAcik;
+        }
+        else if (odakBekliyor)
+        {
+            odakBekliyor = false;
+            oyna.Focus();
+        }
+    }
+
+    public void Oyna()
+    {
+        if (!Acik || asama != Asama.Menu) return;
+        asama = Asama.Bekleme;
+        cizilenKare = 0;
+        icerik.AddToClassList("gizli");
+        yukleniyor.RemoveFromClassList("gizli");
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    void BeklemeGuncelle()
+    {
+        if (yukleyici != null && !yukleyici.Hazir) return;
+        KamerayiAc();
+        if (++cizilenKare < isinmaKaresi) return;
+        asama = Asama.Solma;
+        solma = 0f;
+        yukleniyor.AddToClassList("gizli");
+        Time.timeScale = 1f;
+    }
+
+    void SolmaGuncelle()
+    {
+        solma += Mathf.Min(Time.unscaledDeltaTime, 0.1f) / cikisSolmasi;
+        float t = Mathf.Clamp01(solma);
+        kok.style.opacity = 1f - t * t * (3f - 2f * t);
+        if (t >= 1f) Bitir();
+    }
+
+    void KamerayiAc()
+    {
+        if (kamera != null) kamera.cullingMask = kameraMaskesi;
+        kamera = null;
+    }
+
+    void Bitir()
+    {
+        Acik = false;
+        KamerayiAc();
+        Time.timeScale = 1f;
+        if (giris != null) giris.etkin = true;
+        kok.style.display = DisplayStyle.None;
+        enabled = false;
+    }
+}

@@ -15,6 +15,11 @@ public static class Metinler
         ["menu.cikis"] = "Quit",
         ["menu.geri"] = "Back",
 
+        // Ana menü (kalan düğmeler duraklatma menüsüyle ortak)
+        ["anaMenu.ad"] = "Storky",
+        ["anaMenu.oyna"] = "Play",
+        ["anaMenu.yukleniyor"] = "Loading...",
+
         // Açılış ekranı
         ["acilis.gamepad"] = "Gamepad recommended",
 

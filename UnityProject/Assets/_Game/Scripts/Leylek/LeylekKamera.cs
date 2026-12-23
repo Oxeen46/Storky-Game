@@ -131,7 +131,7 @@ public class LeylekKamera : MonoBehaviour
 
     void Update()
     {
-        if (AyarlarMenusu.Acik || HaritaEkrani.Mesgul || HataBildirimi.Mesgul) return;   // menü açıkken imleci menü yönetir
+        if (AyarlarMenusu.Acik || AnaMenu.Acik || HaritaEkrani.Mesgul || HataBildirimi.Mesgul) return;   // menü açıkken imleci menü yönetir
         var fare = Mouse.current;
         if (fare != null && fare.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
         {

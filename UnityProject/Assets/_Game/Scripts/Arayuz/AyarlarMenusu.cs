@@ -21,6 +21,7 @@ public class AyarlarMenusu : MonoBehaviour
     public static bool Acik { get; private set; }
 
     Sayfa sayfa = Sayfa.Ana;
+    bool anaMenuden;   // tek sayfa ana menüden açıldı; geri dönünce duraklatma menüsü değil ana menü gelir
     bool giristeBekleyenVar;
     bool saklananGirisEtkin = true;
     int girisDonusKaresi;
@@ -151,7 +152,7 @@ public class AyarlarMenusu : MonoBehaviour
 
         if (!Acik)
         {
-            if (esc || start) Ac();
+            if ((esc || start) && !AnaMenu.Acik) Ac(Sayfa.Ana);
             return;
         }
 
@@ -165,20 +166,22 @@ public class AyarlarMenusu : MonoBehaviour
         if (sayfa == Sayfa.Nasil) NasilKaydir(gamepad, klavye);
 
         if (start) Kapat();
-        else if (esc || geriTusu)
-        {
-            if (sayfa != Sayfa.Ana) SayfaGit(Sayfa.Ana, true);
-            else Kapat();
-        }
+        else if (esc || geriTusu) Geri();
     }
 
     // Dinleme bittiği kare ve bir sonraki karede tuşlar menüyü etkilemez
     bool DinlemeEngeli() => Tuslar.Dinleniyor || Time.frameCount <= dinlemeBitisKaresi + 1;
 
-    void Ac()
+    // Ana menünün düğmeleri
+    public void NasilAc() => Ac(Sayfa.Nasil);
+    public void GrafikAc() => Ac(Sayfa.Grafik);
+    public void TuslarAc() => Ac(Sayfa.Tuslar);
+
+    void Ac(Sayfa ilk)
     {
         if (Acik) return;
         Acik = true;
+        anaMenuden = ilk != Sayfa.Ana;
 
         if (GirisBul())
         {
@@ -194,10 +197,16 @@ public class AyarlarMenusu : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        SayfaGit(Sayfa.Ana, true);
+        SayfaGit(ilk, true);
         GrafikYenile();
         TusYazilariniYenile();
         kok.RemoveFromClassList("gizli");
+    }
+
+    void Geri()
+    {
+        if (sayfa != Sayfa.Ana && !anaMenuden) SayfaGit(Sayfa.Ana, true);
+        else Kapat();
     }
 
     void Kapat()
@@ -217,9 +226,10 @@ public class AyarlarMenusu : MonoBehaviour
 
     void DunyayiSurdur()
     {
-        Time.timeScale = 1f;
         AudioListener.pause = false;
         InputSystem.ResumeHaptics();
+        if (AnaMenu.Acik) return;   // zamanı ve imleci ana menü yönetir
+        Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -292,7 +302,7 @@ public class AyarlarMenusu : MonoBehaviour
         Tikla(nasilDugme, () => SayfaGit(Sayfa.Nasil, true));
         Tikla(grafikDugme, () => SayfaGit(Sayfa.Grafik, true));
         Tikla(tuslarDugme, () => SayfaGit(Sayfa.Tuslar, true));
-        Tikla(geri, () => SayfaGit(Sayfa.Ana, true));
+        Tikla(geri, Geri);
         Tikla(cikis, Cik);
         Tikla(sifirla, () =>
         {
@@ -319,7 +329,7 @@ public class AyarlarMenusu : MonoBehaviour
         kok.RegisterCallback<NavigationSubmitEvent>(e => { if (DinlemeEngeli()) e.StopPropagation(); }, TrickleDown.TrickleDown);
     }
 
-    void Cik()
+    public static void Cik()
     {
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;

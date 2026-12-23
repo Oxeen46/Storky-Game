@@ -4,7 +4,7 @@ using UnityEngine.InputSystem.Utilities;
 using UnityEngine.UIElements;
 
 // Açılış ekranı (Safa, Oturum 29): oyun açılınca gamepad silüeti ve "Gamepad recommended" yazısı.
-// Birkaç saniye kalır ya da bir tuşla geçilir, sonra yumuşakça açılıp oyunu gösterir. Bu sırada oyun durur.
+// Birkaç saniye kalır ya da bir tuşla geçilir, sonra yumuşakça açılıp ana menüyü gösterir. Bu sırada oyun durur.
 [RequireComponent(typeof(UIDocument))]
 public class AcilisEkrani : MonoBehaviour
 {
@@ -77,8 +77,8 @@ public class AcilisEkrani : MonoBehaviour
             {
                 cikiyor = true;
                 cikisBasi = zaman;
-                // oyun solma sırasında akmaya başlar; girdi kapanınca geri gelir
-                Time.timeScale = 1f;
+                // oyun solma sırasında akmaya başlar; girdi kapanınca geri gelir (ana menü varsa ikisini de o yönetir)
+                if (!AnaMenu.Acik) Time.timeScale = 1f;
             }
             return;
         }
@@ -97,8 +97,8 @@ public class AcilisEkrani : MonoBehaviour
     void Bitir()
     {
         Acik = false;
-        if (!AyarlarMenusu.Acik) Time.timeScale = 1f;
-        if (giris != null) giris.etkin = true;
+        if (!AyarlarMenusu.Acik && !AnaMenu.Acik) Time.timeScale = 1f;
+        if (giris != null && !AnaMenu.Acik) giris.etkin = true;
         tusDinleyici?.Dispose();
         tusDinleyici = null;
         if (kok != null) kok.style.display = DisplayStyle.None;

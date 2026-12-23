@@ -1,0 +1,71 @@
+.ana-menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    background-color: rgb(20, 34, 46);
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.ana-icerik {
+    width: 420px;
+    margin-left: 130px;
+}
+
+.ana-ad {
+    margin-bottom: 34px;
+    font-size: 150px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    color: rgb(250, 243, 228);
+    text-shadow: 0 5px 10px rgba(12, 28, 40, 0.6);
+}
+
+.ana-dugme {
+    height: 66px;
+    margin: 7px 0;
+    border-width: 4px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 14px;
+    font-size: 29px;
+    -unity-text-align: middle-center;
+    background-color: rgb(250, 243, 228);
+    color: rgb(38, 62, 78);
+}
+
+.ana-dugme:hover {
+    background-color: rgb(244, 205, 150);
+}
+
+.ana-oyna, .ana-oyna:hover {
+    height: 80px;
+    font-size: 36px;
+    -unity-font-style: bold;
+    background-color: rgb(217, 98, 52);
+    color: rgb(255, 255, 255);
+}
+
+.ana-dugme:focus {
+    border-color: rgb(30, 122, 140);
+}
+
+.ana-yukleniyor {
+    position: absolute;
+    right: 70px;
+    bottom: 50px;
+    font-size: 34px;
+    -unity-font-style: bold;
+    color: rgb(250, 243, 228);
+    text-shadow: 0 3px 6px rgba(12, 28, 40, 0.7);
+}
+
+.gizli {
+    display: none;
+}
+
+/* Turuncu düğmede odak çerçevesi seçilsin */
+.ana-oyna:focus {
+    border-color: rgb(250, 243, 228);
+}

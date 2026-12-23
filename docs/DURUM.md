@@ -8,6 +8,12 @@
 
 ## Sıradaki
 
+### Oturum 41 · ana menü yapıldı; optimizasyon önerileri konuşuluyor
+
+- **Sıra değişti (Safa, Oturum 41):** pencere görüntülerinden ve S'den önce optimizasyon. Öneriler Safa'ya sunuldu, hiçbiri uygulanmadı; Safa seçince uygulanır. Kullanılmayan modeller de Safa onaylayınca çıkarılır.
+- **Ana menü (Safa test edecek):** Açılış ekranından sonra gelir: Play, How to Play, Graphics, Controls, Quit. Kod `Scripts/Arayuz/AnaMenu.cs`, sahnede `AnaMenu` nesnesi, arka plan `Textures/AnaMenuArka.png` (oyundan çekildi, Featherby limanı). Menüdeyken bölgeler arkada yüklenir, dünya çizilmez; Play yükleme bitene kadar "Loading..." gösterir. Ayar sayfaları duraklatma menüsüyle ortak. Play modunda sanal gamepad'le denendi; build'de ve fareyle denenmedi. Duraklatma menüsünden ana menüye dönüş yok.
+- **Optimizasyon bulguları (dosyalardan; FPS ölçülmedi):** keşif adalarının uzak vekili yok (3.379 parça, 1,46 M üçgen; Windmill buğdayı 440 bin üçgen ve mesafeyle gizlenmiyor); `URP_Oyun`'da GPU occlusion culling kapalı, küçük mesh eşiği 0, kullanılmayan opak doku kopyası açık; 262 modelde sade hâl yok (`maximumMeshLod` 0); derleme Mono ve çarpışmalar önceden pişirilmiyor.
+
 ### Oturum 40 · 4 keşif adası dizildi; sırada S
 
 **Safa dört adayı gezdi, beğendi.** Tek notu Windmill'deki boşlukta duran merdivendi; kaldırıldı. Sırada S (ölçüm build'ini Safa alır), sonra "Alınacak kararlar"daki keşif adası soruları.
