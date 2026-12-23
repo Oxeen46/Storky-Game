@@ -46,6 +46,8 @@ namespace Storky.Editor
         }
 
         // Kapsam kontrolu
+        bool VekilMi() => assetPath.StartsWith(vekilOnek) || assetPath.StartsWith(SadeHal.klasor);
+
         bool StatikModelMi()
         {
             return assetPath.StartsWith(statikOnek) && !assetPath.StartsWith(haricOnek);
@@ -58,7 +60,7 @@ namespace Storky.Editor
 
             ModelImporter importer = (ModelImporter)assetImporter;
 
-            if (assetPath.StartsWith(vekilOnek))
+            if (VekilMi())
             {
                 importer.meshCompression = ModelImporterMeshCompression.Off;
                 importer.isReadable = false;
@@ -114,7 +116,7 @@ namespace Storky.Editor
         void OnPostprocessModel(GameObject kok)
         {
             if (!StatikModelMi()) return;
-            if (assetPath.StartsWith(vekilOnek)) return; // vekil: collider ve materyal ataması yok
+            if (VekilMi()) return; // vekil: collider ve materyal ataması yok
 
             Material dunyaMateryali = AssetDatabase.LoadAssetAtPath<Material>(dunyaMateryalYolu);
             Material suMateryali = AssetDatabase.LoadAssetAtPath<Material>(suMateryalYolu);

@@ -183,7 +183,7 @@ namespace Storky.Editor
 
         static Vector3 Pivot(Bounds kutu) => new Vector3(Mathf.Round(kutu.center.x), 0f, Mathf.Round(kutu.center.z));
 
-        // Vekile girenler: 4 m'den buyuk modeller. Uzakta gizlenen dekor girmez; iki kademeli modelin (tarla) sade hali girer.
+        // Vekile girenler: 4 m'den buyuk modeller. Uzakta gizlenen dekor girmez; iki kademeli modelin (tarla, agac) sade hali girer.
         static List<MeshRenderer> YapilariSec(Scene bolge)
         {
             var sonuc = new List<MeshRenderer>();
@@ -200,7 +200,8 @@ namespace Storky.Editor
                     if (grup != null)
                     {
                         LOD[] kademeler = grup.GetLODs();
-                        if (kademeler.Length < 2 || System.Array.IndexOf(kademeler[kademeler.Length - 1].renderers, r) < 0) continue;
+                        LOD son = kademeler[kademeler.Length - 1];
+                        if (son.screenRelativeTransitionHeight > DekorGizleme.hicGizlenmez * 1.5f || System.Array.IndexOf(son.renderers, r) < 0) continue;
                     }
                     sonuc.Add(r);
                 }
@@ -259,7 +260,7 @@ namespace Storky.Editor
             return d.ToString("0.####", CultureInfo.InvariantCulture);
         }
 
-        static int ObjYaz(string yol, string ad, List<MeshRenderer> renderers, Vector3 pivot)
+        public static int ObjYaz(string yol, string ad, List<MeshRenderer> renderers, Vector3 pivot)
         {
             int toplamUcgen = 0;
             int ofset = 1; // OBJ indeksleri 1'den baslar; v ve vt ayni sayida

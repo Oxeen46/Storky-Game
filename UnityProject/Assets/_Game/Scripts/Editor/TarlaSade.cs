@@ -5,17 +5,19 @@ using UnityEngine.Rendering;
 
 namespace Storky.Editor
 {
-    // Bugday blogunun uzaktaki hali (Oturum 41): binlerce basak yerine ustu iki renk seritli tek kutle.
+    // Bugday blogunun uzaktaki hali (Oturum 41): binlerce basak yerine ustu alcak piramitlerle kapli tek kutle.
+    // Duz ust kullanilmaz: basaklar gunes yonunden parlak, karsidan koyu gorunur; piramit yuzleri ayni isigi verir.
     // Kutle blogun disini aynen kaplar; renkler blogun kendi basak renkleridir. YerlesimPrefabKurucu cagirir.
     public static class TarlaSade
     {
         // Ayarlar
         public const string onEk = "TarlaBugday";
-        public const float mesafe = 130f;           // bundan yakinda basaklar cizilir
+        public const float mesafe = 160f;           // bundan yakinda basaklar cizilir
         public const string klasor = "Assets/_Game/Models/Dogal/TarlaSade";
-        const float ustOrani = 0.86f;               // kutlenin ustu basaklarin ortalama boyunda
-        const float seritEni = 1.2f;
+        const float dipOrani = 0.68f;               // piramitlerin dibi, blok boyunun orani
+        const float piramitEni = 1.5f;
         const int palet = 16;
+        const int basakRengi = 2;
 
         // Prefab'a sade kademeyi ekler; carpisma uretildikten sonra cagrilir
         public static void Ekle(GameObject kok, string ad)
@@ -34,9 +36,9 @@ namespace Storky.Editor
         static Mesh Uret(Mesh asil, string ad)
         {
             Bounds b = asil.bounds;
-            RenkleriBul(asil, out Vector2 govde, out Vector2 basakAcik, out Vector2 basakKoyu);
-            float ust = Mathf.Lerp(b.min.y, b.max.y, ustOrani);
-            Vector3 a = new Vector3(b.min.x, b.min.y, b.min.z), c = new Vector3(b.max.x, ust, b.max.z);
+            RenkleriBul(asil, out Vector2 govde, out Vector2[] basak);
+            float dip = Mathf.Lerp(b.min.y, b.max.y, dipOrani);
+            Vector3 a = b.min, c = new Vector3(b.max.x, dip, b.max.z);
 
             var v = new List<Vector3>();
             var uv = new List<Vector2>();
@@ -52,11 +54,22 @@ namespace Storky.Editor
             Yuz(new Vector3(c.x, a.y, c.z), new Vector3(c.x, c.y, c.z), new Vector3(a.x, c.y, c.z), new Vector3(a.x, a.y, c.z), govde);
             Yuz(new Vector3(a.x, a.y, c.z), new Vector3(a.x, c.y, c.z), new Vector3(a.x, c.y, a.z), new Vector3(a.x, a.y, a.z), govde);
             Yuz(new Vector3(c.x, a.y, a.z), new Vector3(c.x, c.y, a.z), new Vector3(c.x, c.y, c.z), new Vector3(c.x, a.y, c.z), govde);
-            int serit = Mathf.Max(1, Mathf.RoundToInt(b.size.z / seritEni));
-            for (int i = 0; i < serit; i++)
+            int nx = Mathf.Max(1, Mathf.RoundToInt(b.size.x / piramitEni)), nz = Mathf.Max(1, Mathf.RoundToInt(b.size.z / piramitEni));
+            for (int i = 0; i < nx * nz; i++)
             {
-                float z0 = Mathf.Lerp(a.z, c.z, (float)i / serit), z1 = Mathf.Lerp(a.z, c.z, (i + 1f) / serit);
-                Yuz(new Vector3(a.x, c.y, z0), new Vector3(a.x, c.y, z1), new Vector3(c.x, c.y, z1), new Vector3(c.x, c.y, z0), i % 2 == 0 ? basakAcik : basakKoyu);
+                int ix = i % nx, iz = i / nx;
+                float x0 = Mathf.Lerp(a.x, c.x, (float)ix / nx), x1 = Mathf.Lerp(a.x, c.x, (ix + 1f) / nx);
+                float z0 = Mathf.Lerp(a.z, c.z, (float)iz / nz), z1 = Mathf.Lerp(a.z, c.z, (iz + 1f) / nz);
+                Vector3 tepe = new Vector3((x0 + x1) / 2f, b.max.y, (z0 + z1) / 2f);
+                var kose = new[] { new Vector3(x0, dip, z0), new Vector3(x0, dip, z1), new Vector3(x1, dip, z1), new Vector3(x1, dip, z0) };
+                Vector2 renk = basak[(ix + iz) % basak.Length];
+                for (int k = 0; k < 4; k++)
+                {
+                    int n = v.Count;
+                    v.AddRange(new[] { kose[k], kose[(k + 1) % 4], tepe });
+                    uv.AddRange(new[] { renk, renk, renk });
+                    t.AddRange(new[] { n, n + 1, n + 2 });
+                }
             }
 
             string yol = klasor + "/" + ad + "_Sade.asset";
@@ -74,8 +87,8 @@ namespace Storky.Editor
             return mesh;
         }
 
-        // Buyuk yuzlerin en genis rengi govde; kalan (basak) yuzlerin en genis iki rengi ust seritler
-        static void RenkleriBul(Mesh m, out Vector2 govde, out Vector2 basak1, out Vector2 basak2)
+        // Buyuk yuzlerin en genis rengi govde; kalan (basak) yuzlerin en genis renkleri piramitler
+        static void RenkleriBul(Mesh m, out Vector2 govde, out Vector2[] basak)
         {
             Vector3[] v = m.vertices;
             Vector2[] uv = m.uv;
@@ -89,10 +102,13 @@ namespace Storky.Editor
                 if (alan >= 0.5f) buyuk[hucre] += alan; else kucuk[hucre] += alan;
             }
             govde = Merkez(EnBuyuk(buyuk));
-            int ilk = EnBuyuk(kucuk);
-            basak1 = Merkez(ilk);
-            kucuk[ilk] = 0f;
-            basak2 = Merkez(EnBuyuk(kucuk));
+            basak = new Vector2[basakRengi];
+            for (int i = 0; i < basakRengi; i++)
+            {
+                int hucre = EnBuyuk(kucuk);
+                basak[i] = Merkez(hucre);
+                kucuk[hucre] = 0f;
+            }
         }
 
         static int EnBuyuk(float[] d)

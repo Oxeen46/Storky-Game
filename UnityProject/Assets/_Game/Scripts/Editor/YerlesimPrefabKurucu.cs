@@ -20,7 +20,7 @@ namespace Storky.Editor
         // Dosya yollari
         const string katalogGoreli = "Kaynak/Dunya/ModelKatalog.json";
         const string planGoreli = "Kaynak/Dunya/Yerlestirme.json";
-        const string prefabKlasoru = "Assets/_Game/Prefabs/Yerlesim";
+        public const string prefabKlasoru = "Assets/_Game/Prefabs/Yerlesim";
         static readonly string[] modelKlasorleri =
         {
             "Assets/_Game/Models/Binalar",
@@ -130,7 +130,7 @@ namespace Storky.Editor
                         EditorUtility.DisplayProgressBar("Prefablar kuruluyor", ad, sira / (float)toplam);
 
                     if (ad.StartsWith(atlananOn, StringComparison.Ordinal) || secim != null && !secim(ad)) continue;
-                    if (!fbxler.TryGetValue(ad, out string fbxYolu)) { eksik.Add(ad); continue; }
+                    if (!fbxler.TryGetValue(ad, out string fbxYolu)) { if (oge.Value["kullanilmaz"] == null) eksik.Add(ad); continue; }   // cikarilan model
 
                     GameObject fbx = AssetDatabase.LoadAssetAtPath<GameObject>(fbxYolu);
                     if (fbx == null) { eksik.Add(ad); continue; }
@@ -178,6 +178,7 @@ namespace Storky.Editor
                         kayitlar.Add(carpisma); if (carpisma.parca > 0) tamamlanan++;
 
                         if (ad.StartsWith(TarlaSade.onEk, StringComparison.Ordinal)) TarlaSade.Ekle(ornek, ad);
+                        else SadeHal.Ekle(ornek, ad, KucukDekorMu(ad) ? DekorGizleme.Mesafe(EnUzunKenar(ad)) : 0f);
 
                         PrefabUtility.SaveAsPrefabAsset(ornek, prefabKlasoru + "/" + ad + ".prefab");
                         uretilen++;

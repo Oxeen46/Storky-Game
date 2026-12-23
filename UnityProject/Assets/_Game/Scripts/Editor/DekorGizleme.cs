@@ -13,11 +13,12 @@ namespace Storky.Editor
         const float enYakin = 80f, enUzak = 300f;
         const float gecisPayi = 0.12f;    // mesafenin son bu kadarında silinir
         const float gorusAcisi = 60f;     // oyun kamerasının taban görüş açısı
+        public const float hicGizlenmez = 0.0005f;   // son kademenin ekran oranı
 
         public static float Mesafe(float boy) => Mathf.Clamp(boy * metreBasinaMesafe, enYakin, enUzak);
 
-        // sade verilirse mesafeden sonra gizlenmez, o çizilir (hiç kaybolmaz)
-        public static void Kur(GameObject kok, float mesafe, MeshRenderer sade = null)
+        // sade verilirse mesafeden sonra o çizilir; gizleme verilirse o da oradan sonra gizlenir (0: hiç kaybolmaz)
+        public static void Kur(GameObject kok, float mesafe, MeshRenderer sade = null, float gizleme = 0f)
         {
             var grup = kok.GetComponent<LODGroup>();
             if (grup == null) grup = kok.AddComponent<LODGroup>();
@@ -30,9 +31,11 @@ namespace Storky.Editor
             // Nesnenin ekrandaki oranı bu mesafede eşiğin altına iner
             Vector3 o = kok.transform.lossyScale;
             float boy = grup.size * Mathf.Max(Mathf.Abs(o.x), Mathf.Abs(o.y), Mathf.Abs(o.z));
-            float oran = boy / (2f * mesafe * Mathf.Tan(gorusAcisi * 0.5f * Mathf.Deg2Rad));
-            var yakin = new LOD(Mathf.Clamp(oran, 0.0001f, 0.99f), gorunenler) { fadeTransitionWidth = gecisPayi };
-            grup.SetLODs(sade == null ? new[] { yakin } : new[] { yakin, new LOD(0.0005f, new Renderer[] { sade }) });
+            float Oran(float m) => Mathf.Clamp(boy / (2f * m * Mathf.Tan(gorusAcisi * 0.5f * Mathf.Deg2Rad)), 0.001f, 0.99f);
+            var yakin = new LOD(Oran(mesafe), gorunenler) { fadeTransitionWidth = gecisPayi };
+            if (sade == null) { grup.SetLODs(new[] { yakin }); return; }
+            var uzak = new LOD(gizleme > 0f ? Oran(gizleme) : hicGizlenmez, new Renderer[] { sade }) { fadeTransitionWidth = gecisPayi };
+            grup.SetLODs(new[] { yakin, uzak });
         }
     }
 }
