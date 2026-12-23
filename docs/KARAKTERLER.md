@@ -185,10 +185,10 @@ Hiçbiri iskelet istemez. "Parça" = Blender'da ayrı nesne yapılır, Unity'de 
 | Buhar ve duman | BoilerHouse01, FabrikaAnaBina01, BuharMotoru01, BuharKazani01, PipeBridge01; evden büyük yapıların bacaları (ev bacasında duman yok; Safa, Oturum 38) | Buhar efekti; motorun volanı döner |
 | Ateş | TasFirin01, Soba01 | Küçük alev veya kor parıltısı |
 | Makineler | DisliMakine01, SarmaMakinesi01, KumandaPaneli01 | Çark ve makara döner; panel ışıkları yanıp söner |
-| Su | MeydanCesmesi01, DuvarCesmesi01–02, KusBanyosu01–02 | Akan su ve sıçrama; kuş banyosunda durgun, hafif dalga |
-| Rüzgâr | BayrakDirek01, PipBayragi01, tekne bayrakları, CamasirIpi01, SusIpi01, Tente01, Ucurtma01 | Dalgalanma (shader) |
+| Su | MeydanCesmesi01, KusBanyosu01–02 | Akan su ve sıçrama; kuş banyosunda durgun, hafif dalga |
+| Rüzgâr | BayrakDirek01, PipBayragi01, tekne bayrakları, CamasirIpi01, SusIpi01, Ucurtma01 | Dalgalanma (shader) |
 | Bitkiler | Ağaçlar, çalılar, çimen, kamış, çiçek | Çok hafif sallanma (shader) |
-| Denizde | Kayik01, BalikciTeknesi01–02, Yelkenli01, kuş tekneleri, Samandira01 | Suda hafif sallanma |
+| Denizde | Kayik01, BalikciTeknesi01–02, kuş tekneleri, Samandira01 | Suda hafif sallanma |
 | Işık | DenizFeneri01 | Gece dönen ışık huzmesi |
 | Ses çıkaranlar | CanKulesi01'in çanı, Gramofon01'in plağı | Çan sallanır; plak döner |
 | Ev eşyası | SallananSandalye01, Besik01, Caydanlik01 | Hafif sallanma; çaydanlıkta buhar |
