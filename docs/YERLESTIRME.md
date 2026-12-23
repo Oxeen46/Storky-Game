@@ -75,7 +75,7 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 
 **Bayraklar:** İnsan adasında BayrakDirek01 (mavi, insan simgesi), kuş adasında BayrakDirek02 (yeşil, kuş simgesi).
 
-**Sadeleşme:** Uzaktaki sadeleşmeyi prefab kurucu ayarlar (MODEL_STANDARDI bölüm 5). Model model sayılar: [ModelSayim.md](DunyaPlani/ModelSayim.md) (Oturum 27, eski).
+**Sadeleşme:** Uzaktaki sadeleşmeyi prefab kurucu ayarlar (MODEL_STANDARDI bölüm 5).
 
 **Hareketli parçalar:** CanKulesi02 (can), AvciTekne01 (projektör), YelkenliKus01 (yelken), MeyveTezgahi01 (tente), PipBayragi01 ve Hamak01 (kumaş), Salincak01 (oturaklar), DegirmenKanat01. Pivot ayrıntısı: `Others/Storky-Others/YeniVarliklar/2026-12-13_OKUBENI.md`.
 

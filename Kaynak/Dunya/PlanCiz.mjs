@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { KATEGORI, modelKatmani, modelListesi, modelSayimi, CIZILMEZ } from "./PlanModel.mjs";
+import { KATEGORI, modelKatmani, modelListesi, CIZILMEZ } from "./PlanModel.mjs";
 import { yerlesimKur, adaSembolu, etiketKatmani, desenler, noktaStil, renk as yRenk, kimlik } from "./YerlesimUret.mjs";
 
 const klasor = path.dirname(fileURLToPath(import.meta.url));
@@ -509,7 +509,6 @@ fs.writeFileSync(path.join(sayfaKlasoru, "DunyaPlani.html"), html);
 const repoKlasoru = path.resolve(klasor, "../../docs/DunyaPlani");
 fs.mkdirSync(repoKlasoru, { recursive: true });
 fs.writeFileSync(path.join(repoKlasoru, "DunyaPlani.html"), html);
-fs.writeFileSync(path.join(repoKlasoru, "ModelSayim.md"), modelSayimi([...Y.adalar.map(a => [a.ad, a.dekor.gruplar]), ["Deniz", Y.denizGruplar]]));
 console.log("Rota:", rota.map(r => `${Math.round(r.d)}`).join(" "), "| 650 üstü:", uzak.map(u => u.ad).join(",") || "yok");
 for (const a of Y.adalar) {
   console.log(`${a.ad}: ev ${a.evler.length}, yapı ${a.yapilar.length}, ağaç ${a.agaclar.length}, köprü ${a.kopruler.length}`);

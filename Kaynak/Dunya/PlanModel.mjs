@@ -40,11 +40,3 @@ export function modelListesi(gruplar, suz) {
   const satir = sira.filter(k => top[k]).map(k => `<li><b style="color:${KATEGORI[k][1]}">${KATEGORI[k][0]}:</b> ${Object.entries(top[k]).sort((a, b) => b[1] - a[1]).map(([m, v]) => `${m} ×${v}`).join(" · ")}</li>`).join("");
   return `<details><summary>Yerleştirilen modeller: ${n}</summary><ul>${satir}</ul></details>`;
 }
-
-// docs/DunyaPlani/ModelSayim.md: model başına ada ada sayı ve üçgen yükü
-export function modelSayimi(adalar) {
-  const t = {}; for (const [ad, g] of adalar) for (const l of Object.values(g)) for (const s of l) { const m = (t[s[0]] ||= { n: 0 }); m.n++; m[ad] = (m[ad] || 0) + 1; }
-  const sat = Object.entries(t).map(([m, v]) => [m, v, v.n * katalog[m].ucgen]).sort((a, b) => b[2] - a[2]), adlar = adalar.map(a => a[0]);
-  return `# Model sayımı\n\nPlanCiz.mjs üretir; elle düzenlenmez. Toplam ${sat.reduce((s, q) => s + q[1].n, 0)} parça, ${sat.length} model. Sıra: dünyadaki toplam üçgen yükü (LOD önceliği).\n\n| Model | Adet | Üçgen | Toplam (bin) | ${adlar.join(" | ")} |\n|${" --- |".repeat(4 + adlar.length)}\n` +
-    sat.map(([m, v, u]) => `| ${m} | ${v.n} | ${katalog[m].ucgen} | ${(u / 1000).toFixed(0)} | ${adlar.map(a => v[a] || "").join(" | ")} |`).join("\n") + "\n";
-}

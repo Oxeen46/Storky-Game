@@ -32,7 +32,7 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 **KARARLAR'da eskiyen satırlar**
-- "İç mekânlar" (fabrikanın arkasında girilmeyen kapalı kapı) ve "Pencereden dışarısı" (fabrikanın çatı camı): Oturum 42'de fabrikanın içi değişti; satırlar güncellensin mi?
+- **GDD ile uyuşmazlık:** GDD şirket içi terfi rekabetini anlatır; hikâyenin son hâlinde ve KARARLAR'da yoktur, tek rakip Baby Basket'tir. Öneri: KARARLAR kaynak sırasında GDD'nin üstüne çıksın, GDD teslimden önce güncellensin.
 - Ana menü, duraklatmadan ana menüye dönüş ve yeni çizim mesafeleri KARARLAR'a yazılsın mı? (öneri: test beğenilirse evet)
 
 **Dünya**
@@ -48,6 +48,7 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - En yüksek uçuş hızının artması; termikte ileri hız kazanma; kanat vuruşunun verdiği yüksekliğin artması.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
 - Kayıt ve checkpoint sisteminin nasıl değişeceği.
+- KARARLAR "Hız hissi" ekran kenarında rüzgâr çizgileri der, oyunda yok (yalnızca kanat ucu izleri var). Son rötuşta eklensin mi, karardan çıksın mı?
 - Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
 
 **Hikâye ve karakterler**
@@ -93,7 +94,6 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 ## Yapılacaklar
 
 **Kod ve ayar**
-- KARARLAR'la uyuşmayan kod: yükseklik tavanı hâlâ var (120 m'de zayıflar, 150 m'de keser) ve kanat vuruşu hızlıyken daha az yükseltiyor (7 m → 5 m). İkisi de kaldırılacaktı.
 - L3 + R3 Unity'nin Rendering Debugger ekranını açıyor; kapatılacak.
 - Termikte ileri hız kendiliğinden artıyor olabilir (`yavasBurunAcisi`; doğrulanmadı).
 - Yerleşimdeki çift nesne (her eşya boş kök + model) sadeleşecekti; yapıldığı kayıtlı değil.
@@ -104,7 +104,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 - Deniz bölgesi (M9) ve 5 adacığın içeriği.
 - Görev eşyaları ve kartpostallar görevler yapılırken geri gelir (`Koyucu.mjs` `GOREV_KAPALI`, `DekorUret.mjs`).
 - Çocuk odası penceresinin görüntüsü yok (Villamar'da binası yok).
-- `docs/DunyaPlani` çizimleri keşif adalarının eski hâlini, model sayıları Oturum 27'yi gösterir.
+- `docs/DunyaPlani/DunyaPlani.html` keşif adalarının eski hâlini gösterir; güncel hâl oyunun haritasındadır (`UnityProject/Assets/_Game/Textures/Harita/`).
 
 **Modeller**
 - **Son model kontrolü (Safa, Oturum 38):** `KopukTara.py` bütün modellerde yeniden çalışır (~230 eski modelde işaret verdi), modeller Safa'ya topluca gösterilir.

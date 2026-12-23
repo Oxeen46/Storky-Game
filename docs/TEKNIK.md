@@ -82,7 +82,7 @@ Renk, ölçü ve aksesuar `KADRO` sözlüğündedir. Percy'nin ölçüsü farkl�
 
 **Süzülme:** burun açısında hız ↔ yükseklik için g = 6. Sürüklenme 0,015 + 0,00125 × (hız − 15)². 10 m/s altında burun −15°'ye doğru iner; 3 m/s altında stall (burun −20°, alçalma 5 m/sn'ye kadar).
 
-**Kanat vuruşu:** 0,55 sn, 14 m/s'ye kadar +7 m, 30 m/s'de +5 m; vuruş boyunca ve 0,5 sn sonrasında alçalma yok. **İtme:** 8 m/s², 18 üstünde 30'da 0,35 katına iner. **Fren:** 3 m/s², alçalma 2 sn'de 5 m/sn'ye.
+**Kanat vuruşu:** 0,55 sn, 14 m/s'ye kadar +7 m, 30 m/s'de +5 m; 120 m yükseklikten sonra zayıflar, 150 m'de yükseltmez; vuruş boyunca ve 0,5 sn sonrasında alçalma yok. **İtme:** 8 m/s², 18 üstünde 30'da 0,35 katına iner. **Fren:** 3 m/s², alçalma 2 sn'de 5 m/sn'ye.
 
 **Dönüş:** çubuk 45°/sn, 45° yatıkta aynı yöne 135°/sn; dönüş hız kaybı 0,5 m/s². Air Roll 180°/sn.
 
