@@ -25,14 +25,13 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 1. **Yaşayan dünya:** bütün NPC'ler. Liste ve sıra [KARAKTERLER](KARAKTERLER.md)'de; ilk iş stil görseli, sonra `Pip01` ve `HamakBaba01`.
 2. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Sesler gelince ses altyapısı kurulur.
 3. **Görev ve hikâyenin oyuna bağlanması.**
-4. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
+4. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması, hızlı uçarken ekran kenarında rüzgâr çizgileri (KARARLAR "Hız hissi"; oyunda henüz yok).
 
 ## Alınacak kararlar
 
 Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 **KARARLAR'da eskiyen satırlar**
-- **GDD ile uyuşmazlık:** GDD şirket içi terfi rekabetini anlatır; hikâyenin son hâlinde ve KARARLAR'da yoktur, tek rakip Baby Basket'tir. Öneri: KARARLAR kaynak sırasında GDD'nin üstüne çıksın, GDD teslimden önce güncellensin.
 - Ana menü, duraklatmadan ana menüye dönüş ve yeni çizim mesafeleri KARARLAR'a yazılsın mı? (öneri: test beğenilirse evet)
 
 **Dünya**
@@ -48,7 +47,6 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - En yüksek uçuş hızının artması; termikte ileri hız kazanma; kanat vuruşunun verdiği yüksekliğin artması.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
 - Kayıt ve checkpoint sisteminin nasıl değişeceği.
-- KARARLAR "Hız hissi" ekran kenarında rüzgâr çizgileri der, oyunda yok (yalnızca kanat ucu izleri var). Son rötuşta eklensin mi, karardan çıksın mı?
 - Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
 
 **Hikâye ve karakterler**
@@ -92,6 +90,9 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 3. Su sıyırma damlacıkları (ajan göremedi). Gerçek PlayStation ve Nintendo kolu denenmedi.
 
 ## Yapılacaklar
+
+**Belgeler**
+- **GDD düzenlenecek (Safa, Oturum 43):** şirket içi terfi rekabetini anlatıyor; hikâyenin son hâlinde yok, tek rakip Baby Basket. Aynı anda AGENTS ve KARARLAR'daki kaynak sırası da ele alınır (öneri: KARARLAR, GDD'nin üstüne çıksın).
 
 **Kod ve ayar**
 - L3 + R3 Unity'nin Rendering Debugger ekranını açıyor; kapatılacak.
