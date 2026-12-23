@@ -23,7 +23,7 @@
 - **Villamar:** Fountain Square, Nonna's Corner, Fisherman's Corner, South Beach (21 şemsiye, 42 şezlong; cankurtaran kulesi denize bakar, merdiveni karada).
 - **Parklar:** Patikalar ve banklar düzeldi; River Green nehrin kuzeyine çekildi, Old Town Gardens küçüldü.
 - **Genel:** Tezgâhsız duran pazar eşyası ve tek başına kalan kısa çitler kalktı; 3 sandalye, 3 kafe masası ve tabure çeşidi; çeşmelerin suyu akıyor; çamaşır ipi yalnızca iki ev arasında (10).
-- **Şu anki odak 4 keşif adasının içeriği; 5 adacık sonra (Safa, Oturum 40).** Bilinen plan hatası: Twisty Canyon'da `Yerlesim.json`daki yarış rotası, kanyon alanı ve Arch Rock, arazideki gerçek kanyonu izlemiyor (arazi: `z = 76·sin(x/84) + 24·sin(x/34)`); dizmeden önce düzeltilecek.
+- **Şu anki odak 4 keşif adasının içeriği; 5 adacık sonra (Safa, Oturum 40).** Bilinen plan hatası: Twisty Canyon'da `Yerlesim.json`daki yarış rotası, kanyon alanı ve Arch Rock, arazideki gerçek kanyonu izlemiyor (arazi: `z = 76·sin(x/84) + 24·sin(x/34)`); dizmeden önce düzeltilecek. Yazılı plan hazır: `Others/Storky-Others/BolgePlani/KesifAdalari/Plan.md`; Safa "başla" deyince uygulanır.
 - **Keşif adaları (not 43–45):** Rookstone Fort (kapı, sur, avlu, kışla, toplar) ve Windmill Knoll (değirmen terası, patikalar, seyir yeri) dizildi. Twisty Canyon ve Sunny Lagoon planda hazır, Unity'de dizili değil.
 - **Yeni ve yenilenen modeller Safa'nın onayını bekliyor:** KalkisKulesi01, DenizFeneri01, KazikliKusEvi01/02, FabrikaIc, LifeguardTower01, CanKulesi02, Sandalye02/03, Tabure01, KafeMasasi02/03.
 - **Denetimde kalanlar** (kabul edildi): Market Street'in dükkân önü eşyası, bitişik evler, koli istifi, 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter).
