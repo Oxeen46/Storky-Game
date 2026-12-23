@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 40](oturumlar/Oturum-36-40/Oturum-40.md) · T düzeltmeleri ve 4 keşif adası
+**Son oturum:** [Oturum 41](oturumlar/Oturum-41-45/Oturum-41.md) · Optimizasyon ve ana menü
 
 **Aşama:** `Dunya` sahnesinde plana göre boyanmış dünya (iki ana ada, 5 adacık, 4 keşif adası, 40 kayalık, 2 nehir, yollar, göl), deniz, nehir suyu, gökyüzü, 64 bulut (8 prefab), sis, harita kenarı sisi ve son işlem hazır. Play'de kahraman leylek Storky (Oturum 17: model, iskelet, 27 animasyon, aksesuarlar, fizikle yığılma) ile yürünür, uçulur ve konulur; Storky'nin evine ve fabrikaya kapıdan girilip çıkılır (Oturum 32); havada serbest kamera. Bölgeler 450 m'den uzakta tek parça sade hâle geçer (Oturum 41). Uçuş ayarı 12 (Oturum 16) ve plandaki 12 termik (Oturum 23) var. Oturum 18'de yerde dönüş (fren, yay, kamera gecikmesi) ve dik yüzeyde kayma eklendi. Meshy Liste 1 üretildi ve boyandı (Oturum 20); 19 çevre modeli projede prefab olarak duruyor, sahneye henüz kalıcı olarak yerleştirilmedi. Çarpışmalar boyut ve kullanım sınıfına göre otomatik üretilir (Oturum 36). Hikâye Oturum 21'de revize edildi (yeni kadro ve ton, M9 avcı projektörleri); [HIKAYE](HIKAYE.md) güncel. Oturum 22'de dünya planı yerleşimiyle tamamlandı ([docs/DunyaPlani](DunyaPlani/DunyaPlani.html): 40 kayalık, 12 termik, her ada ve bölge için sokak, ev ve oyun noktası düzeni); Oturum 23'te plan Unity'ye kısmen aktarıldı: 40 kayalık, plana göre boyanmış zemin (meydan, avlu, rıhtım, park, orman, çayır, tarla, çiçek tarlası, kumsal), ayrı yol şeritleri, Hidden Pond gölü, yeri belli simge yapılar (`Yerlesim` grubu; Oturum 25'te Town Hall, Bell Tower ve Arch Rock silindi) ve 12 termik (`Termikler`, yeni rüzgâr şeridi görünüşü).
 
@@ -183,7 +183,6 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
 - **Ev:** yatak ile komodin arası açıldı (~0,9 m); leylek araya girip çıkıyor (Play'de denendi).
 - **Scene'de adalar boş görünürse:** `Storky/Dunya/Butun bolgeleri ac`. Yerleşim 38 ayrı bölge sahnesinde; editörde kapalıysa yalnızca Play'de yüklenir. Bölgeler hiyerarşide `Dunya > Bolgeler > ada > bölge` altında toplanır (`Scripts/Editor/BolgeHiyerarsi.cs`, Unity alt sahne görünümü); dosyalar ayrı kalır, yeni bölge dizilince klasörü kendiliğinden eklenir.
 - **Grafik kademeleri kaldırıldı (Safa, Oturum 33):** Oyun tek ayarla çalışır: QualitySettings'te tek seviye `Oyun`, `Settings/URP_Oyun` + `Renderer_Oyun` (eski Yüksek değerleri). Menüde Grafik sayfasında yalnızca VSync ve FPS sınırı. Kademeler optimizasyondan sonra en son yeniden tasarlanacak. MODEL_STANDARDI bölüm 14 tek ayara göre yazıldı; KARARLAR "Grafik ayarları" da güncellendi.
-- **Optimizasyon incelemesi (Oturum 33):** Bölge sahnelerinde 39.401 parça, LOD0'da 39,2 milyon üçgen; bunun 31,7 milyonu (32.742 parça) küçük dekor. 148 dekor çeşidinin 122'si 250 üçgen bütçesini aşıyor (KusCit01 1.512, Bugday01 2.432, CicekObek ~850, Kiraz01 5.726, DomatesSirasi01 5.722). Çiçek, buğday, lamba gibi dekorlarda `meshLodSelectionBias` −2/−3 (sadeleşmeyi geciktiriyor); dekor boyundan bağımsız 300 m'de gizleniyor. SSAO (Depth Normals) bütün sahneyi ikinci kez çiziyor (Play'de üçgen 4,06 M → 2,24 M). `CimCizici` yeni hücre kurarken parça başına karede ~7.000'e kadar raycast atıyor. Uzak ada vekilleri yapılmadı. GPU Resident Drawer derlemede çalışır durumda (BRG Keep All), static batching yok, tek materyal. Önerilen sıra: dekor boya göre gizlensin + bias kalksın + SSAO Depth kaynağı → çim yerleri önceden hesaplansın → ağır ~20 model sadeleşsin → uzak ada vekilleri → her adım derlemede aynı uçuş yolunda ölçülsün.
 - **Optimizasyon ilk adımlar (Oturum 33, Safa onayladı):** SSAO kaynağı Depth + After Opaque oldu (ikinci çizim kalktı). Çim engel testi önceden hesaplanıyor: menü "Storky/Dunya/Cim engellerini hesapla", veri `Veri/Cim/*.bytes` (92 parça, 6.053 hücre, ~3 MB); arazi parçası değişirse yeniden hesaplanır. Bütün ev numaraları (880 TextMesh) kaldırıldı. Serbest kamera (F1), `LeylekGorunus`, `Materials/OlcekDeneme` silindi; kullanılmayan paketler kaldırıldı (Cinemachine, AI Navigation, Test Framework ve vr, xr, cloth, vehicles, wind, physics2d, tilemap, video, androidjni, unityanalytics, ai modülleri). Ölçüm: Ayarlar > Graphics'te FPS Counter (Details açılınca %1 ve %0,1 düşük, kare ms, CPU/Render/GPU ms, takılma); F2 ekranında konum, ada ve bölge; arkada sessiz kayıt (`Scripts/Olcum/`), yalnızca derlemede, exe yanındaki `Olcumler/`, saniyede bir satır CSV. Editörde (Play) kayıt tutulmaz; Play sayıları karar için kullanılmaz (Safa). Frame Timing Stats açıldı.
 - **Uzak ada vekilleri (Oturum 33):** Oturum 41'de bölge bölge vekillerle değişti (MODEL_STANDARDI bölüm 5).
 - **Leylek ekran yazıları UI Toolkit'te (Oturum 33):** stamina halkası, etkileşim noktaları, tuş kutusu ve F2 artık OnGUI değil; görünüş aynı, yazı tipi menülerle aynı. Ayrı panel ayarı `Arayuz/PanelAyarlari_Hud.asset` (menülerin altında).
@@ -432,6 +431,7 @@ Yok. Karakter standardı onaylandı (Oturum 32): [KARAKTERLER](KARAKTERLER.md); 
 
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
+- **Oturum 41 (öneri: test beğenilirse evet):** Ana menü, duraklatmadan ana menüye dönüş ve yeni çizim mesafeleri KARARLAR'a yazılsın mı?
 - **Keşif adaları (öneriler, Oturum 40; Safa karar verecek):** ada başına 3 kartpostal yerine dünyada 50 gizli kartpostal · M3'e kadar adalara geçişin nasıl kapanacağı (deniz geçiş izni ya da engel yok) · Canyon Rally rakibi Baby Basket kuryesi · Fort Ghost görevini iskeledeki martı verir · kedi ve keçi olmayınca *Sleepy Biscotti* ile *Bella the Goat* ne olacak.
 - **Eski evler:** Sade duran eski evler yeni binaların yanında kalsın mı, zenginleştirilsin mi? Safa Unity'de bakacak.
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. MODEL_STANDARDI'na yazıldı (Oturum 33); KARARLAR "Others klasörü" satırına ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
@@ -446,6 +446,11 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Hobi bahçesi çiti (Oturum 38, Safa cevaplamadı):** KARARLAR'da demir çit ve kemer yazıyor; dünyada şu an ahşap çit ve 2 çitlik boşluk var. Öneri: ahşap kalsın, demir çit yalnızca parklarda. T'den önce sorulacak.
 
 ## Bekleyen testler
+
+**Oturum 41 (Safa test edecek):**
+1. Ana menü ve duraklatmadaki Main Menu düğmesi: build'de ve fareyle
+2. Adalar arasında uçuş: uzak bölge, küçük eşya, ağaç ve buğday geçişleri göze batıyor mu
+3. RX 560'lı masaüstünde FPS
 
 **Oturum 38 · Y (Safa test edecek):**
 1. Market Street ve kale kapısı (Old Town)
@@ -462,7 +467,7 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Dünya aktarımı (Oturum 23):** Unity'de uçarak zemin renklerine, yollara ve simge yapıların yerine bakılacak.
 - Doğrulanmamış şüphe (Oturum 18): termikte ileri hız `yavasBurunAcisi` yüzünden kendiliğinden artıyor olabilir. Rüzgâr çizgilerinin ayarı polish olarak sonra.
 - Yeni bulutlar oyunda uçarak görülecek (boy, yükseklik, sıklık).
-- **Uzak ayrıntı fazla mı? (Safa, Oturum 16):** Çok uzaktaki bulutlar bile çiziliyor, çok uzaktaki nesneler de fazla ayrıntılı geliyor gibi. Bakılacaklar: Mesh LOD eşikleri (arazi), uzak ada vekilleri (henüz yok), bulutların görünme mesafesi (şu an 6 km görüş mesafesinin tamamı, LOD yok), kamera uzak düzlemi. Performans ölçümüyle birlikte karar verilecek.
+- **Uzak bulutlar (Safa, Oturum 16):** Çok uzaktaki bulutlar da çiziliyor (6 km, sade hâlleri yok). Nesnelerin uzak ayrıntısı Oturum 41'de çözüldü.
 - Kayalık yüzeylerine konma ve su sıyırma elle denenecek; su damlacıkları ajan tarafından görülemedi (kamera görüntüsü arayüzü içermiyor), yalnızca hatasız çalıştığı ölçüldü.
 - Klavyedeki takılma (sonraya): Safa build alıp deneyecek; bilgi yazısındaki (F2) kare süresi satırı yardımcı olur.
 - Mesh LOD geçişleri normal uçuş hızında (12–18 m/s) izlenecek; arazi parça sınırlarında çatlak olmadığına bakılacak.
