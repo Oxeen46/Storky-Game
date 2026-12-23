@@ -1,5 +1,5 @@
 // Meydan, liman, avlu ve plaj tasarımı (Oturum 39, DuzeltmePlani "T"): bu yerler elle, tek tek tasarlanır.
-// Zincirin son adımıdır: PlanCiz → VillaPlaniUygula → BolgePlaniUygula → PropAyikla → EsyaKurallari → MeydanPark
+// Zincirde sondan bir öncekidir: PlanCiz → VillaPlaniUygula → BolgePlaniUygula → PropAyikla → EsyaKurallari → MeydanPark → KesifAdalari
 // Ne yapar:
 //   1 tasarlanan yerin eski eşyası kalkar, yenisi buradaki plandan konur (satırda ek.tasarim = yerin adı)
 //   2 döşemenin içindeki çim tarhlar ve taş teraslar Yerlesim_Uretilen.json'a yazılır; AraziUret yol katmanında çizer

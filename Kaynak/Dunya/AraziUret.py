@@ -436,6 +436,7 @@ def yukseklik(px, pz, poly, merkez, pr, tohum):
         kara = kara + 1.3 * fbm(px, pz, 38.0, tohum + 79, 2) * yumusak(8.0, 40.0, s)
         for kx, kz, r, h in LAGUN_KUMUL:
             kara = kara + h * (1.0 - yumusak(0.15 * r, r, np.hypot(px - merkez[0] - kx, (pz - merkez[1] - kz) * 1.25) + 0.24 * r * fbm(px, pz, 34.0, tohum + 81, 2))) * yumusak(4.0, 26.0, s)
+        kara = kara + np.maximum(0.0, 0.55 - 0.75 * kara) * yumusak(4.0, 16.0, s)   # kumsalda dalganın çıkacağı çukur kalmaz
         bx, bz, bw, bd, bh = LAGUN_PLAJ
         g = 0.16 * fbm(px, pz, 28.0, tohum + 83, 2)   # iki uçta geçiş uzundur, su yanında düzlük suya kadar sürer: kıyı basamak yapmaz
         w = (1.0 - yumusak(0.45, 1.35, np.abs(px - merkez[0] - bx) / bw + g)) * (1.0 - yumusak(0.72, 1.2, np.maximum(pz - merkez[1] - bz, 0.0) / bd + g)) * yumusak(8.0, 52.0, pz - merkez[1])
@@ -830,7 +831,7 @@ def duzlukleriBul(ada, poly, pr, tohum):
     def arkali(e):
         a = math.radians(e["yaw"])
         return dict(e, x=e["x"] - math.sin(a) * EV_ARKA_PAY / 2, z=e["z"] - math.cos(a) * EV_ARKA_PAY / 2, d=e["d"] + EV_ARKA_PAY)
-    isler = [(arkali(e), 3.0, 9.0) for e in Y["evler"]] + [(e, 3.6, 11.0) for e in Y["yapilar"] if e["tur"] in DUZLUK_TUR and not e["ad"].startswith("Reed")]
+    isler = [(arkali(e), 3.0, 9.0) for e in Y["evler"]] + [(e, 3.6, e.get("sev", 11.0)) for e in Y["yapilar"] if e["tur"] in DUZLUK_TUR and not e["ad"].startswith("Reed")]
     for e, pay, sev in isler:
         a = math.radians(e["yaw"])
         f, s = (math.sin(a), math.cos(a)), (math.cos(a), -math.sin(a))

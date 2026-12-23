@@ -16,11 +16,15 @@ Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P 
 
 `Yerlesim.json` alanları (Oturum 38): yolda `yaya: true` taş döşeli dükkân sokağıdır; `teraslar` yolun sonundaki seyir dairesidir. Tarla ve hobi bahçesi çiti kendiliğinden kapalı çizilir, her kenarın ortasında 2 çitlik boşluk kalır; çit ve ekin kuma gelmemelidir.
 
-Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs` → `node EsyaKurallari.mjs` → `node MeydanPark.mjs`. Dördüncü adım prop ayıklamadır (Oturum 36): katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
+Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs` → `node EsyaKurallari.mjs` → `node MeydanPark.mjs` → `node KesifAdalari.mjs`. Dördüncü adım prop ayıklamadır (Oturum 36): katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
 
 Beşinci adım eşya kurallarıdır (Oturum 39, `EsyaKurallari.mjs`): konut çitleri, park ve bahçe demir çitleri ile isimli giriş kemerleri, lambalar, posta kutuları, koruların dağılımı, dar aralıklar. Kurallar dosyanın içindeki numaralı bölümlerdedir. Önceki adımların taze çıktısına bir kez uygulanır; kendi çıktısının üstünde ikinci kez çalıştırılmaz, önce zincir baştan çalıştırılır. Aralıkları gerçek çarpışmadan ölçer (`CarpismaIzi.json`); model ya da çarpışma değişince Unity'de `Storky/Dunya/Carpisma izlerini yaz` ile yenilenir.
 
-Son adım elle tasarlanan yerlerdir (Oturum 39, `MeydanPark.mjs`): meydanlar, limanlar, StorkWorks, plaj, fener ve kule çevresi, Rookstone Fort, Windmill Knoll. Her yer kendi eski eşyasını kaldırıp yenisini koyar; çakışmaları sonunda "BAK" listesiyle yazar. Çiçek tarhı, teras ve patika çizimini `AraziUret.py yolSeritleri()` yapar; bunlar değişirse o adanın `Yol_<Ada>.fbx` dosyası yeniden üretilir. İşlenmiş dosyada ikinci kez çalışmaz.
+Altıncı adım elle tasarlanan yerlerdir (Oturum 39, `MeydanPark.mjs`): meydanlar, limanlar, StorkWorks, plaj, fener ve kule çevresi, Rookstone Fort, Windmill Knoll. Her yer kendi eski eşyasını kaldırıp yenisini koyar; çakışmaları sonunda "BAK" listesiyle yazar. Çiçek tarhı, teras ve patika çizimini `AraziUret.py yolSeritleri()` yapar; bunlar değişirse o adanın `Yol_<Ada>.fbx` dosyası yeniden üretilir. İşlenmiş dosyada ikinci kez çalışmaz.
+
+Son adım keşif adalarıdır (Oturum 40, `KesifAdalari.mjs`): Twisty Canyon ve Sunny Lagoon baştan yazılır; Rookstone Fort'a müzik köşesi, Windmill Knoll'a bahçe, yol uçları ve korular eklenir. Tek başına yeniden çalıştırılabilir; ana adalara ve adacıklara dokunmaz. Sonunda sıkışma, çakışma, eğim ve boş kalacak yerleri kendisi denetler. Kanyonun, rafların, mesaların ve lagünün biçimi `AraziUret.py`dedir. Arazi değişirse sıra: `KesifAdalari.mjs` → `YukseklikHaritasi.py -- "Ada Adı"` → `KesifAdalari.mjs` → `AraziUret.py` (yalnız o ada) → Unity'de diz.
+
+`Yerlesim_Uretilen.json`daki ek alanlar: `duzler` (kamp, yıkıntı, kaya altı için düzleştirilen yer; `sev` düzlükten yamaca geçiş boyudur), yapıda `sev` (aynı iş, tek yapı için), yolda `sivri: true` (patikanın iki ucu incelerek biter).
 
 ## Satırın okunuşu
 
@@ -49,7 +53,7 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 | `deniz` | Deniz yüzeyi, y = 0 (tekne, iskele, şamandıra) |
 | `havada` | y olduğu gibi (kartpostallar) |
 
-`ek` alanları: `ad` (planın verdiği ad), `teslimat` (adres numarası), `yalniz` (yalnızca o görevde görünür; örnek M9 avcı tekneleri), `ust`, `en`.
+`ek` alanları: `ad` (planın verdiği ad), `teslimat` (adres numarası), `yalniz` (yalnızca o görevde görünür; örnek M9 avcı tekneleri), `ust`, `en`, `gom` (parça o kadar metre gömülür: yamaçta dik duran kaya, kaktüs ve ağaç).
 
 ## Uyulan ölçüler
 

@@ -8,6 +8,18 @@
 
 ## Sıradaki
 
+### Oturum 40 · 4 keşif adası dizildi
+
+**Kapsam (Safa):** dizilim ve genel hatlar; kalite ölçüsü iki ana ada. Etkileşim, insan, canlı, kuş, toplanabilir ve görev eşyası yok, yerleri boş. Betik `Kaynak/Dunya/KesifAdalari.mjs` (YERLESTIRME "Dosyalar"), yazılı plan `Others/Storky-Others/BolgePlani/KesifAdalari/Plan.md`.
+- **Twisty Canyon (759 parça):** batıdan doğuya uçulan kanyon, 5 konma rafı, ortada kemer kaya, 3 mesa, kamp, kızıl yıkıntı, 3 Echo Rock, Rim Trail ve Echo Trail. Yarış rotası ve kanyon alanı artık gerçek kanyonu izler.
+- **Sunny Lagoon (433):** lagün ve denize açılan kanal, plaj, iskele, plaj barı, yüzen sal, kum adacığı, batık, ~150 palmiyelik korular, Dune Path ve Wreck Path. Eski balonlar ve kabuklar kalktı (toplanabilir işi).
+- **Rookstone Fort (403):** kulenin dibine müzik köşesi (Fort Ghost için); Jetty Path dış kapının ortasından girer.
+- **Windmill Knoll (1.785):** boşta duran tarla duvarları kalktı, değirmenci bahçesi kapalı çitle ve sebze yataklarıyla yenilendi, yollar ev ve ambar kapısına varır, düzenli aralıklı ağaçlar 22 koru ve tek ağaçlar oldu.
+- **11 yeni model Safa'nın onayını bekliyor:** Battaniye01, NotaSehpasi01, KampCadiri01, KampAtesi01, Durbun01, HasirSemsiye01, PlajBari01, YuzenSal01, KumtasiDuvar01, KumtasiKose01, KumtasiSutun01 (`Kaynak/Blender/KesifEsya.py`).
+- **Denendi (Play, otopilot):** kanyon iki yönde uçuldu (kemerin altında yanlarda 8 m boşluk); dört adada patikaların hepsi yüründü; raf, kemer, mesa, burç, kule, çatı, sal ve iskeleye konuldu: takılıp kalınan yer yok. Dünya denetiminde dört adada 0 madde. FPS ölçülmedi.
+- **Harita:** ada parçaları yeniden çizildi; Twisty kızıl. Işınlanma Twisty'de kampa, Sunny'de iskele başına iner.
+- **Yenilenmedi:** `docs/DunyaPlani` çizimleri keşif adalarının eski hâlini gösterir.
+
 ### Oturum 39 · T adımı, merdivenler ve 96 hata notu bitti; sırada S
 
 **Safa test edecek:** build alıp aynı arkadaşa verir. 96 notun yerine tek tek bakıldı, açık kalan yok; hepsi `HataNotlari/Tamamlananlar.txt`te işaretli (Unity "Hata notlari" penceresinde gizlenebilir).
@@ -23,8 +35,8 @@
 - **Villamar:** Fountain Square, Nonna's Corner, Fisherman's Corner, South Beach (21 şemsiye, 42 şezlong; cankurtaran kulesi denize bakar, merdiveni karada).
 - **Parklar:** Patikalar ve banklar düzeldi; River Green nehrin kuzeyine çekildi, Old Town Gardens küçüldü.
 - **Genel:** Tezgâhsız duran pazar eşyası ve tek başına kalan kısa çitler kalktı; 3 sandalye, 3 kafe masası ve tabure çeşidi; çeşmelerin suyu akıyor; çamaşır ipi yalnızca iki ev arasında (10).
-- **Şu anki odak 4 keşif adasının içeriği; 5 adacık sonra (Safa, Oturum 40).** Bilinen plan hatası: Twisty Canyon'da `Yerlesim.json`daki yarış rotası, kanyon alanı ve Arch Rock, arazideki gerçek kanyonu izlemiyor (arazi: `z = 76·sin(x/84) + 24·sin(x/34)`); dizmeden önce düzeltilecek. Yazılı plan hazır: `Others/Storky-Others/BolgePlani/KesifAdalari/Plan.md`; Safa "başla" deyince uygulanır.
-- **Keşif adaları (not 43–45):** Rookstone Fort (kapı, sur, avlu, kışla, toplar) ve Windmill Knoll (değirmen terası, patikalar, seyir yeri) dizildi. Twisty Canyon ve Sunny Lagoon planda hazır, Unity'de dizili değil.
+- **Şu anki odak 4 keşif adasının içeriği; 5 adacık sonra (Safa, Oturum 40).** Dizilim bitti (aşağıda "Oturum 40"); etkileşim, insan, canlı, kuş, toplanabilir ve görev eşyası sonraki aşama.
+- **Keşif adaları (not 43–45):** Dördü de Unity'de dizili (Oturum 40).
 - **Yeni ve yenilenen modeller Safa'nın onayını bekliyor:** KalkisKulesi01, DenizFeneri01, KazikliKusEvi01/02, FabrikaIc, LifeguardTower01, CanKulesi02, Sandalye02/03, Tabure01, KafeMasasi02/03.
 - **Denetimde kalanlar** (kabul edildi): Market Street'in dükkân önü eşyası, bitişik evler, koli istifi, 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter).
 
@@ -400,6 +412,7 @@ Yok. Karakter standardı onaylandı (Oturum 32): [KARAKTERLER](KARAKTERLER.md); 
 
 Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
+- **Keşif adaları (öneriler, Oturum 40; Safa karar verecek):** ada başına 3 kartpostal yerine dünyada 50 gizli kartpostal · M3'e kadar adalara geçişin nasıl kapanacağı (deniz geçiş izni ya da engel yok) · Canyon Rally rakibi Baby Basket kuryesi · Fort Ghost görevini iskeledeki martı verir · kedi ve keçi olmayınca *Sleepy Biscotti* ile *Bella the Goat* ne olacak.
 - **Eski evler:** Sade duran eski evler yeni binaların yanında kalsın mı, zenginleştirilsin mi? Safa Unity'de bakacak.
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. MODEL_STANDARDI'na yazıldı (Oturum 33); KARARLAR "Others klasörü" satırına ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
 - **Dolaşan canlılar:** Türler, yerler ve başlangıç sayıları KARAKTERLER bölüm 1d'de; gece sokaklar boş (Oturum 32). Konuşulacak: Storky'ye tepki verecekler mi.

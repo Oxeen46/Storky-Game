@@ -1,9 +1,10 @@
-// Keşif adalarının tasarımı (Oturum 40): Twisty Canyon ve Sunny Lagoon elle dizilir, Rookstone Fort'a müzik köşesi eklenir.
+// Keşif adalarının tasarımı (Oturum 40): Twisty Canyon ve Sunny Lagoon elle dizilir, Rookstone Fort'a müzik köşesi eklenir,
+// Windmill Knoll'un bahçesi, yolları ve ağaçları düzeltilir.
 // Zincirin son adımıdır: PlanCiz → VillaPlaniUygula → BolgePlaniUygula → PropAyikla → EsyaKurallari → MeydanPark → KesifAdalari
-// Tek başına yeniden çalıştırılabilir: Twisty ile Sunny'yi baştan yazar, Rookstone'da yalnız kendi eklediğini yeniler;
-// ana adalara, adacıklara ve Windmill Knoll'a dokunmaz.
+// Tek başına yeniden çalıştırılabilir: Twisty ile Sunny'yi baştan yazar, Rookstone ile Windmill'de yalnız kendi eklediğini yeniler;
+// ana adalara ve adacıklara dokunmaz.
 // Koordinatlar ada merkezine göre metredir (x doğu, z kuzey); yaw 0 kuzey, 90 doğu. Kanyonun ve lagünün biçimi AraziUret.py'dedir.
-// Arazi değişirse önce: YukseklikHaritasi.py -- "Twisty Canyon,Sunny Lagoon". Çalıştırma: node KesifAdalari.mjs
+// Arazi değişirse önce: YukseklikHaritasi.py -- "Twisty Canyon,Sunny Lagoon,Windmill Knoll". Çalıştırma: node KesifAdalari.mjs
 
 import fs from "node:fs";
 import path from "node:path";
@@ -48,7 +49,7 @@ const zikzak = (N, adim = 4) => {   // köşeleri yumuşatılmış çizgi
 const TAKIM = [/^(HasirSemsiye|Sezlong|PiknikSepeti)/, /^(KampAtesi|Tabure|DevrikKutuk)/, /^(PlajBari|Tabure)/, /^(Battaniye|NotaSehpasi|Fici|Tabure|AdacikFeneri)/, /^(Fici|EskiSandik|Bavul)/];
 const YUMUSAK = /^(KuruCali|Agav|Cali0|CicekObek|KanyonKayasi04|KucukKaya04|Palmiye|Kamis|Battaniye|PiknikSepeti|Kova|KumKalesi)/;   // içinden geçilir, üstünden adımlanır ya da ince gövdeli
 
-const DIK_GOMULUR = /^(KanyonKayasi|Kaktus|KuruAgac|Palmiye|LonePalm|TasYigini|KucukKaya|KiyiTasi)/;
+const DIK_GOMULUR = /^(Yaprak|KanyonKayasi|Kaktus|KuruAgac|Palmiye|LonePalm|TasYigini|KucukKaya|KiyiTasi)/;
 const EGIM_YATAR = /^(KuruCali|Agav|Cali0|CicekObek|KanyonKayasi0[14]|KucukKaya|KiyiTasi|TasObegi|DevrikKutuk|KirikSutun)/;
 
 class Ada {
@@ -380,7 +381,7 @@ const hepsiniSil = (G) => { for (const g of Object.keys(G)) delete G[g]; };
   // ---------- kanalın ağzı: iki yanda taş yığınları ve şamandıra ----------
   const t1 = "TasYigini01", t2 = "TasObegi01", kk1 = "KucukKaya01", kk2 = "KucukKaya02", kk3 = "KucukKaya03", kk5 = "KucukKaya05", s1 = "KiyiTasi01", s3 = "KiyiTasi03";
   A.obek("Kaya", [-16, -156], 10, [[t1, 0, 0, 1.3], [t2, -4.6, -2.6, 1], [kk3, 1.4, -4.4, 1.2], [kk2, 3.4, 2.4, 1.1], [s1, -1.4, 4, 1]]);
-  A.obek("Kaya", [62, -168], 200, [[t1, 0, 0, 1.15], [kk3, 2.3, 1.05, 1.4], [kk5, -3, 2.6, 1.2], [kk2, 0.6, -3.4, 1]]);
+  A.obek("Kaya", [62, -168], 200, [[t1, 0, 0, 1.15], [kk3, 4.6, 2, 1.4], [kk5, -5, 3.4, 1.2], [kk2, 1.6, -4.8, 1]]);
   A.koy("Kiyi", "Samandira01", [8, -238], 0, { kural: "deniz", y: 0 }); A.koy("Kiyi", "Samandira01", [44, -240], 30, { kural: "deniz", y: 0 });
 
   // ---------- palmiyeler: elle seçilen korular, küme içinde 2-6 ağaç; plaj ve doğu kıyısı açık ----------
@@ -442,6 +443,75 @@ const hepsiniSil = (G) => { for (const g of Object.keys(G)) delete G[g]; };
   A.koy("Harabe", "Battaniye01", P(0, 0), y + 90, { ...e, kural: "yatik" }); A.koy("Harabe", "NotaSehpasi01", P(0, 1.5), y + 180, e);
   A.koy("Harabe", "Fici01", P(-1.5, 0.1), 0, e); A.koy("Harabe", "Tabure01", P(1.4, 0.2), y, e); A.koy("Harabe", "MasaLambasi01", P(-1.5, 0.1), 40, { ...e, kural: "ustunde", ek: { ust: 0.92 }, y: A.y(P(-1.5, 0.1)) + 0.92 });
   A.yaz((G) => { for (const g of Object.keys(G)) G[g] = G[g].filter((r) => r[7]?.tasarim !== T); });
+  // yıkık köşeye 0,6 m kalan sütun: arasından geçilsin diye batıya kayar
+  for (const r of plan.adalar[A.ad]["Ada/Harabe"]) if (r[0] === "KirikSutun01" && uzak([r[1], r[3]], [-1694.55, 1006.55]) < 0.1) { r[1] = -1695.6; r[3] = 1006.2; r[2] = +A.H.y(r[1], r[3]).toFixed(2); }
+  // iskeleden gelen yol dış kapının ayağına çarpmasın: kapıya dik girer, ortasından geçer
+  const J = A.Y.yollar.find((q) => q.ad === "Jetty Path").noktalar, i = J.findIndex((n) => uzak(n, A.d([-65.7, -105])) < 0.3);
+  J.splice(i + 1, J.length, ...[[-63.6, -101.6], [-60, -100], [-55.6, -99.7], [-52.2, -98.9], [-49.4, -97], [-46.2, -93.8]].map((p) => A.d(p)));
+  for (const L of Object.values(plan.adalar[A.ad])) for (const r of L) if (["zemin", "yatik", "bina"].includes(r[6]) && uzak([r[1], r[3]], A.d([-52, -97])) < 26) r[2] = +A.H.y(r[1], r[3]).toFixed(2);
+}
+
+// ==================== Windmill Knoll: değirmenci bahçesi, yol uçları, korular ====================
+
+{
+  const A = new Ada("Windmill Knoll", [2350, 1180]), Y = A.Y, T = "Windmill Knoll düzeni", e = { tasarim: T }, G = plan.adalar[A.ad];
+  const ev = [-46, 0], ambar = [-40, -36], yaw = 80, B = (a, b) => yerel(ev, yaw, a, b);   // bahçe eve göre: a sağ (güney), b ileri (kapının önü, doğu)
+  const p0 = (r) => [r[1] - A.m[0], r[3] - A.m[1]], yakin = (r, L, d = 1.5) => L.some((q) => uzak(p0(r), q) < d);
+
+  // boşta duran tarla duvarları, kopuk bahçe çiti, seyir terasının dışında kalan banklar, ikinci yön direği ve düzenli aralıklı ağaçlar kalkar
+  G["Ada/Citler"] = []; G["Ada/Agaclar"] = [];
+  for (const g of Object.keys(G)) G[g] = G[g].filter((r) => r[7]?.tasarim !== T
+    && !(r[0] === "Bank01" && yakin(r, [[-30, 168], [14, 46], [-12, 48]])) && !(r[0] === "YonDirek01" && yakin(r, [[18, 38]]))
+    && !(g === "Ada/Bahce" && /^(Masa01|Sandalye0|CamasirIpi|LahanaSirasi|DomatesSirasi)/.test(r[0]) && uzak(p0(r), ev) < 20));
+
+  // evin ve ambarın düzlüğü yamaca yumuşak iner (sev: geçiş boyu); yollar kapıya kadar gelir
+  for (const y of Y.yapilar) { if (y.ad === "Miller's House") y.sev = 18; if (y.ad === "Grain Shed") y.sev = 15; }
+  const uc = (ad, p) => { const N = Y.yollar.find((q) => q.ad === ad).noktalar, w = A.d(p).map((v) => +v.toFixed(1)); if (uzak(N[N.length - 1], w) > 0.3) N.push(w); };
+  uc("Mill Yard", B(0, 5.6)); uc("Shed Path", yerel(ambar, yaw, 0, 5.4));
+  for (const y of Y.yollar) A.yollar.push({ ad: y.ad, P: y.noktalar.map((n) => [n[0] - A.m[0], n[1] - A.m[1]]), genislik: y.genislik });
+
+  // bahçe: dört yanı kapalı çit, yolun girdiği yerde açıklık
+  const cit = (a, b) => { const L = uzak(a, b), n = Math.max(1, Math.round(L / 4)), y = bakis(a, b) + 90, en = +(L / n / 4).toFixed(3); for (let i = 0; i < n; i++) A.koy("Citler", "CitAhsap01", ara(a, b, (i + 0.5) / n), y, { ...e, kural: "egik", ek: { en }, serbest: "cit" }); };
+  const s = -11.5, g = 13, o = 9.5, k = -11;
+  cit(B(-1.9, o), B(s, o)); cit(B(s, o), B(s, k)); cit(B(s, k), B(g, k)); cit(B(g, k), B(g, o)); cit(B(g, o), B(2.3, o));
+  A.koy("Bahce", "CamasirIpi01", B(-3, -8), yaw, e);
+  for (const [m, b] of [["LahanaSirasi01", -4], ["LahanaSirasi01", -5.9], ["DomatesSirasi01", -8]]) A.koy("Bahce", m, B(9.4, b), yaw, e);
+  const masa = B(9.6, 3); A.koy("Bahce", "Masa01", masa, yaw, { ...e, serbest: "masa" });
+  for (const t of [-1, 1]) A.koy("Bahce", "Sandalye01", yerel(masa, yaw, t * 0.85, 0), yaw - t * 90, { ...e, serbest: "masa" });
+
+  // çimde kalan eşya: çitin ve yolun üstündeki çiçek ve taş kalkar; küçük kayalar hep aynı model olmaz
+  const citler = A.R.filter((q) => q.tur === "Citler").map((q) => q.p);
+  for (const g of ["Ada/Bitki", "Ada/Kaya"]) G[g] = G[g].filter((r) => !citler.some((q) => uzak(q, p0(r)) < 2.6) && !A.yollar.some((w) => cizgiUzak(p0(r), w.P) < w.genislik / 2 + 0.7));
+  for (const r of G["Ada/Kaya"]) if (r[0] === "KucukKaya01") { const t = karma(r[1], r[3]); if (t > 0.45) r[0] = t > 0.8 ? "KucukKaya03" : t > 0.62 ? "KucukKaya02" : "KucukKaya05"; }
+
+  // ---------- korular: sık küçük topluluklar, aralarında açık çayır; değirmenin rüzgârı, termik, bayraklar ve seyir terası açık ----------
+  A.bosluk([0, 30], 40, "değirmen"); A.bosluk([-90, 100], 20, "tepe termiği"); A.bosluk([-40, 178], 16, "terasın manzarası"); A.bosluk([-150, 49], 7, "arı kovanları");
+  for (const b of [[-160, -100], [140, 120], [170, -80], [10, 165]]) A.bosluk(b, 12, "bayrak");
+  const engel = Object.entries(G).filter(([g]) => !/Bitki|Agaclar/.test(g)).flatMap(([, L]) => L).map((r) => ({ p: p0(r), k: kutuKose(p0(r), r[4], katalog[r[0]].kutu, r[5]) }));
+  const tarla = Y.alanlar.filter((q) => q.tur === "tarla").map((q) => q.noktalar.map((n) => [n[0] - A.m[0], n[1] - A.m[1]]));
+  const agacOlur = (m, p, o) => A.y(p) > 2.6 && A.uyar(m, p, o) && !tarla.some((P) => icinde(p, P) || cizgiUzak(p, [...P, P[0]]) < 5) && uzak(p, ev) > 19 && uzak(p, ambar) > 11
+    && !engel.some((q) => uzak(q.p, p) < 14 && cokgenUzak(q.k, kutuKose(p, 0, katalog[m].taban, o)) < 1.1);
+  const AGAC = [["Yaprak01", 0.36], ["Yaprak02", 0.72], ["Yaprak03", 0.86], ["Yaprak04", 1.01]], eksik = [];
+  const agac = (p, m, o, y) => A.koy("Agaclar", m, p, y, { ...e, olcek: o });
+  for (const [i, [x, z, n]] of [[-152, 102, 9], [-114, 136, 5], [-66, 140, 4], [-186, 66, 6], [-196, -8, 6], [-148, -24, 4], [-106, -42, 7], [-68, -52, 3], [-8, -64, 6], [6, -128, 4], [-66, 44, 5], [62, -32, 5], [172, 8, 8],
+    [202, 54, 5], [146, 66, 6], [174, 98, 4], [102, 134, 7], [46, 112, 5], [32, 76, 2], [198, -50, 4], [148, -24, 3], [-108, 26, 3]].entries()) {
+    let t = i * 7919 + 101; const r = () => { t = (t * 16807) % 2147483647; return t / 2147483647; }, K = []; r();
+    for (let j = 0; j < 300 && K.length < n; j++) {
+      const a = r() * 6.283, d = Math.sqrt(r()) * (3 + n * 1.55), p = [x + Math.cos(a) * d * 1.15, z + Math.sin(a) * d * 0.85], u = r(), [m] = AGAC.find((q) => u < q[1]), o = 0.85 + r() * 0.35;
+      if (K.some((q) => uzak(q.p, p) < (m === "Yaprak03" || q.m === "Yaprak03" ? 6.6 : 4.8)) || !agacOlur(m, p, o)) continue;
+      K.push({ p, m }); agac(p, m, +o.toFixed(2), r() * 360);
+    }
+    if (K.length < n) eksik.push(`${x},${z}: ${K.length}/${n}`);
+  }
+  for (const [x, z, m, o, y] of [[-76, -6, "Yaprak03", 1, 40], [36, 6, "Yaprak01", 1.1, 200], [90, 14, "Yaprak03", 0.95, 120], [-34, 92, "Yaprak02", 1.1, 300], [16, 128, "Yaprak03", 1, 10], [98, -8, "Yaprak01", 1, 80], [114, 88, "Yaprak02", 1.05, 160], [-54, 166, "Yaprak01", 1, 250], [-24, 172, "Yaprak02", 0.95, 30], [-206, 34, "Yaprak03", 0.9, 90]])
+    if (agacOlur(m, [x, z], o)) agac([x, z], m, o, y); else eksik.push(`tek ${x},${z}`);
+  // arı kovanlarının çevresinde çiçek
+  for (const [i, m] of ["CicekObekMor01", "CicekObekSari01", "CicekObekBeyaz01", "CicekObekKirmizi01", "CicekObekMor01", "CicekObekSari01", "CicekObekMor01", "CicekObekBeyaz01", "CicekObekSari01"].entries()) A.koy("Bitki", m, cember([-150, 49.4], 2.6 + 3.2 * karma(i, 5), i * 40 + 22 * karma(i, 9)), i * 77, { ...e, olcek: 0.9 + 0.3 * karma(i, 2) });
+
+  A.bos = []; A.yaz(() => {});
+  for (const g of Object.keys(G)) for (const r of G[g]) if (["zemin", "egik", "yatik", "bina"].includes(r[6])) r[2] = +A.H.y(r[1], r[3]).toFixed(2);   // arazi değişti: yükseklikler yenilenir
+  Y.agaclar = G["Ada/Agaclar"].map((r) => ({ tur: "yaprak", model: r[0], x: r[1], z: r[3] }));
+  rapor.push(`  koru: ${Y.agaclar.length} ağaç${eksik.length ? ", eksik " + eksik.join(" | ") : ""}`);
 }
 
 // ==================== Yaz ====================

@@ -32,11 +32,13 @@ const R = {
     yol: "#c9bfae", yolKenar: "#9a8f7e", cadde: "#a7abb0", caddeKenar: "#7c8086", patika: "#dcc293",
     cati: "#d2603a", catiKus: "#caa244", yapi: "#c98f6a", golge: "#2a3a20",
 };
-const ADA_TON = { "Villamar": [1.04, 1.02, 0.94], "Twisty Canyon": [1.25, 0.95, 0.75], "Sunny Lagoon": [1.08, 1.05, 0.92] };
+// Twisty Canyon çöl adasıdır: kum, kızıl düzlük, kızıl duvar
+const ADA_ZEMIN = { "Twisty Canyon": { kum: [238, 204, 150], cimen: [232, 178, 122], cimenKoyu: [222, 158, 104], tepe: [206, 134, 88], kaya: [160, 84, 58] } };
+const ADA_TON = { "Villamar": [1.04, 1.02, 0.94], "Sunny Lagoon": [1.08, 1.05, 0.92] };
 const ALAN = { kumsal: ["#ecd9a6", 0.9], koru: ["#6fa357", 0.45], orman: ["#5f9450", 0.5], park: ["#b5e69a", 0.7], tarla: ["#e3cf7a", 0.75], zeytinlik: ["#a7c477", 0.5], meyve: ["#9cc96a", 0.45], meydan: ["#e6dccb", 0.95], avlu: ["#ddd3c2", 0.95], rihtim: ["#cfc6b6", 0.95], cicek: ["#e4d98f", 0.5], cayir: ["#bfe08f", 0.35], sazlik: ["#93bf86", 0.6], bahce: ["#c8d88a", 0.6], gol: ["#5cb8df", 1] };
 const AGAC = /^(Selvi|Kiraz|Yaprak|Begonvil|Limon|Portakal|Nar|Incir|Elma|KucukAgac|Zeytin|Cam|BuyukAgac|FistikCami|Palmiye|YasliZeytin|Agac|Ladin|Mese|Kavak|Sogut|Hurma)/;
 const AGAC_RENK = [[/^Kiraz/, "#f0a8c4"], [/^Begonvil/, "#d0479a"], [/^Limon/, "#d9cf4a"], [/^Portakal/, "#e9a040"], [/^Nar/, "#c0503c"], [/^(Zeytin|YasliZeytin)/, "#94a86a"], [/^Selvi/, "#2f6036"], [/^(Cam|FistikCami|Ladin)/, "#3f7344"], [/^Palmiye/, "#6fae4a"]];
-const ESYA = [[/Havuz|Cesme|Banyosu/, "#4fb6e3"], [/Salincak|Kaydirak|KumKalesi/, "#f08a2a"], [/Pergola|Cardak|Kulubesi|Kovani/, "#b98a5a"], [/Tekne|Sandal|Kayik/, "#f4f1ea"]];
+const ESYA = [[/PlajBari|KampCadiri|HasirSemsiye/, "#e8b45a"], [/YuzenSal/, "#b08a5c"], [/Havuz|Cesme|Banyosu/, "#4fb6e3"], [/Salincak|Kaydirak|KumKalesi/, "#f08a2a"], [/Pergola|Cardak|Kulubesi|Kovani/, "#b98a5a"], [/Tekne|Sandal|Kayik|Yelkenli/, "#f4f1ea"]];
 
 // ---------- PNG (yükseklik zemini için) ----------
 
@@ -50,7 +52,7 @@ function png(gen, yuk2, rgba) {
 }
 
 const karis = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-function zeminRengi(h, ny) {
+function zeminRengi(h, ny, R) {
     let c = h < 0.9 ? R.kum : h < 1.8 ? karis(R.kum, R.cimen, (h - 0.9) / 0.9) : h < 18 ? karis(R.cimen, R.cimenKoyu, (h - 1.8) / 16) : h < 60 ? karis(R.cimenKoyu, R.tepe, (h - 18) / 42) : karis(R.tepe, R.kaya, Math.min(1, (h - 60) / 60));
     if (ny < 0.8 && h > 1.5) c = karis(c, R.kaya, Math.min(1, (0.8 - ny) / 0.25));
     return c;
@@ -60,7 +62,7 @@ function zeminRengi(h, ny) {
 function zeminResmi(adaAd) {
     const g = yuk.adalar[adaAd];
     const H = new Int16Array(new Uint8Array(zlib.inflateSync(Buffer.from(g.veri, "base64"))).buffer);
-    const { nx, nz } = g, a = yuk.adim, ton = ADA_TON[adaAd] || [1, 1, 1];
+    const { nx, nz } = g, a = yuk.adim, ton = ADA_TON[adaAd] || [1, 1, 1], renk = ADA_ZEMIN[adaAd] || R;
     const h = (i, j) => H[Math.min(nz - 1, Math.max(0, j)) * nx + Math.min(nx - 1, Math.max(0, i))] / 100;
     const out = Buffer.alloc(nx * nz * 4);
     const L = [-0.55, 0.62, 0.56]; // ışık kuzeybatıdan (x, y, z)
@@ -70,7 +72,7 @@ function zeminResmi(adaAd) {
         const dx = (h(i + 1, j) - h(i - 1, j)) / (2 * a), dz = (h(i, j + 1) - h(i, j - 1)) / (2 * a);
         const n = [-dx, 1, -dz], l = Math.hypot(...n), ny = 1 / l;
         const isik = (n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / l;
-        const c = zeminRengi(y, ny), k = 0.62 + 0.5 * isik;
+        const c = zeminRengi(y, ny, renk), k = 0.62 + 0.5 * isik;
         out[o] = Math.min(255, c[0] * k * ton[0]); out[o + 1] = Math.min(255, c[1] * k * ton[1]); out[o + 2] = Math.min(255, c[2] * k * ton[2]);
         out[o + 3] = y < 0.3 ? 255 * (y - 0.05) / 0.25 : 255;
     }
@@ -96,7 +98,7 @@ for (const ada of yer.adalar) {
     const kara = kiyi.karalar.find((k) => k.ad === ada.ad), kimlik = "kirp" + ada.ad.replace(/[^A-Za-z]/g, "");
     if (kara) s.push(`<clipPath id="${kimlik}"><polygon points="${pts(kara.kiyi)}"/></clipPath>`);
     s.push(`<g${kara ? ` clip-path="url(#${kimlik})"` : ""}>`);
-    for (const a of ada.alanlar) { const r = ALAN[a.tur]; if (r && a.noktalar) s.push(`<polygon points="${pts(a.noktalar)}" fill="${r[0]}" fill-opacity="${r[1]}"${a.tur === "park" ? ` stroke="#5d9a45" stroke-width="1.2"` : ""}/>`); }
+    for (const a of ada.alanlar) { const r = ALAN[a.tur]; if (r && a.noktalar && !(a.tur === "koru" && ADA_ZEMIN[ada.ad])) s.push(`<polygon points="${pts(a.noktalar)}" fill="${r[0]}" fill-opacity="${r[1]}"${a.tur === "park" ? ` stroke="#5d9a45" stroke-width="1.2"` : ""}/>`); }
     for (const a of ada.alanlar) if (a.kum) s.push(`<circle cx="${a.kum.x}" cy="${-a.kum.z}" r="${a.kum.r}" fill="#ecd9a6"/>`);
     s.push("</g>");
 }
@@ -180,6 +182,7 @@ for (const p of parcalar) {
 // ---------- Işınlanma noktaları ve adlar ----------
 
 const noktalar = [];
+const INIS = { "Twisty Canyon": [-104, -14], "Sunny Lagoon": [-28, 108] };   // ada ortası kemerin ya da suyun üstüyse: kamp yeri, iskele başı
 for (const bh of kiyi.bolgeHaritalari) {
     const H = 8, toplam = bh.bolgeler.map(() => [0, 0, 0]);
     for (let j = 0; j < bh.nz; j++) for (let i = 0; i < bh.nx; i++) { const r = bh.izgara[j * bh.nx + i]; if (r >= 0) { const t = toplam[r]; t[0] += bh.x0 + (i + 0.5) * H; t[1] += bh.z0 + (j + 0.5) * H; t[2]++; } }
@@ -195,7 +198,7 @@ for (const ada of yer.adalar) for (const a of ada.alanlar) if (a.tur === "park" 
     noktalar.push({ ad: a.ad, tur: "park", ada: ada.ad, x: s1(xs.reduce((u, v) => u + v) / xs.length), z: s1(zs.reduce((u, v) => u + v) / zs.length) });
 }
 for (const a of plan.adalar) {
-    if (a.tur === "kesif") noktalar.push({ ad: a.ad, tur: "kesif", ada: a.ad, x: a.merkez[0], z: a.merkez[1] });
+    if (a.tur === "kesif") { const i = INIS[a.ad] || [0, 0]; noktalar.push({ ad: a.ad, tur: "kesif", ada: a.ad, x: a.merkez[0] + i[0], z: a.merkez[1] + i[1] }); }
     if (a.tur === "adacik") noktalar.push({ ad: a.ad, tur: "adacik", ada: a.ad, x: a.merkez[0], z: a.merkez[1] });
 }
 const adaAdlari = kiyi.karalar.filter((k) => k.tur === "ana").map((k) => { const b = kutu(k, 0); return { ad: k.ad, x: s1((b[0] + b[2]) / 2), z: s1(b[3] + 70) }; });
