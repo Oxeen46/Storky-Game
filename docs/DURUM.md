@@ -23,6 +23,7 @@
 - **Villamar:** Fountain Square, Nonna's Corner, Fisherman's Corner, South Beach (21 şemsiye, 42 şezlong; cankurtaran kulesi denize bakar, merdiveni karada).
 - **Parklar:** Patikalar ve banklar düzeldi; River Green nehrin kuzeyine çekildi, Old Town Gardens küçüldü.
 - **Genel:** Tezgâhsız duran pazar eşyası ve tek başına kalan kısa çitler kalktı; 3 sandalye, 3 kafe masası ve tabure çeşidi; çeşmelerin suyu akıyor; çamaşır ipi yalnızca iki ev arasında (10).
+- **Şu anki odak 4 keşif adasının içeriği; 5 adacık sonra (Safa, Oturum 40).** Bilinen plan hatası: Twisty Canyon'da `Yerlesim.json`daki yarış rotası, kanyon alanı ve Arch Rock, arazideki gerçek kanyonu izlemiyor (arazi: `z = 76·sin(x/84) + 24·sin(x/34)`); dizmeden önce düzeltilecek.
 - **Keşif adaları (not 43–45):** Rookstone Fort (kapı, sur, avlu, kışla, toplar) ve Windmill Knoll (değirmen terası, patikalar, seyir yeri) dizildi. Twisty Canyon ve Sunny Lagoon planda hazır, Unity'de dizili değil.
 - **Yeni ve yenilenen modeller Safa'nın onayını bekliyor:** KalkisKulesi01, DenizFeneri01, KazikliKusEvi01/02, FabrikaIc, LifeguardTower01, CanKulesi02, Sandalye02/03, Tabure01, KafeMasasi02/03.
 - **Denetimde kalanlar** (kabul edildi): Market Street'in dükkân önü eşyası, bitişik evler, koli istifi, 2 ucu boş yol (Well Alley terasta, Dune Path kumsalda biter).
@@ -137,7 +138,7 @@ Ajan oyunda denedi (yenilenen modellerde örneklere bakıldı); Safa Oturum 38'd
 - Açılış ekranı 10 sn ve How to Play metni yeterli mi; eklenecek/çıkacak bir şey var mı?
 
 **Konuşulacaklar**
-- **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar"; Safa, Oturum 34: model yok, ek iş yok).** HIKAYE henüz değiştirilmedi; *Bella the Goat*, *Sleepy Biscotti* ve M3'teki yengeç şakası bu konuda ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
+- **Hikâye: keçi, kedi ve yengeç çıkacak (KARARLAR "Oyunda olmayan hayvanlar"; Safa, Oturum 34: model yok, ek iş yok).** Yengeç şakası HIKAYE'den çıktı (Oturum 40); *Bella the Goat* ve *Sleepy Biscotti* ele alınacak (yerine ne geleceği ya da tamamen kalkmaları, yan görev sayısı, çiftçi ve kedi sahibi, plandaki keçi, kedi ve yengeç noktaları).
 - FıstıkÇamı gövdesi ortada kırık gibi görünüyor (M'de ele alınmadı).
 - **Su ve leylek (Safa, Oturum 38; yalnızca fikir, karar değil):** Kıyıdan suya yürüyerek girme ayrı konuşulacak. Suya batma derinliği de değişecek: şimdi suya biraz değince düşülüyor; fikir, leylek ancak tamamen batınca düşmesi.
 - Su derinliği nasıl yapılacak (shader, derinlik dokusu, kıyı geçişi) ve performansa etkisi.
@@ -403,12 +404,12 @@ Geçici liste; karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'
 - **Model klasör düzeni (Oturum 25'te kuruldu):** `Modeller/{Begendim, Begenmedim, KararAlinmadi/<tarih>}` → Unity. MODEL_STANDARDI'na yazıldı (Oturum 33); KARARLAR "Others klasörü" satırına ve `model-hatti` tarifine işlenmesi Safa'ya sorulur.
 - **Dolaşan canlılar:** Türler, yerler ve başlangıç sayıları KARAKTERLER bölüm 1d'de; gece sokaklar boş (Oturum 32). Konuşulacak: Storky'ye tepki verecekler mi.
 - **Karakter ayrıntıları:** Kanatların jest için kullanımı.
-- **Hikâyede açık kalanlar (Oturum 21, HIKAYE'de "❓ Açık"):** M4'te rakip çok uzaklaşırsa ne olur (öneri: az geriden yeniden başla); Canyon Rally'deki rakip (öneri: Baby Basket kuryesi).
+- **Hikâyede açık kalanlar (Oturum 21, HIKAYE'de "❓ Açık"):** Canyon Rally'deki rakip (öneri: Baby Basket kuryesi).
 - **Açık konular:** Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
 - **Kuş Adası kapı ve ev oranı gözden geçirilecek (Safa, Oturum 15):** KARARLAR "Kuş Adası ölçeği" ve standart bölüm 3: kuş evleri insan evlerinin ~0,63 katı (kapı ~1,3 × 0,6 m, insan kapısı 2,1 × 0,9 m). İnsan evi Amerikan tarzı bahçeli ev boyunda (taban ~14 × 11 m, iki kat, mahya ~8 m); 0,63 ile kuş evi ~8,8 × 6,9 m taban, mahya ~5 m olur. Oranın ve kapı ölçülerinin hâlâ istenen gibi olup olmadığı birlikte yeniden bakılacak. Oturum 22'deki yerleşim planı bu standart ölçülerle çizildi.
 - **Ev numarasının yeri:** Biçim karar oldu (KARARLAR "Ev numaraları"). Numara nerede görünecek: öneri posta kutusunda ve kapının yanında küçük levhada; teslimat hedefi ve harita bu numarayı kullanır.
 - **Tabelalar (Safa, Oturum 28; sonra düşünülecek):** Dükkânlara ve ev dışındaki yapılara (kafe, fırın, balıkçı, liman ofisi...) kendi tabelası. Yazılı mı simgeli mi olacağı MODEL_STANDARDI bölüm 2'deki "okunur yazı yok" kuralıyla birlikte konuşulacak.
-- **Mini oyunlar:** 8 mini oyun şimdilik kabul; yapım sırasında değişebilir.
+- **Mini oyunlar:** Kesin değil; yapım aşamasında yeniden düşünülecek, öneriler o zamana kadar kalır (Safa, Oturum 40).
 - **Hobi bahçesi çiti (Oturum 38, Safa cevaplamadı):** KARARLAR'da demir çit ve kemer yazıyor; dünyada şu an ahşap çit ve 2 çitlik boşluk var. Öneri: ahşap kalsın, demir çit yalnızca parklarda. T'den önce sorulacak.
 
 ## Bekleyen testler

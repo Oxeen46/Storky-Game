@@ -254,11 +254,10 @@ Villamar'da bir çocuk annesine nereden geldiğini sorar. Annesi "Seni leylekler
 
 - **Yer:** StorkWorks → Stepping Stones → Villamar → Cargo Yard.
 - **Yapı taşları:** Konma, adres fişi, gevşek süre.
-- **Akış:** Mevcut rota ve uçuş ipuçlarıyla ilk gerçek teslimat yapılır. İsteğe bağlı yengeç şakası ve uyuyan insan paneli korunabilir. Sabah Pip, Storky'nin evi önünde mini oyunları tanıtır; serbest adalar arası uçuş, Villamar yan görevleri ve teslimat panosu açılır.
+- **Akış:** Mevcut rota ve uçuş ipuçlarıyla ilk gerçek teslimat yapılır. Uyuyan insan paneli korunabilir. Sabah Pip, Storky'nin evi önünde mini oyunları tanıtır; serbest adalar arası uçuş, Villamar yan görevleri ve teslimat panosu açılır.
 
 **➕ Ayrıntı (Oturum 9):**
 - **Öne çıkardığı:** Deniz geçişi, adacıklara konma, kayalık termikleri, dalga uyarısı, su sıyırma, yer etkisi, gece teslimatı ve rapor verme.
-- **Yengeç şakası (isteğe bağlı):** Stone 3'te küçük bir yengeç durur. Oyuncu oraya konarsa yengeç kıskacını şaklatır, Storky irkilip zıplar, altyazıda "Hey!" çıkar. Oyun durmaz, ara sahne yoktur.
 - **Uyuyan insan:** Teslim noktasının hemen yanında hamakta uyuyan bir baba vardır. Storky konunca baba uykusunda mırıldanıp döner; Storky tek ayak üstünde donakalır. Kimse uyanmaz. *Uyuyan baba (altyazı):* "Mmm… five more minutes…" (Mmm… beş dakika daha…)
 
 **Replikler:**
@@ -284,7 +283,7 @@ Villamar'da bir çocuk annesine nereden geldiğini sorar. Annesi "Seni leylekler
 > 3. Panelde Storky rakibin kundağını alır.
 > 4. Oynanışa dönülür: Storky kundağı doğru adrese teslim eder, sonra fabrikaya dönüp rapor verir.
 >
-> **❓ Açık:** Rakip çok uzaklaşırsa ne olacağı. Öneri: belli bir mesafeden fazla geride kalınca görev az geriden yeniden başlar.
+> **✅ Karar (Safa, Oturum 40):** Rakip çok uzaklaşırsa görev başarısız olur.
 
 **Replikler:**
 - *Storky:* "Hello, boss. I didn't know you ever left your office." (Merhaba patron, siz ofisinizden çıkar mıydınız?)
@@ -581,7 +580,6 @@ Ana hikâye yaklaşık 1,5 saat; 20 yan görev yaklaşık 1 saat; 8 mini oyun il
 - Çizgi roman: ~20 sayfa, 70–80 panel; ~10 pozluk kütüphane. Gerekirse görev bitiş sayfaları tek panele indirilir.
 - Harita: tek bir el çizimi 2D resim; üstüne simgeler konur.
 - Teslim noktası: ayrı model yok; konma halkası yapı taşı kullanılır.
-- Yengeç (M3): tek model, tek animasyon; isteğe bağlı.
 
 ### 24. Öncelik
 
@@ -590,7 +588,7 @@ Ana hikâye yaklaşık 1,5 saat; 20 yan görev yaklaşık 1 saat; 8 mini oyun il
 | **A** | M1–M2, fabrika içi, Featherby, konuşma, konma ve halka, açılış, duraklatma ekranı — 15 Aralık ilk oynanabilir hedefi. |
 | **A** | M3–M9, gece ışığı, Villamar, teslimat, adres fişi, Stepping Stones, avcı görev entegrasyonu, harita ve pano — 8 Ocak yayın adayı hedefi. |
 | **B** | Dört ana ada mini oyunu (Featherby/Villamar), sekiz yan görev, ev panosu, The Daisy gerekiyorsa — takvime sığarsa. |
-| **C** | Dört keşif adası mini oyunu, kalan 12 yan görev, kartpostallar, altın tüy, yengeç şakası — zaman kalırsa. |
+| **C** | Dört keşif adası mini oyunu, kalan 12 yan görev, kartpostallar, altın tüy — zaman kalırsa. |
 
 > **✅ Karar (Oturum 21):** The Daisy M7'de kullanılır (A önceliğinde M7 ile birlikte). Şafak ışık ayarı ve final dönüş müziği A önceliğinde M9 ile birliktedir.
 
@@ -604,8 +602,8 @@ Ana hikâye yaklaşık 1,5 saat; 20 yan görev yaklaşık 1 saat; 8 mini oyun il
 - Referanslar: Storky_Hikaye_ve_Görev_Taslağı.pdf (22 Kasım 2026); Oxeen46/Storky-Game/docs/HIKAYE.md (Oturum 9); 8 Aralık 2026 revizyon talimatları. Bu belge çalışma sürümüdür; kod deposunda değişiklik yapılmamıştır.
 
 **Açık kalanlar:**
-- ❓ M4'te rakip çok uzaklaşırsa ne olacağı (öneri: görev az geriden yeniden başlar).
 - ❓ *Canyon Rally* rakibi (öneri: Baby Basket kuryesi).
 - ❓ Rakip kuryenin ve müfettişin görünüşü.
 - ✓ **Ev numaraları (Safa, Oturum 28):** Bölge baş harfleri, tire, numara (`SV-12`); KARARLAR "Ev numaraları". Numaranın evdeki yeri DURUM "Alınacak kararlar"da.
-- ❓ **Mini oyunlar:** Liste kabul edildi; yapım sırasında değişebilir.
+- ❓ **Mini oyunlar:** Kesin değil; yapım aşamasına gelince yeniden düşünülecek. Buradaki öneriler o zamana kadar kalır (Safa, Oturum 40).
+- ❓ **Yan görevler:** Listeye sadık kalınmaya çalışılır; yapılırken vakte göre azaltılabilir, sadeleştirilebilir ya da hikâyesi değişebilir. Ana görevler sabittir (Safa, Oturum 40).
