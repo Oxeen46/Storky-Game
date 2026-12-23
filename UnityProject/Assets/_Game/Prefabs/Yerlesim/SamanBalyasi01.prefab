@@ -173,12 +173,12 @@ LODGroup:
   serializedVersion: 2
   m_LocalReferencePoint: {x: 0.00035458803, y: 0.445, z: -0.00723058}
   m_Size: 1.1437904
-  m_FadeMode: 0
+  m_FadeMode: 1
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.0033018384
-    fadeTransitionWidth: 0
+  - screenRelativeHeight: 0.0072408738
+    fadeTransitionWidth: 0.12
     renderers:
     - renderer: {fileID: 7142408872066457947}
   m_Enabled: 1

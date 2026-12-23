@@ -5,6 +5,7 @@ using Cursor = UnityEngine.Cursor;
 
 // Ana menü (Safa, Oturum 41): açılış ekranından sonra gelir. Arkasında oyundan alınmış bir görüntü durur.
 // Bölgeler bu sırada arkada yüklenir; dünya çizilmez. Play'e basılınca yükleme beklenir ve ekran solarak oyuna geçilir.
+// Duraklatma menüsünden de açılır (Ac); oyun kapanmaz, Play leyleği bıraktığı yerden sürdürür.
 [RequireComponent(typeof(UIDocument))]
 public class AnaMenu : MonoBehaviour
 {
@@ -42,14 +43,14 @@ public class AnaMenu : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void DegerleriSifirla() => Acik = false;
 
-    void OnEnable()
+    // Arayüz bir kez bağlanır; menü her açılışta OnEnable ile gösterilir
+    bool Kur()
     {
         kok = GetComponent<UIDocument>().rootVisualElement.Q<VisualElement>("kok");
         if (kok == null)
         {
             Debug.LogError("AnaMenu: UXML içinde 'kok' bulunamadı (UIDocument'a AnaMenu.uxml atanmış mı?).", this);
-            enabled = false;
-            return;
+            return false;
         }
         icerik = kok.Q<VisualElement>("icerik");
         yukleniyor = kok.Q<Label>("yukleniyor");
@@ -63,6 +64,20 @@ public class AnaMenu : MonoBehaviour
         Bagla(kok.Q<Button>("grafik"), "menu.grafik", () => ayarlar.GrafikAc());
         Bagla(kok.Q<Button>("tuslar"), "menu.tuslar", () => ayarlar.TuslarAc());
         Bagla(kok.Q<Button>("cikis"), "menu.cikis", AyarlarMenusu.Cik);
+        return true;
+    }
+
+    void OnEnable()
+    {
+        if (kok == null && !Kur())
+        {
+            enabled = false;
+            return;
+        }
+        icerik.RemoveFromClassList("gizli");
+        yukleniyor.AddToClassList("gizli");
+        kok.style.opacity = 1f;
+        kok.style.display = DisplayStyle.Flex;
 
         Acik = true;
         asama = Asama.Menu;
@@ -92,6 +107,12 @@ public class AnaMenu : MonoBehaviour
         {
             if (Acik && asama == Asama.Menu && !AcilisEkrani.Acik && !AyarlarMenusu.Acik) islem();
         };
+    }
+
+    // Duraklatma menüsünün "Main Menu" düğmesi
+    public void Ac()
+    {
+        if (!Acik) enabled = true;
     }
 
     // Akış

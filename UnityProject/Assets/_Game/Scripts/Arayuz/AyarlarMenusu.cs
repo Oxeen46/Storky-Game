@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using Cursor = UnityEngine.Cursor;
 
-// Duraklatma ve ayarlar menüsü: Devam, Grafik, Tuşlar, Çıkış (KARARLAR "Arayüz").
+// Duraklatma ve ayarlar menüsü: Devam, Nasıl Oynanır, Grafik, Tuşlar, Ana Menü, Çıkış (KARARLAR "Arayüz").
 // Arayüz AyarlarMenusu.uxml ve .uss dosyalarındadır; stil yalnızca USS sınıflarıyla verilir.
 [RequireComponent(typeof(UIDocument))]
 public class AyarlarMenusu : MonoBehaviour
@@ -13,6 +13,7 @@ public class AyarlarMenusu : MonoBehaviour
 
     // Bağlantılar
     [SerializeField] LeylekGiris giris;
+    [SerializeField] AnaMenu anaMenu;
 
     // Ayarlar
     [SerializeField, Min(0)] int fpsKayitGecikmesiMs = 400;
@@ -31,7 +32,7 @@ public class AyarlarMenusu : MonoBehaviour
     VisualElement kok;
     Label baslik;
     VisualElement sayfaAna, sayfaGrafik, sayfaTuslar, sayfaNasil;
-    Button devam, nasilDugme, grafikDugme, tuslarDugme, cikis, geri;
+    Button devam, nasilDugme, grafikDugme, tuslarDugme, anaMenuDugme, cikis, geri;
     ScrollView nasilListe;
     const float nasilKaydirmaHizi = 900f;   // piksel / sn (gamepad ile)
     Button vsyncAcik, vsyncKapali;
@@ -77,6 +78,7 @@ public class AyarlarMenusu : MonoBehaviour
         devam = kok.Q<Button>("devam");
         grafikDugme = kok.Q<Button>("grafik");
         tuslarDugme = kok.Q<Button>("tuslar");
+        anaMenuDugme = kok.Q<Button>("anaMenu");
         cikis = kok.Q<Button>("cikis");
         geri = kok.Q<Button>("geri");
         vsyncAcik = kok.Q<Button>("vsyncAcik");
@@ -224,6 +226,15 @@ public class AyarlarMenusu : MonoBehaviour
         }
     }
 
+    void AnaMenuyeDon()
+    {
+        Kapat();
+        // Bekleyen girdi dönüşü iptal edilir; girdiyi bundan sonra ana menü yönetir
+        giristeBekleyenVar = false;
+        if (giris != null) giris.etkin = saklananGirisEtkin;
+        anaMenu.Ac();
+    }
+
     void DunyayiSurdur()
     {
         AudioListener.pause = false;
@@ -275,6 +286,7 @@ public class AyarlarMenusu : MonoBehaviour
         nasilDugme.text = Metinler.Al("menu.nasil");
         grafikDugme.text = Metinler.Al("menu.grafik");
         tuslarDugme.text = Metinler.Al("menu.tuslar");
+        anaMenuDugme.text = Metinler.Al("menu.anaMenu");
         cikis.text = Metinler.Al("menu.cikis");
         geri.text = Metinler.Al("menu.geri");
 
@@ -303,6 +315,7 @@ public class AyarlarMenusu : MonoBehaviour
         Tikla(grafikDugme, () => SayfaGit(Sayfa.Grafik, true));
         Tikla(tuslarDugme, () => SayfaGit(Sayfa.Tuslar, true));
         Tikla(geri, Geri);
+        Tikla(anaMenuDugme, AnaMenuyeDon);
         Tikla(cikis, Cik);
         Tikla(sifirla, () =>
         {

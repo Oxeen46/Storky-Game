@@ -104,6 +104,7 @@ namespace Storky.Editor
                     secilenler.Add(yol);
             string lodSonucu = LodRenkSiniri.Uygula(secilenler);
             KlasorHazirla(CarpismaUretici.klasor);   // toplu islemden once: icinde acilan klasor taninmaz
+            KlasorHazirla(TarlaSade.klasor);
 
             int uretilen = 0, kucuk = 0, tamamlanan = 0;
             var eksik = new List<string>();
@@ -152,7 +153,7 @@ namespace Storky.Editor
 
                         if (KucukDekorMu(ad))
                         {
-                            DekorGizleme.Kur(ornek);
+                            DekorGizleme.Kur(ornek, DekorGizleme.Mesafe(EnUzunKenar(ad)));
                             foreach (MeshRenderer r in ornek.GetComponentsInChildren<MeshRenderer>(true))
                                 r.shadowCastingMode = ShadowCastingMode.Off;
                             kucuk++;
@@ -175,6 +176,8 @@ namespace Storky.Editor
                         // Carpisma (Oturum 36): sekli CarpismaUretici tarifiyle gorunusten hesaplanir
                         CarpismaUretici.Kayit carpisma = CarpismaUretici.Uygula(ornek, ad, Turler(ad));
                         kayitlar.Add(carpisma); if (carpisma.parca > 0) tamamlanan++;
+
+                        if (ad.StartsWith(TarlaSade.onEk, StringComparison.Ordinal)) TarlaSade.Ekle(ornek, ad);
 
                         PrefabUtility.SaveAsPrefabAsset(ornek, prefabKlasoru + "/" + ad + ".prefab");
                         uretilen++;
@@ -224,7 +227,7 @@ namespace Storky.Editor
             if (istisnalar.Contains(ad) || ad.StartsWith("Tarla", StringComparison.Ordinal)) return false;
 
             JObject kat = KatalogAl();
-            if (kat == null || !(kat[ad] is JObject girdi)) return false;
+            if (kat == null || !(kat[ad] is JObject)) return false;
 
             TurHaritasiniHazirla();
             if (modelTurleri != null && modelTurleri.TryGetValue(ad, out HashSet<string> turler))
@@ -233,13 +236,20 @@ namespace Storky.Editor
                     if (turler.Contains(yasakli)) return false;
             }
 
-            if (!(girdi["kutu"] is JArray kutu) || kutu.Count < 4) return false;
+            float uzun = EnUzunKenar(ad);
+            return uzun > 0f && uzun <= kucukDekorEnUzun;
+        }
+
+        // Katalogdaki en uzun kenar (m); olcu yoksa 0
+        static float EnUzunKenar(string ad)
+        {
+            if (!(KatalogAl()?[ad] is JObject girdi) || !(girdi["kutu"] is JArray kutu) || kutu.Count < 4) return 0f;
             float genislik = Mathf.Abs((float)kutu[2] - (float)kutu[0]);
             float derinlik = Mathf.Abs((float)kutu[3] - (float)kutu[1]);
             float yukseklik = 0f;
             if (girdi["y"] is JArray yy && yy.Count >= 2) yukseklik = Mathf.Abs((float)yy[1] - (float)yy[0]);
 
-            return Mathf.Max(genislik, Mathf.Max(derinlik, yukseklik)) <= kucukDekorEnUzun;
+            return Mathf.Max(genislik, Mathf.Max(derinlik, yukseklik));
         }
 
         // Ortak JSON yardimcilari (DunyaDizici de kullanir)

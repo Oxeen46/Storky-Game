@@ -14,25 +14,16 @@ public class CesmeSicramasi : MonoBehaviour
     // Durum
     static Mesh damla;
     GameObject kok;
-    float sonrakiBakis;
 
     // Yaşam döngüsü
     void Awake()
     {
-        if (halkalar == null || malzeme == null) { enabled = false; return; }
+        if (halkalar == null || malzeme == null) return;
         kok = new GameObject("Sicrama");
         kok.transform.SetParent(transform, false);
         foreach (Vector4 h in halkalar) HalkaKur(h);
         kok.SetActive(false);
-    }
-
-    void Update()
-    {
-        if (Time.time < sonrakiBakis) return;
-        sonrakiBakis = Time.time + 0.5f;
-        Camera kam = Camera.main;
-        bool yakin = kam != null && (kam.transform.position - transform.position).sqrMagnitude < gorusMesafesi * gorusMesafesi;
-        if (kok.activeSelf != yakin) kok.SetActive(yakin);
+        MesafeyeGoreAcik.Kur(gameObject, kok, gorusMesafesi);
     }
 
     // Kurulum

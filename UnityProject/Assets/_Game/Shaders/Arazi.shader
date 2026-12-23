@@ -90,9 +90,14 @@ Shader "Storky/Arazi"
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #pragma multi_compile_instancing
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+            // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
+            #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "StorkyAtmosfer.hlsl"
+            #if defined(LOD_FADE_CROSSFADE)
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl"
+            #endif
 
             struct Girdi
             {
@@ -130,6 +135,9 @@ Shader "Storky/Arazi"
             half4 Parca(Cikti c) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(c);
+                #if defined(LOD_FADE_CROSSFADE)
+                    LODFadeCrossFade(c.positionCS);
+                #endif
                 half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, c.uv).rgb * _BaseColor.rgb;
                 float3 n = normalize(c.normalWS);
                 albedo *= ZeminDokusu(c.uv, c.positionWS, n);
@@ -183,9 +191,14 @@ Shader "Storky/Arazi"
             #pragma fragment Parca
             #pragma multi_compile_instancing
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+            // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
+            #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+            #if defined(LOD_FADE_CROSSFADE)
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl"
+            #endif
 
             float3 _LightDirection;
             float3 _LightPosition;
@@ -200,12 +213,14 @@ Shader "Storky/Arazi"
             struct Cikti
             {
                 float4 positionCS : SV_POSITION;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             Cikti Kose(Girdi g)
             {
                 Cikti c;
                 UNITY_SETUP_INSTANCE_ID(g);
+                UNITY_TRANSFER_INSTANCE_ID(g, c);
                 float3 konum = TransformObjectToWorld(g.positionOS.xyz);
                 float3 normal = TransformObjectToWorldNormal(g.normalOS);
                 #if defined(_CASTING_PUNCTUAL_LIGHT_SHADOW)
@@ -218,7 +233,14 @@ Shader "Storky/Arazi"
                 return c;
             }
 
-            half4 Parca(Cikti c) : SV_Target { return 0; }
+            half4 Parca(Cikti c) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(c);
+                #if defined(LOD_FADE_CROSSFADE)
+                    LODFadeCrossFade(c.positionCS);
+                #endif
+                return 0;
+            }
             ENDHLSL
         }
 
@@ -236,6 +258,11 @@ Shader "Storky/Arazi"
             #pragma fragment Parca
             #pragma multi_compile_instancing
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+            // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
+            #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
+            #if defined(LOD_FADE_CROSSFADE)
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl"
+            #endif
 
             struct Girdi
             {
@@ -246,17 +273,26 @@ Shader "Storky/Arazi"
             struct Cikti
             {
                 float4 positionCS : SV_POSITION;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             Cikti Kose(Girdi g)
             {
                 Cikti c;
                 UNITY_SETUP_INSTANCE_ID(g);
+                UNITY_TRANSFER_INSTANCE_ID(g, c);
                 c.positionCS = TransformObjectToHClip(g.positionOS.xyz);
                 return c;
             }
 
-            half Parca(Cikti c) : SV_Target { return c.positionCS.z; }
+            half Parca(Cikti c) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(c);
+                #if defined(LOD_FADE_CROSSFADE)
+                    LODFadeCrossFade(c.positionCS);
+                #endif
+                return c.positionCS.z;
+            }
             ENDHLSL
         }
 
@@ -273,6 +309,11 @@ Shader "Storky/Arazi"
             #pragma fragment Parca
             #pragma multi_compile_instancing
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
+            // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
+            #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
+            #if defined(LOD_FADE_CROSSFADE)
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl"
+            #endif
 
             struct Girdi
             {
@@ -285,12 +326,14 @@ Shader "Storky/Arazi"
             {
                 float4 positionCS : SV_POSITION;
                 float3 normalWS : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             Cikti Kose(Girdi g)
             {
                 Cikti c;
                 UNITY_SETUP_INSTANCE_ID(g);
+                UNITY_TRANSFER_INSTANCE_ID(g, c);
                 c.positionCS = TransformObjectToHClip(g.positionOS.xyz);
                 c.normalWS = TransformObjectToWorldNormal(g.normalOS);
                 return c;
@@ -298,6 +341,10 @@ Shader "Storky/Arazi"
 
             half4 Parca(Cikti c) : SV_Target
             {
+                UNITY_SETUP_INSTANCE_ID(c);
+                #if defined(LOD_FADE_CROSSFADE)
+                    LODFadeCrossFade(c.positionCS);
+                #endif
                 return half4(NormalizeNormalPerPixel(c.normalWS), 0);
             }
             ENDHLSL

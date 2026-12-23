@@ -34,6 +34,8 @@ public class Termik : MonoBehaviour
     public Vector2 cizgiKalinligi = new Vector2(0.3f, 0.6f);
     [Tooltip("Şeridin uzunluğu: parçacık ömrünün bu oranı kadar iz bırakır.")]
     [Range(0.02f, 0.4f)] public float izOrani = 0.13f;
+    [Tooltip("Kamera bundan uzaktaysa şeritler hesaplanmaz (m); şerit orada bir pikselden incedir.")]
+    public float gorusMesafesi = 1500f;
 
     // Bütün termikler (leylek buradan sorar)
     static readonly List<Termik> hepsi = new List<Termik>();
@@ -186,6 +188,7 @@ public class Termik : MonoBehaviour
         r.receiveShadows = false;
 
         ps.Play();
+        MesafeyeGoreAcik.Kur(gameObject, go, gorusMesafesi);
     }
 
     // Şerit dokusu: enine yumuşak kenarlı (ortası dolu, kenarları saydam) beyaz çizgi

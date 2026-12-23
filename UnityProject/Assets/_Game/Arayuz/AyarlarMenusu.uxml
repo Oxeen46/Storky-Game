@@ -9,6 +9,7 @@
                 <ui:Button name="nasil" class="dugme" />
                 <ui:Button name="grafik" class="dugme" />
                 <ui:Button name="tuslar" class="dugme" />
+                <ui:Button name="anaMenu" class="dugme" />
                 <ui:Button name="cikis" class="dugme" />
             </ui:VisualElement>
 

@@ -58,8 +58,14 @@ public class CimCizici : MonoBehaviour
     byte[] satirlar, sutunlar;
     Bounds parcaSiniri;
     bool parcaVar;
-    Mesh cimMesh, cimMeshUzak, cicekMesh;
-    Transform leylek;
+
+    // Bütün parçaların ortağı: çim modelleri bir kez kurulur; kamera ve görüş alanı karede bir kez okunur
+    static Mesh cimMesh, cimMeshUzak, cicekMesh;
+    static Transform leylek;
+    static Camera kamera;
+    static Vector3 kameraYeri;
+    static readonly Plane[] gorusAlani = new Plane[6];
+    static int hazirKare = -1;
     static readonly int yerlerId = Shader.PropertyToID("_Yerler"), sayiId = Shader.PropertyToID("_YerSayisi"),
         mesafeId = Shader.PropertyToID("_CimMesafe"), leylekId = Shader.PropertyToID("_LeylekYeri");
 
@@ -79,6 +85,14 @@ public class CimCizici : MonoBehaviour
     }
 
     // Kurulum
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void OrtaklariSifirla()
+    {
+        leylek = null;
+        kamera = null;
+        hazirKare = -1;
+    }
+
     void OnEnable()
     {
         Mesh m = GetComponent<MeshFilter>().sharedMesh;
@@ -88,12 +102,12 @@ public class CimCizici : MonoBehaviour
             enabled = false;
             return;
         }
-        var hareket = FindAnyObjectByType<LeylekHareket>();
-        leylek = hareket != null ? hareket.transform : null;
-
-        cimMesh = CimMeshKur(false);
-        cimMeshUzak = CimMeshKur(true);
-        cicekMesh = CicekMeshKur();
+        if (cimMesh == null)
+        {
+            cimMesh = CimMeshKur(false);
+            cimMeshUzak = CimMeshKur(true);
+            cicekMesh = CicekMeshKur();
+        }
         HucrelereAyir(m);
         engelHaritasi = engelVerisi != null ? EngelVerisiOku(engelVerisi.bytes) : null;
     }
@@ -172,9 +186,7 @@ public class CimCizici : MonoBehaviour
     {
         foreach (Hucre h in hucreler.Values) Birak(h);
         hucreler.Clear();
-        if (cimMesh != null) Destroy(cimMesh);
-        if (cimMeshUzak != null) Destroy(cimMeshUzak);
-        if (cicekMesh != null) Destroy(cicekMesh);
+        parcaVar = false;
     }
 
     void HucrelereAyir(Mesh m)
@@ -283,16 +295,30 @@ public class CimCizici : MonoBehaviour
     }
 
     // Çizim
+    void KareHazirla()
+    {
+        hazirKare = Time.frameCount;
+        kamera = Camera.main;
+        if (kamera == null) return;
+        kameraYeri = kamera.transform.position;
+        GeometryUtility.CalculateFrustumPlanes(kamera, gorusAlani);
+        if (leylek == null)
+        {
+            var hareket = FindAnyObjectByType<LeylekHareket>();
+            if (hareket != null) leylek = hareket.transform;
+        }
+        Shader.SetGlobalVector(mesafeId, new Vector4(tamMesafe, bitisMesafesi, 0f, 0f));
+        Vector3 l = leylek != null ? leylek.position : Vector3.zero;
+        Shader.SetGlobalVector(leylekId, new Vector4(l.x, l.y, l.z, leylek != null ? leylekEtkisi : 0f));
+    }
+
     void LateUpdate()
     {
-        Camera k = Camera.main;
+        if (hazirKare != Time.frameCount) KareHazirla();
+        Camera k = kamera;
         if (k == null) return;
         float tam = tamMesafe, bitis = bitisMesafesi, oran = siklikOrani;
-
-        Shader.SetGlobalVector(mesafeId, new Vector4(tam, bitis, 0f, 0f));
-        Shader.SetGlobalVector(leylekId, leylek == null ? Vector4.zero : new Vector4(leylek.position.x, leylek.position.y, leylek.position.z, leylekEtkisi));
-
-        Vector3 kam = k.transform.position;
+        Vector3 kam = kameraYeri;
         CizilenUcgen = 0;
         if (!parcaVar || Mathf.Sqrt(parcaSiniri.SqrDistance(kam)) > bitis + birakmaPayi)
         {
@@ -311,6 +337,7 @@ public class CimCizici : MonoBehaviour
                 kurulan++;
                 Kur(h, cift.Key.x * 73856093 ^ cift.Key.y * 19349663);
             }
+            if (!GeometryUtility.TestPlanesAABB(gorusAlani, h.sinir)) continue;   // kameranın arkasında kalan çizilmez
             float yogun = Mathf.Clamp01((bitis - uzak) / (bitis - tam)) * oran;
             Ciz(h.cimBlok, uzak > yakinModel ? cimMeshUzak : cimMesh, h.cimSayisi, yogun, oran, h.sinir, k);
             Ciz(h.cicekBlok, cicekMesh, h.cicekSayisi, yogun, oran, h.sinir, k);
@@ -379,6 +406,7 @@ public class CimCizici : MonoBehaviour
         var m = new Mesh { name = ad };
         m.SetVertices(v); m.SetUVs(0, u); m.SetTriangles(t, 0);
         m.UploadMeshData(true);
+        m.hideFlags = HideFlags.DontSave;
         return m;
     }
 }

@@ -11,7 +11,7 @@ namespace Storky.Editor
         // Yollar
         const string statikOnek = "Assets/_Game/Models/";
         const string haricOnek = "Assets/_Game/Models/Karakterler/";
-        // uzak ada vekilleri: Mesh LOD, collider ve materyal yok (AdaVekiliKurucu materyali sahnede atar)
+        // uzak vekiller: Mesh LOD, collider ve materyal yok (UzakVekilKurucu materyali sahnede atar)
         const string vekilOnek = "Assets/_Game/Models/Vekil/";
 
         // Adlandirma
@@ -62,7 +62,9 @@ namespace Storky.Editor
             {
                 importer.meshCompression = ModelImporterMeshCompression.Off;
                 importer.isReadable = false;
-                importer.importNormals = ModelImporterNormals.Import;
+                // OBJ normalsiz gelir (dosya kuculur); duz golgeli (faset) normal burada hesaplanir
+                importer.importNormals = ModelImporterNormals.Calculate;
+                importer.normalSmoothingAngle = 0f;
                 importer.importTangents = ModelImporterTangents.None;
                 importer.importBlendShapes = false;
                 importer.importCameras = false;
@@ -72,7 +74,7 @@ namespace Storky.Editor
                 importer.generateSecondaryUV = false;
                 importer.animationType = ModelImporterAnimationType.None;
                 importer.importAnimation = false;
-                importer.bakeAxisConversion = eksenDonusumuPisir;
+                importer.bakeAxisConversion = false;   // OBJ zaten Unity yonunde yazilir; acikken 180 derece doner
                 importer.generateMeshLods = false;
                 return;
             }

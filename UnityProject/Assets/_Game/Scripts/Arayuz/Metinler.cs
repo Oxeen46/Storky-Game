@@ -12,6 +12,7 @@ public static class Metinler
         ["menu.grafik"] = "Graphics",
         ["menu.tuslar"] = "Controls",
         ["menu.nasil"] = "How to Play",
+        ["menu.anaMenu"] = "Main Menu",
         ["menu.cikis"] = "Quit",
         ["menu.geri"] = "Back",
 

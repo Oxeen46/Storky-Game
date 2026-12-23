@@ -17,18 +17,23 @@ public class BacaDumani : MonoBehaviour
     public Vector2 boyOrani = new Vector2(2.4f, 3.4f);
     [Tooltip("Rüzgârın dumanı ittiği yön ve hız (dünya, m/sn).")]
     public Vector3 ruzgar = new Vector3(1.1f, 0f, 0.5f);
+    [Tooltip("Kamera bundan uzaktaysa duman hesaplanmaz (m); topak orada birkaç pikseldir.")]
+    public float gorusMesafesi = 2000f;
 
     // Kurulum
     void Awake()
     {
         if (bacalar == null || malzeme == null) return;
-        foreach (Vector4 b in bacalar) BacaKur(new Vector3(b.x, b.y, b.z), b.w);
+        var kok = new GameObject("Dumanlar");
+        kok.transform.SetParent(transform, false);
+        foreach (Vector4 b in bacalar) BacaKur(kok.transform, new Vector3(b.x, b.y, b.z), b.w);
+        MesafeyeGoreAcik.Kur(gameObject, kok, gorusMesafesi);
     }
 
-    void BacaKur(Vector3 yer, float yaricap)
+    void BacaKur(Transform kok, Vector3 yer, float yaricap)
     {
         var go = new GameObject("Duman");
-        go.transform.SetParent(transform, false);
+        go.transform.SetParent(kok, false);
         go.transform.localPosition = yer + Vector3.down * (yaricap * 0.5f);   // topak ağzın içinden çıksın
         go.transform.rotation = Quaternion.identity;
         var ps = go.AddComponent<ParticleSystem>();
