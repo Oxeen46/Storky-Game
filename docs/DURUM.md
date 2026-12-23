@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 42](oturumlar/Oturum-41-45/Oturum-42.md) · Pencere manzarası, fabrikanın içi, duman, menüde gamepad simgesi
+**Son oturum:** [Oturum 43](oturumlar/Oturum-41-45/Oturum-43.md) · Repo ve belgeler sadeleşti, README yenilendi
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
