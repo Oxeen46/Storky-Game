@@ -891,13 +891,17 @@ public class LeylekHareket : MonoBehaviour
             bool sikisti = false;
             if (hareketli)
             {
-                Vector3 disari = Vector3.ProjectOnPlane(transform.position - hit.collider.bounds.center, Vector3.up).normalized;
+                Vector3 disari = Vector3.ProjectOnPlane(transform.position - hit.collider.bounds.center, Vector3.up);
+                disari = disari.sqrMagnitude > 0.0001f ? disari.normalized : Yon(yaw, 0f);
+                Vector3 itmeOnce = transform.position;
                 Tasi(disari * (hareketliItme * dt), out _, false);
-                // teknenin içinde kalıp kayamıyorsa kısa süre sonra dışarı sıçrar; uçuş hâlinde asılı kalmaz
-                sikisti = (transform.position - once).magnitude < hareketliItme * 0.4f * dt;
+                // dışarı itilemiyor ve ilerleyemiyorsa (teknenin içi) kısa süre sonra dışarı sıçrar; uçuş hâlinde asılı kalmaz
+                sikisti = (transform.position - itmeOnce).magnitude < hareketliItme * 0.4f * dt
+                    && (transform.position - once).magnitude < hiz3.magnitude * 0.5f * dt;
                 if (sikisti && takilmaSuresi + dt > sikismaSuresi)
                 {
                     DusmeyeGec();
+                    hiz = pitch = yatis = 0f;
                     yerHizi = disari * hareketliSicrama.x;
                     dikeyHiz = hareketliSicrama.y;
                     return;
