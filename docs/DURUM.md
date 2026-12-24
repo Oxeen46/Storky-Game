@@ -14,7 +14,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, 12 termik, checkpoint çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
 | Arayüz | Ana menü, basit duraklatma menüsü, ayarlar, tuş değiştirme, How to Play, harita (ışınlanmalı test sürümü). |
-| Karakterler | Leylek kadrosu (9 prefab, 27 klip) hazır ama sahnede hiç karakter yok; konuşma kodu yok. Diğer kuşlar ve insanlar yapılmadı. |
+| Karakterler | 35 insan, 22 kuş ve 19 leylek modeli, hareketleri ve davranış kodu hazır; **hiçbiri dünyaya konmadı, kod oyunda denenmedi** (Oturum 44, ayrıntı oturum notunda). Diyalog kodu yok. |
 | Ses, görev, ara sahne | Başlanmadı. |
 
 Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebilir (Safa, Oturum 13).
@@ -22,7 +22,7 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 ## Yol haritası (Safa, Oturum 42)
 
 0. **Test:** Safa Oturum 43'te yeni build aldı. Kendi testi, RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
-1. **Yaşayan dünya:** bütün NPC'ler. Liste ve sıra [KARAKTERLER](KARAKTERLER.md)'de; 70 kişilik plan, B tarzı ve yeni model standardı onaylı (Oturum 44). `HamakBaba01` testi hazır, **Safa'nın seçimi bekleniyor:** iki sürüm (A ve B, biri ~3.000 biri ~5.000 üçgen; hangisinin hangisi olduğu Safa seçince söylenir) `Dunya` sahnesinde Storky'nin yanında, `KarakterTesti` nesnesinde. Seçimden sonra ve her build'den önce `KarakterTesti` silinir, kaybeden sürüm kaldırılır. Onaydan sonra `Pip01`.
+1. **Yaşayan dünya (yarım, Oturum 44):** karakterler, hareketleri ve elde tutulan eşyalar hazır. Sırada: yerleştirme, hareket edecek eşyalar ([KARAKTERLER](KARAKTERLER.md) 3a ve 3b), oyunda gezip bakma, FPS ve build. Ölçüler ve adımlar [Oturum 44 notunda](oturumlar/Oturum-41-45/Oturum-44.md).
 2. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Üretimden önce ses listesi yeni NPC'lere göre güncellenir: Fountain Square'deki mandolin çalan müzisyenin sesi eklenecek; süpürme, sulama gibi iş seslerine bakılacak. Sesler gelince ses altyapısı kurulur.
 3. **Görev ve hikâyenin oyuna bağlanması.**
 4. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması, hızlı uçarken ekran kenarında rüzgâr çizgileri (KARARLAR "Hız hissi"; oyunda henüz yok).

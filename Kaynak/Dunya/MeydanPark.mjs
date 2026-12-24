@@ -129,7 +129,7 @@ class Yer {
                 return true;
             });
         }
-        const TAKIM = [/^(Masa01|Sandalye0|Tabure|Cardak|Pergola|KafeMasasi|Semsiye|Sezlong|Piknik)/, /^(MeyveTezgahi|BalikTezgahi|CicekTezgahi|PazarCardagi|MeyveKasasi|SebzeSepeti|EkmekSepeti|UnCuvali|PeynirYigini|BalikKasasi|BalikKovasi|KarpuzYigini|KabakYigini|TasFirin)/, /^(AgYigini|Istakoz|Halat|Fici)/];
+        const TAKIM = [/^(Masa01|Sandalye0|Tabure|Cardak|Pergola|KafeMasasi|Semsiye|Sezlong|Piknik)/, /^(MeyveTezgahi|BalikTezgahi|CicekTezgahi|EkmekTezgahi|PazarCardagi|MeyveKasasi|SebzeSepeti|EkmekSepeti|UnCuvali|PeynirYigini|BalikKasasi|BalikKovasi|KarpuzYigini|KabakYigini|TasFirin)/, /^(AgYigini|Istakoz|Halat|Fici)/];
         for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) {
             const a = K[i], b = K[j]; if (a.a || b.a || a.agac || b.agac || alcak(a.r) || alcak(b.r) || a.r[6] === "ustunde" || b.r[6] === "ustunde" || a.r[6] === "sabit" || b.r[6] === "sabit" || TAKIM.some((t) => t.test(a.r[0]) && t.test(b.r[0]))) continue;
             const d = cokgenUzak(a.k, b.k); if (d < 1 && d > 0.05) uyari.push(`${this.ad}: ${a.r[0]} ${a.r[1]},${a.r[3]} ↔ ${b.r[0]} ${d.toFixed(2)} m`);
@@ -165,7 +165,7 @@ if (Object.values(plan.adalar).some((g) => Object.values(g).some((rs) => rs.some
     for (let i = 0; i < 8; i++) y.koy(["CicekObekSari01", "CicekObekBeyaz01"][i % 2], cember([-2810, -31], 2.1, i * 45), i * 45, { olcek: 0.8, tur: "Bitki" });
     y.koy("KusPostaKutusu01", [-2796.5, -27.5], 180); y.koy("YonDirek01", [-2828, -36], 0, { olcek: 0.85 });
     // pazar: batı kenarda üç tezgâh, malları yanlarında
-    [["MeyveTezgahi01", 172, "MeyveKasasi01"], ["CicekTezgahi01", 182, "CicekKasasi01"], ["MeyveTezgahi01", 192, "SebzeSepeti01"]].forEach(([m, a, mal]) => {
+    [["MeyveTezgahi01", 172, "MeyveKasasi01"], ["CicekTezgahi01", 182, "CicekKasasi01"], ["EkmekTezgahi01", 192, "EkmekSepeti01"]].forEach(([m, a, mal]) => {
         const p = cember(c, 31, a), yaw = bakis(birim(p, c)); y.koy(m, p, yaw, { olcek: 0.85 }); y.koy(mal, yerel(p, yaw, 1.62, 0.1), yaw, { olcek: 0.9 });
     });
     y.koy("MeyveArabasi01", cember(c, 30, 203), 60, { olcek: 0.8 });
@@ -340,6 +340,13 @@ if (Object.values(plan.adalar).some((g) => Object.values(g).some((rs) => rs.some
     y.bitir();
 }
 
+// ---------- Market Street fırıncısı: iki dükkânın arasındaki boşlukta ekmek tezgâhı ----------
+{
+    const y = new Yer(V, "Market Street fırıncısı", "Old Town", 1), p = [2363.3, 0.4];
+    y.koy("EkmekTezgahi01", p, 173.2); y.koy("UnCuvali01", yerel(p, 173.2, 1.45, -0.35), 160);
+    y.bitir();
+}
+
 // ---------- Nonna's Corner: kuyu, asmalı masa ve taş fırın, yaşlı zeytinin çevresinde oturma duvarı ----------
 {
     const y = new Yer(V, "Nonna's Corner", "Old Town", 1), k = [2325.5, 110];
@@ -509,7 +516,7 @@ for (const [ada, parklar] of Object.entries(PARK_ORTASI)) for (const [ad, [hedef
 
 // ==================== Bütün ana adalar ====================
 
-const TEZGAH = /^(MeyveTezgahi|BalikTezgahi|CicekTezgahi|PazarCardagi|MeyveArabasi|TasFirin)/, PAZAR = /^(MeyveKasasi|SebzeSepeti|EkmekSepeti|PeynirYigini|KarpuzYigini|KabakYigini|UnCuvali)/;
+const TEZGAH = /^(MeyveTezgahi|BalikTezgahi|CicekTezgahi|EkmekTezgahi|PazarCardagi|MeyveArabasi|TasFirin)/, PAZAR = /^(MeyveKasasi|SebzeSepeti|EkmekSepeti|PeynirYigini|KarpuzYigini|KabakYigini|UnCuvali)/;
 for (const ada of [F, V]) {
     const G = plan.adalar[ada], hepsi = Object.values(G).flat(), say = { pazar: 0, top: 0, sandalye: 0, kafe: 0, ip: 0 };
     const tez = hepsi.filter((r) => TEZGAH.test(r[0])).map((r) => [r[1], r[3]]), masa = hepsi.filter((r) => r[0] === "Masa01").map((r) => [r[1], r[3]]);

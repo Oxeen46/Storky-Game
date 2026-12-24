@@ -184,6 +184,95 @@ def MeyveTezgahi01():
     n.bitir("Dekor", [((0.5, 1, 0.4), 1.1), ((-0.9, -1, 0.5), 1.1), ((0.1, 1, 0.12), 0.95)], True)
 
 
+# ---------------------------------------------------------------- Ekmek tezgâhı
+@model
+def EkmekTezgahi01():
+    """2,0 x 1,0 m ekmek tezgâhı (Oturum 44): sepette baget, tepside yuvarlak ekmek ve kruvasan, arkada kalıp ekmekler."""
+    n = Nesne("EkmekTezgahi01", 44)
+    g = n.rng
+    W, KABUK, IC = 2.0, "D15.14", "D15.15"
+    for sx in (-1, 1):                                                  # direkler ve yan çerçeve
+        blok(n, (sx * (W / 2 - 0.045), -0.44, 1.17), (0.08, 0.08, 2.34), "D3.3", at="z-")
+        blok(n, (sx * (W / 2 - 0.045), 0.46, 1.04), (0.07, 0.07, 2.08), "D3.4", at="z-")
+        n.boru([(sx * (W / 2 - 0.045), 0.50, 2.05), (sx * (W / 2 - 0.045), -0.48, 2.31)], 0.028, "D3.4", 4)
+        for i in range(4):                                              # yan tahtalar
+            blok(n, (sx * (W / 2 - 0.05), -0.30 + i * 0.205, 0.43), (0.03, 0.195, 0.66), ["D3.4", "D3.5"][i % 2], at="z-")
+    for i in range(9):                                                  # ön tahtalar
+        blok(n, (-W / 2 + 0.115 + i * (W - 0.23) / 8, 0.455, 0.43), ((W - 0.23) / 8 - 0.012, 0.03, 0.66), ["D3.5", "D3.4"][i % 2], at="z- y-")
+    blok(n, (0, 0.475, 0.12), (W - 0.10, 0.03, 0.07), "D3.3", at="y-")
+    blok(n, (0, 0.02, 0.785), (W + 0.10, 1.04, 0.05), "D3.4")           # tezgâh
+    n.bez([[(W / 2 - 0.16 - i * (W - 0.32) / 8, y, z) for i in range(9)] for y, z in ((0.10, 0.813), (0.545, 0.813), (0.553, 0.62))],
+          lambda i, j: "D13.7" if (i + j) % 2 else "D13.1", 0.008)      # örtü
+    blok(n, (0.16, -0.20, 0.93), (1.50, 0.22, 0.03), "D3.5")            # arka raf
+    for x in (-0.55, 0.16, 0.87):
+        blok(n, (x, -0.20, 0.865), (0.05, 0.18, 0.11), "D3.3", at="z- z+")
+
+    # Baget sepeti
+    n.torna([(0.13, 0.81), (0.155, 0.92), (0.165, 1.08), (0.178, 1.10), (0.165, 1.12), (0.14, 1.06), (0, 1.05)], ["D5.6", "D5.7", "D5.9", "D5.9", "D5.6", "D5.6"], 12, (-0.76, -0.10, 0), acik=True)
+    for i in range(7):
+        a = i * 1.047 if i else 0
+        r = 0.085 if i else 0
+        with n.yer((-0.76 + r * math.cos(a), -0.10 + r * math.sin(a), 0.98), (math.degrees(-0.16 * math.sin(a)) if i else 3, math.degrees(0.16 * math.cos(a)) if i else 0, g.uniform(0, 60))):
+            n.torna([(0.020, 0), (0.036, 0.05), (0.038, 0.38), (0.028, 0.46), (0, 0.49)], KABUK, 6, acik=True)
+            for k in range(3):                                          # çizikler
+                n.ag([(0.038, -0.012, 0.16 + k * 0.10), (0.0385, 0.014, 0.19 + k * 0.10), (0.038, 0.004, 0.215 + k * 0.10), (0.037, -0.018, 0.185 + k * 0.10)], [(0, 1, 2, 3)], IC, kapali=False)
+
+    def tepsi(x, y, w, d):
+        blok(n, (x, y, 0.830), (w, d, 0.018), "D3.1", at="z-")
+        for s_ in (-1, 1):
+            blok(n, (x, y + s_ * d / 2, 0.845), (w + 0.03, 0.022, 0.05), "D3.2", at="z-")
+            blok(n, (x + s_ * w / 2, y, 0.845), (0.022, d - 0.022, 0.05), "D3.2", at="z- y- y+")
+    tepsi(-0.10, 0.27, 0.66, 0.42)                                      # yuvarlak ekmekler
+    for i in range(3):
+        for j in range(2):
+            x, y = -0.31 + i * 0.21, 0.17 + j * 0.20
+            with n.yer((x, y, 0.838), (0, 0, g.uniform(0, 90))):
+                n.torna([(0.075, 0), (0.096, 0.030), (0.078, 0.072), (0.035, 0.094), (0, 0.098)], KABUK, 9, acik=True)
+                for d in (0, 90):
+                    with n.yer((0, 0, 0), (0, 0, d)):
+                        n.ag([(-0.055, 0, 0.089), (0, -0.011, 0.103), (0.055, 0, 0.089), (0, 0.011, 0.103)], [(0, 1, 2, 3)], IC, kapali=False)
+    tepsi(0.62, 0.27, 0.58, 0.42)                                       # kruvasanlar
+    for i in range(3):
+        for j in range(2):
+            with n.yer((0.44 + i * 0.18, 0.18 + j * 0.19, 0.868), (0, 0, g.uniform(-25, 25) + (180 if j else 0))):
+                P = [(0.070 * math.sin(math.radians(a)), 0.055 - 0.070 * math.cos(math.radians(a)), 0) for a in (-92, -55, -18, 18, 55, 92)]
+                n.boru(P, [0.009, 0.026, 0.038, 0.038, 0.026, 0.009], KABUK, 6)
+                for a in (-37, 0, 37):
+                    q = math.radians(a)
+                    with n.yer((0.070 * math.sin(q), 0.055 - 0.070 * math.cos(q), 0), (0, 0, a)):
+                        n.ag([(-0.006, -0.026, 0.022), (0.006, -0.026, 0.022), (0.006, 0.026, 0.027), (-0.006, 0.026, 0.027)], [(0, 1, 2, 3)], "D5.6", kapali=False)
+    for i in range(6):                                                  # raftaki kalıp ekmekler
+        x = -0.43 + i * 0.235
+        P = [(0.068, 0), (0.076, 0.075), (0.066, 0.115), (0.030, 0.135), (-0.030, 0.135), (-0.066, 0.115), (-0.076, 0.075), (-0.068, 0)]
+        n.prizma(P, 0.19, KABUK, 'y', (x, -0.20, 0.945), (0, 0, g.uniform(-4, 4)))
+        n.ag([(x - 0.012, -0.12, 1.0815), (x + 0.012, -0.12, 1.0815), (x + 0.012, -0.28, 1.0815), (x - 0.012, -0.28, 1.0815)], [(0, 3, 2, 1)], IC, kapali=False)
+    with n.yer((0, 0.50, 1.80)):                                        # ekmek biçimli tabela
+        n.torna([(0.02, -0.21), (0.085, -0.15), (0.10, 0), (0.085, 0.15), (0.02, 0.21)], KABUK, 10, (0, 0, 0), (0, 90, 0), olcek=(1, 0.45))
+        for x in (-0.10, 0, 0.10):
+            n.ag([(x - 0.045, 0.047, -0.045), (x - 0.02, 0.049, -0.05), (x + 0.045, 0.047, 0.045), (x + 0.02, 0.049, 0.05)], [(0, 1, 2, 3)], IC, kapali=False)
+        for x in (-0.14, 0.14):
+            n.boru([(x, 0, 0.07), (x, 0, 0.25)], 0.006, "D11.2", 4, kapak=False)
+    # tente: çizgili, sarkık kumaş ve dilimli etek
+    n.parca("Tente", (0, -0.5, 2.34))
+    m, k = 8, 3
+    G = []
+    for j in range(k + 1):
+        t = j / k
+        G.append([(W / 2 + 0.12 - i * (W + 0.24) / (m * 2), -0.56 + 1.36 * t, 2.38 - 0.34 * t - 0.05 * math.sin(math.pi * t)) for i in range(0, m * 2 + 1, 2)])
+    n.bez(G, lambda i, j: "D13.1" if j % 2 else "D7.5", 0.02)
+    for i in range(m):
+        x1, x0 = W / 2 + 0.12 - i * (W + 0.24) / m, W / 2 + 0.12 - (i + 1) * (W + 0.24) / m
+        P = [(x0, 0), (x0, -0.10)] + [(x0 + (x1 - x0) * t, -0.10 - 0.07 * math.sin(math.pi * t)) for t in (0.25, 0.5, 0.75)] + [(x1, -0.10), (x1, 0)]
+        n.prizma(P, 0.02, "D13.1" if i % 2 else "D7.5", 'y', (0, 0.80, 2.045))
+    n.govde()
+    n.c_kutu((0, 0.02, 0.53), (W + 0.1, 1.04, 1.06))
+    n.c_kabuk([(x, y, z) for x in (-W / 2 - 0.12, W / 2 + 0.12) for y, z in ((-0.56, 2.40), (-0.56, 2.31), (0.81, 2.05), (0.81, 1.90))])
+    for s_ in (-1, 1):
+        n.c_kutu((s_ * (W / 2 - 0.045), -0.44, 1.7), (0.1, 0.1, 1.3))
+        n.c_kutu((s_ * (W / 2 - 0.045), 0.46, 1.55), (0.1, 0.1, 1.0))
+    n.bitir("Dekor", [((0.5, 1, 0.4), 1.1), ((-0.9, -1, 0.5), 1.1), ((0.1, 1, 0.12), 0.95)], True)
+
+
 # ---------------------------------------------------------------- Sulama kabı
 def sulama(ad, tohum, govde, koyu, kulp, uzun=False):
     n = Nesne(ad, tohum)

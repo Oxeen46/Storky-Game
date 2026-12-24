@@ -69,7 +69,7 @@ const MASA = new Set(["KafeMasasi01", "Masa01", "Sandalye01", "Semsiye01"]);
 const ISTIF = new Set(["Koli01", "Palet01", "Besik01"]);
 const PAZAR = new Set(["MeyveKasasi01", "MeyveKasasi02", "SebzeSepeti01", "SebzeSepeti02", "EkmekSepeti01", "EkmekSepeti02", "PeynirYigini01", "PeynirYigini02",
     "UnCuvali01", "UnCuvali02", "KarpuzYigini01", "KarpuzYigini02", "KabakYigini01", "KabakYigini02", "ZeytinKupu01", "ZeytinKupu02"]);
-const TEZGAH = new Set(["MeyveTezgahi01", "BalikTezgahi01", "CicekTezgahi01", "PazarCardagi01"]);
+const TEZGAH = new Set(["MeyveTezgahi01", "BalikTezgahi01", "CicekTezgahi01", "EkmekTezgahi01", "PazarCardagi01"]);
 const TARLA_ESYASI = new Set(["ElArabasi01", "SamanBalyasi01", "SamanBalyasi02"]);
 const FIRIN_YERI = ["Hammock House"];   // Nonna's Corner fırını OzelYerler'de Sokak grubunda elle konan tek fırındır; Windmill Knoll keşif adası, dokunulmaz
 
