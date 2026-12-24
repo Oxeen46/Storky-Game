@@ -275,7 +275,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 60
+  yukseklik: 90
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -3483,7 +3483,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 60
+  yukseklik: 90
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -3980,7 +3980,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
-  yukseklik: 90
+  yukseklik: 135
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -6289,7 +6289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 60
+  yukseklik: 90
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -6346,7 +6346,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
-  yukseklik: 90
+  yukseklik: 135
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -7580,7 +7580,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
-  yukseklik: 90
+  yukseklik: 135
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -8930,7 +8930,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 60
+  yukseklik: 90
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -10989,7 +10989,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 60
-  yukseklik: 120
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -11450,7 +11450,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 60
+  yukseklik: 90
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -12297,7 +12297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
-  yukseklik: 90
+  yukseklik: 135
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -13161,7 +13161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 60
+  yukseklik: 90
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -13342,7 +13342,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 60
-  yukseklik: 120
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
