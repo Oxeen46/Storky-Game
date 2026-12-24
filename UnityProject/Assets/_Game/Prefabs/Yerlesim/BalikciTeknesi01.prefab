@@ -135,10 +135,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 096279cc277012a4689790fff32acf64, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3191224392672736842}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 096279cc277012a4689790fff32acf64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4780176209290056446}
   m_SourcePrefab: {fileID: 100100000, guid: 096279cc277012a4689790fff32acf64, type: 3}
 --- !u!4 &7168855358726893405 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 096279cc277012a4689790fff32acf64, type: 3}
   m_PrefabInstance: {fileID: 7275101797112285366}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7509527373719680487 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 096279cc277012a4689790fff32acf64, type: 3}
+  m_PrefabInstance: {fileID: 7275101797112285366}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4780176209290056446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7509527373719680487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 5
+  eksen: {x: 0, y: 0, z: 0}
+  hiz: 4.6
+  genlik: 0.05
+  boy: 2.4
+  mola: 0
+  yereGoreFaz: 1

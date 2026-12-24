@@ -3,6 +3,7 @@ using UnityEngine;
 // Büyük yapıların bacasından çıkan çizgi film dumanı (Safa, Oturum 38: evlerin bacasında duman yok).
 // Duman yuvarlak, low poly topaklardan oluşur: ağızdan puf puf çıkar, hızla yükselir, büyüyerek rüzgâra yatar, göğün rengine
 // karışıp dağılır. Topaklar eşit boyda ve aralıkla çıkarsa sütun hareket ettiği hâlde donuk görünür; onun için boyları farklıdır, çıkış dalgalanır (Oturum 42).
+// Küçük buhar da (çaydanlık, kazan, makine) aynı topaklardan çıkar: yukselme verilince yavaş, dar ve hep beyazdır (Oturum 44).
 // Topaklar saydam değildir; sıralama ve üst üste çizim maliyeti yoktur. Prefab'a YerlesimPrefabKurucu ekler.
 public class BacaDumani : MonoBehaviour
 {
@@ -20,6 +21,9 @@ public class BacaDumani : MonoBehaviour
     public Vector3 ruzgar = new Vector3(3.2f, 0f, 1.5f);
     [Tooltip("Kamera bundan uzaktaysa duman hesaplanmaz (m); topak orada birkaç pikseldir.")]
     public float gorusMesafesi = 2000f;
+
+    [Tooltip("0'dan büyükse küçük buhar: yükselme hızı (m/sn).")]
+    public float yukselme;
 
     // Kurulum
     void Awake()
@@ -68,13 +72,14 @@ public class BacaDumani : MonoBehaviour
         sekil.rotation = new Vector3(-90f, 0f, 0f);
 
         // Yükselme yukarı çıktıkça yavaşlar; rüzgâr yukarıda etkili olur
-        float yukselme = 2f + yaricap * 1.9f;
+        bool buhar = yukselme > 0f;
+        float hizY = buhar ? yukselme : 2f + yaricap * 1.9f;
         var hiz = ps.velocityOverLifetime;
         hiz.enabled = true;
         hiz.space = ParticleSystemSimulationSpace.World;
         // x, y, z aynı eğri türünde olmalı; yoksa Unity hızı uygulamaz
         hiz.x = Egri(ruzgar.x, 0.1f, 1f);
-        hiz.y = Egri(yukselme, 1f, 0.35f);
+        hiz.y = Egri(hizY, 1f, 0.35f);
         hiz.z = Egri(ruzgar.z, 0.1f, 1f);
 
         var boy = ps.sizeOverLifetime;
@@ -85,8 +90,8 @@ public class BacaDumani : MonoBehaviour
         // savrulma: topaklar aynı çizgide gitmez
         var savrulma = ps.noise;
         savrulma.enabled = true;
-        savrulma.strength = 0.7f + yaricap * 0.5f;
-        savrulma.frequency = 0.16f;
+        savrulma.strength = buhar ? yukselme * 0.3f : 0.7f + yaricap * 0.5f;
+        savrulma.frequency = buhar ? 1.5f : 0.16f;
         savrulma.scrollSpeed = 0.35f;
         savrulma.quality = ParticleSystemNoiseQuality.Low;
 
@@ -95,7 +100,7 @@ public class BacaDumani : MonoBehaviour
         renk.enabled = true;
         var gecis = new Gradient();
         gecis.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-            new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.35f), new GradientAlphaKey(0.2f, 1f) });
+            new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.35f), new GradientAlphaKey(buhar ? 1f : 0.2f, 1f) });
         renk.color = gecis;
 
         var donme = ps.rotationOverLifetime;

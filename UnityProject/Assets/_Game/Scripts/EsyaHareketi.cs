@@ -1,23 +1,29 @@
 using UnityEngine;
 
-// Eşyanın hareketli parçası: volan, çark, bağlantı kolu, sallanan eşya, suda yüzen tekne (KARAKTERLER bölüm 3).
+// Eşyanın hareketli parçası: volan, çark, bağlantı kolu, sallanan eşya, suda yüzen tekne, bant yükü, alev, lamba (KARAKTERLER bölüm 3).
+// Hareketli eşyaya konulmaz (KARARLAR "Konma"): LeylekHareket bu bileşene bakar.
 // Açı ortak saatten hesaplanır: birbirine bağlı parçalar hep uyumlu kalır. Ekranda değilken çalışmaz.
 public class EsyaHareketi : MonoBehaviour
 {
-    public enum Tur { Don, Daire, Kizak, Biyel, Salla, Yuz }
+    public enum Tur { Don, Daire, Kizak, Biyel, Salla, Yuz, Kay, Alev, YanSon }
 
     // Ayarlar
     public Tur tur;
     [Tooltip("Dönme ekseni (üst nesneye göre).")]
     public Vector3 eksen = Vector3.forward;
-    [Tooltip("Don, Daire, Kizak, Biyel: derece/sn. Salla, Yuz: bir gidiş gelişin süresi (sn).")]
+    [Tooltip("Don, Daire, Kizak, Biyel: derece/sn. Salla, Yuz, Alev, YanSon: bir turun süresi (sn). Kay: m/sn.")]
     public float hiz = 40f;
     [Tooltip("Daire, Kizak, Biyel: krank yarıçapı (m). Salla: en büyük açı (derece). Yuz: yükselme (m).")]
     public float genlik = 0.2f;
-    [Tooltip("Kizak, Biyel: kolun boyu (m). Yuz: yan yatma (derece).")]
+    [Tooltip("Kizak, Biyel: kolun boyu (m). Yuz: yan yatma (derece). Kay: başa dönene kadar gidilen yol (m).")]
     public float boy = 0.5f;
+    [Tooltip("Salla: altı sallanıştan sonra bu kadar durur (sn); 0 ise hep sallanır.")]
+    public float mola;
     [Tooltip("Aynı anda sallanmasınlar diye yerine göre kayar.")]
     public bool yereGoreFaz;
+
+    // Yüzen eşya biraz suya gömülür; yatınca altı görünmez (m)
+    const float suyaGomme = 0.1f;
 
     // Durum
     Vector3 yer0;
@@ -29,6 +35,7 @@ public class EsyaHareketi : MonoBehaviour
         yer0 = transform.localPosition;
         don0 = transform.localRotation;
         Vector3 k = transform.position;
+        if (tur == Tur.Yuz) yer0.y -= genlik + suyaGomme;
         faz = yereGoreFaz ? Mathf.Repeat(k.x * 0.137f + k.z * 0.219f, 1f) : 0f;
         Renderer r = GetComponent<Renderer>();
         if (r != null) enabled = r.isVisible;
@@ -67,7 +74,30 @@ public class EsyaHareketi : MonoBehaviour
                 break;
             }
             case Tur.Salla:
-                transform.localRotation = Quaternion.AngleAxis(genlik * Mathf.Sin((t / hiz + faz) * 2f * Mathf.PI), eksen) * don0;
+            {
+                // mola varsa: altı sallanış, yavaşça başlar ve söner
+                float a = t / hiz + faz, guc = 1f;
+                if (mola > 0f)
+                {
+                    a = Mathf.Repeat(t, 6f * hiz + mola) / hiz;
+                    guc = Mathf.Clamp01(a) * Mathf.Clamp01((6f - a) * 0.4f);
+                }
+                transform.localRotation = Quaternion.AngleAxis(guc * genlik * Mathf.Sin(a * 2f * Mathf.PI), eksen) * don0;
+                break;
+            }
+            case Tur.Kay:
+                transform.localPosition = yer0 + eksen * Mathf.Repeat(t * hiz, boy);
+                break;
+            case Tur.Alev:
+            {
+                float a = (t / hiz + faz) * 2f * Mathf.PI;
+                float boyu = 1f + genlik * (0.6f * Mathf.Sin(a) + 0.4f * Mathf.Sin(a * 2.7f + 1f));
+                transform.localScale = new Vector3(1f + 0.06f * Mathf.Sin(a * 1.7f), boyu, 1f);
+                break;
+            }
+            case Tur.YanSon:
+                // yanan hâli lambadan biraz büyüktür; sönünce lambanın içine girer
+                transform.localScale = Vector3.one * (Mathf.Repeat(t / hiz + faz, 1f) < genlik ? 1f : 0.4f);
                 break;
             case Tur.Yuz:
             {

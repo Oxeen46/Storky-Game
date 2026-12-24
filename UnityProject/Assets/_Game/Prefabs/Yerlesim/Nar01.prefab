@@ -189,7 +189,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9b3a01d1d604c564d803286c19f8c4e4, type: 2}
+  - {fileID: 2100000, guid: 308d200c5554e6d4fba42fcaa1c41a4f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -332,6 +332,10 @@ PrefabInstance:
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
+    - target: {fileID: -3505574199901992569, guid: 5f9ee347f5f344e4897a7a6021b2de6e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 308d200c5554e6d4fba42fcaa1c41a4f, type: 2}
     - target: {fileID: 919132149155446097, guid: 5f9ee347f5f344e4897a7a6021b2de6e, type: 3}
       propertyPath: m_Name
       value: Nar01

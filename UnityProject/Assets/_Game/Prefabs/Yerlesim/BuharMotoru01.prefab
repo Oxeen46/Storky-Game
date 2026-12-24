@@ -130,6 +130,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5538356278892568098}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4621850494033238706}
     - targetCorrespondingSourceObject: {fileID: -6847644575606713057, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 138945491976076735}
@@ -162,12 +165,39 @@ MonoBehaviour:
   hiz: 110
   genlik: 0.18
   boy: 0.5
+  mola: 0
   yereGoreFaz: 0
 --- !u!4 &4866151649448488809 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
   m_PrefabInstance: {fileID: 4900675443448055938}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5243275769194395091 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+  m_PrefabInstance: {fileID: 4900675443448055938}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4621850494033238706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5243275769194395091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acaf32066de602c40a33a208bf0918c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BacaDumani
+  bacalar:
+  - {x: -0.55, y: 2.2, z: -0.2, w: 0.05}
+  malzeme: {fileID: 2100000, guid: 720bfd93be7bbfe4f9a7293e520428b0, type: 2}
+  siklik: 6
+  omur: {x: 0.90999997, y: 1.5600001}
+  boyOrani: {x: 2.4, y: 5.6}
+  ruzgar: {x: 0, y: 0, z: 0}
+  gorusMesafesi: 45
+  yukselme: 0.9
 --- !u!1 &7276398422291602845 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6847644575606713057, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
@@ -190,6 +220,7 @@ MonoBehaviour:
   hiz: 110
   genlik: 0.18
   boy: 0.5
+  mola: 0
   yereGoreFaz: 0
 --- !u!1 &8197726550406583256 stripped
 GameObject:
@@ -213,4 +244,5 @@ MonoBehaviour:
   hiz: 110
   genlik: 0
   boy: 0
+  mola: 0
   yereGoreFaz: 0

@@ -1,4 +1,5 @@
-# Storky · Makinelerin hareketli parçalarını ayrı nesne yapar (volan, çark, kol, bant yüzü) ve kundakları ayırır (Oturum 44).
+# Storky · Modellerin hareketli parçalarını ayrı nesne yapar (Oturum 44): makinelerin volanı, çarkı, kolu, bant yüzü ve kundakları;
+# dış taşıma bandı (iki ucuna kapak, inen oluk ve kundak sandığı), ipe asılı bezler, fırının ateşi, kumanda panelinin ışıkları.
 # Hareketi Unity verir: Scripts/EsyaHareketi.cs, BantYuku.cs; hız ve eksen tablosu Scripts/Editor/EsyaHareketKurucu.cs.
 # Çalıştırma: blender -b --factory-startup -P MakineParca.py -- <kaynak klasör> <hedef klasör> [Ad ...]
 # Kaynak, parçaları henüz ayrılmamış FBX'lerdir (git geçmişi, Oturum 43); kendi çıktısında ikinci kez çalıştırılmaz.
@@ -44,6 +45,13 @@ def silindir(m, a, b, r, h, kenar=8):
     for i in range(kenar):
         j = (i + 1) % kenar; m.yuzey([A[i], A[j], B[j], B[i]], h)
     m.yuzey(A[::-1], h); m.yuzey(B, h)
+
+
+def ekle(yol):
+    """Sahneyi silmeden ikinci bir FBX'in ilk mesh'ini alır."""
+    once = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=yol); bpy.context.view_layer.update()
+    o = next(q for q in bpy.data.objects if q not in once and q.type == "MESH" and "Carpisma" not in q.name)
+    o.data.transform(o.matrix_world); o.parent = None; o.matrix_world = Matrix(); return Mesh(o)
 
 
 def icinde(a, x=None, y=None, z=None, p=.012):
@@ -153,7 +161,122 @@ def ic_bant(ob):
     s.yuzey([(-2, -.43, .72), (2, -.43, .72), (2, .43, .72), (-2, .43, .72)], (0, 0)); serit_uv(s, 4.0); s.bitir()
 
 
-ISLER = {"BuharMotoru01": buhar_motoru, "DisliMakine01": disli_makine, "SarmaMakinesi01": sarma, "BesikMakinesi01": besik, "IcBant01": ic_bant}
+# ---------------------------------------------------------------- Dünyadaki eşyalar
+def konveyor(ob):
+    """Bant yüzü ve kundaklar ayrı parça. Kundak dizisi 6 m'de bir kendini yineler: dizi 6 m kayıp başa döner, uçları kapakların içindedir."""
+    TURKUAZ, SARI, PIRINC, DEMIR, KARA, CATI = (13, 4), (13, 2), (11, 10), (11, 0), (13, 8), (11, 1)
+    ad = "CradleConveyor01"; m = Mesh(govde(ob, ad)); mat = m.o.data.materials[0]
+    for a in m.adalar():
+        if a.renk == (5, 7) or a.renk[0] == 13: a.sil()                                             # eski kutular ve renkli bant
+    s = nesne(ad + "_Serit", (0, 0, 0), mat)
+    for i in range(-74, 70, 12):
+        f = s.yuzey([(i, -1.2, 6.86), (i + 12, -1.2, 6.86), (i + 12, 1.2, 6.86), (i, 1.2, 6.86)], (0, 0))
+        for l, t in zip(f.loops, (i, i + 12, i + 12, i)): l[s.uv].uv = (t + 74, .5)
+    # Kundaklar
+    y = nesne(ad + "_Yuk", (0, 0, 0), mat); kun = []
+    for k in ("BantKundagi01", "BantKundagi02"):
+        kun.append(ekle(os.path.join(A[0], k + ".fbx")))
+    def kundak(h, i, M):
+        q = kun[i % 2]
+        for f in q.bm.faces:
+            g = h.bm.faces.new([h.bm.verts.new(M @ v.co) for v in f.verts])
+            for l, e in zip(g.loops, f.loops): l[h.uv].uv = e[q.uv].uv
+    for i in range(47):
+        kundak(y, i, Matrix.Translation((-73.5 + 3 * i, (.45, -.42)[i % 2], 6.87)) @ Matrix.Rotation((.12, -.17)[i % 2], 4, 'Z') @ Matrix.Scale(1.5, 4))
+    # Kapaklar: kundaklar karanlık ağızdan çıkar, ötekine girer
+    def kapak(x0, x1, on):
+        """on: ağzın bulunduğu x (x0 ya da x1)."""
+        e, z0, z1 = 2.05, 5.9, 9.3; yon = 1 if on == x1 else -1; ic = on - yon * .7
+        for sy in (-1, 1): m.kutu(x0, x1, min(sy * e, sy * 1.62), max(sy * e, sy * 1.62), z0, z1, TURKUAZ)
+        a, b = sorted((ic, on)); m.kutu(a, b, -1.62, 1.62, 8.6, z1, TURKUAZ)
+        a, b = sorted((ic, ic - yon * .1)); m.kutu(a, b, -1.62, 1.62, 6.3, 8.6, KARA)
+        a, b = sorted((on - yon * .7, on)); m.kutu(a, b, -1.62, 1.62, z0, 6.24, TURKUAZ)
+        arka = x0 if on == x1 else x1; a, b = sorted((arka, arka + yon * .3)); m.kutu(a, b, -1.62, 1.62, z0, z1, TURKUAZ)
+        a, b = sorted((arka, on)); m.kutu(a, b, -1.62, 1.62, z0 - .0, z0 + .25, TURKUAZ)
+        # pirinç çerçeve
+        a, b = sorted((on, on + yon * .12))
+        for sy in (-1, 1): m.kutu(a, b, min(sy * 1.5, sy * 1.85), max(sy * 1.5, sy * 1.85), 6.2, 8.85, PIRINC)
+        m.kutu(a, b, -1.5, 1.5, 8.5, 8.85, PIRINC)
+        # beşik çatı
+        c = e + .3; xa, xb = x0 - .3, x1 + .3
+        m.kati([(xa, -c, z1), (xb, -c, z1), (xb, c, z1), (xa, c, z1)], [(xa, -.12, z1 + 1.15), (xb, -.12, z1 + 1.15), (xb, .12, z1 + 1.15), (xa, .12, z1 + 1.15)], CATI)
+        # yan yüzlerde yuvarlak cam
+        for sy in (-1, 1):
+            q = (x0 + x1) / 2; silindir(m, (q, sy * (e - .05), 7.7), (q, sy * (e + .1), 7.7), .72, PIRINC, 10); silindir(m, (q, sy * (e + .02), 7.7), (q, sy * (e + .14), 7.7), .52, (13, 5), 10)
+    kapak(-75.6, -65.0, -65.0); kapak(69.4, 76.6, 69.4)
+    # Boşaltma kulesinin ayakları
+    for sy in (-1, 1):
+        m.kutu(75.7, 76.1, sy * 1.55 - .2, sy * 1.55 + .2, -1, 6, DEMIR)
+        silindir(m, (72, sy * 1.1, .9), (75.9, sy * 1.55, 5.4), .09, DEMIR, 6)
+    m.kutu(75.75, 76.05, -1.5, 1.5, 3.3, 3.6, DEMIR)
+    # Oluk ve kundak sandığı (y=0'daki bayrak direğine değmez: direk x 82,5'te)
+    P, Q = Vector((76.0, 0, 7.4)), Vector((79.0, 0, 2.3)); silindir(m, P, Q, .82, SARI, 8)
+    for t in (.32, .62, .97): c = P.lerp(Q, t); u = (Q - P).normalized() * .11; silindir(m, c - u, c + u, .93, PIRINC, 8)
+    u = (Q - P).normalized(); silindir(m, Q, Q + u * .06, .70, KARA, 8)
+    x0, x1, e, z1 = 78.0, 81.2, 1.6, 1.15; T, K = (3, 2), (3, 0)
+    for a, b, c, d in ((x0, x1, -e, -e + .14), (x0, x1, e - .14, e), (x0, x0 + .14, -e + .14, e - .14), (x1 - .14, x1, -e + .14, e - .14)): m.kutu(a, b, c, d, -.7, z1, T)
+    m.kutu(x0 + .14, x1 - .14, -e + .14, e - .14, -.7, .55, K)
+    for x in (x0, x1):
+        for sy in (-1, 1): m.kutu(x - .1, x + .1, sy * e - .1, sy * e + .1, -.7, z1 + .1, PIRINC)
+    for i, (x, yy, z, a) in enumerate(((78.8, -.8, .55, .3), (78.9, .75, .55, -.4), (80.2, -.75, .55, 1.4), (80.3, .7, .55, 1.0), (79.6, .0, .55, .1), (79.3, -.35, 1.02, .8), (80.1, .3, 1.02, -.5), (79.6, .75, 1.0, 2.0))):
+        kundak(m, i, Matrix.Translation((x, yy, z)) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Scale(1.5, 4))
+    for q in kun: bpy.data.objects.remove(q.o)
+    bitir(ob, m, s, y)
+
+
+def asili_bez(ob, ad, n):
+    """Bezler ince ızgara olur; ipten uzaklık (0-0,8 m) palet hücresinin içindeki dikey yere yazılır, Dunya shader'ı (_ASILI) onunla sallar."""
+    m = Mesh(govde(ob, ad)); h = nesne(ad + "_Bez", (0, 0, 0), m.o.data.materials[0]); say = 0
+    for a in m.adalar():
+        if a.renk[0] != 13 or a.boy.y > .06 or a.boy.z < .3: continue
+        x0, x1, z0, z1 = a.mn.x, a.mx.x, a.mn.z, a.mx.z; ucgen = a.n == 5; r = a.renk; a.sil(); say += 1
+        def nokta(i, j):
+            t = j / n; x = i / n; yari = (x1 - x0) / 2 * (1 - t if ucgen else 1)
+            return ((x0 + x1) / 2 + (2 * x - 1) * yari, z1 - t * (z1 - z0), t * (z1 - z0))
+        for sy in (1, -1):
+            for i in range(n):
+                for j in range(n):
+                    k = [nokta(i, j), nokta(i, j + 1), nokta(i + 1, j + 1), nokta(i + 1, j)]
+                    if ucgen and j == n - 1: k = [k[0], k[1], k[3]]
+                    if sy > 0: k = k[::-1]
+                    f = h.yuzey([(x, sy * .008, z) for x, z, _ in k], r)
+                    for l, (_, _, d) in zip(f.loops, k): l[h.uv].uv = ((r[1] + .5) / 16, 1 - (r[0] + .1 + .8 * min(d / .8, 1)) / 16)
+    print("   bez", say); bitir(ob, m, h)
+
+
+def tas_firin(ob):
+    """Ağızdaki karanlık levhanın önüne kor ve alev; alev ayrı parça."""
+    m = Mesh(govde(ob, "TasFirin01")); mat = m.o.data.materials[0]
+    for x, b, r in ((-.3, .07, .3), (.02, .08, -.2), (.31, .065, .5)):
+        c, s_ = math.cos(r) * .2, math.sin(r) * .05
+        silindir(m, (x - c, .74 - s_, .43 + b), (x + c, .74 + s_, .43 + b), b, (3, 0), 6)
+    h = nesne("TasFirin01_Ates", (0, .73, .45), mat)
+    for x, y, g, z, r in ((-.27, .70, .13, .36, (13, 1)), (.0, .68, .17, .50, (13, 1)), (.26, .70, .13, .33, (13, 1)), (-.13, .74, .10, .27, (13, 0)), (.14, .74, .10, .25, (13, 0)),
+                          (-.25, .75, .07, .20, (13, 2)), (.01, .75, .09, .30, (13, 2)), (.25, .75, .07, .18, (13, 2))):
+        k = [(x + g * math.cos(2 * math.pi * i / 6), y + g * .35 * math.sin(2 * math.pi * i / 6)) for i in range(6)]
+        alt, orta = [(*q, .47) for q in k], [(x + (q[0] - x) * 1.12, y + (q[1] - y) * 1.12, .47 + z * .33) for q in k]
+        for i in range(6):
+            j = (i + 1) % 6; h.yuzey([alt[i], alt[j], orta[j], orta[i]], r); h.yuzey([orta[i], orta[j], (x + .02, y, .47 + z)], r)
+    for x in (-.36, -.2, -.05, .1, .25, .38): h.kutu(x - .06, x + .06, .67, .78, .43, .49, (13, 0))
+    bitir(ob, m, h)
+
+
+def kumanda(ob):
+    """Altı lambanın yanan hâli: lambadan biraz büyük, ayrı parça; Unity sırayla yakıp söndürür."""
+    m = Mesh(govde(ob, "KumandaPaneli01")); mat = m.o.data.materials[0]; i = 0
+    for a in m.adalar():
+        if a.renk[0] != 13 or a.n != 28 or not icinde(a, z=(1.43, 1.56)): continue
+        i += 1; h = nesne("KumandaPaneli01_Isik%d" % i, a.mer, mat); B = Matrix.Translation(a.mer) @ Matrix.Scale(1.14, 4) @ Matrix.Translation(-a.mer)
+        for f in a.f:
+            g = h.bm.faces.new([h.bm.verts.new(B @ (v.co + m.p) - h.p) for v in f.verts])
+            for l, q in zip(g.loops, f.loops): l[h.uv].uv = q[m.uv].uv
+        bitir(ob, h)
+    print("   isik", i); bitir(ob, m)
+
+
+ISLER = {"CradleConveyor01": konveyor, "CamasirIpi01": lambda ob: asili_bez(ob, "CamasirIpi01", 4), "SusIpi01": lambda ob: asili_bez(ob, "SusIpi01", 3),
+         "TasFirin01": tas_firin, "KumandaPaneli01": kumanda,
+         "BuharMotoru01": buhar_motoru, "DisliMakine01": disli_makine, "SarmaMakinesi01": sarma, "BesikMakinesi01": besik, "IcBant01": ic_bant}
 
 if __name__ == "__main__":
     A = sys.argv[sys.argv.index("--") + 1:]; os.makedirs(A[1], exist_ok=True)

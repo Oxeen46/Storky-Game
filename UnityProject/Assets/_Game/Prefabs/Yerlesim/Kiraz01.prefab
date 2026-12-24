@@ -256,7 +256,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9b3a01d1d604c564d803286c19f8c4e4, type: 2}
+  - {fileID: 2100000, guid: 308d200c5554e6d4fba42fcaa1c41a4f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -336,6 +336,10 @@ PrefabInstance:
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
+    - target: {fileID: 3104195066473204490, guid: 281dc238dc118e64c9fdd7e6d02a8cba, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 308d200c5554e6d4fba42fcaa1c41a4f, type: 2}
     m_RemovedComponents:
     - {fileID: -8151206430104329662, guid: 281dc238dc118e64c9fdd7e6d02a8cba, type: 3}
     m_RemovedGameObjects: []

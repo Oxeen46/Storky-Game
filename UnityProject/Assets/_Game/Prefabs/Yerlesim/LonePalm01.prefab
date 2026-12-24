@@ -242,6 +242,10 @@ PrefabInstance:
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
+    - target: {fileID: -6081499531382590914, guid: 9079fdfdf05cb0a4094c90b9ca688714, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 308d200c5554e6d4fba42fcaa1c41a4f, type: 2}
     - target: {fileID: 919132149155446097, guid: 9079fdfdf05cb0a4094c90b9ca688714, type: 3}
       propertyPath: m_Name
       value: LonePalm01

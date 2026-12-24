@@ -210,6 +210,8 @@ public class LeylekHareket : MonoBehaviour
     public float yamacaKonmaEgimi = 70f;
     [Tooltip("Dik yamaca bu süre yaslanınca konulur (sn).")]
     public float yamacaKonmaSuresi = 0.15f;
+    [Tooltip("Hareketli eşyanın üstüne gelen leyleğin dışarı itilme hızı (m/s).")]
+    public float hareketliItme = 2.5f;
     [Tooltip("Kanatsız düşüşte (zıplama, kenardan düşme) bu yükseklikten alçaktan düşmek güvenlidir (m); daha yükseği kapaklanma.")]
     public float guvenliDusmeYuksekligi = 10f;
     [Tooltip("Duvara bu açıdan dik gelinirse yanma; daha yatıksa sıyırır (derece).")]
@@ -460,7 +462,7 @@ public class LeylekHareket : MonoBehaviour
         if (yerHizi.sqrMagnitude < 0.01f && !zeminDik)
         {
             durmaSayaci += dt;
-            if (durmaSayaci >= checkpointBekleme) CheckpointKaydet();
+            if (durmaSayaci >= checkpointBekleme && !(ZeminBul(transform.position, basamak, out RaycastHit altta) && HareketliMi(altta.collider))) CheckpointKaydet();
         }
         else durmaSayaci = 0f;
 
@@ -865,7 +867,9 @@ public class LeylekHareket : MonoBehaviour
         Vector3 once = transform.position;
         if (Tasi(hiz3 * dt, out RaycastHit hit, false))
         {
-            if (hit.normal.y >= egimCos)
+            // hareketli eşyaya (sallanan tekne, değirmen kanadı) konulmaz: üstünden dışarı kayılır (KARARLAR "Konma")
+            bool hareketli = hiz3.magnitude <= guvenliKonmaHizi && HareketliMi(hit.collider);
+            if (hit.normal.y >= egimCos && !hareketli)
             {
                 // konulabilir zemin: konma hızı ve altında konulur, üstünde kapaklanma
                 if (hiz3.magnitude <= guvenliKonmaHizi) Kon();
@@ -881,9 +885,14 @@ public class LeylekHareket : MonoBehaviour
             if (kay.sqrMagnitude > 0.01f) yaw = Mathf.Atan2(kay.x, kay.z) * Mathf.Rad2Deg;
             // Adımın kalanı yüzey boyunca sürer; alçalırken yamaca değen leylek olduğu yerde asılı kalmaz (hata notu 13, Oturum 44)
             Tasi(Vector3.ProjectOnPlane(hiz3 * dt - (transform.position - once), hit.normal), out _, false);
+            if (hareketli)
+            {
+                Vector3 disari = Vector3.ProjectOnPlane(transform.position - hit.collider.bounds.center, Vector3.up).normalized;
+                Tasi(disari * (hareketliItme * dt), out _, false);
+            }
             // Dik yamaca ya da iki çıkıntının arasına yaslanıp kalınca konulur; dik yamaçta yerdeyken aşağı kayılır
             bool oturdu = dikey < -0.5f && once.y - transform.position.y < -dikey * dt * 0.25f;
-            bool yaslandi = dikey < 0f && hiz3.magnitude <= guvenliKonmaHizi && (hit.normal.y >= Mathf.Cos(yamacaKonmaEgimi * Mathf.Deg2Rad) || oturdu);
+            bool yaslandi = !hareketli && dikey < 0f && hiz3.magnitude <= guvenliKonmaHizi && (hit.normal.y >= Mathf.Cos(yamacaKonmaEgimi * Mathf.Deg2Rad) || oturdu);
             takilmaSuresi = yaslandi ? takilmaSuresi + dt : 0f;
             if (takilmaSuresi > yamacaKonmaSuresi) { Kon(); return; }
         }
@@ -900,6 +909,7 @@ public class LeylekHareket : MonoBehaviour
         {
             if (SuMu(ayak.collider)) return;
             if (ayak.normal.y < egimCos) return;
+            if (hiz3.magnitude <= guvenliKonmaHizi && HareketliMi(ayak.collider)) return;
             if (hiz3.magnitude <= guvenliKonmaHizi) Kon();
             else Kapaklan(false);
         }
@@ -1128,6 +1138,8 @@ public class LeylekHareket : MonoBehaviour
     }
 
     // Yardımcılar
+    static bool HareketliMi(Collider c) => c != null && c.GetComponentInParent<EsyaHareketi>() != null;
+
     bool Tasi(Vector3 hareket, out RaycastHit hit, bool suyuSay = true)
     {
         float mes = hareket.magnitude;

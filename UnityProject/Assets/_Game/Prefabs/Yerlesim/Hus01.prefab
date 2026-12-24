@@ -242,6 +242,10 @@ PrefabInstance:
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
+    - target: {fileID: -1868510040081616083, guid: 569a8420df430ed458c225e18450ef70, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 308d200c5554e6d4fba42fcaa1c41a4f, type: 2}
     - target: {fileID: 919132149155446097, guid: 569a8420df430ed458c225e18450ef70, type: 3}
       propertyPath: m_Name
       value: Hus01

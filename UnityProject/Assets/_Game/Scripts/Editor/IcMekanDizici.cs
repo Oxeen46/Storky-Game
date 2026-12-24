@@ -51,6 +51,8 @@ namespace Storky.Editor
             foreach (var oge in veri) ozet.AppendLine(SahneKur(oge.Key, (JObject)oge.Value, materyal));
             if (onceki.isLoaded) SceneManager.SetActiveScene(onceki);
             AssetDatabase.SaveAssets();
+            // sahne bastan kuruldu: fabrikadaki leylekler yeniden dizilir
+            ozet.Append(CanliDizici.Fabrika());
             return ozet.ToString();
         }
 

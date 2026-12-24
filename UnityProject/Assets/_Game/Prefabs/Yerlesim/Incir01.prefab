@@ -246,6 +246,10 @@ PrefabInstance:
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
+    - target: {fileID: 3690799240232706770, guid: 2d330c64e6243184d884531e5067618e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 308d200c5554e6d4fba42fcaa1c41a4f, type: 2}
     m_RemovedComponents:
     - {fileID: 3075917265235277291, guid: 2d330c64e6243184d884531e5067618e, type: 3}
     m_RemovedGameObjects: []

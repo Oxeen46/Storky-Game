@@ -242,6 +242,10 @@ PrefabInstance:
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: a43ac7361b95ead4784c222a46e37bac, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 308d200c5554e6d4fba42fcaa1c41a4f, type: 2}
     - target: {fileID: 919132149155446097, guid: a43ac7361b95ead4784c222a46e37bac, type: 3}
       propertyPath: m_Name
       value: KuruAgac01

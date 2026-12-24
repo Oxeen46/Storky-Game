@@ -289,12 +289,15 @@ namespace Storky.Editor
             }
         }
 
+        // Hareketli susler (bant yuku, alev, asili bez, lamba) carpismaz (Oturum 44)
+        static readonly System.Text.RegularExpressions.Regex carpismasizParca = new System.Text.RegularExpressions.Regex("_(Yuk|Ates|Bez|Isik\\d*)$");
+
         static List<Ada> Adalar(GameObject ornek, bool sade = true)
         {
             var L = new List<Ada>();
             foreach (MeshFilter f in ornek.GetComponentsInChildren<MeshFilter>(true))
             {
-                var r = f.GetComponent<MeshRenderer>(); if (r == null || !r.enabled || f.sharedMesh == null || f.name.EndsWith("_Carpisma")) continue;
+                var r = f.GetComponent<MeshRenderer>(); if (r == null || !r.enabled || f.sharedMesh == null || f.name.EndsWith("_Carpisma") || carpismasizParca.IsMatch(f.name)) continue;
                 L.AddRange(Ayir(f.sharedMesh, ornek.transform.worldToLocalMatrix * f.transform.localToWorldMatrix, sade));
             }
             return L;

@@ -242,6 +242,10 @@ PrefabInstance:
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
+    - target: {fileID: -525873671971085754, guid: 5e1b0baa0643bcd439e038dcf148c741, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 308d200c5554e6d4fba42fcaa1c41a4f, type: 2}
     - target: {fileID: 919132149155446097, guid: 5e1b0baa0643bcd439e038dcf148c741, type: 3}
       propertyPath: m_Name
       value: Palmiye01

@@ -13,6 +13,8 @@ Shader "Storky/Dunya"
         _OrtamGucu ("Ortam ışığı gücü", Range(0, 2)) = 1
         [Toggle(_IC_MEKAN)] _IcMekan ("İç mekân (lamba ışığı, sis yok)", Float) = 0
         [Toggle(_DALGA)] _Dalga ("Bez: rüzgârda dalgalanır", Float) = 0
+        [Toggle(_ASILI)] _Asili ("İpe asılı bez: aşağı kısmı sallanır", Float) = 0
+        [Toggle(_BITKI)] _Bitki ("Bitki: rüzgârda çok hafif sallanır", Float) = 0
         [Toggle(_AKAN_SU)] _AkanSu ("Çeşme suyu: ortadan dışa ve aşağı akar", Float) = 0
         _SuSiklik ("Çeşme suyu çizgi sıklığı (küçük kurnada büyük)", Float) = 1
         [Toggle(_BANT)] _Bant ("Taşıma bandı: çizgiler UV (metre) boyunca kayar", Float) = 0
@@ -40,6 +42,8 @@ Shader "Storky/Dunya"
             half _FasetGucu;
             half _IcMekan;
             half _Dalga;
+            half _Asili;
+            half _Bitki;
             half _AkanSu;
             half _SuSiklik;
             half _Bant;
@@ -52,16 +56,32 @@ Shader "Storky/Dunya"
         TEXTURE2D(_BaseMap);
         SAMPLER(sampler_BaseMap);
 
-        // Bez dalgası (Oturum 37): kumaş parçasının pivotu direktedir; direkten uzaklaştıkça genlik büyür,
-        // dalga direkten uca yürür. Yerine göre faz değişir, bayraklar aynı anda sallanmaz.
-        float3 BezDalgasi(float3 os)
+        // Rüzgâr: nesnenin yerine göre faz değişir, yan yana duranlar aynı anda sallanmaz.
+        // _DALGA (Oturum 37): bayrak. Kumaş parçasının pivotu direktedir; uzaklaştıkça genlik büyür, dalga direkten uca yürür.
+        // _ASILI (Oturum 44): ipe asılı çamaşır ve süs. İpten uzaklık (0-0,8 m) palet hücresinin içindeki dikey yerdedir (MakineParca.py).
+        // _BITKI (Oturum 44): ağaç, çalı, çiçek. Kökü durur, yükseldikçe birkaç santim sallanır; 75 m'den uzakta durur.
+        float3 Ruzgar(float3 os, float2 uv)
         {
-            #if defined(_DALGA)
+            #if defined(_DALGA) || defined(_ASILI) || defined(_BITKI)
                 float3 k = TransformObjectToWorld(float3(0, 0, 0));
+            #endif
+            #if defined(_DALGA)
                 float t = _Time.y * 4.2 + (k.x + k.z) * 0.7;
                 float u = abs(os.x);
                 os.z += u * (0.105 * sin(u * 4.4 - t) + 0.045 * sin(u * 7.1 - t * 1.63 + os.y * 1.7) + 0.05 * sin(t * 0.21));
                 os.y -= u * u * 0.03;
+            #elif defined(_ASILI)
+                float u = saturate((frac((1.0 - uv.y) * 16.0) - 0.1) / 0.8) * 0.8;
+                float t = _Time.y * 2.3 + (k.x + k.z) * 0.7 + os.x * 0.9;
+                float sapma = u * (0.16 + 0.17 * sin(t - u * 1.6) + 0.07 * sin(t * 2.3 - u * 5.0 + os.x * 4.0));
+                os.z += sapma;
+                os.y += sapma * sapma * 0.6;
+            #elif defined(_BITKI)
+                float guc = saturate((75.0 - distance(k, _WorldSpaceCameraPos)) / 30.0) * max(0.0, os.y);
+                float t = _Time.y * 1.15 + k.x * 0.11 + k.z * 0.17;
+                float egilme = 0.014 * guc / (1.0 + 0.06 * guc);
+                os.x += egilme * (sin(t) + 0.35 * sin(t * 2.7 + os.z * 1.3 + os.y));
+                os.z += egilme * (0.7 * sin(t * 0.83 + 1.3) + 0.35 * sin(t * 2.3 + os.x * 1.5 - os.y));
             #endif
             return os;
         }
@@ -86,7 +106,7 @@ Shader "Storky/Dunya"
             #pragma shader_feature_local_fragment _ _AKAN_SU _BANT
             #pragma multi_compile_fragment _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_instancing
-            #pragma shader_feature_local_vertex _DALGA
+            #pragma shader_feature_local_vertex _ _DALGA _ASILI _BITKI
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
             #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
@@ -154,7 +174,7 @@ Shader "Storky/Dunya"
                 UNITY_SETUP_INSTANCE_ID(g);
                 UNITY_TRANSFER_INSTANCE_ID(g, c);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(c);
-                VertexPositionInputs p = GetVertexPositionInputs(BezDalgasi(g.positionOS.xyz));
+                VertexPositionInputs p = GetVertexPositionInputs(Ruzgar(g.positionOS.xyz, g.uv));
                 c.positionCS = p.positionCS;
                 c.positionWS = p.positionWS;
                 c.normalWS = TransformObjectToWorldNormal(g.normalOS);
@@ -243,7 +263,7 @@ Shader "Storky/Dunya"
             #pragma vertex Kose
             #pragma fragment Parca
             #pragma multi_compile_instancing
-            #pragma shader_feature_local_vertex _DALGA
+            #pragma shader_feature_local_vertex _ _DALGA _ASILI _BITKI
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
             #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
@@ -261,6 +281,7 @@ Shader "Storky/Dunya"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                float2 uv : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -275,7 +296,7 @@ Shader "Storky/Dunya"
                 Cikti c;
                 UNITY_SETUP_INSTANCE_ID(g);
                 UNITY_TRANSFER_INSTANCE_ID(g, c);
-                float3 konum = TransformObjectToWorld(BezDalgasi(g.positionOS.xyz));
+                float3 konum = TransformObjectToWorld(Ruzgar(g.positionOS.xyz, g.uv));
                 float3 normal = TransformObjectToWorldNormal(g.normalOS);
                 #if defined(_CASTING_PUNCTUAL_LIGHT_SHADOW)
                     float3 isikYonu = normalize(_LightPosition - konum);
@@ -311,7 +332,7 @@ Shader "Storky/Dunya"
             #pragma vertex Kose
             #pragma fragment Parca
             #pragma multi_compile_instancing
-            #pragma shader_feature_local_vertex _DALGA
+            #pragma shader_feature_local_vertex _ _DALGA _ASILI _BITKI
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
             #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
@@ -322,6 +343,7 @@ Shader "Storky/Dunya"
             struct Girdi
             {
                 float4 positionOS : POSITION;
+                float2 uv : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -336,7 +358,7 @@ Shader "Storky/Dunya"
                 Cikti c;
                 UNITY_SETUP_INSTANCE_ID(g);
                 UNITY_TRANSFER_INSTANCE_ID(g, c);
-                c.positionCS = TransformObjectToHClip(BezDalgasi(g.positionOS.xyz));
+                c.positionCS = TransformObjectToHClip(Ruzgar(g.positionOS.xyz, g.uv));
                 return c;
             }
 
@@ -363,7 +385,7 @@ Shader "Storky/Dunya"
             #pragma vertex Kose
             #pragma fragment Parca
             #pragma multi_compile_instancing
-            #pragma shader_feature_local_vertex _DALGA
+            #pragma shader_feature_local_vertex _ _DALGA _ASILI _BITKI
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
             #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
@@ -375,6 +397,7 @@ Shader "Storky/Dunya"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                float2 uv : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -390,7 +413,7 @@ Shader "Storky/Dunya"
                 Cikti c;
                 UNITY_SETUP_INSTANCE_ID(g);
                 UNITY_TRANSFER_INSTANCE_ID(g, c);
-                c.positionCS = TransformObjectToHClip(BezDalgasi(g.positionOS.xyz));
+                c.positionCS = TransformObjectToHClip(Ruzgar(g.positionOS.xyz, g.uv));
                 c.normalWS = TransformObjectToWorldNormal(g.normalOS);
                 return c;
             }

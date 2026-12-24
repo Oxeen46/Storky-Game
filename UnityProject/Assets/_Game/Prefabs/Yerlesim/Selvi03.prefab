@@ -202,6 +202,10 @@ PrefabInstance:
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
+    - target: {fileID: -9105046540799128435, guid: d088cf90d1995ec43a4fb2d231d3ac00, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 308d200c5554e6d4fba42fcaa1c41a4f, type: 2}
     - target: {fileID: -8679921383154817045, guid: d088cf90d1995ec43a4fb2d231d3ac00, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

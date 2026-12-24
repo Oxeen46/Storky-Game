@@ -52,6 +52,12 @@ namespace Storky.Editor
         const string bezParcasi = "Kumas";
         const string bezMateryali = "Assets/_Game/Materials/DunyaBez.mat";
 
+        // Ruzgarda cok hafif sallanan bitkiler: Models/Dogal'daki agac, cali, cicek ve kamis (Oturum 44).
+        // Direge ya da tele bagli siralar (Asma) ve tarla kutleleri sallanmaz.
+        static readonly System.Text.RegularExpressions.Regex bitkiler = new System.Text.RegularExpressions.Regex(
+            "^(BahceCali|BuyukAgac|Cali|Cam|CicekObek(Beyaz|Kirmizi|Mor|Sari)|Cinar|Elma|FistikCami|Hus|Incir|KabakSirasi|Kamis|Kiraz|KucukAgac|KuruAgac|KuruCali|" +
+            "LahanaSirasi|Lavanta|Limon|LonePalm|Nar|Palmiye|Portakal|Selvi|Sogut|YasliZeytin|Zeytin)\\d\\d$");
+
         // Akan cesme suyu: modelde "_Su" ile biten parca (KARARLAR "Meydan cesmesi"; Safa, Oturum 39)
         const string suParcasiSonu = "_Su";
         const string suMateryali = "Assets/_Game/Materials/CesmeSu.mat";
@@ -103,6 +109,7 @@ namespace Storky.Editor
             Material bez = AssetDatabase.LoadAssetAtPath<Material>(bezMateryali);
             Material su = AssetDatabase.LoadAssetAtPath<Material>(suMateryali);
             Material kucukSu = KucukSu(su);
+            Material bitkiMateryali = EsyaHareketKurucu.Bitki();
             // sade hali rengi bozan modellerde sadelesme erken durdurulur; toplu islemden once (yeniden ice aktarir)
             var secilenler = new List<string>();
             foreach (var oge in kat)
@@ -148,9 +155,11 @@ namespace Storky.Editor
                         StaticBayraklariSifirla(ornek);
 
                         float gecikme = SadelesmeGecikmesi(ad, kat);
+                        bool bitki = bitkiler.IsMatch(ad);
                         foreach (MeshRenderer r in ornek.GetComponentsInChildren<MeshRenderer>(true))
                         {
                             r.meshLodSelectionBias = gecikme;
+                            if (bitki) r.sharedMaterial = bitkiMateryali;
                             if (r.name == bezParcasi && bez != null) r.sharedMaterial = bez;
                             if (sicramalar.ContainsKey(ad) && r.name.EndsWith(suParcasiSonu, StringComparison.Ordinal) && su != null) r.sharedMaterial = ad.StartsWith("KusBanyosu", StringComparison.Ordinal) ? kucukSu : su;
                             // tarla dolu bir kutledir; disli golgesi yalniz maliyet

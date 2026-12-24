@@ -14,13 +14,15 @@ namespace Storky.Editor
         {
             public EsyaHareketi.Tur tur;
             public Vector3 eksen;
-            public float hiz, genlik, boy;
+            public float hiz, genlik, boy, mola;
             public bool faz;
         }
 
         static Hareket Don(Vector3 eksen, float hiz) => new Hareket { tur = EsyaHareketi.Tur.Don, eksen = eksen, hiz = hiz };
         static Hareket Krank(EsyaHareketi.Tur tur, float hiz, float yaricap, float kol) => new Hareket { tur = tur, eksen = Vector3.forward, hiz = hiz, genlik = yaricap, boy = kol };
         static Hareket Salla(Vector3 eksen, float sure, float derece) => new Hareket { tur = EsyaHareketi.Tur.Salla, eksen = eksen, hiz = sure, genlik = derece, faz = true };
+        static Hareket Yuz(float sure, float yukselme, float derece) => new Hareket { tur = EsyaHareketi.Tur.Yuz, hiz = sure, genlik = yukselme, boy = derece, faz = true };
+        static Hareket YanSon(float sure, float yananOran) => new Hareket { tur = EsyaHareketi.Tur.YanSon, hiz = sure, genlik = yananOran };
 
         static readonly Dictionary<string, Hareket> parcalar = new Dictionary<string, Hareket>
         {
@@ -35,9 +37,41 @@ namespace Storky.Editor
             { "BesikMakinesi01_Disli2", Don(Vector3.forward, 30f) },
             { "BesikMakinesi01_Kol", Krank(EsyaHareketi.Tur.Daire, 30f, 0.3f, 0f) },
             { "BesikMakinesi01_Volan", Don(Vector3.forward, -89f) },
+            { "KumandaPaneli01_Isik1", YanSon(1.3f, 0.5f) },
+            { "KumandaPaneli01_Isik2", YanSon(2.6f, 0.7f) },
+            { "KumandaPaneli01_Isik3", YanSon(5.2f, 0.85f) },
+            { "KumandaPaneli01_Isik4", YanSon(1.9f, 0.4f) },
+            { "KumandaPaneli01_Isik5", YanSon(3.4f, 0.55f) },
+            { "KumandaPaneli01_Isik6", YanSon(0.9f, 0.3f) },
+            // dünya
+            { "CradleConveyor01_Yuk", new Hareket { tur = EsyaHareketi.Tur.Kay, eksen = Vector3.right, hiz = disBantHizi, boy = 6f } },
+            { "DegirmenKanat01", Don(Vector3.forward, 24f) },
+            { "Can", new Hareket { tur = EsyaHareketi.Tur.Salla, eksen = Vector3.forward, hiz = 2.4f, genlik = 14f, mola = 40f } },
+            { "SallananSandalye01", Salla(Vector3.right, 3.2f, 4f) },
+            { "TasFirin01_Ates", new Hareket { tur = EsyaHareketi.Tur.Alev, hiz = 0.9f, genlik = 0.22f, faz = true } },
+            // The Daisy, avcı teknesi ve karadaki kayık sallanmaz
+            { "BalikciTeknesi01", Yuz(4.6f, 0.05f, 2.4f) },
+            { "BalikciTeknesi02", Yuz(4.2f, 0.05f, 2.6f) },
+            { "Samandira01", Yuz(3.1f, 0.08f, 6f) },
         };
 
-        // Tasima bandi yuzeyi: "_Serit" ile biten parca. Materyal: ic mekan / dunya; besik makinesinde lacivert-turuncu
+        // Kucuk buhar: agiz x, y, z ve yaricap (modele gore, m); yukselme (m/sn), omur (sn)
+        static readonly Dictionary<string, (Vector4 agiz, float yukselme, float omur)> buharlar = new Dictionary<string, (Vector4, float, float)>
+        {
+            { "Caydanlik01", (new Vector4(0.155f, 0.235f, 0f, 0.017f), 0.3f, 1.3f) },
+            { "BuharKazani01", (new Vector4(0f, 6.05f, 0.25f, 0.07f), 1.3f, 1.9f) },
+            { "BuharMotoru01", (new Vector4(-0.55f, 2.2f, -0.2f, 0.05f), 0.9f, 1.3f) },
+        };
+        const string dumanMateryali = "Duman.mat";
+        const float buharGorusu = 45f;
+
+        // Isikli parca (alev, yanan lamba): golgede de parlak durur
+        const string isikMateryali = "Isikli";
+        // Ipe asili bez: "_Bez" ile biten parca
+        const string bezSonu = "_Bez", bezMateryali = "DunyaAsili.mat";
+        const float disBantHizi = 0.9f;
+
+        // Tasima bandi yuzeyi: "_Serit" ile biten parca. Materyal: ic mekan / dunya; besik makinesinde ve dis bantta lacivert-turuncu
         const string seritSonu = "_Serit";
         const string materyalKlasoru = "Assets/_Game/Materials/";
 
@@ -47,7 +81,8 @@ namespace Storky.Editor
             int n = 0;
             foreach (MeshRenderer r in nesne.GetComponentsInChildren<MeshRenderer>(true))
             {
-                if (r.name.EndsWith(seritSonu, StringComparison.Ordinal)) r.sharedMaterial = BantMateryali(icMekan, r.name.StartsWith("BesikMakinesi", StringComparison.Ordinal));
+                if (r.name.EndsWith(seritSonu, StringComparison.Ordinal)) r.sharedMaterial = BantMateryali(icMekan, r.name.StartsWith("BesikMakinesi", StringComparison.Ordinal), r.name.StartsWith("CradleConveyor", StringComparison.Ordinal));
+                if (r.name.EndsWith(bezSonu, StringComparison.Ordinal)) r.sharedMaterial = AsiliBez();
                 if (!parcalar.TryGetValue(r.name, out Hareket h)) continue;
                 EsyaHareketi e = r.GetComponent<EsyaHareketi>();
                 if (e == null) e = r.gameObject.AddComponent<EsyaHareketi>();
@@ -57,26 +92,67 @@ namespace Storky.Editor
                 e.genlik = h.genlik;
                 e.boy = h.boy;
                 e.yereGoreFaz = h.faz;
+                e.mola = h.mola;
+                if (h.tur == EsyaHareketi.Tur.Alev || h.tur == EsyaHareketi.Tur.YanSon) r.sharedMaterial = Isikli(icMekan);
+                if (h.tur == EsyaHareketi.Tur.Alev || h.tur == EsyaHareketi.Tur.YanSon || h.tur == EsyaHareketi.Tur.Kay) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 n++;
             }
+            Buhar(nesne);
             return n;
         }
 
-        static Material BantMateryali(bool icMekan, bool renkli)
+        // Buhar, baca dumaninin kucugudur
+        static void Buhar(GameObject nesne)
         {
-            string yol = materyalKlasoru + (icMekan ? "BantIc" : "Bant") + (renkli ? "Renkli" : "") + ".mat";
+            string ad = nesne.name.Split(' ')[0];
+            if (!buharlar.TryGetValue(ad, out var b)) return;
+            BacaDumani d = nesne.GetComponent<BacaDumani>();
+            if (d == null) d = nesne.AddComponent<BacaDumani>();
+            d.bacalar = new[] { b.agiz };
+            d.malzeme = AssetDatabase.LoadAssetAtPath<Material>(materyalKlasoru + dumanMateryali);
+            d.yukselme = b.yukselme;
+            d.omur = new Vector2(b.omur * 0.7f, b.omur * 1.2f);
+            d.siklik = 6f;
+            d.ruzgar = Vector3.zero;
+            d.gorusMesafesi = buharGorusu;
+        }
+
+        // Materyaller: yoksa asil materyalden uretilir
+        static Material Uret(string ad, string asil, Action<Material> ayar)
+        {
+            string yol = materyalKlasoru + ad;
             var m = AssetDatabase.LoadAssetAtPath<Material>(yol);
             if (m != null) return m;
-            m = new Material(AssetDatabase.LoadAssetAtPath<Material>(materyalKlasoru + (icMekan ? "IcMekan.mat" : "Dunya.mat")));
-            m.SetFloat("_Bant", 1f);
-            m.EnableKeyword("_BANT");
-            if (renkli)
-            {
-                m.SetColor("_BantRenk1", new Color(0.93f, 0.47f, 0.13f));
-                m.SetColor("_BantRenk2", new Color(0.15f, 0.18f, 0.38f));
-            }
+            m = new Material(AssetDatabase.LoadAssetAtPath<Material>(materyalKlasoru + asil));
+            ayar(m);
             AssetDatabase.CreateAsset(m, yol);
             return m;
+        }
+
+        static Material AsiliBez() => Uret(bezMateryali, "Dunya.mat", m => { m.SetFloat("_Asili", 1f); m.EnableKeyword("_ASILI"); });
+
+        // Bitki: govdesi yerinde, ustu ruzgarda cok hafif sallanir (YerlesimPrefabKurucu verir)
+        public static Material Bitki() => Uret("DunyaBitki.mat", "Dunya.mat", m => { m.SetFloat("_Bitki", 1f); m.EnableKeyword("_BITKI"); });
+
+        static Material Isikli(bool icMekan) => Uret(isikMateryali + (icMekan ? "Ic.mat" : ".mat"), icMekan ? "IcMekan.mat" : "Dunya.mat", m =>
+        {
+            float g = icMekan ? 1.9f : 2.6f;
+            m.SetColor("_BaseColor", new Color(g, g, g));
+            m.SetColor("_GolgeRengi", Color.white);
+        });
+
+        static Material BantMateryali(bool icMekan, bool renkli, bool dis)
+        {
+            string ad = "Bant" + (icMekan ? "Ic" : dis ? "Dis" : "") + (renkli ? "Renkli" : "") + ".mat";
+            return Uret(ad, icMekan ? "IcMekan.mat" : "Dunya.mat", m =>
+            {
+                m.SetFloat("_Bant", 1f);
+                m.EnableKeyword("_BANT");
+                if (dis) { m.SetFloat("_BantHiz", disBantHizi); m.SetFloat("_BantBoy", 3f); }
+                if (!renkli && !dis) return;
+                m.SetColor("_BantRenk1", new Color(0.93f, 0.47f, 0.13f));
+                m.SetColor("_BantRenk2", new Color(0.15f, 0.18f, 0.38f));
+            });
         }
     }
 }
