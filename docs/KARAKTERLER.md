@@ -63,19 +63,27 @@ Ayrı model olmayan türevler: ördek yavrusu (`Ordek01`'in kısa boyunlu, iri b
 | `Nonna01` | Nonna | Ufak tefek yaşlı, gri topuz, koyu elbise, çiçekli önlük, şal | *Nonna's Secret* | 3 |
 | `SenlikGorevlisi01` | Şenlik görevlisi | Genç, neşeli, renkli gömlek, omuz kuşağı | *Bunting Check* | 3 |
 
-### 1d. Kalabalık ve satıcılar
+### 1d. Dünyadaki 70 kişi
 
-Yeni gövde yapılmaz; yukarıdaki modellere saç, şapka, giysi, önlük ve renk sürümü eklenir. Sayılar başlangıç değeridir, hız ölçümüne göre değişir.
+Safa Oturum 44'te onayladı; az gelirse artırılır. Tam liste (dosya adı, kim, beden, görünüş, yer, hareket) [KarakterListesi.json](../Kaynak/Dunya/KarakterListesi.json)'dadır ve Mayor Rosa ile 71 modeldir: 4 hazır leylek, 10 yeni leylek sürümü, 57 yeni model.
 
-| | Villamar | Featherby |
-| --- | --- | --- |
-| Satıcı | ~10: meydan 5, liman 3, kumsal 2 | ~5: liman 2, Plume Square 3 |
-| Dolaşan veya oturan | ~30 insan | ~25 kuş ve leylek |
-| Gökte uçan | Birkaç martı | Birkaç kuş ve leylek |
+| Villamar | Kişi | Featherby ve diğer | Kişi |
+| --- | ---: | --- | ---: |
+| Fountain Square | 10 | StorkWorks ve Cargo Yard | 8 |
+| Old Town ve Market Street | 8 | Plume Square | 8 |
+| Villamar Harbor | 6 | Featherby Harbor | 4 |
+| South Beach | 4 | The Grove | 3 |
+| Parklar | 4 | Cliffside, Reedmarsh, The Lighthouse | 3 |
+| Mahalleler | 2 | Keşif adaları (ada başı 1) | 4 |
+| | | Gökyüzü | 6 |
 
-- Satıcılar: meyve, çiçek, balık ve dondurma. İnsanda `Kadin01–02` ve `Erkek01–02`; kuşta çalıkuşu, güvercin ve martı gövdesi, adlı karakterin aksesuarı olmadan.
-- Gece sokaklar boştur; yalnızca StorkWorks'te leylekler çalışır.
-- Keşif adalarında insan yoktur; Sunny Lagoon'daki dondurma arabasının satıcısı kuştur.
+- **Beden:** İnsanda 5 siluet (erkek, kadın, iri, çocuk, yaşlı), kuşta 3 gövde (küçük, orta, su kuşu) ve hazır leylek. Kişi = beden + saç veya şapka + kıyafet + renk + boy. Birebir aynı görünen iki kişi olmaz; betik denetler.
+- **Oturan hep oturur, yürüyen hep yürür.** Kimse bir işten ötekine geçmez.
+- **Yürüyenler (14):** Kapının önünde belirir, önceden çizilip engellere karşı denenmiş rotayı izler, bir yerde 5–10 saniye durur, başka bir kapıda kaybolur, az sonra başka kapıdan çıkar. Anlık yol bulma yok, kapı açılmaz. Yoğun bölge başına 6–8 rota. Storky önüne geçerse durup bakar, birkaç saniye sonra devam eder.
+- **Çarpışma yok:** Storky kalabalığa çarpıp yanmaz.
+- **Performans (başlangıç, RX 560'ta ölçülecek):** en yakın 25 kişi tam hareketli, uzaktaki sabitler donar, görünen yürüyen donmaz, ~150 m sonrası görünmez, gölge yalnızca yakında.
+- Gece sokaklar boştur; yalnızca StorkWorks çalışır, hamaktaki baba uyur. Keşif adalarında insan yoktur.
+- Kişiler bölge sahnesine değil ayrı sahneye konur (TEKNIK bölüm 1).
 
 ### 1e. Bekleyenler
 
@@ -89,11 +97,12 @@ Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 
 | Konu | Kural |
 | --- | --- |
+| Tarz | **B · Leylek kuzeni** (Safa, Oturum 44): uzun boy, yumurta biçimli gövde, ince uzun boru kol ve bacak, uzun boyun, iri uzun burun, küçük ayak; kuşta belirgin boyun ve ince uzun bacak. Referans: `Others/Storky-Others/Konseptler/KarakterTarzi/*_SECILDI_B.png`. |
 | Aile benzerliği | Her canlı Storky'nin yanında aynı oyundan görünür: büyük baş, sade gövde, okunaklı siluet, yumuşak gölgeleme. |
 | Siluet | Karakter tek renk gölge hâlinde bile tanınır. Her adlı karakterin tek güçlü ayırt edici özelliği vardır. |
 | Göz | Storky'deki gibi: beyaz göz akı, koyu bebek, kırpan kapak. Önden ve yandan görünür. Geometriyle yapılır, boyayla çizilmez. |
 | Yüz | Yalnızca göz kırpma ve gaga/ağız açma. Duygu vücut duruşuyla verilir. |
-| Boya | `Palet_Karakter`. Renk sınırı yüzey çizgisine oturur; gaga, göz ve giysi rengi komşusuna taşmaz. Geniş yüzeyde 2–3 yakın ton. Görselden yansıtmayla boyama ve Meshy dokusu yok. |
+| Boya | `Palet_Karakter`. Renk sınırı gerçek kenar halkasıdır; her giysi, saç ve göz ayrı parça kurulur (MODEL_STANDARDI bölüm 6). Parça başına tek düz renk. Görselden yansıtmayla boyama ve Meshy dokusu yok. |
 | Giysi ve aksesuar | Kuşta basit aksesuar, insanda tam giysi. Şapka, gözlük gibi parçalar gövdeye değer, havada durmaz. Elde tutulan eşya (fırça, olta, tuba) ayrı modeldir. |
 | Boy | Storky ~1,1 m. Küçük kuş 0,5–0,6 m; orta ve su kuşu 0,6–0,85 m; yavru kuş ve ördek yavrusu 0,3–0,4 m; marabu ~1,15 m; yetişkin insan 1,6–1,8 m; çocuk 1,1–1,3 m. Kuşlar bilerek gerçeğinden büyük: konuşurken okunur. |
 
@@ -101,10 +110,12 @@ Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 
 | Sınıf | Üçgen |
 | --- | --- |
-| Kuş | 2.000–3.500 |
-| İnsan | 2.500–4.000 |
+| Küçük kuş | 2.000–3.500 |
+| Orta kuş ve su kuşu | 2.500–4.500 |
+| Yetişkin insan | 3.500–5.000 |
+| Çocuk | 3.000–4.000 |
 | Yavru kuş, ördek yavrusu | 500–1.200 |
-| Uzaktaki kalabalık | Aynı modelin Unity'de kendiliğinden sadeleşen hâli |
+| Uzaktaki kalabalık | Aynı model; Mesh LOD kapalı, uzakta gizlenir |
 
 ### 2c. Yapım yolu
 
@@ -112,13 +123,13 @@ Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 | --- | --- |
 | Leylek gövdesi | `LeylekUret.py` ile Storky'den; ölçü, renk ve aksesuar değişir. Meshy kullanılmaz. |
 | Kuşlar | Storky'de işe yarayan yol: Blender'da ölçülerden, eklemlerde halkalı düzgün yüzey (örnek: `Kaynak/Blender/LeylekUret.py`). 3 gövde tipi kurulur (küçük, orta, su kuşu); türler bunlardan türetilir. Meshy yalnızca biçim fikri verir, mesh'i oyuna girmez. |
-| İnsanlar | Konsept (önden, T-poz, eller boş) → Meshy akıllı topoloji, dokusuz → Blender'da temizlik, eklem halkaları, yeniden yapılmış göz, palet boyası → Meshy auto-rig → Blender'da ağırlık kontrolü, göz kapağı ve ağız kemikleri. |
+| İnsanlar | Üç görünüşlü referans → Blender'da ölçülerden betikle tek temel gövde (`Kaynak/Blender/InsanUret.py`), 5 siluet ölçü değiştirilerek → temel gövde bir kez Meshy auto-rig → ağırlık betikle. Meshy modeli gerekirse yalnızca biçim kalıbıdır. |
 
 Önceki denemelerde düzensiz yüzey ve sonradan yapıştırılan boya yüzünden gözler kayboldu, renkler taştı; bu yol onu önlemek içindir.
 
 ### 2d. Referans görseller
 
-1. Önce tek bir **stil görseli**: Storky, Pip ve hamaktaki baba yan yana; baş oranı, göz ve renk dili burada belirlenir. Safa onaylar.
+1. **Stil görselleri** seçildi (Oturum 44): sekiz beden grubu, hepsinde B tarzı.
 2. Her karakterin görselleri bu onaylı görsel örnek verilerek üretilir: önden, yandan, arkadan; kuşta ayrıca kanatlar açık. Düz arka plan, yazı yok.
 
 ### 2e. İskelet
@@ -127,7 +138,7 @@ Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 | --- | --- |
 | Leylek gövdesi | Storky'nin 37 kemiği, aynen. |
 | Kuşlar | Üç gövde tipinde aynı kemik adları ve aynı hiyerarşi (Storky'ninkinin sadesi): kök, kalça, omurga, boyun, baş, alt ve üst gaga, 2 göz kapağı, kuyruk, bacaklar, kanatlar; baş üstü ve gaga bağlantı noktası. Generic rig. Dinlenme pozu kanatlar açık; kanat katlanır. |
-| İnsanlar | Meshy auto-rig, Unity'de Humanoid. Ek kemikler: 2 göz kapağı, ağız, iki elde eşya bağlantısı. |
+| İnsanlar | Tek ortak iskelet (temel gövdenin Meshy auto-rig'i), Unity'de Humanoid. Ek kemikler: 2 göz kapağı, ağız, iki elde eşya bağlantısı. |
 
 Vertex başına en fazla 4 kemik. Göz kırpma, ağız açma ve konuşana dönme kodla yapılır; kemikleri hazır olmalıdır.
 
@@ -139,7 +150,7 @@ Vertex başına en fazla 4 kemik. Göz kırpma, ağız açma ve konuşana dönme
 | --- | --- | --- |
 | Leylek gövdesi | Storky'nin hazır klipleri; ek: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`, `Calisma` | Çizgi roman pozları (KARARLAR) |
 | Kuşlar (3 gövde tipi için ayrı ayrı) | `Bekleme`, `Yurume`, `Konusma`, `Selam`, `Gagalama`, `Saticilik`, `KanatCirpma`, `Suzulme` | Yavru kuş `IpCekme` · ördek yavrusu `Kosma` · Pip'in kuzeni `TubaCalma` |
-| İnsanlar (bir kez yapılır, hepsi paylaşır; çocukta ayrıca denenir) | `Bekleme`, `EtrafaBakma`, `Yurume`, `Kosma`, `Konusma`, `Selam`, `Oturma`, `Saticilik` | Baba `Uyuma`, `UykudaDonme` · Lucia `ResimYapma` · Balıkçı `BalikTutma` · Rossi ve Bianchi `Tartisma` |
+| İnsanlar (bir kez yapılır, hepsi paylaşır; çocukta ayrıca denenir) | `Bekleme`, `EtrafaBakma`, `Yurume`, `Kosma`, `Konusma`, `Selam`, `Oturma`, `Yatma`, `Saticilik`, `Supurme`, `Sulama`, `BalikTutma` | Müzisyen `Calgi` · Baba `Uyuma`, `UykudaDonme` · Lucia `ResimYapma` · Rossi ve Bianchi `Tartisma` |
 
 **İnsan çizgi roman pozları (tek kare):** `PozOrtme` (üstünü örtme), `PozOpme` (alnından öpme), `PozYatma`, `PozUyanma` (yatakta doğrulma), `PozSasirma`, `PozBaygin`, `PozKucaklama` (kundağı kucaklama).
 
@@ -155,7 +166,7 @@ Göstermeden önce elenir: göz görünmüyor veya yanlış yerde · boya taşm�
 
 ### 2h. Sıra
 
-Leylek gövdesi bitti. Kalanlar: 1. Stil görseli → 2. **`Pip01`** (kuşların denemesi) → 3. **`HamakBaba01`** (insanların denemesi) → 4. öncelik 1'in kalanı → 5. öncelik 2 → 6. öncelik 3.
+Leylek gövdesi ve stil görselleri bitti. Kalanlar: 1. **`HamakBaba01`** (insanların denemesi; ~3.000 ve ~5.000 üçgen karşılaştırması) → 2. **`Pip01`** (kuşların denemesi) → 3. leylek sürümleri, yürüme sistemi ve RX 560 ölçümü → 4. Villamar'ın insanları ve Mayor Rosa (topluca onay) → 5. kalan kuşlar (topluca onay) → 6. listede olmayan yan görev karakterleri, görevleri yapılırken. Hedef: 1–5 için 5 Ocak 2027.
 
 Deneme karakteri üç kapıdan da geçmeden o grubun diğerlerine başlanmaz.
 

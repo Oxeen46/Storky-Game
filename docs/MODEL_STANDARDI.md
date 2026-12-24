@@ -10,7 +10,7 @@ Oyundaki her 3D varlık bu standarda uyar. Oyun kararları [KARARLAR](KARARLAR.m
 | Yön ve pivot | Blender'da +Y'ye bakar (Unity'de +Z). Pivot tabanın ortasında. Rotasyon 0, ölçek 1. |
 | Görünüş | Önce silüet; iri, düz gölgeli yüzeyler. Karakter yumuşak gölgeli. Küçük çıkıntı yerine renk. Okunur yazı yok. |
 | Renk | Yalnızca palet hücresi, tek materyal (`Dunya` veya `Karakter`). Normal map, PBR, Meshy dokusu yok. |
-| Üçgen | Çok tekrarlanan dekor 20–300, ağaç 150–1.500, ev 400–2.000, simge yapı 1.000–6.000, karakter 2.000–4.500 (bölüm 4). |
+| Üçgen | Çok tekrarlanan dekor 20–300, ağaç 150–1.500, ev 400–2.000, simge yapı 1.000–6.000, karakter 2.000–5.000 (bölüm 4). |
 | Sade hâl ve çarpışma | İkisini de Unity üretir; modele elle eklenmez. İstisnalar bölüm 5 ve 10'da. |
 | Ad | Türkçe, Türkçe karaktersiz, PascalCase, iki haneli sıra: `FistikCami01`. |
 | Teslim | Tek FBX, tek varlık; bölüm 12'deki kabul listesi geçilmeden Unity'ye girmez. |
@@ -78,8 +78,11 @@ Sayılar Unity'ye giren tam ayrıntılı hâlin (LOD0) üçgenleridir. Bütçe m
 | Varlık | Üçgen | Uzakta | Dünyada |
 | --- | ---: | --- | --- |
 | Oyuncu leyleği | 3.000–5.000 | Yok | Storky |
-| Leylek ve kuş NPC | 2.000–4.500 | Mesh LOD | Leylek kadrosu 4.048–4.466. Yavru kuş ve ördek yavrusu 500–1.200. |
-| İnsan NPC | 2.500–4.000 | Mesh LOD | Henüz yok |
+| Leylek NPC | 4.000–4.500 | Yok | Leylek kadrosu 4.048–4.466 |
+| Küçük kuş NPC | 2.000–3.500 | Yok | Henüz yok. Yavru kuş ve ördek yavrusu 500–1.200. |
+| Orta kuş ve su kuşu NPC | 2.500–4.500 | Yok | Henüz yok |
+| Yetişkin insan NPC | 3.500–5.000 | Yok | Henüz yok |
+| Çocuk NPC | 3.000–4.000 | Yok | Henüz yok |
 | Kundaktaki bebek | 150–400 | Yok | Yalnızca kundak; yüz yok |
 | İnsan evi (dış kabuk) | 400–2.000 | Mesh LOD | 370–2.078 |
 | Kuş evi | 250–1.200 | Mesh LOD | 250–350; KazikliKusEvi01/02 ~3.300 |
@@ -119,7 +122,8 @@ Sayılar Unity'ye giren tam ayrıntılı hâlin (LOD0) üçgenleridir. Bütçe m
 - Dışa aktarılan mesh'te n-gon yok; Blender kaynağında quad korunur, dışa aktarırken üçgenlenir.
 - Görünmeyen yüzler silinir: zemine gömülen alt yüzler, bitişik duvarların arası, binanın iç tarafı. Silmeden önce alttan uçuş, yamaç yerleşimi ve gölge kontrol edilir.
 - Manifold olmayan kenar, ters normal, çakışık vertex, boşta vertex ve sıfır alanlı yüz yok.
-- Karakterlerde kanat kökü, omuz, dirsek, diz ve boyunda bükülmeyi taşıyacak kenar halkaları bulunur; diğer yerlerde sadelik esastır.
+- Karakterlerde kanat kökü, omuz, dirsek, bel, kalça, diz ve boyunda bükülmeyi taşıyacak en az 3 kenar halkası bulunur; diğer yerlerde sadelik esastır.
+- **Karakterde renk sınırı gerçek bir kenar halkasıdır.** Her giysi, saç, göz ve ayakkabı ayrı kapalı parça ya da kendi halkasıyla biten yüz grubudur; rengi kurulurken parça adıyla verilir, model bittikten sonra üçgenlere boya dağıtılmaz. Denetim: en az iki komşusu başka renkte olan "dişli" yüz bulunmaz (kemer gibi tek sıralık şerit ve parça köşesi hariç). Beğenilmeyen eski insan ve kuşlarda 12–214, leylek kadrosunda 0–7 dişli yüz vardı (Oturum 44).
 - Düz gölgeli çevrede her sert kenar Unity'de vertex sayısını artırır. Bu beklenen bir durumdur; ama bütçeye Unity'deki vertex sayısı yazılır, Blender'daki değil.
 
 ## 7. Renk paleti ve materyal
@@ -130,7 +134,7 @@ Sayılar Unity'ye giren tam ayrıntılı hâlin (LOD0) üçgenleridir. Bütçe m
 | Karakter paleti | `Palet_Karakter`: 256 × 256 px; leylek, kuş NPC'ler, insanlar, hayvanlar ve bebek aynı paleti paylaşır. |
 | Kaynak | İki paletin tek kaynağı `Kaynak/Blender/PaletUret.py` (Blender'da `uret()`); her hücrenin rengi ve adı oradadır. `uret()` dolu bir hücrenin değiştiğini görürse dokuyu yazmaz. Etiketli görünüm (her hücrenin adı ve renk kodu): [Palet_Dunya](Paletler/PaletDunya_Etiketli.png) · [Palet_Karakter](Paletler/PaletKarakter_Etiketli.png). Palet değişince `etiket_sayfasi(yol, hangi)` ile yeniden üretilir (Edge headless ile PNG). |
 | Materyal | Çevre için tek opak materyal `Dunya`; arazi ve yollar için onun zemin dokulu hâli `Arazi` (aynı palet, aynı ışık), karakterler için tek materyal `Karakter`. Parlayan pencere ve fener ışığı için aynı düzende bir parlama haritası kullanan `Dunya_Parlak` varyantı. |
-| UV | Her yüzün UV'si ait olduğu renk hücresinin merkezinde. Ton değişimi için yüz komşu hücreye taşınır. |
+| UV | Her yüzün UV'si ait olduğu renk hücresinin merkezinde. Ton değişimi için yüz komşu hücreye taşınır. Karakterde parça başına tek düz renk kullanılır; ton oyunu yapılmaz. |
 | Doku ayarı | Mipmap kapalı, Point (Closest) filtre, Clamp, sıkıştırma yok (256 px tek doku ~256 KB). |
 | Renk çeşitliliği | Aynı evin farklı renkli sürümü, UV'si başka hücreye kaydırılmış ayrı bir mesh'tir. Nesne başına materyal özelliği değiştirilmez; bu toplu çizimi bozar. |
 | Ayrı shader alan yüzeyler | Deniz, dalgalar, termik VFX, bulut, gökyüzü, 3D çim ve arayüz. Bunların her biri kendi tek materyalini kullanır. |
@@ -143,12 +147,14 @@ Karakter listesi, görünüş, klipler, sıra ve onay kapıları [KARAKTERLER](K
 
 | Konu | Kural |
 | --- | --- |
-| Rig türü | Leylek ve kuş NPC'ler Generic rig (Blender'da elle kurulur; Meshy kuşu iskeletlendiremez). İnsanlar Humanoid rig (temizlik ve paletten sonra Meshy auto-rig); animasyonlar bütün insanlar arasında paylaşılır. Dört ayaklı hayvan yok. |
+| Rig türü | Leylek ve kuş NPC'ler Generic rig (Blender'da elle kurulur; Meshy kuşu iskeletlendiremez). İnsanlar Humanoid rig: tek temel gövde Meshy auto-rig ile bir kez iskeletlendirilir, beş siluet aynı iskeleti ve animasyonları paylaşır; ağırlıklar Blender'da betikle verilir. Dört ayaklı hayvan yok. |
 | Ortak gövde | Adlı bütün leylekler Storky'nin 37 kemikli iskeletini ve animasyonlarını paylaşır (KARARLAR "Leylek iskeleti"); boy ve oran farkı kemik ölçeğiyle, tür farkı baş, gaga, boyun, bacak boyu ve renk hücresiyle verilir. Kuşların 3 gövde tipi ve insanların temel gövdeleri KARAKTERLER bölüm 1 ve 2'de. |
 | Kemik etkisi | Vertex başına en fazla 4 kemik (NPC'lerde 2 yeterliyse 2). |
 | Animasyon | 30 kare/sn, root motion kapalı, Unity'de anahtar kare sıkıştırması "Optimal". Döngüler başta ve sonda birebir eşleşir. |
 | Klip adları | Türkçe, PascalCase: `Yurume`, `Kosma`, `KanatVurus`, `Suzulme`, `Fren`, `Konma`... Leylek listesi [KARARLAR](KARARLAR.md) Genel "Leylek animasyonları"nda. |
-| Performans | NPC Animator'larında ekran dışında güncelleme kapalı (Cull Update Transforms); uzak NPC'ler gizlenir. |
+| Performans | NPC Animator'larında ekran dışında güncelleme kapalı (Cull Update Transforms); uzak NPC'ler gizlenir. Gölgeleri yalnızca yakında çizilir; mesafe RX 560 ölçümüyle belirlenir. |
+| Göz | Storky'nin göz yapısı: ayrı küre göz akı, ayrı bebek, kırpan kapak. Boyayla çizilmez. |
+| Gölgeleme | Yumuşak; giysi, saç, gaga, tırnak, şapka siperi ve ayakkabı kenarında sert. |
 
 ## 9. Dünya ve arazi
 
@@ -174,6 +180,7 @@ Karar iki soruyla verilir: leylek buna çarpar mı, üstüne konar mı? Önce bo
 | Yapi | Bina, tekne, tezgâh, araba, kuyu | Gerçek duvar, çatı, baca, balkon, tente ve çardak; pencere, panjur, denizlik gibi küçük çıkıntılar yok | Üst yüzey en çok 10 cm sapar |
 | Ince | Direk, lamba, tabela, posta kutusu | 1–6 dışbükey parça | Leylek en çok 15 cm gömülür |
 | Kit, Iskele | Yan yana dizilen çit, duvar, rıhtım, köprü, iskele | Çitin arası kapalı; kenarlar komşu parçayla hizalı; sazlar ve halat katı değil | Üst yüzey en çok 20 cm sapar |
+| Yok | Kalabalık (NPC) | Yok; Storky çarpıp yanmaz | |
 | Agac | Ağaç | Yalnızca gövde; taç hızı yarıya indiren tetik alanı | |
 | Arazi | Arazi | Kendi mesh'i veya sadeleştirilmiş hâli | |
 
@@ -218,7 +225,7 @@ Karar iki soruyla verilir: leylek buna çarpar mı, üstüne konar mı? Önce bo
 | Kamera ve ışık içe aktarma | Kapalı | Kapalı |
 | Materyal | İçe aktarılmaz; projedeki `Dunya` veya `Karakter` atanır | Aynı |
 | Lightmap UV | Kapalı | Kapalı |
-| Generate Mesh LODs | Açık (istisna modellerde kapalı) | Oyuncu leyleğinde kapalı; NPC'lerde denenir, sonuç iyiyse açık |
+| Generate Mesh LODs | Açık (istisna modellerde kapalı) | Kapalı |
 | Animation Type | None | Generic (kuş) / Humanoid (insan) |
 
 ## 12. Kabul listesi
@@ -227,20 +234,20 @@ Bir varlık repoya girmeden önce:
 
 1. Unity'de rotasyon 0/0/0, ölçek 1/1/1; model +Z'ye bakıyor; pivot doğru yerde.
 2. Üçgen, Unity vertex ve materyal sayısı bütçede (bölüm 4). Karakterde kemik sayısı ve vertex başına etki de kayıtlı.
-3. Tek materyal; renkler doğru palet hücrelerinde, hücre kenarına taşmıyor.
+3. Tek materyal; renkler doğru palet hücrelerinde, hücre kenarına taşmıyor. Karakterde dişli yüz yok (bölüm 6).
 4. Ters normal, delik, gereksiz iç yüz yok; alttan ve yandan bakıldığında boşluk yok.
 5. Uzakta sadeleşme uçuş hızında göze batmıyor; en sade hâlde de silüet tanınıyor.
 6. Collider bölüm 10'a uygun, fazlası yok; Play modunda yanında yürüyüp üstüne zıplayınca leylek takılmıyor, çatı ve kaya üstüne konulabiliyor.
-7. Karakterde yürüme, kalkış, kanat vuruşu, süzülme, fren ve konmanın uç pozlarında kanat kökü hacmini koruyor, ayak zeminde kaymıyor; süzülme ve fren pozu arkadan ayırt ediliyor.
+7. İnsanda yürüme, oturma ve yatma pozlarında omuz, dirsek, bel, kalça ve diz ezilmiyor, giysi tenin altında kalmıyor, ayak kaymıyor. Uçan kuşta yürüme, kalkış, kanat vuruşu, süzülme, fren ve konmanın uç pozlarında kanat kökü hacmini koruyor, ayak zeminde kaymıyor; süzülme ve fren pozu arkadan ayırt ediliyor.
 8. Oyun kamerasında, yoğun bir rotada, kopyalarıyla ve gölgeleriyle birlikte bakıldı.
 
 ## 13. Üretim yolları
 
-1. **Yol sırası:** Önce standarda uyan hazır CC0 model. Yoksa basit çevre parçaları (duvar, çit, kaya, arazi, bina kiti) Blender'da elle yapılır; Meshy'ye gönderilmez. Karmaşık simge yapılar ve insanlar Meshy'den gelir. Leylekler ve kuşlar Blender'da ölçülerden yapılır; Meshy onlarda yalnızca biçim fikri verir.
+1. **Yol sırası:** Önce standarda uyan hazır CC0 model. Yoksa basit çevre parçaları (duvar, çit, kaya, arazi, bina kiti) Blender'da elle yapılır; Meshy'ye gönderilmez. Karmaşık simge yapılar Meshy'den gelir. Bütün karakterler (leylek, kuş, insan) Blender'da ölçülerden betikle yapılır; Meshy onlarda yalnızca biçim kalıbıdır, mesh'i oyuna girmez.
 2. **Konsept görseli:** Karakterde önden, yandan ve arkadan görünüm; insan T-pozunda, kuş kanatları açık. Ham görseller `Others`'ta kalır.
-3. **Meshy:** Akıllı topoloji (meshy-t2.5 insan, meshy-t2 dekor ve yapı), hedef üçgen sayısı bütçenin üst sınırı, dokusuz. Meshy dokusu kullanılmaz.
-4. **Blender temizliği (zorunlu):** ölçek ve yön, gizli yüzlerin silinmesi, bütçeye indirme, karakterde eklem kenar halkaları, UV'lerin palete yerleştirilmesi, çarpışma mesh'i.
-5. **İskelet:** Kuşlar Blender'da elle. İnsanlar önce Blender'da temizlenip palete boyanır, sonra Meshy auto-rig ile iskeletlendirilir ve Blender'da kontrol edilir; iskeletten sonra mesh değiştirilmez, yalnızca göz kapağı, ağız ve el bağlantısı kemikleri eklenir.
+3. **Meshy:** Akıllı topoloji (meshy-t2.5 karakter kalıbı, meshy-t2 dekor ve yapı), hedef üçgen sayısı bütçenin üst sınırı, dokusuz. Meshy dokusu kullanılmaz.
+4. **Blender temizliği (zorunlu, karakter dışı):** ölçek ve yön, gizli yüzlerin silinmesi, bütçeye indirme, UV'lerin palete yerleştirilmesi, çarpışma mesh'i.
+5. **İskelet:** Kuşlar Blender'da elle. İnsanda temel gövde palete boyanmış hâliyle Meshy auto-rig'e bir kez verilir; iskelet ve hazır hareketler oradan alınır, ağırlıklar Blender'da betikle verilir. Göz kapağı, ağız ve el bağlantısı kemikleri eklenir.
 6. **Kabul:** Bölüm 12'deki liste; ardından FBX dışa aktarma ve Unity'de oyun kamerasıyla son bakış.
 7. **Yedek:** Meshy sonucu kötüyse model konsepte bakılarak Blender'da elle yapılır.
 
