@@ -11,7 +11,13 @@ Safa Oturum 44'ün yaşayan dünyasını oyunda gezdi: dünya boş ve cansız ge
 - **Oturma:** herkes koltuğun ön kenarına göre yeniden oturtuldu; uzun etekliler oturtulmuyor. Balıkçılar kasanın üstünde oturuyor.
 - **Bantlar:** fabrikanın içindeki 6 bant ve dışarıdaki Cradle Conveyor, üstünde duran Storky'yi taşır.
 - **Patronun odası:** Simoné koltuğunda oturur, çaydanlık masada. Hikâyede başka yerde olması gerekince ekran karardığında taşınır; oturup kalkma animasyonu yapılmadı.
-- **Termikler:** 120 / 90 / 60 m olan yükseklikler 180 / 135 / 90 m oldu.
+- **Termikler:** hepsi 180 m (Safa'nın ikinci isteği; önce 180 / 135 / 90 m yapılmıştı).
+- **Hız tavanı:** 30 → 40 m/s. Dolu staminayla R2 18'den 40'a ~4 saniyede çıkar ve staminayı bitirir; dalışla daha çabuk. 30 m/s'ye kadar kameranın görünüşü değişmedi.
+- **Fren (L2):** L1/R1 çalışıyor; dönüş 90 → 120°/sn, aynı yöne L1/R1 ile 240°/sn; ileri-geri 6 → 9 m/s ve daha çabuk tepki. Çubuğu geri çekmek fren gücünü itildiği kadar artırır.
+- **Süzülme:** kanat dalgası, gövde salınımı ve ayak hareketi belirginleşti; bütün leylekler kullanır.
+- **Konsol uyarısı ("Ran out of Graphics Ring Buffer space"):** 835 canlının hepsi Play'e girerken ve çıkarken aynı karede ekran kartına yükleniyordu. Artık parça parça açılıyorlar; uyarı çıkmıyor.
+- **Editörde Game ekranı:** Fountain Square'de 9,4 → 6,8 ms (~145 FPS).
+- **Optimizasyon planı:** [OPTIMIZASYON](../../OPTIMIZASYON.md). Yalnızca araştırıldı ve ölçüldü, uygulanmadı.
 - Yeni hareketler: çapalama, toplama; yeni eşya: çapa.
 
 ## Kontrol
@@ -20,18 +26,21 @@ Safa Oturum 44'ün yaşayan dünyasını oyunda gezdi: dünya boş ve cansız ge
 - Yere basan ayağın kayması ölçüldü: leyleklerde %8–17, insanlarda ve kuşlarda aynı düzeyde.
 - Bantlar oyunda denendi: Storky bandın hızıyla ilerledi.
 - Ölçüm derlemesi (1080p, RTX 4060 Laptop, editör açıkken): ortalama 3,00 ms, en ağır yer 3,64 ms (yaklaşık 330 ve 275 FPS). 68 kişiyle ortalama 2,37 ms'ydi. İlk ölçüm 3,27 ms'ydi; görünmeyen kişiler uyutulunca düştü.
+- İkinci derleme (yeni hız ve termiklerle): durduğu yerde 2,4–4,1 ms, uçarken en kötü kare 9–12 ms, ilk açılışta bir kez 140 ms; RAM 2,1 GB, VRAM 0,7 GB. Ayrıntı [OPTIMIZASYON](../../OPTIMIZASYON.md)'da.
+- Uçuş değişikliğini Antigravity inceledi; bulduğu 4 gerçek hata düzeltildi ve oyunda ölçüldü.
 - RX 560'ta ölçülmedi.
 
 ## Kararlar
 
-- Termik yükseklikleri artsın (Safa). Sayılar öneridir, KARARLAR'a yazılmadı.
+- Bütün termikler 180 m, hız tavanı 40 m/s, frende L1/R1 ve daha güçlü yön verme (Safa). KARARLAR'a henüz yazılmadı, sorulacak.
+- Optimizasyon önce planlanır, onaysız başlanmaz; canlı ve eşya sayısı azaltılmaz, kalite düşmez (Safa).
 - Termiklerin görünüşü değişecek, sınırları netleşecek; konuşulacak.
 - Leyleğin hareket ve mekanikleri ile kalan animasyonları sonra cilalanacak (DURUM).
 
 ## Test bekleyenler
 
-- Kalabalığın sayısı ve dağılımı, yürüyüşler, oturuşlar, bantlar, yeni termik yükseklikleri. Liste [DURUM](../../DURUM.md) "Bekleyen testler"de.
+- Kalabalığın sayısı ve dağılımı, yürüyüşler, oturuşlar, bantlar, 180 m termikler, 40 m/s, fren manevraları, süzülme. Liste [DURUM](../../DURUM.md) "Bekleyen testler"de.
 
 ## Sonraki adım
 
-- Safa'nın testi, sonra ses ve müzik (önce fal kredisi).
+- Safa'nın optimizasyon planını onaylaması, optimizasyon, build ve son test; sonra ses ve müzik (önce fal kredisi).

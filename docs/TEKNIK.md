@@ -70,7 +70,7 @@ Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat e
 
 **Kadro:** `LeylekKadro.py`, Unity kapalıyken arka planda, `Kaynak/Blender` içinde:
 - Modeller: `blender -b --factory-startup --python LeylekKadro.py -- uret [adlar]`
-- Klipler: `blender -b Storky.blend --python LeylekKadro.py -- klipler`; oturma klibi: `blender -b --factory-startup --python LeylekKadro.py -- ekklip`
+- Klipler: `blender -b Storky.blend --python LeylekKadro.py -- klipler [suzulme ...]` (adı verilen oynanış klibi de yenilenir); oturma klibi: `blender -b --factory-startup --python LeylekKadro.py -- ekklip`
 - Sonra Unity'de `Storky > Leylek Animator kur`, ardından `Storky > Leylek kadrosunu kur`.
 
 Renk, ölçü ve aksesuar `KADRO` sözlüğündedir. Percy'nin ölçüsü farklıdır: klipleri `Percy_Animasyonlar.fbx`, bağlantısı `Percy.overrideController`. Davranış `LeylekNpc`'dedir (Bekleme, Konusma, Calisma, Sevinc; göz kırpma).
@@ -100,19 +100,19 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 
 | Bileşen | Görevi | Başlıca değerler |
 | --- | --- | --- |
-| `LeylekHareket` | Yer, uçuş, çarpma, su, checkpoint | Yürüme 3,5, koşma 10, koşarak kalkış 13,5, hız tavanı 30, konma sınırı 16 m/s |
-| `LeylekStamina` | Stamina | Havuz 100; vuruş 10; itme 12/sn, 18 m/s üstünde 30/sn; süzülme dolumu 1/sn, yer etkisinde 3 katı; konunca 2 sn |
-| `LeylekKamera` | Kamera | Yerde 4,5 m; havada 4–5,5 m; FOV 60 → 75 |
+| `LeylekHareket` | Yer, uçuş, çarpma, su, checkpoint | Yürüme 3,5, koşma 10, koşarak kalkış 13,5, hız tavanı 40, konma sınırı 16 m/s |
+| `LeylekStamina` | Stamina | Havuz 100; vuruş 10; itme 12/sn, 18 m/s üstünde 25/sn; süzülme dolumu 1/sn, yer etkisinde 3 katı; konunca 2 sn |
+| `LeylekKamera` | Kamera | Yerde 4,5 m; havada 4–6,2 m; FOV 60 → 82 (40 m/s'de) |
 | `LeylekModel` | Animasyon geçişleri, eğim, yatış, takla, iz çizgileri | Geçişler kodla (CrossFade); üst katmanlar Vurus, Tasima, Goz |
 | `LeylekYigilma` | Kazada fizikle yığılma | Eklem sınırları `parcalar` |
 | `LeylekSuUyarisi` | Su damlacıkları ve titreşim | |
-| `Termik` | Yükselten hava | Güç 15 m/s, kenar oranı 1; tepe 180 / 135 / 90 m |
+| `Termik` | Yükselten hava | Güç 15 m/s, kenar oranı 1; tepe hepsinde 180 m |
 
 **Zıplama ve kalkış:** zıplama 9,9 m/s, erken bırakınca 3,5'e kesilir; tampon 0,5 m / 0,5 sn. Yükselirken yer çekimi 20, düşerken 12 m/s². Kalkış duruştan 6 m, koşarak 4 m.
 
 **Süzülme:** burun açısında hız ↔ yükseklik için g = 6. Sürüklenme 0,015 + 0,00125 × (hız − 15)². 10 m/s altında burun −15°'ye doğru iner; 3 m/s altında stall (burun −20°, alçalma 5 m/sn'ye kadar).
 
-**Kanat vuruşu:** 0,55 sn, 14 m/s'ye kadar +7 m, 30 m/s'de +5 m; 120 m yükseklikten sonra zayıflar, 150 m'de yükseltmez; vuruş boyunca ve 0,5 sn sonrasında alçalma yok. **İtme:** 8 m/s², 18 üstünde 30'da 0,35 katına iner. **Fren:** 3 m/s², alçalma 2 sn'de 5 m/sn'ye.
+**Kanat vuruşu:** 0,55 sn, 14 m/s'ye kadar +7 m, 40 m/s'de +5 m; 120 m yükseklikten sonra zayıflar, 150 m'de yükseltmez; vuruş boyunca ve 0,5 sn sonrasında alçalma yok. **İtme:** 8 m/s², 18 üstünde 40'ta 0,6 katına iner; dolu stamina 18'den 40 m/s'ye ~4 sn'de çıkarır ve biter. **Fren (L2):** uçuştan gelen yavaşlama 3 m/s², çubuk geri çekildikçe 14'e çıkar; alçalma 2 sn'de 5 m/sn'ye; çubukla ileri-geri 9 m/s (ivme 14), bırakınca 7 m/s² ile durur; dönüş 120°/sn, aynı yöne L1/R1 ile 240°/sn, ters yöne 48°/sn, yatış 30°.
 
 **Dönüş:** çubuk 45°/sn, 45° yatıkta aynı yöne 135°/sn; dönüş hız kaybı 0,5 m/s². Air Roll 180°/sn.
 
@@ -156,6 +156,7 @@ F4 / D-pad aşağı raporu kaldırılırken: `HataBildirimi.cs`, `HataNotlariPen
 
 ## 8. Tuzaklar
 
+- **"Ran out of Graphics Ring Buffer space" uyarısı (Oturum 45):** 835 canlının ilk karede birden ekran kartına yüklenmesindendi. Oyunda canlı, `CanliYonetici` uzaklığına bakana kadar çizilmez; editörde `CanliAcilisi` kalabalığı Play'den çıkınca parça parça açar. Yeniden çıkarsa aynı karede toplu yüklenen bir şey aranır.
 - **Geçici kamera ve nesne** iş bitince silinir; unutulan 6 kamera editörü yavaşlatmıştı (Oturum 42).
 - **Silinen nesnenin görüntüsü kalırsa** (GPU Resident Drawer önbelleği) `EditorUtility.RequestScriptReload()` ya da Play'e girmek düzeltir.
 - **Play modunda** yeni FBX sahnede görünmez; önce Play'den çıkılır, sonra `ImportAsset(ForceUpdate)`.

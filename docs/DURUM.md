@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 45](oturumlar/Oturum-41-45/Oturum-45.md) · Kalabalık dünya: 835 canlı, düzelen yürüyüş ve oturuşlar, taşıyan bantlar, yüksek termikler
+**Son oturum:** [Oturum 45](oturumlar/Oturum-41-45/Oturum-45.md) · Kalabalık dünya: 835 canlı, taşıyan bantlar, 180 m termikler, 40 m/s hız, çevik fren; optimizasyon planı hazır
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
@@ -21,7 +21,7 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 
 ## Yol haritası (Safa, Oturum 42)
 
-0. **Test (sonraki oturumun başı):** Safa Oturum 45'in kalabalığını, yürüyüşleri, oturuşları, bantları ve yeni termik yüksekliklerini gezer. RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
+0. **Optimizasyon, sonra son test:** plan [OPTIMIZASYON](OPTIMIZASYON.md)'da, Safa'nın onayını bekliyor; onaysız başlanmaz. Bitince Safa build alıp son testi yapar. RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
 1. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Üretimden önce ses listesi yeni NPC'lere göre güncellenir: Fountain Square'deki mandolin çalan müzisyenin sesi eklenecek; süpürme, sulama gibi iş seslerine bakılacak. Sesler gelince ses altyapısı kurulur.
 2. **Görev ve hikâyenin oyuna bağlanması.**
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması, hızlı uçarken ekran kenarında rüzgâr çizgileri (KARARLAR "Hız hissi"; oyunda henüz yok).
@@ -43,11 +43,11 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 
 **Uçuş ve su**
 - **Termik görünüşü (Safa, Oturum 45):** değişecek; sınırları daha net çizilecek. Nasıl olacağı konuşulacak (KARARLAR şimdi "sınır çizgisi yok" diyor).
-- **Termik yükseklikleri:** Safa artırılmasını istedi; 120 / 90 / 60 m yerine 180 / 135 / 90 m yapıldı. Sayılar beğenilirse KARARLAR "Termik sınıfları" güncellensin.
+- **KARARLAR'da eskiyen uçuş değerleri (Oturum 45, Safa istedi, oyunda yapıldı):** hız tavanı 30 → 40 m/s; frende L1/R1 çalışır, dönüş 120°/sn (L1/R1 ile 240), ileri-geri 9 m/s; bütün termikler 180 m. Yazılsın mı? (öneri: evet)
 - **Dik yamaca konma (Oturum 44, hata notu 13):** 50–70° yamaca yavaşça yaslanan leylek artık 0,15 sn sonra konup aşağı kayıyor. KARARLAR "Çarpma" ise konulamayan dik yüzeye yavaş değmenin hiçbir şey yapmadığını söyler. Öneri: test beğenilirse KARARLAR değişsin.
 - **Sallanan teknede sıkışma (Oturum 44):** içeride kalan leylek 0,3 sn sonra dışarı sıçrıyor, suya düşebiliyor. Öneri: kalsın.
 - Kıyıdan suya yürüyerek girme ve suya batma derinliği (fikir: leylek ancak tamamen batınca düşsün).
-- En yüksek uçuş hızının artması; termikte ileri hız kazanma; kanat vuruşunun verdiği yüksekliğin artması.
+- Termikte ileri hız kazanma; kanat vuruşunun verdiği yüksekliğin artması.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
 - Kayıt ve checkpoint sisteminin nasıl değişeceği.
 - Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
@@ -90,7 +90,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 2. Kalabalık: hangi yer hâlâ boş, hangisi fazla dolu; birbirine benzeyen göze batıyor mu.
 3. Yürüyüş hızı ve adımlar; bankta, kafede, şezlongda oturanlar.
 4. Bantlar (fabrikanın içi ve dışarıdaki Cradle Conveyor): üstünde durunca taşıma hızı iyi mi.
-5. Termiklerin yeni yüksekliği.
+5. Termikler (hepsi 180 m), 40 m/s hız, frende L1/R1 ve çubukla manevra, yeni süzülme.
 6. Storky yürüyenin önünde durunca kişi durur, biraz sonra devam eder; bu davranış iyi mi.
 7. Sallanan tekneye konulmaz: yana kayılır, içinde sıkışınca dışarı sıçranır. His nasıl?
 8. Dik yamaca yavaşça yaslanınca konulur ve aşağı kayılır; istemeden konma oluyor mu.
@@ -113,7 +113,8 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 
 **Leylek (Safa, Oturum 45)**
 - Hareketleri ve mekanikleri cilalanacak; ayrıntı konuşulacak.
-- Kalan animasyonları: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma` klipleri hazır ama Storky oyunda kullanmıyor (Safa bakacak); 10 çizgi roman pozu yapılmadı (KARARLAR "Leylek animasyonları").
+- Hazır ama Storky'nin oyunda kullanmadığı klipler: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`; 10 çizgi roman pozu yapılmadı.
+- **Önerilen yeni animasyonlar (Safa seçecek):** gerekli: tek ayak üstünde donakalma (M3), gagayla uzanma (kapı, pano, eşya). İyi olur: kundağı gagayla alma, irkilme (M9), seslenme (*Echo Rocks*), silkelenme (suya düştükten sonra, M6). Olmasa da olur: uyanma, esneme, kundağı bırakma (teslimatta ekran zaten kararıyor).
 - Simoné'nin oturup kalkma animasyonu yok: hikâyede başka yerde gerekince ekran karanlıkken taşınır.
 
 **Kod ve ayar**
