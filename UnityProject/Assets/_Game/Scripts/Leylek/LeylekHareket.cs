@@ -755,7 +755,7 @@ public class LeylekHareket : MonoBehaviour
         CubukDonus = g.x;
         frenOrani = fren ? Mathf.MoveTowards(frenOrani, 1f, dt / Mathf.Max(0.01f, frenGecisSuresi)) : 0f;
         if (!fren) frendeGeziniyor = false;
-        else if (Mathf.Abs(g.y) > 0.2f && Mathf.Abs(hiz) <= Mathf.Max(frenIleriHiz, frenGeriHiz)) frendeGeziniyor = true;
+        bool geriGidiyor = hiz < 0f;
 
         // Burun açısı: çubuk bırakılınca yavaşça düz süzülmeye döner. Frende çubuk burnu oynatmaz.
         // Çubuk yana itilirken parmağın verdiği küçük aşağı-yukarı burnu oynatmasın: eşik yana itme oranında büyür.
@@ -805,7 +805,8 @@ public class LeylekHareket : MonoBehaviour
         if (!fren) hiz -= donusHizKaybi * Mathf.Abs(g.x) * Mathf.Lerp(1f, yatikDonusKayipOrani, Mathf.Abs(yatisOrani)) * dt;
         // R2: tavana kadar tam güç; tavanın üstünde güç azalır, maliyet artar (en yüksek hıza R2 ile çıkılabilir ama pahalı)
         float yuksekHiz = Mathf.InverseLerp(itmeTavani, hizTavani, hiz);
-        if (itme && hiz < hizTavani && stamina.ItmeHarca(dt, yuksekHiz))
+        // Tam tavanda da sürer (yoksa bir kare yanıp bir kare söner); dalışta hız tavanı aşmışsa stamina harcanmaz
+        if (itme && hiz <= hizTavani && stamina.ItmeHarca(dt, yuksekHiz))
         {
             hiz += itmeIvmesi * Mathf.Lerp(1f, tavandaItmeOrani, yuksekHiz) * dt;
             Itiyor = true;
@@ -817,12 +818,17 @@ public class LeylekHareket : MonoBehaviour
         if (fren)
         {
             float hedefHiz = g.y >= 0f ? frenIleriHiz * g.y : frenGeriHiz * g.y;
-            // aynı yönde hedefe doğru yavaşlamak frenin kendisidir (yumuşak); hızlanmak ve yön değiştirmek çubuğun işidir (çevik)
-            bool yalnizYavaslama = hiz * hedefHiz >= 0f && Mathf.Abs(hedefHiz) < Mathf.Abs(hiz);
-            hiz = Mathf.MoveTowards(hiz, hedefHiz, (!yalnizYavaslama ? frenSurusIvmesi : frendeGeziniyor ? frenDurmaIvmesi : frenIvmesi) * dt);
+            // aynı yönde hedefe doğru yavaşlamak frenin kendisidir (yumuşak); hızlanmak çubuğun işidir (çevik);
+            // gidişin tersine itmek, çubuk ne kadar itildiyse o kadar sert yavaşlatır
+            bool tersYon = hiz * hedefHiz < 0f, yalnizYavaslama = !tersYon && Mathf.Abs(hedefHiz) < Mathf.Abs(hiz);
+            if (!yalnizYavaslama && Mathf.Abs(g.y) > 0.2f && Mathf.Abs(hiz) <= Mathf.Max(frenIleriHiz, frenGeriHiz)) frendeGeziniyor = true;
+            float durma = frendeGeziniyor ? frenDurmaIvmesi : frenIvmesi;
+            hiz = Mathf.MoveTowards(hiz, hedefHiz, (yalnizYavaslama ? durma : tersYon ? Mathf.Lerp(durma, frenSurusIvmesi, Mathf.Abs(g.y)) : frenSurusIvmesi) * dt);
         }
+        // Geri giderken fren bırakılırsa hız birden kesilmez
+        else if (geriGidiyor) hiz = Mathf.MoveTowards(hiz, 0f, frenSurusIvmesi * dt);
         TacYavaslat(dt);
-        hiz = Mathf.Clamp(hiz, fren ? -frenGeriHiz : 0f, hizTavani);
+        hiz = Mathf.Clamp(hiz, fren || geriGidiyor ? -frenGeriHiz : 0f, hizTavani);
 
         // Alçalma
         float alcalma = alcalmaEgrisi.Evaluate(Mathf.Abs(hiz));
