@@ -15283,6 +15283,7 @@ MonoBehaviour:
   yamacaKonmaEgimi: 70
   yamacaKonmaSuresi: 0.15
   hareketliItme: 2.5
+  hareketliSicrama: {x: 4, y: 6.5}
   guvenliDusmeYuksekligi: 10
   dikCarpmaAcisi: 35
   suSiyirmaOrani: 0.5
