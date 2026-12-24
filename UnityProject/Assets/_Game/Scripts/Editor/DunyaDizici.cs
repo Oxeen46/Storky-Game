@@ -358,6 +358,7 @@ namespace Storky.Editor
                     if (ZeminBul(x, z, out float zy)) y = zy; else ozet.zeminYok++;
                     // yamacta dik duran kaya ve agac: alcak yani havada kalmasin diye bu kadar gomulur
                     if (ek != null && ek.TryGetValue("gom", out JToken gomJt) && gomJt.Type != JTokenType.Null) y -= (float)gomJt;
+                    else if (kural == "zemin" && agirEsya.IsMatch(model)) y -= KoseBoslugu(katalog, model, x, y, z, yawQ, olcekV);
                     break;
 
                 case "ustunde":
@@ -404,6 +405,24 @@ namespace Storky.Editor
             ornek.transform.localScale = olcekV;
             Adlandir(ornek, ornek, model, ek);
             ozet.toplam++;
+        }
+
+        // Tabani genis esya egimde alcak kosesine kadar gomulur, bir ucu havada durmaz (hata notu 32, Oturum 44)
+        static readonly System.Text.RegularExpressions.Regex agirEsya = new System.Text.RegularExpressions.Regex(
+            "^(BahceKulubesi|Cardak|Pergola|PazarCardagi|TasKuyu|TasFirin|MeydanCesmesi|KusAniti|BalikciHeykeli|\\w+Tezgahi|Bank0|KusBank|TasBank|KafeMasasi|Kaydirak|Salincak|DondurmaArabasi|BuyukSaksi|CopKutusu|Sezlong|KusBanyosu|Sandalye)");
+        const float enCokGomme = 0.3f;
+
+        static float KoseBoslugu(JObject katalog, string model, float x, float y, float z, Quaternion yawQ, Vector3 olcek)
+        {
+            JArray kutu = (katalog[model]?["taban"] ?? katalog[model]?["kutu"]) as JArray;
+            if (kutu == null || kutu.Count < 4) return 0f;
+            float bosluk = 0f;
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 kose = yawQ * Vector3.Scale(new Vector3((float)kutu[i % 2 * 2] * 0.92f, 0f, (float)kutu[i / 2 * 2 + 1] * 0.92f), olcek);
+                if (ZeminBul(x + kose.x, z + kose.z, out float ky)) bosluk = Mathf.Max(bosluk, y - ky);
+            }
+            return bosluk < 0.03f ? 0f : Mathf.Min(bosluk, enCokGomme);
         }
 
         // Ev numaralari kaldirildi (Safa, Oturum 33): numara, ileride yapilacak ev tabelasiyla eklenecek.

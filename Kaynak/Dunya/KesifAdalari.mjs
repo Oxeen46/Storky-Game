@@ -446,7 +446,10 @@ const hepsiniSil = (G) => { for (const g of Object.keys(G)) delete G[g]; };
   // yıkık köşeye 0,6 m kalan sütun: arasından geçilsin diye batıya kayar
   for (const r of plan.adalar[A.ad]["Ada/Harabe"]) if (r[0] === "KirikSutun01" && uzak([r[1], r[3]], [-1694.55, 1006.55]) < 0.1) { r[1] = -1695.6; r[3] = 1006.2; r[2] = +A.H.y(r[1], r[3]).toFixed(2); }
   // iskeleden gelen yol dış kapının ayağına çarpmasın: kapıya dik girer, ortasından geçer
-  const J = A.Y.yollar.find((q) => q.ad === "Jetty Path").noktalar, i = J.findIndex((n) => uzak(n, A.d([-65.7, -105])) < 0.3);
+  // yol iskelenin ucunda başlar (hata notu 12, Oturum 44); yön direği yolun başındaki düz yerde durur
+  const J = A.Y.yollar.find((q) => q.ad === "Jetty Path").noktalar; if (uzak(J[0], A.d([0, -154])) < 0.3) J.splice(0, 3, ...[[0, -156.2], [-0.2, -153.4], [-2, -151.2], [-5, -150.4], [-9, -149.6]].map((p) => A.d(p)));
+  for (const r of plan.adalar[A.ad]["Ada/Sokak"]) if (r[0] === "YonDirek01" && uzak([r[1], r[3]], A.d([-2.4, -148])) < 1) { [r[1], r[3]] = A.d([3.4, -151.6]); r[2] = 1.4; }
+  const i = J.findIndex((n) => uzak(n, A.d([-65.7, -105])) < 0.3);
   J.splice(i + 1, J.length, ...[[-63.6, -101.6], [-60, -100], [-55.6, -99.7], [-52.2, -98.9], [-49.4, -97], [-46.2, -93.8]].map((p) => A.d(p)));
   for (const L of Object.values(plan.adalar[A.ad])) for (const r of L) if (["zemin", "yatik", "bina"].includes(r[6]) && uzak([r[1], r[3]], A.d([-52, -97])) < 26) r[2] = +A.H.y(r[1], r[3]).toFixed(2);
 }

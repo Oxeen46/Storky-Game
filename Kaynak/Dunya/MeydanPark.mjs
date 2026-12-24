@@ -87,10 +87,10 @@ class Yer {
     }
     teras(m, r) { const P = []; for (let i = 0; i < 24; i++) P.push(cember(m, r + 0.8, i * 15)); this.temizle(P, (q, tur) => /^(Agaclar|Bitki|Kaya)$/.test(tur) && !q[7]?.tasarim); (this.Y.teraslar ??= []).push({ x: m[0], z: m[1], r, tasarim: this.ad }); }
     // yeni patika: köşeleri yumuşatılır, üstündeki ağaç, çalı ve taş kalkar
-    patika(ad, N, gen = 2) {
+    patika(ad, N, gen = 2, park = false) {
         const P = []; for (let i = 0; i < N.length - 1; i++) { const a = N[i - 1] || N[i], b = N[i], c = N[i + 1], d = N[i + 2] || c, n = Math.max(2, Math.round(uzak(b, c) / 4)); for (let k = 0; k < n; k++) { const t = k / n, f = (j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t); P.push([+f(0).toFixed(1), +f(1).toFixed(1)]); } } P.push(N[N.length - 1].map((v) => +v.toFixed(1)));
         this.Y.yollar = this.Y.yollar.filter((w) => w.ad !== ad); this.Y.yollar.push({ ad, sinif: "patika", genislik: gen, kaldirim: 0, noktalar: P });
-        for (const g of Object.keys(this.gruplar)) { const tur = g.split("/")[1]; if (!/^(Agaclar|Bitki|Kaya|Bahce|Sokak|Harabe|Esya)$/.test(tur)) continue; this.gruplar[g] = this.gruplar[g].filter((r) => { const u = cizgiYakin([r[1], r[3]], P).u, k = katalog[r[0]]?.kutu || [0, 0, 1, 1]; if (r[7]?.tasarim || u > gen / 2 + (tur === "Agaclar" ? 1.4 : Math.min(1.5, ((k[2] - k[0]) * r[5]) / 2 + 0.2))) return true; this.kalkan = (this.kalkan || 0) + 1; return false; }); }
+        for (const g of Object.keys(this.gruplar)) { const tur = g.split("/")[1]; if (!/^(Agaclar|Bitki|Kaya|Bahce|Sokak|Harabe|Esya)$/.test(tur) && !(park && tur === "Park")) continue; this.gruplar[g] = this.gruplar[g].filter((r) => { const u = cizgiYakin([r[1], r[3]], P).u, k = katalog[r[0]]?.kutu || [0, 0, 1, 1]; if (r[7]?.tasarim || u > gen / 2 + (tur === "Agaclar" ? 1.4 : Math.min(1.5, ((k[2] - k[0]) * r[5]) / 2 + 0.2))) return true; this.kalkan = (this.kalkan || 0) + 1; return false; }); }
     }
     lamba(p, hedef) { const d = birim(p, hedef); this.koy(this.o < 1 ? "KusLamba01" : "SokakLambasi01", p, this.o < 1 ? xYonu(d) : bakis(d)); }
     bank(p, hedef, model) { this.koy(model || (this.o < 1 ? "KusBank01" : "Bank01"), p, bakis(birim(p, hedef))); }
@@ -439,6 +439,73 @@ if (Object.values(plan.adalar).some((g) => Object.values(g).some((rs) => rs.some
 
 // tek tek düzeltmeler: nehre sarkan taş öbeği, balıkçı evine sıkışan çiçek kasası
 for (const [ada, m, x, z] of [[F, "TasObegi01", -2528.4, -267.4], [V, "CicekKasasi01", 2087.1, -284.3]]) for (const g of Object.keys(plan.adalar[ada])) plan.adalar[ada][g] = plan.adalar[ada][g].filter((r) => !(r[0] === m && uzak([r[1], r[3]], [x, z]) < 1.5));
+
+// ==================== Park ortaları (hata notu 3, Oturum 44) ====================
+
+// Halka patikanın içi bomboş çim kalmaz: en boş yere sırayla bir merkez (ağaç halkası, çiçek bahçesi, çardak) ya da küçük koru konur.
+// Ortada yine konulacak açıklık kalır: en büyük boş daire verilen yarıçapın altına inince durulur.
+const PARK_ORTASI = {
+    [F]: { "Grove Green": [11, "agac", "cicek", "koru"], "Tower Green": [23, "koru", "koru", "koru", "koru"], "River Green": [14, "cicek"] },
+    [V]: { "Old Town Gardens": [15, "cicek", "koru"], "Harbor Green": [16, "agac", "koru"], "Fountain Gardens": [17, "agac", "koru", "koru"], "Riverside Park": [18, "cardak", "agac", "koru", "koru"], "Crescent Green": [15, "cicek", "koru"], "Seabreeze Park": [15, "koru"] },
+};
+for (const [ada, parklar] of Object.entries(PARK_ORTASI)) for (const [ad, [hedef, ...turler]] of Object.entries(parklar)) {
+    const P = alanNok(ada, ad), kapali = [...P, P[0]], kus = ada === F, o = kus ? 0.63 : 1, k = kus ? 0.8 : 1;
+    const x = P.map((p) => p[0]), z = P.map((p) => p[1]), kutuP = [Math.min(...x), Math.min(...z), Math.max(...x), Math.max(...z)];
+    const yakinda = (p) => p[0] > kutuP[0] - 6 && p[0] < kutuP[2] + 6 && p[1] > kutuP[1] - 6 && p[1] < kutuP[3] + 6;
+    const bolge = Object.keys(plan.adalar[ada]).some((g) => g === `${ad}/Park`) ? ad : Object.keys(plan.adalar[ada]).find((g) => g.endsWith("/Park") && plan.adalar[ada][g].some((r) => icinde([r[1], r[3]], P)))?.split("/")[0];
+    if (!bolge) { uyari.push(`${ad}: park grubu yok`); continue; }
+    let sira = 0;
+    for (const tur of turler) {
+        const y = new Yer(ada, `${ad} ortası ${++sira}`, bolge, o), esya = Object.entries(y.gruplar).filter(([g]) => !g.endsWith("/Citler")).flatMap(([, rs]) => rs).map((r) => [r[1], r[3]]).filter(yakinda);
+        const yollar = y.Y.yollar.filter((w) => w.noktalar?.length > 1 && w.noktalar.some(yakinda));
+        let en = { r: 0 };
+        for (let i = kutuP[0]; i < kutuP[2]; i += 1.5) for (let j = kutuP[1]; j < kutuP[3]; j += 1.5) {
+            const p = [i, j]; if (!icinde(p, P)) continue;
+            let r = cizgiYakin(p, kapali).u; if (r <= en.r) continue;
+            for (const e of esya) { r = Math.min(r, uzak(e, p)); if (r <= en.r) break; } if (r <= en.r) continue;
+            for (const w of yollar) r = Math.min(r, cizgiYakin(p, w.noktalar).u - w.genislik / 2);
+            if (r > en.r) en = { r, m: p };
+        }
+        if (en.r <= hedef) { rapor.push(`  ${ad}: en boş yer ${en.r.toFixed(0)} m, yeterli`); break; }
+        const m = en.m, R = en.r, egim = Math.max(...[0, 60, 120, 180, 240, 300].map((a) => Math.abs(y.H.y(...cember(m, 5 * k, a)) - y.H.y(...m))));
+        const donus = karma(m[0], m[1]) * 360, buyuk = kus ? ["Yaprak03", 0.85] : ["Cinar01", 0.95], golge = kus ? [["Kiraz01", 0.95], ["Yaprak02", 0.8], ["Elma01", 0.9]] : [["Yaprak01", 1], ["Kiraz01", 1.1], ["Yaprak02", 1]];
+        // merkezden halka patikaya iki yana bağlanan yol
+        const bagla = (r0) => {
+            const halka = y.Y.yollar.find((w) => w.ad === `${ad} Loop`)?.noktalar; if (!halka) return;
+            const q1 = cizgiYakin(m, halka).q, d1 = birim(m, q1); let q2 = null;
+            for (const q of halka) { const d = birim(m, q); if (d[0] * d1[0] + d[1] * d1[1] < -0.8 && (!q2 || uzak(m, q) < uzak(m, q2))) q2 = q; }
+            [q1, q2].filter(Boolean).forEach((q, i) => { const d = birim(m, q), L = uzak(m, q), s = i ? 1 : -1, orta = [m[0] + d[0] * (r0 + L) / 2 - d[1] * s * L * 0.07, m[1] + d[1] * (r0 + L) / 2 + d[0] * s * L * 0.07]; y.patika(`${ad} Cross ${sira}${i + 1}`, [[m[0] + d[0] * r0, m[1] + d[1] * r0], orta, q], kus ? 1.8 : 2.4, true); });
+        };
+        const cemberYol = (r) => { const N = []; for (let a = 0; a <= 360; a += 30) N.push(cember(m, r, a)); y.patika(`${ad} Ring ${sira}`, N, kus ? 1.8 : 2.4, true); };
+        if (tur === "agac") {          // yaşlı ağaç: çevresinde oturma duvarı halkası ve patika
+            const r = 3.2 * k; cemberYol(r + 1.5 * k + 0.6); bagla(r + 1.5 * k + 0.6);
+            y.daire(m, r, { cicek: 9 }); y.koy(buyuk[0], m, donus, { olcek: buyuk[1], tur: "Agaclar" });
+            for (const a of [40, 220]) y.lamba(cember(m, r + 3.4 * k + 0.9, donus + a), m);
+            y.koy("CopKutusu01", cember(m, r + 3.3 * k + 0.9, donus + 70), 0);
+        } else if (tur === "cicek") {  // çiçek bahçesi: ortada kuş banyosu, çevresinde dört yay tarh, aralarından geçilir
+            cemberYol(3.1 * k); bagla(3.1 * k + 0.2);
+            y.koy("KusBanyosu01", m, donus, { olcek: kus ? 1 : 1.3 });
+            const halka = y.Y.yollar.find((w) => w.ad === `${ad} Loop`)?.noktalar, b0 = halka ? (Math.atan2(cizgiYakin(m, halka).q[1] - m[1], cizgiYakin(m, halka).q[0] - m[0]) * 180) / Math.PI : donus;
+            for (let i = 0; i < 4; i++) { y.yay(m, 6.3 * k, b0 + 17 + i * 90, b0 + 73 + i * 90, 1.15 * k, { duvar: false, cicek: kus ? 7 : 9 }); if (i % 2) y.bank(cember(m, 8.6 * k, b0 + 45 + i * 90), m); }
+        } else if (tur === "cardak") { // gölgelik: taş zemin, altında masa, iki yanında bank
+            y.teras(m, 5 * k); bagla(5 * k - 0.4);
+            y.koy(kus ? "Cardak01" : "Pergola01", m, donus, { olcek: kus ? 0.9 : 1.1 }); y.koy("Masa01", m, donus, { olcek: kus ? 0.8 : 1 });
+            [0, 90, 180, 270].forEach((a, i) => { const p = cember(m, 0.82 * k, 90 - donus - a); y.koy(`Sandalye0${(i % 3) + 1}`, p, bakis(birim(p, m)), { olcek: kus ? 0.85 : 1 }); });
+            for (const a of [50, 130, 230, 310]) { const p = cember(m, 7.4 * k, 90 - donus + a); y.koy(golge[a % 3][0], p, a * 3, { olcek: golge[a % 3][1], tur: "Agaclar" }); }
+            y.koy("CopKutusu01", cember(m, 4.4 * k, 90 - donus + 90), 0);
+        } else {                       // koru: beş ağaçlık gölge, altında örtü ve sepet, açık çime bakan bank
+            const w = Math.min(R - 5, kus ? 6 : 8);
+            [[0.95, 10], [0.8, 88], [1.05, 150], [0.75, 222], [1, 300]].forEach(([u, a], i) => { const [mo, ol] = golge[(i + sira) % 3], p = cember(m, w * u, donus + a); y.koy(mo, p, a * 7, { olcek: ol, tur: "Agaclar" }); });
+            y.koy("Battaniye01", cember(m, w * 0.2, donus), donus, { olcek: kus ? 0.9 : 1.15, kural: "yatik" }); y.koy("PiknikSepeti01", cember(m, w * 0.2 + 1.1 * k, donus + 15), donus + 40);
+            const b = cember(m, w * 0.55, donus + 190); y.bank(b, m);
+            for (let i = 0; i < 9; i++) y.koy(["CicekObekBeyaz01", "CicekObekSari01", "CicekObekMor01"][i % 3], cember(m, w * (0.45 + 0.6 * karma(i, m[0])), donus + 40 * i + 17), i * 40, { olcek: 0.8, tur: "Bitki" });
+        }
+        y.bitir(); if (egim > 0.6) rapor.push(`  ${y.ad}: zemin ${egim.toFixed(1)} m eğimli`);
+        // parkın eşyası tek grupta durur
+        if (bolge === ad) for (const g of ["Agaclar", "Bitki", "Sokak"]) if (y.gruplar[`${ad}/${g}`]) { y.gruplar[`${ad}/Park`].push(...y.gruplar[`${ad}/${g}`]); delete y.gruplar[`${ad}/${g}`]; }
+        rapor.push(`  ${ad} ${tur}: ${m.map((v) => v.toFixed(0))}, boş daire ${R.toFixed(0)} m`);
+    }
+}
 
 // ==================== Bütün ana adalar ====================
 

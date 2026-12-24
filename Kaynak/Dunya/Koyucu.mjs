@@ -16,7 +16,9 @@ export const yerel = (m, yaw, a, b) => { const [s, c] = yonu(yaw); return [m[0] 
 export const GOREV_KAPALI = new Set(["PipBayragi01", "AdresSaksi01", "AdresBalik01", "AdresCan01", "Sise01", "EskiCizme01", "LuciaTablosu01", "SusIpi01", "CamasirIpi01", "DomatesSaksisi01", "DomatesSaksisi02", "Ucurtma01", "BalonKirmizi01", "BalonSari01", "BalonMavi01"]);
 export const gorevKapali = (kat, model) => /Gorev$/.test(kat) && GOREV_KAPALI.has(model);
 // Katalogda "kullanilmaz" işaretli modeller dünyaya konmaz (prop ayıklama, Oturum 36)
-export const kullanilmaz = model => !!katalog[model]?.kullanilmaz;
+// Tek tek buğday ve ayçiçeği öbekleri projeden çıktı ama tarlanın ham verisidir: zincirin sonunda TarlaBirlestir bloğa çevirir (Oturum 44)
+export const tarlaHam = model => /^(Bugday0|Aycicegi01)/.test(model);
+export const kullanilmaz = model => !!katalog[model]?.kullanilmaz && !tarlaHam(model);
 export const uzak = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 export const ara = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
 export const kutuKose = (m, yaw, k, o = 1) => [[k[0], k[1]], [k[2], k[1]], [k[2], k[3]], [k[0], k[3]]].map(([a, b]) => yerel(m, yaw, a * o, b * o));

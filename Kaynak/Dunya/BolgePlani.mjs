@@ -637,6 +637,8 @@ export function adaPlani(adaAd, eskiGruplar) {
         if (DUKKAN_ESYASI.has(model) && tur === "Sokak") return dukkanYakini(q) || meydanda(q);
         if (ELLE_PLANLI.has(bolge)) return true;
         // Yerleşim bölgelerinde ev çevresi ve parsel yeniden planlandı
+        // eski plandan kalan parsel çiti tam sınır çizgisinde durur; içeride sayılmayıp yeni çitin üstünde kalıyordu (hata notu 24, Oturum 44)
+        if (tur === "Citler" && parselListe.some((p) => enYakin(q, p.noktalar, true).uz < 1.5)) return false;
         const yerlesim = parselListe.some((p) => icinde(q, p.noktalar)) || evYakininda(q);
         if (!yerlesim) return true;
         if (tur === "Kaya") return !parselListe.some((p) => icinde(q, p.noktalar));

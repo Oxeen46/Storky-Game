@@ -185,6 +185,9 @@ for (const adAd of ANA) {
     const genisYol = yollar.filter((y) => y.sinif !== "patika");
     const alanlar = A.alanlar.filter((a) => a.noktalar?.length > 2);
     const alanda = (p, ...tur) => alanlar.some((a) => tur.includes(a.tur) && icinde(p, a.noktalar));
+    // yolun kenarından sonra gelen kaldırım: villa sokağında bordür, çim şerit ve kaldırım (AraziUret yolSeritleri ile aynı)
+    const villaSokagi = new Set(F ? [] : (A.parseller || []).map((q) => q.yol));
+    const kaldirimEk = (y) => (villaSokagi.has(y.ad) ? 3.35 : y.kaldirim ? y.kaldirim + 0.4 : 0);
     const yolPayi = (p, Y = yollar) => { let m = 1e9; for (const y of Y) if (Math.max(y.k[0] - p[0], p[0] - y.k[2], y.k[1] - p[1], p[1] - y.k[3]) - y.gen / 2 < m) m = Math.min(m, cizgiYakin(p, y.noktalar).u - y.gen / 2); return m; };
     // nehir plan çizgisinin iki yanında ~11 m sudur; yükseklik haritası nehir yatağını kuru gösterir
     const plan0 = JSON.parse(fs.readFileSync(path.join(kok, "DunyaPlani.json"), "utf8")).adalar.find((q) => q.ad === adAd);
@@ -276,21 +279,31 @@ for (const adAd of ANA) {
     const YAPIS = 2.4;     // komşu çite bundan yakın paralel giden çit konmaz, uçları ona bağlanır
     const engelli = (p) => yolPayi(p) < 0.35 || !kuru(p);
 
+    // parseller arkada üst üste binebilir: evden bakınca komşunun çitinin arkasında kalan yere ikinci çit çekilmez (hata notu 24, Oturum 44)
+    const citArkasi = (p, ev) => citler.some((c) => Math.abs(c[0][0] - p[0]) < 60 && Math.abs(c[0][1] - p[1]) < 60 && kesisir(ev, p, c[0], c[1]));
+
     // bir kenarı örnekler; yol, su, ev ve zaten çit olan yerler atlanır; kalan parçalar çit olur
-    function kenar(a, b, sebep, bolge) {
+    function kenar(a, b, sebep, bolge, ev) {
         const D = birim(a, b), n = Math.max(1, Math.ceil(uzak(a, b) / 0.25)), N = [];
-        for (let i = 0; i <= n; i++) { const p = ara(a, b, i / n); N.push({ p, ok: !engelli(p) && !evde(p) && citeUzak(p, D).u > YAPIS }); }
+        for (let i = 0; i <= n; i++) { const p = ara(a, b, i / n); N.push({ p, ok: !engelli(p) && !evde(p) && citeUzak(p, D).u > YAPIS && !citArkasi(p, ev) }); }
         const kos = []; let bas = -1;
         for (let i = 0; i <= n + 1; i++) { const ok = N[i]?.ok; if (ok && bas < 0) bas = i; if (!ok && bas >= 0) { kos.push([bas, i - 1]); bas = -1; } }
         for (const [i, j] of kos) {
             let p = N[i].p, q = N[j].p;
             // uçlar yakındaki çite bağlanır: köşede boşluk ve artık parça kalmaz
-            const u1 = citeUzak(p), u2 = citeUzak(q);
-            if (u1.u < YAPIS + 0.4 && uzak(u1.q, q) > 1) p = u1.q;
-            if (u2.u < YAPIS + 0.4 && uzak(u2.q, p) > 1) q = u2.q;
+            // sığ açıyla bağlanan çit komşusunun içinden geçer gibi durur (hata notu 24, Oturum 44): araya dik kısa parça konur
+            const u1 = citeUzak(p), u2 = citeUzak(q), ekler = [];
+            const bagla = (uc, u, oteki) => {
+                if (u.u >= YAPIS + 0.4 || uzak(u.q, oteki) <= 1) return uc;
+                const d = birim(u.q, oteki), c = birim(u.c[0], u.c[1]);
+                if (Math.abs(d[0] * c[0] + d[1] * c[1]) < 0.8 || u.u < 0.6) return u.q;
+                ekler.push([uc, u.q]); return uc;
+            };
+            p = bagla(p, u1, q); q = bagla(q, u2, p);
             const bagli = (u1.u < YAPIS + 0.4) + (u2.u < YAPIS + 0.4);
             if (uzak(p, q) < (bagli === 2 ? 0.5 : bagli ? 1.2 : 3)) { not("4 atlanan artık çit parçası"); continue; }
             citler.push([p, q, sebep, bolge]);
+            for (const [r, t] of ekler) { citler.push([r, t, sebep, bolge]); not("4 komşu çite dik bağlanan uç"); }
         }
     }
 
@@ -305,7 +318,7 @@ for (const adAd of ANA) {
         kenarlar.push({ tip: "yan", a: arka[0].q, b: yanBas(0), e }, { tip: "yan", a: arka[1].q, b: yanBas(1), e }, { tip: "arka", a: arka[0].q, b: arka[1].q, e });
     }
     // önce arka çitler (uzun ve ortak), sonra yanlar arkadan öne doğru
-    for (const k of kenarlar.filter((q) => q.tip === "arka")) kenar(k.a, k.b, "Arka bahçe çiti: arka sınır, komşuyla ortak", k.e.bolge);
+    for (const k of kenarlar.filter((q) => q.tip === "arka")) kenar(k.a, k.b, "Arka bahçe çiti: arka sınır, komşuyla ortak", k.e.bolge, k.e.p);
     const yanlar = kenarlar.filter((q) => q.tip === "yan"), yapilan = [];
     for (const k of yanlar) {
         if (yapilan.some((o) => uzak(o.a, k.a) < 1.5 && uzak(o.b, k.b) < 6)) continue;
@@ -314,7 +327,7 @@ for (const adAd of ANA) {
         for (let i = 0; i <= n; i++) { const u = eveUzak(ara(k.a, k.b, i / n)); if (u.u < DAR + 0.08) { son = i; ev = u; break; } }
         const uc = ara(k.a, k.b, son / n);
         yapilan.push({ a: k.a, b: k.b });
-        if (son > 2) kenar(k.a, uc, "Arka bahçe çiti: yan sınır", k.e.bolge);
+        if (son > 2) kenar(k.a, uc, "Arka bahçe çiti: yan sınır", k.e.bolge, k.e.p);
         if (ev && son > 2) { citler.push([uc, ev.q, "Arka bahçe çiti: evin arka köşesine bağlanır, dar aralık kalmaz", k.e.bolge]); not("4 eve bağlanan çit"); }
         // öbür yandaki ev de yakınsa ona da bağlanır
         if (ev && son > 2) for (const o of binaG.yakin(uc, 3)) if (o !== ev.e && o.tur === "Evler") {
@@ -376,6 +389,17 @@ for (const adAd of ANA) {
         }
         const bolge = L.find((e) => e.tur === "Park" && e.bolge === a.ad)?.bolge || L.filter((e) => e.tur !== "Kiyi" && icinde(e.p, N0)).reduce((m, e) => { m[e.bolge] = (m[e.bolge] || 0) + 1; return m; }, {});
         const bolgeAd = typeof bolge === "string" ? bolge : Object.entries(bolge).sort((x, y) => y[1] - x[1])[0]?.[0] || "Ada";
+        // sınır kaldırıma taşıyorsa yoldan uzağa itilir (hata notu 30, Oturum 44); yolun sınırı kestiği yer itilmez
+        {
+            const kesen = yollar.filter((y) => { let on = null; for (let s = 0, Ly = boy(y.noktalar); s <= Ly; s += 1) { const ic = icinde(boyunca(y.noktalar, s).q, N0); if (on !== null && ic !== on) return true; on = ic; } return false; });
+            const it = (p) => { for (const y of yollar) { const ek = kaldirimEk(y); if (!ek || kesen.includes(y)) continue; const c = cizgiYakin(p, y.noktalar), acik = c.u - y.gen / 2 - ek - 0.35; if (acik < 0) { const d = birim(c.q, p); return [-d[0] * acik, -d[1] * acik]; } } return [0, 0]; };
+            let K = S.map(it); const say = K.filter((k) => k[0] || k[1]).length;
+            if (say) {
+                for (let t = 0; t < 10; t++) K = K.map((k, i) => { const a = K[(i - 1 + K.length) % K.length], b = K[(i + 1) % K.length]; return [(a[0] + k[0] + b[0]) / 3, (a[1] + k[1] + b[1]) / 3]; });
+                S = S.map((p, i) => [p[0] + K[i][0], p[1] + K[i][1]]).map((p) => { const k = it(p); return [p[0] + k[0], p[1] + k[1]]; });
+                not("5 kaldırımdan içeri itilen sınır (m)", Math.round(say * adim));
+            }
+        }
         // girişler: dar yolların (patika) sınırı kestiği yer kemer; geniş yol açık geçer
         const giris = [], gecit = [];
         const dikGecer = (q, yon) => { const i = S.reduce((en, p, j) => (uzak(p, q) < uzak(S[en], q) ? j : en), 0), t = birim(S[(i - 4 + S.length) % S.length], S[(i + 4) % S.length]); return Math.abs(t[0] * yon[0] + t[1] * yon[1]) < 0.75; };   // sınırı yalayıp geçen yola kemer konmaz
@@ -434,6 +458,14 @@ for (const adAd of ANA) {
         for (let j = 0; j <= n; j++) { const i = (bas0 + j) % n; if (ok[i] && (j < n || ilk < 0)) kos.push(S[i]); else bitir(); }
         bitir();
         rapor.push(`  ${a.ad} (${a.tur}): çevre ${Math.round(Lc)} m, ${kendi.length} kemer, ${gecit.length} açık yol geçidi → ${bolgeAd}`);
+    }
+
+    // parkın demir çitine yaslanan arka bahçede ikinci (ahşap) çit çekilmez, demir çit ortak sınırdır (hata notu 24, Oturum 44)
+    {
+        const ucu = (e) => { const T = e.donusum(); return [T(-2, 0), T(2, 0)]; };
+        const demir = L.filter((e) => e.model === "DemirCit01").map(ucu);
+        const yanasik = (p) => demir.some((u) => Math.abs(u[0][0] - p[0]) < 9 && Math.abs(u[0][1] - p[1]) < 9 && parcaUzak(p, ...u) < 1.8);
+        at((e) => { if (e.model !== "CitAhsap01" || !/arka sınır/.test(e.ek.sebep || "")) return false; const u = ucu(e); return [u[0], ara(...u, 0.5), u[1]].every(yanasik); }, "5 demir çite yaslandığı için kalkan ahşap çit");
     }
 
     // Girişin önü ve arkası açık kalır

@@ -10,6 +10,7 @@ import path from "path";
 import { katalog } from "./evBilgi.mjs";
 import { yukseklikOku } from "./Koyucu.mjs";
 import { tarlaBirlestir } from "./TarlaBirlestir.mjs";
+import { tarlaHam } from "./Koyucu.mjs";
 
 const kok = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1"));
 const dosya = path.join(kok, "Yerlestirme.json");
@@ -118,7 +119,7 @@ const rapor = [], kuralSay = {};
 
 for (const [adAd, gruplar] of Object.entries(plan.adalar)) {
     // 1) kullanılmayan modeller her yerden
-    for (const g of Object.keys(gruplar)) gruplar[g] = gruplar[g].filter((r) => !katalog[r[0]]?.kullanilmaz);
+    for (const g of Object.keys(gruplar)) gruplar[g] = gruplar[g].filter((r) => !katalog[r[0]]?.kullanilmaz || tarlaHam(r[0]));
     if (!ANA.has(adAd)) continue;
 
     // 2) ana adalarda kurallar
