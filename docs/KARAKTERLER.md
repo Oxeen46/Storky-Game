@@ -165,7 +165,7 @@ Vertex başına en fazla 4 kemik. Göz kırpma, ağız açma ve konuşana dönme
 
 | Grup | Ortak klipler | Özel klipler |
 | --- | --- | --- |
-| Leylek gövdesi | Storky'nin klipleri; ek: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`, `Calisma`, `Oturma` | Çizgi roman pozları (KARARLAR) |
+| Leylek gövdesi | Storky'nin klipleri; ek: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`, `Calisma`, `Oturma`, `Uzanma`, `KundakAlma`, `Donakalma` | Çizgi roman pozları (KARARLAR) |
 | Kuşlar (3 gövde ayrı) | `Bekleme`, `Yurume`, `Konusma`, `Selam`, `EtrafaBakma`, `Gagalama`, `Saticilik`, `Oturma`, `OturmaKonusma`, `YerdeOturma`, `KanatCirpma`, `Suzulme` | Pip'in kuzeni `Calgi` · görevlerle: yavru kuş `IpCekme`, ördek yavrusu `Kosma` |
 | İnsanlar (hepsi paylaşır) | `Bekleme`, `EtrafaBakma`, `Yurume`, `Kosma`, `Konusma`, `Anlatma`, `Selam`, `Oturma`, `OturmaIcme`, `OturmaSohbet`, `OturmaUyuklama`, `Yatma`, `Saticilik`, `Tezgah`, `Supurme`, `Sulama`, `BalikTutma`, `AgOnarma`, `KumOynama`, `Calgi`, `Capalama`, `Toplama` | Görevlerle: Lucia `ResimYapma`, Rossi ve Bianchi `Tartisma`, baba `UykudaDonme` |
 

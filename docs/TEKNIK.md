@@ -101,9 +101,10 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 | Bileşen | Görevi | Başlıca değerler |
 | --- | --- | --- |
 | `LeylekHareket` | Yer, uçuş, çarpma, su, checkpoint | Yürüme 3,5, koşma 10, koşarak kalkış 13,5, hız tavanı 40, konma sınırı 16 m/s |
-| `LeylekStamina` | Stamina | Havuz 100; vuruş 10; itme 12/sn, 18 m/s üstünde 25/sn; süzülme dolumu 1/sn, yer etkisinde 3 katı; konunca 2 sn |
+| `LeylekStamina` | Stamina | Havuz 100; vuruş 5; itme 9/sn, 18 m/s üstünde 18,75/sn; gösterge 3 vuruşun (15) altında sarı, 1 vuruşun (5) altında kırmızı; süzülme dolumu 1/sn, yer etkisinde 3 katı; konunca 2 sn |
 | `LeylekKamera` | Kamera | Yerde 4,5 m; havada 4–6,2 m; FOV 60 → 82 (40 m/s'de) |
-| `LeylekModel` | Animasyon geçişleri, eğim, yatış, takla, iz çizgileri | Geçişler kodla (CrossFade); üst katmanlar Vurus, Tasima, Goz |
+| `LeylekModel` | Animasyon geçişleri, eğim, yatış, takla | Geçişler kodla (CrossFade); üst katmanlar Vurus, Tasima, Goz. Görevler için: `Uzan()`, `KundakAl(tutunca)`, `donakaldi` |
+| `LeylekEfektleri` | Kanat ucu hava izleri, 35 m/s üstü hız çizgileri, suda köpük izi ve damlalar | İz 16–32 m/s'de belirir; çizgi 35 → 40 m/s'de güçlenir. Shader'lar `UcusIzi`, `HizCizgisi`, `SuIzi` |
 | `LeylekYigilma` | Kazada fizikle yığılma | Eklem sınırları `parcalar` |
 | `LeylekSuUyarisi` | Su damlacıkları ve titreşim | |
 | `Termik` | Yükselten hava | Güç 15 m/s, kenar oranı 1; tepe hepsinde 180 m |
@@ -112,7 +113,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 
 **Süzülme:** burun açısında hız ↔ yükseklik için g = 6. Sürüklenme 0,015 + 0,00125 × (hız − 15)². 10 m/s altında burun −15°'ye doğru iner; 3 m/s altında stall (burun −20°, alçalma 5 m/sn'ye kadar).
 
-**Kanat vuruşu:** 0,55 sn, 14 m/s'ye kadar +7 m, 40 m/s'de +5 m; 120 m yükseklikten sonra zayıflar, 150 m'de yükseltmez; vuruş boyunca ve 0,5 sn sonrasında alçalma yok. **İtme:** 8 m/s², 18 üstünde 40'ta 0,6 katına iner; dolu stamina 18'den 40 m/s'ye ~4 sn'de çıkarır ve biter. **Fren (L2):** uçuştan gelen yavaşlama 3 m/s², çubuk geri çekildikçe 14'e çıkar; alçalma 2 sn'de 5 m/sn'ye; çubukla ileri-geri 9 m/s (ivme 14), bırakınca 7 m/s² ile durur; dönüş 120°/sn, aynı yöne L1/R1 ile 240°/sn, ters yöne 48°/sn, yatış 30°.
+**Kanat vuruşu:** 0,55 sn, 14 m/s'ye kadar +8,75 m, 40 m/s'de +6,25 m; 120 m yükseklikten sonra zayıflar, 150 m'de yükseltmez; vuruş boyunca ve 0,5 sn sonrasında alçalma yok. **İtme:** 8 m/s², 18 üstünde 40'ta 0,6 katına iner; 18'den 40 m/s'ye ~4 sn'de çıkarır, dolu staminanın dörtte üçünü harcar. **Burun:** çubukla 105°/sn (`pitchHizi`), bırakınca 50°/sn ile düzelir. **Fren (L2):** uçuştan gelen yavaşlama 3 m/s², çubuk geri çekildikçe 14'e çıkar; alçalma 2 sn'de 5 m/sn'ye; çubukla ileri-geri 9 m/s (ivme 14), bırakınca 7 m/s² ile durur; dönüş 120°/sn, aynı yöne L1/R1 ile 240°/sn, ters yöne 48°/sn, yatış 30°.
 
 **Dönüş:** çubuk 45°/sn, 45° yatıkta aynı yöne 135°/sn; dönüş hız kaybı 0,5 m/s². Air Roll 180°/sn.
 
@@ -122,7 +123,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 
 **Konma:** dik yamaca (50–70°) yavaşça yaslanan leylek 0,15 sn sonra konar ve aşağı kayar (`yamacaKonmaEgimi`); hareketli eşyaya konulmaz (bölüm 1).
 
-**Su:** sıyırma bölgesi modelin boyuna oranla hesaplanır (`suYaklasmaOrani` 0,75, `suSiyirmaOrani` 0,5). `YerdeIlerle` suya giren adımı bilerek durdurur. Tekne içine konmak suya düşme sayılmaz.
+**Su:** sıyırma bölgesi modelin boyuna oranla hesaplanır (`suYaklasmaOrani` 0,75). Model tamamen batmadan yanma yok (`suBatmaOrani` 1). `sigSuDerinligi`'ne (0,45 m) kadar suda durulur ve yürünür; `ZeminBul` orada suyun dibini, daha derinde su yüzünü verir, `YerdeIlerle` derine giren adımı durdurur. Daha derin suyun dibine değen leylek, tamamen batmamış olsa da batar (`Kon`); derinlik ayaktan değil dipten ölçülür, çünkü değme anında ayak ~0,2 m dibin altına iner. Suda dururken checkpoint kaydedilmez. **Suya yakınlık hissi** `Su.shader`'dadır: alçaldıkça sıklaşan kopuk dalga çizgileri (`_DokuBoyu`, `_DokuGucu`), leyleğin su üstündeki gölgesi ve 4 m altında halkalar; leyleğin yerini `LeylekEfektleri` global verir (`_StorkyKus`, `_StorkyKusYon`).
 
 **Ağaç tacı:** `AgacTaci.cs` ve `TacYavaslat`: hız 0,3 sn'de yarıya, en az 6 m/s.
 
@@ -142,6 +143,12 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 - **Son ölçüm (Oturum 45, 1080p, VSync kapalı, RTX 4060 Laptop, Unity editörü açıkken):** kare ortalaması 3,00 ms (en ağır yer Villamar sokağı ve Olive Groves, 3,64 ms), GPU 1,14 ms, en çok 1,48 M üçgen, bellek ~1.340 MB. 835 canlı dahil; Oturum 44'te 68 kişiyle 2,37 ms, Oturum 41'de 2,18 ms'ydi. RX 560'ta ölçülmedi.
 - **Kademeler kurulurken kullanılacak GPU kazançları:** MSAA 4x → 2x %10, SSAO kapalı %7, gölge 2048 %6, çim kapalı %10.
 - **Uçuşu ajan nasıl dener:** Play'de `script eval` ile sanal gamepad eklenir (`InputSystem.AddDevice<Gamepad>`), tetikler `leftTrigger` / `rightTrigger` değeriyle verilir. Komutlar arası gecikme ~0,5 sn'dir; kısa basış böyle denenemez, kalkış yansımayla `KalkisBaslat` çağrılarak başlatılır. Tekrarlanabilir ölçüm için bileşenler kapatılıp `UcusGuncelle` sabit adımla çağrılır. Bitince sanal gamepad silinir, Run In Background kapatılır.
+- **Takılmaya karşı kurulanlar (Oturum 45; derlemede ölçülmedi):**
+  - `CimCizici`: çim yerleri arka plan iş parçacığında, hücre görünmeden ~110 m önce hesaplanır; karede en çok 8 hücre (bütün araziler toplamı) ekran kartına gider, tamponlar havuzdan alınır. İç mekâna girip çıkınca hücreler yeniden ayrılmaz.
+  - `CanliYonetici`: uzaklık karede 70 canlı ölçülür, yalnız görünenler sıralanır, karede en çok 5 canlının düzeyi değişir. Yeni canlı gelince ya da kamera ışınlanınca tur tek karede biter. 40 m'den uzakta baş çevirme, göz ve ağız hesaplanmaz.
+  - `UzakVekiller`: karede en çok 1 ms parça açıp kapatır (`kareBasinaSure`).
+  - Çöp toplama elle çağrılır: menüden çıkarken, kapı geçişinde ve kaza kararmasında. `OnGUI` yalnız su damlası varken açıktır.
+  - `GolgelendiriciIsitma` (AnaMenu nesnesinde): derlenmiş oyun kullandığı gölgelendirici durumlarını kapanırken `%USERPROFILE%/AppData/LocalLow/<şirket>/<oyun>/Golgelendirici_*.graphicsstate` dosyasına yazar, sonraki açılışta ana menünün arkasında ısıtır. İlk açılışın da ısınması için bu dosya projeye alınıp `koleksiyon` alanına bağlanır; build'den sonra bütün adalar gezilmiş bir oyunun kaydı alınmalıdır.
 - **Hata notları:** test edenlerin klasörü `Others/Storky-Others/HataNotlari/<kişi>/`'ye açılır, `Storky/Dunya/Hata notlari` penceresinde listelenir.
 
 ## 6. Build

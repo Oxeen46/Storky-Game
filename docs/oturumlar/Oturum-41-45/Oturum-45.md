@@ -17,7 +17,13 @@ Safa Oturum 44'ün yaşayan dünyasını oyunda gezdi: dünya boş ve cansız ge
 - **Süzülme:** kanat dalgası, gövde salınımı ve ayak hareketi belirginleşti; bütün leylekler kullanır.
 - **Konsol uyarısı ("Ran out of Graphics Ring Buffer space"):** 835 canlının hepsi Play'e girerken ve çıkarken aynı karede ekran kartına yükleniyordu. Artık parça parça açılıyorlar; uyarı çıkmıyor.
 - **Editörde Game ekranı:** Fountain Square'de 9,4 → 6,8 ms (~145 FPS).
-- **Optimizasyon planı:** [OPTIMIZASYON](../../OPTIMIZASYON.md). Yalnızca araştırıldı ve ölçüldü, uygulanmadı.
+- **Optimizasyon:** önce planlandı ([OPTIMIZASYON](../../OPTIMIZASYON.md)), sonra takılma maddeleri yapıldı: çim arka planda hesaplanıyor, kalabalık ve uzak bölge işi karelere yayılıyor, çöp kararan ekranda toplanıyor, gölgelendirici ısıtma kuruldu. IL2CPP kurulum bekliyor. Hedef sayıları plandan çıktı.
+- **Stamina:** R2 %25, kanat vuruşu %50 ucuzladı; gösterge renkleri buna göre 15 ve 5'te değişiyor.
+- **Kanat vuruşu** %25 daha çok yükseltiyor. **Burun** yukarı-aşağı daha keskin (70 → 105°/sn).
+- **Efektler:** kanat uçlarında uzun, saydam ve telli hava izi; 35 m/s üstünde ekran kenarlarında hız çizgileri.
+- **Suya yakınlık:** alçaldıkça sıklaşan dalga çizgileri, leyleğin gölgesi, halkalar, köpük izi ve damlalar.
+- **Suda yanma** yalnızca model tamamen batınca; 45 cm'ye kadar sığ suda durulup yürünüyor.
+- **Storky animasyonları:** `Uzanma` (kapılarda çalışıyor), `KundakAlma` ve `Donakalma` (görevleri bekliyor).
 - Yeni hareketler: çapalama, toplama; yeni eşya: çapa.
 
 ## Kontrol
@@ -28,12 +34,14 @@ Safa Oturum 44'ün yaşayan dünyasını oyunda gezdi: dünya boş ve cansız ge
 - Ölçüm derlemesi (1080p, RTX 4060 Laptop, editör açıkken): ortalama 3,00 ms, en ağır yer 3,64 ms (yaklaşık 330 ve 275 FPS). 68 kişiyle ortalama 2,37 ms'ydi. İlk ölçüm 3,27 ms'ydi; görünmeyen kişiler uyutulunca düştü.
 - İkinci derleme (yeni hız ve termiklerle): durduğu yerde 2,4–4,1 ms, uçarken en kötü kare 9–12 ms, ilk açılışta bir kez 140 ms; RAM 2,1 GB, VRAM 0,7 GB. Ayrıntı [OPTIMIZASYON](../../OPTIMIZASYON.md)'da.
 - Uçuş değişikliğini Antigravity inceledi; bulduğu 4 gerçek hata düzeltildi ve oyunda ölçüldü.
+- Son değişiklikler oyunda bir kez topluca denendi: stamina harcaması, vuruş yüksekliği, suda yarı batma ve tam batma, sığ suda yürüme, fabrikaya girip çıkma, üç yeni hareket; konsol temiz. Derlemede ve FPS olarak ölçülmedi (Safa ölçecek).
 - RX 560'ta ölçülmedi.
 
 ## Kararlar
 
-- Bütün termikler 180 m, hız tavanı 40 m/s, frende L1/R1 ve daha güçlü yön verme (Safa). KARARLAR'a henüz yazılmadı, sorulacak.
-- Optimizasyon önce planlanır, onaysız başlanmaz; canlı ve eşya sayısı azaltılmaz, kalite düşmez (Safa).
+- Bütün termikler 180 m, hız tavanı 40 m/s, frende L1/R1 ve daha güçlü yön verme (Safa). Oturum sonunda KARARLAR'a yazıldı.
+- Yeni stamina, vuruş, burun ve suda yanma değerleri KARARLAR'da. Yüksek hızda ek kamera uzaklaşması yapılmayacak (Safa).
+- Optimizasyonda canlı ve eşya sayısı azaltılmaz, kalite düşmez (Safa).
 - Termiklerin görünüşü değişecek, sınırları netleşecek; konuşulacak.
 - Leyleğin hareket ve mekanikleri ile kalan animasyonları sonra cilalanacak (DURUM).
 
@@ -43,4 +51,4 @@ Safa Oturum 44'ün yaşayan dünyasını oyunda gezdi: dünya boş ve cansız ge
 
 ## Sonraki adım
 
-- Safa'nın optimizasyon planını onaylaması, optimizasyon, build ve son test; sonra ses ve müzik (önce fal kredisi).
+- Build ve son test (Safa ve başkaları); sonra ses ve müzik (önce fal kredisi).

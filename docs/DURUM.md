@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 45](oturumlar/Oturum-41-45/Oturum-45.md) · Kalabalık dünya: 835 canlı, taşıyan bantlar, 180 m termikler, 40 m/s hız, çevik fren; optimizasyon planı hazır
+**Son oturum:** [Oturum 45](oturumlar/Oturum-41-45/Oturum-45.md) · Kalabalık dünya: 835 canlı, taşıyan bantlar, 180 m termikler, 40 m/s hız, çevik fren, yeni uçuş ve su efektleri; takılma optimizasyonu yapıldı
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
@@ -21,10 +21,10 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 
 ## Yol haritası (Safa, Oturum 42)
 
-0. **Optimizasyon, sonra son test:** plan [OPTIMIZASYON](OPTIMIZASYON.md)'da, Safa'nın onayını bekliyor; onaysız başlanmaz. Bitince Safa build alıp son testi yapar. RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
+0. **Son test:** takılma optimizasyonu yapıldı, derlemede ölçülmedi ([OPTIMIZASYON](OPTIMIZASYON.md)). Safa build alır; Safa ve başkaları test eder. Geziden sonra gölgelendirici kaydı projeye alınır (OPTIMIZASYON "Kalanlar" 1). RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
 1. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Üretimden önce ses listesi yeni NPC'lere göre güncellenir: Fountain Square'deki mandolin çalan müzisyenin sesi eklenecek; süpürme, sulama gibi iş seslerine bakılacak. Sesler gelince ses altyapısı kurulur.
 2. **Görev ve hikâyenin oyuna bağlanması.**
-3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması, hızlı uçarken ekran kenarında rüzgâr çizgileri (KARARLAR "Hız hissi"; oyunda henüz yok).
+3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
 
 ## Alınacak kararlar
 
@@ -43,11 +43,10 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 
 **Uçuş ve su**
 - **Termik görünüşü (Safa, Oturum 45):** değişecek; sınırları daha net çizilecek. Nasıl olacağı konuşulacak (KARARLAR şimdi "sınır çizgisi yok" diyor).
-- **KARARLAR'da eskiyen uçuş değerleri (Oturum 45, Safa istedi, oyunda yapıldı):** hız tavanı 30 → 40 m/s; frende L1/R1 çalışır, dönüş 120°/sn (L1/R1 ile 240), ileri-geri 9 m/s; bütün termikler 180 m. Yazılsın mı? (öneri: evet)
 - **Dik yamaca konma (Oturum 44, hata notu 13):** 50–70° yamaca yavaşça yaslanan leylek artık 0,15 sn sonra konup aşağı kayıyor. KARARLAR "Çarpma" ise konulamayan dik yüzeye yavaş değmenin hiçbir şey yapmadığını söyler. Öneri: test beğenilirse KARARLAR değişsin.
 - **Sallanan teknede sıkışma (Oturum 44):** içeride kalan leylek 0,3 sn sonra dışarı sıçrıyor, suya düşebiliyor. Öneri: kalsın.
-- Kıyıdan suya yürüyerek girme ve suya batma derinliği (fikir: leylek ancak tamamen batınca düşsün).
-- Termikte ileri hız kazanma; kanat vuruşunun verdiği yüksekliğin artması.
+- **Sığ suda yürüme (Oturum 45):** tamamen batma kuralı gelince leylek 45 cm'ye kadar suda durup yürüyebiliyor, daha derine yürüyerek girilmiyor. 0,45–1 m derinlikte dibe değince, tamamen batmadan da yanıyor (orada duramıyor). Öneri: böyle kalsın, KARARLAR'a yazılsın.
+- Termikte ileri hız kazanma.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
 - Kayıt ve checkpoint sisteminin nasıl değişeceği.
 - Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
@@ -90,7 +89,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 2. Kalabalık: hangi yer hâlâ boş, hangisi fazla dolu; birbirine benzeyen göze batıyor mu.
 3. Yürüyüş hızı ve adımlar; bankta, kafede, şezlongda oturanlar.
 4. Bantlar (fabrikanın içi ve dışarıdaki Cradle Conveyor): üstünde durunca taşıma hızı iyi mi.
-5. Termikler (hepsi 180 m), 40 m/s hız, frende L1/R1 ve çubukla manevra, yeni süzülme.
+5. Termikler (hepsi 180 m), 40 m/s hız, frende L1/R1 ve çubukla manevra, yeni süzülme; yeni stamina değerleri ve daha keskin burun.
 6. Storky yürüyenin önünde durunca kişi durur, biraz sonra devam eder; bu davranış iyi mi.
 7. Sallanan tekneye konulmaz: yana kayılır, içinde sıkışınca dışarı sıçranır. His nasıl?
 8. Dik yamaca yavaşça yaslanınca konulur ve aşağı kayılır; istemeden konma oluyor mu.
@@ -104,7 +103,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 **Hareket**
 1. Eve ve fabrikaya gamepad ile birkaç kez girip çıkma; dışarıda duvar ve çit diplerinde yürüme.
 2. Değişken zıplama, koşma 10 m/s, konma sınırı 16 m/s, stamina göstergesi, How to Play metni yeterli mi.
-3. Su sıyırma damlacıkları (ajan göremedi). Gerçek PlayStation ve Nintendo kolu denenmedi.
+3. Kanat izleri, 35 m/s üstü hız çizgileri; suda yakınlık hissi, sığ suda yürüme, tamamen batınca yanma, sıyırma damlacıkları. Gerçek PlayStation ve Nintendo kolu denenmedi.
 
 ## Yapılacaklar
 
@@ -114,7 +113,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 **Leylek (Safa, Oturum 45)**
 - Hareketleri ve mekanikleri cilalanacak; ayrıntı konuşulacak.
 - Hazır ama Storky'nin oyunda kullanmadığı klipler: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`; 10 çizgi roman pozu yapılmadı.
-- **Önerilen yeni animasyonlar (Safa seçecek):** gerekli: tek ayak üstünde donakalma (M3), gagayla uzanma (kapı, pano, eşya). İyi olur: kundağı gagayla alma, irkilme (M9), seslenme (*Echo Rocks*), silkelenme (suya düştükten sonra, M6). Olmasa da olur: uyanma, esneme, kundağı bırakma (teslimatta ekran zaten kararıyor).
+- Görevleri bekleyen hazır hareketler: `Donakalma` (M3) ve `KundakAlma` ([TEKNIK](TEKNIK.md) bölüm 3, `LeylekModel`). `Uzanma` kapılarda çalışıyor. Safa'nın şimdilik istemediği öneriler: irkilme (M9), seslenme (*Echo Rocks*), silkelenme (M6), uyanma, esneme.
 - Simoné'nin oturup kalkma animasyonu yok: hikâyede başka yerde gerekince ekran karanlıkken taşınır.
 
 **Kod ve ayar**
@@ -125,7 +124,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 
 **Dünya**
 - Konma işareti, balonlar, kartpostal, avcı projektörü, fener huzmesi ve gece ışıkları yapılmadı; görevle ya da gece sahnesiyle gelir.
-- Su derinliği: sığda açık, derinde koyu, kıyıda geçiş (deniz, nehir, göl); yöntem ve performans konuşulacak. Yükseklik ve uzaklık zor seziliyor (derinlik algısı).
+- Su derinliği: sığda açık, derinde koyu, kıyıda geçiş (deniz, nehir, göl); yöntem ve performans konuşulacak.
 - Deniz bölgesi (M9) ve 5 adacığın içeriği.
 - Görev eşyaları ve kartpostallar görevler yapılırken geri gelir (`Koyucu.mjs` `GOREV_KAPALI`, `DekorUret.mjs`).
 - Çocuk odası penceresinin görüntüsü yok (Villamar'da binası yok).
