@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Stopwatch = System.Diagnostics.Stopwatch;
 
 // Uzak vekiller (HLOD, Oturum 41): kameradan uzak bölgenin yüzlerce modeli yerine tek parça sade hâli çizilir.
 // Her bölge sahnesinin ve ana ada arazilerinin ayrı vekili vardır; vekilleri UzakVekilKurucu üretir ve buraya yazar.
@@ -34,12 +35,14 @@ public class UzakVekiller : MonoBehaviour
     [Tooltip("Bir karede açılıp kapanan en çok parça.")]
     public int kareBasinaParca = 300;
     public float kontrolAraligi = 0.25f;
+    [Tooltip("Bir karede açıp kapamaya ayrılan en çok süre (ms).")]
+    public float kareBasinaSure = 1f;
 
     // Durum
-    static readonly Comparison<Vekil> yakinOnce = (a, b) => a.uzaklik.CompareTo(b.uzaklik);
     readonly List<Vekil> sirali = new List<Vekil>();
     readonly List<Renderer> gecici = new List<Renderer>();
     float sonrakiKontrol;
+    long sureSonu;
 
     // Yaşam döngüsü
     void OnEnable()
@@ -108,6 +111,7 @@ public class UzakVekiller : MonoBehaviour
         }
         // Menüdeyken dünya çizilmez; hepsi bir karede yerleşir
         int hak = AnaMenu.Acik ? int.MaxValue : kareBasinaParca;
+        sureSonu = AnaMenu.Acik ? long.MaxValue : Stopwatch.GetTimestamp() + (long)(kareBasinaSure * 0.001f * Stopwatch.Frequency);
         for (int i = 0; i < sirali.Count && hak > 0; i++) hak -= Ilerle(sirali[i], hak);
     }
 
@@ -123,7 +127,14 @@ public class UzakVekiller : MonoBehaviour
             v.uzaklik = Mathf.Sqrt(dx * dx + dz * dz);
             v.uzakta = v.uzaklik > (v.uzakta ? v.mesafe - donusPayi : v.mesafe);
         }
-        sirali.Sort(yakinOnce);
+        // Yakından uzağa; sıra az değiştiği için yerleştirerek sıralanır (çöp bırakmaz)
+        for (int i = 1; i < sirali.Count; i++)
+        {
+            Vekil v = sirali[i];
+            int j = i - 1;
+            for (; j >= 0 && sirali[j].uzaklik > v.uzaklik; j--) sirali[j + 1] = sirali[j];
+            sirali[j + 1] = v;
+        }
     }
 
     // Geçiş: vekil, asılların tamamı açılana kadar görünür kalır; arada boşluk olmaz
@@ -135,13 +146,13 @@ public class UzakVekiller : MonoBehaviour
         {
             if (!v.vekilAcik) VekiliGoster(v, true);
             int son = (int)Mathf.Min(v.asillar.Count, (long)v.kapali + hak);
-            for (; v.kapali < son; v.kapali++)
+            for (; v.kapali < son && !SureBitti(v.kapali); v.kapali++)
                 if (v.asillar[v.kapali] != null) v.asillar[v.kapali].enabled = false;
         }
         else
         {
             int son = Mathf.Max(0, v.kapali - hak);
-            while (v.kapali > son)
+            while (v.kapali > son && !SureBitti(v.kapali))
             {
                 v.kapali--;
                 if (v.asillar[v.kapali] != null) v.asillar[v.kapali].enabled = true;
@@ -150,6 +161,9 @@ public class UzakVekiller : MonoBehaviour
         }
         return Mathf.Abs(v.kapali - once);
     }
+
+    // Saat her 16 parçada bir okunur
+    bool SureBitti(int sira) => (sira & 15) == 0 && Stopwatch.GetTimestamp() > sureSonu;
 
     static void VekiliGoster(Vekil v, bool goster)
     {

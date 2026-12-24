@@ -1,11 +1,14 @@
+using System.Buffers;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 // Kameranın yakınındaki çimenli üçgenlere 3D çim ve çiçek çizer (Oturum 28).
 // Arazi parçasına içe aktarılırken takılır (ModelIceAktarici); çimin yeri ve rengi palet hücresinden okunur.
-// Uzaklaşan hücrelerin tamponu bırakılır; geri gelince aynı tohumla aynı çim kurulur.
+// Yerler arka planda hesaplanır: hücre, görünmesine 100 m'den fazla varken sıraya girer; uçarken yalnız hazır veri ekran kartına gider
+// (Oturum 45). Uzaklaşan hücrelerin tamponu bırakılır; geri gelince aynı tohumla aynı çim kurulur.
 [RequireComponent(typeof(MeshFilter))]
 public class CimCizici : MonoBehaviour
 {
@@ -31,9 +34,14 @@ public class CimCizici : MonoBehaviour
     public const int engelSurum = 1;
     public const float ustIsin = 14f;
     public const string araziOnEki = "Arazi_";
-    const int karedeKurulacak = 3;
+    const int karedeYuklenecek = 8;    // bütün parçaların toplamı
+    const float hazirlikPayi = 110f;   // bitişe bu kadar kala arka planda hesaplanır
+    const float yuklemePayi = 12f;     // bitişe bu kadar kala ekran kartına gider (orada sıklık 0'dır, belirmesi görünmez)
+    const float tazelemeAdimi = 6f;    // kamera bu kadar gidince yakın hücre listesi yenilenir
+    const int enCokIsci = 2;
+    const int tamponAdimi = 512;       // tampon boyları buna yuvarlanır ki biri ötekinin yerine kullanılabilsin
     const float yakinModel = 10f;      // bundan uzakta yaprak tek üçgendir
-    const float birakmaPayi = 60f;     // bitişten bu kadar uzaklaşan hücrenin tamponu bırakılır
+    const float birakmaPayi = 160f;    // bitişten bu kadar uzaklaşan hücrenin tamponu bırakılır
     const float leylekEtkisi = 0.9f;
 
     // Veri
@@ -43,16 +51,23 @@ public class CimCizici : MonoBehaviour
     class Hucre
     {
         public readonly List<int> ucgenler = new List<int>();
+        public CimCizici parca;
         public Bounds sinir;
-        public bool kuruldu;
         public Vector2Int anahtar;
+        public float uzak;
+        public volatile int hal;            // aşağıdaki haller; Hazir'a arka plan geçirir
+        public bool cizilir;                // tamponu ekran kartında
+        public bool listede;
+        public Yer[] cimYeri, cicekYeri;    // ödünç diziler; yüklenince geri verilir
         public GraphicsBuffer cim, cicek;
         public int cimSayisi, cicekSayisi;
         public MaterialPropertyBlock cimBlok, cicekBlok;
     }
 
     readonly Dictionary<Vector2Int, Hucre> hucreler = new Dictionary<Vector2Int, Hucre>();
-    readonly List<Yer> gecici = new List<Yer>();
+    readonly List<Hucre> yakinHucreler = new List<Hucre>();
+    Vector3 listeYeri;
+    bool listeVar;
     Vector3[] koseler;
     int[] indeksler;
     byte[] satirlar, sutunlar;
@@ -69,12 +84,21 @@ public class CimCizici : MonoBehaviour
     static readonly int yerlerId = Shader.PropertyToID("_Yerler"), sayiId = Shader.PropertyToID("_YerSayisi"),
         mesafeId = Shader.PropertyToID("_CimMesafe"), leylekId = Shader.PropertyToID("_LeylekYeri");
 
+    // Arka plan hesabı ve tampon havuzu (ortak)
+    const int bos = 0, sirada = 1, hazir = 2;
+    sealed class Yakinlik : IComparer<Hucre> { public int Compare(Hucre a, Hucre b) => a.uzak.CompareTo(b.uzak); }
+    static readonly Yakinlik yakinOnce = new Yakinlik();
+    static readonly Queue<Hucre> kuyruk = new Queue<Hucre>();
+    static readonly WaitCallback isciIsi = _ => IsciCalis();
+    static int isciSayisi, yuklemeHakki, acikParca;
+    [System.ThreadStatic] static List<Yer> gecici;
+    static readonly Dictionary<int, Stack<GraphicsBuffer>> tamponHavuzu = new Dictionary<int, Stack<GraphicsBuffer>>();
+
     // Önceden hesaplanmış engel haritası: hücre anahtarı -> 4096 bit (1 = engel var)
     Dictionary<Vector2Int, ulong[]> engelHaritasi;
     static readonly ulong[] tamKapali = MakeTamKapali();
     bool engelUyarisiVerildi;
 
-    int kurulu;
     public int CizilenUcgen { get; private set; }
 
     static ulong[] MakeTamKapali()
@@ -91,10 +115,15 @@ public class CimCizici : MonoBehaviour
         leylek = null;
         kamera = null;
         hazirKare = -1;
+        acikParca = 0;
+        lock (kuyruk) kuyruk.Clear();
     }
 
     void OnEnable()
     {
+        acikParca++;
+        listeVar = false;
+        if (hucreler.Count > 0) return;     // iç mekândan dönüş: hücreler zaten ayrılmış
         Mesh m = GetComponent<MeshFilter>().sharedMesh;
         if (materyal == null || m == null || !m.isReadable)
         {
@@ -108,8 +137,8 @@ public class CimCizici : MonoBehaviour
             cimMeshUzak = CimMeshKur(true);
             cicekMesh = CicekMeshKur();
         }
-        HucrelereAyir(m);
         engelHaritasi = engelVerisi != null ? EngelVerisiOku(engelVerisi.bytes) : null;
+        HucrelereAyir(m);
     }
 
     // Dosya biçimi: int sürüm, int kayıt sayısı; her kayıt: int x, int y, byte durum (0 = 512 bayt maske izler, 1 = hücre tamamen kapalı)
@@ -184,9 +213,10 @@ public class CimCizici : MonoBehaviour
 
     void OnDisable()
     {
-        foreach (Hucre h in hucreler.Values) Birak(h);
-        hucreler.Clear();
-        parcaVar = false;
+        foreach (Hucre h in hucreler.Values) { Birak(h); h.listede = false; }
+        yakinHucreler.Clear();
+        acikParca = Mathf.Max(0, acikParca - 1);
+        if (acikParca == 0) HavuzuBosalt();
     }
 
     void HucrelereAyir(Mesh m)
@@ -211,39 +241,117 @@ public class CimCizici : MonoBehaviour
 
             Vector3 o = (a + b + c) / 3f;
             var anahtar = new Vector2Int(Mathf.FloorToInt(o.x / hucreBoyu), Mathf.FloorToInt(o.z / hucreBoyu));
-            if (!hucreler.TryGetValue(anahtar, out Hucre h)) hucreler[anahtar] = h = new Hucre { sinir = new Bounds(a, Vector3.zero), anahtar = anahtar };
+            if (!hucreler.TryGetValue(anahtar, out Hucre h)) hucreler[anahtar] = h = new Hucre { parca = this, sinir = new Bounds(a, Vector3.zero), anahtar = anahtar };
             h.ucgenler.Add(t);
             h.sinir.Encapsulate(a); h.sinir.Encapsulate(b); h.sinir.Encapsulate(c);
         }
         foreach (Hucre h in hucreler.Values) { h.sinir.Expand(new Vector3(1f, 1.5f, 1f)); parcaSiniri = parcaVar ? Birlestir(parcaSiniri, h.sinir) : h.sinir; parcaVar = true; }
     }
 
-    // Bir hücrenin çim ve çiçek yerleri (her açılışta aynı)
-    void Kur(Hucre h, int tohum)
+    // Arka plan: sıradaki hücreleri hesaplar; yalnız C# verisine dokunur
+    static void SirayaKoy(Hucre h)
     {
-        h.kuruldu = true;
-        kurulu++;
-        var r = new System.Random(tohum);
-        Serp(h, r, siklik, false);
-        h.cimSayisi = Yaz(ref h.cim, ref h.cimBlok);
-        Serp(h, r, cicekSikligi, true);
-        h.cicekSayisi = Yaz(ref h.cicek, ref h.cicekBlok);
+        h.hal = sirada;
+        lock (kuyruk)
+        {
+            kuyruk.Enqueue(h);
+            if (isciSayisi >= enCokIsci) return;
+            isciSayisi++;
+        }
+        ThreadPool.QueueUserWorkItem(isciIsi);
     }
 
-    void Birak(Hucre h)
+    static void IsciCalis()
     {
-        if (!h.kuruldu) return;
-        h.cim?.Release(); h.cicek?.Release();
-        h.cim = h.cicek = null;
+        while (true)
+        {
+            Hucre h;
+            lock (kuyruk)
+            {
+                if (kuyruk.Count == 0) { isciSayisi--; return; }
+                h = kuyruk.Dequeue();
+            }
+            try { h.parca.Hesapla(h); }
+            catch (System.Exception e)
+            {
+                h.cimSayisi = h.cicekSayisi = 0;
+                Debug.LogException(e);
+            }
+            h.hal = hazir;
+        }
+    }
+
+    // Bir hücrenin çim ve çiçek yerleri (her açılışta aynı)
+    void Hesapla(Hucre h)
+    {
+        var r = new System.Random(h.anahtar.x * 73856093 ^ h.anahtar.y * 19349663);
+        Serp(h, r, siklik, false);
+        h.cimSayisi = Ayir(ref h.cimYeri);
+        Serp(h, r, cicekSikligi, true);
+        h.cicekSayisi = Ayir(ref h.cicekYeri);
+    }
+
+    static int Ayir(ref Yer[] dizi)
+    {
+        if (gecici.Count == 0) return 0;
+        dizi = ArrayPool<Yer>.Shared.Rent(gecici.Count);
+        gecici.CopyTo(dizi);
+        return gecici.Count;
+    }
+
+    // Ekran kartı
+    static void Yukle(Hucre h)
+    {
+        h.cizilir = true;
+        Yaz(h.cimSayisi, ref h.cimYeri, ref h.cim, ref h.cimBlok);
+        Yaz(h.cicekSayisi, ref h.cicekYeri, ref h.cicek, ref h.cicekBlok);
+    }
+
+    static void Yaz(int sayi, ref Yer[] dizi, ref GraphicsBuffer tampon, ref MaterialPropertyBlock blok)
+    {
+        if (sayi == 0) return;
+        int boy = (sayi + tamponAdimi - 1) / tamponAdimi * tamponAdimi;
+        tampon = tamponHavuzu.TryGetValue(boy, out Stack<GraphicsBuffer> bostakiler) && bostakiler.Count > 0
+            ? bostakiler.Pop() : new GraphicsBuffer(GraphicsBuffer.Target.Structured, boy, 16);
+        tampon.SetData(dizi, 0, 0, sayi);
+        ArrayPool<Yer>.Shared.Return(dizi);
+        dizi = null;
+        if (blok == null) blok = new MaterialPropertyBlock();
+        blok.SetBuffer(yerlerId, tampon);
+    }
+
+    // Hesabı süren hücreye dokunulmaz; bitince ya kullanılır ya da sonraki turda bırakılır
+    static void Birak(Hucre h)
+    {
+        if (h.hal != hazir) return;
+        HavuzaKoy(ref h.cim);
+        HavuzaKoy(ref h.cicek);
+        if (h.cimYeri != null) { ArrayPool<Yer>.Shared.Return(h.cimYeri); h.cimYeri = null; }
+        if (h.cicekYeri != null) { ArrayPool<Yer>.Shared.Return(h.cicekYeri); h.cicekYeri = null; }
         h.cimSayisi = h.cicekSayisi = 0;
-        h.kuruldu = false;
-        kurulu--;
+        h.cizilir = false;
+        h.hal = bos;
+    }
+
+    static void HavuzaKoy(ref GraphicsBuffer tampon)
+    {
+        if (tampon == null) return;
+        if (!tamponHavuzu.TryGetValue(tampon.count, out Stack<GraphicsBuffer> bostakiler)) tamponHavuzu[tampon.count] = bostakiler = new Stack<GraphicsBuffer>();
+        bostakiler.Push(tampon);
+        tampon = null;
+    }
+
+    static void HavuzuBosalt()
+    {
+        foreach (Stack<GraphicsBuffer> bostakiler in tamponHavuzu.Values)
+            while (bostakiler.Count > 0) bostakiler.Pop().Release();
     }
 
     static Bounds Birlestir(Bounds a, Bounds b) { a.Encapsulate(b); return a; }
 
     void Serp(Hucre h, System.Random r, float yogunluk, bool cicek)
     {
+        if (gecici == null) gecici = new List<Yer>(4096);
         gecici.Clear();
         foreach (int t in h.ucgenler)
         {
@@ -284,20 +392,11 @@ public class CimCizici : MonoBehaviour
         for (int i = gecici.Count - 1; i > 0; i--) { int j = r.Next(i + 1); (gecici[i], gecici[j]) = (gecici[j], gecici[i]); }
     }
 
-    int Yaz(ref GraphicsBuffer tampon, ref MaterialPropertyBlock blok)
-    {
-        if (gecici.Count == 0) return 0;
-        tampon = new GraphicsBuffer(GraphicsBuffer.Target.Structured, gecici.Count, 16);
-        tampon.SetData(gecici);
-        blok = new MaterialPropertyBlock();
-        blok.SetBuffer(yerlerId, tampon);
-        return gecici.Count;
-    }
-
     // Çizim
     void KareHazirla()
     {
         hazirKare = Time.frameCount;
+        yuklemeHakki = AnaMenu.Acik ? int.MaxValue : karedeYuklenecek;     // menünün arkasında takılma görünmez
         kamera = Camera.main;
         if (kamera == null) return;
         kameraYeri = kamera.transform.position;
@@ -320,28 +419,61 @@ public class CimCizici : MonoBehaviour
         float tam = tamMesafe, bitis = bitisMesafesi, oran = siklikOrani;
         Vector3 kam = kameraYeri;
         CizilenUcgen = 0;
-        if (!parcaVar || Mathf.Sqrt(parcaSiniri.SqrDistance(kam)) > bitis + birakmaPayi)
+        if (!listeVar || (kam - listeYeri).sqrMagnitude > tazelemeAdimi * tazelemeAdimi) ListeyiTazele(kam, bitis);
+        foreach (Hucre h in yakinHucreler)
         {
-            if (kurulu > 0) foreach (Hucre h in hucreler.Values) Birak(h);
-            return;
-        }
-        int kurulan = 0;
-        foreach (var cift in hucreler)
-        {
-            Hucre h = cift.Value;
             float uzak = Mathf.Sqrt(h.sinir.SqrDistance(kam));
-            if (uzak > bitis) { if (h.kuruldu && uzak > bitis + birakmaPayi) Birak(h); continue; }
-            if (!h.kuruldu)
+            if (uzak > bitis + yuklemePayi) continue;
+            if (h.hal == bos)
             {
-                if (kurulan >= karedeKurulacak) continue;
-                kurulan++;
-                Kur(h, cift.Key.x * 73856093 ^ cift.Key.y * 19349663);
+                // engel haritası olmayan parça ışın atar, bu ana iş parçacığında olur
+                if (engelHaritasi != null) { SirayaKoy(h); continue; }
+                if (yuklemeHakki <= 0) continue;
+                Hesapla(h);
+                h.hal = hazir;
             }
+            if (h.hal != hazir) continue;
+            if (!h.cizilir)
+            {
+                if (yuklemeHakki <= 0) continue;
+                yuklemeHakki--;
+                Yukle(h);
+            }
+            if (uzak > bitis) continue;
             if (!GeometryUtility.TestPlanesAABB(gorusAlani, h.sinir)) continue;   // kameranın arkasında kalan çizilmez
             float yogun = Mathf.Clamp01((bitis - uzak) / (bitis - tam)) * oran;
             Ciz(h.cimBlok, uzak > yakinModel ? cimMeshUzak : cimMesh, h.cimSayisi, yogun, oran, h.sinir, k);
             Ciz(h.cicekBlok, cicekMesh, h.cicekSayisi, yogun, oran, h.sinir, k);
         }
+    }
+
+    // Yakındaki hücreler (yakından uzağa); yaklaşanlar arka plana verilir, uzaklaşanlar bırakılır
+    void ListeyiTazele(Vector3 kam, float bitis)
+    {
+        listeVar = true;
+        listeYeri = kam;
+        foreach (Hucre h in yakinHucreler) h.uzak = Mathf.Sqrt(h.sinir.SqrDistance(kam));
+        int kalan = 0;
+        for (int i = 0; i < yakinHucreler.Count; i++)
+        {
+            Hucre h = yakinHucreler[i];
+            // hesabı süren hücre listede kalır, bitince bırakılır
+            if (h.uzak > bitis + birakmaPayi) Birak(h);
+            if (h.uzak > bitis + birakmaPayi && h.hal == bos) h.listede = false;
+            else yakinHucreler[kalan++] = h;
+        }
+        yakinHucreler.RemoveRange(kalan, yakinHucreler.Count - kalan);
+        if (!parcaVar || Mathf.Sqrt(parcaSiniri.SqrDistance(kam)) > bitis + birakmaPayi) return;
+        foreach (Hucre h in hucreler.Values)
+        {
+            if (h.listede) continue;
+            h.uzak = Mathf.Sqrt(h.sinir.SqrDistance(kam));
+            if (h.uzak > bitis + hazirlikPayi) continue;
+            h.listede = true;
+            yakinHucreler.Add(h);
+        }
+        yakinHucreler.Sort(yakinOnce);
+        if (engelHaritasi != null) foreach (Hucre h in yakinHucreler) if (h.hal == bos) SirayaKoy(h);
     }
 
     void Ciz(MaterialPropertyBlock blok, Mesh mesh, int sayi, float yogun, float oran, Bounds sinir, Camera k)

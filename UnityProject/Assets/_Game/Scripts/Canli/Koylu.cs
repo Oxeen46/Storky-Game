@@ -118,8 +118,8 @@ public class Koylu : Canli
 
     protected override void LateUpdate()
     {
-        if (!PozTaze) return;
         base.LateUpdate();
+        if (oncelik > inceMesafesi || !PozTaze) return;
         GozKirp();
         AgizOynat();
     }

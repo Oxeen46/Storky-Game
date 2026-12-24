@@ -171,9 +171,10 @@ public class AnaMenu : MonoBehaviour
 
     void BeklemeGuncelle()
     {
-        if (yukleyici != null && !yukleyici.Hazir) return;
+        if (yukleyici != null && !yukleyici.Hazir || !GolgelendiriciIsitma.Bitti) return;
         KamerayiAc();
         if (++cizilenKare < isinmaKaresi) return;
+        GC.Collect();       // yüklemenin çöpü menünün arkasında toplanır
         asama = Asama.Solma;
         solma = 0f;
         yukleniyor.AddToClassList("gizli");

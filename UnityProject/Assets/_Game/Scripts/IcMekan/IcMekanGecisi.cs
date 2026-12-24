@@ -211,6 +211,7 @@ public class IcMekanGecisi : MonoBehaviour
 
     IEnumerator Ac()
     {
+        System.GC.Collect();    // çöp ekran kararmışken toplanır, uçarken değil
         // Yeni sahnenin ilk kareleri (yükleme takılması) siyah ekranın arkasında kalır
         for (int i = 0; i < 4; i++) yield return null;
         giris.etkin = true;

@@ -21,6 +21,7 @@ public abstract class Canli : MonoBehaviour
 
     // Sabitler
     const float enCokYan = 62f, enCokDikey = 32f, gorusSiniri = 110f, bakisHizi = 3.5f, golgeMesafesi = 45f;
+    protected const float inceMesafesi = 40f;      // bundan uzakta baş çevirme, göz ve ağız hesaplanmaz (seçilmez)
     const float sohbetSirasi = 4.5f;
 
     // Parçalar
@@ -35,7 +36,8 @@ public abstract class Canli : MonoBehaviour
     bool kararBekliyor;               // yönetici daha uzaklığına bakmadı: çizilmez
     protected bool uykuda;            // görünmüyor: bileşen kapalı, her karede çağrılmaz
     protected float faz;              // 0-1; aynı işi yapanlar birlikte oynamasın diye yerine göre kayar
-    internal float oncelik;
+    internal float oncelik;           // kameraya uzaklık (yönetici ölçer)
+    internal Duzey verilecek;
 
     public Duzey Seviye { get; private set; }
     public bool YerDegistirir { get; private set; }       // yürüyen ya da uçan
@@ -104,8 +106,10 @@ public abstract class Canli : MonoBehaviour
     // Animator kemikleri yazdıktan sonra
     protected virtual void LateUpdate()
     {
+        bool yakin = oncelik < inceMesafesi;
+        if (!yakin && (uzuvlar == null || uzuvlar.esya == null)) return;      // uzakta yalnız elindeki eşya yerine oturur
         if (!PozTaze) return;
-        Bak();
+        if (yakin) Bak();
         if (uzuvlar != null) uzuvlar.Uygula();
     }
 
@@ -115,17 +119,18 @@ public abstract class Canli : MonoBehaviour
     void OnValidate() { if (!Application.isPlaying) EditordeYuklendi?.Invoke(this); }
 #endif
 
-    // Uzaklık düzeyi
-    public void SeviyeVer(Duzey yeni, float mesafe)
+    // Uzaklık düzeyi; bir şey değiştiyse true
+    public bool SeviyeVer(Duzey yeni, float mesafe)
     {
         bool g = mesafe < golgeMesafesi;
-        if (yeni == Seviye && g == golge && !kararBekliyor) return;
+        if (yeni == Seviye && g == golge && !kararBekliyor) return false;
         kararBekliyor = false;
         Seviye = yeni;
         golge = g;
         SeviyeUygula();
         if (Seviye == Duzey.Gizli) { uykuda = true; enabled = false; }
         else if (uykuda) { enabled = true; uykuda = false; }
+        return true;
     }
 
     void SeviyeUygula()
