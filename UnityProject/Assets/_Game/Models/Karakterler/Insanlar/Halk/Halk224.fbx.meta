@@ -1,0 +1,424 @@
+fileFormatVersion: 2
+guid: 85c8a72eb96b77447b7a5aa1eee838d0
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 0
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 0
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 1
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 2
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: Kalca
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Omurga
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Gogus
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Boyun
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bas
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Omuz_L
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: UstKol_L
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: AltKol_L
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: El_L
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Omuz_R
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: UstKol_R
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: AltKol_R
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: El_R
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: UstBacak_L
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: AltBacak_L
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Ayak_L
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Parmak_L
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: UstBacak_R
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: AltBacak_R
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Ayak_R
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Parmak_R
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Halk224
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Halk224
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Iskelet
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Kalca
+      parentName: 
+      position: {x: 0, y: 0.0050634593, z: -0.76}
+      rotation: {x: -0.7068013, y: 0, z: 0, w: 0.7074121}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Omurga
+      parentName: 
+      position: {x: 0, y: 0.10000012, z: -1.7462298e-10}
+      rotation: {x: -0.0005356547, y: 0, z: 0, w: 0.9999999}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Gogus
+      parentName: 
+      position: {x: 0, y: 0.15999998, z: 1.1641532e-10}
+      rotation: {x: 0.0068217553, y: 0, z: 0, w: 0.99997675}
+      scale: {x: 1, y: 0.99999994, z: 0.99999994}
+    - name: Boyun
+      parentName: 
+      position: {x: 0, y: 0.21504627, z: 0.0020012492}
+      rotation: {x: 0.03978011, y: 0, z: 0, w: 0.99920845}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bas
+      parentName: 
+      position: {x: 0, y: 0.15065123, z: 0.0000000055879354}
+      rotation: {x: -0.046492055, y: 0, z: 0, w: 0.99891865}
+      scale: {x: 1, y: 1, z: 0.99999994}
+    - name: Agiz
+      parentName: 
+      position: {x: 0, y: 0.057999965, z: 0.11399999}
+      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: GozKapak_L
+      parentName: 
+      position: {x: -0.066, y: 0.20500004, z: 0.09199999}
+      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: GozKapak_R
+      parentName: 
+      position: {x: 0.066, y: 0.20500004, z: 0.09199999}
+      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Omuz_L
+      parentName: 
+      position: {x: -0.035040207, y: 0.18898144, z: -0.0026495103}
+      rotation: {x: 0.539057, y: -0.5045112, z: 0.5113355, w: 0.43979773}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1}
+    - name: UstKol_L
+      parentName: 
+      position: {x: -0.000000005573241, y: 0.11591602, z: -0.000000074264776}
+      rotation: {x: -0.05270686, y: 0.053126033, z: -0.014902838, w: 0.9970845}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: AltKol_L
+      parentName: 
+      position: {x: 1.2408385e-10, y: 0.25500795, z: -0.00000012525652}
+      rotation: {x: -0.000000007595221, y: -0.000000007008984, z: -0.010081445, w: 0.9999492}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: El_L
+      parentName: 
+      position: {x: 6.9882033e-10, y: 0.16501227, z: 1.4881563e-10}
+      rotation: {x: 1.3328837e-10, y: -4.5721302e-10, z: 0.006120871, w: 0.9999813}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Esya_L
+      parentName: 
+      position: {x: 0.010099999, y: 0.08499995, z: 0.025249839}
+      rotation: {x: 0.000000013322001, y: 0.00000003940297, z: -0.7071068, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Omuz_R
+      parentName: 
+      position: {x: 0.035040207, y: 0.18898144, z: -0.0026495103}
+      rotation: {x: 0.539057, y: 0.5045112, z: -0.5113355, w: 0.43979773}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1}
+    - name: UstKol_R
+      parentName: 
+      position: {x: 0.000000005573241, y: 0.11591602, z: -0.000000074264776}
+      rotation: {x: -0.05270686, y: -0.053126033, z: 0.014902838, w: 0.9970845}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: AltKol_R
+      parentName: 
+      position: {x: -1.2408385e-10, y: 0.25500795, z: -0.00000012525652}
+      rotation: {x: -0.000000007595221, y: 0.000000007008984, z: 0.010081445, w: 0.9999492}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: El_R
+      parentName: 
+      position: {x: -6.9882033e-10, y: 0.16501227, z: 1.4881563e-10}
+      rotation: {x: 1.3328837e-10, y: 4.5721302e-10, z: -0.006120871, w: 0.9999813}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Esya_R
+      parentName: 
+      position: {x: -0.010099999, y: 0.08499995, z: 0.025249839}
+      rotation: {x: 0.000000013322001, y: -0.00000003940297, z: 0.7071068, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: UstBacak_L
+      parentName: 
+      position: {x: -0.10014292, y: -0.025002524, z: -0.003023732}
+      rotation: {x: 0.9997981, y: -0.013217226, z: 0.013228727, w: 0.0073541827}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000001}
+    - name: AltBacak_L
+      parentName: 
+      position: {x: 4.0745363e-10, y: 0.29513153, z: -0.0000000013969839}
+      rotation: {x: 0.012717784, y: -0.013299949, z: -0.013146653, w: 0.99974424}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Ayak_L
+      parentName: 
+      position: {x: -0.000000009316258, y: 0.34502316, z: -3.2748915e-11}
+      rotation: {x: -0.4936898, y: 0.063567676, z: 0.06283551, w: 0.8650325}
+      scale: {x: 0.99999994, y: 1, z: 0.9999999}
+    - name: Parmak_L
+      parentName: 
+      position: {x: -0.0000000057043508, y: 0.116636164, z: 0.0000000013969839}
+      rotation: {x: -0.21943362, y: 0.021939365, z: 0.005338493, w: 0.9753661}
+      scale: {x: 1, y: 0.9999999, z: 0.9999999}
+    - name: UstBacak_R
+      parentName: 
+      position: {x: 0.10014292, y: -0.025002524, z: -0.003023732}
+      rotation: {x: 0.9997981, y: 0.013217226, z: -0.013228727, w: 0.0073541827}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000001}
+    - name: AltBacak_R
+      parentName: 
+      position: {x: -4.0745363e-10, y: 0.29513153, z: -0.0000000013969839}
+      rotation: {x: 0.012717784, y: 0.013299949, z: 0.013146653, w: 0.99974424}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Ayak_R
+      parentName: 
+      position: {x: 0.000000009316258, y: 0.34502316, z: -3.2748915e-11}
+      rotation: {x: -0.4936898, y: -0.063567676, z: -0.06283551, w: 0.8650325}
+      scale: {x: 0.99999994, y: 1, z: 0.9999999}
+    - name: Parmak_R
+      parentName: 
+      position: {x: 0.0000000057043508, y: 0.116636164, z: 0.0000000013969839}
+      rotation: {x: -0.21943362, y: -0.021939365, z: -0.005338493, w: 0.9753661}
+      scale: {x: 1, y: 0.9999999, z: 0.9999999}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 0
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 0
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

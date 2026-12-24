@@ -91,7 +91,8 @@ def denetle():
 def tablo_yaz(klasor):
     """Unity'deki KoyluKurucu'nun okuduğu tablo: gövde, yürüyüş klibinin hızı, kök ölçeği."""
     import KusHareketleri as H
-    liste = [dict(ad=a, govde=k["govde"], klipHizi=round(H.klip_hizi(k["govde"]), 4), olcek=k.get("olcek", 1.0), ucar=bool(k.get("ucar"))) for a, k in KADRO.items()]
+    import KusKalabalik
+    liste = [dict(ad=a, govde=k["govde"], klipHizi=round(H.klip_hizi(k["govde"]), 4), olcek=k.get("olcek", 1.0), ucar=bool(k.get("ucar"))) for a, k in {**KADRO, **KusKalabalik.kur()}.items()]
     with open(os.path.join(klasor, "KusGovdeleri.json"), "w", encoding="utf-8", newline="\n") as f:
         f.write('{"kuslar": [\n' + ",\n".join("  " + json.dumps(x) for x in liste) + "\n]}\n")
 

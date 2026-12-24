@@ -107,6 +107,8 @@ MonoBehaviour:
   selamVerir: 0
   konusur: 0
   konusmaKlibi: Konusma
-  klipHizi: 0.4018
+  klipHizi: 0.7199
+  kosmaKlipHizi: 0
+  kosar: 0
   kirpmaAraligi: {x: 2, y: 6}
   kapanmaAcisi: 74

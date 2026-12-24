@@ -65,7 +65,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6296217740785198632, guid: 7342bfdf57e28ed4aab4cb78e4770f93, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7773170062468608818}
+      addedObject: {fileID: 8835488365158522644}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7342bfdf57e28ed4aab4cb78e4770f93, type: 3}
       insertIndex: -1
@@ -106,7 +106,9 @@ MonoBehaviour:
   selamVerir: 0
   konusur: 0
   konusmaKlibi: Konusma
-  klipHizi: 0.3968
+  klipHizi: 0.6944
+  kosmaKlipHizi: 0
+  kosar: 0
   kirpmaAraligi: {x: 2, y: 6}
   kapanmaAcisi: 74
 --- !u!114 &1971750642764554643
@@ -121,7 +123,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77a24b23cdfe4c34eba175814ad1f41e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElAyak
-  esya: {fileID: 7773170062468608818}
+  esya: {fileID: 8835488365158522644}
   yer: 0
   sagTutma: {fileID: 0}
   solTutma: {fileID: 0}
@@ -134,7 +136,7 @@ MonoBehaviour:
   vurusSuresi: 0.5
   ayakIndir: 0
   belKalkisi: 0
---- !u!1001 &7806252738456130777
+--- !u!1001 &9013757456947591423
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -203,8 +205,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2ac10d56bf122e94b912eea01e26f871, type: 3}
---- !u!4 &7773170062468608818 stripped
+--- !u!4 &8835488365158522644 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2ac10d56bf122e94b912eea01e26f871, type: 3}
-  m_PrefabInstance: {fileID: 7806252738456130777}
+  m_PrefabInstance: {fileID: 9013757456947591423}
   m_PrefabAsset: {fileID: 0}

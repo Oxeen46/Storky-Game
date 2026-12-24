@@ -30,7 +30,7 @@
    {"ad": "BesikMakinesi01", "yer": [-6.8, 1.0, 0.0], "aci": 0.0, "olcek": 1.0},
    {"ad": "BuharKazani01", "yer": [-18.5, -8.5, 0.0], "aci": 30.0, "olcek": 1.0},
    {"ad": "BuharMotoru01", "yer": [-13.0, -9.5, 0.0], "aci": 0.0, "olcek": 1.0},
-   {"ad": "Caydanlik01", "yer": [19.3, -12.4, 4.0], "aci": 20.0, "olcek": 1.0},
+   {"ad": "Caydanlik01", "yer": [19.98, -9.66, 3.6], "aci": 115.0, "olcek": 1.0},
    {"ad": "DagitimMasasi01", "yer": [-11.2, 5.4, 0.0], "aci": 180.0, "olcek": 1.0},
    {"ad": "DisliMakine01", "yer": [-2.2, 3.9, 0.0], "aci": 0.0, "olcek": 1.0},
    {"ad": "FabrikaIc", "yer": [0.0, 0.0, 0.0], "aci": 0.0, "olcek": 1.0},

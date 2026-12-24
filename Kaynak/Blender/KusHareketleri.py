@@ -19,9 +19,9 @@ AYNA = Matrix.Diagonal((-1, 1, 1))
 
 # Yürüyüş: kare döngü uzunluğu, adim yerdeyken geri kayan yol (m), durus yerde geçen oran, kaldir ayak yüksekliği, cokme kalça inişi
 YURU = {
-    "Kucuk": dict(kare=14, adim=.100, durus=.54, kaldir=.036, cokme=.012, sekme=.010),
-    "Orta": dict(kare=20, adim=.150, durus=.56, kaldir=.045, cokme=.018, sekme=.008),
-    "Su": dict(kare=24, adim=.150, durus=.60, kaldir=.040, cokme=.018, sekme=.008),
+    "Kucuk": dict(kare=12, adim=.150, durus=.54, kaldir=.040, cokme=.018, sekme=.012),
+    "Orta": dict(kare=16, adim=.215, durus=.56, kaldir=.055, cokme=.026, sekme=.012),
+    "Su": dict(kare=18, adim=.200, durus=.58, kaldir=.046, cokme=.024, sekme=.010),
 }
 
 

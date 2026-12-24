@@ -83,6 +83,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeylekNpc
   gorunmeMesafesi: 150
   bakmaMesafesi: 5
+  sohbetEsi: {fileID: 0}
   tavir: 2
   gecisSuresi: 0.2
   araHareketler:

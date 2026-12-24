@@ -31,6 +31,8 @@ KLIPLER = {
     "Calgi": ("Mandolin", None, True),
     "AgOnarma": ("AgOnarma", None, True),
     "KumOynama": ("Kum", None, True),
+    "Capalama": ("Capa", None, True),
+    "Toplama": ("Toplama", None, True),
 }
 GECIS = 18      # döngüye çevrilen klipte sonun başa karıştığı kare sayısı
 

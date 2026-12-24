@@ -134,6 +134,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8545039988514907070}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcb5a95c72c4dfe4a8aa7df4ae88bf2d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6475505704423897772}
     - targetCorrespondingSourceObject: {fileID: -1691075551530103749, guid: fcb5a95c72c4dfe4a8aa7df4ae88bf2d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4722762317310139342}
@@ -143,6 +146,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fcb5a95c72c4dfe4a8aa7df4ae88bf2d, type: 3}
   m_PrefabInstance: {fileID: 3534433467457756253}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4453423769815310604 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: fcb5a95c72c4dfe4a8aa7df4ae88bf2d, type: 3}
+  m_PrefabInstance: {fileID: 3534433467457756253}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6475505704423897772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4453423769815310604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aee1778493edf4a4e85764d900b99b12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TasiyanBant
+  yon: {x: 1, y: 0, z: 0}
+  hiz: 0.9
 --- !u!1 &6450495237098901606 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1691075551530103749, guid: fcb5a95c72c4dfe4a8aa7df4ae88bf2d, type: 3}
@@ -166,4 +188,5 @@ MonoBehaviour:
   genlik: 0
   boy: 6
   mola: 0
+  gomme: 0
   yereGoreFaz: 0
