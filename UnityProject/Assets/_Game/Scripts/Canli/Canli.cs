@@ -32,6 +32,7 @@ public abstract class Canli : MonoBehaviour
     // Durum
     float bakisYan, bakisDikey;
     bool golge = true;
+    bool kararBekliyor;               // yönetici daha uzaklığına bakmadı: çizilmez
     protected bool uykuda;            // görünmüyor: bileşen kapalı, her karede çağrılmaz
     protected float faz;              // 0-1; aynı işi yapanlar birlikte oynamasın diye yerine göre kayar
     internal float oncelik;
@@ -81,6 +82,7 @@ public abstract class Canli : MonoBehaviour
         if (uykuda) return;
         CanliYonetici.Ekle(this);
         Seviye = Duzey.Tam;
+        kararBekliyor = true;      // yönetici uzaklığına bakana kadar çizilmez: 835 kişi ilk karede ekran kartına birden yüklenmesin
         SeviyeUygula();
     }
 
@@ -107,11 +109,18 @@ public abstract class Canli : MonoBehaviour
         if (uzuvlar != null) uzuvlar.Uygula();
     }
 
+#if UNITY_EDITOR
+    // Editörde (Play dışında) sahne yüklenince; CanliAcilisi kalabalığı parça parça açar
+    public static event System.Action<Canli> EditordeYuklendi;
+    void OnValidate() { if (!Application.isPlaying) EditordeYuklendi?.Invoke(this); }
+#endif
+
     // Uzaklık düzeyi
     public void SeviyeVer(Duzey yeni, float mesafe)
     {
         bool g = mesafe < golgeMesafesi;
-        if (yeni == Seviye && g == golge) return;
+        if (yeni == Seviye && g == golge && !kararBekliyor) return;
+        kararBekliyor = false;
         Seviye = yeni;
         golge = g;
         SeviyeUygula();
@@ -136,7 +145,7 @@ public abstract class Canli : MonoBehaviour
         if (acildi) HareketiTazele();
         foreach (var r in ciziciler)
         {
-            r.enabled = Seviye != Duzey.Gizli;
+            r.enabled = Seviye != Duzey.Gizli && !kararBekliyor;
             r.shadowCastingMode = golge ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
         }
     }

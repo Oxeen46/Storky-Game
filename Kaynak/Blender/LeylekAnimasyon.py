@@ -350,10 +350,24 @@ def yere_inis():
 
 
 def suzulme():
+    """2,5 sn'lik nefes gibi süzülme (Oturum 45'te belirginleştirildi): dalga omuzdan kanat ucuna gecikerek yayılır,
+    gövde kanadın tersine hafifçe yükselip alçalır, bacaklar ve ayaklar ayrı evrelerde salınır."""
     k = []
-    for f, s in ((0, 0.0), (15, 1.0), (30, 0.0), (45, -1.0)):
-        k.append((f, birlestir(ucus(), kanat(asagi=-3 + 2.5 * s, burgu=1.5 * s, uc=-2 * s), kuyruk(yelpaze=3 + 2 * s))))
-    return klip("Suzulme", dongu_ekle(k, 60), True)
+    for f in range(0, 75, 5):
+        a = 2 * math.pi * f / 75
+        dalga = lambda gecikme, kat=1: math.sin(a * kat - gecikme)
+        denge = 1.6 * dalga(0.4, 2)          # iki kanat hiç birebir aynı olmasın
+        k.append((f, birlestir(
+            ucus(),
+            kanat(asagi=-3.5 + 5.5 * dalga(0), burgu=2.5 * dalga(0.5), ileri=1.5 * dalga(0.9), dirsek=3.5 * dalga(0.7),
+                  bilek=5 * dalga(1.3), uc=5 * dalga(1.9), yelpaze=2 + 4 * dalga(1.0)),
+            {"UstKol_R": q("UstKol_R", ("Y", denge)), "UstKol_L": q("UstKol_L", ("Y", -denge))},
+            bacak("R", uyluk=6 * dalga(1.1), incik=4 * dalga(1.7), tarsus=6 * dalga(2.3), parmak=13 * dalga(2.9)),
+            bacak("L", uyluk=6 * dalga(1.7), incik=4 * dalga(2.3), tarsus=6 * dalga(2.9), parmak=13 * dalga(3.5)),
+            kuyruk(asagi=3 * dalga(1.4), yelpaze=4 + 4 * dalga(0.8)),
+            {"Boyun2": q("Boyun2", ("X", 2 * dalga(0.6))), "Bas": q("Bas", ("X", -2 * dalga(0.6)))},
+            konum(dz=0.022 * dalga(0.2)))))
+    return klip("Suzulme", dongu_ekle(k, 75), True)
 
 
 def kanat_vurus_karesi(evre, genlik=1.0):

@@ -2,7 +2,7 @@
 #
 # Blender'da arka planda çalıştırılır (Kaynak/Blender klasöründen):
 #   blender -b --factory-startup --python LeylekKadro.py -- uret Omar01 Simone01 ...   (ad yazılmazsa hepsi)
-#   blender -b Storky.blend --python LeylekKadro.py -- klipler      (hikâye kliplerini Storky.blend'e ekler, ortak FBX'i yazar)
+#   blender -b Storky.blend --python LeylekKadro.py -- klipler [suzulme ...]  (hikâye kliplerini Storky.blend'e ekler, ortak FBX'i yazar)
 #   blender -b --factory-startup --python LeylekKadro.py -- ekklip  (oturma klibini LeylekEk_Animasyonlar.fbx'e yazar)
 # Gövde, iskelet ve ağırlıklar LeylekUret.py'den gelir. Percy dışındakiler Storky'nin ölçüsünü aynen kullanır ve
 # Leylek_Animasyonlar.fbx'i paylaşır. Percy'nin ölçüsü farklıdır; klipleri Percy_Animasyonlar.fbx'tedir.
@@ -697,6 +697,8 @@ def _ana(args):
         animasyon_fbx(os.path.join(KARAKTERLER, "LeylekEk_Animasyonlar.fbx"))
     elif args[0] == "klipler":
         hikaye_klipleri()
+        for ad in args[1:]:          # adı verilen oynanış klipleri de yenilenir (ör. suzulme)
+            globals()[ad]()
         dinlenme(bpy.data.objects[ISKELET_ADI])
         animasyon_fbx(os.path.join(KARAKTERLER, "Leylek_Animasyonlar.fbx"))
         bpy.ops.wm.save_mainfile()

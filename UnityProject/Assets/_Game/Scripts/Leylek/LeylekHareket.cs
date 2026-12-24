@@ -112,8 +112,8 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Bu hıza kadar R2 tam güçtedir; üstünde gücü azalır ve stamina maliyeti artar.")]
     public float itmeTavani = 18f;
     [Tooltip("En yüksek hızda R2 gücünün kalan oranı.")]
-    [Range(0f, 1f)] public float tavandaItmeOrani = 0.35f;
-    [Tooltip("Sürüklenme bu hızın üstünde artar: kayıp = katsayı × (hız − rahat hız)² (m/s²). 30 m/s'de ~0,28 (Oturum 16'da yarıya indi).")]
+    [Range(0f, 1f)] public float tavandaItmeOrani = 0.6f;
+    [Tooltip("Sürüklenme bu hızın üstünde artar: kayıp = katsayı × (hız − rahat hız)² (m/s²). 30 m/s'de ~0,28, 40 m/s'de ~0,8.")]
     public float suruklenmeKatsayisi = 0.00125f;
     public float rahatHiz = 15f;
     [Tooltip("Her hızdaki çok küçük sabit hız kaybı (m/s²); düz süzülmede hız çok yavaş azalır.")]
@@ -124,7 +124,7 @@ public class LeylekHareket : MonoBehaviour
     public float yavasBurunAcisi = -15f;
     [Tooltip("Yavaş süzülmede alçalma (m/s): 0, 3 ve 6 m/s'deki değerler; yavasHiz'de normal eğriye bağlanır.")]
     public Vector3 yavasAlcalma = new Vector3(4.5f, 4f, 2.5f);
-    // Fren (paraşüt hali): hız çubuğun istediği hıza kademeli iner; burun ve Air Roll kilitli
+    // Fren (paraşüt hali): hız çubuğun istediği hıza kademeli iner; burun kilitli, Air Roll dönüşü hızlandırır (Oturum 45)
     [Header("Fren")]
     [Tooltip("Frende hızın değişme ivmesi (m/s²).")]
     public float frenIvmesi = 3f;
@@ -136,16 +136,22 @@ public class LeylekHareket : MonoBehaviour
     public float frenYakinMesafe = 2f;
     public float frenYakinAlcalma = 2f;
     [Tooltip("Frende çubuğun sağ/sol dönüşü (derece/sn), hızdan bağımsız.")]
-    public float frenDonusHizi = 90f;
+    public float frenDonusHizi = 120f;
+    [Tooltip("Frende aynı yöne Air Roll'un ek dönüşü (derece/sn): 120 + 120 = 240°/sn. Ters yönde tersCubukAzalmasi geçerlidir.")]
+    public float frenYatisDonusEki = 120f;
+    [Tooltip("Frende Air Roll'un yatış açısı (derece).")]
+    public float frenYatisi = 30f;
     [Tooltip("Frende çubuk ileri itilince süzülme hızı (m/s).")]
-    public float frenIleriHiz = 6f;
+    public float frenIleriHiz = 9f;
     [Tooltip("Frende çubuk geri çekilince geri gitme hızı (m/s).")]
-    public float frenGeriHiz = 6f;
+    public float frenGeriHiz = 9f;
     [Tooltip("Frende çubukla ileri/geri hızlanma ivmesi (m/s²); frenin kendi yavaşlaması frenIvmesi'dir.")]
-    public float frenSurusIvmesi = 6f;
+    public float frenSurusIvmesi = 14f;
+    [Tooltip("Frende çubukla gezinirken çubuk bırakılınca durma ivmesi (m/s²); uçuştan gelen yavaşlama frenIvmesi'dir.")]
+    public float frenDurmaIvmesi = 7f;
 
     [Header("Uçuş (devam)")]
-    public float hizTavani = 30f;
+    public float hizTavani = 40f;
     [Tooltip("Fren basılı değilken bu hızın altında burun kendiliğinden düşer.")]
     public float stallHizi = 3f;
     public float stallPitch = -20f;
@@ -313,6 +319,7 @@ public class LeylekHareket : MonoBehaviour
     readonly Collider[] ortusenler = new Collider[16];
     Termik oncekiTermik;
     float frenOrani;
+    bool frendeGeziniyor;   // frende çubukla ileri-geri gidildi; bırakınca çabuk durulur
     float dususTepeY;
     float takilmaSuresi;   // havada düşmesi gerekirken yerinde kaldığı süre
     const float sikismaSuresi = 0.3f;
@@ -747,6 +754,8 @@ public class LeylekHareket : MonoBehaviour
         Frenliyor = fren;
         CubukDonus = g.x;
         frenOrani = fren ? Mathf.MoveTowards(frenOrani, 1f, dt / Mathf.Max(0.01f, frenGecisSuresi)) : 0f;
+        if (!fren) frendeGeziniyor = false;
+        else if (Mathf.Abs(g.y) > 0.2f && Mathf.Abs(hiz) <= Mathf.Max(frenIleriHiz, frenGeriHiz)) frendeGeziniyor = true;
 
         // Burun açısı: çubuk bırakılınca yavaşça düz süzülmeye döner. Frende çubuk burnu oynatmaz.
         // Çubuk yana itilirken parmağın verdiği küçük aşağı-yukarı burnu oynatmasın: eşik yana itme oranında büyür.
@@ -772,20 +781,21 @@ public class LeylekHareket : MonoBehaviour
             pitch = Mathf.MoveTowards(pitch, stallPitch, (pitch > 0f ? stallUstDususHizi : stallDususHizi) * dt);
 
         // Air Roll (Safa, Oturum 16): basılıyken tam yatış (45°), bırakınca düze döner; ara açı yok.
-        // İkisi birden basılıysa ve frende düz. Düze varınca görünüş kısa bir "oturma" sallantısı yapar.
+        // İkisi birden basılıysa düz; frende yatış daha azdır (frenYatisi). Düze varınca görünüş kısa bir "oturma" sallantısı yapar.
+        float yatisSiniri = fren ? frenYatisi : enFazlaYatis;
         float hedefYatis = 0f;
-        if (!fren && giris.RollSol != giris.RollSag) hedefYatis = giris.RollSag ? enFazlaYatis : -enFazlaYatis;
+        if (giris.RollSol != giris.RollSag) hedefYatis = giris.RollSag ? yatisSiniri : -yatisSiniri;
         float oncekiYatis = yatis;
         yatis = Mathf.MoveTowards(yatis, hedefYatis, rollHizi * dt);
         if (oncekiYatis != 0f && yatis == 0f) DuzeOturmaZamani = Time.time;
 
         // Dönüş: çubuk döndürür; yatış aynı yöndeki çubuğu hızlandırır, ters yöndekini yavaşlatır (kontroller dünyaya göre).
-        // Frende hızdan bağımsız sabit dönüş, hız kaybı yok.
-        float yatisOrani = yatis / Mathf.Max(1f, enFazlaYatis);
-        float donusHizi = fren ? frenDonusHizi
-            : g.x * yatisOrani >= 0f
-                ? cubukDonusHizi + yatisDonusEki * Mathf.Abs(yatisOrani)
-                : cubukDonusHizi * (1f - tersCubukAzalmasi * Mathf.Abs(yatisOrani));
+        // Frende aynı kural daha çevik değerlerle işler; hız kaybı yok.
+        float yatisOrani = Mathf.Clamp(yatis / Mathf.Max(1f, yatisSiniri), -1f, 1f);
+        float duzDonus = fren ? frenDonusHizi : cubukDonusHizi, ekDonus = fren ? frenYatisDonusEki : yatisDonusEki;
+        float donusHizi = g.x * yatisOrani >= 0f
+            ? duzDonus + ekDonus * Mathf.Abs(yatisOrani)
+            : duzDonus * (1f - tersCubukAzalmasi * Mathf.Abs(yatisOrani));
         yaw += g.x * donusHizi * dt;
 
         // Hız: burun açısı, dönüş, itme, fren
@@ -809,7 +819,7 @@ public class LeylekHareket : MonoBehaviour
             float hedefHiz = g.y >= 0f ? frenIleriHiz * g.y : frenGeriHiz * g.y;
             // aynı yönde hedefe doğru yavaşlamak frenin kendisidir (yumuşak); hızlanmak ve yön değiştirmek çubuğun işidir (çevik)
             bool yalnizYavaslama = hiz * hedefHiz >= 0f && Mathf.Abs(hedefHiz) < Mathf.Abs(hiz);
-            hiz = Mathf.MoveTowards(hiz, hedefHiz, (yalnizYavaslama ? frenIvmesi : frenSurusIvmesi) * dt);
+            hiz = Mathf.MoveTowards(hiz, hedefHiz, (!yalnizYavaslama ? frenSurusIvmesi : frendeGeziniyor ? frenDurmaIvmesi : frenIvmesi) * dt);
         }
         TacYavaslat(dt);
         hiz = Mathf.Clamp(hiz, fren ? -frenGeriHiz : 0f, hizTavani);
@@ -1269,7 +1279,7 @@ public class LeylekHareket : MonoBehaviour
         // KARARLAR "Alçalma eğrisi" %25 azaltılmış (Safa, Oturum 14)
         var e = new AnimationCurve(
             new Keyframe(0f, 2.25f), new Keyframe(6f, 1.5f), new Keyframe(9f, 1.05f),
-            new Keyframe(12f, 0.83f), new Keyframe(14f, 0.86f), new Keyframe(18f, 1.13f), new Keyframe(25f, 1.88f), new Keyframe(30f, 2.55f));
+            new Keyframe(12f, 0.83f), new Keyframe(14f, 0.86f), new Keyframe(18f, 1.13f), new Keyframe(25f, 1.88f), new Keyframe(30f, 2.55f), new Keyframe(40f, 4f));
         for (int i = 0; i < e.length; i++) e.SmoothTangents(i, 0f);
         return e;
     }

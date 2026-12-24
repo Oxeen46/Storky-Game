@@ -32,7 +32,7 @@ public class LeylekKamera : MonoBehaviour
     // Havada
     [Header("Havada")]
     public float havaMesafeYavas = 4f;
-    public float havaMesafeHizli = 5.5f;
+    public float havaMesafeHizli = 6.2f;
     public float havaPivotYuksekligi = 0.7f;
     [Tooltip("Kameranın leyleğin burun açısını izleme oranı.")]
     public float havaPitchOrani = 0.5f;
@@ -66,9 +66,9 @@ public class LeylekKamera : MonoBehaviour
     // Hız hissi
     [Header("Hız hissi")]
     public float fovYavas = 60f;
-    public float fovHizli = 75f;
+    public float fovHizli = 82f;
     public float hizYavas = 9f;
-    public float hizHizli = 30f;
+    public float hizHizli = 40f;
 
     // Çarpışma
     [Header("Çarpışma")]

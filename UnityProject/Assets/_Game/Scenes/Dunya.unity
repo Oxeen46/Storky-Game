@@ -275,7 +275,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 90
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -2727,7 +2727,7 @@ MonoBehaviour:
   yerAcilmaSertligi: 5
   yerYukseklikGecikmesi: 0.5
   havaMesafeYavas: 4
-  havaMesafeHizli: 5.5
+  havaMesafeHizli: 6.2
   havaPivotYuksekligi: 0.7
   havaPitchOrani: 0.5
   havaEkPitch: 10
@@ -2743,9 +2743,9 @@ MonoBehaviour:
   serbestYatisOrani: 0.25
   arkayaDonusSertligi: 5
   fovYavas: 60
-  fovHizli: 75
+  fovHizli: 82
   hizYavas: 9
-  hizHizli: 30
+  hizHizli: 40
   carpismaYaricapi: 0.25
   carpismaKatmanlari:
     serializedVersion: 2
@@ -3483,7 +3483,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 90
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -3980,7 +3980,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
-  yukseklik: 135
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -6289,7 +6289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 90
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -6346,7 +6346,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
-  yukseklik: 135
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -7580,7 +7580,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
-  yukseklik: 135
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -8930,7 +8930,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 90
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -11450,7 +11450,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 90
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -12297,7 +12297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
-  yukseklik: 135
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -13161,7 +13161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
-  yukseklik: 90
+  yukseklik: 180
   guc: 15
   sonmeMesafesi: 10
   kenarOrani: 1
@@ -15159,7 +15159,7 @@ MonoBehaviour:
   enFazlaYatis: 45
   itmeIvmesi: 8
   itmeTavani: 18
-  tavandaItmeOrani: 0.35
+  tavandaItmeOrani: 0.6
   suruklenmeKatsayisi: 0.00125
   rahatHiz: 15
   tabanSuruklenme: 0.015
@@ -15171,11 +15171,14 @@ MonoBehaviour:
   frenGecisSuresi: 2
   frenYakinMesafe: 2
   frenYakinAlcalma: 2
-  frenDonusHizi: 90
-  frenIleriHiz: 6
-  frenGeriHiz: 6
-  frenSurusIvmesi: 6
-  hizTavani: 30
+  frenDonusHizi: 120
+  frenYatisDonusEki: 120
+  frenYatisi: 30
+  frenIleriHiz: 9
+  frenGeriHiz: 9
+  frenSurusIvmesi: 14
+  frenDurmaIvmesi: 7
+  hizTavani: 40
   stallHizi: 3
   stallPitch: -20
   stallDususHizi: 30
@@ -15251,8 +15254,17 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 30
       value: 2.55
-      inSlope: 0.13399999
-      outSlope: 0.13399999
+      inSlope: 0.13949999
+      outSlope: 0.13949999
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 40
+      value: 4
+      inSlope: 0.14500001
+      outSlope: 0.14500001
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -15311,7 +15323,7 @@ MonoBehaviour:
   havuz: 100
   vurusMaliyeti: 10
   itmeMaliyeti: 12
-  yuksekHizItmeMaliyeti: 30
+  yuksekHizItmeMaliyeti: 25
   suzulmeDolumu: 1
   konmaDolumSuresi: 2
 --- !u!114 &2125955766

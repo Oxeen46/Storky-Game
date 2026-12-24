@@ -13,17 +13,18 @@ public class CanliYonetici : MonoBehaviour
     static readonly List<Canli> hepsi = new List<Canli>();
     static readonly List<Canli> yakindakiler = new List<Canli>();
     static readonly System.Comparison<Canli> sirala = (a, b) => a.oncelik.CompareTo(b.oncelik);
+    static bool hemen;      // yeni gelen var: sıradaki aralık beklenmez
     float sonraki;
     Transform kamera;
 
-    public static void Ekle(Canli c) { if (!hepsi.Contains(c)) hepsi.Add(c); }
+    public static void Ekle(Canli c) { if (!hepsi.Contains(c)) hepsi.Add(c); hemen = true; }
     public static void Cikar(Canli c) => hepsi.Remove(c);
     public static IReadOnlyList<Canli> Hepsi => hepsi;
     public static List<Canli> Yakindakiler => yakindakiler;      // kameranın 50 m çevresinde yer değiştirenler
 
     void Update()
     {
-        if (Time.unscaledTime < sonraki) return;
+        if (!hemen && Time.unscaledTime < sonraki) return;
         sonraki = Time.unscaledTime + aralik;
         if (kamera == null)
         {
@@ -31,6 +32,7 @@ public class CanliYonetici : MonoBehaviour
             if (k == null) return;
             kamera = k.transform;
         }
+        hemen = false;
 
         Vector3 yer = kamera.position;
         foreach (Canli c in hepsi) c.oncelik = Vector3.Distance(c.transform.position, yer);
