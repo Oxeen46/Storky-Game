@@ -1,0 +1,165 @@
+using UnityEngine;
+
+// Dünyadaki canlıların ortak yanı: uzaklığa göre tam hareketli, donuk ya da gizli olur (düzeyi CanliYonetici verir)
+// ve yakından geçen Storky'ye ya da sohbet eşine başını çevirir.
+// İnsan ve küçük kuş: Koylu · leylek: LeylekNpc · rotada yürütme: Yuruyen · gökyüzü: GokTuru.
+[RequireComponent(typeof(Animator))]
+public abstract class Canli : MonoBehaviour
+{
+    public enum Duzey { Tam, Donuk, Gizli }
+
+    // Ayarlar
+    [Header("Uzaklık")]
+    [Tooltip("Bundan uzakta çizilmez (m).")]
+    public float gorunmeMesafesi = 150f;
+
+    [Header("Bakış")]
+    [Tooltip("Storky bu kadar yaklaşınca başını ona çevirir (m). 0 ise bakmaz.")]
+    public float bakmaMesafesi = 5f;
+
+    // Sabitler
+    const float enCokYan = 62f, enCokDikey = 32f, gorusSiniri = 110f, bakisHizi = 3.5f, golgeMesafesi = 45f;
+
+    // Parçalar
+    protected Animator anim;
+    protected Transform bas, boyun;
+    Renderer[] ciziciler;
+
+    // Durum
+    float bakisYan, bakisDikey;
+    bool golge = true;
+    internal float oncelik;
+
+    public Duzey Seviye { get; private set; }
+    public Canli SohbetEsi { get; set; }
+    public bool YerDegistirir { get; private set; }       // yürüyen ya da uçan
+    public Vector3 BasYeri => bas != null ? bas.position : transform.position + Vector3.up;
+
+    // Tek seferlik hareket sırasında baş serbest kalır
+    protected virtual bool Bakabilir => true;
+
+    // Storky (sahnede tek; bir kez bulunur)
+    static LeylekHareket storky;
+    static float storkyAramaZamani;
+    public static Transform Storky
+    {
+        get
+        {
+            if (storky == null && Time.unscaledTime >= storkyAramaZamani)
+            {
+                storkyAramaZamani = Time.unscaledTime + 1f;
+                storky = FindAnyObjectByType<LeylekHareket>();
+            }
+            return storky != null ? storky.transform : null;
+        }
+    }
+
+    // Yaşam döngüsü
+    protected virtual void Awake()
+    {
+        anim = GetComponent<Animator>();
+        anim.applyRootMotion = false;
+        anim.keepAnimatorStateOnDisable = true;
+        YerDegistirir = GetComponent<Yuruyen>() != null || GetComponent<GokTuru>() != null;
+        ciziciler = GetComponentsInChildren<Renderer>(true);
+        foreach (var t in GetComponentsInChildren<Transform>(true))
+        {
+            if (t.name == "Bas") bas = t;
+            else if (t.name == "Boyun" || t.name == "Boyun1") boyun = t;
+        }
+    }
+
+    protected virtual void OnEnable()
+    {
+        CanliYonetici.Ekle(this);
+        Seviye = Duzey.Tam;
+        SeviyeUygula();
+    }
+
+    protected virtual void OnDisable() => CanliYonetici.Cikar(this);
+
+    // Animator kemikleri yazdıktan sonra
+    protected virtual void LateUpdate()
+    {
+        if (Seviye == Duzey.Tam) Bak();
+    }
+
+    // Uzaklık düzeyi
+    public void SeviyeVer(Duzey yeni, float mesafe)
+    {
+        bool g = mesafe < golgeMesafesi;
+        if (yeni == Seviye && g == golge) return;
+        Seviye = yeni;
+        golge = g;
+        SeviyeUygula();
+    }
+
+    void SeviyeUygula()
+    {
+        // Durmadan önce o anki poz bir kez yazılır; hiç görünmemiş olan da T pozunda kalmaz
+        if (Seviye != Duzey.Tam && anim.enabled)
+        {
+            AnimatorCullingMode once = anim.cullingMode;
+            anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            anim.Update(0f);
+            anim.cullingMode = once;
+        }
+        anim.enabled = Seviye == Duzey.Tam;
+        foreach (var r in ciziciler)
+        {
+            r.enabled = Seviye != Duzey.Gizli;
+            r.shadowCastingMode = golge ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
+    }
+
+    // Baş: hedefe doğru yumuşak döner; hedef arkadaysa ya da yoksa öne döner
+    void Bak()
+    {
+        if (bas == null) return;
+        float yan = 0f, dikey = 0f;
+        if (Bakabilir && HedefBul(out Vector3 hedef))
+        {
+            Vector3 yon = transform.InverseTransformDirection(hedef - bas.position);
+            float a = Mathf.Atan2(yon.x, yon.z) * Mathf.Rad2Deg;
+            if (Mathf.Abs(a) < gorusSiniri)
+            {
+                yan = Mathf.Clamp(a, -enCokYan, enCokYan);
+                dikey = Mathf.Clamp(-Mathf.Atan2(yon.y, new Vector2(yon.x, yon.z).magnitude) * Mathf.Rad2Deg, -enCokDikey, enCokDikey);
+            }
+        }
+        float k = 1f - Mathf.Exp(-bakisHizi * Time.deltaTime);
+        bakisYan = Mathf.Lerp(bakisYan, yan, k);
+        bakisDikey = Mathf.Lerp(bakisDikey, dikey, k);
+        if (Mathf.Abs(bakisYan) < 0.3f && Mathf.Abs(bakisDikey) < 0.3f) return;
+        if (boyun != null) Cevir(boyun, 0.35f);
+        Cevir(bas, boyun != null ? 0.65f : 1f);
+    }
+
+    void Cevir(Transform kemik, float oran)
+    {
+        kemik.rotation = Quaternion.AngleAxis(bakisYan * oran, transform.up) * Quaternion.AngleAxis(bakisDikey * oran, transform.right) * kemik.rotation;
+    }
+
+    bool HedefBul(out Vector3 hedef)
+    {
+        hedef = default;
+        if (bakmaMesafesi > 0f && StorkyUzakligi() < bakmaMesafesi)
+        {
+            hedef = Storky.position + Vector3.up * 0.95f;
+            return true;
+        }
+        if (SohbetEsi == null) return false;
+        hedef = SohbetEsi.BasYeri;
+        return true;
+    }
+
+    protected float StorkyUzakligi()
+    {
+        Transform s = Storky;
+        return s == null ? float.MaxValue : Vector3.Distance(s.position, transform.position);
+    }
+
+    // Yuruyen'in çağırdığı ortak hareketler
+    public abstract void YuruyusVer(float hiz);      // m/sn; 0 ise durur
+    public virtual void EtrafinaBak() { }
+}

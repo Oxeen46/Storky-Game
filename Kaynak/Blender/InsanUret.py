@@ -1,34 +1,24 @@
 # Storky · İnsan üretici (ortak insan gövdesi, B tarzı "Leylek kuzeni")
 #
-# Blender'da arka planda çalıştırılır:
-#   blender -b --factory-startup --python InsanUret.py -- HamakBaba01 5000 <cikti.fbx> [onizleme klasörü]
-# Bütün insanlar bu betikten, yalnızca OLCU ve KADRO değiştirilerek üretilir; hepsi aynı iskeleti paylaşır.
+# Bu dosya gövdeyi, yüzü, iskeleti ve üretimi kurar; saç, şapka, giysi ve aksesuar InsanParca.py'dedir,
+# kişiler InsanKadro.py'dedir. Blender'da arka planda çalıştırılır (InsanKadro.py'nin başına bak).
+#
+# Bütün parçalar tek "temel gövde" ölçüsünde kurulur; siluet (erkek, kadın, iri, çocuk, yaşlı) ve boy farkı en sonda
+# Bukum ile verilir. Böylece her saç ve giysi her siluete oturur, bütün insanlar aynı iskeleti paylaşır.
 # Her giysi, saç, göz ayrı kapalı parçadır; renk parça kurulurken verilir, sonradan boya dağıtılmaz.
-# Model +Y'ye bakar, sağı +X'tir (_R), ayakların ortası (0, 0, 0). Ölçüler metre.
+# Model +Y'ye bakar, sağı +X'tir (_R), ayakların ortası (0, 0, 0). Ölçüler metre. Açı: 0 ön, +90° kişinin sağı.
 
-import bpy, bmesh, math, os, sys
+import bpy, bmesh, math, os
 from mathutils import Vector, Matrix
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 PALET_YOLU = os.path.normpath(os.path.join(KLASOR, "../../UnityProject/Assets/_Game/Textures/Palet_Karakter.png"))
 
-# ---------------------------------------------------------------- Renkler (Palet_Karakter: satır, sütun)
-RENK = {
-    "ten": (6, 1), "tenGolge": (6, 9), "gozaki": (3, 2), "bebek": (3, 0), "dudak": (6, 10),
-    "sac": (8, 3), "kas": (8, 2), "sakal": (10, 11),
-    "ust": (10, 6), "alt": (0, 6), "terlik": (9, 11), "terlikBant": (9, 11),
-}
+# ---------------------------------------------------------------- Yoğunluk (yatay bölme sayıları)
+Y = dict(govde=12, kolDelik=2, bas=16, basSatir=9, uzuv=7, goz=(10, 7), bebek=(8, 3), kapak=10, burun=7, kulak=(8, 4), ayak=7, basparmak=5, kas=4)
 
-# ---------------------------------------------------------------- Yoğunluk: aynı biçim, farklı üçgen
-YOGUNLUK = {
-    3000: dict(govde=12, kolDelik=2, bas=16, basSatir=9, uzuv=7, goz=(10, 7), bebek=(8, 3), kapak=10, burun=7, kulak=(8, 4),
-               sacSatir=4, tutam=3, ayak=7, ara=0, basparmak=5, bant=3, kas=4),
-    5000: dict(govde=16, kolDelik=4, bas=20, basSatir=11, uzuv=10, goz=(14, 8), bebek=(10, 4), kapak=12, burun=10, kulak=(10, 6),
-               sacSatir=5, tutam=4, ayak=10, ara=1, basparmak=7, bant=4, kas=6),
-}
-
-# ---------------------------------------------------------------- Ölçüler (referans: HamakBaba01_Konsept_01)
-OLCU = dict(
+# ---------------------------------------------------------------- Temel ölçüler (referans: HamakBaba01_Konsept_01)
+O = dict(
     # Baş kesitleri: z, yarı en, ön y, arka y
     bas=[(1.372, .045, .095, -.005), (1.390, .070, .115, -.030), (1.420, .093, .130, -.055), (1.460, .108, .138, -.075),
          (1.500, .118, .141, -.088), (1.550, .125, .142, -.095), (1.600, .127, .140, -.098), (1.650, .121, .130, -.095),
@@ -39,11 +29,17 @@ OLCU = dict(
     # Gövde (üst giysi): z, yarı en, yarı derinlik, y
     govde=[(1.290, .062, .056, .010), (1.280, .092, .066, .006), (1.255, .132, .084, .002), (1.197, .150, .102, .000), (1.136, .152, .112, .002),
            (1.060, .156, .122, .006), (.980, .165, .135, .010), (.900, .175, .150, .012), (.840, .183, .160, .012), (.795, .187, .165, .012)],
-    kolZ=1.197, kolagzi=.290, kolR=.052, omuzX=.150, dirsekX=.405, bilekX=.570, elBoy=.180,
+    # Gövdenin altında önlük, ceket eteği gibi sarkan parçaların izlediği dış çizgi
+    sarkan=[(.740, .184, .164, .010), (.660, .180, .160, .006), (.560, .178, .152, .004), (.480, .178, .146, .003)],
+    kolZ=1.197, kolagzi=.290, omuzX=.150, dirsekX=.405, bilekX=.570, elBoy=.180,
     # Alt giysi: z, yarı en, yarı derinlik, y
     kalca=[(.860, .150, .128, .010), (.800, .166, .148, .010), (.750, .168, .152, .008), (.700, .164, .142, .004)],
+    # Üst giysinin dışından bağlanan pantolon ve tulum
+    kalcaDis=[(.915, .178, .154, .012), (.860, .187, .166, .012), (.800, .190, .170, .010), (.750, .184, .164, .008), (.700, .172, .148, .004)],
     agZ=.662, bacakX=.106, paca=.532, pacaR=.062, kalcaEklemZ=.735, dizZ=.440, bilekZ=.095,
 )
+O["beden"] = O["govde"] + O["sarkan"]
+EX, EY, EZ = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 
 
 # ---------------------------------------------------------------- Yardımcılar
@@ -68,19 +64,30 @@ def ara(tablo, z):
     return c
 
 
+def acisal(a):
+    """Açıyı önden uzaklığa çevirir: 0 ön, pi arka."""
+    return abs((a + math.pi) % (2 * math.pi) - math.pi)
+
+
 class Yapici:
     """bmesh'e parça ekler; her yüze parça ve renk yazar. Her parça kendi başına kapalıdır."""
 
-    def __init__(self):
+    def __init__(self, tablo):
         self.bm = bmesh.new()
         self.parca = self.bm.faces.layers.int.new("parca")
         self.renk = self.bm.faces.layers.int.new("renk")
-        self.adlar, self.renkler, self.keskin = [], list(RENK), set()
+        self.tablo, self.adlar, self.renkler, self.keskin = dict(tablo), [], [], set()
+
+    def hucre(self, r):
+        """Renk adı ya da doğrudan (satır, sütun)."""
+        h = self.tablo[r] if isinstance(r, str) else tuple(r)
+        if h not in self.renkler: self.renkler.append(h)
+        return self.renkler.index(h)
 
     def yuz(self, vs, parca, renk):
         if parca not in self.adlar: self.adlar.append(parca)
         f = self.bm.faces.new(vs)
-        f[self.parca], f[self.renk], f.smooth = self.adlar.index(parca), self.renkler.index(renk), True
+        f[self.parca], f[self.renk], f.smooth = self.adlar.index(parca), self.hucre(renk), True
         return f
 
     def halka(self, noktalar):
@@ -97,11 +104,34 @@ class Yapici:
             self.yuz((h[j], h[(j + 1) % len(h)], k), parca, renk(j) if callable(renk) else renk)
 
     def loft(self, halkalar, parca, renk, bas=None, son=None):
+        """Halkaları birbirine bağlar; renk liste ise her halka aralığının rengi ayrıdır."""
         hv = [self.halka(h) for h in halkalar]
-        for a, b in zip(hv, hv[1:]): self.bagla(a, b, parca, renk)
-        if bas is not None: self.kapat(hv[0], bas, parca, renk)
-        if son is not None: self.kapat(hv[-1], son, parca, renk)
+        R = (lambda i: renk[min(i, len(renk) - 1)]) if isinstance(renk, list) else (lambda i: renk)
+        for i, (a, b) in enumerate(zip(hv, hv[1:])): self.bagla(a, b, parca, R(i))
+        if bas is not None: self.kapat(hv[0], bas, parca, R(0))
+        if son is not None: self.kapat(hv[-1], son, parca, R(len(hv) - 2))
         return hv
+
+    def boru(self, dis, ic, parca, renk):
+        """Kalınlığı olan açık uçlu halka (yaka, şal, bant): dış ve iç halkalar iki uçta birleşir."""
+        a, b = [self.halka(h) for h in dis], [self.halka(h) for h in ic]
+        R = (lambda i: renk[min(i, len(renk) - 1)]) if isinstance(renk, list) else (lambda i: renk)
+        for i in range(len(a) - 1):
+            self.bagla(a[i], a[i + 1], parca, R(i)); self.bagla(b[i], b[i + 1], parca, R(i))
+        self.bagla(a[0], b[0], parca, R(0)); self.bagla(a[-1], b[-1], parca, R(len(a) - 2))
+
+    def yama(self, dis, ic, parca, renk):
+        """İki yüzü ve dört kenarı kapalı levha: dis ve ic aynı boyda nokta ızgarası [satır][sütun]."""
+        a, b = [self.halka(s) for s in dis], [self.halka(s) for s in ic]
+        R = renk if callable(renk) else (lambda i, j: renk)
+        m, n = len(a) - 1, len(a[0]) - 1
+        for i in range(m):
+            for j in range(n):
+                self.yuz((a[i][j], a[i][j + 1], a[i + 1][j + 1], a[i + 1][j]), parca, R(i, j))
+                self.yuz((b[i][j], b[i + 1][j], b[i + 1][j + 1], b[i][j + 1]), parca, R(i, j))
+            for j, k in ((0, 0), (n, n - 1)): self.yuz((a[i][j], a[i + 1][j], b[i + 1][j], b[i][j]), parca, R(i, k))
+        for j in range(n):
+            for i, k in ((0, 0), (m, m - 1)): self.yuz((a[i][j], a[i][j + 1], b[i][j + 1], b[i][j]), parca, R(k, j))
 
     def kure(self, m, parca, renk, u, v):
         """Birim küreyi m dönüşümüyle ekler; kutup ekseni z."""
@@ -109,366 +139,358 @@ class Yapici:
                for j in range(u)] for i in range(1, v)]
         self.loft(hs, parca, renk, m @ Vector((0, 0, 1)), m @ Vector((0, 0, -1)))
 
+    def serit(self, yol, normaller, en, kalin, parca, renk):
+        """Yol boyunca giden yassı şerit (askı, kravat, bağ); en sayı ya da nokta başına liste."""
+        hs = []
+        for i, p in enumerate(yol):
+            T = (yol[min(i + 1, len(yol) - 1)] - yol[max(i - 1, 0)]).normalized()
+            N = normaller[i].normalized(); W = T.cross(N).normalized(); N = W.cross(T)
+            e = (en[i] if isinstance(en, (list, tuple)) else en) / 2
+            hs.append([p + W*e, p + W*e + N*kalin, p - W*e + N*kalin, p - W*e])
+        self.loft(hs, parca, renk, sum(hs[0], Vector()) / 4, sum(hs[-1], Vector()) / 4)
 
-def cember(c, X, Y, rx, ry, n, faz=0.0):
-    return [c + X * (rx * math.sin(2*math.pi*j/n + faz)) + Y * (ry * math.cos(2*math.pi*j/n + faz)) for j in range(n)]
+
+def cember(c, X, Yk, rx, ry, n, faz=0.0):
+    return [c + X * (rx * math.sin(2*math.pi*j/n + faz)) + Yk * (ry * math.cos(2*math.pi*j/n + faz)) for j in range(n)]
 
 
 def olcekle(m, x, y, z):
     return m @ Matrix.Diagonal((x, y, z, 1))
 
 
-EX, EY, EZ = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+def tasi(x, y, z):
+    return Matrix.Translation((x, y, z))
 
 
-# ---------------------------------------------------------------- Baş
-def bas_noktasi(O, z, aci, pay=0.0):
+def uc_disi(a, b, pay=.004):
+    """a halkasının b'den uzağa bakan uç noktası."""
+    ca, cb = sum(a, Vector()) / len(a), sum(b, Vector()) / len(b)
+    return ca + (ca - cb).normalized() * pay
+
+
+def bas_noktasi(z, a, pay=0.0):
+    """Başın yüzeyindeki nokta: önü ve arkası farklı derin yumurta kesit; en geniş yer y = 0.02 çizgisi."""
     rx, on, arka = ara(O["bas"], z)
-    # Önü ve arkası farklı derin yumurta kesit; en geniş yer y = 0.02 çizgisi
-    s, c = math.sin(aci), math.cos(aci)
+    s, c = math.sin(a), math.cos(a)
     yc = min(.02, (on + arka) / 2) if z > 1.40 else (on + arka) / 2
     return Vector(((rx + pay) * s, yc + ((on - yc + pay) if c > 0 else (yc - arka + pay)) * c, z))
 
 
-def bas(y, O, Y, K):
+def beden_noktasi(z, a, pay=0.0):
+    """Gövdenin (ve altında sarkan parçaların) yüzeyindeki nokta."""
+    rx, ry, yy = ara(O["beden"], z)
+    return Vector(((rx + pay) * math.sin(a), yy + (ry + pay) * math.cos(a), z))
+
+
+# ---------------------------------------------------------------- Yüz
+def bas(y, K):
     n, m = Y["bas"], Y["basSatir"]
     alt, ust = O["bas"][0][0], O["bas"][-1][0]
     # Satırlar: sakal çizgisi tam bir satıra oturur ve yüzün çevresinde kıvrılır
-    zs = sorted([alt + (ust - alt) * (0.5 - 0.5 * math.cos(math.pi * i / (m - 1))) * 1.0 for i in range(m)])
+    zs = sorted([alt + (ust - alt) * (0.5 - 0.5 * math.cos(math.pi * i / (m - 1))) for i in range(m)])
     ks = min(range(m), key=lambda i: abs(zs[i] - 1.487))
     zs[ks] = 1.487
 
     def cizgi(a):
-        a = abs((a + math.pi) % (2 * math.pi) - math.pi)
+        a = acisal(a)
         return -.014 * (1 - yumusak(.35, .75, a)) - .018 * (yumusak(.35, .7, a) - yumusak(.7, 1.15, a)) + .062 * yumusak(.8, 1.45, a)
     hv = []
     for z in zs:
         w = math.exp(-((z - zs[ks]) / .055) ** 2)
-        hv.append(y.halka([bas_noktasi(O, z + w * cizgi(2*math.pi*j/n), 2*math.pi*j/n) for j in range(n)]))
-
-    for i in range(m - 1):
-        y.bagla(hv[i], hv[i + 1], "bas", "sakal" if K["sakal"] and i < ks else "ten")
-    y.kapat(hv[0], (0, *O["basAlt"]), "bas", "sakal" if K["sakal"] else "ten")
+        hv.append(y.halka([bas_noktasi(z + w * cizgi(2*math.pi*j/n), 2*math.pi*j/n) for j in range(n)]))
+    kirli = K.get("kirliSakal")
+    for i in range(m - 1): y.bagla(hv[i], hv[i + 1], "bas", "sakal" if kirli and i < ks else "ten")
+    y.kapat(hv[0], (0, *O["basAlt"]), "bas", "sakal" if kirli else "ten")
     y.kapat(hv[-1], (0, *O["basUst"]), "bas", "ten")
     # Boyun: iki ucu gövdenin ve başın içinde
     b = O["boyun"]
     y.loft([cember(Vector((0, yy, z)), EX, EY, r, r * .92, Y["uzuv"]) for z, r, yy in b], "boyun", "ten",
            (0, b[0][2], b[0][0] - .01), (0, b[-1][2], b[-1][0] + .01))
-    # Burun: kaşların arasından öne inen damla
-    nb = Y["burun"]
+    # Burun: kaşların arasından öne inen damla. burun = (uzunluk, kalınlık)
+    bu, bk = K.get("burun", (1, 1))
     yol = [(.122, 1.612, .009, .009), (.139, 1.590, .014, .014), (.155, 1.562, .019, .018), (.170, 1.533, .025, .023), (.178, 1.507, .0285, .026),
            (.177, 1.488, .0235, .020), (.174, 1.476, .013, .011)]
-    y.loft([cember(Vector((0, yy, z)), EX, (EY * .8 + EZ * .6 * (1 if i < 4 else .4)).normalized(), rx, ry, nb) for i, (yy, z, rx, ry) in enumerate(yol)],
-           "burun", "tenGolge", (0, .112, 1.622), (0, .172, 1.471))
-    # Kulak, kaş, ağız
-    for s in (1, -1):
-        m4 = Matrix.Translation((s * .131, .012, 1.553)) @ Matrix.Rotation(s * -.35, 4, 'Z') @ Matrix.Rotation(s * .12, 4, 'Y')
+    kk = Vector((0, .125, 1.600))
+    cek = lambda p: kk + (p - kk) * bu
+    y.loft([cember(cek(Vector((0, yy, z))), EX, (EY * .8 + EZ * .6 * (1 if i < 4 else .4)).normalized(), rx * bu * bk, ry * bu * bk, Y["burun"])
+            for i, (yy, z, rx, ry) in enumerate(yol)], "burun", "tenGolge", cek(Vector((0, .112, 1.622))), cek(Vector((0, .172, 1.471))))
+    # Kulak (saç ya da örtü bütünüyle kapatıyorsa kurulmaz)
+    for s in (() if K.get("kulaksiz") else (1, -1)):
+        m4 = tasi(s * .131, .012, 1.553) @ Matrix.Rotation(s * -.35, 4, 'Z') @ Matrix.Rotation(s * .12, 4, 'Y')
         y.kure(olcekle(m4, .016, .026, .038), "kulak", "ten", *Y["kulak"])
+    # Kaş. kas = (kalınlık, dış ucun yüksekliği, yükselme)
+    kal, egim, yuk = K.get("kas", (1, 0, 0))
+    for s in (1, -1):
         kas = []
         for i in range(5):
             t = i / 4
             x = .032 + .062 * t
-            p = bas_noktasi(O, 1.641 + .007 * math.sin(math.pi * t) - .004 * t, math.asin(min(.95, x / .122)), .004)
+            p = bas_noktasi(1.641 + yuk + .007 * math.sin(math.pi * t) + (egim - .004) * t, math.asin(min(.95, x / .122)), .004)
             p.x *= s
-            r = .0095 * (.7 + .5 * math.sin(math.pi * (t * .8 + .12)))
+            r = .0095 * kal * (.7 + .5 * math.sin(math.pi * (t * .8 + .12)))
             kas.append(cember(p, EY, EZ, .008, r, Y["kas"]))
-        y.loft(kas, "kas", "kas", kas_uc(kas[0], kas[1]), kas_uc(kas[-1], kas[-2]))
+        y.loft(kas, "kas", "kas", uc_disi(kas[0], kas[1]), uc_disi(kas[-1], kas[-2]))
+    # Ağız: ince çizgi; Agiz kemiği dikeyde büyütünce açılır. agiz = (en, kalınlık, gülümseme)
+    en, kal, gul = K.get("agiz", (1, 1, 0))
     agiz = []
     for i in range(7):
-        a = -.31 + .62 * i / 6
-        p = bas_noktasi(O, 1.443 - .002 * (abs(i - 3) / 3) ** 2, a, .0005)
-        agiz.append(cember(p, EY, EZ, .0035, .0045 if 0 < i < 6 else .003, 4))
-    y.loft(agiz, "agiz", "dudak", kas_uc(agiz[0], agiz[1]), kas_uc(agiz[-1], agiz[-2]))
+        a, u = (-.31 + .62 * i / 6) * en, abs(i - 3) / 3
+        p = bas_noktasi(1.443 - .002 * u ** 2 + gul * u ** 2, a, .0005)
+        agiz.append(cember(p, EY, EZ, .0035, .0045 * (kal * (1 - .35 * u ** 2) if 0 < i < 6 else .67), 4))
+    y.loft(agiz, "agiz", "dudak", uc_disi(agiz[0], agiz[1]), uc_disi(agiz[-1], agiz[-2]))
 
 
-def kas_uc(a, b):
-    ca, cb = sum(a, Vector()) / len(a), sum(b, Vector()) / len(b)
-    return ca + (ca - cb).normalized() * .004
-
-
-def gozler(y, O, Y):
-    r = O["gozR"]
+def gozler(y, K):
+    r = O["gozR"] * K.get("goz", 1)
     for s, ad in ((1, "R"), (-1, "L")):
         c = Vector((s * O["gozX"], O["gozY"], O["gozZ"]))
-        d = Vector((s * .30, 1, 0)).normalized()
-        q = d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        q = Vector((s * .30, 1, 0)).normalized().to_track_quat('Z', 'Y').to_matrix().to_4x4()
         y.kure(Matrix.Translation(c) @ q @ Matrix.Scale(r, 4), "goz" + ad, "gozaki", *Y["goz"])
         p = Vector((s * .06, 1, -.02)).normalized()
         q = p.to_track_quat('Z', 'Y').to_matrix().to_4x4()
-        y.kure(olcekle(Matrix.Translation(c + p * (r * .93)) @ q, O["bebekR"], O["bebekR"], .0042), "bebek" + ad, "bebek", *Y["bebek"])
+        rb = O["bebekR"] * K.get("goz", 1)
+        y.kure(olcekle(Matrix.Translation(c + p * (r * .93)) @ q, rb, rb, .0042), "bebek" + ad, "bebek", *Y["bebek"])
         # Kapak: gözün arkasında bekleyen yarım kubbe; kemik öne çevirince göz kapanır
         n, rk = Y["kapak"], r * 1.07
-        yan = EX
-        eks = (Matrix.Rotation(math.radians(62), 3, 'X') @ EZ)
-        on = eks.cross(yan).normalized()
-        hs = [cember(c + eks * (rk * math.sin(e)), yan, on, rk * math.cos(e), rk * math.cos(e), n) for e in (0, .5, 1.05)]
+        eks = Matrix.Rotation(math.radians(62), 3, 'X') @ EZ
+        on = eks.cross(EX).normalized()
+        hs = [cember(c + eks * (rk * math.sin(e)), EX, on, rk * math.cos(e), rk * math.cos(e), n) for e in (0, .5, 1.05)]
         y.loft(hs, "kapak" + ad, "tenGolge", c - eks * .001, c + eks * rk)
+        # Kirpik: gözün üst dış kenarında ucu dışa kalkan ince yay
+        if K.get("kirpik"):
+            hs = []
+            for i in range(5):
+                t = i / 4
+                e = math.radians(100 - 92 * t)          # tepeden dış köşeye
+                yon = Vector((s * math.cos(e) * .96, .55, math.sin(e) * .92)).normalized()
+                q2 = c + yon * (r * (1.03 + .22 * yumusak(.62, 1, t))) + EZ * (.006 * yumusak(.6, 1, t))
+                k = .0035 * (.55 + .75 * math.sin(math.pi * min(1, t * .85 + .1)))
+                hs.append(cember(q2, yon, EX.cross(yon).normalized(), k, k, 4))
+            y.loft(hs, "kirpik", "kirpik", uc_disi(hs[0], hs[1], .002), uc_disi(hs[-1], hs[-2], .005))
 
 
-# ---------------------------------------------------------------- Saç
-def dagink_sac(y, O, Y):
-    """Tek kabuk + iri tutamlar; düz gölgeli."""
-    n, m = Y["bas"], Y["sacSatir"]
-
-    def alt_cizgi(a):
-        a = abs((a + math.pi) % (2 * math.pi) - math.pi)
-        z = 1.683 - .012 * yumusak(.2, .7, a)
-        z += (1.590 - 1.671) * yumusak(.85, 1.12, a)          # şakak
-        z += .020 * yumusak(1.45, 1.70, a)                    # kulak üstü
-        return z + (1.428 - 1.610) * yumusak(1.75, 2.35, a)   # ense
-
-    def pay(a):
-        a = abs((a + math.pi) % (2 * math.pi) - math.pi)
-        return .013 + .024 * yumusak(1.4, 2.6, a)
-    hv = []
-    for i in range(1, m + 1):
-        t = i / m
-        h = []
-        for j in range(n):
-            a = 2 * math.pi * j / n
-            za = alt_cizgi(a) + (.009 if j % 2 else -.007)
-            z = 1.757 - (1.757 - za) * t ** 1.45
-            p = bas_noktasi(O, z, a, pay(a) * (.75 + .25 * math.sin(math.pi * t)))
-            p.z += .030 * (1 - t) ** 1.2
-            h.append(p)
-        hv.append(y.halka(h))
-    y.kapat(hv[0], (0, .002, 1.797), "sac", "sac")
-    for a, b in zip(hv, hv[1:]): y.bagla(a, b, "sac", "sac")
-    ic = y.halka([bas_noktasi(O, alt_cizgi(2*math.pi*j/n) + .012, 2*math.pi*j/n, -.006) for j in range(n)])
-    y.bagla(hv[-1], ic, "sac", "sac")
-    y.kapat(ic, (0, .01, 1.68), "sac", "sac")
-    # Tutamlar: açı°, z, boy, en, yön (dışa, yana, yukarı)
-    tut = [(-34, 1.708, .066, .040, (.5, .55, -.75)), (-14, 1.716, .066, .044, (.55, .6, -.70)), (8, 1.716, .064, .044, (.55, .65, -.62)),
-           (28, 1.708, .056, .040, (.6, .7, -.45)), (50, 1.695, .058, .040, (.5, .5, -.8)), (-54, 1.692, .060, .040, (.45, .1, -.9)),
-           (-78, 1.655, .062, .038, (.45, -.2, -.9)), (78, 1.655, .062, .038, (.45, .2, -.9)),
-           (-20, 1.762, .058, .036, (.1, -.5, 1)), (35, 1.768, .066, .034, (.1, .35, 1)), (75, 1.762, .050, .032, (.35, .5, .8)),]
-    # Arka: üst üste binen üç sıra geniş tutam
-    for z, boy, en, dis, aci in ((1.715, .125, .085, .42, (105, 142, 180, 218, 255)), (1.640, .120, .085, .34, (122, 161, 199, 238)),
-                                 (1.560, .110, .080, .26, (142, 180, 218)), (1.610, .085, .055, .40, (100, 260))):
-        tut += [(a, z, boy, en, (dis, .10 if a < 180 else -.10 if a > 180 else 0, -1)) for a in aci]
-    for der, z, boy, en, (dis, yan, yuk) in tut:
-        a = math.radians(der)
-        N = Vector((math.sin(a), math.cos(a), 0))
-        S = Vector((math.cos(a), -math.sin(a), 0))
-        z0 = min(z, 1.750)
-        kok = bas_noktasi(O, z0, a, pay(a) - .010) + EZ * (z - z0)
-        D = (N * dis + S * yan + EZ * yuk).normalized()
-        W = D.cross(N if abs(D.dot(N)) < .9 else EZ).normalized()
-        U = W.cross(D).normalized()
-        if U.dot(N) < 0: U = -U
-        k0 = kok - D * boy * .30
-        k1 = kok + D * boy * .30 + U * .006
-        h = [[k0 + W*en*.5, k0 + U*.017, k0 - W*en*.5, k0 - U*.012], [k1 + W*en*.42, k1 + U*.013, k1 - W*en*.42, k1 - U*.010]]
-        h = [k[:Y["tutam"]] for k in h]
-        y.loft(h, "sac", "sac", k0 - D * .004, kok + D * boy)
-    y.keskin.add("sac")
-
-
-# ---------------------------------------------------------------- Giysiler
-def ust_giysi(y, O, Y):
-    n, a = Y["govde"], Y["kolDelik"]
-    satir = [r for r in O["govde"] if Y["ara"] or r[0] not in (.840,)]
-    if Y["ara"]:
-        ek = [(z, *ara(O["govde"], z)) for z in (1.098, 1.020)]
-        satir = sorted(satir + ek, reverse=True)
-    hv = [y.halka(cember(Vector((0, yy, z)), EX, EY, rx, ry, n)) for z, rx, ry, yy in satir]
-    ust = next(i for i, r in enumerate(satir) if r[0] == 1.255)
-    alt = next(i for i, r in enumerate(satir) if r[0] == 1.136)
-    q = n // 4
-    delik = {(i, (s * q + k) % n) for s in (1, 3) for k in range(-a // 2, a // 2) for i in range(ust, alt)}
-    for i in range(len(hv) - 1):
-        for j in range(n):
-            if (i, j) in delik: continue
-            y.yuz((hv[i][j], hv[i][(j + 1) % n], hv[i + 1][(j + 1) % n], hv[i + 1][j]), "ust", "ust")
-    # Yaka ve etek: içeri kıvrılıp kapanır
-    z, rx, ry, yy = satir[0]
-    ic = y.halka(cember(Vector((0, yy, z - .004)), EX, EY, rx - .010, ry - .010, n))
-    y.bagla(hv[0], ic, "ust", "ust"); y.kapat(ic, (0, yy, z - .03), "ust", "ust")
-    z, rx, ry, yy = satir[-1]
-    ic = y.halka(cember(Vector((0, yy, z + .002)), EX, EY, rx - .014, ry - .014, n))
-    y.bagla(hv[-1], ic, "ust", "ust"); y.kapat(ic, (0, yy, z + .05), "ust", "ust")
-    # Kollar: gövdedeki açıklığın kenarına kaynar
-    for s, m in ((1, q), (-1, 3 * q)):
-        yon = 1 if s > 0 else -1
-        kenar = [hv[ust][(m - k * yon) % n] for k in range(0, a // 2 + 1)]
-        kenar += [hv[i][(m - a // 2 * yon) % n] for i in range(ust + 1, alt)]
-        kenar += [hv[alt][(m - k * yon) % n] for k in range(a // 2, -a // 2 - 1, -1)]
-        kenar += [hv[i][(m + a // 2 * yon) % n] for i in range(alt - 1, ust, -1)]
-        kenar += [hv[ust][(m + k * yon) % n] for k in range(a // 2, 0, -1)]
-        N = len(kenar)
-        onceki = kenar
-
-        def hal(x, rz, ry):
-            return [Vector((s * x, ry * math.sin(2*math.pi*j/N), O["kolZ"] + rz * math.cos(2*math.pi*j/N))) for j in range(N)]
-        xs = [(.178, .056, .062), (.205, .054, .056), (.245, .052, .053), (O["kolagzi"], .053, .053)]
-        if Y["ara"]: xs.insert(2, (.225, .053, .054))
-        for x, rz, ry in xs:
-            h = y.halka(hal(x, rz, ry)); y.bagla(onceki, h, "ust", "ust"); onceki = h
-        h = y.halka(hal(O["kolagzi"] - .002, .042, .042)); y.bagla(onceki, h, "ust", "ust")
-        y.kapat(h, (s * (O["kolagzi"] - .04), 0, O["kolZ"]), "ust", "ust")
-
-
-def alt_giysi(y, O, Y):
-    n = Y["govde"]
-    satir = list(O["kalca"])
-    if Y["ara"]: satir = sorted(satir + [(.725, *ara(O["kalca"], .725))], reverse=True)
-    hv = [y.halka(cember(Vector((0, yy, z)), EX, EY, rx, ry, n)) for z, rx, ry, yy in satir]
-    for a, b in zip(hv, hv[1:]): y.bagla(a, b, "alt", "alt")
-    y.kapat(hv[0], (0, satir[0][3], satir[0][0] + .01), "alt", "alt")
-    son, yar = hv[-1], n // 2
-    ag = [y.bm.verts.new((0, yy, O["agZ"] + dz)) for yy, dz in ((.055, .004), (0, 0), (-.050, .004))]
-    for s in (1, -1):
-        # Bacak halkası: yarım kalça halkası + ağ çizgisi
-        dis = [son[(s * k) % n] for k in range(yar + 1)]
-        halka = dis + ag[::-1]
-        N = len(halka)
-        ac = [math.pi * k / yar * .86 for k in range(yar + 1)] + [math.pi * (.86 + 1.14 * k / 4) for k in (1, 2, 3)]
-        ac = [t + .07 * math.pi for t in ac]
-        onceki = halka
-        zs = [.655, .610, O["paca"]] if not Y["ara"] else [.665, .630, .580, O["paca"]]
-        for z in zs:
-            t = (O["agZ"] - z) / (O["agZ"] - O["paca"])
-            r = O["pacaR"] + .010 * (1 - t)
-            c = Vector((s * (O["bacakX"] - .010 * (1 - max(0, t))), .002, z))
-            h = y.halka([c + Vector((s * r * math.sin(t2), r * 1.08 * math.cos(t2), 0)) for t2 in ac])
-            y.bagla(onceki, h, "alt", "alt"); onceki = h
-        c = Vector((s * O["bacakX"], .002, O["paca"] + .002))
-        h = y.halka([c + Vector((s * .046 * math.sin(t2), .050 * math.cos(t2), 0)) for t2 in ac])
-        y.bagla(onceki, h, "alt", "alt"); y.kapat(h, c + EZ * .04, "alt", "alt")
-
-
-# ---------------------------------------------------------------- Kol, el, bacak, ayak, terlik
-def kollar(y, O, Y):
-    n, z = Y["uzuv"], O["kolZ"]
-    D, B = O["dirsekX"], O["bilekX"]
+# ---------------------------------------------------------------- Kol ve bacak
+def kollar(y, K):
+    n, z, D, B = Y["uzuv"], O["kolZ"], O["dirsekX"], O["bilekX"]
+    bas_x = {"uzun": .500, "siyrik": D - .055}.get(K.get("ust", {}).get("kol", "kisa"), .250)
+    el = K.get("eldiven") or "ten"
     for s in (1, -1):
         def hal(x, rz, ry, yy=0.0, dz=0.0): return [Vector((s * x, yy + ry * math.cos(2*math.pi*j/n), z + dz + rz * math.sin(2*math.pi*j/n))) for j in range(n)]
         k = [(.250, .034, .034), (D - .035, .031, .031), (D, .030, .031), (D + .035, .029, .029), (.505, .026, .026), (B - .02, .0235, .025), (B + .010, .023, .028)]
-        if Y["ara"]: k.insert(1, (.325, .0325, .0325))
+        k = [r for r in k if r[0] >= bas_x - 1e-6]
         # El: yassılaşan eldiven, avuç aşağı bakar
         e = O["elBoy"]
+        bilek = len(k) - 2
         k += [(B + e*.27, .021, .041, .003, -.002), (B + e*.62, .018, .041, .001, -.006), (B + e*.90, .013, .027, -.003, -.010)]
-        y.loft([hal(*r) for r in k], "kol", "ten", (s * .22, 0, z), (s * (B + e), -.004, z - .012))
+        if K.get("eldiven"): k = [(r[0], r[1] * 1.12, r[2] * 1.10, *r[3:]) if i >= bilek else r for i, r in enumerate(k)]
+        y.loft([hal(*r) for r in k], "kol", ["ten" if i < bilek else el for i in range(len(k) - 1)], (s * (k[0][0] - .03), 0, z), (s * (B + e), -.004, z - .012))
         # Başparmak: avucun önünden çıkan ayrı kapsül
         p0, p1 = Vector((s * (B + e*.20), .018, z - .003)), Vector((s * (B + e*.55), .068, z - .008))
         ek = (p1 - p0).normalized(); X = ek.cross(EZ).normalized(); Z = X.cross(ek)
         y.loft([cember(p0.lerp(p1, t), X, Z, r, r * .92, Y["basparmak"]) for t, r in ((0, .014), (.72, .0145), (.95, .009))],
-               "kol", "ten", p0 - ek * .006, p1 + ek * .004)
+               "kol", el, p0 - ek * .006, p1 + ek * .004)
 
 
-def bacaklar(y, O, Y, K):
-    n, na = Y["uzuv"], Y["ayak"]
+def ayak_ekseni(s):
+    """Ayağın merkezi, ileri ve yan yönü (hafif dışa döner)."""
     ac = .20
+    return Vector((s * (O["bacakX"] + .002), .002, 0)), Vector((s * math.sin(ac), math.cos(ac), 0)), Vector((math.cos(ac), -s * math.sin(ac), 0)), ac
+
+
+def bacaklar(y, K):
+    """Çıplak bacak ve (ayakkabı yoksa) ayak. corap = (renk, halka sırası): bilekten yukarı renk."""
+    n, dz = Y["uzuv"], O["dizZ"]
+    ayakli = K.get("ayak", {}).get("tur") in (None, "terlik", "babet", "sandalet")
+    if K.get("alt", {}).get("tur") == "pantolon" and not ayakli: return
+    corap = K.get("corap")
     for s in (1, -1):
-        bx = s * (O["bacakX"] + .002)
-        # Ayak yönü hafif dışa
-        F = Vector((s * math.sin(ac), math.cos(ac), 0)); X = Vector((math.cos(ac), -s * math.sin(ac), 0))
-        dz = O["dizZ"]
+        c0, F, X, ac = ayak_ekseni(s)
+        bx = c0.x
         k = [(.560, .040), (dz + .040, .0365), (dz, .0355), (dz - .040, .034), (.250, .0305), (O["bilekZ"] + .015, .0275)]
         hs = [cember(Vector((bx, .002, z)), EX, EY, r, r, n) for z, r in k]
-        # Topuktan öne dönen ayak: aynı halka sayısı, kesintisiz yüzey
-        c0 = Vector((bx, .002, 0))
-        for (ile, z, egim, rx, ry) in ((.004, .078, 18, .031, .036), (.030, .054, 54, .037, .036), (.085, .042, 82, .041, .021), (.122, .038, 90, .038, .016), (.146, .035, 90, .028, .0115)):
-            e = math.radians(egim)
-            Yk = F * math.cos(e) + EZ * math.sin(e)
-            hs.append(cember(c0 + F * ile + EZ * z, X, Yk, rx, ry, n))
-        y.loft(hs, "bacak", "ten", (bx, .002, .61), c0 + F * .155 + EZ * .034)
-        # Topuk
-        m4 = Matrix.Translation(c0 - F * .010 + EZ * .050) @ Matrix.Rotation(-s * ac, 4, 'Z')
-        y.kure(olcekle(m4, .0305, .033, .028), "bacak", "ten", na, 4 if not Y["ara"] else 5)
-        if K["ayak"] == "terlik": terlik(y, Y, c0, F, X)
+        if ayakli:
+            # Topuktan öne dönen ayak: aynı halka sayısı, kesintisiz yüzey
+            for ile, z, egim, rx, ry in ((.004, .078, 18, .031, .036), (.030, .054, 54, .037, .036), (.085, .042, 82, .041, .021), (.122, .038, 90, .038, .016), (.146, .035, 90, .028, .0115)):
+                e = math.radians(egim)
+                hs.append(cember(c0 + F * ile + EZ * z, X, F * math.cos(e) + EZ * math.sin(e), rx, ry, n))
+            son = c0 + F * .155 + EZ * .034
+        else:
+            hs.append(cember(Vector((bx, .002, .050)), EX, EY, .028, .028, n)); son = c0 + EZ * .040
+        renk = ["ten"] * (len(hs) - 1)
+        if corap:
+            for i in range(corap[1], len(renk)): renk[i] = corap[0]
+        y.loft(hs, "bacak", renk, (bx, .002, .61), son)
+        if ayakli:
+            m4 = Matrix.Translation(c0 - F * .010 + EZ * .050) @ Matrix.Rotation(-s * ac, 4, 'Z')
+            y.kure(olcekle(m4, .0305, .033, .028), "bacak", renk[-1], Y["ayak"], 4)
 
 
-def terlik(y, Y, c0, F, X):
-    n = Y["ayak"] + 4
-    def iz(z, pay): # taban izi: önde geniş, topukta dar
-        h = []
-        for j in range(n):
-            t = 2 * math.pi * j / n
-            en = .043 + .008 * math.cos(t)
-            h.append(c0 + F * (.047 + (.112 + pay) * math.cos(t)) + X * ((en + pay) * math.sin(t)) + EZ * z)
-        return h
-    y.loft([iz(.000, -.003), iz(.017, 0), iz(.024, -.004)], "terlik", "terlik", c0 + F * .047, c0 + F * .047 + EZ * .024)
-    # Bant: parmak arasından iki yana inen iki kol
-    uc = c0 + F * .110 + EZ * .060
-    for s in (1, -1):
-        yol = [c0 + F * .122 + EZ * .045, uc, c0 + F * .086 + X * s * .024 + EZ * .062, c0 + F * .058 + X * s * .041 + EZ * .049, c0 + F * .036 + X * s * .046 + EZ * .018]
-        hs = []
-        for i, p in enumerate(yol):
-            T = (yol[min(i + 1, 4)] - yol[max(i - 1, 0)]).normalized()
-            A = T.cross(EZ if abs(T.z) < .9 else F).normalized(); B = A.cross(T)
-            hs.append(cember(p, A, B, .0080, .0060, Y["bant"]))
-        y.loft(hs, "bant", "terlikBant", yol[0] - EZ * .002, yol[-1] - EZ * .002)
+# ---------------------------------------------------------------- Siluet: temel gövdeyi kişinin ölçüsüne büker
+SILUET = {
+    "erkek": dict(),
+    "kadin": dict(ayak=.88, bacak=.97, govde=.90, boyun=1.10, bas=.93, kol=.90, uzuv=.86, yuz=(.97, .86, 1.0),
+                  en=[(0, .88, .88, 0), (.45, .90, .90, 0), (.735, .95, .88, 0), (.82, .95, .86, -.004), (.90, .86, .80, -.006), (.98, .76, .74, -.004),
+                      (1.06, .80, .82, .002), (1.136, .84, .92, .008), (1.197, .83, .88, .002), (1.255, .82, .86, 0), (1.29, .86, .88, 0), (1.40, .88, .88, 0)]),
+    "iri": dict(ayak=1.06, bacak=.95, govde=1.03, boyun=.80, bas=1.02, kol=1.0, uzuv=1.24, yuz=(1.06, 1.14, 1.0),
+                en=[(0, 1.08, 1.06, 0), (.45, 1.14, 1.16, 0), (.735, 1.24, 1.18, .004), (.82, 1.36, 1.34, .014), (.92, 1.42, 1.42, .020), (1.02, 1.40, 1.38, .014),
+                    (1.136, 1.32, 1.24, .002), (1.197, 1.26, 1.18, 0), (1.255, 1.20, 1.14, 0), (1.29, 1.18, 1.16, 0), (1.40, 1.18, 1.16, 0)]),
+    "cocuk": dict(ayak=.76, bacak=.60, govde=.60, boyun=.66, bas=.82, kol=.60, uzuv=.74, yuz=(1.03, 1.08, .97),
+                  en=[(0, .74, .74, 0), (.45, .72, .74, 0), (.735, .69, .69, 0), (.90, .67, .69, .003), (1.06, .66, .70, .002), (1.197, .64, .70, 0), (1.29, .70, .72, 0), (1.40, .74, .74, 0)]),
+    "yasli": dict(ayak=.95, bacak=.89, govde=.90, boyun=.78, bas=.97, kol=.92, uzuv=.88, kambur=.055, yuz=(.98, .95, 1.02),
+                  en=[(0, .94, .94, 0), (.45, .92, .92, 0), (.735, .98, .96, 0), (.86, 1.0, 1.0, .004), (1.0, .98, 1.0, .002), (1.136, .92, 1.0, -.006), (1.197, .90, 1.0, -.012),
+                      (1.29, .92, .94, -.004), (1.40, .92, .92, 0)]),
+}
+BAS_KOKU = Vector((0, .024, 1.385))
+BAS_PARCALARI = ("bas", "burun", "kulak", "kas", "agiz", "sac", "sapka", "gozluk", "biyik", "sakalK", "kirpik", "kupe", "goz", "bebek", "kapak")
+
+
+def bas_parcasi(parca):
+    return any(parca == b or (b in ("goz", "bebek", "kapak") and parca[:-1] == b) for b in BAS_PARCALARI)
+
+
+class Bukum:
+    """Temel gövdedeki noktayı kişinin gövdesine taşır; kemikler de aynı yoldan geçer."""
+
+    def __init__(self, siluet, boy=1.0, **ek):
+        v = dict(ayak=1, bacak=1, govde=1, boyun=1, bas=1, kol=1, uzuv=1, kambur=0, yuz=(1, 1, 1), en=[(0, 1, 1, 0), (1.4, 1, 1, 0)], kilo=1)
+        v.update(SILUET[siluet]); v.update(ek)
+        self.v, self.boy = v, boy
+        za = .095 * v["ayak"]; zh = za + (.735 - .095) * v["bacak"]; zt = zh + (1.28 - .735) * v["govde"]; zn = zt + (1.385 - 1.28) * v["boyun"]
+        self.basamak = [(0, 0), (.095, za), (.735, zh), (1.28, zt), (1.385, zn), (1.80, zn + .415 * v["boyun"])]
+        self.kok = self.govde(BAS_KOKU)
+
+    def z(self, z):
+        b = self.basamak
+        for (a0, b0), (a1, b1) in zip(b, b[1:]):
+            if z <= a1: return b0 + (b1 - b0) * (z - a0) / (a1 - a0)
+        return b[-1][1]
+
+    def govde(self, p):
+        fx, fy, oy = ara(self.v["en"], p.z)
+        k = self.v["kilo"]
+        if k != 1:   # kilo yalnızca karında
+            w = math.exp(-((p.z - .92) / .16) ** 2); fx *= 1 + (k - 1) * w; fy *= 1 + (k - 1) * w * 1.15
+        return Vector((p.x * fx, p.y * fy + oy + self.v["kambur"] * yumusak(.95, 1.385, p.z), self.z(p.z)))
+
+    def kol(self, p):
+        X0, kz = O["omuzX"], O["kolZ"]
+        o = self.govde(Vector((X0, 0, kz)))
+        u = self.v["uzuv"]
+        return Vector((math.copysign(o.x + (abs(p.x) - X0) * self.v["kol"], p.x), o.y + p.y * u, o.z + (p.z - kz) * u))
+
+    def bas(self, p):
+        en, cene, boy = self.v["yuz"]
+        q = p - BAS_KOKU
+        f = en * (cene + (1 - cene) * yumusak(1.40, 1.55, p.z))
+        return self.kok + Vector((q.x * f, q.y, q.z * boy)) * self.v["bas"]
+
+    def __call__(self, parca, p):
+        if bas_parcasi(parca): r = self.bas(p)
+        elif parca == "kol": r = self.kol(p)
+        elif parca == "boyun":
+            r = self.govde(p).lerp(self.bas(p), yumusak(1.31, 1.385, p.z))
+        else:
+            w = yumusak(.152, .205, abs(p.x)) if p.z > 1.03 else 0
+            r = self.govde(p)
+            if w > 0: r = r.lerp(self.kol(p), w)
+        return r * self.boy
 
 
 # ---------------------------------------------------------------- İskelet
 # Bütün insanlarda aynı kemik adları; konumlar ölçüden gelir. Unity'de Humanoid (KarakterIceAktarici eşler).
-def kemikler(O):
+def kemikler(B):
     kz = O["kolZ"]
-    k = [("Kalca", None, (0, .005, .760), (0, .005, .860)), ("Omurga", "Kalca", (0, .005, .860), (0, .005, 1.020)),
-         ("Gogus", "Omurga", (0, .005, 1.020), (0, .008, 1.235)), ("Boyun", "Gogus", (0, .010, 1.235), (0, .024, 1.385)),
-         ("Bas", "Boyun", (0, .024, 1.385), (0, .024, 1.760))]
+    g, k_, b = "ust", "kol", "bas"
+    k = [("Kalca", None, g, (0, .005, .760), (0, .005, .860)), ("Omurga", "Kalca", g, (0, .005, .860), (0, .005, 1.020)),
+         ("Gogus", "Omurga", g, (0, .005, 1.020), (0, .008, 1.235)), ("Boyun", "Gogus", g, (0, .010, 1.235), (0, .024, 1.385)),
+         ("Bas", "Boyun", b, (0, .024, 1.385), (0, .024, 1.760)), ("Agiz", "Bas", b, (0, .138, 1.443), (0, .188, 1.443))]
     for s, t in ((1, "_R"), (-1, "_L")):
         bx = s * (O["bacakX"] + .002)
-        k += [("Omuz" + t, "Gogus", (s * .035, .005, kz + .012), (s * O["omuzX"], 0, kz)), ("UstKol" + t, "Omuz" + t, (s * O["omuzX"], 0, kz), (s * O["dirsekX"], -.002, kz)),
-              ("AltKol" + t, "UstKol" + t, (s * O["dirsekX"], -.002, kz), (s * O["bilekX"], 0, kz)), ("El" + t, "AltKol" + t, (s * O["bilekX"], 0, kz), (s * (O["bilekX"] + .10), 0, kz)),
-              ("Esya" + t, "El" + t, (s * (O["bilekX"] + .085), .010, kz - .025), (s * (O["bilekX"] + .085), .060, kz - .025)),
-              ("UstBacak" + t, "Kalca", (bx * .92, .002, O["kalcaEklemZ"]), (bx, .006, O["dizZ"])), ("AltBacak" + t, "UstBacak" + t, (bx, .006, O["dizZ"]), (bx, .002, O["bilekZ"])),
-              ("Ayak" + t, "AltBacak" + t, (bx, .002, O["bilekZ"]), (bx + s * .020, .100, .035)), ("Parmak" + t, "Ayak" + t, (bx + s * .020, .100, .035), (bx + s * .030, .150, .030)),
-              ("GozKapak" + t, "Bas", (s * O["gozX"], O["gozY"], O["gozZ"]), (s * O["gozX"], O["gozY"] + .05, O["gozZ"]))]
-    return k
+        k += [("Omuz" + t, "Gogus", g, (s * .035, .005, kz + .012), (s * O["omuzX"], 0, kz)), ("UstKol" + t, "Omuz" + t, k_, (s * O["omuzX"], 0, kz), (s * O["dirsekX"], -.002, kz)),
+              ("AltKol" + t, "UstKol" + t, k_, (s * O["dirsekX"], -.002, kz), (s * O["bilekX"], 0, kz)), ("El" + t, "AltKol" + t, k_, (s * O["bilekX"], 0, kz), (s * (O["bilekX"] + .10), 0, kz)),
+              ("Esya" + t, "El" + t, k_, (s * (O["bilekX"] + .085), .010, kz - .025), (s * (O["bilekX"] + .085), .060, kz - .025)),
+              ("UstBacak" + t, "Kalca", g, (bx * .92, .002, O["kalcaEklemZ"]), (bx, .006, O["dizZ"])), ("AltBacak" + t, "UstBacak" + t, g, (bx, .006, O["dizZ"]), (bx, .002, O["bilekZ"])),
+              ("Ayak" + t, "AltBacak" + t, g, (bx, .002, O["bilekZ"]), (bx + s * .020, .100, .035)), ("Parmak" + t, "Ayak" + t, g, (bx + s * .020, .100, .035), (bx + s * .030, .150, .030)),
+              ("GozKapak" + t, "Bas", b, (s * O["gozX"], O["gozY"], O["gozZ"]), (s * O["gozX"], O["gozY"] + .05, O["gozZ"]))]
+    sonuc = []
+    for ad, ust, tur, a, c in k:
+        A, C = B(tur, Vector(a)), B(tur, Vector(c))
+        if ad == "Boyun": C = B("bas", Vector(c))
+        if ad[:4] == "Omuz": C = B("kol", Vector(c))
+        sonuc.append((ad, ust, A, C))
+    return sonuc
 
 
-def iskelet_kur(O):
+def iskelet_kur(B):
     arm = bpy.data.armatures.new("Iskelet")
     ia = bpy.data.objects.new("Iskelet", arm)
     bpy.context.scene.collection.objects.link(ia)
     bpy.context.view_layer.objects.active = ia
     bpy.ops.object.mode_set(mode='EDIT')
-    for ad, ust, a, b in kemikler(O):
+    for ad, ust, a, b in kemikler(B):
         e = arm.edit_bones.new(ad); e.head, e.tail = a, b
         if ust: e.parent = arm.edit_bones[ust]
     bpy.ops.object.mode_set(mode='OBJECT')
     return ia
 
 
-def agirlik(O, parca, p):
-    """Parça ve konumdan kemik ağırlığı; en çok 3 kemik."""
+def agirlik(parca, p):
+    """Parça ve temel gövdedeki konumdan kemik ağırlığı; en çok 4 kemik."""
     t = "_R" if p.x > 0 else "_L"
     x, z = abs(p.x), p.z
-    if parca in ("bas", "burun", "kulak", "kas", "agiz", "sac") or parca[:3] in ("goz", "beb"): return {"Bas": 1}
+    if parca == "agiz": return {"Agiz": 1}
     if parca[:5] == "kapak": return {"GozKapak_" + parca[-1]: 1}
+    if bas_parcasi(parca): return {"Bas": 1}
     if parca == "boyun":
         b, g = yumusak(1.33, 1.40, z), 1 - yumusak(1.215, 1.275, z)
         return {"Bas": b, "Boyun": max(0, 1 - b - g), "Gogus": g}
+    if parca == "yaka": return {"Gogus": 1}
+    if parca in ("esya_R", "esya_L"): return {"Esya" + parca[-2:]: 1}
     if parca == "kol":
         a, e = yumusak(O["dirsekX"] - .045, O["dirsekX"] + .045, x), yumusak(O["bilekX"] - .030, O["bilekX"] + .030, x)
         return {"UstKol" + t: 1 - a, "AltKol" + t: a * (1 - e), "El" + t: a * e}
-    if parca in ("terlik", "bant"):
+    if parca == "taban":
         w = yumusak(.085, .125, p.y); return {"Ayak" + t: 1 - w, "Parmak" + t: w}
     if parca == "bacak":
         d, b = 1 - yumusak(O["dizZ"] - .050, O["dizZ"] + .050, z), 1 - yumusak(O["bilekZ"] - .020, O["bilekZ"] + .035, z)
         u = yumusak(.085, .125, p.y) * b
         return {"UstBacak" + t: 1 - d, "AltBacak" + t: d * (1 - b), "Ayak" + t: d * b * (1 - u), "Parmak" + t: d * b * u}
-    if parca == "ust":
-        kol = yumusak(.105, .205, x) * yumusak(1.07, 1.15, z)
-        g, k = yumusak(.970, 1.090, z), 1 - yumusak(.815, .930, z)
-        return {"UstKol" + t: kol, "Gogus": g * (1 - kol), "Omurga": (1 - g) * (1 - k) * (1 - kol), "Kalca": k * (1 - g) * (1 - kol)}
     if parca == "alt":
+        # Pantolon ve şort: kalçadan bacağa, dizden aşağıya
         yan = yumusak(-.02, .05, x)
         b = (1 - yumusak(.640, .790, z)) * (.5 + .5 * yan)
         if x < .004: return {"Kalca": 1 - b * .8, "UstBacak_R": b * .4, "UstBacak_L": b * .4}
-        return {"Kalca": 1 - b, "UstBacak" + t: b}
+        d = 1 - yumusak(O["dizZ"] - .050, O["dizZ"] + .050, z)
+        return {"Kalca": 1 - b, "UstBacak" + t: b * (1 - d), "AltBacak" + t: b * d}
+    if parca in ("ust", "kabuk", "etek"):
+        if z < .80:
+            # Etek, önlük ve ceket ucu: iki bacağın arasında yumuşak geçer, dizden aşağısı alt bacağa bağlanır
+            b = 1 - yumusak(.640, .790, z)      # pantolonla aynı: oturunca altındaki dışarı taşmaz
+            r = yumusak(-.11, .11, p.x)
+            d = (1 - yumusak(O["dizZ"] - .06, O["dizZ"] + .06, z)) * .9
+            if d > .02: return {"UstBacak_R": r * (1 - d), "UstBacak_L": (1 - r) * (1 - d), "AltBacak_R": r * d, "AltBacak_L": (1 - r) * d}
+            return {"Kalca": 1 - b, "UstBacak_R": b * r, "UstBacak_L": b * (1 - r)}
+        kol = yumusak(.105, .205, x) * max(yumusak(1.07, 1.15, z), yumusak(.175, .215, x) if z > 1.03 else 0)
+        a = yumusak(O["dirsekX"] - .045, O["dirsekX"] + .045, x)
+        g, k = yumusak(.970, 1.090, z), 1 - yumusak(.815, .930, z)
+        if a > .004: return {"UstKol" + t: kol * (1 - a), "AltKol" + t: kol * a}
+        return {"UstKol" + t: kol, "Gogus": g * (1 - kol), "Omurga": (1 - g) * (1 - k) * (1 - kol), "Kalca": k * (1 - g) * (1 - kol)}
     raise KeyError(parca)
 
 
 # ---------------------------------------------------------------- Üretim
-KADRO = {
-    "HamakBaba01": dict(sakal=True, sac=dagink_sac, ayak="terlik"),
-}
+def renk_tablosu(K):
+    t = K.get("ten", 1)
+    r = {"ten": (6, t), "tenGolge": (6, 8 + t), "dudak": (6, min(15, 9 + t)), "gozaki": (3, 2), "bebek": (3, 0), "kirpik": (3, 0),
+         "sac": (8, 3), "sakal": (10, 11), "ust": (10, 6), "alt": (0, 6)}
+    r.update(K.get("renk", {}))
+    r.setdefault("kas", r["sac"])
+    return r
 
 
 def materyal():
+    m = bpy.data.materials.get("Karakter")
+    if m: return m
     img = bpy.data.images.load(PALET_YOLU, check_existing=True)
     m = bpy.data.materials.new("Karakter"); m.use_nodes = True
     nt = m.node_tree
@@ -478,16 +500,22 @@ def materyal():
     return m
 
 
-def uret(ad, ucgen, olcu=None):
-    O, Y, K = dict(OLCU, **(olcu or {})), YOGUNLUK[ucgen], KADRO[ad]
-    y = Yapici()
-    bas(y, O, Y, K); gozler(y, O, Y); K["sac"](y, O, Y); ust_giysi(y, O, Y); alt_giysi(y, O, Y); kollar(y, O, Y); bacaklar(y, O, Y, K)
+def uret(ad, K, giydir):
+    """Kişiyi kurar. giydir(y, K): saç, şapka, giysi ve aksesuar parçalarını ekler (InsanParca.giydir)."""
+    y = Yapici(renk_tablosu(K))
+    bas(y, K); gozler(y, K); giydir(y, K); kollar(y, K); bacaklar(y, K)
     bm = y.bm
     for v in [v for v in bm.verts if not v.link_faces]: bm.verts.remove(v)   # kol açıklığının ortası
+    # Ağırlık temel gövdede hesaplanır, sonra nokta kişinin gövdesine taşınır
+    B = Bukum(K.get("siluet", "erkek"), K.get("boy", 1.0), **K.get("bukum", {}))
+    bm.verts.index_update()
+    parca = {v.index: y.adlar[v.link_faces[0][y.parca]] for v in bm.verts}
+    agr = {v.index: agirlik(parca[v.index], v.co) for v in bm.verts}
+    for v in bm.verts: v.co = B(parca[v.index], v.co)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     uv = bm.loops.layers.uv.new("UVMap")
     for f in bm.faces:
-        s, k = RENK[y.renkler[f[y.renk]]]
+        s, k = y.renkler[f[y.renk]]
         for l in f.loops: l[uv].uv = ((k * 16 + 8) / 256, 1 - (s * 16 + 8) / 256)
     # Keskin kenar: renk sınırı değil biçim kırığı (kol ağzı, etek, taban) ve saç yüzeyleri. Sakal çizgisi yumuşak kalır.
     for e in bm.edges:
@@ -496,24 +524,22 @@ def uret(ad, ucgen, olcu=None):
         if e.calc_face_angle(0) > math.radians(esik): e.smooth = False
     # Denetim: açık kenar, dişli renk sınırı, parça başına üçgen
     acik = sum(1 for e in bm.edges if len(e.link_faces) != 2)
-    disli = sum(1 for f in bm.faces if sum(1 for e in f.edges for g in e.link_faces if g is not f and g[y.renk] != f[y.renk]) >= 2)
+    disli = sum(1 for f in bm.faces if sum(1 for e in f.edges for g in e.link_faces if g is not f and g[y.renk] != f[y.renk]) >= 2 and len(f.verts) == 3)
     say = {}
     for f in bm.faces: say[y.adlar[f[y.parca]]] = say.get(y.adlar[f[y.parca]], 0) + len(f.verts) - 2
-    bm.verts.index_update()
-    parca = {v.index: y.adlar[v.link_faces[0][y.parca]] for v in bm.verts}
     me = bpy.data.meshes.new(ad); bm.to_mesh(me); bm.free()
     me.materials.append(materyal())
     ob = bpy.data.objects.new(ad, me); bpy.context.scene.collection.objects.link(ob)
-    ia = iskelet_kur(O)
+    ia = iskelet_kur(B)
     for v in me.vertices:
-        w = {k: a for k, a in agirlik(O, parca[v.index], v.co).items() if a > .004}
+        w = {k: a for k, a in agr[v.index].items() if a > .004}
         top = sum(w.values())
         for k, a in w.items(): (ob.vertex_groups.get(k) or ob.vertex_groups.new(name=k)).add([v.index], a / top, 'REPLACE')
     ob.parent = ia
     ob.modifiers.new("Iskelet", 'ARMATURE').object = ia
-    print("INSAN", ad, ucgen, "üçgen", sum(say.values()), "nokta", len(me.vertices), "açık kenar", acik, "dişli yüz", disli,
-          "en çok kemik", max(len(v.groups) for v in me.vertices), "boy %.3f" % max(v.co.z for v in me.vertices))
-    print("PARCA", sorted(say.items(), key=lambda t: -t[1]))
+    print("INSAN", ad, "üçgen", sum(say.values()), "nokta", len(me.vertices), "açık", acik, "dişli", disli,
+          "kemik", max(len(v.groups) for v in me.vertices), "boy %.2f" % max(v.co.z for v in me.vertices), "alt %.3f" % min(v.co.z for v in me.vertices),
+          " ".join("%s:%d" % t for t in sorted(say.items(), key=lambda t: -t[1])[:7]))
     return ob, ia
 
 
@@ -525,11 +551,4 @@ def fbx_yaz(yol, nesneler):
 
 
 def temizle():
-    bpy.ops.wm.read_factory_settings(use_empty=True) if bpy.app.background else None
-
-
-if __name__ == "__main__" and "--" in sys.argv:
-    a = sys.argv[sys.argv.index("--") + 1:]
-    temizle()
-    nesneler = uret(a[0], int(a[1]))
-    fbx_yaz(os.path.abspath(a[2]), list(nesneler))
+    if bpy.app.background: bpy.ops.wm.read_factory_settings(use_empty=True)

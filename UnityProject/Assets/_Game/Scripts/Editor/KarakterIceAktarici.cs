@@ -9,11 +9,13 @@ namespace Storky.Editor
     // ayni iskeletin avatarini kopyalar ve klipleri adlandirir, donguleri isaretler.
     // Insanlar (Models/Karakterler/Insanlar) Humanoid'dir: her model kendi avatarini kurar, hareketler
     // Insan_Animasyonlar.fbx'ten ortak gelir ve her boya uyarlanir.
+    // Kucuk kuslar (Models/Karakterler/Kuslar) Generic'tir: klipler Kus<Govde>_Animasyonlar.fbx'ten kemik yoluyla baglanir.
     public class KarakterIceAktarici : AssetPostprocessor
     {
         // Yollar
         const string karakterOnek = "Assets/_Game/Models/Karakterler/";
         const string insanOnek = "Assets/_Game/Models/Karakterler/Insanlar/";
+        const string kusOnek = "Assets/_Game/Models/Karakterler/Kuslar/";
         const string animasyonSonEki = "_Animasyonlar.fbx";
         const string avatarKaynagi = "Assets/_Game/Models/Karakterler/Storky.fbx";
         const string percyOnek = "Percy";
@@ -26,7 +28,15 @@ namespace Storky.Editor
             "Bekleme", "Yurume", "Kosma", "HavadaDusme", "Suzulme", "Itme", "Fren", "Parasut", "Batma",
             "BurunYukari", "BurunAsagi", "HizliSuzulme", "Tasima", "Kapaklanma",
             "Konusma", "Sevinc", "Calisma",
-            "Oturma", "Yatma"
+            "Oturma", "Yatma", "Anlatma", "OturmaSohbet", "OturmaUyuklama",
+            "Saticilik", "Supurme", "Sulama", "BalikTutma", "Calgi", "AgOnarma", "KumOynama",
+            "Gagalama", "KanatCirpma", "OturmaKonusma", "YerdeOturma"
+        };
+
+        // Ayakta duran insan klipleri: yukseklik ayak tabanindan alinir (her boyda ayak yere basar)
+        static readonly HashSet<string> ayaktaKlipler = new HashSet<string>
+        {
+            "Bekleme", "Konusma", "Anlatma", "Selam", "EtrafaBakma", "Tezgah", "Saticilik", "Supurme", "Sulama", "Calgi"
         };
 
         // Insan iskeleti: Unity Humanoid kemigi, bizim kemigimiz (InsanUret.py), hareket dosyasindaki kemik (Meshy)
@@ -41,7 +51,7 @@ namespace Storky.Editor
         };
 
         // Surum: ayarlar degisince artirilir
-        const uint surum = 6;
+        const uint surum = 8;
 
         public override uint GetVersion()
         {
@@ -57,6 +67,11 @@ namespace Storky.Editor
         bool InsanMi()
         {
             return assetPath.StartsWith(insanOnek);
+        }
+
+        bool KusMu()
+        {
+            return assetPath.StartsWith(kusOnek);
         }
 
         bool AnimasyonMu()
@@ -95,6 +110,11 @@ namespace Storky.Editor
                 // T pozu (skeleton) modelden okunup "Storky > Insan kadrosunu kur" ile yazilir; yazildiysa korunur
                 if (importer.humanDescription.skeleton.Length == 0)
                     importer.humanDescription = InsanTanimi(AnimasyonMu() ? 2 : 1, new SkeletonBone[0]);
+            }
+            else if (KusMu())
+            {
+                importer.importAnimation = AnimasyonMu();
+                importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
             }
             else if (AnimasyonMu())
             {
@@ -158,13 +178,24 @@ namespace Storky.Editor
                 k.lockRootHeightY = true;
                 k.lockRootPositionXZ = true;
                 k.keepOriginalOrientation = true;
-                // Ayaktaki insanda yukseklik ayak tabanindan alinir (her boyda ayak yere basar)
-                k.heightFromFeet = InsanMi() && ad == "Bekleme";
+                k.heightFromFeet = InsanMi() && ayaktaKlipler.Contains(ad);
                 k.keepOriginalPositionY = !k.heightFromFeet;
                 k.keepOriginalPositionXZ = !InsanMi();   // insanda klip kendi merkezine alinir
             }
             // A_TPoz yalnizca durus referansidir, klip olarak alinmaz
             importer.clipAnimations = System.Array.FindAll(klipler, k => k.name != "A_TPoz");
+        }
+
+        // Kus klipleri: kalca disindaki kemiklerin yalniz donusu kalir (boynu uzun kus da ayni klibi bozulmadan oynar)
+        void OnPostprocessAnimation(GameObject kok, AnimationClip klip)
+        {
+            if (!KusMu()) return;
+            foreach (EditorCurveBinding b in AnimationUtility.GetCurveBindings(klip))
+            {
+                bool donus = b.propertyName.StartsWith("m_LocalRotation") || b.propertyName.StartsWith("localEuler");
+                bool kalcaYeri = b.propertyName.StartsWith("m_LocalPosition") && b.path.EndsWith("/Kalca");
+                if (!donus && !kalcaYeri) AnimationUtility.SetEditorCurve(klip, b, null);
+            }
         }
 
         // Materyal: butun karakter parcalarina Karakter.mat

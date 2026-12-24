@@ -85,3 +85,6 @@ crashlytics-build.properties
 .orkestra/*/loglar/
 .env
 .env.*
+
+# Python ara dosyaları
+__pycache__/

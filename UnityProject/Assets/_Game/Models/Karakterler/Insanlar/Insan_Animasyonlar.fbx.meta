@@ -32,6 +32,93 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
+      name: AgOnarma
+      takeName: Iskelet|AgOnarma
+      internalID: 3602041806624669173
+      firstFrame: 0
+      lastFrame: 131
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Anlatma
+      takeName: Iskelet|Anlatma
+      internalID: 6008952648940213276
+      firstFrame: 0
+      lastFrame: 119
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 1
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: BalikTutma
+      takeName: Iskelet|BalikTutma
+      internalID: 1436295878644074729
+      firstFrame: 0
+      lastFrame: 161
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
       name: Bekleme
       takeName: Iskelet|Bekleme
       internalID: -4589632663560401429
@@ -61,6 +148,151 @@ ModelImporter:
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
+      name: Calgi
+      takeName: Iskelet|Calgi
+      internalID: -2435983045989030713
+      firstFrame: 0
+      lastFrame: 131
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 1
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: EtrafaBakma
+      takeName: Iskelet|EtrafaBakma
+      internalID: -2285590685266417553
+      firstFrame: 0
+      lastFrame: 235
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 1
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Konusma
+      takeName: Iskelet|Konusma
+      internalID: 3635576616742060267
+      firstFrame: 0
+      lastFrame: 155
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 1
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Kosma
+      takeName: Iskelet|Kosma
+      internalID: -4530498184062420779
+      firstFrame: 0
+      lastFrame: 19
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: KumOynama
+      takeName: Iskelet|KumOynama
+      internalID: 564957212754733127
+      firstFrame: 0
+      lastFrame: 131
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
       name: Oturma
       takeName: Iskelet|Oturma
       internalID: 7919728829082973271
@@ -81,6 +313,238 @@ ModelImporter:
       keepOriginalPositionY: 1
       keepOriginalPositionXZ: 0
       heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: OturmaIcme
+      takeName: Iskelet|OturmaIcme
+      internalID: -1648368542532596114
+      firstFrame: 0
+      lastFrame: 335
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: OturmaSohbet
+      takeName: Iskelet|OturmaSohbet
+      internalID: 3831927230699813574
+      firstFrame: 0
+      lastFrame: 290
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: OturmaUyuklama
+      takeName: Iskelet|OturmaUyuklama
+      internalID: -8033922228936821162
+      firstFrame: 0
+      lastFrame: 519
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Saticilik
+      takeName: Iskelet|Saticilik
+      internalID: 1768987676752806627
+      firstFrame: 0
+      lastFrame: 191
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 1
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Selam
+      takeName: Iskelet|Selam
+      internalID: -5851900828152320657
+      firstFrame: 0
+      lastFrame: 123
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 1
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Sulama
+      takeName: Iskelet|Sulama
+      internalID: -1420823267324629484
+      firstFrame: 0
+      lastFrame: 131
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 1
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Supurme
+      takeName: Iskelet|Supurme
+      internalID: -7344308999362384519
+      firstFrame: 0
+      lastFrame: 131
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 1
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: Tezgah
+      takeName: Iskelet|Tezgah
+      internalID: -762136645590541693
+      firstFrame: 0
+      lastFrame: 194
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 0
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 1
       mirror: 0
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
@@ -384,124 +848,124 @@ ModelImporter:
       scale: {x: 0.01, y: 0.01, z: 0.01}
     - name: Hips
       parentName: 
-      position: {x: -0.3883128, y: 1.821446, z: -96.44621}
-      rotation: {x: -0.70890474, y: 0.000000049638565, z: -0.011665778, w: 0.7052078}
-      scale: {x: 1, y: 1, z: 1.0000001}
+      position: {x: -0.38831267, y: 1.8214501, z: -96.44623}
+      rotation: {x: -0.7089047, y: 0.000000049962456, z: -0.011665775, w: 0.7052078}
+      scale: {x: 1, y: 1, z: 1}
     - name: LeftUpLeg
       parentName: 
-      position: {x: 6.4965067, y: -9.959702, z: 0.05347375}
-      rotation: {x: 0.9986334, y: 0.041645825, z: -0.024997164, w: -0.01929255}
-      scale: {x: 1.0000142, y: 1.0000004, z: 1.0000036}
+      position: {x: 6.4965086, y: -9.959702, z: 0.05347477}
+      rotation: {x: 0.99863327, y: 0.041645646, z: -0.025000704, w: -0.019292666}
+      scale: {x: 1.0000141, y: 1.0000002, z: 1.0000035}
     - name: LeftLeg
       parentName: 
-      position: {x: -0.000031214207, y: 40.377445, z: -0.000015228987}
-      rotation: {x: -0.06277619, y: 0.037302587, z: 0.04013709, w: 0.9965223}
-      scale: {x: 0.9999999, y: 0.99999994, z: 1}
+      position: {x: -0.0000005476177, y: 40.37597, z: 0.000045835972}
+      rotation: {x: -0.062775835, y: 0.03730237, z: 0.040137783, w: 0.9965223}
+      scale: {x: 0.99999994, y: 1.0000001, z: 1}
     - name: LeftFoot
       parentName: 
-      position: {x: 0.000008162111, y: 35.875732, z: 0.00000014156103}
-      rotation: {x: 0.3647744, y: -0.2470194, z: -0.26639467, w: 0.8572951}
-      scale: {x: 1, y: 1.0000001, z: 1}
+      position: {x: 0.00000828132, y: 35.876465, z: 0.00009138882}
+      rotation: {x: 0.3647728, y: -0.24701871, z: -0.26639694, w: 0.85729533}
+      scale: {x: 1, y: 1, z: 1.0000001}
     - name: LeftToeBase
       parentName: 
-      position: {x: -0.00015223026, y: 11.657715, z: -0.000060796738}
-      rotation: {x: 0.1581637, y: 0.8344072, z: 0.31620827, w: -0.42280164}
-      scale: {x: 0.9999999, y: 1.0000001, z: 0.9999998}
+      position: {x: 0.00003027916, y: 11.6572275, z: -0.000060796738}
+      rotation: {x: 0.15816586, y: 0.8344082, z: 0.31620732, w: -0.42279956}
+      scale: {x: 1, y: 1.0000002, z: 1}
     - name: RightUpLeg
       parentName: 
-      position: {x: -6.1633234, y: -10.0903845, z: -0.15555888}
-      rotation: {x: 0.9985947, y: -0.025031582, z: 0.041334756, w: -0.021761563}
-      scale: {x: 1.0000025, y: 1.0000002, z: 1.0000024}
+      position: {x: -6.163324, y: -10.090384, z: -0.15555811}
+      rotation: {x: 0.99859464, y: -0.025031606, z: 0.04133594, w: -0.021761661}
+      scale: {x: 1.0000026, y: 1.0000004, z: 1.0000025}
     - name: RightLeg
       parentName: 
-      position: {x: 0.000030796975, y: 40.068607, z: 0.00000025331974}
-      rotation: {x: -0.06551252, y: -0.037229463, z: -0.0401624, w: 0.99634784}
-      scale: {x: 0.99999994, y: 1.0000001, z: 1}
+      position: {x: 0.000032607466, y: 40.068855, z: -0.00000016391277}
+      rotation: {x: -0.06551253, y: -0.037229743, z: -0.040162552, w: 0.99634784}
+      scale: {x: 0.9999999, y: 0.99999994, z: 1}
     - name: RightFoot
       parentName: 
-      position: {x: -0.000033192337, y: 35.886475, z: 0.000030368567}
-      rotation: {x: 0.3179223, y: 0.25448686, z: 0.27600822, w: 0.87062126}
-      scale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+      position: {x: -0.000030171126, y: 35.88672, z: 0.000030741096}
+      rotation: {x: 0.31792194, y: 0.25448707, z: 0.2760085, w: 0.8706212}
+      scale: {x: 1, y: 1, z: 1}
     - name: RightToeBase
       parentName: 
-      position: {x: -0.000029444695, y: 11.494507, z: 0.000030338764}
-      rotation: {x: -0.14380877, y: 0.8103916, z: 0.3608989, w: 0.43856183}
-      scale: {x: 0.9999999, y: 0.99999976, z: 0.9999999}
+      position: {x: -0.000089645386, y: 11.494387, z: 0.00000011920929}
+      rotation: {x: -0.1438096, y: 0.8103921, z: 0.36089867, w: 0.43856087}
+      scale: {x: 1, y: 1.0000004, z: 1.0000002}
     - name: Spine02
       parentName: 
-      position: {x: -0.0000009536743, y: 7.7880297, z: -0.00000020768493}
-      rotation: {x: -2.9103829e-11, y: -0.000000082533006, z: 0.000000016138074, w: 1}
+      position: {x: -0.0000010561198, y: 7.78803, z: -0.00000014528632}
+      rotation: {x: -2.9831423e-10, y: -0.000000020594598, z: 0.00000001537046, w: 1}
       scale: {x: 1, y: 1.0000001, z: 1.0000001}
     - name: Spine01
       parentName: 
-      position: {x: -0.0000010151416, y: 7.7880354, z: -0.000000016530976}
-      rotation: {x: -3.637978e-11, y: -0.000000065258064, z: -0.0000000010477379, w: 1}
+      position: {x: 0.0000006817281, y: 7.7880354, z: -0.0000002370216}
+      rotation: {x: 1.7932534e-25, y: 0.000000002739398, z: -0.0000000022628228, w: 1}
       scale: {x: 1, y: 1.0000001, z: 1.0000001}
     - name: Spine
       parentName: 
-      position: {x: -0.00000036167967, y: 8.023944, z: 0.0000009259551}
-      rotation: {x: 0.000046428457, y: 0.0021494112, z: -0.002137413, w: 0.9999954}
-      scale: {x: 1.0000001, y: 1.0000002, z: 1.0000001}
+      position: {x: -0.0000012635082, y: 8.023944, z: 0.0000007658692}
+      rotation: {x: 0.00004642932, y: 0.0021492827, z: -0.0021374149, w: 0.9999954}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
     - name: LeftShoulder
       parentName: 
-      position: {x: 2.8441591, y: 1.8593184, z: 0.06794883}
-      rotation: {x: 0.51798034, y: 0.48368984, z: -0.4706807, w: 0.5255476}
-      scale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+      position: {x: 2.8441586, y: 1.8593799, z: 0.067948036}
+      rotation: {x: 0.5179802, y: 0.48368984, z: -0.47068056, w: 0.52554774}
+      scale: {x: 1, y: 1, z: 1}
     - name: LeftArm
       parentName: 
-      position: {x: -0.000000063329935, y: 11.122925, z: -0.0000028401846}
-      rotation: {x: 0.02828605, y: -0.80329114, z: -0.10140838, w: 0.5862079}
-      scale: {x: 1, y: 1.0000005, z: 1}
+      position: {x: 0.00000764057, y: 11.122927, z: 0.000004381931}
+      rotation: {x: 0.028286008, y: -0.8032912, z: -0.101408415, w: 0.5862076}
+      scale: {x: 1, y: 1, z: 1.0000001}
     - name: LeftForeArm
       parentName: 
-      position: {x: -0.00015646219, y: 21.78198, z: 0.00004053116}
-      rotation: {x: 0.0387711, y: -0.13911766, z: 0.09066775, w: 0.985354}
-      scale: {x: 0.99999994, y: 0.99999976, z: 1}
+      position: {x: -0.00008767843, y: 21.781494, z: 0.000036478043}
+      rotation: {x: 0.03877121, y: -0.1391176, z: 0.09066766, w: 0.985354}
+      scale: {x: 1, y: 0.9999999, z: 0.9999999}
     - name: LeftHand
       parentName: 
-      position: {x: -0.000057011843, y: 20.971195, z: 0.000009894371}
-      rotation: {x: -0.011612633, y: -0.008163591, z: -0.016220424, w: 0.9997677}
+      position: {x: -0.0000037252903, y: 20.971434, z: 0.000011086464}
+      rotation: {x: -0.011612636, y: -0.00816346, z: -0.016220408, w: 0.9997677}
       scale: {x: 0.99999994, y: 1, z: 1}
     - name: neck
       parentName: 
-      position: {x: -0.0000005699694, y: 5.2417693, z: 0.00000043585896}
-      rotation: {x: 4.001777e-10, y: -0.000000010459189, z: 0.0000000090149115, w: 1}
+      position: {x: -0.00000090897083, y: 5.2418, z: -0.00000037113205}
+      rotation: {x: 5.16593e-10, y: -0.000000047259164, z: 0.000000010777512, w: 1}
       scale: {x: 1, y: 1, z: 1}
     - name: Head
       parentName: 
-      position: {x: 0.0000058338046, y: 13.490956, z: -0.000001301989}
-      rotation: {x: -0.027590528, y: 0.016394729, z: -0.016882967, w: 0.99934226}
-      scale: {x: 1, y: 1, z: 1.0000001}
+      position: {x: 0.0000037364662, y: 13.490979, z: -0.00000050570816}
+      rotation: {x: -0.02759059, y: 0.016394751, z: -0.016882952, w: 0.99934226}
+      scale: {x: 1, y: 1, z: 1}
     - name: head_end
       parentName: 
-      position: {x: 0.00000029057264, y: 37.55703, z: 0.0000066012144}
-      rotation: {x: -0.000000004831236, y: -0.0000000013969842, z: 0.000000076252036, w: 1}
-      scale: {x: 0.99999994, y: 1, z: 0.99999994}
+      position: {x: 0.000007212162, y: 37.556908, z: 0.00000055134296}
+      rotation: {x: 0.000000028871, y: -0.0000000020372684, z: 0.000000068801455, w: 1}
+      scale: {x: 0.99999994, y: 1, z: 1}
     - name: headfront
       parentName: 
-      position: {x: 0.69352674, y: 0.81764686, z: -13.204627}
-      rotation: {x: -0.00000013150297, y: 0.7275938, z: -0.684943, w: 0.038214255}
-      scale: {x: 0.9999999, y: 1, z: 1.0000001}
+      position: {x: 0.6935345, y: 0.81729233, z: -13.204635}
+      rotation: {x: -0.00000022075511, y: 0.72759366, z: -0.6849432, w: 0.03821435}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1}
     - name: RightShoulder
       parentName: 
-      position: {x: -2.7369153, y: 1.3552952, z: -0.06538607}
-      rotation: {x: 0.5198761, y: -0.48165107, z: 0.49016955, w: 0.5074199}
-      scale: {x: 1.0000001, y: 1.0000001, z: 1}
+      position: {x: -2.7369153, y: 1.3553566, z: -0.06538728}
+      rotation: {x: 0.51987696, y: -0.48165005, z: 0.49017066, w: 0.5074189}
+      scale: {x: 1, y: 1, z: 1}
     - name: RightArm
       parentName: 
-      position: {x: -0.00000017136335, y: 11.30359, z: -0.000021086453}
-      rotation: {x: 0.01280818, y: 0.8134686, z: 0.091981985, w: 0.5741465}
-      scale: {x: 0.9999999, y: 0.9999997, z: 0.9999999}
+      position: {x: 0.0000075772405, y: 11.303468, z: -0.0000133097055}
+      rotation: {x: 0.01280785, y: 0.81347054, z: 0.091982074, w: 0.57414365}
+      scale: {x: 1, y: 1, z: 1}
     - name: RightForeArm
       parentName: 
-      position: {x: -0.0000010728836, y: 23.621334, z: -0.0000030994415}
-      rotation: {x: 0.019192867, y: 0.11519881, z: -0.07224825, w: 0.99052566}
-      scale: {x: 1, y: 0.9999999, z: 0.99999994}
+      position: {x: 0.00006246567, y: 23.62207, z: 0.000059127808}
+      rotation: {x: 0.019193115, y: 0.11519544, z: -0.07224816, w: 0.9905261}
+      scale: {x: 1.0000001, y: 1, z: 1}
     - name: RightHand
       parentName: 
-      position: {x: 0.0000693202, y: 21.376707, z: 0.00003707409}
-      rotation: {x: 0.11898404, y: 0.027691524, z: 0.080653936, w: 0.9892275}
-      scale: {x: 1, y: 0.9999999, z: 0.99999994}
+      position: {x: -0.000004917383, y: 21.377195, z: 0.000028133392}
+      rotation: {x: 0.11898396, y: 0.027691426, z: 0.08065394, w: 0.9892275}
+      scale: {x: 1, y: 0.9999998, z: 0.99999976}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5

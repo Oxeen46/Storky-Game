@@ -1,10 +1,9 @@
 using UnityEngine;
 
-// Oyuncu dışındaki leylekler (Omar, Simoné, Janice, müfettiş, rakip kurye, işçiler, Percy).
+// Oyuncu dışındaki leylekler (Omar, Simoné, Janice, müfettiş, rakip kurye, işçiler, siviller, Percy).
 // Sürekli hareketi oynatır, rastgele göz kırpar ve arada tek seferlik küçük hareketler yapar.
 // Görev ve diyalog kodu TavirDegistir ve Oynat ile yönetir.
-[RequireComponent(typeof(Animator))]
-public class LeylekNpc : MonoBehaviour
+public class LeylekNpc : Canli
 {
     // Sürekli hareketler (Animator durum adlarıyla aynı; Bekleme "Yer" karışımıdır)
     public enum Tavir { Bekleme, Konusma, Calisma, Sevinc }
@@ -22,8 +21,10 @@ public class LeylekNpc : MonoBehaviour
     [Header("Göz kırpma")]
     public Vector2 kirpmaAraligi = new Vector2(2f, 6f);
 
+    // Sabitler: yürürken karışımın yürüme payı (Yurume klibi 3,5 m/sn'ye göredir; ağır yürüyüşte adım kısalır)
+    const float yurumeKlibi = 3.5f, yurumePayi = 0.63f;
+
     // Parçalar
-    Animator anim;
     int katmanGoz;
     float kirpmaSuresi;
 
@@ -31,19 +32,21 @@ public class LeylekNpc : MonoBehaviour
     float sonrakiKirpma, kirpmaBitis, sonrakiAra, tekSeferlikBitis;
     bool tekSeferlik;
 
-    static readonly int pAdimHizi = Animator.StringToHash("AdimHizi");
+    static readonly int pAdimHizi = Animator.StringToHash("AdimHizi"), pYerHiz = Animator.StringToHash("YerHiz");
+
+    protected override bool Bakabilir => !tekSeferlik && tavir != Tavir.Calisma;
 
     // Yaşam döngüsü
-    void Awake()
+    protected override void Awake()
     {
-        anim = GetComponent<Animator>();
-        anim.applyRootMotion = false;
+        base.Awake();
         katmanGoz = anim.GetLayerIndex("Goz");
         kirpmaSuresi = KlipSuresi("GozKirpma");
     }
 
-    void OnEnable()
+    protected override void OnEnable()
     {
+        base.OnEnable();
         // Yan yana duran leylekler aynı anda oynamasın diye rastgele yerden başlar
         anim.SetFloat(pAdimHizi, Random.Range(0.9f, 1.1f));
         anim.Play(DurumAdi(tavir), 0, Random.value);
@@ -54,6 +57,7 @@ public class LeylekNpc : MonoBehaviour
 
     void Update()
     {
+        if (Seviye != Duzey.Tam) return;
         GozKirp();
         if (tekSeferlik)
         {
@@ -78,9 +82,19 @@ public class LeylekNpc : MonoBehaviour
         anim.CrossFadeInFixedTime(DurumAdi(tavir), gecisSuresi, 0);
     }
 
+    // Yürüyüş (Yuruyen çağırır)
+    public override void YuruyusVer(float hiz)
+    {
+        bool yurur = hiz > 0.05f;
+        anim.SetFloat(pYerHiz, yurur ? yurumeKlibi * yurumePayi : 0f);
+        anim.SetFloat(pAdimHizi, yurur ? hiz / (yurumeKlibi * yurumePayi) : 1f);
+        if (yurur && tekSeferlik) TavirDegistir(Tavir.Bekleme);
+    }
+
     // Tek seferlik hareket; bitince tavra döner
     public void Oynat(string klip)
     {
+        if (!anim.enabled) return;
         anim.CrossFadeInFixedTime(klip, gecisSuresi, 0, 0f);
         tekSeferlik = true;
         tekSeferlikBitis = Time.time + Mathf.Max(0.1f, KlipSuresi(klip) - gecisSuresi);
