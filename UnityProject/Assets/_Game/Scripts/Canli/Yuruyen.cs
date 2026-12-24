@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Yürüyen canlıyı kapalı bir turda gezdirir: kapıdan çıkar, duraklarda biraz durur, başka bir kapıya girer, bir süre sonra
-// yeniden çıkar (KARARLAR "Dünya"). Tur düzenleme sırasında denenip yazılır (CanliDizici); oyunda yol araması yapılmaz.
+// oradan ya da (yolda iki kapı art arda yazılıysa) öteki kapıdan çıkar (KARARLAR "Dünya"). Tur düzenleme sırasında denenip yazılır (CanliDizici); oyunda yol araması yapılmaz.
 public class Yuruyen : MonoBehaviour
 {
     // Yol noktası: dur > 0 ise orada bu kadar saniye durur, dur < 0 ise kapıdır (içeride bu kadar saniye kalır)
@@ -45,9 +45,13 @@ public class Yuruyen : MonoBehaviour
     {
         if (uzunluk == null) return;
         // Oyun başlayınca herkes kapıda olmasın: tur boyunca rastgele bir yerden başlar
-        s = Random.value * toplam;
-        sira = 0;
-        while (uzunluk[sira + 1] <= s) sira++;
+        do
+        {
+            s = Random.value * toplam;
+            sira = 0;
+            while (uzunluk[sira + 1] <= s) sira++;
+        }
+        while (KapidanKapiya(sira));
         hal = Hal.Yuruyor;
         olcek = hedefOlcek = 1f;
         transform.localScale = asilOlcek;
@@ -60,11 +64,18 @@ public class Yuruyen : MonoBehaviour
     {
         float dt = Time.deltaTime;
         OlcekGuncelle(dt);
+        // Küçülüp kaybolunca öteki kapıya geçer
+        if (hal == Hal.Iceride && olcek <= 0f && KapidanKapiya(sira))
+        {
+            sira = (sira + 1) % yol.Length;
+            s = uzunluk[sira] + 0.001f;
+            transform.position = Yer(s);
+        }
         switch (hal)
         {
             case Hal.Iceride:
                 bekleme -= dt;
-                if (bekleme <= 0f && (!Goruluyor() || bekleme < -kapiBeklemesi)) { hal = Hal.Yuruyor; hedefOlcek = 1f; }
+                if (bekleme <= 0f && (!Goruluyor() || bekleme < -kapiBeklemesi)) Cik();
                 return;
             case Hal.Duruyor:
                 Hizlan(0f, dt);
@@ -91,11 +102,24 @@ public class Yuruyen : MonoBehaviour
             transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(yon), donusHizi * dt);
     }
 
+    // Kapıdan çıkar; içeri girince çıkacağı kapının önüne taşınmıştır
+    void Cik()
+    {
+        hal = Hal.Yuruyor;
+        hedefOlcek = 1f;
+        transform.position = Yer(s);
+        transform.rotation = Quaternion.LookRotation(Yon(s));
+    }
+
+    // Yolun bu parçası iki kapı arasındadır (yürünmez, içeriden geçilir)
+    bool KapidanKapiya(int i) => yol[i].dur < 0f && yol[(i + 1) % yol.Length].dur < 0f;
+
     // Durağa ya da kapıya vardı
     bool Vardi(float dur)
     {
         if (dur == 0f) return false;
-        s = uzunluk[sira % yol.Length] + 0.001f;
+        sira %= yol.Length;
+        s = uzunluk[sira] + 0.001f;
         bekleme = Mathf.Abs(dur) * Random.Range(0.8f, 1.25f);
         if (dur < 0f) { hal = Hal.Iceride; hedefOlcek = 0f; simdikiHiz = 0f; canli.YuruyusVer(0f); }
         else { hal = Hal.Duruyor; canli.YuruyusVer(0f); canli.EtrafinaBak(); simdikiHiz = 0f; }

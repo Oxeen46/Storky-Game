@@ -99,13 +99,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Koylu
   gorunmeMesafesi: 150
   bakmaMesafesi: 5
+  sohbetEsi: {fileID: 0}
   durus: Suzulme
   araHareketler: []
   araAraligi: {x: 9, y: 22}
   uyuyor: 0
   selamVerir: 0
   konusur: 0
-  sohbetEsi: {fileID: 0}
   konusmaKlibi: Konusma
   klipHizi: 0.3968
   kirpmaAraligi: {x: 2, y: 6}

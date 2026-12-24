@@ -1,0 +1,134 @@
+{
+  "aciklama": "Kişilerin yeri (CanliDizici.cs okur). capa: dayandığı eşya, yakin: onun dünyadaki [x, z] yeri, yer: eşyanın ekseninde [x sağ, z ön], don: eşyaya göre yön (0 = +Z). oturma: koltuk yüksekliği. altlik: altına konan [model, ölçek]. yuzey: eşyanın üstünde durulan yükseklik. Çapa yoksa yer dünya [x, z], don dünya yönüdür. tur: [x, z] geçiş, [x, z, sn] durak, [x, z, -sn] kapı.",
+  "bolgeler": [
+    { "ad": "Fountain Square",
+      "sabit": [
+        { "ad": "Meyveci01", "capa": "MeyveTezgahi01", "yakin": [2604.8, 29.5], "yer": [-0.5, -0.85], "durus": "Saticilik", "konusur": true, "ara": ["EtrafaBakma", "Selam"] },
+        { "ad": "BalikSaticisi01", "capa": "BalikTezgahi01", "yakin": [2604.8, 37], "yer": [0, -0.95], "durus": "Saticilik", "konusur": true, "ara": ["EtrafaBakma"] },
+        { "ad": "Bianchi01", "yer": [2632.4, 45.6], "don": 200, "durus": "Bekleme", "ara": ["EtrafaBakma"] },
+        { "ad": "KafeMusterisi01", "capa": "KafeMasasi01", "yakin": [2628.68, 43.8], "yer": [-0.8, 0], "don": 90, "oturma": 0.5, "durus": "OturmaIcme", "sohbet": "KafeMusterisi02", "konusma": "OturmaSohbet" },
+        { "ad": "KafeMusterisi02", "capa": "KafeMasasi01", "yakin": [2628.68, 43.8], "yer": [0.8, 0], "don": -90, "oturma": 0.5, "durus": "Oturma", "sohbet": "KafeMusterisi01", "konusma": "OturmaSohbet" },
+        { "ad": "BankDede01", "capa": "Bank01", "yakin": [2598, -23], "yer": [0.35, 0], "oturma": 0.45, "durus": "Oturma", "ara": ["OturmaUyuklama"] },
+        { "ad": "Mandolinci01", "yer": [2637.5, 14.5], "don": 32, "durus": "Calgi" }
+      ],
+      "yuruyen": [
+        { "ad": "Yuruyen01", "hiz": 1.2, "tur": [[2595.7, -32.6, -9], [2606, 32.9, 8], [2643.2, 48, -8], [2654.9, 48, -8], [2641.5, 11.5, 7], [2607.4, -33.8, -9]] },
+        { "ad": "Yuruyen02", "hiz": 1.1, "tur": [[2582.4, -31.3, -9], [2612, 6, 6], [2604.7, 48, -9], [2593, 48, -7], [2640.5, 19, 9], [2655, -38.4, -10]] },
+        { "ad": "KizCocuk01", "hiz": 1.05, "tur": [[2643.3, -37.3, -8], [2630.5, -7.5, 8], [2629.5, -36, -8], [2663.2, -39.3, -7], [2649, 4, 6], [2634.6, 48, -9]] }
+      ] },
+    { "ad": "Old Town",
+      "sabit": [
+        { "ad": "Firinci01", "capa": "EkmekTezgahi01", "yakin": [2363.3, 0.4], "yer": [0, -0.6], "durus": "Saticilik", "konusur": true, "ara": ["EtrafaBakma", "Selam"] },
+        { "ad": "Supuren01", "yer": [2386.4, -2.6], "don": 175, "durus": "Supurme", "bakma": 3 },
+        { "ad": "KafeMusterisi03", "capa": "KafeMasasi01", "yakin": [2415.1, -1.21], "yer": [-0.8, 0], "don": 90, "oturma": 0.5, "durus": "OturmaIcme", "sohbet": "KafeMusterisi04", "konusma": "OturmaSohbet" },
+        { "ad": "KafeMusterisi04", "capa": "KafeMasasi01", "yakin": [2415.1, -1.21], "yer": [0.8, 0], "don": -90, "oturma": 0.5, "durus": "Oturma", "sohbet": "KafeMusterisi03", "konusma": "OturmaSohbet" },
+        { "ad": "Nonna01", "capa": "TasBank01", "yakin": [2327.07, 114.32], "yer": [0.1, 0.02], "oturma": 0.54, "durus": "Oturma" }
+      ],
+      "yuruyen": [
+        { "ad": "Yuruyen04", "hiz": 1.15, "tur": [[2337.7, -5.7, -8], [2364, -2.4, 8], [2396.4, -14, -9], [2406.9, -13.2, -8], [2383.5, -8.5, 6], [2350.9, -18.4, -9]] },
+        { "ad": "Yuruyen05", "hiz": 1.05, "tur": [[2420.3, -12.1, -9], [2440, -3, 6], [2471.2, 5.2, -9], [2488.8, -8.3, -8], [2461, -2, 7], [2437.3, 3.4, -10]] },
+        { "ad": "Yuruyen06", "hiz": 1.05, "tur": [[2324, 11.2, -8], [2345, -10.5, 6], [2371.7, -1.8, -8], [2381.6, -15.3, -7], [2361.5, -3, 8], [2330.4, 14.5, -9]] }
+      ] },
+    { "ad": "Villamar Harbor",
+      "sabit": [
+        { "ad": "BalikSaticisi02", "capa": "BalikTezgahi01", "yakin": [2123.41, -182.44], "yer": [0, -0.95], "durus": "Saticilik", "konusur": true, "ara": ["EtrafaBakma"] },
+        { "ad": "Balikci01", "capa": "Iskele60x6", "yakin": [2196.21, -102.21], "yer": [-1.0, 59.72], "oturma": 1.3, "durus": "BalikTutma", "ayak": 0, "bakma": 3.5 },
+        { "ad": "OltaciCocuk01", "capa": "Iskele60x6", "yakin": [2196.21, -102.21], "yer": [0.8, 59.93], "oturma": 1.3, "durus": "BalikTutma", "ayak": 0, "bakma": 3.5 },
+        { "ad": "AgOnaran01", "capa": "AgYigini01", "yakin": [2132, -166], "yer": [1.4, 0.9], "don": 20, "oturma": 0, "altlik": ["Koli01", 1.05], "durus": "AgOnarma" },
+        { "ad": "BankDenizci01", "capa": "Bank01", "yakin": [2176.83, -119.82], "yer": [-0.3, 0], "oturma": 0.45, "durus": "Oturma" }
+      ],
+      "yuruyen": [
+        { "ad": "Yuruyen07", "hiz": 1.15, "tur": [[2170.7, -143.2, -9], [2189, -108.5, 9], [2213, -104.3, -9], [2188.7, -125, -8], [2120, -178, 8], [2145.7, -172.2, -9]] }
+      ] },
+    { "ad": "South Beach",
+      "sabit": [
+        { "ad": "Cankurtaran01", "capa": "LifeguardTower01", "yakin": [2866, -503], "yer": [1.7, -1.75], "don": 180, "yuzey": 3.2, "durus": "Bekleme", "ara": ["EtrafaBakma"] },
+        { "ad": "SezlongKisi01", "capa": "Sezlong01", "yakin": [2833.2, -508.66], "yer": [0, -0.1], "oturma": 0.44, "durus": "Yatma", "bel": 36, "yukselt": -0.07 },
+        { "ad": "SezlongKisi02", "capa": "Sezlong01", "yakin": [2841.69, -505.32], "yer": [0, -0.1], "oturma": 0.44, "durus": "Yatma", "bel": 36, "yukselt": -0.07 },
+        { "ad": "KumdaCocuk01", "capa": "KumKalesi01", "yakin": [2871, -504], "yer": [0, -0.95], "durus": "KumOynama" }
+      ] },
+    { "ad": "Parklar",
+      "sabit": [
+        { "ad": "ParkAnne01", "capa": "Bank01", "yakin": [2498.25, 108.71], "yer": [-0.35, 0], "oturma": 0.45, "durus": "Oturma", "sohbet": "ParkCocuk01", "konusma": "OturmaSohbet" },
+        { "ad": "ParkCocuk01", "capa": "Bank01", "yakin": [2498.25, 108.71], "yer": [0.4, 0], "oturma": 0.45, "durus": "Oturma", "sohbet": "ParkAnne01", "konusma": "OturmaSohbet" },
+        { "ad": "ParkDede01", "capa": "Bank01", "yakin": [2528.1, 108.93], "yer": [0.3, 0], "oturma": 0.45, "durus": "Oturma" }
+      ],
+      "yuruyen": [
+        { "ad": "Yuruyen08", "hiz": 0.85, "tur": [[2464.1, 99.5, -10], [2511, 121, 9], [2461.2, 129.5, -10], [2472.9, 93.8, -9], [2507, 105, 8], [2454.7, 148.5, -10]] }
+      ] },
+    { "ad": "Mahalleler",
+      "sabit": [
+        { "ad": "HamakBaba01", "capa": "Hamak01", "yakin": [2893.75, -200.4], "yer": [0, 0], "don": 90, "oturma": 0.7, "durus": "Yatma", "uyuyor": true, "bel": 8 },
+        { "ad": "Sulayan01", "capa": "CicekObekBeyaz01", "yakin": [2862.05, -193.06], "yer": [0.95, 0.1], "don": -90, "durus": "Sulama" }
+      ] },
+    { "ad": "StorkWorks",
+      "sabit": [
+        { "ad": "LeylekIsci01", "yer": [-2402, 238.5], "don": 15, "durus": "Calisma" },
+        { "ad": "LeylekIsci03", "yer": [-2519.2, 372.7], "don": 5, "durus": "Calisma" },
+        { "ad": "LeylekIsci04", "yer": [-2483.7, 223.7], "don": 80, "durus": "Calisma" },
+        { "ad": "Kurye01", "capa": "TeslimatPanosu01", "yakin": [-2470, 261], "yer": [0.3, 1.9], "don": 172, "durus": "Bekleme", "ara": ["TuyDuzeltme", "GagaTakirdatma"] }
+      ],
+      "yuruyen": [
+        { "ad": "Kurye02", "hiz": 1.0, "tur": [[-2620, 378.2, -9], [-2472.5, 256.5, 9], [-2508, 378.6, -9]] },
+        { "ad": "LeylekIsci06", "hiz": 1.0, "tur": [[-2689, 447.1, -9], [-2680, 372, 6], [-2700, 317.4, -10], [-2508, 378.6, -8], [-2545, 400, 7], [-2540.7, 445, -9]] }
+      ] },
+    { "ad": "Plume Square",
+      "sabit": [
+        { "ad": "Calikusu01", "capa": "MeyveTezgahi01", "yakin": [-2840.7, -55.69], "yer": [1.55, 0.2], "altlik": ["Fici01", 0.85], "durus": "Saticilik", "konusur": true },
+        { "ad": "Guvercin01", "capa": "EkmekTezgahi01", "yakin": [-2840.32, -66.45], "yer": [0, -0.6], "altlik": ["Koli01", 1.3], "durus": "Saticilik", "konusur": true },
+        { "ad": "SivilLeylek01", "capa": "KafeMasasi03", "yakin": [-2808.23, -95.18], "yer": [-0.75, 0.06], "don": 90, "oturma": 0.47, "durus": "Oturma", "sohbet": "Serce01" },
+        { "ad": "Serce01", "capa": "KafeMasasi03", "yakin": [-2808.23, -95.18], "yer": [0.8, -0.03], "don": -90, "oturma": 0.47, "durus": "Oturma", "sohbet": "SivilLeylek01", "konusma": "OturmaKonusma" },
+        { "ad": "Ordek01", "capa": "KusBank01", "yakin": [-2803.28, -53.28], "yer": [0.2, 0], "oturma": 0.36, "durus": "Oturma", "sohbet": "SivilLeylek02", "konusma": "OturmaKonusma" },
+        { "ad": "SivilLeylek02", "capa": "KusBank01", "yakin": [-2803.28, -53.28], "yer": [-0.2, 1.7], "don": 170, "durus": "Bekleme", "sohbet": "Ordek01" }
+      ],
+      "yuruyen": [
+        { "ad": "Kuzgun01", "hiz": 0.55, "tur": [[-2794.7, -96.5, -8], [-2806, -69, 7], [-2849.8, -53.5, -9], [-2849.4, -72, -8], [-2837.6, -58.5, 8], [-2805.9, -98.5, -9]] },
+        { "ad": "SivilLeylek03", "hiz": 0.95, "tur": [[-2817.4, -97.6, -9], [-2800, -61, 6], [-2829.5, -24.9, -9], [-2837.8, -28.7, -8], [-2820, -57, 7], [-2850.5, -62.5, -9]] }
+      ] },
+    { "ad": "Featherby Harbor",
+      "sabit": [
+        { "ad": "Marti01", "capa": "HarborOffice01", "yakin": [-2426, -406], "yer": [1.7, 6.6], "don": 15, "durus": "Bekleme", "ara": ["EtrafaBakma", "Selam"] },
+        { "ad": "Yalicapkini01", "capa": "BalikTezgahi01", "yakin": [-2406.6, -350.8], "yer": [1.7, 0.2], "altlik": ["Fici01", 0.85], "durus": "Saticilik", "konusur": true },
+        { "ad": "Kaz01", "capa": "KusBank01", "yakin": [-2410.3, -399.55], "yer": [0, 0], "oturma": 0.36, "durus": "Oturma" }
+      ],
+      "yuruyen": [
+        { "ad": "Ordek03", "hiz": 0.5, "tur": [[-2449.1, -378.1, -9], [-2411, -362, 8], [-2450.4, -352.2, -9]] }
+      ] },
+    { "ad": "The Grove",
+      "sabit": [
+        { "ad": "Pip01", "yer": [-2923.6, 484.0], "don": 212, "durus": "Bekleme", "selam": true, "ara": ["EtrafaBakma"] },
+        { "ad": "Baykus01", "capa": "KabakSirasi01", "yakin": [-2851.25, 441.13], "yer": [0, 0.85], "don": 180, "durus": "Gagalama" }
+      ],
+      "yuruyen": [
+        { "ad": "Kizilgerdan01", "hiz": 0.5, "tur": [[-2892.3, 474.8, -9], [-2919, 483, 7], [-2909.4, 490, -9], [-2894.4, 488.7, -8], [-2880, 478, 6], [-2866, 465.6, -9]] }
+      ] },
+    { "ad": "Cliffside, Reedmarsh, The Lighthouse",
+      "sabit": [
+        { "ad": "Percy01", "capa": "PercyEvi", "yakin": [-3396, 182], "yer": [1.6, 5.8], "don": 10, "durus": "Bekleme" },
+        { "ad": "Ordek02", "yer": [-2274, 317.5], "don": 20, "durus": "YerdeOturma", "oturma": 0 },
+        { "ad": "Karabatak01", "yer": [-1922, 79], "don": 20, "durus": "Bekleme", "ara": ["EtrafaBakma"] }
+      ] },
+    { "ad": "Kesif adalari",
+      "sabit": [
+        { "ad": "Horoz01", "yer": [2347.4, 1202.2], "don": 170, "durus": "Bekleme", "ara": ["EtrafaBakma", "Selam"] },
+        { "ad": "Ibibik01", "yer": [-3240, -1195.2], "don": 215, "durus": "Bekleme", "ara": ["EtrafaBakma", "Selam"] },
+        { "ad": "PipKuzen01", "yer": [-1717.2, 1040.95], "don": 100, "durus": "Calgi" },
+        { "ad": "Marti02", "capa": "DondurmaArabasi01", "yakin": [573, -685], "yer": [1.35, 0.2], "durus": "Saticilik", "konusur": true }
+      ] }
+  ],
+  "gokyuzu": [
+    { "ad": "UcanLeylek01", "merkez": [-2700, 95, 150], "yaricap": [260, 180], "hiz": 11, "dalga": 9, "faz": 0.1, "gorunme": 500 },
+    { "ad": "UcanLeylek02", "merkez": [-2480, 80, 200], "yaricap": [190, 230], "hiz": 12, "dalga": 8, "faz": 0.55, "ters": true, "gorunme": 500 },
+    { "ad": "Marti03", "merkez": [2150, 32, -120], "yaricap": [95, 60], "hiz": 8, "dalga": 5, "faz": 0.3 },
+    { "ad": "Marti04", "merkez": [-2370, 30, -390], "yaricap": [70, 95], "hiz": 8, "dalga": 5, "faz": 0.7, "ters": true },
+    { "ad": "Kirlangic01", "merkez": [2560, 45, 20], "yaricap": [90, 60], "hiz": 11, "dalga": 6, "faz": 0.45, "gorunme": 300 },
+    { "ad": "Serce02", "merkez": [-2820, 32, -40], "yaricap": [55, 45], "hiz": 7, "dalga": 4, "faz": 0.2, "gorunme": 250 }
+  ],
+  "fabrika": [
+    { "ad": "LeylekIsci02", "yer": [-13.5, 2.7], "don": 180, "y": 0, "durus": "Calisma" },
+    { "ad": "LeylekIsci05", "yer": [7.5, -0.7], "don": 0, "y": 0, "durus": "Calisma" },
+    { "ad": "Omar01", "yer": [-1.5, 8.5], "don": 160, "y": 0, "durus": "Bekleme" },
+    { "ad": "Janice01", "yer": [0.8, 4.7], "don": 180, "y": 0, "durus": "Calisma" },
+    { "ad": "Simone01", "yer": [20.6, -10.4], "don": -90, "y": 2.8, "durus": "Bekleme" }
+  ]
+}

@@ -79,7 +79,7 @@ public class ElAyak : MonoBehaviour
     {
         if (!hazir) Hazirla();
         zaman += faz;
-        if (belKalkisi != 0f) omurga.rotation = Quaternion.AngleAxis(-belKalkisi, transform.right) * omurga.rotation;
+        if (belKalkisi != 0f) omurga.rotation = Quaternion.AngleAxis(belKalkisi, transform.right) * omurga.rotation;
         if (ayakIndir > 0f)
         {
             Bacak(sagBacak);

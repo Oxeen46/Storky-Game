@@ -19,8 +19,7 @@ public class Koylu : Canli
     [Header("Konuşma")]
     [Tooltip("Duruş klibi oynarken ağzı oynar (satıcı).")]
     public bool konusur;
-    [Tooltip("Karşılıklı konuştuğu kişi; sırayla konuşur, dinlerken duruşuna döner.")]
-    public Koylu sohbetEsi;
+    [Tooltip("Sohbette sıra ondayken oynayan klip.")]
     public string konusmaKlibi = "Konusma";
 
     [Header("Yürüyüş")]
@@ -34,7 +33,7 @@ public class Koylu : Canli
 
     // Sabitler
     const float kirpmaSuresi = 0.16f, gecis = 0.25f;
-    const float sohbetSirasi = 4.5f, selamMesafesi = 4f, selamArasi = 40f;
+    const float selamMesafesi = 4f, selamArasi = 40f;
     const float agizBuyume = 2.4f, gagaAcisi = 17f;
 
     // Parçalar
@@ -48,7 +47,7 @@ public class Koylu : Canli
     // Durum
     string oynayan;
     bool tekSeferlik, konusuyor;
-    float tekSeferlikBitis, sonrakiAra, sonrakiKirpma, sonrakiSelam, agizAcik, faz;
+    float tekSeferlikBitis, sonrakiAra, sonrakiKirpma, sonrakiSelam, agizAcik;
 
     protected override bool Bakabilir => !uyuyor && !tekSeferlik;
 
@@ -79,9 +78,6 @@ public class Koylu : Canli
                 gagaEkseni = Quaternion.Inverse(t.rotation) * transform.right;
             }
         }
-        SohbetEsi = sohbetEsi;
-        // Aynı işi yapanlar birlikte oynamasın diye yerine göre kayar
-        faz = Mathf.Repeat(transform.position.x * 0.37f + transform.position.z * 0.61f, 1f);
     }
 
     protected override void OnEnable()
@@ -116,7 +112,7 @@ public class Koylu : Canli
 
     protected override void LateUpdate()
     {
-        if (Seviye != Duzey.Tam) return;
+        if (!PozTaze) return;
         base.LateUpdate();
         GozKirp();
         AgizOynat();
@@ -170,7 +166,7 @@ public class Koylu : Canli
     // Sohbet: iki kişi sırayla konuşur
     void Sohbet()
     {
-        bool benimSiram = Mathf.FloorToInt((Time.time + Mathf.Min(faz, sohbetEsi.faz) * 9f) / sohbetSirasi) % 2 == (faz < sohbetEsi.faz ? 0 : 1);
+        bool benimSiram = SohbetSirasiBende;
         if (benimSiram == konusuyor) return;
         konusuyor = benimSiram;
         Gec(konusuyor ? konusmaKlibi : durus, false);

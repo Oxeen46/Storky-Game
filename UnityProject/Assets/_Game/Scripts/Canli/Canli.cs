@@ -16,9 +16,12 @@ public abstract class Canli : MonoBehaviour
     [Header("Bakış")]
     [Tooltip("Storky bu kadar yaklaşınca başını ona çevirir (m). 0 ise bakmaz.")]
     public float bakmaMesafesi = 5f;
+    [Tooltip("Karşılıklı konuştuğu kişi; sırayla konuşurlar, susan ötekine bakar.")]
+    public Canli sohbetEsi;
 
     // Sabitler
     const float enCokYan = 62f, enCokDikey = 32f, gorusSiniri = 110f, bakisHizi = 3.5f, golgeMesafesi = 45f;
+    const float sohbetSirasi = 4.5f;
 
     // Parçalar
     protected Animator anim;
@@ -29,10 +32,10 @@ public abstract class Canli : MonoBehaviour
     // Durum
     float bakisYan, bakisDikey;
     bool golge = true;
+    protected float faz;              // 0-1; aynı işi yapanlar birlikte oynamasın diye yerine göre kayar
     internal float oncelik;
 
     public Duzey Seviye { get; private set; }
-    public Canli SohbetEsi { get; set; }
     public bool YerDegistirir { get; private set; }       // yürüyen ya da uçan
     public Vector3 BasYeri => bas != null ? bas.position : transform.position + Vector3.up;
 
@@ -64,6 +67,7 @@ public abstract class Canli : MonoBehaviour
         YerDegistirir = GetComponent<Yuruyen>() != null || GetComponent<GokTuru>() != null;
         ciziciler = GetComponentsInChildren<Renderer>(true);
         uzuvlar = GetComponent<ElAyak>();
+        faz = Mathf.Repeat(transform.position.x * 0.37f + transform.position.z * 0.61f, 1f);
         foreach (var t in GetComponentsInChildren<Transform>(true))
         {
             if (t.name == "Bas") bas = t;
@@ -80,10 +84,21 @@ public abstract class Canli : MonoBehaviour
 
     protected virtual void OnDisable() => CanliYonetici.Cikar(this);
 
+    // Animator bu karede kemikleri yazdı mı: ekranda olmayanı ve durmuş oyunu yazmaz, o zaman dönüşler üst üste binerdi
+    protected bool PozTaze
+    {
+        get
+        {
+            if (Seviye != Duzey.Tam || Time.deltaTime <= 0f) return false;
+            foreach (var r in ciziciler) if (r.isVisible) return true;
+            return false;
+        }
+    }
+
     // Animator kemikleri yazdıktan sonra
     protected virtual void LateUpdate()
     {
-        if (Seviye != Duzey.Tam) return;
+        if (!PozTaze) return;
         Bak();
         if (uzuvlar != null) uzuvlar.Uygula();
     }
@@ -153,10 +168,14 @@ public abstract class Canli : MonoBehaviour
             hedef = Storky.position + Vector3.up * 0.95f;
             return true;
         }
-        if (SohbetEsi == null) return false;
-        hedef = SohbetEsi.BasYeri;
+        if (sohbetEsi == null) return false;
+        hedef = sohbetEsi.BasYeri;
         return true;
     }
+
+    // Sohbette sıra bu kişide mi (iki taraf aynı saatten hesaplar)
+    protected bool SohbetSirasiBende =>
+        Mathf.FloorToInt((Time.time + Mathf.Min(faz, sohbetEsi.faz) * 9f) / sohbetSirasi) % 2 == (faz < sohbetEsi.faz ? 0 : 1);
 
     protected float StorkyUzakligi()
     {

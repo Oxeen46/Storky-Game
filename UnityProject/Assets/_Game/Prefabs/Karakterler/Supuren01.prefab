@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3304455402263582684
+--- !u!1 &6822818195105878537
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,7 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3082444479902359678}
+  - component: {fileID: 1255473441017576631}
   m_Layer: 0
   m_Name: Tutma_Sag
   m_TagString: Untagged
@@ -16,22 +16,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3082444479902359678
+--- !u!4 &1255473441017576631
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3304455402263582684}
+  m_GameObject: {fileID: 6822818195105878537}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.72, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2175142472316145478}
+  m_Father: {fileID: 1282899027511554234}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &4295465814250769342
+--- !u!1 &9142522394648366498
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -39,7 +39,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4738555712441258310}
+  - component: {fileID: 3980571357285939547}
   m_Layer: 0
   m_Name: Tutma_Sol
   m_TagString: Untagged
@@ -47,22 +47,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4738555712441258310
+--- !u!4 &3980571357285939547
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4295465814250769342}
+  m_GameObject: {fileID: 9142522394648366498}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2175142472316145478}
+  m_Father: {fileID: 1282899027511554234}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1847902947295996077
+--- !u!1001 &1605388832494606161
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -119,16 +119,16 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 02fbf0ef61631a0488813cb4ba14dd06, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3082444479902359678}
+      addedObject: {fileID: 1255473441017576631}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 02fbf0ef61631a0488813cb4ba14dd06, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4738555712441258310}
+      addedObject: {fileID: 3980571357285939547}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 02fbf0ef61631a0488813cb4ba14dd06, type: 3}
---- !u!4 &2175142472316145478 stripped
+--- !u!4 &1282899027511554234 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 02fbf0ef61631a0488813cb4ba14dd06, type: 3}
-  m_PrefabInstance: {fileID: 1847902947295996077}
+  m_PrefabInstance: {fileID: 1605388832494606161}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3146420211150873402
 PrefabInstance:
@@ -199,7 +199,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0e93ab5e1b448df4eba6dae036eabce7, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2175142472316145478}
+      addedObject: {fileID: 1282899027511554234}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0e93ab5e1b448df4eba6dae036eabce7, type: 3}
       insertIndex: -1
@@ -227,13 +227,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Koylu
   gorunmeMesafesi: 150
   bakmaMesafesi: 5
+  sohbetEsi: {fileID: 0}
   durus: Bekleme
   araHareketler: []
   araAraligi: {x: 9, y: 22}
   uyuyor: 0
   selamVerir: 0
   konusur: 0
-  sohbetEsi: {fileID: 0}
   konusmaKlibi: Konusma
   klipHizi: 1.58
   kirpmaAraligi: {x: 2, y: 6}
@@ -250,10 +250,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77a24b23cdfe4c34eba175814ad1f41e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElAyak
-  esya: {fileID: 2175142472316145478}
+  esya: {fileID: 1282899027511554234}
   yer: 2
-  sagTutma: {fileID: 3082444479902359678}
-  solTutma: {fileID: 4738555712441258310}
+  sagTutma: {fileID: 1255473441017576631}
+  solTutma: {fileID: 3980571357285939547}
   tamYon: 0
   durus: {x: 0, y: 0, z: 0}
   salinim: {x: 0, y: 0, z: 0}

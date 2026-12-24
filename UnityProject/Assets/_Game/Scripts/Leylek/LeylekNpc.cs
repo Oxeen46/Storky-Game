@@ -66,6 +66,10 @@ public class LeylekNpc : Canli
             sonrakiAra = Time.time + Random.Range(araAraligi.x, araAraligi.y);
             anim.CrossFadeInFixedTime(DurumAdi(tavir), gecisSuresi, 0);
         }
+        else if (sohbetEsi != null && (tavir == Tavir.Bekleme || tavir == Tavir.Konusma))
+        {
+            TavirDegistir(SohbetSirasiBende ? Tavir.Konusma : Tavir.Bekleme);
+        }
         else if (araHareketler.Length > 0 && (tavir == Tavir.Bekleme || tavir == Tavir.Calisma) && Time.time >= sonrakiAra)
         {
             Oynat(araHareketler[Random.Range(0, araHareketler.Length)]);

@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4268158505004475382
+--- !u!1 &311010015691221487
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,38 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8175634146358422004}
-  m_Layer: 0
-  m_Name: Tutma_Sol
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8175634146358422004
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4268158505004475382}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -0.2, y: 0.79, z: 0.28}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 909837716018131054}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &7825167771714787840
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 356708360083349722}
+  - component: {fileID: 8219750401476710471}
   m_Layer: 0
   m_Name: Tutma_Sag
   m_TagString: Untagged
@@ -47,22 +16,53 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &356708360083349722
+--- !u!4 &8219750401476710471
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7825167771714787840}
+  m_GameObject: {fileID: 311010015691221487}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.57357645, w: 0.81915206}
   m_LocalPosition: {x: 0.16, y: 0.8, z: 0.28}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 909837716018131054}
+  m_Father: {fileID: 3871188558900588885}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &804699473891432325
+--- !u!1 &2691083435568623925
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1092648951046197540}
+  m_Layer: 0
+  m_Name: Tutma_Sol
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1092648951046197540
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2691083435568623925}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: -0.2, y: 0.79, z: 0.28}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3871188558900588885}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &3617375691675145918
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -119,16 +119,16 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5df2185239dd8ef4ab30aed261246d3d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 356708360083349722}
+      addedObject: {fileID: 8219750401476710471}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5df2185239dd8ef4ab30aed261246d3d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8175634146358422004}
+      addedObject: {fileID: 1092648951046197540}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5df2185239dd8ef4ab30aed261246d3d, type: 3}
---- !u!4 &909837716018131054 stripped
+--- !u!4 &3871188558900588885 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5df2185239dd8ef4ab30aed261246d3d, type: 3}
-  m_PrefabInstance: {fileID: 804699473891432325}
+  m_PrefabInstance: {fileID: 3617375691675145918}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6911319157703399803
 PrefabInstance:
@@ -199,7 +199,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: bf1904ec8462b2c4dad9e29cffde2da7, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 909837716018131054}
+      addedObject: {fileID: 3871188558900588885}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bf1904ec8462b2c4dad9e29cffde2da7, type: 3}
       insertIndex: -1
@@ -227,13 +227,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Koylu
   gorunmeMesafesi: 150
   bakmaMesafesi: 5
+  sohbetEsi: {fileID: 0}
   durus: Bekleme
   araHareketler: []
   araAraligi: {x: 9, y: 22}
   uyuyor: 0
   selamVerir: 0
   konusur: 0
-  sohbetEsi: {fileID: 0}
   konusmaKlibi: Konusma
   klipHizi: 1.58
   kirpmaAraligi: {x: 2, y: 6}
@@ -250,10 +250,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77a24b23cdfe4c34eba175814ad1f41e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElAyak
-  esya: {fileID: 909837716018131054}
+  esya: {fileID: 3871188558900588885}
   yer: 0
-  sagTutma: {fileID: 356708360083349722}
-  solTutma: {fileID: 8175634146358422004}
+  sagTutma: {fileID: 8219750401476710471}
+  solTutma: {fileID: 1092648951046197540}
   tamYon: 0
   durus: {x: 0, y: 0, z: 0}
   salinim: {x: 0, y: 0, z: 0}

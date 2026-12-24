@@ -140,5 +140,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Bolgeler/SunnyLagoon_Ada.unity
     guid: e692db64ba69d4140987d5f93ddd867b
+  - enabled: 1
+    path: Assets/_Game/Scenes/Canlilar.unity
+    guid: e7a534cf1e9ae354fa9eb3cf9764e25f
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

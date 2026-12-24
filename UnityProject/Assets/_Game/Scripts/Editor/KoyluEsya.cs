@@ -18,7 +18,7 @@ namespace Storky.Editor
             public float olcek = 1f;
             public ElAyak.EsyaYeri tur;
             public (Vector3 yer, Quaternion don)? sag, sol;   // esyanin kendi ekseninde tutma yerleri
-            public bool tamYon;
+            public bool tamYon, misina;
             public Vector3 durus, salinim, vurus;
             public float sure = 3f, vurusSuresi = 0.5f, agiz;
             public (string model, Vector3 yer, Vector3 don, float olcek)[] ekler = new (string, Vector3, Vector3, float)[0];
@@ -38,11 +38,11 @@ namespace Storky.Editor
             },
             ["Balikci01"] = new Is
             {
-                model = "Olta01", yer = V(0.10f, 0.60f, 0.20f), don = V(56, -6, 0), sag = (V(0, 0, 0), E(0, 0, 0)), sol = (V(0, 0.26f, 0), E(0, 0, 0)), salinim = V(1.4f, 0.8f, 0), sure = 5f
+                model = "Olta01", yer = V(0.10f, 0.60f, 0.20f), don = V(56, -6, 0), sag = (V(0, 0, 0), E(0, 0, 0)), sol = (V(0, 0.26f, 0), E(0, 0, 0)), salinim = V(1.4f, 0.8f, 0), sure = 5f, misina = true
             },
             ["OltaciCocuk01"] = new Is
             {
-                model = "Olta01", yer = V(0.07f, 0.42f, 0.15f), don = V(52, 5, 0), olcek = 0.74f, sag = (V(0, 0, 0), E(0, 0, 0)), sol = (V(0, 0.25f, 0), E(0, 0, 0)), salinim = V(1.8f, 1.2f, 0), sure = 3.7f
+                model = "Olta01", yer = V(0.07f, 0.42f, 0.15f), don = V(52, 5, 0), olcek = 0.74f, sag = (V(0, 0, 0), E(0, 0, 0)), sol = (V(0, 0.25f, 0), E(0, 0, 0)), salinim = V(1.8f, 1.2f, 0), sure = 3.7f, misina = true
             },
             ["AgOnaran01"] = new Is
             {
@@ -63,6 +63,7 @@ namespace Storky.Editor
                 if (eski != null) Object.DestroyImmediate(eski.gameObject);
             if (!isler.TryGetValue(kisi.name, out Is i))
             {
+                if (kisi.TryGetComponent(out OltaIpi artikIp)) Object.DestroyImmediate(artikIp);
                 if (kisi.TryGetComponent(out ElAyak artik)) Object.DestroyImmediate(artik);
                 return;
             }
@@ -83,6 +84,12 @@ namespace Storky.Editor
             el.vurus = i.vurus;
             el.vurusSuresi = i.vurusSuresi;
             el.agizaEgim = i.agiz;
+
+            if (!i.misina) return;
+            var ip = kisi.TryGetComponent(out OltaIpi oi) ? oi : kisi.AddComponent<OltaIpi>();
+            ip.olta = esya;
+            ip.misina = Koy("Misina01", kok, kok, Vector3.zero, Vector3.zero, 1f);
+            ip.mantar = Koy("OltaMantari01", kok, kok, Vector3.zero, Vector3.zero, 1.6f);
         }
 
         // Esya once koke gore yerlesir, sonra kemige baglanir

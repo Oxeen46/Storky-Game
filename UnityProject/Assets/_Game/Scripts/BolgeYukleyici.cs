@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Dunya sahnesine konur; Build Settings'teki bolge sahnelerini (Scenes/Bolgeler/) additive yukler.
+// Dunya sahnesine konur; Build Settings'teki bolge sahnelerini (Scenes/Bolgeler/) ve kisileri (Scenes/Canlilar) additive yukler.
 // Editorde bolge sahnesi zaten aciksa tekrar yuklenmez.
 public class BolgeYukleyici : MonoBehaviour
 {
     // Ayarlar
-    const string bolgeYolu = "Scenes/Bolgeler/";
+    const string bolgeYolu = "Scenes/Bolgeler/", canliYolu = "Scenes/Canlilar.unity";
 
     // Durum
     readonly List<AsyncOperation> islemler = new List<AsyncOperation>();
@@ -21,7 +21,7 @@ public class BolgeYukleyici : MonoBehaviour
         for (int i = 0; i < adet; i++)
         {
             string yol = SceneUtility.GetScenePathByBuildIndex(i);
-            if (!yol.Contains(bolgeYolu)) continue;
+            if (!yol.Contains(bolgeYolu) && !yol.EndsWith(canliYolu)) continue;
             if (Acik(yol)) continue;
 
             AsyncOperation islem = SceneManager.LoadSceneAsync(i, LoadSceneMode.Additive);
