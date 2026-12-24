@@ -6,7 +6,8 @@ using UnityEngine;
 public class ElAyak : MonoBehaviour
 {
     // Sabit: eşya bağlı olduğu kemikle gider · SagElde: sağ elin ucunda, yönü gövdeye göre · Supurge: ucu yerde sağa sola süpürür
-    public enum EsyaYeri { Sabit, SagElde, Supurge }
+    // Capa: sağ el klipteki yerinde sapı tutar, ağız el inince toprağa iner, kalkınca havalanır; sol el sapın ortasındadır
+    public enum EsyaYeri { Sabit, SagElde, Supurge, Capa }
 
     // Ayarlar
     [Header("Eşya")]
@@ -28,7 +29,7 @@ public class ElAyak : MonoBehaviour
     public float vurusSuresi = 0.5f;
 
     [Header("Oturma")]
-    [Tooltip("Oturulan yer klipten bu kadar yüksek (m); ayaklar aynı kadar aşağı uzanır.")]
+    [Tooltip("Oturulan yer klipten bu kadar yüksek (m); ayaklar aynı kadar aşağı uzanır (eksiyse yukarı çekilir).")]
     public float ayakIndir;
     [Tooltip("Uzanırken üst gövdenin kalkışı (derece).")]
     public float belKalkisi;
@@ -80,7 +81,7 @@ public class ElAyak : MonoBehaviour
         if (!hazir) Hazirla();
         zaman += faz;
         if (belKalkisi != 0f) omurga.rotation = Quaternion.AngleAxis(belKalkisi, transform.right) * omurga.rotation;
-        if (ayakIndir > 0f)
+        if (ayakIndir != 0f)
         {
             Bacak(sagBacak);
             Bacak(solBacak);
@@ -100,7 +101,8 @@ public class ElAyak : MonoBehaviour
             esya.rotation = transform.rotation * Quaternion.Euler(durus) * sal;
             esya.position += sagKol.tutan.position - sagTutma.position;
         }
-        else Supur(zaman);
+        else if (yer == EsyaYeri.Supurge) Supur(zaman);
+        else Capala();
 
         // Eller
         if (sagTutma != null)
@@ -125,6 +127,20 @@ public class ElAyak : MonoBehaviour
         Vector3 sap = transform.TransformVector(ust - uc).normalized;
         esya.position = transform.TransformPoint(uc);
         esya.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(transform.right, sap), sap);
+    }
+
+    // Çapa: vuruşun zamanını klipteki sağ elin yüksekliği verir
+    void Capala()
+    {
+        Vector3 el = transform.InverseTransformPoint(sagKol.tutan.position);
+        float kalkis = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.74f, 1.06f, el.y));
+        Vector3 uc = new Vector3(0.02f, Mathf.Lerp(-0.03f, 0.62f, kalkis), Mathf.Lerp(0.78f, 0.86f, kalkis));
+        Vector3 sap = transform.TransformVector(el - uc);
+        esya.position = transform.TransformPoint(uc);
+        esya.rotation = Quaternion.LookRotation(Vector3.ProjectOnPlane(transform.forward, sap), sap);
+        float boy = Mathf.Min(1.22f, (el - uc).magnitude);
+        sagTutma.localPosition = new Vector3(0f, boy, 0f);
+        solTutma.localPosition = new Vector3(0f, boy * 0.62f, 0f);
     }
 
     // Kol: el tutma yerine gider; dirsek aşağıya ve dışa bakar

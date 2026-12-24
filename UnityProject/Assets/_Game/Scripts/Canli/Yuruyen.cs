@@ -17,8 +17,9 @@ public class Yuruyen : MonoBehaviour
     public float hiz = 1.2f;
 
     // Sabitler
-    const float ileriBakis = 0.55f, donusHizi = 260f, hizlanma = 2.2f;
+    const float ileriBakis = 0.55f, donusHizi = 260f, hizlanma = 2.2f, enYavas = 0.35f;
     const float storkyMesafesi = 1.5f, storkyBeklemesi = 6f;
+    const float yanaCekilme = 0.45f, gorusBoyu = 2.2f, bakinmaAraligi = 0.2f, bakinmaUzakligi = 45f, gizliAdim = 0.4f;
     const float kapiGorunmezligi = 28f, kapiBeklemesi = 12f, belirmeSuresi = 0.35f;
 
     // Durum
@@ -26,6 +27,7 @@ public class Yuruyen : MonoBehaviour
     Canli canli;
     float[] uzunluk;
     float toplam, s, simdikiHiz, bekleme, storkyBekledi, olcek = 1f, hedefOlcek = 1f;
+    float yana, hedefYana, sonrakiBakinma, birikenSure;
     int sira;
     Hal hal;
     Vector3 asilOlcek;
@@ -62,7 +64,11 @@ public class Yuruyen : MonoBehaviour
 
     void Update()
     {
-        float dt = Time.deltaTime;
+        // Görünmeyen canlı seyrek ilerler (her karede yüzlerce kemikli gövde taşınmasın)
+        birikenSure += Time.deltaTime;
+        if (canli.Seviye == Canli.Duzey.Gizli && birikenSure < gizliAdim) return;
+        float dt = birikenSure;
+        birikenSure = 0f;
         OlcekGuncelle(dt);
         // Küçülüp kaybolunca öteki kapıya geçer
         if (hal == Hal.Iceride && olcek <= 0f && KapidanKapiya(sira))
@@ -87,7 +93,10 @@ public class Yuruyen : MonoBehaviour
         // Storky önündeyse durup bakar; uzun sürerse yoluna devam eder
         bool onumde = StorkyOnumde();
         storkyBekledi = onumde ? storkyBekledi + dt : Mathf.Max(0f, storkyBekledi - dt * 0.5f);
-        Hizlan(onumde && storkyBekledi < storkyBeklemesi ? 0f : hiz, dt);
+        // Durağa yaklaşırken adımlarını yavaşlatır (bir anda durmaz)
+        float kalan = yol[(sira + 1) % yol.Length].dur > 0f ? uzunluk[sira + 1] - s : float.MaxValue;
+        float varis = Mathf.Max(enYavas, Mathf.Sqrt(2f * hizlanma * Mathf.Max(0f, kalan)));
+        Hizlan(onumde && storkyBekledi < storkyBeklemesi ? 0f : Mathf.Min(hiz, varis), dt);
 
         s += simdikiHiz * dt;
         if (s >= toplam) { s -= toplam; sira = -1; }
@@ -96,10 +105,32 @@ public class Yuruyen : MonoBehaviour
             sira++;
             if (Vardi(yol[sira % yol.Length].dur)) break;
         }
-        transform.position = Yer(s);
         Vector3 yon = Yon(s);
+        YanaCekil(yon, dt);
+        transform.position = Yer(s) + Vector3.Cross(Vector3.up, yon.normalized) * yana;
         if (yon.sqrMagnitude > 1e-6f && simdikiHiz > 0.05f)
             transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(yon), donusHizi * dt);
+    }
+
+    // Karşıdan ya da önden gelen başka bir yürüyen varsa sağa çekilir; ikisi de sağa çekildiği için iç içe geçmezler
+    void YanaCekil(Vector3 yon, float dt)
+    {
+        if (canli.Seviye == Canli.Duzey.Tam && Time.time >= sonrakiBakinma)
+        {
+            sonrakiBakinma = Time.time + bakinmaAraligi;
+            hedefYana = 0f;
+            Vector3 ileri = yon.normalized;
+            // Uzaktakinin yana çekildiği seçilmez
+            if (canli.oncelik < bakinmaUzakligi) foreach (Canli c in CanliYonetici.Yakindakiler)
+            {
+                if (c == canli) continue;
+                Vector3 fark = c.transform.position - transform.position;
+                if (fark.sqrMagnitude > gorusBoyu * gorusBoyu || Vector3.Dot(fark, ileri) < -0.3f) continue;
+                hedefYana = yanaCekilme;
+                break;
+            }
+        }
+        yana = Mathf.MoveTowards(yana, hedefYana, 0.9f * dt);
     }
 
     // Kapıdan çıkar; içeri girince çıkacağı kapının önüne taşınmıştır

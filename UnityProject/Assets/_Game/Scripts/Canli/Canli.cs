@@ -32,6 +32,7 @@ public abstract class Canli : MonoBehaviour
     // Durum
     float bakisYan, bakisDikey;
     bool golge = true;
+    protected bool uykuda;            // görünmüyor: bileşen kapalı, her karede çağrılmaz
     protected float faz;              // 0-1; aynı işi yapanlar birlikte oynamasın diye yerine göre kayar
     internal float oncelik;
 
@@ -77,12 +78,15 @@ public abstract class Canli : MonoBehaviour
 
     protected virtual void OnEnable()
     {
+        if (uykuda) return;
         CanliYonetici.Ekle(this);
         Seviye = Duzey.Tam;
         SeviyeUygula();
     }
 
-    protected virtual void OnDisable() => CanliYonetici.Cikar(this);
+    // Uyuyan listede kalır; yönetici yaklaşınca uyandırır
+    protected virtual void OnDisable() { if (!uykuda) CanliYonetici.Cikar(this); }
+    protected virtual void OnDestroy() => CanliYonetici.Cikar(this);
 
     // Animator bu karede kemikleri yazdı mı: ekranda olmayanı ve durmuş oyunu yazmaz, o zaman dönüşler üst üste binerdi
     protected bool PozTaze
@@ -111,6 +115,8 @@ public abstract class Canli : MonoBehaviour
         Seviye = yeni;
         golge = g;
         SeviyeUygula();
+        if (Seviye == Duzey.Gizli) { uykuda = true; enabled = false; }
+        else if (uykuda) { enabled = true; uykuda = false; }
     }
 
     void SeviyeUygula()
@@ -124,7 +130,10 @@ public abstract class Canli : MonoBehaviour
             anim.cullingMode = once;
             if (uzuvlar != null) uzuvlar.Uygula();
         }
+        bool acildi = Seviye == Duzey.Tam && !anim.enabled;
         anim.enabled = Seviye == Duzey.Tam;
+        // Kapalıyken verilen geçişler Animator'a işlemez: açılınca o anki hareket yeniden verilir (yoksa adım atmadan kayar)
+        if (acildi) HareketiTazele();
         foreach (var r in ciziciler)
         {
             r.enabled = Seviye != Duzey.Gizli;
@@ -182,6 +191,9 @@ public abstract class Canli : MonoBehaviour
         Transform s = Storky;
         return s == null ? float.MaxValue : Vector3.Distance(s.position, transform.position);
     }
+
+    // O an oynaması gereken hareketi Animator'a baştan verir
+    protected abstract void HareketiTazele();
 
     // Yuruyen'in çağırdığı ortak hareketler
     public abstract void YuruyusVer(float hiz);      // m/sn; 0 ise durur

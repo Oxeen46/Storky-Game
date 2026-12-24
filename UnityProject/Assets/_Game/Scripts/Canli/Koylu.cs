@@ -25,6 +25,10 @@ public class Koylu : Canli
     [Header("Yürüyüş")]
     [Tooltip("Yurume klibinin 1 hızda aldığı yol (m/sn); insanda boy ölçeği (humanScale) 1 iken.")]
     public float klipHizi = 1.58f;
+    [Tooltip("Kosma klibinin aldığı yol; 0 ise bu kişinin koşması yoktur.")]
+    public float kosmaKlipHizi;
+    [Tooltip("Yürümez, koşar (oyun oynayan çocuk).")]
+    public bool kosar;
 
     [Header("Göz kırpma")]
     public Vector2 kirpmaAraligi = new Vector2(2f, 6f);
@@ -47,7 +51,7 @@ public class Koylu : Canli
     // Durum
     string oynayan;
     bool tekSeferlik, konusuyor;
-    float tekSeferlikBitis, sonrakiAra, sonrakiKirpma, sonrakiSelam, agizAcik;
+    float tekSeferlikBitis, sonrakiAra, sonrakiKirpma, sonrakiSelam, agizAcik, boy;
 
     protected override bool Bakabilir => !uyuyor && !tekSeferlik;
 
@@ -55,6 +59,7 @@ public class Koylu : Canli
     protected override void Awake()
     {
         base.Awake();
+        boy = transform.lossyScale.y;
         foreach (var t in GetComponentsInChildren<Transform>(true))
         {
             int i = t.name == "GozKapak_L" ? 0 : t.name == "GozKapak_R" ? 1 : -1;
@@ -82,6 +87,7 @@ public class Koylu : Canli
 
     protected override void OnEnable()
     {
+        if (uykuda) return;
         base.OnEnable();
         tekSeferlik = konusuyor = false;
         oynayan = durus;
@@ -154,8 +160,17 @@ public class Koylu : Canli
     {
         bool yurur = hiz > 0.05f;
         if (yurur && tekSeferlik) tekSeferlik = false;
-        anim.speed = yurur ? Mathf.Max(0.5f, hiz / (klipHizi * Mathf.Max(0.1f, anim.isHuman ? anim.humanScale : transform.lossyScale.y))) : 1f;
-        DurusVer(yurur ? "Yurume" : "Bekleme");
+        bool kos = kosar && kosmaKlipHizi > 0f;
+        // Boy: kapıda küçülürken değişmesin diye asıl ölçekten alınır
+        float klip = (kos ? kosmaKlipHizi : klipHizi) * Mathf.Max(0.1f, anim.isHuman ? anim.humanScale : boy);
+        anim.speed = yurur ? Mathf.Max(0.35f, hiz / klip) : 1f;
+        DurusVer(!yurur ? "Bekleme" : kos ? "Kosma" : "Yurume");
+    }
+
+    protected override void HareketiTazele()
+    {
+        tekSeferlik = false;
+        if (!string.IsNullOrEmpty(oynayan)) anim.Play(oynayan, 0, Random.value);
     }
 
     public override void EtrafinaBak()

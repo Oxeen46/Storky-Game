@@ -142,9 +142,17 @@ namespace Storky.Editor
             percy.ApplyOverrides(ciftler);
             EditorUtility.SetDirty(percy);
 
-            foreach (string ad in kadro)
+            // Kalabalık: Leylekler klasöründeki her model (LeylekKalabalik.py)
+            string kalabalik = karakterKlasoru + "Leylekler";
+            var hepsi = new System.Collections.Generic.List<(string ad, string yol)>();
+            foreach (string ad in kadro) hepsi.Add((ad, karakterKlasoru + ad + ".fbx"));
+            if (AssetDatabase.IsValidFolder(kalabalik))
+                foreach (string g in AssetDatabase.FindAssets("t:Model", new[] { kalabalik }))
+                    hepsi.Add((System.IO.Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g)), AssetDatabase.GUIDToAssetPath(g)));
+
+            foreach (var (ad, modelYolu) in hepsi)
             {
-                var model = AssetDatabase.LoadAssetAtPath<GameObject>(karakterKlasoru + ad + ".fbx");
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(modelYolu);
                 if (model == null) throw new Exception("Model yok: " + ad);
                 string yol = kadroKlasoru + "/" + ad + ".prefab";
                 if (AssetDatabase.LoadAssetAtPath<GameObject>(yol) == null)
@@ -166,7 +174,7 @@ namespace Storky.Editor
                 PrefabUtility.UnloadPrefabContents(icerik);
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("Leylek kadrosu kuruldu: " + kadro.Length + " prefab");
+            Debug.Log("Leylek kadrosu kuruldu: " + hepsi.Count + " prefab");
         }
 
         // Yardımcılar

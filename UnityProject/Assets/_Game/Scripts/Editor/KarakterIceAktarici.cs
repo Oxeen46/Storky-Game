@@ -29,14 +29,14 @@ namespace Storky.Editor
             "BurunYukari", "BurunAsagi", "HizliSuzulme", "Tasima", "Kapaklanma",
             "Konusma", "Sevinc", "Calisma",
             "Oturma", "Yatma", "Anlatma", "OturmaSohbet", "OturmaUyuklama",
-            "Saticilik", "Supurme", "Sulama", "BalikTutma", "Calgi", "AgOnarma", "KumOynama",
+            "Saticilik", "Supurme", "Sulama", "BalikTutma", "Calgi", "AgOnarma", "KumOynama", "Capalama", "Toplama",
             "Gagalama", "KanatCirpma", "OturmaKonusma", "YerdeOturma"
         };
 
         // Ayakta duran insan klipleri: yukseklik ayak tabanindan alinir (her boyda ayak yere basar)
         static readonly HashSet<string> ayaktaKlipler = new HashSet<string>
         {
-            "Bekleme", "Konusma", "Anlatma", "Selam", "EtrafaBakma", "Tezgah", "Saticilik", "Supurme", "Sulama", "Calgi"
+            "Bekleme", "Konusma", "Anlatma", "Selam", "EtrafaBakma", "Tezgah", "Saticilik", "Supurme", "Sulama", "Calgi", "Capalama", "Toplama"
         };
 
         // Insan iskeleti: Unity Humanoid kemigi, bizim kemigimiz (InsanUret.py), hareket dosyasindaki kemik (Meshy)
@@ -51,7 +51,7 @@ namespace Storky.Editor
         };
 
         // Surum: ayarlar degisince artirilir
-        const uint surum = 8;
+        const uint surum = 9;
 
         public override uint GetVersion()
         {

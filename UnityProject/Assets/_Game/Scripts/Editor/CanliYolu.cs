@@ -86,7 +86,7 @@ namespace Storky.Editor
         // Izgara
         static (int, int) Anahtar(float x, float z) => (Mathf.RoundToInt(x / adim), Mathf.RoundToInt(z / adim));
 
-        static float YerY(Vector2 p)
+        internal static float YerY(Vector2 p)
         {
             // Kapı ve durak: gökten inen ışında çatı çıkabilir; araziden 1,5 m yukarıdan bakılır
             float arazi = -100f;

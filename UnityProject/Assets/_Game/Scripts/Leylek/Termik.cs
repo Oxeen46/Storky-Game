@@ -10,8 +10,8 @@ public class Termik : MonoBehaviour
     [Header("Ayarlar")]
     [Tooltip("Silindirin çapı (m). Sınıflar (KARARLAR): ana ada 60, keşif adası 45, büyük kayalık 30.")]
     [Range(20f, 80f)] public float cap = 60f;
-    [Tooltip("Tabandan tepeye yükseklik (m). Sınıflar: ana ada 120, keşif adası 90, büyük kayalık 60.")]
-    public float yukseklik = 120f;
+    [Tooltip("Tabandan tepeye yükseklik (m). Sınıflar: ana ada 180, keşif adası 135, büyük kayalık 90.")]
+    public float yukseklik = 180f;
     [Tooltip("İçinde asılıyken net yükselme (m/s). Yalnızca yükseklik verir; leyleğin hızına dokunmaz.")]
     public float guc = 15f;
     [Tooltip("İtme tepedeki bu kadar metrede kademeli söner (m).")]

@@ -6,11 +6,12 @@ using UnityEngine;
 public class CanliYonetici : MonoBehaviour
 {
     // Ayarlar
-    const int enCokTam = 25;
-    const float aralik = 0.25f;
+    const int enCokTam = 45;
+    const float aralik = 0.25f, yakin = 50f;
 
     // Durum
     static readonly List<Canli> hepsi = new List<Canli>();
+    static readonly List<Canli> yakindakiler = new List<Canli>();
     static readonly System.Comparison<Canli> sirala = (a, b) => a.oncelik.CompareTo(b.oncelik);
     float sonraki;
     Transform kamera;
@@ -18,6 +19,7 @@ public class CanliYonetici : MonoBehaviour
     public static void Ekle(Canli c) { if (!hepsi.Contains(c)) hepsi.Add(c); }
     public static void Cikar(Canli c) => hepsi.Remove(c);
     public static IReadOnlyList<Canli> Hepsi => hepsi;
+    public static List<Canli> Yakindakiler => yakindakiler;      // kameranın 50 m çevresinde yer değiştirenler
 
     void Update()
     {
@@ -33,9 +35,12 @@ public class CanliYonetici : MonoBehaviour
         Vector3 yer = kamera.position;
         foreach (Canli c in hepsi) c.oncelik = Vector3.Distance(c.transform.position, yer);
         hepsi.Sort(sirala);
+        yakindakiler.Clear();
         int tam = 0;
         foreach (Canli c in hepsi)
         {
+            if (!c.gameObject.activeInHierarchy) continue;      // iç mekândayken dışarısı kapalıdır
+            if (c.YerDegistirir && c.oncelik < yakin) yakindakiler.Add(c);
             if (c.oncelik > c.gorunmeMesafesi) { c.SeviyeVer(Canli.Duzey.Gizli, c.oncelik); continue; }
             bool hareketli = c.YerDegistirir || tam < enCokTam;
             if (hareketli) tam++;

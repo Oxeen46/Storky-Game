@@ -105,7 +105,21 @@ namespace Storky.Editor
                 n++;
             }
             Buhar(nesne);
+            Bant(nesne, icMekan);
             return n;
+        }
+
+        // Üstünde durulan bant leyleği taşır (besik makinesinin bandı kapağın içindedir, taşımaz)
+        static readonly HashSet<string> tasiyanlar = new HashSet<string> { "IcBant01", "CradleConveyor01" };
+        const float icBantHizi = 0.45f;
+
+        static void Bant(GameObject nesne, bool icMekan)
+        {
+            if (!tasiyanlar.Contains(nesne.name.Split(' ')[0])) return;
+            TasiyanBant b = nesne.GetComponent<TasiyanBant>();
+            if (b == null) b = nesne.AddComponent<TasiyanBant>();
+            b.yon = Vector3.right;
+            b.hiz = icMekan ? icBantHizi : disBantHizi;
         }
 
         // Modelin tamamı hareketliyse (değirmen kanadı) çarpışması da onunla döner; yoksa görünmez engel kalır

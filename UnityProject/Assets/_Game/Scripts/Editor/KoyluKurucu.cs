@@ -28,7 +28,10 @@ namespace Storky.Editor
         public static void InsanKur()
         {
             string[] modeller = Modeller(insanKlasoru);
-            foreach (string yol in modeller) TPozuYaz(yol);
+            // Yeniden içe aktarmalar birlikte yapılır (yüzlerce model)
+            AssetDatabase.StartAssetEditing();
+            try { foreach (string yol in modeller) TPozuYaz(yol); }
+            finally { AssetDatabase.StopAssetEditing(); }
             var ac = Denetleyici("Insan", insanKlipleri);
             foreach (string yol in modeller)
                 if (yol != insanKlipleri) PrefabKur(yol, ac);
@@ -127,13 +130,13 @@ namespace Storky.Editor
                 icerik.transform.localScale = Vector3.one * kus.olcek;
                 if (kus.ucar) koylu.durus = "Suzulme";
             }
-            if (kus == null) koylu.klipHizi = insanKlipHizi;
+            if (kus == null) { koylu.klipHizi = insanKlipHizi; koylu.kosmaKlipHizi = insanKosmaHizi; }
             KoyluEsya.Tak(icerik);
             PrefabUtility.SaveAsPrefabAsset(icerik, yol);
             PrefabUtility.UnloadPrefabContents(icerik);
         }
 
         // Yurume klibinde yerdeki ayagin hizi / humanScale (olculdu)
-        const float insanKlipHizi = 1.58f;
+        const float insanKlipHizi = 1.58f, insanKosmaHizi = 5.1f;
     }
 }

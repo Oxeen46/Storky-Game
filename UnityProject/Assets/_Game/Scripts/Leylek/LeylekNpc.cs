@@ -21,8 +21,8 @@ public class LeylekNpc : Canli
     [Header("Göz kırpma")]
     public Vector2 kirpmaAraligi = new Vector2(2f, 6f);
 
-    // Sabitler: yürürken karışımın yürüme payı (Yurume klibi 3,5 m/sn'ye göredir; ağır yürüyüşte adım kısalır)
-    const float yurumeKlibi = 3.5f, yurumePayi = 0.63f;
+    // Sabitler: "Yer" karışımında Yurume klibinin tam oynadığı hız ve o klibin 1 hızda aldığı yol (LeylekModel.yurumeDogalHiz)
+    const float yurumeKarisimi = 3.5f, yurumeDogalHiz = 1.94f;
 
     // Parçalar
     int katmanGoz;
@@ -30,6 +30,7 @@ public class LeylekNpc : Canli
 
     // Durum
     float sonrakiKirpma, kirpmaBitis, sonrakiAra, tekSeferlikBitis;
+    float karisim, adimHizi = 1f, boy;
     bool tekSeferlik;
 
     static readonly int pAdimHizi = Animator.StringToHash("AdimHizi"), pYerHiz = Animator.StringToHash("YerHiz");
@@ -40,15 +41,18 @@ public class LeylekNpc : Canli
     protected override void Awake()
     {
         base.Awake();
+        boy = transform.lossyScale.y;
         katmanGoz = anim.GetLayerIndex("Goz");
         kirpmaSuresi = KlipSuresi("GozKirpma");
     }
 
     protected override void OnEnable()
     {
+        if (uykuda) return;
         base.OnEnable();
         // Yan yana duran leylekler aynı anda oynamasın diye rastgele yerden başlar
-        anim.SetFloat(pAdimHizi, Random.Range(0.9f, 1.1f));
+        adimHizi = Random.Range(0.9f, 1.1f);
+        anim.SetFloat(pAdimHizi, adimHizi);
         anim.Play(DurumAdi(tavir), 0, Random.value);
         tekSeferlik = false;
         sonrakiKirpma = Time.time + Random.Range(0f, kirpmaAraligi.y);
@@ -59,6 +63,9 @@ public class LeylekNpc : Canli
     {
         if (Seviye != Duzey.Tam) return;
         GozKirp();
+        // Duruştan yürüyüşe karışım çeyrek saniyede geçer
+        anim.SetFloat(pYerHiz, Mathf.MoveTowards(anim.GetFloat(pYerHiz), karisim, yurumeKarisimi * 5f * Time.deltaTime));
+        anim.SetFloat(pAdimHizi, adimHizi);
         if (tekSeferlik)
         {
             if (Time.time < tekSeferlikBitis) return;
@@ -90,9 +97,17 @@ public class LeylekNpc : Canli
     public override void YuruyusVer(float hiz)
     {
         bool yurur = hiz > 0.05f;
-        anim.SetFloat(pYerHiz, yurur ? yurumeKlibi * yurumePayi : 0f);
-        anim.SetFloat(pAdimHizi, yurur ? hiz / (yurumeKlibi * yurumePayi) : 1f);
+        karisim = yurur ? yurumeKarisimi : 0f;
+        adimHizi = yurur ? hiz / (yurumeDogalHiz * boy) : 1f;
         if (yurur && tekSeferlik) TavirDegistir(Tavir.Bekleme);
+    }
+
+    protected override void HareketiTazele()
+    {
+        tekSeferlik = false;
+        anim.SetFloat(pYerHiz, karisim);
+        anim.SetFloat(pAdimHizi, adimHizi);
+        anim.Play(DurumAdi(tavir), 0, Random.value);
     }
 
     // Tek seferlik hareket; bitince tavra döner

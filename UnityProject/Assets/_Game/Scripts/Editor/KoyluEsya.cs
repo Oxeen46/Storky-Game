@@ -54,14 +54,25 @@ namespace Storky.Editor
             },
             ["KafeMusterisi01"] = new Is { model = "Fincan01", tur = ElAyak.EsyaYeri.SagElde, sag = (V(0, 0, 0), E(0, 0, 0)), agiz = 38f },
             ["KafeMusterisi03"] = new Is { model = "Fincan01", tur = ElAyak.EsyaYeri.SagElde, sag = (V(0, 0, 0), E(0, 0, 0)), agiz = 38f },
+            ["Capa"] = new Is { model = "Capa01", tur = ElAyak.EsyaYeri.Capa, sag = (V(0, 0.62f, 0), E(0, 0, 0)), sol = (V(0, 1.0f, 0), E(0, 0, 0)) },
             ["PipKuzen01"] = new Is { model = "Tuba01", bag = "Omurga", yer = V(-0.02f, 0.16f, 0.17f), don = V(0, 12, -4), olcek = 0.42f },
         };
+
+        // Kalabalikta kimin elinde ne var: Kaynak/Dunya/InsanKalabalik.json (InsanKalabalik.py yazar)
+        static Dictionary<string, string> kalabalik;
+        static string IsAdi(string kisi)
+        {
+            if (kalabalik == null)
+                kalabalik = Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(Application.dataPath, "../../Kaynak/Dunya/InsanKalabalik.json")))
+                    .Where(k => k["esya"] != null).ToDictionary(k => (string)k["ad"], k => (string)k["esya"]);
+            return kalabalik.TryGetValue(kisi, out string i) ? i : kisi;
+        }
 
         public static void Tak(GameObject kisi)
         {
             foreach (var eski in kisi.GetComponentsInChildren<Transform>(true).Where(t => t != null && t.name.StartsWith("Esya:")).ToArray())
                 if (eski != null) Object.DestroyImmediate(eski.gameObject);
-            if (!isler.TryGetValue(kisi.name, out Is i))
+            if (!isler.TryGetValue(IsAdi(kisi.name), out Is i))
             {
                 if (kisi.TryGetComponent(out OltaIpi artikIp)) Object.DestroyImmediate(artikIp);
                 if (kisi.TryGetComponent(out ElAyak artik)) Object.DestroyImmediate(artik);

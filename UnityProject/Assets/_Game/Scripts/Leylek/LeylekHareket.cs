@@ -284,6 +284,8 @@ public class LeylekHareket : MonoBehaviour
     Vector3 yerHizi;
     bool keskinDonuyor;
     Vector3 kaymaHizi, zeminYokus;
+    TasiyanBant bant;       // üstünde durulan taşıma bandı
+    Collider bantZemini;
     bool zeminDik;
     float zeminAcisi;
     float kameraYawYumusak;
@@ -386,6 +388,8 @@ public class LeylekHareket : MonoBehaviour
         keskinDonuyor = false;
         kameraYawHazir = false;
         tacHedefHiz = -1f;
+        bant = null;
+        bantZemini = null;
         if (yeni == Durum.Yerde) { kaymaHizi = Vector3.zero; zeminDik = false; }
         if (yeni != Durum.Ucus) { kanatT = -1f; kanatItki = kanatYukselis = 0f; kanatBitisSuresi = 10f; }
         // kalkışın bitişi bir kanat vuruşunun bitişi sayılır: hemen ardından alçalma yok (Oturum 16)
@@ -460,12 +464,13 @@ public class LeylekHareket : MonoBehaviour
         else kaymaHizi = Vector3.MoveTowards(kaymaHizi, Vector3.zero, 3f * kaymaIvmesi * dt);
 
         if (!YerdeIlerle((yerHizi + kaymaHizi) * dt)) return;
+        if (!BantlaIlerle(dt)) return;
 
         // Checkpoint: sabit yüzeyde 1 sn durunca
         if (yerHizi.sqrMagnitude < 0.01f && !zeminDik)
         {
             durmaSayaci += dt;
-            if (durmaSayaci >= checkpointBekleme && !(ZeminBul(transform.position, basamak, out RaycastHit altta) && HareketliMi(altta.collider))) CheckpointKaydet();
+            if (durmaSayaci >= checkpointBekleme && bant == null && !(ZeminBul(transform.position, basamak, out RaycastHit altta) && HareketliMi(altta.collider))) CheckpointKaydet();
         }
         else durmaSayaci = 0f;
 
@@ -476,10 +481,26 @@ public class LeylekHareket : MonoBehaviour
         {
             dikeyHiz = ziplamaHizi;
             ziplandi = true;
-            yerHizi += kaymaHizi;
+            yerHizi += kaymaHizi + (bant != null ? bant.Hiz : Vector3.zero);
             kaymaHizi = Vector3.zero;
             Gec(Durum.Havada);
         }
+    }
+
+    // Taşıma bandının üstündeyse bant onu götürür; kendi yürüyüş hızı değişmez
+    bool BantlaIlerle(float dt)
+    {
+        Collider altta = ZeminBul(transform.position, basamak, out RaycastHit zemin) ? zemin.collider : null;
+        if (altta != bantZemini)
+        {
+            bantZemini = altta;
+            bant = altta != null ? altta.GetComponentInParent<TasiyanBant>() : null;
+        }
+        if (bant == null) return true;
+        Vector3 once = yerHizi;
+        bool yerde = YerdeIlerle(bant.Hiz * dt);
+        yerHizi = once;
+        return yerde;
     }
 
     // Yatay adım atar, zemine oturtur. Yer biterse düşmeye geçer ve false döner.
