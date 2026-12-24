@@ -3,7 +3,7 @@
 # Blender'da arka planda çalıştırılır (Kaynak/Blender klasöründen):
 #   blender -b --factory-startup --python LeylekKadro.py -- uret Omar01 Simone01 ...   (ad yazılmazsa hepsi)
 #   blender -b Storky.blend --python LeylekKadro.py -- klipler [suzulme ...]  (hikâye kliplerini Storky.blend'e ekler, ortak FBX'i yazar)
-#   blender -b --factory-startup --python LeylekKadro.py -- ekklip  (oturma klibini LeylekEk_Animasyonlar.fbx'e yazar)
+#   blender -b --factory-startup --python LeylekKadro.py -- ekklip  (EK_KLIPLER'i LeylekEk_Animasyonlar.fbx'e yazar)
 # Gövde, iskelet ve ağırlıklar LeylekUret.py'den gelir. Percy dışındakiler Storky'nin ölçüsünü aynen kullanır ve
 # Leylek_Animasyonlar.fbx'i paylaşır. Percy'nin ölçüsü farklıdır; klipleri Percy_Animasyonlar.fbx'tedir.
 # Aksesuarlar gövde yüzeyine ışın atılarak oturtulur (havada kalmaz) ve gövdeyle tek mesh'te birleşir.
@@ -689,10 +689,12 @@ def _ana(args):
             bpy.context.preferences.filepaths.save_version = 0
             bpy.ops.wm.save_as_mainfile(filepath=os.path.join(BLEND_KLASORU, ad + ".blend"), compress=True)
     elif args[0] == "ekklip":
-        # Oturan leylek: ortak klip dosyasına dokunmadan ayrı dosya (LeylekEk_Animasyonlar.fbx)
+        # Oturma, donakalma, uzanma, kundak alma: ortak klip dosyasına dokunmadan ayrı dosya (LeylekEk_Animasyonlar.fbx)
         sahneyi_bosalt()
         karakter_uret("Omar01")
-        oturma()
+        bpy.context.scene.render.fps = FPS
+        for f in EK_KLIPLER:
+            f()
         dinlenme(bpy.data.objects[ISKELET_ADI])
         animasyon_fbx(os.path.join(KARAKTERLER, "LeylekEk_Animasyonlar.fbx"))
     elif args[0] == "klipler":

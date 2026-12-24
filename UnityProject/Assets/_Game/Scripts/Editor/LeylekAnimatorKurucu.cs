@@ -109,14 +109,19 @@ namespace Storky.Editor
             "LeylekIsci04", "LeylekIsci05", "LeylekIsci06", "Kurye01", "Kurye02", "SivilLeylek01", "SivilLeylek02", "SivilLeylek03", "UcanLeylek01", "UcanLeylek02"
         };
 
-        // Yalnız kalabalığın kullandığı durumlar (oturan leylek); oyuncunun durumlarına dokunmadan eklenir
+        // LeylekEk_Animasyonlar.fbx'teki durumlar: kalabalığın oturması, Storky'nin donakalması, uzanması ve kundağı alması
+        static readonly string[] ekKlipler = { "Oturma", "Donakalma", "Uzanma", "KundakAlma" };
+
         static void EkDurumlar(AnimatorController ac)
         {
             var makine = ac.layers[0].stateMachine;
-            AnimatorState durum = null;
-            foreach (var d in makine.states) if (d.state.name == "Oturma") durum = d.state;
-            if (durum == null) durum = makine.AddState("Oturma");
-            durum.motion = Klip("Oturma", ekKlipYolu);
+            foreach (string ad in ekKlipler)
+            {
+                AnimatorState durum = null;
+                foreach (var d in makine.states) if (d.state.name == ad) durum = d.state;
+                if (durum == null) durum = makine.AddState(ad);
+                durum.motion = Klip(ad, ekKlipYolu);
+            }
             EditorUtility.SetDirty(ac);
         }
 

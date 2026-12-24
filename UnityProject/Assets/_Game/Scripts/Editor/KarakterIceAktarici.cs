@@ -28,7 +28,7 @@ namespace Storky.Editor
             "Bekleme", "Yurume", "Kosma", "HavadaDusme", "Suzulme", "Itme", "Fren", "Parasut", "Batma",
             "BurunYukari", "BurunAsagi", "HizliSuzulme", "Tasima", "Kapaklanma",
             "Konusma", "Sevinc", "Calisma",
-            "Oturma", "Yatma", "Anlatma", "OturmaSohbet", "OturmaUyuklama",
+            "Oturma", "Donakalma", "Yatma", "Anlatma", "OturmaSohbet", "OturmaUyuklama",
             "Saticilik", "Supurme", "Sulama", "BalikTutma", "Calgi", "AgOnarma", "KumOynama", "Capalama", "Toplama",
             "Gagalama", "KanatCirpma", "OturmaKonusma", "YerdeOturma"
         };

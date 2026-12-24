@@ -613,9 +613,58 @@ def oturma():
         t = 0 if sonraki == onceki else (f - onceki) / (sonraki - onceki)
         yana, dik = (baslar[onceki][i] + (baslar[sonraki][i] - baslar[onceki][i]) * t for i in (0, 1))
         sr, sl = math.sin(a * 2), math.sin(a * 2 + 2.2)
-        k.append((f, birlestir(katli(), govde(egilme=24 + .8 * n, boyun=-9 - .8 * n, bas=-8 + dik, yana=yana), konum(dz=.002 * n), kuyruk(asagi=26),
+        k.append((round(f * 1.25), birlestir(katli(), govde(egilme=24 + .8 * n, boyun=-9 - .8 * n, bas=-8 + dik, yana=yana), konum(dz=.002 * n), kuyruk(asagi=26),
                                bacak("R", 62, -30 + 4 * sr, -34 + 7 * sr, -6), bacak("L", 60, -26 + 4 * sl, -36 + 7 * sl, -6))))
-    return klip("Oturma", dongu_ekle(k, 120), True)
+    return klip("Oturma", dongu_ekle(k, 150), True)      # 5 sn
+
+
+def _tek_ayak(dx=0.055, kalkik=1.0):
+    """Sağ ayak üstünde: kalça basan ayağın üstüne kayar, basan ayak yerinde kalır; sol bacak karna çekilir."""
+    aci = math.degrees(math.atan(dx / 0.40))
+    p = birlestir({"Uyluk_R": q("Uyluk_R", ("Y", aci)), "Parmak_R": q("Parmak_R", ("Y", -aci))},
+                  bacak("L", uyluk=34 * kalkik, incik=66 * kalkik, tarsus=-96 * kalkik, parmak=-38 * kalkik))
+    p["@Kalca"] = Vector((dx, -0.035, -0.008))
+    return p
+
+
+def donakalma():
+    # 3 sn döngü: tek ayak üstünde donup kalır (M3); yalnızca dengesini korurken belli belirsiz titrer, gözüyle yanı yoklar
+    k = []
+    for i in range(15):
+        a = 2 * math.pi * i / 15
+        t, y = math.sin(a * 5), (0, 0, 0, 8, 12, 12, 12, 8, 0, -8, -12, -12, -10, -4, 0)[i]
+        p = birlestir(karistir(katli(), {}, 0.10 + 0.012 * t), _tek_ayak(), {"Kalca": q("Kalca", ("X", 4 + 0.5 * t), ("Y", 0.7 * math.sin(a * 2)))},
+                      bas_boyun(boyun=9, bas=3, yana=y, yatir=0.6 * t), kuyruk(asagi=-9 + t, yelpaze=9))
+        k.append((i * 6, p))
+    return klip("Donakalma", dongu_ekle(k, 90), True)
+
+
+def uzanma():
+    # 0,9 sn: boynunu öne uzatıp gagasıyla kapıya, panoya ya da eşyaya dokunur (değme 0,33. sn)
+    kur = birlestir(katli(), egil(3), bas_boyun(boyun=9, bas=2))
+    uzan = birlestir(karistir(katli(), {}, 0.05), egil(-15), bas_boyun(boyun=-46, bas=60), gaga_ac(3), kuyruk(asagi=7), konum(dz=0.017, dy=0.012))
+    dokun = birlestir(karistir(katli(), {}, 0.05), egil(-18), bas_boyun(boyun=-52, bas=68), kuyruk(asagi=9), konum(dz=0.021, dy=0.016))
+    geri = birlestir(katli(), egil(-5), bas_boyun(boyun=-10, bas=10))
+    return klip("Uzanma", [(0, katli()), (4, kur), (8, uzan), (10, dokun), (14, dokun), (21, geri), (27, katli())])
+
+
+KUNDAK_TUTMA = 22      # kundağın gagaya geçtiği kare (LeylekModel.kundakTutmaAni ile aynı)
+
+
+def kundak_alma():
+    # 1,8 sn: eğilir, gagasını açıp kundağın düğümünü tutar, ağırlığını tartar gibi kaldırır
+    def comel(egim, boyun, bas, g=0.0, kan=0.0, diz=0.0):
+        # eğilince kalça ekseni ayağı aşağı ve geri iter; konum bunu geri alır, ayak yerinde kalır
+        dz, dy = 0.043 * min(1, -egim / 50) if egim < 0 else 0, 0.053 * min(1, -egim / 50) if egim < 0 else 0
+        return birlestir(karistir(katli(), {}, kan), egil(egim), bas_boyun(boyun=boyun, bas=bas), gaga_ac(g), kuyruk(asagi=-egim * 0.5), konum(dz=dz - 0.085 * diz * diz, dy=dy),
+                         *(bacak(s, incik=40 * diz, tarsus=-78 * diz, parmak=38 * diz) for s in "RL"))
+    k = [(0, katli()), (7, comel(-14, -30, 18)), (15, comel(-46, -76, 100, 18, kan=0.05, diz=0.8)), (19, comel(-50, -86, 116, 16, kan=0.05, diz=1)),
+         (KUNDAK_TUTMA, comel(-50, -86, 116, 0, kan=0.05, diz=1)), (26, comel(-48, -78, 112, 0, kan=0.08, diz=0.9)), (36, comel(-16, -26, 42, 0, kan=0.12, diz=0.25)),
+         (43, comel(3, 8, 10, 0, kan=0.04)), (54, birlestir(katli(), bas_boyun(boyun=5, bas=4)))]
+    return klip("KundakAlma", k)
+
+
+EK_KLIPLER = [oturma, donakalma, uzanma, kundak_alma]      # LeylekEk_Animasyonlar.fbx
 
 
 def hikaye_klipleri():

@@ -10,11 +10,13 @@ public class LeylekEtkilesim : MonoBehaviour
     // Bağlantılar
     LeylekHareket leylek;
     LeylekGiris giris;
+    LeylekModel model;
 
     void Awake()
     {
         leylek = GetComponent<LeylekHareket>();
         giris = GetComponent<LeylekGiris>();
+        model = GetComponent<LeylekModel>();
     }
 
     void Update()
@@ -33,6 +35,8 @@ public class LeylekEtkilesim : MonoBehaviour
             enYakin = uzaklik;
             Yakindaki = n;
         }
-        if (Yakindaki != null && basildi) Yakindaki.Etkiles();
+        if (Yakindaki == null || !basildi) return;
+        if (model != null) model.Uzan();
+        Yakindaki.Etkiles();
     }
 }
