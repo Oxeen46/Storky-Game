@@ -49,7 +49,7 @@ Değiştirilmemiş `agy`'yi yalnızca sen, arka planda çalıştırırsın; alt 
 - İşleri: görsel üretimi, toplu okuma ve taslak, büyük veya riskli kodda commit'ten önce ikinci göz, yeni modeli konseptle karşılaştırma, animasyon önizlemesi veya Safa'nın gönderdiği videoyu izleme.
 - Yapmayacakları: proje dosyası değiştirme, açık Unity ve Blender, git, ücretli üretim.
 - Model: varsayılan `gemini-helium-medium`. Neon yalnızca riskli kodda (uçuş, kamera, kayıt). Carbon için her seferinde Safa'dan izin iste. Oradaki Claude modelleri kullanılmaz.
-- Salt okuma işi: `agy -p "<iş, dosyalar, salt okuma>" --model gemini-helium-medium --mode plan`. Bitince `git status` ile dosya değişmediğine bak.
+- Salt okuma işi: `agy -p "<iş, dosyalar, salt okuma>" --model gemini-helium-medium --mode plan`. Kod kontrolünde incelenecek kodu (diff) isteğin içine yaz ve "komut çalıştırma, dosya açma" de; `agy` bu kipte komut çalıştıramaz, boş döner. Bitince `git status` ile dosya değişmediğine bak.
 - Kota: her işten önce ve sonra `agy usage`. Haftalık veya 5 saatlik kota %40'ın altına inince, sonra %30, %20 ve %10'un altında Safa'ya bildir; durma, devam et.
 
 ## Git

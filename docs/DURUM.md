@@ -60,7 +60,6 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - Mini oyunlar kesin değil; yapım aşamasında yeniden düşünülür (Safa, Oturum 40).
 
 **Çalışma düzeni**
-- `agy` kod incelemesinde kendi başına komut çalıştıramıyor; fark (diff) isteğin içine yazılmalı. CLAUDE.md "Antigravity"ye eklensin mi? (öneri: evet)
 - Model klasör düzeni (`KararAlinmadi` → `Begendim` / `Begenmedim`) KARARLAR "Others klasörü" satırına ve `model-hatti` tarifine işlensin mi?
 
 ## Safa'nın onayını bekleyen modeller
