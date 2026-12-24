@@ -13,9 +13,10 @@ const kok = path.dirname(fileURLToPath(import.meta.url)), oku = (ad) => JSON.par
 const plan = oku("Yerlestirme.json"), yer = oku("Yerlesim_Uretilen.json"), rapor = [];
 
 // ---------- Ölçü ----------
-const AYAKLI = /^(KafeMasasi|Bank0|KusBank|TasBank|Salincak|Kaydirak|PiknikSepeti|Hamak|KumKalesi|BalikKasasi)/;
-const YATAN = /^(ElArabasi|Fici|CicekKasasi)/;   // yerinde kalır, zeminin eğimine uyar
-const ESIK = 0.18, DUZ = 0.1, UZAK = 11;   // tabanın iki ucu arasındaki fark (m), aranan düzlük, en çok kayma
+const AYAKLI = /^(KafeMasasi|Bank0|KusBank|TasBank|Salincak|Kaydirak|PiknikSepeti|Hamak|KumKalesi|BalikKasasi|DondurmaArabasi|Fici)/;
+const YATAN = /^(ElArabasi|CicekKasasi)/;   // yerinde kalır, zeminin eğimine uyar
+const ESIK = 0.18, DUZ = 0.1, UZAK = 18;   // tabanın iki ucu arasındaki fark (m), aranan düzlük, en çok kayma
+const YATIS = 0.13;   // düz yer yoksa en düz yerde kalabilecek eğim (yaklaşık 7°); fazlasında eşya kalkar
 
 const kutu = (r, p = [r[1], r[3]], pay = 0) => { const k = katalog[r[0]]?.kutu || [-0.4, -0.4, 0.4, 0.4], o = r[5], en = r[7]?.en || 1; return [[k[0] - pay, k[1] - pay], [k[2] + pay, k[1] - pay], [k[2] + pay, k[3] + pay], [k[0] - pay, k[3] + pay]].map(([a, b]) => yerel(p, r[4], a * o * en, b * o)); };
 const parca = (p, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], L = dx * dx + dz * dz, t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / L)) : 0; return Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dz * t); };
@@ -30,18 +31,20 @@ for (const [ada, gruplar] of Object.entries(plan.adalar)) {
     const fark = (r, p) => { const y = kutu(r, p).map((q) => H.y(...q)); return Math.max(...y) - Math.min(...y); }, say = { kayan: 0, yatan: 0, kalkan: 0 };
     for (const [g, rs] of Object.entries(gruplar)) for (const r of [...rs]) {
         if (r[6] === "zemin" && YATAN.test(r[0]) && fark(r) > ESIK) { r[6] = "yatik"; say.yatan++; continue; }
-        if (!AYAKLI.test(r[0]) || r[6] !== "zemin" || fark(r) <= ESIK) continue;
+        if (!AYAKLI.test(r[0]) || !(r[6] === "zemin" || (r[6] === "yatik" && /^DondurmaArabasi/.test(r[0]))) || fark(r) <= ESIK) continue;
         const m = [r[1], r[3]], yakin = hepsi.filter((e) => e !== r && uzak([e[1], e[3]], m) < UZAK + 14 && e[6] !== "ustunde" && !/^(CicekObek|Kamis|KucukTas|Cakil)/.test(e[0])).map((e) => ({ e, agac: /Agaclar$/.test(g) || (katalog[e[0]]?.y?.[1] || 0) > 4 && !/Ev|Kule|Bina/.test(e[0]), k: kutu(e) }));
         const yolY = yollar.filter((w) => cizgi(m, w.noktalar) < UZAK + 12), ev = alanlar.filter((a) => icinde(m, a.noktalar));
-        let en = null;
-        for (let R = 0.5; R <= UZAK && !en; R += 0.5) for (let i = 0; i < Math.max(8, R * 6); i++) {
-            const t = (i / Math.max(8, R * 6)) * 6.2832, p = [m[0] + Math.cos(t) * R, m[1] + Math.sin(t) * R]; if (H.y(...p) < 1 || fark(r, p) > DUZ) continue;
+        // En yakın düz yer; 11 m içinde yoksa çevredeki en düz yer
+        let en = null, enF = 1e9;
+        for (let R = 0.5; R <= UZAK && !(en && (enF <= DUZ || R > 11 && enF <= ESIK)); R += 0.5) for (let i = 0; i < Math.max(8, R * 6); i++) {
+            const t = (i / Math.max(8, R * 6)) * 6.2832, p = [m[0] + Math.cos(t) * R, m[1] + Math.sin(t) * R], f = fark(r, p); if (H.y(...p) < 1 || f >= enF) continue;
             if (ev.some((a) => !icinde(p, a.noktalar)) || yolY.some((w) => cizgi(p, w.noktalar) < w.genislik / 2 + (w.kaldirim || 0) + 0.9)) continue;
             const k = kutu(r, p, 0.45); if (yakin.some((q) => (q.agac ? uzak([q.e[1], q.e[3]], p) < 2 : !ayrik(k, q.k)))) continue;
-            en = p; break;
+            en = p; enF = f; if (f <= DUZ) break;
         }
-        if (en) { r[1] = +en[0].toFixed(2); r[3] = +en[1].toFixed(2); r[2] = +H.y(...en).toFixed(2); say.kayan++; }
-        else if (fark(r) < 0.4) { r[6] = "yatik"; say.yatan++; }
+        const K = kutu(r, en || undefined), k0 = H.y(...K[0]), egim = Math.hypot((H.y(...K[1]) - k0) / uzak(K[0], K[1]), (H.y(...K[3]) - k0) / uzak(K[0], K[3])), yatar = enF > ESIK && egim <= YATIS;
+        if (enF > ESIK && !yatar) en = null;
+        if (en) { r[1] = +en[0].toFixed(2); r[3] = +en[1].toFixed(2); r[2] = +H.y(...en).toFixed(2); r[6] = "zemin"; say.kayan++; if (yatar) { r[6] = "yatik"; say.yatan++; } }
         else { gruplar[g].splice(gruplar[g].indexOf(r), 1); hepsi.splice(hepsi.indexOf(r), 1); say.kalkan++; rapor.push(`  ${ada} ${r[0]} ${r[1]},${r[3]} kalktı: ${fark(r).toFixed(2)} m eğimde, yakında düz yer yok`); }
     }
     if (say.kayan + say.yatan + say.kalkan) rapor.push(`${ada}: ${say.kayan} eşya düz yere kaydı, ${say.yatan} zemine yattı, ${say.kalkan} kalktı`);

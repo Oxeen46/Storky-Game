@@ -159,7 +159,7 @@ if (Object.values(plan.adalar).some((g) => Object.values(g).some((rs) => rs.some
         y.yay(c, 19.5, a0, a1, 2.3, { agac: [["Kiraz01", 1], ["Yaprak02", 0.8]], adet: n, cicek: n * 4 });
         y.lamba(cember(c, 23.9, (a0 + a1) / 2), c);
     }
-    for (const a of [45, 135, 225, 315]) y.bank(cember(c, 9.5, a), c);
+    for (const a of [0, 90, 180, 270]) y.bank(cember(c, 9.5, a), c);
     // Meclis önü: anıt, iki bayrak, ilan yerine posta kutusu
     y.koy("KusAniti01", [-2810, -31], 180); y.koy("BayrakDirek02", [-2816.2, -28], 180); y.koy("BayrakDirek02", [-2803.8, -28], 180);
     for (let i = 0; i < 8; i++) y.koy(["CicekObekSari01", "CicekObekBeyaz01"][i % 2], cember([-2810, -31], 2.1, i * 45), i * 45, { olcek: 0.8, tur: "Bitki" });
