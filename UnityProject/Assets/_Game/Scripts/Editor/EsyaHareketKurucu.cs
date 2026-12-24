@@ -14,14 +14,14 @@ namespace Storky.Editor
         {
             public EsyaHareketi.Tur tur;
             public Vector3 eksen;
-            public float hiz, genlik, boy, mola;
+            public float hiz, genlik, boy, mola, gomme;
             public bool faz;
         }
 
         static Hareket Don(Vector3 eksen, float hiz) => new Hareket { tur = EsyaHareketi.Tur.Don, eksen = eksen, hiz = hiz };
         static Hareket Krank(EsyaHareketi.Tur tur, float hiz, float yaricap, float kol) => new Hareket { tur = tur, eksen = Vector3.forward, hiz = hiz, genlik = yaricap, boy = kol };
         static Hareket Salla(Vector3 eksen, float sure, float derece) => new Hareket { tur = EsyaHareketi.Tur.Salla, eksen = eksen, hiz = sure, genlik = derece, faz = true };
-        static Hareket Yuz(float sure, float yukselme, float derece) => new Hareket { tur = EsyaHareketi.Tur.Yuz, hiz = sure, genlik = yukselme, boy = derece, faz = true };
+        static Hareket Yuz(float sure, float yukselme, float derece, float gomme = 0.1f) => new Hareket { tur = EsyaHareketi.Tur.Yuz, hiz = sure, genlik = yukselme, boy = derece, gomme = gomme, faz = true };
         static Hareket YanSon(float sure, float yananOran) => new Hareket { tur = EsyaHareketi.Tur.YanSon, hiz = sure, genlik = yananOran };
 
         static readonly Dictionary<string, Hareket> parcalar = new Dictionary<string, Hareket>
@@ -53,6 +53,10 @@ namespace Storky.Editor
             { "BalikciTeknesi01", Yuz(4.6f, 0.05f, 2.4f) },
             { "BalikciTeknesi02", Yuz(4.2f, 0.05f, 2.6f) },
             { "Samandira01", Yuz(3.1f, 0.08f, 6f) },
+            { "YelkenliKus01", Yuz(5.0f, 0.04f, 2.2f, 0f) },
+            { "SandalKus01", Yuz(3.6f, 0.03f, 2.8f, 0f) },
+            { "SandalKus02", Yuz(3.8f, 0.03f, 2.8f, 0f) },
+            { "MavnaKus01", Yuz(5.6f, 0.03f, 1.4f, 0f) },
         };
 
         // Kucuk buhar: agiz x, y, z ve yaricap (modele gore, m); yukselme (m/sn), omur (sn)
@@ -84,8 +88,10 @@ namespace Storky.Editor
                 if (r.name.EndsWith(seritSonu, StringComparison.Ordinal)) r.sharedMaterial = BantMateryali(icMekan, r.name.StartsWith("BesikMakinesi", StringComparison.Ordinal), r.name.StartsWith("CradleConveyor", StringComparison.Ordinal));
                 if (r.name.EndsWith(bezSonu, StringComparison.Ordinal)) r.sharedMaterial = AsiliBez();
                 if (!parcalar.TryGetValue(r.name, out Hareket h)) continue;
-                EsyaHareketi e = r.GetComponent<EsyaHareketi>();
-                if (e == null) e = r.gameObject.AddComponent<EsyaHareketi>();
+                // yüzen eşya bütünüyle oynar: yelken ve çarpışma da birlikte gider
+                GameObject oynayan = h.tur == EsyaHareketi.Tur.Yuz ? nesne : r.gameObject;
+                EsyaHareketi e = oynayan.GetComponent<EsyaHareketi>();
+                if (e == null) e = oynayan.AddComponent<EsyaHareketi>();
                 e.tur = h.tur;
                 e.eksen = h.eksen;
                 e.hiz = h.hiz;
@@ -93,12 +99,20 @@ namespace Storky.Editor
                 e.boy = h.boy;
                 e.yereGoreFaz = h.faz;
                 e.mola = h.mola;
+                e.gomme = h.gomme;
                 if (h.tur == EsyaHareketi.Tur.Alev || h.tur == EsyaHareketi.Tur.YanSon) r.sharedMaterial = Isikli(icMekan);
                 if (h.tur == EsyaHareketi.Tur.Alev || h.tur == EsyaHareketi.Tur.YanSon || h.tur == EsyaHareketi.Tur.Kay) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 n++;
             }
             Buhar(nesne);
             return n;
+        }
+
+        // Modelin tamamı hareketliyse (değirmen kanadı) çarpışması da onunla döner; yoksa görünmez engel kalır
+        public static void CarpismayiBagla(GameObject kok, string ad)
+        {
+            Transform parca = kok.transform.Find(ad), carpisma = kok.transform.Find(CarpismaUretici.kokAdi);
+            if (parca != null && carpisma != null && parca.GetComponent<EsyaHareketi>() != null) carpisma.SetParent(parca, true);
         }
 
         // Buhar, baca dumaninin kucugudur

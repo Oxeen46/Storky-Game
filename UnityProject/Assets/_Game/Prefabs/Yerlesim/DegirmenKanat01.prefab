@@ -25,12 +25,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5251320280874794251}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4894281703913849267}
+  m_Father: {fileID: 8220222100136641518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &4484956988900345527
 MeshCollider:
@@ -114,7 +114,7 @@ PrefabInstance:
     - {fileID: 8488744337097509850, guid: 403341468b981504086fff66afacc848, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 403341468b981504086fff66afacc848, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -5299230118366796362, guid: 403341468b981504086fff66afacc848, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3367538008124940925}
     m_AddedComponents:
@@ -145,9 +145,10 @@ MonoBehaviour:
   genlik: 0
   boy: 0
   mola: 0
+  gomme: 0
   yereGoreFaz: 0
---- !u!4 &4894281703913849267 stripped
+--- !u!4 &8220222100136641518 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 403341468b981504086fff66afacc848, type: 3}
+  m_CorrespondingSourceObject: {fileID: -5299230118366796362, guid: 403341468b981504086fff66afacc848, type: 3}
   m_PrefabInstance: {fileID: 4927292284846204504}
   m_PrefabAsset: {fileID: 0}

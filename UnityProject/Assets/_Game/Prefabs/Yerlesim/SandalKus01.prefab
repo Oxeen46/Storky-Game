@@ -136,8 +136,36 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: c31e1458d60a0d14b8aec1e839275ffb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7543097589157397528}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c31e1458d60a0d14b8aec1e839275ffb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5369426852191283083}
   m_SourcePrefab: {fileID: 100100000, guid: c31e1458d60a0d14b8aec1e839275ffb, type: 3}
+--- !u!1 &1172281580680757966 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c31e1458d60a0d14b8aec1e839275ffb, type: 3}
+  m_PrefabInstance: {fileID: 2055240339521339295}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5369426852191283083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1172281580680757966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 5
+  eksen: {x: 0, y: 0, z: 0}
+  hiz: 3.6
+  genlik: 0.03
+  boy: 2.8
+  mola: 0
+  gomme: 0
+  yereGoreFaz: 1
 --- !u!4 &1949802789119301748 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c31e1458d60a0d14b8aec1e839275ffb, type: 3}

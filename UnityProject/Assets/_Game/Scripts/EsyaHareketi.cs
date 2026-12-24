@@ -19,11 +19,10 @@ public class EsyaHareketi : MonoBehaviour
     public float boy = 0.5f;
     [Tooltip("Salla: altı sallanıştan sonra bu kadar durur (sn); 0 ise hep sallanır.")]
     public float mola;
+    [Tooltip("Yuz: suya bu kadar gömülür; yatınca altı görünmez (m).")]
+    public float gomme;
     [Tooltip("Aynı anda sallanmasınlar diye yerine göre kayar.")]
     public bool yereGoreFaz;
-
-    // Yüzen eşya biraz suya gömülür; yatınca altı görünmez (m)
-    const float suyaGomme = 0.1f;
 
     // Durum
     Vector3 yer0;
@@ -35,7 +34,7 @@ public class EsyaHareketi : MonoBehaviour
         yer0 = transform.localPosition;
         don0 = transform.localRotation;
         Vector3 k = transform.position;
-        if (tur == Tur.Yuz) yer0.y -= genlik + suyaGomme;
+        if (tur == Tur.Yuz) yer0.y -= genlik + gomme;
         faz = yereGoreFaz ? Mathf.Repeat(k.x * 0.137f + k.z * 0.219f, 1f) : 0f;
         Renderer r = GetComponent<Renderer>();
         if (r != null) enabled = r.isVisible;

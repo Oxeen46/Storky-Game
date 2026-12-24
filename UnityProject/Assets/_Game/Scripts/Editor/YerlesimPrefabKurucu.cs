@@ -194,6 +194,7 @@ namespace Storky.Editor
                         // Carpisma (Oturum 36): sekli CarpismaUretici tarifiyle gorunusten hesaplanir
                         CarpismaUretici.Kayit carpisma = CarpismaUretici.Uygula(ornek, ad, Turler(ad));
                         kayitlar.Add(carpisma); if (carpisma.parca > 0) tamamlanan++;
+                        EsyaHareketKurucu.CarpismayiBagla(ornek, ad);
 
                         if (ad.StartsWith(TarlaSade.onEk, StringComparison.Ordinal)) TarlaSade.Ekle(ornek, ad);
                         else SadeHal.Ekle(ornek, ad, KucukDekorMu(ad) ? DekorGizleme.Mesafe(EnUzunKenar(ad)) : 0f);

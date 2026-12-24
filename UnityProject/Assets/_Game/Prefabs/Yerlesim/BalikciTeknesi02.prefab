@@ -163,6 +163,7 @@ MonoBehaviour:
   genlik: 0.05
   boy: 2.6
   mola: 0
+  gomme: 0.1
   yereGoreFaz: 1
 --- !u!4 &7922907255687714775 stripped
 Transform:

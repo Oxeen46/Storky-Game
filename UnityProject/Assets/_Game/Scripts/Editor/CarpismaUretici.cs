@@ -25,7 +25,7 @@ namespace Storky.Editor
         // ==================== Ayarlar ====================
 
         public const string klasor = "Assets/_Game/Models/Carpisma";
-        const string kokAdi = "Carpisma";
+        public const string kokAdi = "Carpisma";
         const string tacAdi = "Tac";
         const int meshUcgenTavani = 3000;       // aşan modelde Mesh LOD'un sade hâli kullanılır
         const float susEnUzun = 0.6f;           // bundan küçük bina parçası atılır

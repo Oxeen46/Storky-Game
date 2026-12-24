@@ -212,6 +212,8 @@ public class LeylekHareket : MonoBehaviour
     public float yamacaKonmaSuresi = 0.15f;
     [Tooltip("Hareketli eşyanın üstüne gelen leyleğin dışarı itilme hızı (m/s).")]
     public float hareketliItme = 2.5f;
+    [Tooltip("Hareketli eşyada (tekne içi) sıkışan leyleğin dışarı sıçrama hızı (m/s): x yana, y yukarı.")]
+    public Vector2 hareketliSicrama = new Vector2(4f, 6.5f);
     [Tooltip("Kanatsız düşüşte (zıplama, kenardan düşme) bu yükseklikten alçaktan düşmek güvenlidir (m); daha yükseği kapaklanma.")]
     public float guvenliDusmeYuksekligi = 10f;
     [Tooltip("Duvara bu açıdan dik gelinirse yanma; daha yatıksa sıyırır (derece).")]
@@ -311,6 +313,7 @@ public class LeylekHareket : MonoBehaviour
     float frenOrani;
     float dususTepeY;
     float takilmaSuresi;   // havada düşmesi gerekirken yerinde kaldığı süre
+    const float sikismaSuresi = 0.3f;
     float ziplamaTamponZamani = -10f;
 
     // Checkpoint
@@ -885,16 +888,26 @@ public class LeylekHareket : MonoBehaviour
             if (kay.sqrMagnitude > 0.01f) yaw = Mathf.Atan2(kay.x, kay.z) * Mathf.Rad2Deg;
             // Adımın kalanı yüzey boyunca sürer; alçalırken yamaca değen leylek olduğu yerde asılı kalmaz (hata notu 13, Oturum 44)
             Tasi(Vector3.ProjectOnPlane(hiz3 * dt - (transform.position - once), hit.normal), out _, false);
+            bool sikisti = false;
             if (hareketli)
             {
                 Vector3 disari = Vector3.ProjectOnPlane(transform.position - hit.collider.bounds.center, Vector3.up).normalized;
                 Tasi(disari * (hareketliItme * dt), out _, false);
+                // teknenin içinde kalıp kayamıyorsa kısa süre sonra dışarı sıçrar; uçuş hâlinde asılı kalmaz
+                sikisti = (transform.position - once).magnitude < hareketliItme * 0.4f * dt;
+                if (sikisti && takilmaSuresi + dt > sikismaSuresi)
+                {
+                    DusmeyeGec();
+                    yerHizi = disari * hareketliSicrama.x;
+                    dikeyHiz = hareketliSicrama.y;
+                    return;
+                }
             }
             // Dik yamaca ya da iki çıkıntının arasına yaslanıp kalınca konulur; dik yamaçta yerdeyken aşağı kayılır
             bool oturdu = dikey < -0.5f && once.y - transform.position.y < -dikey * dt * 0.25f;
             bool yaslandi = !hareketli && dikey < 0f && hiz3.magnitude <= guvenliKonmaHizi && (hit.normal.y >= Mathf.Cos(yamacaKonmaEgimi * Mathf.Deg2Rad) || oturdu);
-            takilmaSuresi = yaslandi ? takilmaSuresi + dt : 0f;
-            if (takilmaSuresi > yamacaKonmaSuresi) { Kon(); return; }
+            takilmaSuresi = yaslandi || sikisti ? takilmaSuresi + dt : 0f;
+            if (yaslandi && takilmaSuresi > yamacaKonmaSuresi) { Kon(); return; }
         }
         else takilmaSuresi = 0f;
 
