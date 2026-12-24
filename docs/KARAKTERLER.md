@@ -8,11 +8,13 @@ Kapsam: iskeleti ve animasyonu olan bütün canlılar. Bitkiler ve eşyalar böl
 
 ## 1. Canlı listesi
 
-34 model; Storky hazır, sayıya dahil değil. Öncelik: **1** ana hikâye, **2** kalabalık ve satıcılar, **3** yan görevler.
+**Durum (Oturum 44):** 35 insan, 22 kuş ve 19 leylek modeli Unity'de; 68'i açık dünyada, 5'i fabrikada. Omar, Janice ve Simoné yalnızca fabrikadadır. Dünyada olmayanlar: Mayor Rosa (final), Müfettiş ve Baby Basket kuryesi (görevleriyle).
+
+Aşağıdaki 1a–1c ilk plandır ve hikâyedeki rolleri anlatır; dünyadaki kişilerin tam listesi 1d'dedir. Öncelik: **1** ana hikâye, **2** kalabalık ve satıcılar, **3** yan görevler.
 
 ### 1a. Leylek gövdesi (7) · Storky'nin betiği, iskeleti ve animasyonları
 
-Hepsi hazır ve Unity'de (Oturum 32, Safa onayladı); sahneye dizilmedi.
+Hepsi hazır (Oturum 32, Safa onayladı). Oturum 44'te aynı gövdeden 12 sürüm daha yapıldı: `LeylekIsci02`–`06`, `Kurye01`–`02`, `SivilLeylek01`–`03`, `UcanLeylek01`–`02`.
 
 | Dosya adı | Karakter | Görünüş | Nerede | Öncelik |
 | --- | --- | --- | --- | --- |
@@ -63,7 +65,7 @@ Ayrı model olmayan türevler: ördek yavrusu (`Ordek01`'in kısa boyunlu, iri b
 | `Nonna01` | Nonna | Ufak tefek yaşlı, gri topuz, koyu elbise, çiçekli önlük, şal | *Nonna's Secret* | 3 |
 | `SenlikGorevlisi01` | Şenlik görevlisi | Genç, neşeli, renkli gömlek, omuz kuşağı | *Bunting Check* | 3 |
 
-### 1d. Dünyadaki 70 kişi
+### 1d. Dünyadaki kişiler
 
 Safa Oturum 44'te onayladı; az gelirse artırılır. Tam liste (dosya adı, kim, beden, görünüş, yer, hareket) [KarakterListesi.json](../Kaynak/Dunya/KarakterListesi.json)'dadır ve Mayor Rosa ile 71 modeldir: 4 hazır leylek, 10 yeni leylek sürümü, 57 yeni model.
 
@@ -81,9 +83,10 @@ Safa Oturum 44'te onayladı; az gelirse artırılır. Tam liste (dosya adı, kim
 - **Oturan hep oturur, yürüyen hep yürür.** Kimse bir işten ötekine geçmez.
 - **Yürüyenler (14):** Kapının önünde belirir, önceden çizilip engellere karşı denenmiş rotayı izler, bir yerde 5–10 saniye durur, başka bir kapıda kaybolur, az sonra başka kapıdan çıkar. Anlık yol bulma yok, kapı açılmaz. Yoğun bölge başına 6–8 rota. Storky önüne geçerse durup bakar, birkaç saniye sonra devam eder.
 - **Çarpışma yok:** Storky kalabalığa çarpıp yanmaz.
-- **Performans (başlangıç, RX 560'ta ölçülecek):** en yakın 25 kişi tam hareketli, uzaktaki sabitler donar, görünen yürüyen donmaz, ~150 m sonrası görünmez, gölge yalnızca yakında.
+- **Performans (RX 560'ta ölçülecek):** en yakın 25 kişi tam hareketli, uzaktaki sabitler donar, görünen yürüyen donmaz, ~150 m sonrası görünmez, gölge yalnızca yakında.
 - Gece sokaklar boştur; yalnızca StorkWorks çalışır, hamaktaki baba uyur. Keşif adalarında insan yoktur.
-- Kişiler bölge sahnesine değil ayrı sahneye konur (TEKNIK bölüm 1).
+- Kişiler bölge sahnesine değil ayrı sahneye konur (TEKNIK bölüm 1). Yer, duruş ve turlar `Kaynak/Dunya/CanliYerlesim.json`'dadır.
+- **Tur yapanlar:** Yuruyen01, 02, 04–08, KizCocuk01, LeylekIsci06, Kurye02, SivilLeylek03, Kuzgun01, Ordek03, Kizilgerdan01.
 
 ### 1e. Bekleyenler
 
@@ -112,7 +115,7 @@ Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 | --- | --- |
 | Küçük kuş | 2.000–3.500 |
 | Orta kuş ve su kuşu | 2.500–4.500 |
-| Yetişkin insan | 3.500–5.000 |
+| Yetişkin insan | 3.500–5.000 (HamakBaba01 3.244; Safa bu hâlini seçti) |
 | Çocuk | 3.000–4.000 |
 | Yavru kuş, ördek yavrusu | 500–1.200 |
 | Uzaktaki kalabalık | Aynı model; Mesh LOD kapalı, uzakta gizlenir |
@@ -121,11 +124,11 @@ Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 
 | Grup | Yol |
 | --- | --- |
-| Leylek gövdesi | `LeylekUret.py` ile Storky'den; ölçü, renk ve aksesuar değişir. Meshy kullanılmaz. |
-| Kuşlar | Storky'de işe yarayan yol: Blender'da ölçülerden, eklemlerde halkalı düzgün yüzey (örnek: `Kaynak/Blender/LeylekUret.py`). 3 gövde tipi kurulur (küçük, orta, su kuşu); türler bunlardan türetilir. Meshy yalnızca biçim fikri verir, mesh'i oyuna girmez. |
-| İnsanlar | Üç görünüşlü referans → Blender'da ölçülerden betikle tek temel gövde (`Kaynak/Blender/InsanUret.py`), 5 siluet ölçü değiştirilerek → temel gövde bir kez Meshy auto-rig → ağırlık betikle. Meshy modeli gerekirse yalnızca biçim kalıbıdır. |
+| Leylek gövdesi | `LeylekKadro.py` ile Storky'den; ölçü, renk ve aksesuar değişir. Meshy kullanılmaz. |
+| Kuşlar | Blender'da ölçülerden, betikle (`KusUret.py`, `KusParca.py`, `KusKadro.py`). 3 gövde tipi (küçük, orta, su kuşu); türler biçim, renk ve ekle ayrılır. Meshy kullanılmaz. |
+| İnsanlar | Blender'da ölçülerden tek temel gövde (`InsanUret.py`), saç ve giysi `InsanParca.py`, kişi `InsanKadro.py`; 5 siluet ölçü değiştirilerek. İskelet Meshy auto-rig'inkidir, ağırlık betikle verilir. |
 
-Önceki denemelerde düzensiz yüzey ve sonradan yapıştırılan boya yüzünden gözler kayboldu, renkler taştı; bu yol onu önlemek içindir.
+Adımlar [TEKNIK](TEKNIK.md) bölüm 2'dedir. Önceki denemelerde düzensiz yüzey ve sonradan yapıştırılan boya yüzünden gözler kayboldu, renkler taştı; bu yol onu önlemek içindir.
 
 ### 2d. Referans görseller
 
@@ -137,7 +140,7 @@ Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 | Grup | İskelet |
 | --- | --- |
 | Leylek gövdesi | Storky'nin 37 kemiği, aynen. |
-| Kuşlar | Üç gövde tipinde aynı kemik adları ve aynı hiyerarşi (Storky'ninkinin sadesi): kök, kalça, omurga, boyun, baş, alt ve üst gaga, 2 göz kapağı, kuyruk, bacaklar, kanatlar; baş üstü ve gaga bağlantı noktası. Generic rig. Dinlenme pozu kanatlar açık; kanat katlanır. |
+| Kuşlar | Üç gövde tipinde aynı kemik adları ve aynı hiyerarşi (Storky'ninkinin sadesi): kök, kalça, omurga, boyun, baş, alt ve üst gaga, 2 göz kapağı, kuyruk, bacaklar, kanatlar; baş üstü ve gaga bağlantı noktası. Generic rig. Yerdeki kuşta katlı kanat kemiği, uçan kuşta açık kanat kemikleri vardır; açık kanat katlanmaz, bir kuş ya yerde ya gökte olur. |
 | İnsanlar | Tek ortak iskelet (temel gövdenin Meshy auto-rig'i), Unity'de Humanoid. Ek kemikler: 2 göz kapağı, ağız, iki elde eşya bağlantısı. |
 
 Vertex başına en fazla 4 kemik. Göz kırpma, ağız açma ve konuşana dönme kodla yapılır; kemikleri hazır olmalıdır.
@@ -148,9 +151,9 @@ Vertex başına en fazla 4 kemik. Göz kırpma, ağız açma ve konuşana dönme
 
 | Grup | Ortak klipler | Özel klipler |
 | --- | --- | --- |
-| Leylek gövdesi | Storky'nin hazır klipleri; ek: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`, `Calisma` | Çizgi roman pozları (KARARLAR) |
-| Kuşlar (3 gövde tipi için ayrı ayrı) | `Bekleme`, `Yurume`, `Konusma`, `Selam`, `Gagalama`, `Saticilik`, `KanatCirpma`, `Suzulme` | Yavru kuş `IpCekme` · ördek yavrusu `Kosma` · Pip'in kuzeni `TubaCalma` |
-| İnsanlar (bir kez yapılır, hepsi paylaşır; çocukta ayrıca denenir) | `Bekleme`, `EtrafaBakma`, `Yurume`, `Kosma`, `Konusma`, `Selam`, `Oturma`, `Yatma`, `Saticilik`, `Supurme`, `Sulama`, `BalikTutma` | Müzisyen `Calgi` · Baba `Uyuma`, `UykudaDonme` · Lucia `ResimYapma` · Rossi ve Bianchi `Tartisma` |
+| Leylek gövdesi | Storky'nin klipleri; ek: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`, `Calisma`, `Oturma` | Çizgi roman pozları (KARARLAR) |
+| Kuşlar (3 gövde ayrı) | `Bekleme`, `Yurume`, `Konusma`, `Selam`, `EtrafaBakma`, `Gagalama`, `Saticilik`, `Oturma`, `OturmaKonusma`, `YerdeOturma`, `KanatCirpma`, `Suzulme` | Pip'in kuzeni `Calgi` · görevlerle: yavru kuş `IpCekme`, ördek yavrusu `Kosma` |
+| İnsanlar (hepsi paylaşır) | `Bekleme`, `EtrafaBakma`, `Yurume`, `Kosma`, `Konusma`, `Anlatma`, `Selam`, `Oturma`, `OturmaIcme`, `OturmaSohbet`, `OturmaUyuklama`, `Yatma`, `Saticilik`, `Tezgah`, `Supurme`, `Sulama`, `BalikTutma`, `AgOnarma`, `KumOynama`, `Calgi` | Görevlerle: Lucia `ResimYapma`, Rossi ve Bianchi `Tartisma`, baba `UykudaDonme` |
 
 **İnsan çizgi roman pozları (tek kare):** `PozOrtme` (üstünü örtme), `PozOpme` (alnından öpme), `PozYatma`, `PozUyanma` (yatakta doğrulma), `PozSasirma`, `PozBaygin`, `PozKucaklama` (kundağı kucaklama).
 
@@ -166,15 +169,13 @@ Göstermeden önce elenir: göz görünmüyor veya yanlış yerde · boya taşm�
 
 ### 2h. Sıra
 
-Leylek gövdesi ve stil görselleri bitti. Kalanlar: 1. **`HamakBaba01`** (insanların denemesi; ~3.000 ve ~5.000 üçgen karşılaştırması) → 2. **`Pip01`** (kuşların denemesi) → 3. leylek sürümleri, yürüme sistemi ve RX 560 ölçümü → 4. Villamar'ın insanları ve Mayor Rosa (topluca onay) → 5. kalan kuşlar (topluca onay) → 6. listede olmayan yan görev karakterleri, görevleri yapılırken. Hedef: 1–5 için 5 Ocak 2027.
-
-Deneme karakteri üç kapıdan da geçmeden o grubun diğerlerine başlanmaz.
+Dünyadaki bütün kişiler bitti (Oturum 44). Kalanlar görevleri yapılırken üretilir: Lucia, Rossi, Erkek çocuk (Timmy), açılıştaki anne, şenlik görevlisi, yavru kuşlar, ördek yavruları, dede baykuş.
 
 ## 3. Diğer modellerde animasyon ve efekt
 
 Hiçbiri iskelet istemez. "Parça" = Blender'da ayrı nesne yapılır, Unity'de kodla hareket eder.
 
-**Safa iki listeyi de onayladı (Oturum 25); ikisi de yapılacak.**
+**Safa iki listeyi de onayladı (Oturum 25).** ✔ yapıldı (Oturum 44) · işaretsizler görevlerle ya da geceyle gelecek. Nasıl çalıştıkları TEKNIK bölüm 1'dedir.
 
 ### 3a. Gerekli (oynanış veya hikâye kullanıyor)
 
@@ -184,27 +185,27 @@ Hiçbiri iskelet istemez. "Parça" = Blender'da ayrı nesne yapılır, Unity'de 
 | Avcı projektörü | Göğü tarayan yarı saydam ışık; AvciTekne01'deki projektör başı ayrı parça |
 | Dalga01 | Yükselip ilerleyen su, tepesinde köpük |
 | BuharHalkasi01 | Buhar efekti; yükselir, büyür, kaybolur |
-| DegirmenKanat01 | Sürekli döner, çarpışması var (*Mill Run*) |
+| DegirmenKanat01 ✔ | Sürekli döner. Çarpışması *Mill Run* yapılırken eklenir |
 | Balon (3 renk) | Havada hafif salınır, toplanınca patlar |
 | Kartpostal01 | Yavaşça döner, parlar, toplanınca kaybolur |
-| BesikMakinesi01 | Çark, volan ve bant döner, kundaklar ilerler |
-| CradleConveyor01 | Bant ve üstündeki kundaklar ilerler |
+| BesikMakinesi01 ✔ | Çark, volan ve bant döner, kundaklar ilerler |
+| CradleConveyor01 ✔ | Bant ve üstündeki kundaklar ilerler |
 | Gece ışıkları | Pencereler, SokakLambasi01, DuvarFeneri01, MasaLambasi01, DenizFeneri01 parlar |
 
 ### 3b. Güzel olur (dünyayı canlandırır)
 
 | Grup | Modeller | Hareket veya efekt |
 | --- | --- | --- |
-| Buhar ve duman | BoilerHouse01, FabrikaAnaBina01, BuharMotoru01, BuharKazani01, PipeBridge01; evden büyük yapıların bacaları (ev bacasında duman yok; Safa, Oturum 38) | Buhar efekti; motorun volanı döner |
-| Ateş | TasFirin01, Soba01 | Küçük alev veya kor parıltısı |
-| Makineler | DisliMakine01, SarmaMakinesi01, KumandaPaneli01 | Çark ve makara döner; panel ışıkları yanıp söner |
-| Su | MeydanCesmesi01, KusBanyosu01–02 | Akan su ve sıçrama; kuş banyosunda durgun, hafif dalga |
-| Rüzgâr | BayrakDirek01, PipBayragi01, tekne bayrakları, CamasirIpi01, SusIpi01, Ucurtma01 | Dalgalanma (shader) |
-| Bitkiler | Ağaçlar, çalılar, çimen, kamış, çiçek | Çok hafif sallanma (shader) |
-| Denizde | Kayik01, BalikciTeknesi01–02, kuş tekneleri, Samandira01 | Suda hafif sallanma |
+| Buhar ve duman ✔ | BoilerHouse01, FabrikaAnaBina01, BuharMotoru01, BuharKazani01, PipeBridge01; evden büyük yapıların bacaları (ev bacasında duman yok; Safa, Oturum 38) | Buhar efekti; motorun volanı döner |
+| Ateş ✔ | TasFirin01 (Soba01'in kapağı kapalı, alevi görünmez) | Küçük alev |
+| Makineler ✔ | DisliMakine01, SarmaMakinesi01, KumandaPaneli01 | Çark ve makara döner; panel ışıkları yanıp söner |
+| Su ✔ | MeydanCesmesi01, KusBanyosu01–02 | Akan su ve sıçrama; kuş banyosunda durgun, hafif dalga |
+| Rüzgâr ✔ | BayrakDirek01–02, tekne bayrakları, CamasirIpi01, SusIpi01 (PipBayragi01 ve Ucurtma01 görevleriyle) | Dalgalanma (shader) |
+| Bitkiler ✔ | Ağaçlar, çalılar, çimen, kamış, çiçek | Çok hafif sallanma (shader) |
+| Denizde ✔ | BalikciTeknesi01–02, kuş tekneleri, Samandira01 (Kayik01 karada durur, sallanmaz) | Suda hafif sallanma |
 | Işık | DenizFeneri01 | Gece dönen ışık huzmesi |
-| Ses çıkaranlar | CanKulesi01'in çanı, Gramofon01'in plağı | Çan sallanır; plak döner |
-| Ev eşyası | SallananSandalye01, Besik01, Caydanlik01 | Hafif sallanma; çaydanlıkta buhar |
+| Ses çıkaranlar ✔ | CanKulesi02'nin çanı (Gramofon01 modeli yok) | Çan arada sallanır |
+| Ev eşyası ✔ | SallananSandalye01, Caydanlik01 (Besik01 ayaklı, sallanmaz) | Hafif sallanma; çaydanlıkta buhar |
 
 - **The Daisy ve avcı tekneleri sallanmaz.** Hareketli nesneye konulamaz (KARARLAR); sallanan diğer teknelere de konulamaz. Konulsun istenen tekne sabit kalır.
 - **Saatler çalışmaz:** oyunda saat akmıyor.

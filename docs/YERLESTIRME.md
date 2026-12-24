@@ -16,13 +16,17 @@ Plan değişince sıra: `node PlanCiz.mjs` → `blender -b --factory-startup -P 
 
 `Yerlesim.json` alanları (Oturum 38): yolda `yaya: true` taş döşeli dükkân sokağıdır; `teraslar` yolun sonundaki seyir dairesidir. Tarla ve hobi bahçesi çiti kendiliğinden kapalı çizilir, her kenarın ortasında 2 çitlik boşluk kalır; çit ve ekin kuma gelmemelidir.
 
-Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs` → `node EsyaKurallari.mjs` → `node MeydanPark.mjs` → `node KesifAdalari.mjs`. Dördüncü adım prop ayıklamadır: katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
+Yerleşim dosyası her üretimde şu zincirle çıkar: `node PlanCiz.mjs` → `node VillaPlaniUygula.mjs` → `node BolgePlaniUygula.mjs` → `node PropAyikla.mjs` → `node EsyaKurallari.mjs` → `node MeydanPark.mjs` → `node KesifAdalari.mjs` → `node DuzYer.mjs`. Dördüncü adım prop ayıklamadır: katalogda `kullanilmaz` işaretli modeller dünyaya konmaz, iki ana adada her prop türünün nerede kalacağı kurala bağlıdır (kurallar ve gerekçeleri `PropAyikla.mjs` başında). Sonra Unity'de bölgeler yeniden dizilir ve "Storky/Dunya/Canlilari diz" ile "Storky/Dunya/Cim engellerini hesapla" çalıştırılır.
 
 Beşinci adım eşya kurallarıdır (Oturum 39, `EsyaKurallari.mjs`): konut çitleri, park ve bahçe demir çitleri ile isimli giriş kemerleri, lambalar, posta kutuları, koruların dağılımı, dar aralıklar. Kurallar dosyanın içindeki numaralı bölümlerdedir. Önceki adımların taze çıktısına bir kez uygulanır; kendi çıktısının üstünde ikinci kez çalıştırılmaz, önce zincir baştan çalıştırılır. Aralıkları gerçek çarpışmadan ölçer (`CarpismaIzi.json`); model ya da çarpışma değişince Unity'de `Storky/Dunya/Carpisma izlerini yaz` ile yenilenir.
 
 Altıncı adım elle tasarlanan yerlerdir (Oturum 39, `MeydanPark.mjs`): meydanlar, limanlar, StorkWorks, plaj, fener ve kule çevresi, Rookstone Fort, Windmill Knoll. Her yer kendi eski eşyasını kaldırıp yenisini koyar; çakışmaları sonunda "BAK" listesiyle yazar. Çiçek tarhı, teras ve patika çizimini `AraziUret.py yolSeritleri()` yapar; bunlar değişirse o adanın `Yol_<Ada>.fbx` dosyası yeniden üretilir. İşlenmiş dosyada ikinci kez çalışmaz.
 
-Son adım keşif adalarıdır (Oturum 40, `KesifAdalari.mjs`): Twisty Canyon ve Sunny Lagoon baştan yazılır; Rookstone Fort'a müzik köşesi, Windmill Knoll'a bahçe, yol uçları ve korular eklenir. Tek başına yeniden çalıştırılabilir; ana adalara ve adacıklara dokunmaz. Sonunda sıkışma, çakışma, eğim ve boş kalacak yerleri kendisi denetler. Kanyonun, rafların, mesaların ve lagünün biçimi `AraziUret.py`dedir. Arazi değişirse sıra: `KesifAdalari.mjs` → `YukseklikHaritasi.py -- "Ada Adı"` → `KesifAdalari.mjs` → `AraziUret.py` (yalnız o ada) → Unity'de diz.
+Yedinci adım keşif adalarıdır (Oturum 40, `KesifAdalari.mjs`): Twisty Canyon ve Sunny Lagoon baştan yazılır; Rookstone Fort'a müzik köşesi, Windmill Knoll'a bahçe, yol uçları ve korular eklenir. Tek başına yeniden çalıştırılabilir; ana adalara ve adacıklara dokunmaz. Sonunda sıkışma, çakışma, eğim ve boş kalacak yerleri kendisi denetler. Kanyonun, rafların, mesaların ve lagünün biçimi `AraziUret.py`dedir. Arazi değişirse sıra: `KesifAdalari.mjs` → `YukseklikHaritasi.py -- "Ada Adı"` → `KesifAdalari.mjs` → `AraziUret.py` (yalnız o ada) → Unity'de diz.
+
+Son adım düz yerdir (Oturum 44, `DuzYer.mjs`): bank, masa, fıçı, salıncak, dondurma arabası gibi ayaklı eşya eğimde yan yatmaz. Önce 11 m içindeki düz yere, yoksa 18 m içindeki en düz yere kayar; orası da 7°'den dikse kalkar. Tek başına yeniden çalıştırılabilir. Kulübe, kuyu ve araba gibi ağır eşyayı dizici alçak köşesine gömer.
+
+Kişiler bu zincirde değildir: `CanliYerlesim.json` onları eşyaya göre yazar, eşya kayınca kişi de kayar (TEKNIK bölüm 1). Bir eşya 3 m'den çok yer değiştirirse dosyadaki `yakin` güncellenir.
 
 `Yerlesim_Uretilen.json`daki ek alanlar: `duzler` (kamp, yıkıntı, kaya altı için düzleştirilen yer; `sev` düzlükten yamaca geçiş boyudur), yapıda `sev` (aynı iş, tek yapı için), yolda `sivri: true` (patikanın iki ucu incelerek biter).
 
@@ -68,8 +72,7 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 1. Yeni ya da değişen model varsa FBX'i `Others/Storky-Others/Modeller/Begendim/`den al, `Storky/Dunya/Prefablari kur` çalıştır. Dosya adı = satırdaki model adı.
 2. Arazi değiştiyse yeni arazi FBX'lerini içe aktar.
 3. `Storky/Dunya/Bolge dizici` ile değişen bölgeleri diz; elle yapılan değişiklik silinir.
-4. Çim engelleri, harita ve uzak vekilleri yenile; `Storky/Dunya/Denetim` ile kontrol et ([TEKNIK](TEKNIK.md) bölüm 1).
-5. Hareketli parçaları bağla (aşağıda).
+4. Kişileri (`Canlilari diz`), çim engellerini, haritayı ve uzak vekilleri yenile; `Storky/Dunya/Denetim` ile kontrol et ([TEKNIK](TEKNIK.md) bölüm 1).
 
 **Tarlalar:** Buğday ve ayçiçeği tek tek öbek değil, tarla bloğudur (TarlaBugday01–03, TarlaAycicegi01–02). `Kaynak/Dunya/TarlaBirlestir.mjs` öbekleri bloğa çevirir; `PropAyikla.mjs` sonunda kendiliğinden çalışır.
 
@@ -77,7 +80,7 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 
 **Sadeleşme:** Uzaktaki sadeleşmeyi prefab kurucu ayarlar (MODEL_STANDARDI bölüm 5).
 
-**Hareketli parçalar:** CanKulesi02 (can), AvciTekne01 (projektör), YelkenliKus01 (yelken), MeyveTezgahi01 (tente), PipBayragi01 ve Hamak01 (kumaş), Salincak01 (oturaklar), DegirmenKanat01. Pivot ayrıntısı: `Others/Storky-Others/YeniVarliklar/2026-12-13_OKUBENI.md`.
+**Hareketli parçalar:** prefab kurucu kendisi bağlar (tablo `EsyaHareketKurucu`'da, TEKNIK bölüm 1). Henüz bağlanmayanlar görevle gelecek: AvciTekne01 projektörü ve Salincak01 oturakları. PipBayragi01 projede yok, göreviyle gelir.
 
 ## Bilerek yerleştirilmeyenler
 

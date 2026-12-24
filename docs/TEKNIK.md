@@ -5,7 +5,7 @@ Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat e
 | Bölüm | Ne zaman |
 | --- | --- |
 | 1 | Dünya, arazi, prefab, bölge sahnesi |
-| 2 | Storky, leylek kadrosu, klipler |
+| 2 | Storky, leylekler, insanlar, kuşlar, klipler |
 | 3 | Uçuş, yerde hareket, kamera, su, termik |
 | 4 | Menü, HUD, harita, etkileşim, iç mekân |
 | 5 | Test ve ölçüm |
@@ -15,17 +15,30 @@ Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat e
 
 ## 1. Dünya
 
-**Sahne yapısı:** `Dunya` sahnesi arazi, deniz, gökyüzü, bulutlar, termikler, kapılar ve Storky'yi tutar. Eşyalar 38 ayrı bölge sahnesindedir (`Scenes/Bolgeler/<Ada>_<Bolge>.unity`); `BolgeYukleyici` oyun başlarken yükler. Scene'de adalar boş görünürse `Storky/Dunya/Butun bolgeleri ac`.
+**Sahne yapısı:** `Dunya` sahnesi arazi, deniz, gökyüzü, bulutlar, termikler, kapılar ve Storky'yi tutar. Eşyalar ayrı bölge sahnelerindedir (`Scenes/Bolgeler/<Ada>_<Bolge>.unity`), kişiler `Scenes/Canlilar.unity`'dedir; `BolgeYukleyici` ikisini de oyun başlarken yükler. Scene'de adalar boş görünürse `Storky/Dunya/Butun bolgeleri ac`.
 
 | İş | Nasıl |
 | --- | --- |
-| Bölge dizme | `Storky/Dunya/Bolge dizici`. Yeniden dizmek o sahnedeki elle yapılan her değişikliği siler; bu yüzden karakterler bölge sahnesine değil ayrı sahneye konur. |
+| Bölge dizme | `Storky/Dunya/Bolge dizici`. Yeniden dizmek o sahnedeki elle yapılan her değişikliği siler; bu yüzden karakterler bölge sahnesine değil ayrı sahneye konur. Bölge yeniden dizilince `Canlilari diz` de çalıştırılır. |
 | Prefab kurma | Model ya da katalog değişince `Storky/Dunya/Prefablari kur`. Çarpışma, gizleme, LOD ve renk sınırını da kurar (MODEL_STANDARDI bölüm 5 ve 10). |
 | Çim engelleri | Arazi parçası veya yerleşim değişince `Storky/Dunya/Cim engellerini hesapla` (`Veri/Cim/*.bytes`). |
 | Uzak vekiller | Bölge gözle görülür değişince yeniden üretilir (MODEL_STANDARDI bölüm 5). |
 | Harita | Dizim değişince `node Kaynak/Dunya/HaritaCiz.mjs` (`Textures/Harita`, `Arayuz/HaritaVeri.json`). |
 | Pencere görüntüleri | Play'e gir, ana menüde de Play'e bas, sonra `Storky/Ic mekan/Pencere goruntulerini cek`. Uzaklık da çekilir (`<Ad>_Uzaklik.exr`); kayma miktarı `_Kayma` (evde 0,55). |
 | Dünya denetimi | `DunyaDenetim.cs` sıkışma, havada duran ve yoldaki eşyayı listeler. |
+
+**Yaşayan dünya (Oturum 44):** kişilerin yeri `Kaynak/Dunya/CanliYerlesim.json`'dadır (alanlar dosyanın başında yazar).
+- `Storky/Dunya/Canlilari diz` sahneyi baştan kurar; bütün bölgeler açık olmalıdır. Sabit kişi bir eşyaya (`capa`) göre yazılır ve eşyayla birlikte gider; eşya 3 m içinde bulunamazsa konsola yazar. Fabrikadakiler `Fabrikadaki canlilari diz` ile kurulur; iç mekân sahneleri yeniden kurulunca kendiliğinden çalışır.
+- Yürüyenin turu düzenlerken aranır (`CanliYolu`: 0,5 m ızgara, taş zemin tercihli) ve sahneye yazılır; oyunda yol araması yoktur.
+- Çalışma: `Canli` (uzaklık düzeyi, baş çevirme), `Koylu` (insan ve küçük kuş), `LeylekNpc`, `Yuruyen`, `GokTuru`; düzeyi `CanliYonetici` verir (en yakın 25 tam hareketli). Elde eşya: `KoyluEsya` kurar, `ElAyak` elleri tutma yerine götürür; olta ipi `OltaIpi`.
+
+**Hareketli eşya (Oturum 44):** hareket eden parça modelde ayrı nesnedir (`Kaynak/Blender/MakineParca.py`; kaynağı parçası ayrılmamış eski FBX'tir, kendi çıktısında ikinci kez çalışmaz). Hız, eksen ve buhar tablosu `EsyaHareketKurucu`'dadır, oyunda `EsyaHareketi` ve `BantYuku` oynatır. Tablo değişince o prefab ya da iç sahne yeniden kurulur.
+- Shader hareketleri `Dunya.shader`'dadır: `_DALGA` bayrak, `_ASILI` ipe asılı bez, `_BITKI` rüzgârda bitki (75 m'den sonra durur), `_BANT` kayan bant yüzü, `_AKAN_SU` çeşme (`_SuSiklik` küçük kurnada büyütülür). Hangi modelin bitki sayıldığı `YerlesimPrefabKurucu` `bitkiler`'dedir (tam ad yazılır; "Zeytin" gibi ön ek küpleri de yakalar).
+- Buhar `BacaDumani`'dır; `yukselme` 0'dan büyükse küçük buhar olur.
+- `EsyaHareketi` taşıyan nesneye konulmaz: leylek yana kayar, içinde sıkışırsa 0,3 sn sonra dışarı sıçrar (`hareketliSicrama`), üstünde checkpoint kaydedilmez (`LeylekHareket.HareketliMi`).
+- Yüzen eşya kökünden oynar; modelin tamamı dönüyorsa (değirmen kanadı) çarpışma o parçanın altına alınır (`CarpismayiBagla`). Yoksa görünmez engel kalır.
+
+**Model onarımı:** `HataOnar.py` (çatı ucu, basamak, kapı eşiği, köprü rampası) ve `CatiBoya.py` FBX üzerinde çalışır; ikisi de kendi çıktısında ikinci kez çalıştırılmaz.
 
 **Arazi:** `Kaynak/Dunya/AraziUret.py`; Blender'da `Arazi.blend` açıkken `uret()` + `yolSeritleri()` + `disaAktar()`. Yol şeritleri `uret(sadece=...)` ile üretilmez. FBX'ler `Assets/_Game/Models/Arazi/`'ye yazılır.
 - Boya kuralları `renkle()` ve `ALAN_RENK`'te, nehir ayarları `NEHIR_*` sabitlerinde. Arazi ağı 5 m'dir; nehrin en dar yeri bundan ince olamaz.
@@ -55,19 +68,25 @@ Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat e
 
 **Kadro:** `LeylekKadro.py`, Unity kapalıyken arka planda, `Kaynak/Blender` içinde:
 - Modeller: `blender -b --factory-startup --python LeylekKadro.py -- uret [adlar]`
-- Klipler: `blender -b Storky.blend --python LeylekKadro.py -- klipler`
+- Klipler: `blender -b Storky.blend --python LeylekKadro.py -- klipler`; oturma klibi: `blender -b --factory-startup --python LeylekKadro.py -- ekklip`
 - Sonra Unity'de `Storky > Leylek Animator kur`, ardından `Storky > Leylek kadrosunu kur`.
 
 Renk, ölçü ve aksesuar `KADRO` sözlüğündedir. Percy'nin ölçüsü farklıdır: klipleri `Percy_Animasyonlar.fbx`, bağlantısı `Percy.overrideController`. Davranış `LeylekNpc`'dedir (Bekleme, Konusma, Calisma, Sevinc; göz kırpma).
 
 **Adım klipleri:** `Yurume` ve `Kosma` IK ile üretilir (`ADIM`, `adim_klibi`). Klibin doğal hızı yürümede 1,94, koşmada 4,38 m/s'dir; `ADIM` değişirse `LeylekModel`'deki `yurumeDogalHiz` ve `kosmaDogalHiz` de güncellenir.
 
-**İnsanlar:** yeni insan sırası:
-1. Model: `blender -b --factory-startup --python Kaynak/Blender/InsanUret.py -- <Ad> <3000|5000> <cikti.fbx>` → `Models/Karakterler/Insanlar/`. Ölçü `OLCU`, renk `RENK`, kişi `KADRO`. Çıktıda açık kenar ve dişli yüz 0 olmalı.
-2. Hareketler: `InsanHareketleri.py` Meshy'den inen GLB'leri (`Varliklar/InsanHareketleri/`) tek `Insan_Animasyonlar.fbx` yapar. T pozu alfabede ilk klip (`A_TPoz`) olmalı; Unity dosyanın duruşunu ilk klipten alır, yoksa bütün hareketler bozulur.
-3. Unity: `Storky > Insan kadrosunu kur` (T pozunu avatara yazar, `Insan.controller` ve prefab'lar). Model değişince yeniden çalıştırılır. Davranış `InsanNpc`'dedir (Bekleme, Yurume, Oturma, Yatma; göz kırpma, uyuma).
+**İnsanlar (35):** hepsi tek temel gövdeden kurulur; siluet ve boy en sonda verilir.
+1. Model: `blender -b --factory-startup --python Kaynak/Blender/InsanKadro.py -- <çıktı klasörü> <Ad,Ad ya da *>` → `Models/Karakterler/Insanlar/`. Kişi `InsanKadro.py`'de bir sözlüktür; gövde `InsanUret.py`, saç ve giysi `InsanParca.py`. `denetle()` birebir aynı iki kişiyi yakalar.
+2. Hareket: `InsanHareketleri.py` Meshy'den inen GLB'leri (`Varliklar/InsanHareketleri/`) tek `Insan_Animasyonlar.fbx` yapar. T pozu alfabede ilk klip (`A_TPoz`) olmalı; yoksa bütün hareketler bozulur. Yeni hareket: GLB'yi koy, `KLIPLER`'e satır ekle, adı `KoyluKurucu`'ya yaz.
+3. Unity: `Storky/Koylu kadrosunu kur` (avatar, denetleyici, prefab, eldeki eşya).
 
-Yürüme klibinin doğal hızı bu boyda 1,23 m/s'dir. Oturan 3 cm yukarı konur; hamakta yatan bezin en alçak yerinden 7 cm yukarı ve 7° ayak ucu kalkık konur.
+**Kuşlar (22):** üç gövde (Küçük, Orta, Su); aynı gövdenin kuşları aynı klipleri kullanır, boy farkı kök ölçeğiyle verilir.
+1. Model: `KusKadro.py -- <çıktı klasörü> <Ad,Ad ya da *>` → `Models/Karakterler/Kuslar/`. Gövde ve iskelet `KusUret.py`, ekler `KusParca.py`. Yerdeki kuşta katlı kanat, uçan kuşta açık kanat kurulur.
+2. Klip: `KusHareketleri.py -- <çıktı klasörü> [Kucuk,Orta,Su]`. 3. Unity: yine `Storky/Koylu kadrosunu kur`.
+
+**Eldeki eşyalar:** `ElEsyasi.py` (süpürge, olta, fincan, tepsi, ağ); merkez tutma yeridir, kişiye `KoyluEsya` bağlar.
+
+Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur; hamakta yatan bezin en alçak yerinden 7 cm yukarı ve 7° ayak ucu kalkık konur.
 
 **Önizleme videosu:** geçici kamera ve güneşle EEVEE, 480 px, `media_type` VIDEO + MPEG4/H264; bitince geçici nesneler silinir, blend kaydedilmez. Örnekler `Others/Storky-Others/Varliklar/Storky/Animasyonlar/`.
 
@@ -97,6 +116,8 @@ Yürüme klibinin doğal hızı bu boyda 1,23 m/s'dir. Oturan 3 cm yukarı konur
 
 **Kaza:** taklayı `LeylekModel` kodla yapar; en az bir tam takladan sonra yere değince `LeylekYigilma` Animator'ı kapatıp fiziği devreye alır. Fizik parçaları yığılma başlarken kurulur, ışınlanınca silinir ve Animator Rebind edilir. `keepAnimatorStateOnDisable` açık olmalıdır; yoksa iskelet dinlenme pozuna sıfırlanır. Elle yapılmış `Yigilma` klibi denendi, Safa beğenmedi. `Tasi` her taramadan önce leyleği yüzeylerden dışarı iter (`DisariIt`).
 
+**Konma:** dik yamaca (50–70°) yavaşça yaslanan leylek 0,15 sn sonra konar ve aşağı kayar (`yamacaKonmaEgimi`); hareketli eşyaya konulmaz (bölüm 1).
+
 **Su:** sıyırma bölgesi modelin boyuna oranla hesaplanır (`suYaklasmaOrani` 0,75, `suSiyirmaOrani` 0,5). `YerdeIlerle` suya giren adımı bilerek durdurur. Tekne içine konmak suya düşme sayılmaz.
 
 **Ağaç tacı:** `AgacTaci.cs` ve `TacYavaslat`: hız 0,3 sn'de yarıya, en az 6 m/s.
@@ -114,7 +135,7 @@ Yürüme klibinin doğal hızı bu boyda 1,23 m/s'dir. Oturan 3 cm yukarı konur
 ## 5. Test ve ölçüm
 
 - **Karar ölçümü yalnızca derlemede yapılır** (MODEL_STANDARDI bölüm 14). Derleme `-olcumTuru` ile açılınca kendi kendine ölçüp kapanır; ek bayraklar `-goruntu`, `-ucus`, `-denemeler`. Kayıtlar `Others/Storky-Others/Olcumler/`'e konur, `Storky/Olcum haritasi` ile açılır.
-- **Son ölçüm (Oturum 41, 1080p, VSync kapalı, RTX 4060 Laptop):** kare ortalaması 2,18 ms, GPU 0,71 ms, en ağır yer 1,39 M üçgen, bellek ~1.115 MB, yükleme 3,1 sn, build 384 MB. RX 560'ta ölçülmedi.
+- **Son ölçüm (Oturum 44, 1080p, VSync kapalı, RTX 4060 Laptop, Unity editörü açıkken):** kare ortalaması 2,37 ms (en ağır yer Featherby sokağı, 3,56 ms), GPU 0,81 ms, en çok 1,46 M üçgen, bellek ~1.180 MB, yükleme 4,7 sn. 68 kişi ve hareketli eşyalar dahil; Oturum 41'de ortalama 2,18 ms'ydi. RX 560'ta ölçülmedi.
 - **Kademeler kurulurken kullanılacak GPU kazançları:** MSAA 4x → 2x %10, SSAO kapalı %7, gölge 2048 %6, çim kapalı %10.
 - **Uçuşu ajan nasıl dener:** Play'de `script eval` ile sanal gamepad eklenir (`InputSystem.AddDevice<Gamepad>`), tetikler `leftTrigger` / `rightTrigger` değeriyle verilir. Komutlar arası gecikme ~0,5 sn'dir; kısa basış böyle denenemez, kalkış yansımayla `KalkisBaslat` çağrılarak başlatılır. Tekrarlanabilir ölçüm için bileşenler kapatılıp `UcusGuncelle` sabit adımla çağrılır. Bitince sanal gamepad silinir, Run In Background kapatılır.
 - **Hata notları:** test edenlerin klasörü `Others/Storky-Others/HataNotlari/<kişi>/`'ye açılır, `Storky/Dunya/Hata notlari` penceresinde listelenir.

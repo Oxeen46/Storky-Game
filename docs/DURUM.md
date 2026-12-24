@@ -1,12 +1,12 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 43](oturumlar/Oturum-41-45/Oturum-43.md) · Repo ve belgeler sadeleşti, README yenilendi
+**Son oturum:** [Oturum 44](oturumlar/Oturum-41-45/Oturum-44.md) · Yaşayan dünya: karakterler, hareketli eşyalar ve 38 hata notu
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
 ## Aşama
 
-**Dünya ve hareket hazır; karakter, ses ve görev yok.**
+**Dünya, hareket ve karakterler hazır; ses ve görev yok.**
 
 | Alan | Durum |
 | --- | --- |
@@ -14,18 +14,17 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, 12 termik, checkpoint çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
 | Arayüz | Ana menü, basit duraklatma menüsü, ayarlar, tuş değiştirme, How to Play, harita (ışınlanmalı test sürümü). |
-| Karakterler | 35 insan, 22 kuş ve 19 leylek modeli, hareketleri ve davranış kodu hazır; **hiçbiri dünyaya konmadı, kod oyunda denenmedi** (Oturum 44, ayrıntı oturum notunda). Diyalog kodu yok. |
+| Karakterler | 35 insan, 22 kuş ve 19 leylek modeli. Dünyada 68 kişi (14'ü evinden çıkıp tur atıyor), gökyüzünde kuşlar, fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle gelir. Diyalog kodu yok. |
 | Ses, görev, ara sahne | Başlanmadı. |
 
 Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebilir (Safa, Oturum 13).
 
 ## Yol haritası (Safa, Oturum 42)
 
-0. **Test:** Safa Oturum 43'te yeni build aldı. Kendi testi, RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
-1. **Yaşayan dünya (yarım, Oturum 44):** karakterler, hareketleri ve elde tutulan eşyalar hazır. Sırada: yerleştirme, hareket edecek eşyalar ([KARAKTERLER](KARAKTERLER.md) 3a ve 3b), oyunda gezip bakma, FPS ve build. Ölçüler ve adımlar [Oturum 44 notunda](oturumlar/Oturum-41-45/Oturum-44.md).
-2. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Üretimden önce ses listesi yeni NPC'lere göre güncellenir: Fountain Square'deki mandolin çalan müzisyenin sesi eklenecek; süpürme, sulama gibi iş seslerine bakılacak. Sesler gelince ses altyapısı kurulur.
-3. **Görev ve hikâyenin oyuna bağlanması.**
-4. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması, hızlı uçarken ekran kenarında rüzgâr çizgileri (KARARLAR "Hız hissi"; oyunda henüz yok).
+0. **Test:** Safa'nın yeni build'i alıp yaşayan dünyayı gezmesi, RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
+1. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Üretimden önce ses listesi yeni NPC'lere göre güncellenir: Fountain Square'deki mandolin çalan müzisyenin sesi eklenecek; süpürme, sulama gibi iş seslerine bakılacak. Sesler gelince ses altyapısı kurulur.
+2. **Görev ve hikâyenin oyuna bağlanması.**
+3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması, hızlı uçarken ekran kenarında rüzgâr çizgileri (KARARLAR "Hız hissi"; oyunda henüz yok).
 
 ## Alınacak kararlar
 
@@ -64,6 +63,7 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 
 Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller/MODEL_TAKIP.md`'de de durur.
 
+- **Oturum 44:** bütün karakterler (35 insan, 22 kuş, 10 yeni leylek sürümü), EkmekTezgahi01, çatısı onarılan 80 bina, evin mutfak ve banyosu, fabrika bandı ve makineleri.
 - **Oturum 42:** fabrikanın yeni içi (`KararAlinmadi/2026-12-23`; beğenilirse `Begendim`e).
 - **Oturum 40:** Battaniye01, NotaSehpasi01, KampCadiri01, KampAtesi01, Durbun01, HasirSemsiye01, PlajBari01, YuzenSal01, KumtasiDuvar01, KumtasiKose01, KumtasiSutun01.
 - **Oturum 39:** KalkisKulesi01, DenizFeneri01, KazikliKusEvi01/02, FabrikaIc, LifeguardTower01, CanKulesi02, Sandalye02/03, Tabure01, KafeMasasi02/03.
@@ -78,11 +78,18 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 4. RX 560'ta FPS; çok uzaktaki bulutların yükü.
 5. Klavyedeki takılma sürüyor mu (F2 kare süresini gösterir).
 
+**Yaşayan dünya (Oturum 44)**
+1. Hata notları part 2'deki 38 yer: düzelmiş mi.
+2. Kişiler: yerleri, sayıları, yürüyenlerin turu, birbirine benzeyen var mı.
+3. Storky yürüyenin önünde durunca kişi durur, biraz sonra devam eder; bu davranış iyi mi.
+4. Sallanan tekneye konulmaz: yana kayılır, içinde sıkışınca dışarı sıçranır. His nasıl?
+5. Dik yamaca yavaşça yaslanınca konulur ve aşağı kayılır; istemeden konma oluyor mu.
+
 **Dünya**
 1. Ev ve fabrika pencerelerinden manzara, yürürken; fabrikanın yeni içi.
 2. Baca dumanı; fabrikanın kapısına uçarak konma.
 3. Market Street ve kale kapısı; South Gardens ve South Villas tarla çitleri; seyir terasları ve yeni yollar; Reedmarsh tahta yolu; The Lighthouse camları.
-4. Kayalıklara uçarak konma; tekneye konma; nehirlerin ve bulutların uçarken görünüşü.
+4. Kayalıklara uçarak konma; nehirlerin ve bulutların uçarken görünüşü.
 
 **Hareket**
 1. Eve ve fabrikaya gamepad ile birkaç kez girip çıkma; dışarıda duvar ve çit diplerinde yürüme.
@@ -101,6 +108,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 - Play'e giriş ~14–16 sn sürüyor; sonra konuşulacak.
 
 **Dünya**
+- Konma işareti, balonlar, kartpostal, avcı projektörü, fener huzmesi ve gece ışıkları yapılmadı; görevle ya da gece sahnesiyle gelir.
 - Su derinliği: sığda açık, derinde koyu, kıyıda geçiş (deniz, nehir, göl); yöntem ve performans konuşulacak. Yükseklik ve uzaklık zor seziliyor (derinlik algısı).
 - Deniz bölgesi (M9) ve 5 adacığın içeriği.
 - Görev eşyaları ve kartpostallar görevler yapılırken geri gelir (`Koyucu.mjs` `GOREV_KAPALI`, `DekorUret.mjs`).
@@ -114,8 +122,8 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 - İstenirse ayrıntı: Barn01, GrainShed01, DepotShed01 ve BeachKiosk01'in arkası boş duvar gibi.
 
 **İç mekân ve sahneler**
-- Mektup, kayıt, bant ve çark hareketi, Timmy'nin sabah ışığı, Omar, Janice ve Simoné'nin dizimi.
-- Diğer leylekler: işçiler Cargo Yard'da; müfettiş, kurye ve Percy görevleriyle yerleşir.
+- Mektup, kayıt, Timmy'nin sabah ışığı.
+- Müfettiş, rakip kurye ve Mayor Rosa görevleriyle yerleşir.
 - Üretilecekler: şafak ışığı, M9 projektör hüzmesi, final dönüş müziği.
 
 ## Bilinen küçük sorunlar
