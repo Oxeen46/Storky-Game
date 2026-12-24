@@ -59,7 +59,12 @@ namespace Storky.Editor
         static readonly Dictionary<string, Vector4[]> sicramalar = new Dictionary<string, Vector4[]>
         {
             { "MeydanCesmesi01", new[] { new Vector4(0.56f, 1.5f, 0.05f, 24f), new Vector4(1.38f, 0.44f, 0.055f, 30f) } },
+            { "KusBanyosu01", new[] { new Vector4(0.27f, 0.77f, 0.026f, 16f) } },
+            { "KusBanyosu02", new[] { new Vector4(0.27f, 0.77f, 0.026f, 16f) } },
         };
+        // Kucuk kurnada su cizgileri daha sik (Oturum 44, hata notu 14)
+        const string kucukSuMateryali = "Assets/_Game/Materials/CesmeSuKucuk.mat";
+        const float kucukSuSikligi = 3.2f, kucukSuGorusu = 35f;
 
         // Baca dumani (Safa, Oturum 38): yalniz evden buyuk yapilarda. Baca agzi: x, y, z, yaricap (modele gore, m).
         // Model yeniden yapilip bacasi degisirse buradaki olcu de degisir.
@@ -97,6 +102,7 @@ namespace Storky.Editor
             KlasorHazirla(prefabKlasoru);
             Material bez = AssetDatabase.LoadAssetAtPath<Material>(bezMateryali);
             Material su = AssetDatabase.LoadAssetAtPath<Material>(suMateryali);
+            Material kucukSu = KucukSu(su);
             // sade hali rengi bozan modellerde sadelesme erken durdurulur; toplu islemden once (yeniden ice aktarir)
             var secilenler = new List<string>();
             foreach (var oge in kat)
@@ -146,10 +152,12 @@ namespace Storky.Editor
                         {
                             r.meshLodSelectionBias = gecikme;
                             if (r.name == bezParcasi && bez != null) r.sharedMaterial = bez;
-                            if (sicramalar.ContainsKey(ad) && r.name.EndsWith(suParcasiSonu, StringComparison.Ordinal) && su != null) r.sharedMaterial = su;
+                            if (sicramalar.ContainsKey(ad) && r.name.EndsWith(suParcasiSonu, StringComparison.Ordinal) && su != null) r.sharedMaterial = ad.StartsWith("KusBanyosu", StringComparison.Ordinal) ? kucukSu : su;
                             // tarla dolu bir kutledir; disli golgesi yalniz maliyet
                             if (ad.StartsWith("Tarla", StringComparison.Ordinal)) r.shadowCastingMode = ShadowCastingMode.Off;
                         }
+
+                        EsyaHareketKurucu.Uygula(ornek, false);
 
                         if (KucukDekorMu(ad))
                         {
@@ -171,6 +179,7 @@ namespace Storky.Editor
                             var sicrama = ornek.AddComponent<CesmeSicramasi>();
                             sicrama.halkalar = halkalar;
                             sicrama.malzeme = AssetDatabase.LoadAssetAtPath<Material>(dumanMateryali);
+                            if (ad.StartsWith("KusBanyosu", StringComparison.Ordinal)) sicrama.gorusMesafesi = kucukSuGorusu;
                         }
 
                         // Carpisma (Oturum 36): sekli CarpismaUretici tarifiyle gorunusten hesaplanir
@@ -212,6 +221,17 @@ namespace Storky.Editor
             if (eksik.Count > 0) ozet.Append("\nFBX yok: ").Append(string.Join(", ", eksik));
             if (hatalar.Count > 0) ozet.Append("\nHatalar: ").Append(string.Join(" | ", hatalar));
             return ozet.ToString();
+        }
+
+        // Kus banyosunun su materyali: cesme suyunun sik cizgili esi; yoksa olusturulur
+        static Material KucukSu(Material su)
+        {
+            var m = AssetDatabase.LoadAssetAtPath<Material>(kucukSuMateryali);
+            if (m != null || su == null) return m;
+            m = new Material(su);
+            m.SetFloat("_SuSiklik", kucukSuSikligi);
+            AssetDatabase.CreateAsset(m, kucukSuMateryali);
+            return m;
         }
 
         // Modelin plandaki turleri (Evler, Agaclar...); planda yoksa null

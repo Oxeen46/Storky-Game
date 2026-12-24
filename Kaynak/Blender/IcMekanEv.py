@@ -3,16 +3,16 @@
 #
 # Çalıştırma (arka planda, canlı oturuma dokunmaz):
 #   blender -b --factory-startup -P Kaynak/Blender/IcMekanEv.py -- [Ad1 Ad2 ...]
-# Çıktı: Others/Storky-Others/Modeller/KararAlinmadi/2026-12-17/ (FBX + önizleme), .blend'ler _Blend/ içinde.
+# Çıktı: Others/Storky-Others/Modeller/KararAlinmadi/2026-12-24/ (FBX + önizleme), .blend'ler _Blend/ içinde.
 #
-# Oda dış evin 1,2 katı (ana gövde; ek kule içeriye girmez). Model +Y'ye bakar: kapı önde (+Y),
+# Oda dış evin 1,2 katı; dıştaki küçük kule banyodur (Oturum 44, hata notu 11). Model +Y'ye bakar: kapı önde (+Y),
 # pivot zeminin ortası. Pencereler dışarıdakiyle aynı açılarda (merkezden, +X = 0°).
 # Duvarlar ve çatı tek yüzlü, içe bakar; dışarıdan bakınca oda kesit gibi görünür (kamera hep içeride).
 
 exec(open(r"C:\Users\SafaMaras\Documents\GitHub\Storky-Game\Kaynak\Blender\KaliteKiti.py", encoding="utf-8").read())
 
-CIKTI = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\KararAlinmadi\2026-12-17"
-TARIH = "2026-12-17"
+CIKTI = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\KararAlinmadi\2026-12-24"
+TARIH = "2026-12-24"
 BEGENDIM = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\Begendim"
 KUS = 0.63                       # kuş ölçeği (MODEL_STANDARDI bölüm 3)
 
@@ -28,6 +28,13 @@ KAPI_ACI = 90
 PENCERE_ACILARI = (30, 150, 210, 270)
 PENCERE_CAM = 0.77               # sekizgen camın boyu (karşılıklı kenarlar arası)
 PENCERE_Z = 1.26                 # cam ortasının zeminden yüksekliği
+
+# Banyo: dıştaki ek kulenin içi, 8 köşeli; ana odaya kemerli, kapısız geçitle açılır
+GECIT_ACI = 330
+GECIT = (1.0, 1.85)              # genişlik, kemer tepesine kadar boy
+GECIT_DERIN = 0.3
+BANYO_AP = 1.65                  # iç duvar yüzünün merkeze uzaklığı
+BANYO_YUK, BANYO_TEPE, FAYANS = 2.35, 3.5, 1.05
 
 APOTEM = YARICAP * math.cos(math.pi / KENAR)
 YUZ_BOY = 2 * YARICAP * math.sin(math.pi / KENAR)
@@ -129,6 +136,94 @@ def kapi(n, x0, x1, renk):
     n.kutu((0, -0.08, 0.012), (w, 0.16, 0.024), "D3.1")  # eşik
 
 
+def gecit_kenari(n):
+    """Kemerli geçidin ahşap kasası (duvarın iki yüzünde aynı)."""
+    w, h = GECIT
+    r = w / 2
+    yol = [(-r - 0.05, 0, 0)] + [(-(r + 0.05) * math.cos(math.pi * i / 8), 0, h - r + (r + 0.05) * math.sin(math.pi * i / 8))
+                                 for i in range(9)] + [(r + 0.05, 0, 0)]
+    n.boru(yol, 1.0, "D9.7", kesit=[(-0.05, -0.01), (0.05, -0.01), (0.05, 0.04), (-0.05, 0.04)], yukari=(0, 1, 0))
+
+
+def gecit_carpisma(n, c, don, yari, ust):
+    """Geçidin iki yanı ve üstü (duvar yüzünün yerel çerçevesinde)."""
+    w, h = GECIT
+    M = Matrix.Translation(Vector(c)) @ Matrix.Rotation(math.radians(don[2]), 4, 'Z')
+    for x0, x1, z0, z1 in ((-yari, -w / 2, 0, ust), (w / 2, yari, 0, ust), (-w / 2, w / 2, h, ust)):
+        n.c_kutu(M @ Vector(((x0 + x1) / 2, -0.15, (z0 + z1) / 2)), (x1 - x0, 0.3, z1 - z0), don)
+
+
+def banyo(n):
+    C = Vector((math.cos(math.radians(GECIT_ACI)), math.sin(math.radians(GECIT_ACI)), 0)) * (APOTEM + GECIT_DERIN + BANYO_AP)
+    R8 = BANYO_AP / math.cos(math.radians(22.5))
+    boy = 2 * R8 * math.sin(math.radians(22.5))
+    ilk = GECIT_ACI + 180                                                # ana odaya bakan yüzün açısı
+
+    def kose(r, z):
+        return [C + Vector((r * math.cos(math.radians(ilk + 22.5 + 45 * k)), r * math.sin(math.radians(ilk + 22.5 + 45 * k)), z)) for k in range(8)]
+    # zemin: iki renk karo
+    T, adim = [(p.x, p.y) for p in kose(R8, 0)], 0.36
+    a = math.radians(ilk)
+    yer = [((p[0] - C.x) * math.cos(a) + (p[1] - C.y) * math.sin(a), -(p[0] - C.x) * math.sin(a) + (p[1] - C.y) * math.cos(a)) for p in T]
+    m = math.ceil(R8 / adim)
+    for i in range(-m, m):
+        S = serit_kes(yer, i * adim, (i + 1) * adim)
+        if len(S) < 3:
+            continue
+        for j in range(-m, m):
+            Q = serit_kes([(q[1], q[0]) for q in S], j * adim, (j + 1) * adim)
+            if len(Q) < 3:
+                continue
+            P = [(C.x + x * math.cos(a) - y * math.sin(a), C.y + x * math.sin(a) + y * math.cos(a), 0) for y, x in Q]
+            if (Vector(P[1]) - Vector(P[0])).cross(Vector(P[2]) - Vector(P[1])).length > 1e-5:
+                yuz(n, P, ("D13.7", "D13.11")[(i + j) % 2], (0, 0, 1))
+    # duvarlar: altta fayans, üstte sıva
+    for k in range(8):
+        w = ilk + 45 * k
+        c = C + Vector((BANYO_AP * math.cos(math.radians(w)), BANYO_AP * math.sin(math.radians(w)), 0))
+        don = (0, 0, w + 90)
+        with n.yer(tuple(c), don):
+            if k == 0:
+                gw, gh = GECIT
+                n.duvar(-boy / 2, boy / 2, 0, BANYO_YUK, [(0, 0, gw, gh, True)], "D7.2", derin=0.0, cam=None)
+                gecit_kenari(n)
+            else:
+                n.duvar(-boy / 2, boy / 2, 0, FAYANS, [], "D13.7")
+                n.duvar(-boy / 2, boy / 2, FAYANS, BANYO_YUK, [], "D7.2")
+                n.kutu((0, 0.015, FAYANS), (boy, 0.03, 0.07), "D9.7", alt=True)
+                for i in range(4):                                       # renkli karolar
+                    n.kutu((-boy / 2 + boy * (i + 0.5) / 4, 0.004, 0.86), (0.2, 0.012, 0.2), ("D13.11", "D9.4")[(i + k) % 2], alt=True)
+        if k == 0:
+            gecit_carpisma(n, tuple(c), don, boy / 2 + 0.2, 3.0)
+        else:
+            d = (c - C).normalized()
+            n.c_kutu(c + d * 0.15 + Vector((0, 0, 1.5)), (boy + 0.3, 0.3, 3.0), don)
+    # çatı: saz konisi, kirişler, duvar üstü kuşak
+    K = kose(R8, BANYO_YUK)
+    n.torna([(0, BANYO_TEPE), (R8 * 0.5, (BANYO_TEPE + BANYO_YUK) / 2), (R8, BANYO_YUK)], ["D5.8", "D5.7"], kenar=8,
+            c=(C.x, C.y, 0), faz=((ilk + 22.5) % 45) / 45, acik=True)
+    n.boru([tuple(p) for p in K], 1.0, "D3.1", kapali=True, kesit=[(0.02, -0.14), (-0.07, -0.14), (-0.07, 0.0), (0.02, 0.0)])
+    for p in K:
+        d = (p - C - Vector((0, 0, BANYO_YUK))).normalized()
+        n.boru([tuple(p - d * 0.03), (C.x, C.y, BANYO_TEPE)], 1.0, "D3.1", kesit=[(-0.04, -0.1), (0.04, -0.1), (0.04, 0.0), (-0.04, 0.0)],
+               yukari=tuple((d * (BANYO_TEPE - BANYO_YUK) + Vector((0, 0, R8))).normalized()))
+    # tavan lambası
+    n.silindir((C.x, C.y, BANYO_TEPE - 0.12), (C.x, C.y, 2.62), 0.012, "D11.1", 5)
+    n.torna([(0.17, 2.42), (0.15, 2.5), (0.05, 2.6), (0.0, 2.62)], "D9.7", kenar=8, c=(C.x, C.y, 0))
+    n.kure((C.x, C.y, 2.42), 0.085, "D13.2", bol=1)
+    # geçidin eşiği ve çarpışma
+    d = Vector((math.cos(math.radians(GECIT_ACI)), math.sin(math.radians(GECIT_ACI)), 0))
+    yan = Vector((-d.y, d.x, 0)) * (GECIT[0] / 2)
+    p, q = d * (APOTEM - 0.02), d * (APOTEM + GECIT_DERIN + 0.02)
+    yuz(n, [tuple(v + Vector((0, 0, 0.004))) for v in (p - yan, q - yan, q + yan, p + yan)], "D3.1", (0, 0, 1))
+    n.c_kutu((C.x, C.y, -0.1), (4.4, 4.4, 0.2))
+    for i in range(8):
+        P = [C + (K[i] - C) * 1.06, C + (K[(i + 1) % 8] - C) * 1.06, C + Vector((0, 0, BANYO_TEPE))]
+        for j in (0, 1):
+            P[j].z = BANYO_YUK
+        n.c_kabuk(P + [v + Vector((0, 0, 0.3)) for v in P])
+
+
 @model
 def StorkyEviIc():
     n = Nesne("StorkyEviIc")
@@ -154,16 +249,24 @@ def StorkyEviIc():
                 kapi(n, -YUZ_BOY / 2, YUZ_BOY / 2, renk)
             elif aci in PENCERE_ACILARI:
                 sekizgen_pencere(n, -YUZ_BOY / 2, YUZ_BOY / 2, renk)
+            elif aci == GECIT_ACI:
+                n.duvar(-YUZ_BOY / 2, YUZ_BOY / 2, 0, YUK, [(0, 0, *GECIT, True)], renk, derin=GECIT_DERIN, cam=None)
+                gecit_kenari(n)
             else:
                 n.duvar(-YUZ_BOY / 2, YUZ_BOY / 2, 0, YUK, [], renk)
+        if aci == GECIT_ACI:
+            gecit_carpisma(n, c, don, YUZ_BOY / 2 + 0.2, 4.0)
+            continue
         n.c_kutu(Vector(c) * ((APOTEM + 0.15) / APOTEM) + Vector((0, 0, 2.0)), (YUZ_BOY + 0.4, 0.3, 4.0), (0, 0, aci - 90))
     # süpürgelik (kapı açıklığında kesik) ve duvar üstü kuşak
     w = KAPI[0] / 2 + 0.11
     kb = Vector((w, APOTEM, 0))
     kk = Vector((-w, APOTEM, 0))
     ilk = 3                                             # kapı yüzü 75°..105° köşeleri arasında; 105° köşesinden başla
-    yol = [kk] + [K[(ilk + j) % KENAR] for j in range(KENAR)] + [kb]
-    n.boru([tuple(p) for p in yol], 1.0, "D3.1", kesit=[(0.01, 0), (-0.03, 0), (-0.03, 0.11), (0.01, 0.11)], kapak=True)
+    g = GECIT_ACI // 30                                 # geçit yüzü g-1 ve g numaralı köşeler arasında
+    orta, u = (K[g - 1] + K[g % KENAR]) / 2, (K[g % KENAR] - K[g - 1]).normalized() * (GECIT[0] / 2 + 0.1)
+    for yol in ([kk] + [K[j] for j in range(ilk, g)] + [orta - u], [orta + u] + [K[j % KENAR] for j in range(g, KENAR + ilk)] + [kb]):
+        n.boru([tuple(p) for p in yol], 1.0, "D3.1", kesit=[(0.01, 0), (-0.03, 0), (-0.03, 0.11), (0.01, 0.11)], kapak=True)
     n.boru([tuple(p + Vector((0, 0, YUK))) for p in K], 1.0, "D3.1", kapali=True,
            kesit=[(0.02, -0.2), (-0.1, -0.2), (-0.1, 0.0), (0.02, 0.0)])
     # çatı içi: saz bantları (yukarıdan aşağı profil içe bakar)
@@ -184,6 +287,7 @@ def StorkyEviIc():
         n.boru([tuple(p) for p in koseler(r, z)], 1.0, "D3.2", kapali=True,
                kesit=[(0.0, -0.1), (-0.09, -0.1), (-0.09, 0.0), (0.0, 0.0)])
     n.torna([(0.0, TEPE - 0.35), (0.16, TEPE - 0.3), (0.16, TEPE - 0.05)], "D3.1", kenar=12, acik=True)
+    banyo(n)
     # çarpışma: zemin ve 12 çatı dilimi (zıplayınca çatıdan çıkılmasın)
     n.c_kutu((0, 0, -0.1), (2 * YARICAP + 1, 2 * YARICAP + 1, 0.2))
     for i in range(KENAR):
@@ -397,6 +501,157 @@ def Hali01():
     p = [(R, 0.0), (R, 0.014)] + [(R * t, 0.014) for t in (0.86, 0.68, 0.42, 0.0)]
     n.torna(p, ["D13.3", "D13.3", "D8.3", "D5.8", "D1.4"], kenar=24, acik=True)
     n.bitir("", leylek=True)
+
+
+# ---------------------------------------------------------------- Mutfak ve banyo (Oturum 44, hata notu 11)
+@model
+def KusMutfak01():
+    """Kuş boyu mutfak tezgâhı (2,0 x 0,6 m, yüzey 0,82 m): dolap, evye, kuzine, raf. Ön +Y, arkası duvara."""
+    n = Nesne("KusMutfak01", tohum=3)
+    AH, KOYU, BOYA_, PIRINC = "D3.13", "D3.11", "D9.5", "D11.10"
+    H = 0.82
+    n.kutu((-0.33, 0, 0.05), (1.3, 0.5, 0.1), KOYU)
+    n.kutu((-0.33, 0, 0.44), (1.34, 0.56, 0.68), "D9.6", alt=False)
+    n.kutu((-0.33, 0.01, H - 0.025), (1.4, 0.62, 0.06), AH, pah=0.012)
+    for i in range(3):                                                # kapaklar
+        x = -0.77 + 0.44 * i
+        n.kutu((x, 0.285, 0.42), (0.4, 0.02, 0.58), BOYA_, pah=0.008)
+        n.kutu((x, 0.297, 0.42), (0.27, 0.01, 0.42), "D9.6")
+        topuz(n, (x + (0.15 if i < 2 else -0.15), 0.295, 0.56), 0.02, PIRINC)
+    # evye: beyaz taş kurna, su, musluk
+    n.torna([(0.21, 0.0), (0.25, 0.09), (0.215, 0.09), (0.17, 0.04), (0.0, 0.04)], ["D13.7", "D13.7", "D13.7", "D13.11"], kenar=12, c=(-0.55, 0.02, H))
+    n.boru([(-0.55, -0.24, H), (-0.55, -0.24, H + 0.24), (-0.55, -0.18, H + 0.3), (-0.55, -0.08, H + 0.28), (-0.55, -0.06, H + 0.22)], 0.018, PIRINC, kenar=6)
+    for s in (-1, 1):
+        n.silindir((-0.55 + s * 0.09, -0.24, H), (-0.55 + s * 0.09, -0.24, H + 0.07), 0.02, PIRINC, 6)
+        n.kutu((-0.55 + s * 0.09, -0.24, H + 0.08), (0.07, 0.02, 0.02), PIRINC)
+    # kesme tahtası, ekmek, bıçaksız; çaydanlık yerine sürahi
+    n.kutu((0.06, 0.1, H + 0.018), (0.34, 0.24, 0.025), "D3.15", don=(0, 0, 12), pah=0.006)
+    n.kure((0.05, 0.1, H + 0.075), 0.085, "D5.6", bol=1, olcek=(1.35, 0.85, 0.65), don=(0, 0, 12))
+    n.torna([(0.06, 0.0), (0.075, 0.08), (0.05, 0.17), (0.06, 0.22), (0.045, 0.22), (0.0, 0.16)], "D13.11", kenar=8, c=(-0.95, -0.1, H))
+    # kuzine
+    x0 = 0.69
+    n.kutu((x0, 0, 0.44), (0.62, 0.58, 0.72), "D11.1", pah=0.015)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            n.kutu((x0 + sx * 0.26, sy * 0.23, 0.05), (0.06, 0.06, 0.1), "D11.0")
+    n.kutu((x0, 0, H - 0.01), (0.66, 0.62, 0.04), "D11.0", pah=0.01)
+    n.kutu((x0, 0.295, 0.36), (0.46, 0.02, 0.36), "D11.2", pah=0.006)
+    n.kutu((x0, 0.307, 0.36), (0.26, 0.012, 0.15), "D13.1")            # ateşin göründüğü cam
+    n.kutu((x0, 0.33, 0.585), (0.4, 0.02, 0.02), PIRINC)
+    for i in range(3):
+        topuz(n, (x0 - 0.17 + 0.17 * i, 0.292, 0.7), 0.028, "D13.0")
+    for sx, sy in ((-0.15, -0.12), (0.15, -0.12), (0.15, 0.13)):
+        n.halka(0.05, 0.1, 0.0, 0.012, "D11.3", kenar=10, c=(x0 + sx, sy, H + 0.01))
+    n.torna([(0.12, 0.0), (0.135, 0.03), (0.135, 0.15), (0.145, 0.155), (0.1, 0.18), (0.0, 0.19)], ["D13.0", "D13.0", "D11.5", "D13.0", "D13.0"], kenar=12,
+            c=(x0 - 0.14, 0.1, H + 0.02))
+    n.kure((x0 - 0.14, 0.1, H + 0.225), 0.022, PIRINC, bol=1)
+    for s in (-1, 1):
+        n.kutu((x0 - 0.14 + s * 0.15, 0.1, H + 0.14), (0.05, 0.05, 0.02), "D11.1")
+    # duvar: karo şeridi ve raf (arka yüz y = -0,3)
+    for i in range(8):
+        n.kutu((-0.875 + 0.25 * i, -0.292, 1.0), (0.24, 0.016, 0.3), ("D13.7", "D13.11")[i % 2], alt=True)
+    n.kutu((-0.2, -0.18, 1.52), (1.5, 0.24, 0.035), AH, pah=0.008)
+    for x in (-0.82, -0.2, 0.42):
+        n.kutu((x, -0.27, 1.44), (0.04, 0.05, 0.16), KOYU)
+        n.kutu((x, -0.2, 1.49), (0.04, 0.16, 0.03), KOYU)
+    for x, r, h, c1, c2 in ((-0.8, 0.07, 0.17, "D5.6", AH), (-0.62, 0.06, 0.2, "D8.3", AH), (-0.45, 0.07, 0.14, "D1.4", AH), (0.42, 0.055, 0.19, "D13.2", AH)):
+        n.torna([(r, 0.0), (r, h * 0.8), (r * 0.75, h * 0.86), (r * 0.8, h * 0.86), (r * 0.8, h), (0.0, h)], [c1, c1, c1, c2, c2], kenar=8, c=(x, -0.18, 1.5375))
+    for i, h in enumerate(("D13.7", "D13.11", "D13.7")):              # dik duran tabaklar
+        n.torna([(0.1, 0.0), (0.12, 0.016), (0.08, 0.012), (0.0, 0.012)], h, kenar=10, c=(-0.2 + 0.09 * i, -0.24 + 0.012 * i, 1.655), don=(-78, 0, 0))
+    n.torna([(0.045, 0.0), (0.05, 0.1), (0.04, 0.1), (0.035, 0.02), (0.0, 0.02)], "D13.0", kenar=8, c=(0.2, -0.16, 1.5375))
+    # askıdaki kepçe ve tava
+    n.silindir((-0.75, -0.24, 1.34), (0.35, -0.24, 1.34), 0.01, PIRINC, 5)
+    n.kutu((-0.05, -0.235, 1.24), (0.022, 0.012, 0.2), "D11.4")
+    n.kure((-0.05, -0.225, 1.13), 0.045, "D11.4", bol=1, olcek=(1, 0.6, 1))
+    n.torna([(0.1, 0.0), (0.12, 0.035), (0.105, 0.035), (0.09, 0.01), (0.0, 0.01)], "D11.2", kenar=10, c=(0.2, -0.265, 1.12), don=(-90, 0, 0))
+    n.kutu((0.2, -0.25, 1.28), (0.025, 0.016, 0.14), "D11.1")
+    n.c_kutu((0, 0, 0.42), (2.0, 0.6, 0.84))
+    n.bitir("", leylek=True)
+
+
+@model
+def KusLavabo01():
+    """Ayaklı lavabo, aynası ve rafıyla (0,62 x 0,5 m, tekne 0,74 m). Ön +Y, arkası duvara (y = -0,25)."""
+    n = Nesne("KusLavabo01")
+    n.torna([(0.15, 0.0), (0.13, 0.05), (0.075, 0.12), (0.07, 0.45), (0.12, 0.58)], "D13.7", kenar=10)
+    n.torna([(0.12, 0.55), (0.29, 0.66), (0.3, 0.74), (0.26, 0.74), (0.2, 0.66), (0.0, 0.64)], ["D13.7", "D13.7", "D13.7", "D13.7", "D13.11"], kenar=12, olcek=(1.0, 0.8))
+    n.kutu((0, -0.2, 0.68), (0.4, 0.1, 0.14), "D13.7", pah=0.02)
+    n.boru([(0, -0.19, 0.74), (0, -0.19, 0.86), (0, -0.13, 0.9), (0, -0.06, 0.86)], 0.016, "D11.10", kenar=6)
+    for s in (-1, 1):
+        n.torna([(0.025, 0.0), (0.02, 0.035), (0.0, 0.04)], "D11.10", kenar=6, c=(s * 0.12, -0.19, 0.75))
+    n.kutu((0.2, -0.05, 0.75), (0.09, 0.06, 0.03), "D8.13", pah=0.01)    # sabun
+    a, z = 0.21, 1.36                                                 # sekizgen ayna
+    S, D = sekizgen(a, z), sekizgen(a + 0.05, z)
+    n.ag([(x, -0.248, y) for x, y in D] + [(x, -0.21, y) for x, y in D], [tuple(range(8, 16))] + [(i, (i + 1) % 8, 8 + (i + 1) % 8, 8 + i) for i in range(8)], "D3.13")
+    yuz(n, [(x, -0.205, y) for x, y in S], "D13.11", (0, 1, 0))
+    yuz(n, [(-0.1, -0.203, z - 0.12), (-0.05, -0.203, z - 0.14), (0.1, -0.203, z + 0.14), (0.05, -0.203, z + 0.15)], "D13.7", (0, 1, 0))
+    n.kutu((0, -0.18, 1.04), (0.5, 0.14, 0.025), "D3.13", pah=0.006)
+    n.torna([(0.03, 0.0), (0.035, 0.08), (0.028, 0.08), (0.0, 0.02)], "D13.0", kenar=8, c=(-0.16, -0.17, 1.0525))
+    n.kutu((-0.155, -0.17, 1.12), (0.012, 0.012, 0.13), "D13.2", don=(0, 12, 0))
+    n.torna([(0.035, 0.0), (0.035, 0.07), (0.015, 0.09), (0.015, 0.12), (0.0, 0.12)], "D9.4", kenar=8, c=(0.15, -0.17, 1.0525))
+    n.c_kutu((0, -0.02, 0.37), (0.6, 0.46, 0.74))
+    n.bitir("", leylek=True)
+
+
+@model
+def KusKuvet01():
+    """Fıçı küvet (1,3 m çap, 0,58 m): ahşap tahtalar, iki demir çember, su, köpük ve lastik ördek."""
+    n = Nesne("KusKuvet01", tohum=8)
+    R0, R1, H, m = 0.6, 0.66, 0.58, 16
+    for i in range(m):                                                # tahtalar: iki yakın ton
+        a, b = 2 * math.pi * i / m, 2 * math.pi * (i + 1) / m
+        p = lambda r, t, z: (r * math.cos(t), r * math.sin(t), z)
+        P = [p(R0, a, 0), p(R0, b, 0), p(R1, b, H), p(R1, a, H), p(R1 - 0.07, a, H), p(R1 - 0.07, b, H), p(R1 - 0.09, b, 0.36), p(R1 - 0.09, a, 0.36)]
+        n.ag(P, [(0, 1, 2, 3), (3, 2, 5, 4), (4, 5, 6, 7)], ("D3.13", "D3.14")[i % 2], kapali=False)
+    for z in (0.1, 0.42):
+        r = R0 + (R1 - R0) * z / H
+        n.halka(r - 0.01, r + 0.018, z, z + 0.05, "D11.2", kenar=m)
+    n.torna([(R1 - 0.08, 0.44), (0.0, 0.44)], "D9.4", kenar=m, acik=True)
+    r = n.rng
+    for i in range(13):                                               # köpük
+        t, d = r.uniform(0, 6.28), r.uniform(0.12, 0.47)
+        n.kure((d * math.cos(t), d * math.sin(t), 0.45), r.uniform(0.07, 0.13), "D13.7", bol=1, olcek=(1, 1, 0.75))
+    # lastik ördek
+    with n.yer((0.12, 0.24, 0.5), (0, 0, 35)):
+        n.kure((0, 0, 0.03), 0.075, "D13.2", bol=1, olcek=(1.25, 0.95, 0.75))
+        n.kure((0.06, 0, 0.12), 0.05, "D13.2", bol=1)
+        n.kutu((0.115, 0, 0.115), (0.04, 0.04, 0.014), "D13.1")
+        for s in (-1, 1):
+            n.kure((0.095, s * 0.026, 0.135), 0.009, "D11.0", bol=1)
+    n.c_silindir((0, 0, 0), 0.66, H, 12)
+    n.bitir("", leylek=True)
+
+
+@model
+def KusTuvalet01():
+    """Kuş boyu klozet (0,42 x 0,62 m, oturak 0,36 m): beyaz taş, ahşap kapak. Ön +Y, arkası duvara (y = -0,31)."""
+    n = Nesne("KusTuvalet01")
+    n.torna([(0.14, 0.0), (0.12, 0.06), (0.11, 0.16), (0.18, 0.32), (0.18, 0.34)], "D13.7", kenar=12, c=(0, 0.06, 0), olcek=(1, 1.2))
+    n.torna([(0.195, 0.34), (0.195, 0.375), (0.0, 0.375)], "D3.13", kenar=12, c=(0, 0.06, 0), olcek=(1, 1.2))
+    n.kutu((0, -0.14, 0.17), (0.2, 0.2, 0.34), "D13.7", alt=False)
+    n.kutu((0, -0.21, 0.54), (0.42, 0.19, 0.36), "D13.7", pah=0.02)
+    n.kutu((0, -0.21, 0.735), (0.46, 0.22, 0.035), "D3.13", pah=0.008)
+    n.kutu((-0.13, -0.1, 0.64), (0.09, 0.025, 0.02), "D11.10")
+    n.kutu((0.0, -0.23, 0.79), (0.1, 0.1, 0.09), "D13.11", pah=0.012)  # katlı bez
+    n.c_kutu((0, -0.02, 0.36), (0.42, 0.56, 0.72))
+    n.bitir("", leylek=True)
+
+
+@model
+def Havlu01():
+    """Duvar askısında katlı havlu (0,6 m). Pivot askının ortası; duvar y = 0, ön +Y."""
+    n = Nesne("Havlu01")
+    n.silindir((-0.3, 0.08, 0), (0.3, 0.08, 0), 0.014, "D11.10", 6)
+    for s in (-1, 1):
+        n.kutu((s * 0.28, 0.04, 0), (0.03, 0.09, 0.03), "D11.10")
+        n.kutu((s * 0.28, 0.005, 0), (0.07, 0.015, 0.09), "D11.10", pah=0.004)
+    P = [(0.055, -0.42), (0.055, -0.01), (0.08, 0.022), (0.105, -0.01), (0.105, -0.5)]
+    for i in range(len(P) - 1):
+        (y0, z0), (y1, z1) = P[i], P[i + 1]
+        for x0, x1, h in ((-0.22, -0.14, "D13.7"), (-0.14, 0.14, "D8.3"), (0.14, 0.22, "D13.7")):
+            n.ag([(x0, y0, z0), (x1, y0, z0), (x1, y1, z1), (x0, y1, z1), (x0, y0 + 0.012, z0), (x1, y0 + 0.012, z0), (x1, y1 + 0.012, z1), (x0, y1 + 0.012, z1)],
+                 [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (3, 2, 6, 7), (0, 3, 7, 4), (1, 5, 6, 2)], h)
+    n.bitir("", leylek=False)
 
 
 calistir()

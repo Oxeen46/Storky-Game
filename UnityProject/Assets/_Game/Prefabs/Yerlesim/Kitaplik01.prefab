@@ -145,7 +145,7 @@ LODGroup:
   m_LastLODIsBillboard: 0
   m_LODs:
   - screenRelativeHeight: 0.007201812
-    fadeTransitionWidth: 0.12
+    fadeTransitionWidth: 0.0009891893
     renderers:
     - renderer: {fileID: 8745142542520264554}
   m_Enabled: 1

@@ -14,6 +14,12 @@ Shader "Storky/Dunya"
         [Toggle(_IC_MEKAN)] _IcMekan ("İç mekân (lamba ışığı, sis yok)", Float) = 0
         [Toggle(_DALGA)] _Dalga ("Bez: rüzgârda dalgalanır", Float) = 0
         [Toggle(_AKAN_SU)] _AkanSu ("Çeşme suyu: ortadan dışa ve aşağı akar", Float) = 0
+        _SuSiklik ("Çeşme suyu çizgi sıklığı (küçük kurnada büyük)", Float) = 1
+        [Toggle(_BANT)] _Bant ("Taşıma bandı: çizgiler UV (metre) boyunca kayar", Float) = 0
+        _BantRenk1 ("Bant rengi 1", Color) = (0.13, 0.14, 0.16, 1)
+        _BantRenk2 ("Bant rengi 2", Color) = (0.22, 0.23, 0.27, 1)
+        _BantHiz ("Bant hızı (m/sn)", Float) = 0.45
+        _BantBoy ("İki çizginin boyu (m)", Float) = 0.5
     }
 
     SubShader
@@ -35,6 +41,12 @@ Shader "Storky/Dunya"
             half _IcMekan;
             half _Dalga;
             half _AkanSu;
+            half _SuSiklik;
+            half _Bant;
+            half _BantHiz;
+            half _BantBoy;
+            half4 _BantRenk1;
+            half4 _BantRenk2;
         CBUFFER_END
 
         TEXTURE2D(_BaseMap);
@@ -71,7 +83,7 @@ Shader "Storky/Dunya"
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             // iç mekân: nokta ışıklar yalnızca IcMekan materyalinde hesaplanır (Oturum 32)
             #pragma shader_feature_local_fragment _IC_MEKAN
-            #pragma shader_feature_local_fragment _AKAN_SU
+            #pragma shader_feature_local_fragment _ _AKAN_SU _BANT
             #pragma multi_compile_fragment _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_instancing
             #pragma shader_feature_local_vertex _DALGA
@@ -128,7 +140,7 @@ Shader "Storky/Dunya"
             {
                 float r = length(os.xz), aci = atan2(os.x, os.z);
                 half dik = smoothstep(0.75, 0.45, n.y);
-                float yol = r * 5.0 - os.y * 5.5 - _Time.y * 5.0;
+                float yol = (r * 5.0 - os.y * 5.5) * _SuSiklik - _Time.y * 5.0;
                 float dalgali = yol + 0.7 * sin(aci * 5.0 + _Time.y * 0.6) + 0.4 * sin(aci * 11.0 - _Time.y * 0.9);
                 half serit = smoothstep(0.55, 0.95, sin(dalgali));
                 half parca = saturate(0.6 + 0.7 * sin(aci * 7.0 + floor(dalgali / 6.2832) * 2.4));   // halka kesik kesik
@@ -164,6 +176,10 @@ Shader "Storky/Dunya"
                 #endif
                 #if defined(_AKAN_SU)
                     albedo = AkanSuRengi(albedo, TransformWorldToObject(c.positionWS), n);
+                #endif
+                // Taşıma bandı (Oturum 44): uv.x bant boyunca metredir; BantYuku aynı hızla taşır
+                #if defined(_BANT)
+                    albedo = frac((c.uvYuzey.x - _Time.y * _BantHiz) / _BantBoy) < 0.5 ? _BantRenk1.rgb : _BantRenk2.rgb;
                 #endif
 
                 // güneş ve gölge

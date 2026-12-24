@@ -32,9 +32,14 @@ namespace Storky.Editor
             Vector3 o = kok.transform.lossyScale;
             float boy = grup.size * Mathf.Max(Mathf.Abs(o.x), Mathf.Abs(o.y), Mathf.Abs(o.z));
             float Oran(float m) => Mathf.Clamp(boy / (2f * m * Mathf.Tan(gorusAcisi * 0.5f * Mathf.Deg2Rad)), 0.001f, 0.99f);
-            var yakin = new LOD(Oran(mesafe), gorunenler) { fadeTransitionWidth = gecisPayi };
+            // Unity geçiş payını mesafeden değil, kademenin ekran oranı aralığından hesaplar (ilk kademe 1'den başlar).
+            // Doğrudan 0,12 yazılırsa küçük eşya daha 3 m'de noktalanmaya başlar; pay mesafeye çevrilir.
+            float Pay(float ust, float alt) => Mathf.Clamp01((alt / (1f - gecisPayi) - alt) / Mathf.Max(ust - alt, 0.0001f));
+            float ilk = Oran(mesafe);
+            var yakin = new LOD(ilk, gorunenler) { fadeTransitionWidth = Pay(1f, ilk) };
             if (sade == null) { grup.SetLODs(new[] { yakin }); return; }
-            var uzak = new LOD(gizleme > 0f ? Oran(gizleme) : hicGizlenmez, new Renderer[] { sade }) { fadeTransitionWidth = gecisPayi };
+            float son = gizleme > 0f ? Oran(gizleme) : hicGizlenmez;
+            var uzak = new LOD(son, new Renderer[] { sade }) { fadeTransitionWidth = Pay(ilk, son) };
             grup.SetLODs(new[] { yakin, uzak });
         }
     }

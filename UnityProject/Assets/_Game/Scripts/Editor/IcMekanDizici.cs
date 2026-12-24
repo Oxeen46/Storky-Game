@@ -27,7 +27,7 @@ namespace Storky.Editor
         static readonly HashSet<string> carpismasiz = new HashSet<string>
         {
             "Hali01", "Hali02", "Mektup01", "CalarSaat01", "Caydanlik01", "MasaLambasi01", "LeylekTablosu01",
-            "Raf01", "Ayicik01", "OyuncakTekne01", "FabrikaKablolari01", "SobaBorusu01",
+            "Raf01", "Ayicik01", "OyuncakTekne01", "FabrikaKablolari01", "SobaBorusu01", "Ordekcik01", "Havlu01",
         };
 
         // Menu
@@ -82,6 +82,7 @@ namespace Storky.Editor
                 Transform kok = new GameObject(gruplar.Count == 1 ? "Esyalar" : grup.Key).transform;
                 foreach (JToken satir in (JArray)grup.Value)
                 {
+                    if (satir["yuk"] != null) { adet += YukKoy((JObject)satir, sahne, kok, materyal); continue; }
                     GameObject nesne = EsyaKoy((JObject)satir, sahne, ad, kok, materyal);
                     foreach (MeshFilter f in nesne.GetComponentsInChildren<MeshFilter>()) ucgen += (int)(f.sharedMesh.GetIndexCount(0) / 3);
                     adet++;
@@ -122,8 +123,29 @@ namespace Storky.Editor
                 if (cam != null || r.name.EndsWith("_Pencere")) r.shadowCastingMode = ShadowCastingMode.Off;
                 else if (ad.EndsWith("Ic")) r.shadowCastingMode = ShadowCastingMode.TwoSided;
             }
+            EsyaHareketKurucu.Uygula(nesne, true);
             if (!carpismasiz.Contains(ad) && nesne.GetComponentInChildren<Collider>() == null) KutuEkle(nesne);
             return nesne;
+        }
+
+        // Bandin ustunde ilerleyen kundaklar: "yer" yolun ortasi, "yuk" yolun boyu ve aralik (m)
+        static int YukKoy(JObject satir, Scene sahne, Transform kok, Material materyal)
+        {
+            JArray yer = (JArray)satir["yer"];
+            var yuk = new GameObject((string)satir["ad"]).AddComponent<BantYuku>();
+            yuk.transform.SetParent(kok);
+            yuk.transform.position = new Vector3((float)yer[0], (float)yer[2], (float)yer[1]);
+            yuk.boy = (float)satir["yuk"]["boy"];
+            int n = Mathf.Max(1, Mathf.RoundToInt(yuk.boy / (float)satir["yuk"]["aralik"]));
+            for (int i = 0; i < n; i++)
+            {
+                string ad = i % 2 == 0 ? "BantKundagi01" : "BantKundagi02";
+                var k = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(modelKlasorleri[1] + ad + ".fbx"), sahne);
+                k.transform.SetParent(yuk.transform, false);
+                k.transform.localPosition = new Vector3(yuk.boy * ((i + 0.5f) / n - 0.5f), 0f, 0f);
+                foreach (MeshRenderer r in k.GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = materyal;
+            }
+            return n;
         }
 
         static void KutuEkle(GameObject nesne)
@@ -152,6 +174,7 @@ namespace Storky.Editor
                     Gunes(kok, new Vector3(30f, 238f, 0f), new Color(1f, 0.9f, 0.74f), 1.5f);
                     Nokta(kok, "Tavan", new Vector3(0f, 3.1f, 0f), new Color(1f, 0.88f, 0.72f), 3f, 8f);
                     Nokta(kok, "Soba", new Vector3(-1.95f, 0.55f, -2.3f), new Color(1f, 0.5f, 0.2f), 1.6f, 3.5f);
+                    Nokta(kok, "Banyo", new Vector3(5.41f, 2.2f, -3.13f), new Color(1f, 0.92f, 0.8f), 1.7f, 4.5f);
                     break;
                 case "FabrikaIc":
                     Ortam(new Color(0.8f, 0.82f, 0.86f), new Color(0.76f, 0.74f, 0.74f), new Color(0.72f, 0.66f, 0.62f));

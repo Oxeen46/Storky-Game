@@ -13,8 +13,8 @@
 
 exec(open(r"C:\Users\SafaMaras\Documents\GitHub\Storky-Game\Kaynak\Blender\KaliteKiti.py", encoding="utf-8").read())
 
-CIKTI = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\KararAlinmadi\2026-12-23"
-TARIH = "2026-12-23"
+CIKTI = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\KararAlinmadi\2026-12-24"
+TARIH = "2026-12-24"
 BEGENDIM = r"C:\Users\SafaMaras\Documents\Others\Storky-Others\Modeller\Begendim"
 
 
@@ -305,8 +305,8 @@ def merdiven(n):
         cubuk(n, (xa, y1 - 0.06, za), (xa, y1 - 0.06, za + boy), "D3.12", 0.025 if i % 4 else 0.05)
     # korkuluğun çarpışması: tırabzan boyunca eğik ince levha (Oturum 37)
     n.c_kabuk([(x, y, z) for x, zt in ((x0, 0.0), (x1, ASMA_Z)) for y in (y1 - 0.12, y1) for z in (zt, zt + boy + 0.05)])
-    # görünmez rampa
-    n.c_kabuk([(x0 - 0.2, y0, 0), (x0 - 0.2, y1, 0), (x1, y0, ASMA_Z), (x1, y1, ASMA_Z), (x1, y0, 0), (x1, y1, 0)])
+    # görünmez rampa: basamak kalınlığında eğik levha; altı boş, merdivenin altına girilir (hata notu 8, Oturum 44)
+    n.c_kabuk([(x, y, z - d) for x, z in ((x0 - 0.2, 0.0), (x1, ASMA_Z)) for y in (y0, y1) for d in (0.0, 0.32)])
 
 
 def ofis(n):
@@ -357,6 +357,7 @@ def ofis(n):
         n.kutu((xx, y1, (pz + z1 - 0.3) / 2), (0.1 if i in (0, m) else 0.07, t, z1 - 0.3 - pz), KREM)
     n.kutu(((xl + x1) / 2, y1, pz + (z1 - 0.3 - pz) * 0.62), (x1 - xl, t * 0.8, 0.07), KREM)
     n.kutu(((xl + x1) / 2, y1, pz + 0.03), (x1 - xl, t + 0.14, 0.06), KREM)
+    n.c_kutu(((xl + x1) / 2, y1, (pz + z1 - 0.3) / 2), (x1 - xl, 0.12, z1 - 0.3 - pz))       # camın çarpışması (hata notu 9, Oturum 44)
     n.parca("FabrikaIc_OfisCami")
     g = 0.02
     for yon in ((0, 1, 0), (0, -1, 0)):
@@ -393,6 +394,42 @@ def IcBant01():
         yuz(n, [(x, -W / 2, z), (x + L / 16, -W / 2, z), (x + L / 16, W / 2, z), (x, W / 2, z)], ("D11.0", "D11.1")[k % 2], (0, 0, 1))
     n.govde()
     n.c_kutu((0, 0, 0.4), (L, 1.0, 0.8))
+    n.bitir("", leylek=True)
+
+
+@model
+def BantKapagi01():
+    """Bandın girip çıktığı makine gövdesi (1,9 x 1,3 x 1,75 m): iki ucunda lastik perdeli ağız. Kundaklar burada kaybolur,
+    bant yüksekliği burada değişir (0,72 m ve 1,17 m). Ön +Y, bant X boyunca."""
+    n = Nesne("BantKapagi01", tohum=4)
+    L, W, H = 1.9, 1.3, 1.75
+    n.kutu((0, 0, 0.12 + (H - 0.12) / 2), (L, W, H - 0.12), "D13.4", pah=0.05)
+    n.kutu((0, 0, 0.07), (L - 0.12, W - 0.12, 0.14), "D11.1")
+    n.kutu((0, 0, H + 0.03), (L * 0.55, W * 0.5, 0.1), "D11.3", pah=0.02)                    # üstte havalandırma
+    for i in range(5):
+        n.kutu((-L * 0.2 + L * 0.1 * i, 0, H + 0.1), (0.05, W * 0.42, 0.05), "D11.1")
+    a0, a1, aw = 0.62, 1.6, 1.0                                       # ağız: alt, üst, genişlik
+    for s in (-1, 1):
+        x = s * L / 2
+        n.kutu((x + s * 0.012, 0, (a0 + a1) / 2), (0.03, aw, a1 - a0), "D11.0")
+        for y in (-aw / 2 - 0.035, aw / 2 + 0.035):
+            n.kutu((x + s * 0.03, y, (a0 + a1) / 2), (0.09, 0.07, a1 - a0 + 0.14), "D13.2", alt=False)
+        n.kutu((x + s * 0.03, 0, a1 + 0.035), (0.09, aw, 0.07), "D13.2")
+        for i in range(7):                                            # lastik perde şeritleri
+            y = -aw / 2 + aw * (i + 0.5) / 7
+            n.kutu((x + s * 0.05, y, (a1 + 0.82) / 2), (0.014, aw / 7 - 0.012, a1 - 0.82), ("D11.1", "D11.2")[i % 2],
+                   don=(0, s * n.rng.uniform(-3.5, -1.0), 0))
+    y = W / 2
+    n.kutu((0, y + 0.01, 0.42), (L - 0.16, 0.03, 0.1), "D13.2")       # sarı kuşak
+    n.torna([(0.27, 0.0), (0.27, 0.05), (0.21, 0.07), (0.0, 0.07)], ["D11.10", "D11.10", "D11.14"], kenar=12, c=(-0.38, y, 1.12), don=(-90, 0, 0))   # gözetleme camı
+    n.kutu((0.42, y + 0.02, 1.1), (0.5, 0.05, 0.42), "D11.3", pah=0.015)
+    for i, h in enumerate(("D13.0", "D13.2", "D9.7")):                # gösterge ışıkları
+        n.torna([(0.05, 0.0), (0.05, 0.03), (0.03, 0.05), (0.0, 0.05)], h, kenar=8, c=(0.27 + 0.15 * i, y + 0.04, 1.2), don=(-90, 0, 0))
+    n.kutu((0.42, y + 0.05, 1.0), (0.36, 0.02, 0.07), "D11.1")
+    for sx in (-1, 1):                                                # köşe cıvataları
+        for z in (0.3, H - 0.14):
+            n.torna([(0.035, 0.0), (0.025, 0.025), (0.0, 0.025)], "D11.5", kenar=6, c=(sx * (L / 2 - 0.12), y, z), don=(-90, 0, 0))
+    n.c_kutu((0, 0, H / 2), (L, W, H))
     n.bitir("", leylek=True)
 
 
@@ -564,24 +601,54 @@ def KumandaPaneli01():
 
 
 # kabloların bağlandığı makine yerleri (salon düzeniyle birlikte; pivot salonun ortası)
+# Kablolar: (başlangıç, ara noktalar, bitiş, yarıçap, renk). Uç, ("Makine", salondaki yakın nokta) ise makinenin yüzeyine takılı
+# bir prizden çıkar (hata notu 10, Oturum 44); sayı ise KUTULAR'daki duvar kutusudur. Ara noktalar yerdedir.
 KABLOLAR = [
-    # (yol noktaları, yarıçap, renk); z=None yerde yatar. Duvara çıkışlar pencere ve duvar ayağı aralarındadır.
-    ([(0.4, 3.0, 0.35), (0.3, 2.6, None), (-0.6, 2.25, None), (-1.0, 1.75, 0.5)], 0.04, "D13.8"),
-    ([(0.1, 3.2, 0.3), (-2.0, 3.3, None), (-4.6, 3.0, None), (-5.2, 2.55, 0.6)], 0.05, "D11.0"),
-    ([(-0.2, 3.4, 0.5), (-2.2, 3.6, None), (-4.8, 3.3, None), (-5.4, 2.6, 1.1)], 0.035, "D13.0"),
-    ([(1.4, 4.2, 0.3), (1.8, 6.0, None), (2.4, 10.0, None), (2.75, 12.5, None), (2.75, 12.86, 0.3), (2.75, 12.86, 3.7)], 0.05, "D11.0"),
-    ([(1.7, 4.0, 0.4), (2.2, 5.8, None), (2.8, 9.8, None), (3.05, 12.5, None), (3.05, 12.86, 0.3), (3.05, 12.86, 3.7)], 0.04, "D13.2"),
-    ([(-1.3, 0.3, 0.3), (-1.6, -3.0, None), (-2.1, -9.0, None), (-2.5, -12.4, None), (-2.5, -12.86, 0.3), (-2.5, -12.86, 4.3)], 0.05, "D13.8"),
-    ([(-8.2, -0.55, 0.7), (-8.5, -1.6, None), (-9.6, -7.0, None), (-10.1, -12.4, None), (-10.1, -12.86, 0.3), (-10.1, -12.86, 4.3)], 0.06, "D11.0"),
-    ([(-9.5, 0.4, 0.5), (-10.4, -2.6, None), (-11.8, -6.8, None), (-12.4, -8.4, 0.6)], 0.05, "D13.8"),
-    ([(-14.5, -9.4, 0.7), (-15.4, -9.0, None), (-16.4, -8.7, 0.9)], 0.06, "D11.0"),
-    ([(16.6, 1.2, 0.45), (18.0, 1.1, None), (21.0, 1.25, None), (21.5, 1.3, None), (21.86, 1.3, 0.3), (21.86, 1.3, 4.3)], 0.05, "D13.8"),
-    ([(14.6, 1.9, 0.35), (12.0, 2.6, None), (6.0, 3.3, None), (2.3, 3.8, 0.35)], 0.045, "D11.0"),
-    ([(-21.86, -8.3, 4.4), (-21.0, -8.3, 3.5), (-20.4, -8.1, 3.2)], 0.05, "D13.8"),
-    ([(-8.9, -12.86, 6.6), (-8.2, -7.0, 5.0), (-7.4, -1.5, 4.5), (-7.2, -0.2, 4.1)], 0.045, "D11.0"),
+    (("KumandaPaneli01", (-0.6, 3.6, 0.45)), [(-1.0, 3.2)], ("BantKapagi01@-3.6", (-2.9, 2.3, 0.4)), 0.04, "D13.8"),
+    (("KumandaPaneli01", (-0.6, 3.9, 0.7)), [(-0.75, 4.1)], ("DisliMakine01", (-0.9, 3.7, 0.6)), 0.05, "D11.0"),
+    (("KumandaPaneli01", (0.4, 2.4, 0.4)), [(-0.6, 2.4), (-3.6, 2.75)], ("BesikMakinesi01", (-5.6, 2.2, 0.85)), 0.035, "D13.0"),
+    (("KumandaPaneli01", (1.3, 5.0, 0.4)), [(1.7, 6.0), (2.4, 10.0)], 0, 0.05, "D11.0"),
+    (("KumandaPaneli01", (2.6, 3.8, 0.6)), [(2.6, 5.8), (2.95, 9.8)], 0, 0.04, "D13.2"),
+    (("BesikMakinesi01", (-8.0, -0.4, 0.85)), [(-8.6, -2.6), (-9.6, -7.0)], 2, 0.06, "D11.0"),
+    (("BesikMakinesi01", (-8.6, -0.4, 0.85)), [(-9.4, -2.4), (-10.6, -6.0)], ("BuharMotoru01", (-12.45, -8.0, 0.7)), 0.05, "D13.8"),
+    (("BantKapagi01@-3.6", (-3.2, -0.6, 0.5)), [(-3.0, -3.0), (-2.6, -9.0)], 1, 0.05, "D13.8"),
+    (("BuharMotoru01", (-15.2, -9.5, 1.3)), [(-15.3, -9.2)], ("BuharKazani01", (-16.2, -9.0, 0.9)), 0.06, "D11.0"),
+    (("BantKapagi01@13.4", (13.4, -0.6, 0.5)), [(14.4, -0.8), (18.0, 0.9)], 3, 0.05, "D13.8"),
+    (("BantKapagi01@13.4", (13.0, 2.6, 0.45)), [(11.0, 2.7), (6.0, 3.2)], ("KumandaPaneli01", (2.6, 3.3, 0.35)), 0.045, "D11.0"),
+    (("BuharKazani01", (-20.6, -8.1, 3.2)), None, 4, 0.05, "D13.8"),
+    (("BesikMakinesi01", (-7.2, -0.6, 4.3)), None, 5, 0.045, "D11.0"),
 ]
 KUTULAR = [(2.9, 13.0, 3.95, 180), (-2.5, -13.0, 4.55, 0), (-10.1, -13.0, 4.55, 0), (22.0, 1.3, 4.55, 90),
            (-22.0, -8.3, 4.65, -90), (-8.9, -13.0, 6.85, 0)]
+
+
+def yerlesim_agaci():
+    """IcMekanYerlesim.json'daki makinelerin salondaki yüzeyleri: {ad: BVHTree}; aynı model birden çoksa ad@x."""
+    import json
+    from mathutils.bvhtree import BVHTree
+    J = json.load(open(os.path.join(KOK, "Kaynak", "Dunya", "IcMekanYerlesim.json"), encoding="utf-8"))["FabrikaIc"]["Ortak"]
+    ist = {(u[0].split("@") + [""])[0] for k in KABLOLAR for u in (k[0], k[2]) if not isinstance(u, int)}
+    agac = {}
+    for s in J:
+        if s["ad"] not in ist:
+            continue
+        yol = next(y for y in (os.path.join(k, s["ad"] + ".fbx") for k in KAYNAKLAR) if os.path.exists(y))
+        M = Matrix.Translation(s["yer"]) @ Matrix.Rotation(math.radians(s["aci"]), 4, 'Z')
+        P, Y = [], []
+        for ad, (p, y, _) in fbx_oku(yol).items():
+            if ad.endswith("_Carpisma") or "_" in ad:                 # dönen parçaya priz takılmaz
+                continue
+            k = len(P)
+            P += [M @ Vector(q) for q in p]
+            Y += [tuple(i + k for i in f) for f in y]
+        a = BVHTree.FromPolygons(P, Y)
+        agac.setdefault(s["ad"], a)
+        agac["%s@%g" % (s["ad"], s["yer"][0])] = a
+    return agac
+
+
+KAYNAKLAR = [CIKTI, os.path.join(os.path.dirname(CIKTI), "..", "Begendim")]
+
 
 def egri(P, adim=0.6):
     """Catmull-Rom: noktalardan yumuşak yol; düz uzun parçalar az noktayla geçer."""
@@ -604,17 +671,39 @@ def FabrikaKablolari01():
     """Makinelerden yere, oradan duvara ve duvardaki dağıtım kutularına giden kablolar. Pivot salonun ortası
     (FabrikaIc ile aynı yere konur); makinelerin salondaki yerine göre çekilmiştir."""
     n = Nesne("FabrikaKablolari01")
-    for P, r, h in KABLOLAR:
-        Q = egri([(x, y, r if z is None else z) for x, y, z in P])
+    agac = yerlesim_agaci()
+
+    def uc(u, r, renk):
+        """Kablonun ucu: makine yüzeyindeki priz ya da duvar kutusunun altı. [uçtan dışa noktalar]"""
+        if isinstance(u, int):
+            x, y, z, d = KUTULAR[u]
+            ic = Vector((math.cos(math.radians(d + 90)), math.sin(math.radians(d + 90)), 0))
+            k = Vector((x, y, z - 0.29)) + ic * 0.12
+            if k.z > 6 or u == 4:
+                return [k, k - Vector((0, 0, 0.35)) + ic * 0.15]
+            for zz in (1.0, 2.2, 3.2):                                 # duvara tırmanan kısım: kelepçeler
+                n.kutu((k.x - ic.x * 0.05, k.y - ic.y * 0.05, zz), (0.16, 0.14, 0.06) if abs(ic.y) > 0.5 else (0.14, 0.16, 0.06), "D11.3")
+            return [k, Vector((k.x, k.y, 0.35)), Vector((k.x, k.y, 0.12)) + ic * 0.12]
+        yer, nrm, _, uzak = agac[u[0]].find_nearest(Vector(u[1]))
+        if (Vector(u[1]) - yer).dot(nrm) < 0:
+            nrm = -nrm
+        print("  priz %-20s %s uzaklik %.2f" % (u[0], tuple(round(c, 2) for c in yer), uzak))
+        q = nrm.to_track_quat('Z', 'Y').to_euler()
+        don = tuple(math.degrees(c) for c in q)
+        n.kutu(tuple(yer + nrm * 0.02), (0.2, 0.2, 0.07), "D11.4", don=don, pah=0.015)       # priz kutusu yüzeye gömülü
+        n.silindir(tuple(yer + nrm * 0.03), tuple(yer + nrm * 0.12), r * 1.6, "D11.10", 6)
+        return [yer + nrm * 0.05, yer + nrm * 0.26]
+    for a, ara, b, r, h in KABLOLAR:
+        A, B = uc(a, r, h), uc(b, r, h)
+        if ara is None:                                               # havadan giden kablo: ortası hafif sarkar
+            o = (A[-1] + B[-1]) / 2 - Vector((0, 0, 0.25))
+            P = A + [o] + B[::-1]
+        else:
+            P = A + [Vector((x, y, r)) for x, y in ara] + B[::-1]
+        Q = egri(P)
         for q in Q:                                                   # yerdekiler yere değsin
             q.z = max(q.z, r)
         n.boru([tuple(q) for q in Q], r, h, kenar=5)
-        if abs(P[-1][1]) > 12.8 or abs(P[-1][0]) > 21.8:              # duvara tırmanan kısım: kelepçeler
-            x, y, _ = P[-1]
-            for z in (1.0, 2.2, 3.2):
-                duz = abs(y) > 12.8
-                n.kutu((x, y + (0.07 if y < 0 else -0.07) * duz, z) if duz else (x + (0.07 if x < 0 else -0.07), y, z),
-                       (0.16, 0.14, 0.06) if duz else (0.14, 0.16, 0.06), "D11.3")
     for x, y, z, d in KUTULAR:                                        # duvardaki dağıtım kutuları
         with n.yer((x, y, z), (0, 0, d)):
             n.kutu((0, 0.09, 0), (0.5, 0.18, 0.6), "D11.3", pah=0.02)

@@ -106,6 +106,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BesikMakinesi01
       objectReference: {fileID: 0}
+    - target: {fileID: 5347531092922625603, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 359b65dca8cb6964eaaa644e58cd9f1c, type: 2}
     m_RemovedComponents:
     - {fileID: 534552430257183071, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
     m_RemovedGameObjects: []
@@ -113,10 +117,114 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 807614179092071884}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7959710434623815549, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1875753357396931518}
+    - targetCorrespondingSourceObject: {fileID: -2938083926103441432, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7613888719139180350}
+    - targetCorrespondingSourceObject: {fileID: -5885491142445654608, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8496872601648531356}
+    - targetCorrespondingSourceObject: {fileID: 1948309028920546261, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4987427490376834439}
   m_SourcePrefab: {fileID: 100100000, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
+--- !u!1 &2218565965509460164 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5885491142445654608, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
+  m_PrefabInstance: {fileID: 3502504188723010932}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8496872601648531356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2218565965509460164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 1
+  eksen: {x: 0, y: 0, z: 1}
+  hiz: 30
+  genlik: 0.3
+  boy: 0
+  yereGoreFaz: 0
+--- !u!1 &3139762919979994785 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1948309028920546261, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
+  m_PrefabInstance: {fileID: 3502504188723010932}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4987427490376834439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3139762919979994785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 0
+  eksen: {x: 0, y: 0, z: 1}
+  hiz: -89
+  genlik: 0
+  boy: 0
+  yereGoreFaz: 0
 --- !u!4 &3968195179736365727 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
   m_PrefabInstance: {fileID: 3502504188723010932}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6840395501190242825 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7959710434623815549, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
+  m_PrefabInstance: {fileID: 3502504188723010932}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1875753357396931518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6840395501190242825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 0
+  eksen: {x: 0, y: 0, z: 1}
+  hiz: 30
+  genlik: 0
+  boy: 0
+  yereGoreFaz: 0
+--- !u!1 &7467726006769853084 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -2938083926103441432, guid: 8f21ff1692589764c8353759c026ebd3, type: 3}
+  m_PrefabInstance: {fileID: 3502504188723010932}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7613888719139180350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7467726006769853084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 0
+  eksen: {x: 0, y: 0, z: 1}
+  hiz: 30
+  genlik: 0
+  boy: 0
+  yereGoreFaz: 0

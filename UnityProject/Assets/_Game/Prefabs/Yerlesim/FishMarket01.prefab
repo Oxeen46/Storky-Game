@@ -106,10 +106,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: FishMarket01
       objectReference: {fileID: 0}
-    - target: {fileID: 1939117983733577219, guid: 227f4d6f15f5e4b48b3eb85618912c64, type: 3}
-      propertyPath: m_MeshLodSelectionBias
-      value: -3
-      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4506568572166985398, guid: 227f4d6f15f5e4b48b3eb85618912c64, type: 3}
     m_RemovedGameObjects: []

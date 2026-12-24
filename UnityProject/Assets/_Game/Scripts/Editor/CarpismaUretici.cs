@@ -75,6 +75,15 @@ namespace Storky.Editor
         // görünüşten üretilen şekle FBX'teki _Carpisma parçaları da eklenir: düz veranda döşemesi ve katı ip korkuluk (Oturum 40)
         static readonly HashSet<string> fbxEkli = new HashSet<string> { "KazikliKusEvi01", "KazikliKusEvi02" };
 
+        // Çardak üstü: çıtaların arası geniş olduğundan leylek ne konabiliyor ne düşüyordu (hata notu 16, Oturum 44).
+        // Çıtaların hizasına ince, düz bir levha eklenir (modele göre alt ve üst köşe, m)
+        static readonly Dictionary<string, (Vector3 alt, Vector3 ust)> kafesUstu = new Dictionary<string, (Vector3, Vector3)>
+        {
+            { "StaffLounge01", (new Vector3(4.3f, 2.2f, 1.85f), new Vector3(9.7f, 2.3f, 7.15f)) },
+            { "Pergola01", (new Vector3(-2.04f, 2.69f, -1.65f), new Vector3(2.04f, 2.79f, 1.65f)) },
+            { "Cardak01", (new Vector3(-1.7f, 2.4f, -1.54f), new Vector3(1.7f, 2.5f, 1.54f)) },
+        };
+
         // Tahta döşeme: yürüyen leyleğin zemin ışını tahta aralığından aşağı kaçmasın diye dar aralıklar doldurulur (Oturum 40)
         const float tahtaKalinlik = 0.2f;       // bundan kalın parça tahta sayılmaz
         const float araEnCok = 0.09f;           // bundan geniş aralık gerçek boşluktur, açık kalır
@@ -157,6 +166,7 @@ namespace Storky.Editor
             }
 
             if (fbxEkli.Contains(CarpismaOlcum.Aile(model))) foreach (Ada a in eski) sekiller.Add((Kabuk(a.Noktalar()), true));
+            if (kafesUstu.TryGetValue(CarpismaOlcum.Aile(model), out var kafes)) sekiller.Add((Kabuk(KutuAda(kafes.alt, kafes.ust).Noktalar()), true));
             sekiller.RemoveAll(s => s.mesh == null);
             int ic = sekiller.FindIndex(s => !s.disbukey);
             if (ic >= 0)

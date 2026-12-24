@@ -104,6 +104,7 @@ public class LeylekKamera : MonoBehaviour
     bool icMekan, leylekGizli;
     readonly List<Renderer> gizlenenler = new List<Renderer>();
     float icMesafe, icAnlikMesafe, icEkPitch, disYakinKirpma;
+    float icBosluk;   // bakış noktasının üstündeki boşluk (içeride, m)
 
     // Yerde yükseklik süzgeci
     float yukseklikOfseti, oncekiY, oncekiMesafe = float.MaxValue;
@@ -170,6 +171,8 @@ public class LeylekKamera : MonoBehaviour
     Quaternion IcMekanPozu(ref Vector3 pivot, Quaternion rot, float dt, out float mesafe)
     {
         float pitch = Mathf.DeltaAngle(0f, rot.eulerAngles.x), yaw = rot.eulerAngles.y;
+        // eşyanın üstündeyken tavan yakındır: bakış noktası tavanı aşacak kadar yükseltilmez (hata notu 20, Oturum 44)
+        icBosluk = Mathf.Max(0f, EngelMesafesi(pivot, Vector3.up, icYaricap, icEkYukseklik));
         float enIyi = IcMesafeOlc(pivot, pitch, yaw), hedefEk = 0f;
         for (float ek = 5f; enIyi < icEnAzMesafe && pitch + ek <= icEnFazlaPitch; ek += 5f)
         {
@@ -200,13 +203,22 @@ public class LeylekKamera : MonoBehaviour
         return yukseklikOfseti;
     }
 
-    Vector3 IcYukselme(float ekPitch) => Vector3.up * (icEkYukseklik * Mathf.Clamp01(ekPitch / 40f));
+    Vector3 IcYukselme(float ekPitch) => Vector3.up * Mathf.Min(icEkYukseklik * Mathf.Clamp01(ekPitch / 40f), icBosluk);
 
     float IcMesafeOlc(Vector3 pivot, float pitch, float yaw)
     {
         Vector3 geri = Quaternion.Euler(pitch, yaw, 0f) * Vector3.back;
-        return Physics.SphereCast(pivot, icYaricap, geri, out RaycastHit hit, icMesafe, carpismaKatmanlari, QueryTriggerInteraction.Ignore)
-            ? Mathf.Max(0.1f, hit.distance) : icMesafe;
+        return Mathf.Max(0.1f, EngelMesafesi(pivot, geri, icYaricap, icMesafe));
+    }
+
+    // Kameranın gidebildiği uzaklık. Küre, başlarken değdiği duvarı görmez (gardırobun üstünde kamera evin dışına çıkıyordu,
+    // Oturum 44); bu yüzden ortadan ince bir ışın da atılır.
+    float EngelMesafesi(Vector3 pivot, Vector3 geri, float yaricap, float enFazla)
+    {
+        float m = enFazla;
+        if (Physics.SphereCast(pivot, yaricap, geri, out RaycastHit hit, enFazla, carpismaKatmanlari, QueryTriggerInteraction.Ignore)) m = hit.distance;
+        if (Physics.Raycast(pivot, geri, out hit, enFazla, carpismaKatmanlari, QueryTriggerInteraction.Ignore)) m = Mathf.Min(m, hit.distance - yaricap);
+        return m;
     }
 
     void LeylekGizle(bool gizle)
@@ -301,8 +313,7 @@ public class LeylekKamera : MonoBehaviour
 
         if (icMekan) rot = IcMekanPozu(ref pivot, rot, dt, out mesafe);
         Vector3 geri = rot * Vector3.back;
-        if (!icMekan && Physics.SphereCast(pivot, carpismaYaricapi, geri, out RaycastHit hit, mesafe, carpismaKatmanlari, QueryTriggerInteraction.Ignore))
-            mesafe = Mathf.Max(0.3f, hit.distance);
+        if (!icMekan) mesafe = Mathf.Min(mesafe, Mathf.Max(0.3f, EngelMesafesi(pivot, geri, carpismaYaricapi, mesafe)));
         // Yerde: engel (saçak, korkuluk) kamerayı hemen yaklaştırır, bitince kamera zıplamadan açılır
         if (!icMekan && w <= 0f && mesafe > oncekiMesafe) mesafe = Mathf.Lerp(oncekiMesafe, mesafe, 1f - Mathf.Exp(-yerAcilmaSertligi * dt));
         oncekiMesafe = mesafe;

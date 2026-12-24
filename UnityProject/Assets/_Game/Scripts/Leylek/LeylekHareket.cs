@@ -206,6 +206,10 @@ public class LeylekHareket : MonoBehaviour
     [Header("Çarpma")]
     [Tooltip("Konma ve yanma sınırı (m/s): bu hız ve altında konulur, üstünde yere değmek ve duvara dik çarpmak yanmadır.")]
     public float guvenliKonmaHizi = 16f;
+    [Tooltip("Konulamayacak kadar dik ama duvar sayılmayan yamacın en dik açısı (°); yavaşça yaslanınca konulur, yerde aşağı kayılır.")]
+    public float yamacaKonmaEgimi = 70f;
+    [Tooltip("Dik yamaca bu süre yaslanınca konulur (sn).")]
+    public float yamacaKonmaSuresi = 0.15f;
     [Tooltip("Kanatsız düşüşte (zıplama, kenardan düşme) bu yükseklikten alçaktan düşmek güvenlidir (m); daha yükseği kapaklanma.")]
     public float guvenliDusmeYuksekligi = 10f;
     [Tooltip("Duvara bu açıdan dik gelinirse yanma; daha yatıksa sıyırır (derece).")]
@@ -381,7 +385,8 @@ public class LeylekHareket : MonoBehaviour
         if (yeni != Durum.Ucus) { kanatT = -1f; kanatItki = kanatYukselis = 0f; kanatBitisSuresi = 10f; }
         // kalkışın bitişi bir kanat vuruşunun bitişi sayılır: hemen ardından alçalma yok (Oturum 16)
         else if (durumOnce == Durum.Kalkis) kanatBitisSuresi = 0f;
-        if (yeni == Durum.Havada) { dususTepeY = transform.position.y; takilmaSuresi = 0f; }
+        takilmaSuresi = 0f;
+        if (yeni == Durum.Havada) dususTepeY = transform.position.y;
     }
 
     // Yerde
@@ -857,6 +862,7 @@ public class LeylekHareket : MonoBehaviour
         DikeyHiz = dikey;
 
         // Su, çarpışmayla değil modelin suya gömülme oranıyla denetlenir (SuDenetle)
+        Vector3 once = transform.position;
         if (Tasi(hiz3 * dt, out RaycastHit hit, false))
         {
             if (hit.normal.y >= egimCos)
@@ -873,7 +879,15 @@ public class LeylekHareket : MonoBehaviour
             Vector3 n = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
             Vector3 kay = Vector3.ProjectOnPlane(Yon(yaw, 0f), n);
             if (kay.sqrMagnitude > 0.01f) yaw = Mathf.Atan2(kay.x, kay.z) * Mathf.Rad2Deg;
+            // Adımın kalanı yüzey boyunca sürer; alçalırken yamaca değen leylek olduğu yerde asılı kalmaz (hata notu 13, Oturum 44)
+            Tasi(Vector3.ProjectOnPlane(hiz3 * dt - (transform.position - once), hit.normal), out _, false);
+            // Dik yamaca ya da iki çıkıntının arasına yaslanıp kalınca konulur; dik yamaçta yerdeyken aşağı kayılır
+            bool oturdu = dikey < -0.5f && once.y - transform.position.y < -dikey * dt * 0.25f;
+            bool yaslandi = dikey < 0f && hiz3.magnitude <= guvenliKonmaHizi && (hit.normal.y >= Mathf.Cos(yamacaKonmaEgimi * Mathf.Deg2Rad) || oturdu);
+            takilmaSuresi = yaslandi ? takilmaSuresi + dt : 0f;
+            if (takilmaSuresi > yamacaKonmaSuresi) { Kon(); return; }
         }
+        else takilmaSuresi = 0f;
 
         if (SuDenetle(hiz3)) return;
 
@@ -968,7 +982,8 @@ public class LeylekHareket : MonoBehaviour
         Vector3 yatay = durum == Durum.Ucus ? Yon(yaw, 0f) * hiz * Mathf.Cos(pitch * Mathf.Deg2Rad) : yerHizi;
         yatay.y = 0f;
         yerHizi = Vector3.ClampMagnitude(yatay, kosmaHizi);
-        if (ZeminBul(transform.position, 3f, out RaycastHit zemin))
+        // çıkıntının kenarına konarken ışın boşluğa bakarsa aşağıya ışınlanılmaz, yerde düşmeye geçilir
+        if (ZeminBul(transform.position, basamak * 2f, out RaycastHit zemin))
             transform.position = new Vector3(transform.position.x, zemin.point.y, transform.position.z);
         pitch = 0f;
         yatis = 0f;

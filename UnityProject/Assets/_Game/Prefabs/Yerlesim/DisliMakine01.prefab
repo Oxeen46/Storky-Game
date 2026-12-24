@@ -102,17 +102,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+    - target: {fileID: -7018005293712393918, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+    - target: {fileID: -7018005293712393918, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: -6947835344918381252, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6947835344918381252, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
       propertyPath: m_MeshLodSelectionBias
       value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
       propertyPath: m_Name
       value: DisliMakine01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2031153947096244578, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2031153947096244578, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7301671418307868366, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7301671418307868366, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -124,10 +148,80 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2447569287693079547}
+    - targetCorrespondingSourceObject: {fileID: 63570868251016902, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2415204813420658939}
+    - targetCorrespondingSourceObject: {fileID: -6535614735543536512, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5398439912842510332}
+    - targetCorrespondingSourceObject: {fileID: -5937243379685381104, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2880701845561066572}
   m_SourcePrefab: {fileID: 100100000, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
---- !u!23 &7504613786700532824 stripped
+--- !u!23 &1923200471182779922 stripped
 MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+  m_CorrespondingSourceObject: {fileID: 7301671418307868366, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+  m_PrefabInstance: {fileID: 9215538959359824092}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5944337275289238732 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5937243379685381104, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+  m_PrefabInstance: {fileID: 9215538959359824092}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2880701845561066572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5944337275289238732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 0
+  eksen: {x: 1, y: 0, z: 0}
+  hiz: 50
+  genlik: 0
+  boy: 0
+  yereGoreFaz: 0
+--- !u!1 &6532751488760161372 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6535614735543536512, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+  m_PrefabInstance: {fileID: 9215538959359824092}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5398439912842510332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6532751488760161372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 0
+  eksen: {x: 0, y: 0, z: 1}
+  hiz: -55
+  genlik: 0
+  boy: 0
+  yereGoreFaz: 0
+--- !u!23 &6949194185708023264 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -6947835344918381252, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+  m_PrefabInstance: {fileID: 9215538959359824092}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7025371901738117534 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7018005293712393918, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+  m_PrefabInstance: {fileID: 9215538959359824092}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7193427398860714430 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2031153947096244578, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
   m_PrefabInstance: {fileID: 9215538959359824092}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &8297110500868058509 stripped
@@ -143,19 +237,45 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8297110500868058509}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 0.75, z: -0.000000059604645}
-  m_Size: 1.7617859
+  m_LocalReferencePoint: {x: -0.000000029802322, y: 0.75, z: 0}
+  m_Size: 1.761786
   m_FadeMode: 1
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.0072242017
-    fadeTransitionWidth: 0.12
+  - screenRelativeHeight: 0.007224202
+    fadeTransitionWidth: 0.000992287
     renderers:
-    - renderer: {fileID: 7504613786700532824}
+    - renderer: {fileID: 6949194185708023264}
+    - renderer: {fileID: 7025371901738117534}
+    - renderer: {fileID: 7193427398860714430}
+    - renderer: {fileID: 1923200471182779922}
   m_Enabled: 1
 --- !u!4 &8678034777826604855 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
   m_PrefabInstance: {fileID: 9215538959359824092}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &9152988473601322522 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 63570868251016902, guid: e5df4422e2d3db84ca2c0276f9486c17, type: 3}
+  m_PrefabInstance: {fileID: 9215538959359824092}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2415204813420658939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9152988473601322522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 0
+  eksen: {x: 0, y: 0, z: 1}
+  hiz: 40
+  genlik: 0
+  boy: 0
+  yereGoreFaz: 0

@@ -106,6 +106,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: BuharMotoru01
       objectReference: {fileID: 0}
+    - target: {fileID: 1070818490448543815, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1196270918322377061, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3946355575642028432, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: -3
+      objectReference: {fileID: 0}
     - target: {fileID: 6178268144789075138, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
       propertyPath: m_MeshLodSelectionBias
       value: -3
@@ -117,10 +129,88 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5538356278892568098}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -6847644575606713057, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 138945491976076735}
+    - targetCorrespondingSourceObject: {fileID: 8868992971021160811, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9030478119259815941}
+    - targetCorrespondingSourceObject: {fileID: -5348413213707445414, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7997159673702898687}
   m_SourcePrefab: {fileID: 100100000, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+--- !u!1 &4545904745311934953 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8868992971021160811, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+  m_PrefabInstance: {fileID: 4900675443448055938}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9030478119259815941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4545904745311934953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 2
+  eksen: {x: 0, y: 0, z: 1}
+  hiz: 110
+  genlik: 0.18
+  boy: 0.5
+  yereGoreFaz: 0
 --- !u!4 &4866151649448488809 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
   m_PrefabInstance: {fileID: 4900675443448055938}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7276398422291602845 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6847644575606713057, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+  m_PrefabInstance: {fileID: 4900675443448055938}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &138945491976076735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7276398422291602845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 3
+  eksen: {x: 0, y: 0, z: 1}
+  hiz: 110
+  genlik: 0.18
+  boy: 0.5
+  yereGoreFaz: 0
+--- !u!1 &8197726550406583256 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5348413213707445414, guid: dd87d2ea177aa3a479d7bd0f8060b9a5, type: 3}
+  m_PrefabInstance: {fileID: 4900675443448055938}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7997159673702898687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197726550406583256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261b3585312608348ab45315ed31e9a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EsyaHareketi
+  tur: 0
+  eksen: {x: 0, y: 0, z: 1}
+  hiz: 110
+  genlik: 0
+  boy: 0
+  yereGoreFaz: 0

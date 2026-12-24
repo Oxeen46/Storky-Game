@@ -453,7 +453,7 @@ Mesh:
       format: 0
       dimension: 0
     m_DataSize: 144
-    _typelessdata: 8affd8be989cb53dcdb07fbe7639dbbe9013843dc9b07f3e26ffb3bec88ee53eaac668be52bdb3bec78ee53e8158873e6071943b80dfc53cccb0ffbe362fd93ee8beb5bdc9b07f3e208688bbc068c6bccab0ff3eb475a53dc88ee53e87ff023fb275a53dc98ee53edf9eefbe5d6d023fc88ee53e5d438a3e2469db3ee03584bdcdb07fbecb8d023fc78ee53eaf405fbe
+    _typelessdata: 8affd8be989cb53dcdb07fbe7639dbbe9013843dc9b07f3e26ffb3bec88ee53eaac668be52bdb3bec88ee53e8158873e6071943b80dfc53cccb0ffbe362fd93ee8beb5bdc9b07f3e208688bbc068c6bccab0ff3eb475a53dc88ee53e87ff023fb275a53dc98ee53edf9eefbe5d6d023fc88ee53e5d438a3e2469db3ee03584bdcdb07fbecb8d023fc78ee53eaf405fbe
   m_CompressedMesh:
     m_Vertices:
       m_NumItems: 0
