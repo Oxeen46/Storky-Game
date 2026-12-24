@@ -14,7 +14,7 @@ Aşağıdaki 1a–1c ilk plandır ve hikâyedeki rolleri anlatır; dünyadaki ki
 
 ### 1a. Leylek gövdesi (7) · Storky'nin betiği, iskeleti ve animasyonları
 
-Hepsi hazır (Oturum 32, Safa onayladı). Oturum 44'te aynı gövdeden 12 sürüm daha yapıldı: `LeylekIsci02`–`06`, `Kurye01`–`02`, `SivilLeylek01`–`03`, `UcanLeylek01`–`02`.
+Hepsi hazır (Oturum 32, Safa onayladı). Oturum 44'te aynı gövdeden 10 sürüm daha yapıldı: `LeylekIsci04`–`06`, `Kurye01`–`02`, `SivilLeylek01`–`03`, `UcanLeylek01`–`02`.
 
 | Dosya adı | Karakter | Görünüş | Nerede | Öncelik |
 | --- | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Safa Oturum 44'te onayladı; az gelirse artırılır. Tam liste (dosya adı, kim
 
 - **Beden:** İnsanda 5 siluet (erkek, kadın, iri, çocuk, yaşlı), kuşta 3 gövde (küçük, orta, su kuşu) ve hazır leylek. Kişi = beden + saç veya şapka + kıyafet + renk + boy. Birebir aynı görünen iki kişi olmaz; betik denetler.
 - **Oturan hep oturur, yürüyen hep yürür.** Kimse bir işten ötekine geçmez.
-- **Yürüyenler (14):** Kapının önünde belirir, önceden çizilip engellere karşı denenmiş rotayı izler, bir yerde 5–10 saniye durur, başka bir kapıda kaybolur, az sonra başka kapıdan çıkar. Anlık yol bulma yok, kapı açılmaz. Yoğun bölge başına 6–8 rota. Storky önüne geçerse durup bakar, birkaç saniye sonra devam eder.
+- **Yürüyenler (14):** Kapının önünde belirir, önceden çizilip engellere karşı denenmiş rotayı izler, bir yerde 5–10 saniye durur, başka bir kapıda kaybolur, az sonra başka kapıdan çıkar. Anlık yol bulma yok, kapı açılmaz. Herkesin kendi turu var. Storky önüne geçerse durup bakar, ~6 saniye sonra devam eder.
 - **Çarpışma yok:** Storky kalabalığa çarpıp yanmaz.
 - **Performans (RX 560'ta ölçülecek):** en yakın 25 kişi tam hareketli, uzaktaki sabitler donar, görünen yürüyen donmaz, ~150 m sonrası görünmez, gölge yalnızca yakında.
 - Gece sokaklar boştur; yalnızca StorkWorks çalışır, hamaktaki baba uyur. Keşif adalarında insan yoktur.
@@ -114,8 +114,8 @@ Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 | Sınıf | Üçgen |
 | --- | --- |
 | Küçük kuş | 2.000–3.500 |
-| Orta kuş ve su kuşu | 2.500–4.500 |
-| Yetişkin insan | 3.500–5.000 (HamakBaba01 3.244; Safa bu hâlini seçti) |
+| Orta kuş ve su kuşu | 2.000–4.500 |
+| Yetişkin insan | 3.000–5.000 (HamakBaba01 3.244; ~5.000 üçgenli sürümle arasında Safa fark görmedi, hafifi kaldı) |
 | Çocuk | 3.000–4.000 |
 | Yavru kuş, ördek yavrusu | 500–1.200 |
 | Uzaktaki kalabalık | Aynı model; Mesh LOD kapalı, uzakta gizlenir |
@@ -185,7 +185,7 @@ Hiçbiri iskelet istemez. "Parça" = Blender'da ayrı nesne yapılır, Unity'de 
 | Avcı projektörü | Göğü tarayan yarı saydam ışık; AvciTekne01'deki projektör başı ayrı parça |
 | Dalga01 | Yükselip ilerleyen su, tepesinde köpük |
 | BuharHalkasi01 | Buhar efekti; yükselir, büyür, kaybolur |
-| DegirmenKanat01 ✔ | Sürekli döner. Çarpışması *Mill Run* yapılırken eklenir |
+| DegirmenKanat01 ✔ | Sürekli döner; çarpışması kanatla birlikte döner |
 | Balon (3 renk) | Havada hafif salınır, toplanınca patlar |
 | Kartpostal01 | Yavaşça döner, parlar, toplanınca kaybolur |
 | BesikMakinesi01 ✔ | Çark, volan ve bant döner, kundaklar ilerler |

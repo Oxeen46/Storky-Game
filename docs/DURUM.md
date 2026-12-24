@@ -21,7 +21,7 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 
 ## Yol haritası (Safa, Oturum 42)
 
-0. **Test:** Safa'nın yeni build'i alıp yaşayan dünyayı gezmesi, RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
+0. **Test (sonraki oturumun başı):** Safa Oturum 44'ü test etmedi; sonuçlar sonraki oturumda konuşulur. Beklenenler: yeni build'i alıp yaşayan dünyayı gezmesi, RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
 1. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Üretimden önce ses listesi yeni NPC'lere göre güncellenir: Fountain Square'deki mandolin çalan müzisyenin sesi eklenecek; süpürme, sulama gibi iş seslerine bakılacak. Sesler gelince ses altyapısı kurulur.
 2. **Görev ve hikâyenin oyuna bağlanması.**
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması, hızlı uçarken ekran kenarında rüzgâr çizgileri (KARARLAR "Hız hissi"; oyunda henüz yok).
@@ -42,6 +42,8 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - **Fabrika bayrak direği:** 16 m/s üstünde çarpmak yanma; böyle kalsın mı?
 
 **Uçuş ve su**
+- **Dik yamaca konma (Oturum 44, hata notu 13):** 50–70° yamaca yavaşça yaslanan leylek artık 0,15 sn sonra konup aşağı kayıyor. KARARLAR "Çarpma" ise konulamayan dik yüzeye yavaş değmenin hiçbir şey yapmadığını söyler. Öneri: test beğenilirse KARARLAR değişsin.
+- **Sallanan teknede sıkışma (Oturum 44):** içeride kalan leylek 0,3 sn sonra dışarı sıçrıyor, suya düşebiliyor. Öneri: kalsın.
 - Kıyıdan suya yürüyerek girme ve suya batma derinliği (fikir: leylek ancak tamamen batınca düşsün).
 - En yüksek uçuş hızının artması; termikte ileri hız kazanma; kanat vuruşunun verdiği yüksekliğin artması.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
@@ -53,10 +55,11 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - Canyon Rally rakibi (öneri: Baby Basket kuryesi); Fort Ghost görevini kim verir (öneri: iskeledeki martı).
 - Ada başına 3 kartpostal yerine dünyada 50 gizli kartpostal (öneri).
 - M3'e kadar adalara geçiş nasıl kapanacak: izin mi, engel yok mu?
-- Dolaşan canlılar Storky'ye tepki verecek mi? Leylekler kanatlarını jest için kullanacak mı?
+- Dolaşan canlılar Storky'ye daha çok tepki verecek mi? Şimdi yalnızca yakındakine bakıyorlar, yürüyen önü kesilince duruyor. Leylekler kanatlarını jest için kullanacak mı?
 - Mini oyunlar kesin değil; yapım aşamasında yeniden düşünülür (Safa, Oturum 40).
 
 **Çalışma düzeni**
+- `agy` kod incelemesinde kendi başına komut çalıştıramıyor; fark (diff) isteğin içine yazılmalı. CLAUDE.md "Antigravity"ye eklensin mi? (öneri: evet)
 - Model klasör düzeni (`KararAlinmadi` → `Begendim` / `Begenmedim`) KARARLAR "Others klasörü" satırına ve `model-hatti` tarifine işlensin mi?
 
 ## Safa'nın onayını bekleyen modeller

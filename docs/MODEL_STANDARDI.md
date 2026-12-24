@@ -78,11 +78,10 @@ Sayılar Unity'ye giren tam ayrıntılı hâlin (LOD0) üçgenleridir. Bütçe m
 | Varlık | Üçgen | Uzakta | Dünyada |
 | --- | ---: | --- | --- |
 | Oyuncu leyleği | 3.000–5.000 | Yok | Storky |
-| Leylek NPC | 4.000–4.500 | Yok | Leylek kadrosu 4.048–4.466 |
-| Küçük kuş NPC | 2.000–3.500 | Yok | Henüz yok. Yavru kuş ve ördek yavrusu 500–1.200. |
-| Orta kuş ve su kuşu NPC | 2.500–4.500 | Yok | Henüz yok |
-| Yetişkin insan NPC | 3.500–5.000 | Yok | Henüz yok |
-| Çocuk NPC | 3.000–4.000 | Yok | Henüz yok |
+| Leylek NPC | 3.800–4.600 | Yok | 19 model, 3.872–4.582 |
+| Küçük, orta kuş ve su kuşu NPC | 2.000–4.500 | Yok | 22 model, 2.000–3.240. Yavru kuş ve ördek yavrusu 500–1.200 (henüz yok). |
+| Yetişkin insan NPC | 3.000–5.000 | Yok | 31 model, 3.080–4.560 |
+| Çocuk NPC | 3.000–4.000 | Yok | 4 model, 3.252–3.456 |
 | Kundaktaki bebek | 150–400 | Yok | Yalnızca kundak; yüz yok |
 | İnsan evi (dış kabuk) | 400–2.000 | Mesh LOD | 370–2.078 |
 | Kuş evi | 250–1.200 | Mesh LOD | 250–350; KazikliKusEvi01/02 ~3.300 |
@@ -152,7 +151,7 @@ Karakter listesi, görünüş, klipler, sıra ve onay kapıları [KARAKTERLER](K
 | Kemik etkisi | Vertex başına en fazla 4 kemik (NPC'lerde 2 yeterliyse 2). |
 | Animasyon | 30 kare/sn, root motion kapalı, Unity'de anahtar kare sıkıştırması "Optimal". Döngüler başta ve sonda birebir eşleşir. |
 | Klip adları | Türkçe, PascalCase: `Yurume`, `Kosma`, `KanatVurus`, `Suzulme`, `Fren`, `Konma`... Leylek listesi [KARARLAR](KARARLAR.md) Genel "Leylek animasyonları"nda. |
-| Performans | NPC Animator'larında ekran dışında güncelleme kapalı (Cull Update Transforms); uzak NPC'ler gizlenir. Gölgeleri yalnızca yakında çizilir; mesafe RX 560 ölçümüyle belirlenir. |
+| Performans | NPC Animator'larında ekran dışında güncelleme kapalı (Cull Update Transforms); en yakın 25 kişi tam hareketli, 150 m'den sonra gizlenir, gölge 45 m'ye kadar çizilir. Mesafeler RX 560'ta ölçülmedi; sonuca göre değişir. |
 | Göz | Storky'nin göz yapısı: ayrı küre göz akı, ayrı bebek, kırpan kapak. Boyayla çizilmez. |
 | Gölgeleme | Yumuşak; giysi, saç, gaga, tırnak, şapka siperi ve ayakkabı kenarında sert. |
 
@@ -181,6 +180,7 @@ Karar iki soruyla verilir: leylek buna çarpar mı, üstüne konar mı? Önce bo
 | Ince | Direk, lamba, tabela, posta kutusu | 1–6 dışbükey parça | Leylek en çok 15 cm gömülür |
 | Kit, Iskele | Yan yana dizilen çit, duvar, rıhtım, köprü, iskele | Çitin arası kapalı; kenarlar komşu parçayla hizalı; sazlar ve halat katı değil | Üst yüzey en çok 20 cm sapar |
 | Yok | Kalabalık (NPC) | Yok; Storky çarpıp yanmaz | |
+| Hareketli | Dönen, sallanan ya da yüzen eşya | Kendi sınıfının çarpışması; hareket eden parçayla birlikte oynar. Üstüne konulmaz (KARARLAR "Konma"). | |
 | Agac | Ağaç | Yalnızca gövde; taç hızı yarıya indiren tetik alanı | |
 | Arazi | Arazi | Kendi mesh'i veya sadeleştirilmiş hâli | |
 
@@ -239,7 +239,9 @@ Bir varlık repoya girmeden önce:
 5. Uzakta sadeleşme uçuş hızında göze batmıyor; en sade hâlde de silüet tanınıyor.
 6. Collider bölüm 10'a uygun, fazlası yok; Play modunda yanında yürüyüp üstüne zıplayınca leylek takılmıyor, çatı ve kaya üstüne konulabiliyor.
 7. İnsanda yürüme, oturma ve yatma pozlarında omuz, dirsek, bel, kalça ve diz ezilmiyor, giysi tenin altında kalmıyor, ayak kaymıyor. Uçan kuşta yürüme, kalkış, kanat vuruşu, süzülme, fren ve konmanın uç pozlarında kanat kökü hacmini koruyor, ayak zeminde kaymıyor; süzülme ve fren pozu arkadan ayırt ediliyor.
-8. Oyun kamerasında, yoğun bir rotada, kopyalarıyla ve gölgeleriyle birlikte bakıldı.
+8. Binada (hata notları, Oturum 44): çatının yan ve alt yüzü çatı renginde, duvar renginde değil; çatı duvarı tam örtüyor, içi görünmüyor; kapı, eşik ve basamak yere iniyor; pencere yüzün ortasında, havada durmuyor; destek ve ayaklar bir yere bağlı.
+9. Oynayacak parça (çark, kanat, bant, alev) ayrı nesne, pivotu dönme merkezinde; iskelet yok.
+10. Oyun kamerasında, yoğun bir rotada, kopyalarıyla ve gölgeleriyle birlikte bakıldı.
 
 ## 13. Üretim yolları
 
