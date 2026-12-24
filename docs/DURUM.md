@@ -22,8 +22,8 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 ## Yol haritası (Safa, Oturum 42)
 
 0. **Test:** Safa Oturum 43'te yeni build aldı. Kendi testi, RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
-1. **Yaşayan dünya:** bütün NPC'ler. Liste ve sıra [KARAKTERLER](KARAKTERLER.md)'de; ilk iş stil görseli, sonra `Pip01` ve `HamakBaba01`.
-2. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Sesler gelince ses altyapısı kurulur.
+1. **Yaşayan dünya:** bütün NPC'ler. Liste ve sıra [KARAKTERLER](KARAKTERLER.md)'de; yer yer model listesi `Others/Storky-Others/KarakterPlani/ModelListesi.json`da (70 kişi + finalde Mayor Rosa). Kişi sayısı şimdilik uygun, az gelirse artırılır (Safa, Oturum 44). Tarz sayfaları hazır (`Konseptler/KarakterTarzi/`, A–D); Safa insan ve kuş için harf seçecek. Sonra tek modellik test: `HamakBaba01` ~3.000 ve ~5.000 üçgenle, ardından `Pip01`. İnsan modelinden önce `KarakterIceAktarici` düzeltilecek: her karakteri Generic sayıyor, insan Humanoid olmalı.
+2. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Üretimden önce ses listesi yeni NPC'lere göre güncellenir: Fountain Square'deki mandolin çalan müzisyenin sesi eklenecek; süpürme, sulama gibi iş seslerine bakılacak. Sesler gelince ses altyapısı kurulur.
 3. **Görev ve hikâyenin oyuna bağlanması.**
 4. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması, hızlı uçarken ekran kenarında rüzgâr çizgileri (KARARLAR "Hız hissi"; oyunda henüz yok).
 
@@ -56,6 +56,8 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - M3'e kadar adalara geçiş nasıl kapanacak: izin mi, engel yok mu?
 - Dolaşan canlılar Storky'ye tepki verecek mi? Leylekler kanatlarını jest için kullanacak mı?
 - Mini oyunlar kesin değil; yapım aşamasında yeniden düşünülür (Safa, Oturum 40).
+
+- **Karakter modeli standardı (öneri, Oturum 44):** yetişkin insan 3.500–5.000, çocuk 3.000–4.000, orta kuş ve su kuşu 2.500–4.500 üçgen; renk sınırı gerçek kenar, her giysi ayrı parça; Meshy yalnızca biçim kalıbı; parça başına tek renk; insan için ayrı poz kontrolü. Test beğenilirse MODEL_STANDARDI, KARAKTERLER ve `model-hatti` güncellenir; oralardaki "NPC'de Mesh LOD" yazısı da düzeltilir (kodda kapalı).
 
 **Çalışma düzeni**
 - Model klasör düzeni (`KararAlinmadi` → `Begendim` / `Begenmedim`) KARARLAR "Others klasörü" satırına ve `model-hatti` tarifine işlensin mi?
