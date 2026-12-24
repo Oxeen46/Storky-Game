@@ -16,7 +16,7 @@ public class LeylekHud : MonoBehaviour
     public LeylekHareket leylek;
     public LeylekStamina stamina;
 
-    // Stamina göstergesi (Safa, Oturum 29): Zelda gibi leyleğin yanında yuvarlak; yeşil, 25 altı sarı, 10 altı kırmızı.
+    // Stamina göstergesi (Safa, Oturum 29): Zelda gibi leyleğin yanında yuvarlak; yeşil, üç vuruşun altı sarı, bir vuruşun altı kırmızı.
     // Ekranın üstüne çizilir (hiçbir şeyin arkasında kalmaz); leyleğin sol üstünde (Zelda gibi), kamera açısına göre yer değiştirir.
     // Görünüş (Safa, Oturum 29, Zelda görseliyle): kalın, içi dolu halka, ortada küçük delik; kenarlar düz ince koyu çizgi,
     // ışıltı yok; dolgu parlak metal gibi (üstte keskin parlama, altta koyu yansıma). Adrenalin okları altın sarısı, aynı metal.
@@ -54,7 +54,7 @@ public class LeylekHud : MonoBehaviour
     Color sonRenk;
     bool sonYanip;
     Vector2 halkaKonum;
-    bool halkaKonumVar;
+    bool halkaKonumVar, halkaAcik, oklarAcik;
     float gorunurluk;
     const int halkaBoyu = 160;
     LeylekEtkilesim etkilesim;
@@ -243,7 +243,7 @@ public class LeylekHud : MonoBehaviour
         karartmaOgesi = YeniOge(kok);
         Doldur(karartmaOgesi);
         karartmaOgesi.style.display = DisplayStyle.None;
-        halkaKonumVar = false;
+        halkaKonumVar = halkaAcik = oklarAcik = false;
         sonOran = -1f;   // yeni ağaçta halka dokusu yeniden bağlanır
     }
 
@@ -523,25 +523,35 @@ public class LeylekHud : MonoBehaviour
     // Yuvarlak stamina göstergesi. Dolu ve sakinken ~1,5 sn sonra söner; yer etkisinde ve stamina yetmeyince görünür.
     void StaminaGuncelle(float olcek, float genislik, float yukseklik, float ekranOrani)
     {
-        halkaOgesi.style.display = DisplayStyle.None;
-        okOgeleri[0].style.display = DisplayStyle.None;
-        okOgeleri[1].style.display = DisplayStyle.None;
-        if (stamina == null) return;
+        bool cizildi = StaminaCiz(olcek, genislik, yukseklik, ekranOrani, out bool oklar);
+        // Görünürlük yalnız değişince yazılır; her karede yazmak arayüzü yeniden hesaplatır
+        if (cizildi != halkaAcik) { halkaAcik = cizildi; halkaOgesi.style.display = cizildi ? DisplayStyle.Flex : DisplayStyle.None; }
+        if (oklar != oklarAcik)
+        {
+            oklarAcik = oklar;
+            foreach (VisualElement ok in okOgeleri) ok.style.display = oklar ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+    }
+
+    bool StaminaCiz(float olcek, float genislik, float yukseklik, float ekranOrani, out bool oklar)
+    {
+        oklar = false;
+        if (stamina == null) return false;
         Camera kam = Camera.main;
-        if (kam == null) return;
+        if (kam == null) return false;
 
         bool yerEtkisi = leylek.YerEtkisinde && leylek.AnlikDurum == LeylekHareket.Durum.Ucus;
         bool yetersiz = Time.time - stamina.SonYetersizZaman < yetersizSuresi;
         bool goster = doluSure < doluGizlemeSuresi || yerEtkisi || yetersiz;
         gorunurluk = Mathf.MoveTowards(gorunurluk, goster ? 1f : 0f, Time.unscaledDeltaTime * (goster ? 8f : 3f));
-        if (gorunurluk <= 0.001f) { halkaKonumVar = false; return; }
+        if (gorunurluk <= 0.001f) { halkaKonumVar = false; return false; }
 
         // Konum: leyleğin sol üstündeki dünya noktası ekrana izdüşürülür (kameranın soluna göre; açı değişince birlikte döner)
         Vector3 merkez = leylek.transform.position + Vector3.up * 0.9f;
         Vector3 hedefDunya = merkez - kam.transform.right * dunyaUzakligi.x + Vector3.up * (dunyaUzakligi.y - 0.9f);
         Vector3 e = kam.WorldToScreenPoint(hedefDunya);
         Vector3 m = kam.WorldToScreenPoint(merkez);
-        if (e.z <= 0f || m.z <= 0f) return;
+        if (e.z <= 0f || m.z <= 0f) return false;
         float r = yaricap * olcek;
         float ex = e.x * ekranOrani, ey = e.y * ekranOrani, mx = m.x * ekranOrani, my = m.y * ekranOrani;
         // leyleğe değmesin ama uzak da kalmasın (uzak kamerada en az ~1,8 yarıçap yana)
@@ -552,16 +562,17 @@ public class LeylekHud : MonoBehaviour
         halkaKonumVar = true;
 
         bool yanip = yetersiz && Mathf.Repeat(Time.time * 7f, 1f) < 0.5f;
-        Color renk = stamina.Deger < 10f ? kirmizi : stamina.Deger < 25f ? sari : yesil;
+        Color renk = stamina.Tukendi ? kirmizi : stamina.Azaldi ? sari : yesil;
         if (yanip) renk = kirmizi;
         HalkaHazirla(stamina.Oran, renk, yanip);
 
-        halkaOgesi.style.display = DisplayStyle.Flex;
         halkaOgesi.style.width = r * 2f;
         halkaOgesi.style.height = r * 2f;
         halkaOgesi.style.translate = new Translate(halkaKonum.x - r, halkaKonum.y - r);
         halkaOgesi.style.opacity = gorunurluk;
         if (yerEtkisi) DolumOklariGuncelle(halkaKonum.x - r, halkaKonum.y, olcek);
+        oklar = yerEtkisi;
+        return true;
     }
 
     // Malzeme gölgesi. l: dikey konum (-1 alt, +1 üst); t: bandın kalınlığı boyunca 0 (iç) .. 1 (dış).
@@ -700,7 +711,6 @@ public class LeylekHud : MonoBehaviour
             float faz = Time.time * 4f - i * 1.2f;
             float parlak = 0.7f + 0.3f * Mathf.Clamp01(Mathf.Sin(faz) * 0.5f + 0.5f);
             VisualElement ok = okOgeleri[i];
-            ok.style.display = DisplayStyle.Flex;
             ok.style.width = b;
             ok.style.height = b;
             ok.style.translate = new Translate(x - b * 0.5f, yAlt - b * 0.5f * i - b * 0.5f);

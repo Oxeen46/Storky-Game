@@ -1,6 +1,8 @@
 // Storky su shader'ı: deniz ve nehir. Düz gölgeli (faset) hafif kıpırtı, derinliğe göre renk,
 // kıyıda ve kayaların çevresinde köpük şeridi, güneş pırıltısı, gölge ve Storky atmosfer sisi.
 // Derinlik, kamera derinlik dokusundaki deniz tabanından okunur.
+// Yükseklik hissi (Safa, Oturum 45): yaklaştıkça beliren ince ağ dokusu (iki ölçek) ve uçan leyleğin suya düşen gölgesi ile
+// halkaları. Leyleğin yerini LeylekEfektleri global verir.
 Shader "Storky/Su"
 {
     Properties
@@ -26,6 +28,11 @@ Shader "Storky/Su"
         _DalgaHiz ("Kıpırtı hızı", Float) = 0.6
         _DalgaSonum ("Kıpırtının söndüğü mesafe (m)", Float) = 450
         _IzgaraAdimi ("Izgara adımı (m, 0 = taşınmaz)", Float) = 5
+
+        [Header(Yukseklik hissi)]
+        _DokuBoyu ("İnce doku hücresi (m)", Float) = 1.9
+        _DokuGucu ("Doku gücü", Range(0, 1)) = 0.5
+        _KusGolgesi ("Leylek gölgesi", Range(0, 1)) = 0.5
 
         [Header(Isik)]
         _ParlamaGucu ("Güneş pırıltısı", Range(0, 3)) = 1.1
@@ -81,7 +88,13 @@ Shader "Storky/Su"
                 half _ParlamaKeskinlik;
                 half _GokYansima;
                 half _GolgeGucu;
+                float _DokuBoyu;
+                half _DokuGucu;
+                half _KusGolgesi;
             CBUFFER_END
+
+            float4 _StorkyKus;      // xyz: leyleğin altı, w: suyun üstünde uçuyor (0/1)
+            float4 _StorkyKusYon;   // xy: baktığı yön (dünya xz), z: hız (0-1)
 
             struct Girdi
             {
@@ -113,6 +126,27 @@ Shader "Storky/Su"
                 float c = Karistir(i + float2(0, 1));
                 float d = Karistir(i + float2(1, 1));
                 return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
+            }
+
+            // Ağ dokusu: kıpırdayan hücrelerin sınırında ince, kıvrımlı açık çizgi (0-1)
+            half AgCizgisi(float2 p, float zaman, float piksel, float kalin)
+            {
+                p += 0.22 * sin(p.yx * 2.7 + zaman * 0.6) + 0.10 * sin(p.yx * 6.1 - zaman * 0.4);
+                float2 i = floor(p), f = frac(p);
+                float d1 = 8.0, d2 = 8.0;
+                for (int y = -1; y <= 1; y++)
+                for (int x = -1; x <= 1; x++)
+                {
+                    float2 k = float2(x, y);
+                    float2 r = float2(Karistir(i + k), Karistir(i + k + 57.3));
+                    float2 fark = k + 0.5 + 0.38 * sin(zaman + 6.2831853 * r) - f;
+                    float d = dot(fark, fark);
+                    if (d < d1) { d2 = d1; d1 = d; }
+                    else if (d < d2) d2 = d;
+                }
+                float kenar = sqrt(d2) - sqrt(d1);
+                float yumusak = max(kalin * 1.6, piksel * 1.5);
+                return (1.0 - smoothstep(kalin, kalin + yumusak, kenar)) * saturate(kalin * 2.6 / yumusak + 0.35);
             }
 
             // Kıpırtı: farklı yönlerde üç yumuşak dalga
@@ -193,8 +227,47 @@ Shader "Storky/Su"
                 half parlama = pow(saturate(dot(n, yarim)), _ParlamaKeskinlik) * _ParlamaGucu * gunes.shadowAttenuation;
                 renk += gunes.color * parlama;
 
-                // köpük: kıyıya yapışık şerit ve açığa doğru açılıp sönen ikinci çizgi
+                // ince ağ dokusu: iri ağ uzaktan, sık ağ ancak alçalınca seçilir; yüksekliği gözle ölçtürür
+                float uzak = distance(konum, _WorldSpaceCameraPos);
+                float2 agYeri = konum.xz / max(_DokuBoyu, 0.1);
+                float piksel = max(length(ddx(agYeri)), length(ddy(agYeri)));
                 float gurultu = DegerGurultu(konum.xz * 0.35 + _Time.y * 0.15);
+                half ag = 0.0;
+                [branch] if (uzak < 260.0)
+                {
+                    // çizgiler bütün bir ağ değil, dalga sırtı gibi kopuk parçalardır
+                    half iriMaske = smoothstep(0.48, 0.72, DegerGurultu(konum.xz * 0.085 - _Time.y * 0.05));
+                    half sikMaske = smoothstep(0.42, 0.70, DegerGurultu(konum.xz * 0.42 + 9.0 + _Time.y * 0.12));
+                    ag = AgCizgisi(agYeri * 0.24 + 3.7, _Time.y * 0.5, piksel * 0.24, 0.011) * iriMaske * 0.7 * (1.0 - smoothstep(90.0, 260.0, uzak));
+                    [branch] if (uzak < 60.0) ag = max(ag, AgCizgisi(agYeri, _Time.y * 0.9, piksel, 0.03) * sikMaske * (1.0 - smoothstep(14.0, 60.0, uzak)));
+                }
+                renk = lerp(renk, renk * 1.18 + half3(0.10, 0.13, 0.13), ag * _DokuGucu);
+
+                // leylek: altına düşen gölge alçaldıkça küçülür ve koyulaşır; suya çok yakınken halkalar açılır
+                [branch] if (_StorkyKus.w > 0.5)
+                {
+                    float yuksek = _StorkyKus.y - c.duzY;
+                    float2 fark = konum.xz - _StorkyKus.xz;
+                    float mesafe = length(fark);
+                    if (yuksek > -0.5 && yuksek < 30.0 && mesafe < 9.0)
+                    {
+                        yuksek = max(yuksek, 0.0);
+                        float olcek = 1.0 + yuksek * 0.055, kenarlik = 0.12 + yuksek * 0.05;
+                        float2 yerel = float2(dot(fark, float2(_StorkyKusYon.y, -_StorkyKusYon.x)), dot(fark, _StorkyKusYon.xy)) / olcek;
+                        float govde = length(yerel / float2(0.17, 0.55)), kanat = length((yerel - float2(0, 0.08)) / float2(0.95, 0.2));
+                        half golgeLeke = 1.0 - smoothstep(1.0 - kenarlik, 1.0 + kenarlik * 2.0, min(govde, kanat));
+                        half guc = 1.0 - yuksek / 30.0;
+                        renk *= 1.0 - golgeLeke * _KusGolgesi * guc * guc;
+
+                        half yakin = saturate(1.0 - yuksek / 4.0);
+                        float halkaYeri = mesafe * 0.8 - _Time.y * 1.5 + DegerGurultu(konum.xz * 1.6) * 0.35;
+                        half halka = smoothstep(0.80, 0.87, frac(halkaYeri)) * (1.0 - smoothstep(0.90, 0.97, frac(halkaYeri)));
+                        halka *= smoothstep(0.30, 0.55, DegerGurultu(konum.xz * 2.4 + 31.0));
+                        renk = lerp(renk, _KopukRengi.rgb, halka * yakin * yakin * 0.42 * saturate(1.0 - mesafe / 3.4) * smoothstep(0.35, 0.9, mesafe));
+                    }
+                }
+
+                // köpük: kıyıya yapışık şerit ve açığa doğru açılıp sönen ikinci çizgi
                 float serit = _KopukGenislik * (0.65 + 0.7 * gurultu);
                 half kopuk = derinlik < serit ? 1.0 : 0.0;
                 float evre = frac(_Time.y * _KopukHiz + gurultu * 0.15);

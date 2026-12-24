@@ -30,6 +30,7 @@ public class LeylekSuUyarisi : MonoBehaviour
     Vector4[] damlalar;      // x, y (0–1, alttan), boyut (0–1), gecikme
     float temasBaslangic = -10f, temasBitis = -10f;
     bool oncekiTemas, titresiyor;
+    Cizici cizici;
 
     // Yaşam döngüsü
     void Awake()
@@ -37,6 +38,10 @@ public class LeylekSuUyarisi : MonoBehaviour
         if (leylek == null) leylek = FindAnyObjectByType<LeylekHareket>();
         damlaDoku = DamlaDokusuYap(64);
         damlalar = new Vector4[0];
+        cizici = gameObject.AddComponent<Cizici>();
+        cizici.sahip = this;
+        cizici.useGUILayout = false;
+        cizici.enabled = false;
     }
 
     void Update()
@@ -51,9 +56,15 @@ public class LeylekSuUyarisi : MonoBehaviour
         oncekiTemas = temas;
 
         Titret(temas);
+        bool gorunur = damlalar.Length > 0 && Gorunurluk() > 0f;
+        if (cizici.enabled != gorunur) cizici.enabled = gorunur;
     }
 
-    void OnDisable() => Titret(false);
+    void OnDisable()
+    {
+        Titret(false);
+        if (cizici != null) cizici.enabled = false;
+    }
 
     // 1: suya değiyor; sonra sönerek 0
     float Gorunurluk()
@@ -88,8 +99,14 @@ public class LeylekSuUyarisi : MonoBehaviour
         else pad.SetMotorSpeeds(0f, 0f);
     }
 
-    // Çizim
-    void OnGUI()
+    // Çizim: OnGUI her karede çöp bırakır, bu yüzden yalnız damla varken açık olan ayrı parçadadır
+    class Cizici : MonoBehaviour
+    {
+        public LeylekSuUyarisi sahip;
+        void OnGUI() { if (Event.current.type == EventType.Repaint) sahip.DamlalariCiz(); }
+    }
+
+    void DamlalariCiz()
     {
         float gor = Gorunurluk();
         if (gor <= 0f || damlalar.Length == 0) return;

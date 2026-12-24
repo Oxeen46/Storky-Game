@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Kahraman leylek modeli (Storky.prefab): animasyonları LeylekHareket durumuna göre seçer, gövdeyi döndürür,
-// şapka / altın tüy / kundak görünürlüğünü, göz kırpmayı ve kanat ucu izlerini yönetir.
+// şapka / altın tüy / kundak görünürlüğünü ve göz kırpmayı yönetir. Uçuş izleri ve su efektleri LeylekEfektleri'ndedir.
 // Burun açısı, yatış, dönüş eğilmesi ve kapaklanma kodla verilir (KARARLAR: Air Roll ve stall için ayrı animasyon yok);
 // kök nesne yalnızca yön (yaw) taşır.
 [RequireComponent(typeof(LeylekHareket))]
@@ -65,19 +65,19 @@ public class LeylekModel : MonoBehaviour
     [Header("Göz kırpma")]
     public Vector2 kirpmaAraligi = new Vector2(2f, 6f);
 
-    // Kanat ucu izleri (KARARLAR: ~16 m/s üstünde ince iz çizgileri)
-    [Header("Kanat ucu izleri")]
-    public float izHizi = 16f;
-    public float izSuresi = 0.35f;
-    public float izGenisligi = 0.035f;
-    public Color izRengi = new Color(1f, 1f, 1f, 0.55f);
+    // Hareketler (görevler ve etkileşimler çağırır)
+    [Header("Hareketler")]
+    [Tooltip("Tek ayak üstünde donup kalır; kapatılınca bekleme duruşuna döner (M3).")]
+    public bool donakaldi;
+    const string klipUzanma = "Uzanma", klipKundakAlma = "KundakAlma";
+    const float kundakTutmaAni = 22f / 30f;      // LeylekAnimasyon.py KUNDAK_TUTMA
+    const float yarimKalmaHizi = 1f;             // yürümeye başlarsa hareket yarıda kesilir (yoksa kayar)
 
     // Parçalar
     LeylekHareket hareket;
     Transform pivot;
     Animator anim;
     Renderer rSapka, rAltinTuy, rKundak;
-    TrailRenderer izSol, izSag;
     int katmanVurus, katmanTasima, katmanGoz;
 
     // Durum
@@ -87,7 +87,9 @@ public class LeylekModel : MonoBehaviour
     LeylekHareket.Durum oncekiDurum;
     string anlikDurum = "";
     string tekSeferlik;
-    float tekSeferlikBitis;
+    float tekSeferlikBitis, tekSeferlikBaslangic;
+    System.Action kundakTutulunca;
+    bool kundakBekliyor;
     float oncekiVurus = -1f, vurusAgirlik, tasimaAgirlik, gozAgirlik, sonrakiKirpma, kirpmaBitis;
 
     // Parametreler
@@ -119,10 +121,6 @@ public class LeylekModel : MonoBehaviour
         rAltinTuy = Bul(m.transform, "AltinTuy")?.GetComponent<Renderer>();
         rKundak = Bul(m.transform, "Kundak")?.GetComponent<Renderer>();
         foreach (var r in m.GetComponentsInChildren<SkinnedMeshRenderer>()) r.updateWhenOffscreen = true;
-
-        // Kanat ucu izleri: dinlenme pozunda (kanatlar açık) uç tüylerin ucuna
-        izSag = Iz(Bul(m.transform, "UcTuylerDis_R"), Bul(m.transform, "El_R"));
-        izSol = Iz(Bul(m.transform, "UcTuylerDis_L"), Bul(m.transform, "El_L"));
 
         // Su ölçümü: gövde, baş ve bacaklara bağlı görünmez kutular (kanatlar hariç)
         hareket.suKaplamasi = new Renderer[]
@@ -204,10 +202,37 @@ public class LeylekModel : MonoBehaviour
 
         // basamakta gövde yeni yüksekliğe yumuşak oturur
         if (!yigilma.Acik) pivot.localPosition = new Vector3(0f, hareket.merkezYuksekligi + hareket.GorselOfset, 0f);
+    }
 
-        bool izAcik = ucuyor && hareket.Hiz > izHizi;
-        if (izSag) izSag.emitting = izAcik;
-        if (izSol) izSol.emitting = izAcik;
+    // Gagasını öne uzatır (kapı, pano, eşya)
+    public void Uzan() => YerHareketi(klipUzanma);
+
+    // Önündeki kundağı gagasıyla alır. tutunca: gaga düğümü tuttuğu an; yerdeki kundağı o an gizlemek çağırana düşer.
+    // Kundak, leyleğin 0,55 m önünde yerde durmalıdır.
+    public void KundakAl(System.Action tutunca = null)
+    {
+        kundakTutulunca = tutunca;
+        kundakBekliyor = true;
+        if (!YerHareketi(klipKundakAlma)) KundagiTut();
+    }
+
+    bool YerHareketi(string klip)
+    {
+        if (hareket.AnlikDurum != LeylekHareket.Durum.Yerde || hareket.Hiz > yarimKalmaHizi || yigilma.Acik) return false;
+        tekSeferlik = klip;
+        tekSeferlikBaslangic = Time.time;
+        tekSeferlikBitis = Time.time + KlipSuresi(klip);
+        anlikDurum = "";
+        return true;
+    }
+
+    void KundagiTut()
+    {
+        kundakBekliyor = false;
+        kundak = true;
+        System.Action is_ = kundakTutulunca;
+        kundakTutulunca = null;
+        is_?.Invoke();
     }
 
     // Gövde animasyonu: sürekli durum + durum değişiminde tek seferlik geçiş klibi
@@ -220,7 +245,9 @@ public class LeylekModel : MonoBehaviour
             tekSeferlikBitis = tekSeferlik != null ? Time.time + KlipSuresi(tekSeferlik) : 0f;
             oncekiDurum = durum;
         }
+        if ((tekSeferlik == klipUzanma || tekSeferlik == klipKundakAlma) && hareket.Hiz > yarimKalmaHizi) tekSeferlik = null;
         if (tekSeferlik != null && Time.time >= tekSeferlikBitis) tekSeferlik = null;
+        if (kundakBekliyor && (tekSeferlik != klipKundakAlma || Time.time - tekSeferlikBaslangic >= kundakTutmaAni)) KundagiTut();
 
         string hedef = tekSeferlik ?? SurekliDurum(durum);
         if (hedef != anlikDurum)
@@ -290,7 +317,7 @@ public class LeylekModel : MonoBehaviour
     {
         switch (durum)
         {
-            case LeylekHareket.Durum.Yerde: return "Yer";
+            case LeylekHareket.Durum.Yerde: return donakaldi && hareket.Hiz < yarimKalmaHizi ? "Donakalma" : "Yer";
             case LeylekHareket.Durum.Havada: return "HavadaDusme";
             case LeylekHareket.Durum.Kalkis: return "Kalkis";
             case LeylekHareket.Durum.Kapaklanma:
@@ -325,8 +352,8 @@ public class LeylekModel : MonoBehaviour
         vurusAgirlik = Mathf.MoveTowards(vurusAgirlik, vuruyor ? 1f : 0f, dt / (vuruyor ? 0.05f : 0.12f));
         anim.SetLayerWeight(katmanVurus, vurusAgirlik);
 
-        // Kundak taşıma: boyun-baş-gaga katmanı
-        tasimaAgirlik = Mathf.MoveTowards(tasimaAgirlik, kundak ? 1f : 0f, dt / 0.25f);
+        // Kundak taşıma: boyun-baş-gaga katmanı; kundağı alırken boynu klip sürer
+        tasimaAgirlik = Mathf.MoveTowards(tasimaAgirlik, kundak && tekSeferlik != klipKundakAlma ? 1f : 0f, dt / 0.25f);
         if (tasimaAgirlik > 0f && !anim.GetCurrentAnimatorStateInfo(katmanTasima).IsName("Tasima")) anim.Play("Tasima", katmanTasima, 0f);
         anim.SetLayerWeight(katmanTasima, tasimaAgirlik);
 
@@ -374,29 +401,5 @@ public class LeylekModel : MonoBehaviour
         r.forceRenderingOff = true;
         r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         return r;
-    }
-
-    TrailRenderer Iz(Transform ucKemik, Transform el)
-    {
-        if (!ucKemik || !el) return null;
-        var t = new GameObject("Iz").transform;
-        t.SetParent(ucKemik, false);
-        t.position = ucKemik.position + (ucKemik.position - el.position).normalized * 0.25f;
-        var iz = t.gameObject.AddComponent<TrailRenderer>();
-        iz.time = izSuresi;
-        iz.widthMultiplier = izGenisligi;
-        iz.widthCurve = AnimationCurve.Linear(0f, 1f, 1f, 0f);
-        iz.minVertexDistance = 0.2f;
-        iz.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        iz.receiveShadows = false;
-        var renk = new Gradient();
-        renk.SetKeys(
-            new[] { new GradientColorKey(izRengi, 0f), new GradientColorKey(izRengi, 1f) },
-            new[] { new GradientAlphaKey(izRengi.a, 0f), new GradientAlphaKey(0f, 1f) });
-        iz.colorGradient = renk;
-        Shader s = Shader.Find("Sprites/Default");
-        if (s != null) iz.sharedMaterial = new Material(s);
-        iz.emitting = false;
-        return iz;
     }
 }

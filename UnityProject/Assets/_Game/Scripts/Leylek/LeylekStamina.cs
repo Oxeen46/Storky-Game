@@ -6,11 +6,11 @@ public class LeylekStamina : MonoBehaviour
     // Değerler
     [Header("Değerler")]
     public float havuz = 100f;
-    public float vurusMaliyeti = 10f;
+    public float vurusMaliyeti = 5f;
     [Tooltip("İleri itmenin saniye başına maliyeti.")]
-    public float itmeMaliyeti = 12f;
+    public float itmeMaliyeti = 9f;
     [Tooltip("İtme tavanının (18 m/s) üstünde ileri itmenin saniye başına maliyeti.")]
-    public float yuksekHizItmeMaliyeti = 25f;
+    public float yuksekHizItmeMaliyeti = 18.75f;
     [Tooltip("Süzülürken saniye başına dolum.")]
     public float suzulmeDolumu = 1f;
     [Tooltip("Konunca boştan doluya geçen süre (sn).")]
@@ -20,6 +20,9 @@ public class LeylekStamina : MonoBehaviour
     public float Deger { get; private set; }
     public float Oran => havuz > 0f ? Deger / havuz : 0f;
     public bool Bos => Deger <= 0f;
+    // Gösterge renkleri vuruş maliyetine bağlıdır: kırmızıda bir vuruşluk bile kalmamıştır, sarıda en çok üç vuruş kalmıştır
+    public bool Tukendi => Deger < vurusMaliyeti;
+    public bool Azaldi => Deger < vurusMaliyeti * 3f;
     // Stamina yetmediği için yapılamayan son hareketin zamanı (gösterge kırmızı yanıp söner)
     public float SonYetersizZaman { get; private set; } = -10f;
 

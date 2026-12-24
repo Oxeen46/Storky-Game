@@ -6827,6 +6827,7 @@ GameObject:
   - component: {fileID: 1017517531}
   - component: {fileID: 1017517530}
   - component: {fileID: 1017517529}
+  - component: {fileID: 1017517532}
   m_Layer: 0
   m_Name: AnaMenu
   m_TagString: Untagged
@@ -6890,6 +6891,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1017517532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017517528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d05ae216a6e6ee40a08b74fc7947c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GolgelendiriciIsitma
+  koleksiyon: {fileID: 0}
+  enCokBekleme: 8
 --- !u!1001 &1019581230
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10866,6 +10881,7 @@ MonoBehaviour:
   donusPayi: 50
   kareBasinaParca: 300
   kontrolAraligi: 0.25
+  kareBasinaSure: 1
 --- !u!4 &1620688971
 Transform:
   m_ObjectHideFlags: 0
@@ -15065,6 +15081,7 @@ GameObject:
   - component: {fileID: 2125955769}
   - component: {fileID: 2125955770}
   - component: {fileID: 2125955771}
+  - component: {fileID: 2125955772}
   m_Layer: 0
   m_Name: Leylek
   m_TagString: Untagged
@@ -15149,9 +15166,9 @@ MonoBehaviour:
   kosarakYukseklik: 4
   kanatAcmaYuksekligi: 3
   yercekimi: 6
-  pitchHizi: 70
+  pitchHizi: 105
   enFazlaPitch: 70
-  pitchDuzelmeHizi: 35
+  pitchDuzelmeHizi: 50
   cubukDonusHizi: 45
   yatisDonusEki: 90
   tersCubukAzalmasi: 0.6
@@ -15273,9 +15290,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   kanatVurusSuresi: 0.55
-  kanatVurusYuksekligi: 7
+  kanatVurusYuksekligi: 8.75
   vurusYukseklikHizi: 14
-  hizliVurusYuksekligi: 5
+  hizliVurusYuksekligi: 6.25
   kanatSonrasiMuafiyet: 0.5
   kanatAlcalmaDonusu: 0.3
   kanatYumusakligi: 0.35
@@ -15298,7 +15315,8 @@ MonoBehaviour:
   hareketliSicrama: {x: 4, y: 6.5}
   guvenliDusmeYuksekligi: 10
   dikCarpmaAcisi: 35
-  suSiyirmaOrani: 0.5
+  suBatmaOrani: 1
+  sigSuDerinligi: 0.45
   suYaklasmaOrani: 0.75
   suSiyirmaHizi: 10
   suKaplamasi: []
@@ -15321,9 +15339,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LeylekStamina
   havuz: 100
-  vurusMaliyeti: 10
-  itmeMaliyeti: 12
-  yuksekHizItmeMaliyeti: 25
+  vurusMaliyeti: 5
+  itmeMaliyeti: 9
+  yuksekHizItmeMaliyeti: 18.75
   suzulmeDolumu: 1
   konmaDolumSuresi: 2
 --- !u!114 &2125955766
@@ -15413,10 +15431,7 @@ MonoBehaviour:
   taklaHizi: 600
   yigilmaDonmeOrani: 0.6
   kirpmaAraligi: {x: 2, y: 6}
-  izHizi: 16
-  izSuresi: 0.35
-  izGenisligi: 0.035
-  izRengi: {r: 1, g: 1, b: 1, a: 0.55}
+  donakaldi: 0
 --- !u!114 &2125955770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15452,6 +15467,30 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &2125955772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6bcab15014a5db45a1c21033ff2c88d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeylekEfektleri
+  izMalzemesi: {fileID: 2100000, guid: 597d1ef33eb2189419969eef04c0d9cf, type: 2}
+  cizgiMalzemesi: {fileID: 2100000, guid: 0e286cf5aa372ad4d9ff0b03714aaf7a, type: 2}
+  suIziMalzemesi: {fileID: 2100000, guid: 2924a9df17479e44ba588c98154ee1ff, type: 2}
+  damlaMalzemesi: {fileID: 2100000, guid: 720bfd93be7bbfe4f9a7293e520428b0, type: 2}
+  izHizi: {x: 16, y: 32}
+  izSuresi: {x: 0.9, y: 0.55}
+  izGenisligi: {x: 0.07, y: 0.03}
+  izRengi: {r: 0.94, g: 0.98, b: 1, a: 0.34}
+  cizgiHizi: {x: 35, y: 40}
+  cizgiGecisi: 0.35
+  suIziYuksekligi: 2.5
+  damlaYuksekligi: 0.35
 --- !u!1001 &2132291335
 PrefabInstance:
   m_ObjectHideFlags: 0

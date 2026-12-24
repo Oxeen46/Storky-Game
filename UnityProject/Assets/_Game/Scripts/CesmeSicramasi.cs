@@ -72,7 +72,7 @@ public class CesmeSicramasi : MonoBehaviour
     }
 
     // Sekiz yüzlü damla
-    static Mesh Damla()
+    public static Mesh Damla()
     {
         if (damla != null) return damla;
         Vector3[] k = { Vector3.up * 0.6f, Vector3.right * 0.5f, Vector3.forward * 0.5f, Vector3.left * 0.5f, Vector3.back * 0.5f, Vector3.down * 0.5f };
