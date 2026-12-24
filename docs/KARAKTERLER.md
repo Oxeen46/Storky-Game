@@ -8,7 +8,7 @@ Kapsam: iskeleti ve animasyonu olan bütün canlılar. Bitkiler ve eşyalar böl
 
 ## 1. Canlı listesi
 
-**Durum (Oturum 44):** 35 insan, 22 kuş ve 19 leylek modeli Unity'de; 68'i açık dünyada, 5'i fabrikada. Omar, Janice ve Simoné yalnızca fabrikadadır. Dünyada olmayanlar: Mayor Rosa (final), Müfettiş ve Baby Basket kuryesi (görevleriyle).
+**Durum (Oturum 45):** adı olan 35 insan, 22 kuş ve 19 leylek modeline 730 kalabalık modeli eklendi (496 insan, 176 kuş, 58 leylek). Açık dünyada 835 canlı var: 678'i yerde, 157'si gökte; fabrikada 5 kişi. Omar, Janice ve Simoné yalnızca fabrikadadır. Dünyada olmayanlar: Mayor Rosa (final), Müfettiş ve Baby Basket kuryesi (görevleriyle).
 
 Aşağıdaki 1a–1c ilk plandır ve hikâyedeki rolleri anlatır; dünyadaki kişilerin tam listesi 1d'dedir. Öncelik: **1** ana hikâye, **2** kalabalık ve satıcılar, **3** yan görevler.
 
@@ -67,7 +67,7 @@ Ayrı model olmayan türevler: ördek yavrusu (`Ordek01`'in kısa boyunlu, iri b
 
 ### 1d. Dünyadaki kişiler
 
-Safa Oturum 44'te onayladı; az gelirse artırılır. Tam liste (dosya adı, kim, beden, görünüş, yer, hareket) [KarakterListesi.json](../Kaynak/Dunya/KarakterListesi.json)'dadır ve Mayor Rosa ile 71 modeldir: 4 hazır leylek, 10 yeni leylek sürümü, 57 yeni model.
+Aşağıdaki tablo Oturum 44'ün 68 kişisidir. Safa az bulduğu için Oturum 45'te kalabalık eklendi; onun dağılımı tablonun altındadır. Tam liste (dosya adı, kim, beden, görünüş, yer, hareket) [KarakterListesi.json](../Kaynak/Dunya/KarakterListesi.json)'dadır ve Mayor Rosa ile 71 modeldir: 4 hazır leylek, 10 yeni leylek sürümü, 57 yeni model.
 
 | Villamar | Kişi | Featherby ve diğer | Kişi |
 | --- | ---: | --- | ---: |
@@ -79,14 +79,28 @@ Safa Oturum 44'te onayladı; az gelirse artırılır. Tam liste (dosya adı, kim
 | Mahalleler | 2 | Keşif adaları (ada başı 1) | 4 |
 | | | Gökyüzü | 6 |
 
+**Kalabalık (Oturum 45):** yerleri `CanliKalabalik.mjs` seçer.
+
+| Villamar | Kişi | Featherby ve keşif adaları | Canlı |
+| --- | ---: | --- | ---: |
+| Yürüyenler (sokak, meydan, park, rıhtım, kır) | 126 | Yürüyen kuş ve leylekler | 49 |
+| Ayaküstü sohbet edenler | 89 | Sohbet edenler | 40 |
+| Banklar | 70 | Banklar | 27 |
+| Kafeler | 34 | Fabrika avlusu ve kargo | 18 |
+| Pazar: her tezgâhta satıcı, önünde müşteri | 22 | Kafeler | 16 |
+| Sahil: şezlong, kumdan kale, kıyıda gezen | 19 | Bahçeyi eşeleyenler | 10 |
+| Tarla, bağ ve bostanda çalışanlar | 19 | Tezgâhlar | 7 |
+| Koşan çocuklar | 19 | Keşif adaları (4 ada) | 43 |
+| İskelede balık tutanlar | 8 | Gökyüzü: leylek katarı, martı, kırlangıç, serçe sürüleri | 151 |
+
 - **Beden:** İnsanda 5 siluet (erkek, kadın, iri, çocuk, yaşlı), kuşta 3 gövde (küçük, orta, su kuşu) ve hazır leylek. Kişi = beden + saç veya şapka + kıyafet + renk + boy. Birebir aynı görünen iki kişi olmaz; betik denetler.
 - **Oturan hep oturur, yürüyen hep yürür.** Kimse bir işten ötekine geçmez.
-- **Yürüyenler (14):** Kapının önünde belirir, önceden çizilip engellere karşı denenmiş rotayı izler, bir yerde 5–10 saniye durur, başka bir kapıda kaybolur, az sonra başka kapıdan çıkar. Anlık yol bulma yok, kapı açılmaz. Herkesin kendi turu var. Storky önüne geçerse durup bakar, ~6 saniye sonra devam eder.
+- **Yürüyenler:** Kapının önünde belirir, önceden çizilip engellere karşı denenmiş rotayı izler, bir yerde 5–10 saniye durur, başka bir kapıda kaybolur, az sonra başka kapıdan çıkar. Anlık yol bulma yok, kapı açılmaz. Herkesin kendi turu var. Durağa yaklaşırken yavaşlar; karşıdan gelene yol verir. Parkta, meydanda ve kıyıda gezenlerin kapısı yoktur, kapalı bir turda dolaşır. Storky önüne geçerse durup bakar, ~6 saniye sonra devam eder.
 - **Çarpışma yok:** Storky kalabalığa çarpıp yanmaz.
-- **Performans (RX 560'ta ölçülecek):** en yakın 25 kişi tam hareketli, uzaktaki sabitler donar, görünen yürüyen donmaz, ~150 m sonrası görünmez, gölge yalnızca yakında.
+- **Performans (RX 560'ta ölçülecek):** en yakın 45 kişi tam hareketli, uzaktaki sabitler donar, görünen yürüyen donmaz, ~150 m sonrası görünmez, gölge yalnızca yakında.
 - Gece sokaklar boştur; yalnızca StorkWorks çalışır, hamaktaki baba uyur. Keşif adalarında insan yoktur.
-- Kişiler bölge sahnesine değil ayrı sahneye konur (TEKNIK bölüm 1). Yer, duruş ve turlar `Kaynak/Dunya/CanliYerlesim.json`'dadır.
-- **Tur yapanlar:** Yuruyen01, 02, 04–08, KizCocuk01, LeylekIsci06, Kurye02, SivilLeylek03, Kuzgun01, Ordek03, Kizilgerdan01.
+- Kişiler bölge sahnesine değil ayrı sahneye konur (TEKNIK bölüm 1). Yer, duruş ve turlar `Kaynak/Dunya/CanliYerlesim.json` (elle) ve `CanliKalabalik.json` (üretilen) dosyalarındadır.
+- **Elle yazılan turlar (14):** Yuruyen01, 02, 04–08, KizCocuk01, LeylekIsci06, Kurye02, SivilLeylek03, Kuzgun01, Ordek03, Kizilgerdan01.
 
 ### 1e. Bekleyenler
 
@@ -153,7 +167,7 @@ Vertex başına en fazla 4 kemik. Göz kırpma, ağız açma ve konuşana dönme
 | --- | --- | --- |
 | Leylek gövdesi | Storky'nin klipleri; ek: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`, `Calisma`, `Oturma` | Çizgi roman pozları (KARARLAR) |
 | Kuşlar (3 gövde ayrı) | `Bekleme`, `Yurume`, `Konusma`, `Selam`, `EtrafaBakma`, `Gagalama`, `Saticilik`, `Oturma`, `OturmaKonusma`, `YerdeOturma`, `KanatCirpma`, `Suzulme` | Pip'in kuzeni `Calgi` · görevlerle: yavru kuş `IpCekme`, ördek yavrusu `Kosma` |
-| İnsanlar (hepsi paylaşır) | `Bekleme`, `EtrafaBakma`, `Yurume`, `Kosma`, `Konusma`, `Anlatma`, `Selam`, `Oturma`, `OturmaIcme`, `OturmaSohbet`, `OturmaUyuklama`, `Yatma`, `Saticilik`, `Tezgah`, `Supurme`, `Sulama`, `BalikTutma`, `AgOnarma`, `KumOynama`, `Calgi` | Görevlerle: Lucia `ResimYapma`, Rossi ve Bianchi `Tartisma`, baba `UykudaDonme` |
+| İnsanlar (hepsi paylaşır) | `Bekleme`, `EtrafaBakma`, `Yurume`, `Kosma`, `Konusma`, `Anlatma`, `Selam`, `Oturma`, `OturmaIcme`, `OturmaSohbet`, `OturmaUyuklama`, `Yatma`, `Saticilik`, `Tezgah`, `Supurme`, `Sulama`, `BalikTutma`, `AgOnarma`, `KumOynama`, `Calgi`, `Capalama`, `Toplama` | Görevlerle: Lucia `ResimYapma`, Rossi ve Bianchi `Tartisma`, baba `UykudaDonme` |
 
 **İnsan çizgi roman pozları (tek kare):** `PozOrtme` (üstünü örtme), `PozOpme` (alnından öpme), `PozYatma`, `PozUyanma` (yatakta doğrulma), `PozSasirma`, `PozBaygin`, `PozKucaklama` (kundağı kucaklama).
 

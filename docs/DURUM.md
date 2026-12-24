@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 44](oturumlar/Oturum-41-45/Oturum-44.md) · Yaşayan dünya: karakterler, hareketli eşyalar ve 38 hata notu
+**Son oturum:** [Oturum 45](oturumlar/Oturum-41-45/Oturum-45.md) · Kalabalık dünya: 835 canlı, düzelen yürüyüş ve oturuşlar, taşıyan bantlar, yüksek termikler
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
@@ -14,14 +14,14 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, 12 termik, checkpoint çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
 | Arayüz | Ana menü, basit duraklatma menüsü, ayarlar, tuş değiştirme, How to Play, harita (ışınlanmalı test sürümü). |
-| Karakterler | 35 insan, 22 kuş ve 19 leylek modeli. Dünyada 68 kişi (14'ü evinden çıkıp tur atıyor), gökyüzünde kuşlar, fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle gelir. Diyalog kodu yok. |
+| Karakterler | Adı olan 76 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle gelir. Diyalog kodu yok. |
 | Ses, görev, ara sahne | Başlanmadı. |
 
 Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebilir (Safa, Oturum 13).
 
 ## Yol haritası (Safa, Oturum 42)
 
-0. **Test (sonraki oturumun başı):** Safa Oturum 44'ü test etmedi; sonuçlar sonraki oturumda konuşulur. Beklenenler: yeni build'i alıp yaşayan dünyayı gezmesi, RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
+0. **Test (sonraki oturumun başı):** Safa Oturum 45'in kalabalığını, yürüyüşleri, oturuşları, bantları ve yeni termik yüksekliklerini gezer. RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
 1. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Üretimden önce ses listesi yeni NPC'lere göre güncellenir: Fountain Square'deki mandolin çalan müzisyenin sesi eklenecek; süpürme, sulama gibi iş seslerine bakılacak. Sesler gelince ses altyapısı kurulur.
 2. **Görev ve hikâyenin oyuna bağlanması.**
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması, hızlı uçarken ekran kenarında rüzgâr çizgileri (KARARLAR "Hız hissi"; oyunda henüz yok).
@@ -42,6 +42,8 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - **Fabrika bayrak direği:** 16 m/s üstünde çarpmak yanma; böyle kalsın mı?
 
 **Uçuş ve su**
+- **Termik görünüşü (Safa, Oturum 45):** değişecek; sınırları daha net çizilecek. Nasıl olacağı konuşulacak (KARARLAR şimdi "sınır çizgisi yok" diyor).
+- **Termik yükseklikleri:** Safa artırılmasını istedi; 120 / 90 / 60 m yerine 180 / 135 / 90 m yapıldı. Sayılar beğenilirse KARARLAR "Termik sınıfları" güncellensin.
 - **Dik yamaca konma (Oturum 44, hata notu 13):** 50–70° yamaca yavaşça yaslanan leylek artık 0,15 sn sonra konup aşağı kayıyor. KARARLAR "Çarpma" ise konulamayan dik yüzeye yavaş değmenin hiçbir şey yapmadığını söyler. Öneri: test beğenilirse KARARLAR değişsin.
 - **Sallanan teknede sıkışma (Oturum 44):** içeride kalan leylek 0,3 sn sonra dışarı sıçrıyor, suya düşebiliyor. Öneri: kalsın.
 - Kıyıdan suya yürüyerek girme ve suya batma derinliği (fikir: leylek ancak tamamen batınca düşsün).
@@ -51,6 +53,7 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
 
 **Hikâye ve karakterler**
+- **Kalabalık:** KARARLAR 70 kişi diyor; dünyada 835 canlı var. Öneri: test beğenilirse KARARLAR güncellensin.
 - Keçi ve kedi çıkınca *Bella the Goat* ve *Sleepy Biscotti* ne olacak?
 - Canyon Rally rakibi (öneri: Baby Basket kuryesi); Fort Ghost görevini kim verir (öneri: iskeledeki martı).
 - Ada başına 3 kartpostal yerine dünyada 50 gizli kartpostal (öneri).
@@ -66,6 +69,7 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 
 Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller/MODEL_TAKIP.md`'de de durur.
 
+- **Oturum 45:** kalabalık modelleri (Halk001–496, Kus001–176, Leylek001–058) ve Capa01.
 - **Oturum 44:** bütün karakterler (35 insan, 22 kuş, 10 yeni leylek sürümü), EkmekTezgahi01, çatısı onarılan 80 bina, evin mutfak ve banyosu, fabrika bandı ve makineleri.
 - **Oturum 42:** fabrikanın yeni içi (`KararAlinmadi/2026-12-23`; beğenilirse `Begendim`e).
 - **Oturum 40:** Battaniye01, NotaSehpasi01, KampCadiri01, KampAtesi01, Durbun01, HasirSemsiye01, PlajBari01, YuzenSal01, KumtasiDuvar01, KumtasiKose01, KumtasiSutun01.
@@ -81,12 +85,15 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 4. RX 560'ta FPS; çok uzaktaki bulutların yükü.
 5. Klavyedeki takılma sürüyor mu (F2 kare süresini gösterir).
 
-**Yaşayan dünya (Oturum 44)**
+**Yaşayan dünya (Oturum 44–45)**
 1. Hata notları part 2'deki 38 yer: düzelmiş mi.
-2. Kişiler: yerleri, sayıları, yürüyenlerin turu, birbirine benzeyen var mı.
-3. Storky yürüyenin önünde durunca kişi durur, biraz sonra devam eder; bu davranış iyi mi.
-4. Sallanan tekneye konulmaz: yana kayılır, içinde sıkışınca dışarı sıçranır. His nasıl?
-5. Dik yamaca yavaşça yaslanınca konulur ve aşağı kayılır; istemeden konma oluyor mu.
+2. Kalabalık: hangi yer hâlâ boş, hangisi fazla dolu; birbirine benzeyen göze batıyor mu.
+3. Yürüyüş hızı ve adımlar; bankta, kafede, şezlongda oturanlar.
+4. Bantlar (fabrikanın içi ve dışarıdaki Cradle Conveyor): üstünde durunca taşıma hızı iyi mi.
+5. Termiklerin yeni yüksekliği.
+6. Storky yürüyenin önünde durunca kişi durur, biraz sonra devam eder; bu davranış iyi mi.
+7. Sallanan tekneye konulmaz: yana kayılır, içinde sıkışınca dışarı sıçranır. His nasıl?
+8. Dik yamaca yavaşça yaslanınca konulur ve aşağı kayılır; istemeden konma oluyor mu.
 
 **Dünya**
 1. Ev ve fabrika pencerelerinden manzara, yürürken; fabrikanın yeni içi.
@@ -103,6 +110,11 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 
 **Belgeler**
 - **GDD düzenlenecek (Safa, Oturum 43):** şirket içi terfi rekabetini anlatıyor; hikâyenin son hâlinde yok, tek rakip Baby Basket. Aynı anda AGENTS ve KARARLAR'daki kaynak sırası da ele alınır (öneri: KARARLAR, GDD'nin üstüne çıksın).
+
+**Leylek (Safa, Oturum 45)**
+- Hareketleri ve mekanikleri cilalanacak; ayrıntı konuşulacak.
+- Kalan animasyonları: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma` klipleri hazır ama Storky oyunda kullanmıyor (Safa bakacak); 10 çizgi roman pozu yapılmadı (KARARLAR "Leylek animasyonları").
+- Simoné'nin oturup kalkma animasyonu yok: hikâyede başka yerde gerekince ekran karanlıkken taşınır.
 
 **Kod ve ayar**
 - L3 + R3 Unity'nin Rendering Debugger ekranını açıyor; kapatılacak.

@@ -27,12 +27,14 @@ Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat e
 | Pencere görüntüleri | Play'e gir, ana menüde de Play'e bas, sonra `Storky/Ic mekan/Pencere goruntulerini cek`. Uzaklık da çekilir (`<Ad>_Uzaklik.exr`); kayma miktarı `_Kayma` (evde 0,55). |
 | Dünya denetimi | `DunyaDenetim.cs` sıkışma, havada duran ve yoldaki eşyayı listeler. |
 
-**Yaşayan dünya (Oturum 44):** kişilerin yeri `Kaynak/Dunya/CanliYerlesim.json`'dadır (alanlar dosyanın başında yazar).
+**Yaşayan dünya (Oturum 44):** kişilerin yeri `Kaynak/Dunya/CanliYerlesim.json`'dadır (alanlar dosyanın başında yazar). Kalabalık (Oturum 45) `CanliKalabalik.json`'dadır; elle düzenlenmez, `node Kaynak/Dunya/CanliKalabalik.mjs` üretir: tezgâhın arkasına satıcı, banka ve masaya oturan, tarlaya çiftçi, iskeleye balıkçı koyar, sohbet gruplarını ve turları yazar. Dizici iki dosyayı birleştirir. Yeni bir eşya kendiliğinden kişi alır; sayıları dosyadaki satırlardan değiştir, sonra diz.
 - `Storky/Dunya/Canlilari diz` sahneyi baştan kurar; bütün bölgeler açık olmalıdır. Sabit kişi bir eşyaya (`capa`) göre yazılır ve eşyayla birlikte gider; eşya 3 m içinde bulunamazsa konsola yazar. Fabrikadakiler `Fabrikadaki canlilari diz` ile kurulur; iç mekân sahneleri yeniden kurulunca kendiliğinden çalışır.
 - Yürüyenin turu düzenlerken aranır (`CanliYolu`: 0,5 m ızgara, taş zemin tercihli) ve sahneye yazılır; oyunda yol araması yoktur.
-- Çalışma: `Canli` (uzaklık düzeyi, baş çevirme), `Koylu` (insan ve küçük kuş), `LeylekNpc`, `Yuruyen`, `GokTuru`; düzeyi `CanliYonetici` verir (en yakın 25 tam hareketli). Elde eşya: `KoyluEsya` kurar, `ElAyak` elleri tutma yerine götürür; olta ipi `OltaIpi`.
+- Çalışma: `Canli` (uzaklık düzeyi, baş çevirme), `Koylu` (insan ve küçük kuş), `LeylekNpc`, `Yuruyen`, `GokTuru`; düzeyi `CanliYonetici` verir (en yakın 45 tam hareketli; görünen yürüyen hep tam). Görünmeyen canlının bileşeni kapanır, yönetici yaklaşınca açar; görünmeyen yürüyen ve uçan 0,4 sn'de bir ilerler. Bunlar kalabalığın yükünü belirgin düşürdü, kaldırma.
+- **Adım kayması:** animasyon hızı = yürüme hızı / klibin doğal hızı. Klip değişirse doğal hız ölçülüp yazılır (insan ve kuş `KoyluKurucu`, leylek `yurumeDogalHiz`); denetimde yere basan ayağın hızı gövde hızının %20'sini geçmemeli.
+- **Oturma:** kalça koltuğun ön kenarına göre konur (`OnKenar`); baldır koltuğa giriyorsa kişi öne kayar. Uzun etekli kişi oturtulmaz (`InsanKalabalik.json` `uzun`). Elde eşya: `KoyluEsya` kurar, `ElAyak` elleri tutma yerine götürür; olta ipi `OltaIpi`.
 
-**Hareketli eşya (Oturum 44):** hareket eden parça modelde ayrı nesnedir (`Kaynak/Blender/MakineParca.py`; kaynağı parçası ayrılmamış eski FBX'tir, kendi çıktısında ikinci kez çalışmaz). Hız, eksen ve buhar tablosu `EsyaHareketKurucu`'dadır, oyunda `EsyaHareketi` ve `BantYuku` oynatır. Tablo değişince o prefab ya da iç sahne yeniden kurulur.
+**Hareketli eşya (Oturum 44):** hareket eden parça modelde ayrı nesnedir (`Kaynak/Blender/MakineParca.py`; kaynağı parçası ayrılmamış eski FBX'tir, kendi çıktısında ikinci kez çalışmaz). Hız, eksen ve buhar tablosu `EsyaHareketKurucu`'dadır, oyunda `EsyaHareketi` ve `BantYuku` oynatır. Tablo değişince o prefab ya da iç sahne yeniden kurulur. Üstündekini taşıyan bant `TasiyanBant` bileşenini de alır (yön ve hız); Storky üstünde durunca birlikte ilerler.
 - Shader hareketleri `Dunya.shader`'dadır: `_DALGA` bayrak, `_ASILI` ipe asılı bez, `_BITKI` rüzgârda bitki (75 m'den sonra durur), `_BANT` kayan bant yüzü, `_AKAN_SU` çeşme (`_SuSiklik` küçük kurnada büyütülür). Hangi modelin bitki sayıldığı `YerlesimPrefabKurucu` `bitkiler`'dedir (tam ad yazılır; "Zeytin" gibi ön ek küpleri de yakalar).
 - Buhar `BacaDumani`'dır; `yukselme` 0'dan büyükse küçük buhar olur.
 - `EsyaHareketi` taşıyan nesneye konulmaz: leylek yana kayar, içinde sıkışırsa 0,3 sn sonra dışarı sıçrar (`hareketliSicrama`), üstünde checkpoint kaydedilmez (`LeylekHareket.HareketliMi`).
@@ -86,6 +88,8 @@ Renk, ölçü ve aksesuar `KADRO` sözlüğündedir. Percy'nin ölçüsü farkl�
 
 **Eldeki eşyalar:** `ElEsyasi.py` (süpürge, olta, fincan, tepsi, ağ); merkez tutma yeridir, kişiye `KoyluEsya` bağlar.
 
+**Kalabalık kadrosu (Oturum 45):** `InsanKalabalik.py` (Halk001–496), `KusKalabalik.py` (Kus001–176), `LeylekKalabalik.py` (Leylek001–058), kullanım `-- <çıktı klasörü> <Ad,Ad ya da *>`. Kişiyi sabit tohumla seçer, benzerini atlar; listenin sonuna eklemek öncekileri değiştirmez. Çok kişi üretirken adları 3–4 Blender'a böl. FBX'ler gelince: Refresh → `Storky/Koylu kadrosunu kur` ve leylek kadrosu → diz.
+
 Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur; hamakta yatan bezin en alçak yerinden 7 cm yukarı ve 7° ayak ucu kalkık konur.
 
 **Önizleme videosu:** geçici kamera ve güneşle EEVEE, 480 px, `media_type` VIDEO + MPEG4/H264; bitince geçici nesneler silinir, blend kaydedilmez. Örnekler `Others/Storky-Others/Varliklar/Storky/Animasyonlar/`.
@@ -102,7 +106,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 | `LeylekModel` | Animasyon geçişleri, eğim, yatış, takla, iz çizgileri | Geçişler kodla (CrossFade); üst katmanlar Vurus, Tasima, Goz |
 | `LeylekYigilma` | Kazada fizikle yığılma | Eklem sınırları `parcalar` |
 | `LeylekSuUyarisi` | Su damlacıkları ve titreşim | |
-| `Termik` | Yükselten hava | Güç 15 m/s, kenar oranı 1 |
+| `Termik` | Yükselten hava | Güç 15 m/s, kenar oranı 1; tepe 180 / 135 / 90 m |
 
 **Zıplama ve kalkış:** zıplama 9,9 m/s, erken bırakınca 3,5'e kesilir; tampon 0,5 m / 0,5 sn. Yükselirken yer çekimi 20, düşerken 12 m/s². Kalkış duruştan 6 m, koşarak 4 m.
 
@@ -135,7 +139,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 ## 5. Test ve ölçüm
 
 - **Karar ölçümü yalnızca derlemede yapılır** (MODEL_STANDARDI bölüm 14). Derleme `-olcumTuru` ile açılınca kendi kendine ölçüp kapanır; ek bayraklar `-goruntu`, `-ucus`, `-denemeler`. Kayıtlar `Others/Storky-Others/Olcumler/`'e konur, `Storky/Olcum haritasi` ile açılır.
-- **Son ölçüm (Oturum 44, 1080p, VSync kapalı, RTX 4060 Laptop, Unity editörü açıkken):** kare ortalaması 2,37 ms (en ağır yer Featherby sokağı, 3,56 ms), GPU 0,81 ms, en çok 1,46 M üçgen, bellek ~1.180 MB, yükleme 4,7 sn. 68 kişi ve hareketli eşyalar dahil; Oturum 41'de ortalama 2,18 ms'ydi. RX 560'ta ölçülmedi.
+- **Son ölçüm (Oturum 45, 1080p, VSync kapalı, RTX 4060 Laptop, Unity editörü açıkken):** kare ortalaması 3,00 ms (en ağır yer Villamar sokağı ve Olive Groves, 3,64 ms), GPU 1,14 ms, en çok 1,48 M üçgen, bellek ~1.340 MB. 835 canlı dahil; Oturum 44'te 68 kişiyle 2,37 ms, Oturum 41'de 2,18 ms'ydi. RX 560'ta ölçülmedi.
 - **Kademeler kurulurken kullanılacak GPU kazançları:** MSAA 4x → 2x %10, SSAO kapalı %7, gölge 2048 %6, çim kapalı %10.
 - **Uçuşu ajan nasıl dener:** Play'de `script eval` ile sanal gamepad eklenir (`InputSystem.AddDevice<Gamepad>`), tetikler `leftTrigger` / `rightTrigger` değeriyle verilir. Komutlar arası gecikme ~0,5 sn'dir; kısa basış böyle denenemez, kalkış yansımayla `KalkisBaslat` çağrılarak başlatılır. Tekrarlanabilir ölçüm için bileşenler kapatılıp `UcusGuncelle` sabit adımla çağrılır. Bitince sanal gamepad silinir, Run In Background kapatılır.
 - **Hata notları:** test edenlerin klasörü `Others/Storky-Others/HataNotlari/<kişi>/`'ye açılır, `Storky/Dunya/Hata notlari` penceresinde listelenir.

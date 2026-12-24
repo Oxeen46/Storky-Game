@@ -26,7 +26,7 @@ Yedinci adım keşif adalarıdır (Oturum 40, `KesifAdalari.mjs`): Twisty Canyon
 
 Son adım düz yerdir (Oturum 44, `DuzYer.mjs`): bank, masa, fıçı, salıncak, dondurma arabası gibi ayaklı eşya eğimde yan yatmaz. Önce 11 m içindeki düz yere, yoksa 18 m içindeki en düz yere kayar; orası da 7°'den dikse kalkar. Tek başına yeniden çalıştırılabilir. Kulübe, kuyu ve araba gibi ağır eşyayı dizici alçak köşesine gömer.
 
-Kişiler bu zincirde değildir: `CanliYerlesim.json` onları eşyaya göre yazar, eşya kayınca kişi de kayar (TEKNIK bölüm 1). Bir eşya 3 m'den çok yer değiştirirse dosyadaki `yakin` güncellenir.
+Kişiler bu zincirde değildir: `CanliYerlesim.json` (elle) ve `CanliKalabalik.json` (`CanliKalabalik.mjs` üretir) onları eşyaya göre yazar, eşya kayınca kişi de kayar (TEKNIK bölüm 1). Bir eşya 3 m'den çok yer değiştirirse elle yazılan dosyadaki `yakin` güncellenir; yerleşim zinciri çalıştıysa kalabalık yeniden üretilir.
 
 `Yerlesim_Uretilen.json`daki ek alanlar: `duzler` (kamp, yıkıntı, kaya altı için düzleştirilen yer; `sev` düzlükten yamaca geçiş boyudur), yapıda `sev` (aynı iş, tek yapı için), yolda `sivri: true` (patikanın iki ucu incelerek biter).
 
