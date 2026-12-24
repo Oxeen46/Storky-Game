@@ -226,8 +226,14 @@ public class LeylekHareket : MonoBehaviour
     public float dikCarpmaAcisi = 35f;
     [Tooltip("Modelin dikey boyunun bu oranı su altına girince leylek batar (1 = tamamı; Safa, Oturum 45).")]
     [Range(0f, 1f)] public float suBatmaOrani = 1f;
-    [Tooltip("Suyun içinde durulup yürünebilen en büyük derinlik (m); daha derine yürüyerek girilmez.")]
-    public float sigSuDerinligi = 0.45f;
+    [Tooltip("Dibi bu derinliğe kadar olan suda dibe basılır (m). Leyleğin boyundan büyük olmalı: tamamen batınca zaten yanar.")]
+    public float basilanSuDerinligi = 1.6f;
+    [Tooltip("Suda yürürken derinlik bu değere varınca hız en aza iner (m; leyleğin boyu kadar).")]
+    public float suYavaslamaDerinligi = 1.1f;
+    [Tooltip("En derin yerde yürüyüş hızının kalan oranı.")]
+    [Range(0.1f, 1f)] public float suEnAzHizOrani = 0.3f;
+    [Tooltip("Yürürken su bu derinliği geçince ekranda damla uyarısı çıkar (m).")]
+    public float suYuruyusUyarisi = 0.55f;
     [Tooltip("Modelin alt noktası suya boyunun bu oranı kadar yaklaşınca, henüz değmeden sıyırma başlar.")]
     [Range(0f, 1f)] public float suYaklasmaOrani = 0.75f;
     [Tooltip("Bu hızın üstünde suya değmeden de sıyırma sayılır (m/s).")]
@@ -461,6 +467,14 @@ public class LeylekHareket : MonoBehaviour
             Vector3 yon = Yon(yaw, 0f);
             float hedefHiz = istek.magnitude * (Kosuyor ? kosmaHizi : yurumeHizi);
             hedefHiz *= Mathf.Lerp(0.4f, 1f, Mathf.Clamp01(Vector3.Dot(yon, istek.normalized)));
+            // suda derinleştikçe yavaşlar; koşarak girince de hız hemen kesilir (su direnci), yoksa bir anda batılır
+            float suOrani = Mathf.Clamp01((SuYuzeyi() - transform.position.y) / suYavaslamaDerinligi);
+            if (suOrani > 0f)
+            {
+                float suSiniri = Mathf.Lerp(Kosuyor ? kosmaHizi : yurumeHizi, yurumeHizi * suEnAzHizOrani, Mathf.Sqrt(suOrani));
+                hedefHiz = Mathf.Min(hedefHiz, suSiniri);
+                yerHizi = Vector3.ClampMagnitude(yerHizi, suSiniri);
+            }
             Vector3 hedef = yon * hedefHiz;
             istenenYerHizi = hedefHiz;
             if (hizDegeri < 0.01f) yerHizi = Vector3.MoveTowards(yerHizi, hedef, yerIvmesi * dt);
@@ -475,6 +489,13 @@ public class LeylekHareket : MonoBehaviour
 
         if (!YerdeIlerle((yerHizi + kaymaHizi) * dt)) return;
         if (!BantlaIlerle(dt)) return;
+
+        // Suya yürüyerek girme: derinleşince damla uyarısı, model tamamen batınca yanma (Safa, Oturum 45)
+        if (SuYuzeyi() - transform.position.y > suYuruyusUyarisi)
+        {
+            SonSuTemasi = Time.time;
+            if (Batti()) { Kapaklan(true); return; }
+        }
 
         // Checkpoint: sabit yüzeyde 1 sn durunca
         if (yerHizi.sqrMagnitude < 0.01f && !zeminDik)
@@ -564,14 +585,13 @@ public class LeylekHareket : MonoBehaviour
         Vector3 yeni = konum + adim;
         if (!ZeminBul(yeni, basamak + 1f, out RaycastHit zemin))
         {
-            if (yeni.y <= denizSeviyesi + 0.05f) { yerHizi = Vector3.zero; return true; }
             transform.position = yeni;
             DusmeyeGec();
             return false;
         }
 
         float fark = zemin.point.y - konum.y;
-        bool su = SuMu(zemin.collider) || zemin.point.y < denizSeviyesi - sigSuDerinligi;
+        bool su = SuMu(zemin.collider) || zemin.point.y < denizSeviyesi - basilanSuDerinligi;
 
         // Eğim ayağın çevresinden ölçülür (tek üçgenin dikliği yanıltmasın; Safa, Oturum 18)
         Vector3 zn = ZeminNormali(yeni, zemin);
@@ -580,9 +600,16 @@ public class LeylekHareket : MonoBehaviour
         zeminDik = dik;
         if (dik) zeminYokus = new Vector3(zn.x, 0f, zn.z).normalized;   // yokuş aşağı yön
 
-        if (su || fark > basamak)
+        if (su)
         {
-            // derin suya veya yüksek basamağa girilmez (sığ suda yürünür)
+            // önü basılamayacak kadar derin: kenardan düşer gibi suya düşülür
+            transform.position = yeni;
+            DusmeyeGec();
+            return false;
+        }
+        if (fark > basamak)
+        {
+            // yüksek basamağa çıkılmaz
             yerHizi = Vector3.zero;
             return true;
         }
@@ -1064,7 +1091,7 @@ public class LeylekHareket : MonoBehaviour
         // su dibine değdi ama su durulamayacak kadar derinse konulmaz, batılır (küre değince ayak dibin altına inebilir; derinlik dipten ölçülür)
         float yukari = basamak + 0.5f;
         if (Physics.Raycast(transform.position + Vector3.up * yukari, Vector3.down, out RaycastHit dip, yukari + basamak, carpismaKatmanlari & ~(1 << suKatmani), QueryTriggerInteraction.Ignore)
-            && SuYuzeyi() - dip.point.y > sigSuDerinligi) { Kapaklan(true); return; }
+            && SuYuzeyi() - dip.point.y > basilanSuDerinligi) { Kapaklan(true); return; }
         bool zeminVar = ZeminBul(transform.position, basamak * 2f, out RaycastHit zemin);
         if (zeminVar && SuMu(zemin.collider)) return;   // ayağın altı derin su: suyun yüzüne konulmaz
         Vector3 yatay = durum == Durum.Ucus ? Yon(yaw, 0f) * hiz * Mathf.Cos(pitch * Mathf.Deg2Rad) : yerHizi;
@@ -1275,8 +1302,8 @@ public class LeylekHareket : MonoBehaviour
     {
         float yukari = basamak + 0.5f;
         if (!Physics.Raycast(ayak + Vector3.up * yukari, Vector3.down, out hit, yukari + asagiMesafe, carpismaKatmanlari, QueryTriggerInteraction.Ignore)) return false;
-        // sığ suda zemin suyun yüzü değil dibidir; derinse suyun kendisi döner
-        if (SuMu(hit.collider) && Physics.Raycast(hit.point + Vector3.up * 0.01f, Vector3.down, out RaycastHit dip, sigSuDerinligi + 0.01f, carpismaKatmanlari & ~(1 << suKatmani), QueryTriggerInteraction.Ignore)) hit = dip;
+        // basılabilen suda zemin suyun yüzü değil dibidir; derinse suyun kendisi döner
+        if (SuMu(hit.collider) && Physics.Raycast(hit.point + Vector3.up * 0.01f, Vector3.down, out RaycastHit dip, basilanSuDerinligi + 0.01f, carpismaKatmanlari & ~(1 << suKatmani), QueryTriggerInteraction.Ignore)) hit = dip;
         return true;
     }
 

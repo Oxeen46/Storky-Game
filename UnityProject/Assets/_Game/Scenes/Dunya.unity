@@ -15316,7 +15316,10 @@ MonoBehaviour:
   guvenliDusmeYuksekligi: 10
   dikCarpmaAcisi: 35
   suBatmaOrani: 1
-  sigSuDerinligi: 0.45
+  basilanSuDerinligi: 1.6
+  suYavaslamaDerinligi: 1.1
+  suEnAzHizOrani: 0.3
+  suYuruyusUyarisi: 0.55
   suYaklasmaOrani: 0.75
   suSiyirmaHizi: 10
   suKaplamasi: []

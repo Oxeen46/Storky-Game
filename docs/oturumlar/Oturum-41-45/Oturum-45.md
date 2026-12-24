@@ -22,7 +22,7 @@ Safa Oturum 44'ün yaşayan dünyasını oyunda gezdi: dünya boş ve cansız ge
 - **Kanat vuruşu** %25 daha çok yükseltiyor. **Burun** yukarı-aşağı daha keskin (70 → 105°/sn).
 - **Efektler:** kanat uçlarında uzun, saydam ve telli hava izi; 35 m/s üstünde ekran kenarlarında hız çizgileri.
 - **Suya yakınlık:** alçaldıkça sıklaşan dalga çizgileri, leyleğin gölgesi, halkalar, köpük izi ve damlalar.
-- **Suda yanma** yalnızca model tamamen batınca; 45 cm'ye kadar sığ suda durulup yürünüyor.
+- **Suda yanma** yalnızca model tamamen batınca; kıyıdan yürüyerek ve koşarak girilir, derinleştikçe yavaşlanır (denizde, gölde ve nehirde denendi).
 - **Storky animasyonları:** `Uzanma` (kapılarda çalışıyor), `KundakAlma` ve `Donakalma` (görevleri bekliyor).
 - Yeni hareketler: çapalama, toplama; yeni eşya: çapa.
 

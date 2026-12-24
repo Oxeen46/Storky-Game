@@ -45,7 +45,6 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - **Termik görünüşü (Safa, Oturum 45):** değişecek; sınırları daha net çizilecek. Nasıl olacağı konuşulacak (KARARLAR şimdi "sınır çizgisi yok" diyor).
 - **Dik yamaca konma (Oturum 44, hata notu 13):** 50–70° yamaca yavaşça yaslanan leylek artık 0,15 sn sonra konup aşağı kayıyor. KARARLAR "Çarpma" ise konulamayan dik yüzeye yavaş değmenin hiçbir şey yapmadığını söyler. Öneri: test beğenilirse KARARLAR değişsin.
 - **Sallanan teknede sıkışma (Oturum 44):** içeride kalan leylek 0,3 sn sonra dışarı sıçrıyor, suya düşebiliyor. Öneri: kalsın.
-- **Sığ suda yürüme (Oturum 45):** tamamen batma kuralı gelince leylek 45 cm'ye kadar suda durup yürüyebiliyor, daha derine yürüyerek girilmiyor. 0,45–1 m derinlikte dibe değince, tamamen batmadan da yanıyor (orada duramıyor). Öneri: böyle kalsın, KARARLAR'a yazılsın.
 - Termikte ileri hız kazanma.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
 - Kayıt ve checkpoint sisteminin nasıl değişeceği.
@@ -103,7 +102,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 **Hareket**
 1. Eve ve fabrikaya gamepad ile birkaç kez girip çıkma; dışarıda duvar ve çit diplerinde yürüme.
 2. Değişken zıplama, koşma 10 m/s, konma sınırı 16 m/s, stamina göstergesi, How to Play metni yeterli mi.
-3. Kanat izleri, 35 m/s üstü hız çizgileri; suda yakınlık hissi, sığ suda yürüme, tamamen batınca yanma, sıyırma damlacıkları. Gerçek PlayStation ve Nintendo kolu denenmedi.
+3. Kanat izleri, 35 m/s üstü hız çizgileri; suda yakınlık hissi, suya yürüyerek ve koşarak girme (kıyı dik; koşarken çok mu çabuk batıyor), tamamen batınca yanma, sıyırma damlacıkları. Gerçek PlayStation ve Nintendo kolu denenmedi.
 
 ## Yapılacaklar
 
