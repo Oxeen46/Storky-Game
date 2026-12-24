@@ -24,6 +24,7 @@ public abstract class Canli : MonoBehaviour
     protected Animator anim;
     protected Transform bas, boyun;
     Renderer[] ciziciler;
+    ElAyak uzuvlar;
 
     // Durum
     float bakisYan, bakisDikey;
@@ -62,6 +63,7 @@ public abstract class Canli : MonoBehaviour
         anim.keepAnimatorStateOnDisable = true;
         YerDegistirir = GetComponent<Yuruyen>() != null || GetComponent<GokTuru>() != null;
         ciziciler = GetComponentsInChildren<Renderer>(true);
+        uzuvlar = GetComponent<ElAyak>();
         foreach (var t in GetComponentsInChildren<Transform>(true))
         {
             if (t.name == "Bas") bas = t;
@@ -81,7 +83,9 @@ public abstract class Canli : MonoBehaviour
     // Animator kemikleri yazdıktan sonra
     protected virtual void LateUpdate()
     {
-        if (Seviye == Duzey.Tam) Bak();
+        if (Seviye != Duzey.Tam) return;
+        Bak();
+        if (uzuvlar != null) uzuvlar.Uygula();
     }
 
     // Uzaklık düzeyi
@@ -103,6 +107,7 @@ public abstract class Canli : MonoBehaviour
             anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             anim.Update(0f);
             anim.cullingMode = once;
+            if (uzuvlar != null) uzuvlar.Uygula();
         }
         anim.enabled = Seviye == Duzey.Tam;
         foreach (var r in ciziciler)

@@ -29,7 +29,7 @@ namespace Storky.Editor
         {
             string[] modeller = Modeller(insanKlasoru);
             foreach (string yol in modeller) TPozuYaz(yol);
-            var ac = Denetleyici("Insan", insanKlipleri, true);
+            var ac = Denetleyici("Insan", insanKlipleri);
             foreach (string yol in modeller)
                 if (yol != insanKlipleri) PrefabKur(yol, ac);
             AssetDatabase.SaveAssets();
@@ -48,7 +48,7 @@ namespace Storky.Editor
                 string ad = Path.GetFileNameWithoutExtension(yol);
                 if (!govde.TryGetValue(ad, out Govde g)) continue;
                 if (!denetleyici.TryGetValue(g.govde, out var ac))
-                    denetleyici[g.govde] = ac = Denetleyici("Kus" + g.govde, kusKlasoru + "/Kus" + g.govde + "_Animasyonlar.fbx", false);
+                    denetleyici[g.govde] = ac = Denetleyici("Kus" + g.govde, kusKlasoru + "/Kus" + g.govde + "_Animasyonlar.fbx");
                 PrefabKur(yol, ac, g);
             }
             AssetDatabase.SaveAssets();
@@ -70,18 +70,21 @@ namespace Storky.Editor
             {
                 name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale
             }).ToArray();
+            var eski = importer.humanDescription.skeleton;
+            if (eski.Length == poz.Length && !poz.Where((b, i) => b.name != eski[i].name || (b.position - eski[i].position).sqrMagnitude > 1e-9f
+                || Quaternion.Angle(b.rotation, eski[i].rotation) > 0.02f).Any()) return;      // degismedi
             importer.humanDescription = KarakterIceAktarici.InsanTanimi(yol == insanKlipleri ? 2 : 1, poz);
             importer.SaveAndReimport();
         }
 
-        // Denetleyici: yerinde yenilenir, silinmez (prefab baglari kopmasin). IK gecisi sol elin esyayi tutmasi icindir.
-        static AnimatorController Denetleyici(string ad, string klipYolu, bool ik)
+        // Denetleyici: yerinde yenilenir, silinmez (prefab baglari kopmasin)
+        static AnimatorController Denetleyici(string ad, string klipYolu)
         {
             string yol = animasyonKlasoru + "/" + ad + ".controller";
             var ac = AssetDatabase.LoadAssetAtPath<AnimatorController>(yol);
             if (ac == null) ac = AnimatorController.CreateAnimatorControllerAtPath(yol);
             var katmanlar = ac.layers;
-            katmanlar[0].iKPass = ik;
+            katmanlar[0].iKPass = false;
             ac.layers = katmanlar;
             var makine = ac.layers[0].stateMachine;
             var klipler = AssetDatabase.LoadAllAssetsAtPath(klipYolu).OfType<AnimationClip>().Where(k => !k.name.StartsWith("__")).ToList();
@@ -124,8 +127,13 @@ namespace Storky.Editor
                 icerik.transform.localScale = Vector3.one * kus.olcek;
                 if (kus.ucar) koylu.durus = "Suzulme";
             }
+            if (kus == null) koylu.klipHizi = insanKlipHizi;
+            KoyluEsya.Tak(icerik);
             PrefabUtility.SaveAsPrefabAsset(icerik, yol);
             PrefabUtility.UnloadPrefabContents(icerik);
         }
+
+        // Yurume klibinde yerdeki ayagin hizi / humanScale (olculdu)
+        const float insanKlipHizi = 1.58f;
     }
 }

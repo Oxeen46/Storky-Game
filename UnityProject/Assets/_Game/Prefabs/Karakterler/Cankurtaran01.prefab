@@ -99,6 +99,6 @@ MonoBehaviour:
   konusur: 0
   sohbetEsi: {fileID: 0}
   konusmaKlibi: Konusma
-  klipHizi: 1.23
-  solTutma: {fileID: 0}
+  klipHizi: 1.58
   kirpmaAraligi: {x: 2, y: 6}
+  kapanmaAcisi: 150

@@ -1,5 +1,101 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1401914135742583683
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8527405249040055777}
+  m_Layer: 0
+  m_Name: Tutma_Sag
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8527405249040055777
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401914135742583683}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 101531635923636250}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &495975407444310001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1398786155533896737}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      propertyPath: m_Name
+      value: Esya:Fincan01
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8527405249040055777}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+--- !u!4 &101531635923636250 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 944645e63fc534f4b9c451d9ee7928fa, type: 3}
+  m_PrefabInstance: {fileID: 495975407444310001}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1505264290291542986
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66,12 +162,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6f16448023b022b448ff5ec8aede8846, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 101531635923636250}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6f16448023b022b448ff5ec8aede8846, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4784613720323514412}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6f16448023b022b448ff5ec8aede8846, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5472398727223459402}
   m_SourcePrefab: {fileID: 100100000, guid: 6f16448023b022b448ff5ec8aede8846, type: 3}
+--- !u!4 &1398786155533896737 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6f16448023b022b448ff5ec8aede8846, type: 3}
+  m_PrefabInstance: {fileID: 1505264290291542986}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1739141747468228251 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6f16448023b022b448ff5ec8aede8846, type: 3}
@@ -99,6 +206,31 @@ MonoBehaviour:
   konusur: 0
   sohbetEsi: {fileID: 0}
   konusmaKlibi: Konusma
-  klipHizi: 1.23
-  solTutma: {fileID: 0}
+  klipHizi: 1.58
   kirpmaAraligi: {x: 2, y: 6}
+  kapanmaAcisi: 150
+--- !u!114 &5472398727223459402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739141747468228251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77a24b23cdfe4c34eba175814ad1f41e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElAyak
+  esya: {fileID: 101531635923636250}
+  yer: 1
+  sagTutma: {fileID: 8527405249040055777}
+  solTutma: {fileID: 0}
+  tamYon: 0
+  durus: {x: 0, y: 0, z: 0}
+  salinim: {x: 0, y: 0, z: 0}
+  salinimSuresi: 3
+  agizaEgim: 38
+  vurus: {x: 0, y: 0, z: 0}
+  vurusSuresi: 0.5
+  ayakIndir: 0
+  belKalkisi: 0

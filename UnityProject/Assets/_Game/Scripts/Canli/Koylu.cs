@@ -24,12 +24,8 @@ public class Koylu : Canli
     public string konusmaKlibi = "Konusma";
 
     [Header("Yürüyüş")]
-    [Tooltip("Yurume klibinin 1 hızda aldığı yol (m/sn).")]
-    public float klipHizi = 1.23f;
-
-    [Header("El")]
-    [Tooltip("Sol elin tuttuğu yer (eldeki eşyanın üstünde). İnsanda kullanılır.")]
-    public Transform solTutma;
+    [Tooltip("Yurume klibinin 1 hızda aldığı yol (m/sn); insanda boy ölçeği (humanScale) 1 iken.")]
+    public float klipHizi = 1.58f;
 
     [Header("Göz kırpma")]
     public Vector2 kirpmaAraligi = new Vector2(2f, 6f);
@@ -178,16 +174,6 @@ public class Koylu : Canli
         if (benimSiram == konusuyor) return;
         konusuyor = benimSiram;
         Gec(konusuyor ? konusmaKlibi : durus, false);
-    }
-
-    // Sol el eldeki eşyayı tutar (Animator katmanında IK açık)
-    void OnAnimatorIK(int katman)
-    {
-        if (solTutma == null) return;
-        anim.SetIKPositionWeight(AvatarIKGoal.LeftHand, 1f);
-        anim.SetIKRotationWeight(AvatarIKGoal.LeftHand, 0.8f);
-        anim.SetIKPosition(AvatarIKGoal.LeftHand, solTutma.position);
-        anim.SetIKRotation(AvatarIKGoal.LeftHand, solTutma.rotation);
     }
 
     // Göz ve ağız
