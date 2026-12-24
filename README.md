@@ -55,7 +55,7 @@ Gamepad önerilir. PlayStation ve Nintendo kolları da tanınır; tuşlar ayarla
 - [x] Uçuş, yerde hareket ve kamera
 - [x] Ana adalar ve keşif adaları
 - [x] Ana menü, ayarlar, harita, iki iç mekân
-- [ ] Yaşayan dünya: kuşlar, insanlar, karakterler
+- [x] Yaşayan dünya: kuşlar, insanlar, karakterler
 - [ ] Ses ve müzik
 - [ ] Görevler ve hikâye
 - [ ] Son rötuşlar
