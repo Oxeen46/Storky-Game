@@ -22,7 +22,7 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 ## Yol haritası (Safa, Oturum 42)
 
 0. **Test:** Safa Oturum 43'te yeni build aldı. Kendi testi, RX 560'lı masaüstünde FPS ve arkadaşın yeniden testi bekleniyor.
-1. **Yaşayan dünya:** bütün NPC'ler. Liste ve sıra [KARAKTERLER](KARAKTERLER.md)'de; 70 kişilik plan, B tarzı ve yeni model standardı onaylı (Oturum 44). Şimdi `HamakBaba01` testi (~3.000 ve ~5.000 üçgen), ardından `Pip01`. İnsan modelinden önce `KarakterIceAktarici` düzeltilecek: her karakteri Generic sayıyor, insan Humanoid olmalı.
+1. **Yaşayan dünya:** bütün NPC'ler. Liste ve sıra [KARAKTERLER](KARAKTERLER.md)'de; 70 kişilik plan, B tarzı ve yeni model standardı onaylı (Oturum 44). `HamakBaba01` testi hazır, **Safa'nın seçimi bekleniyor:** iki sürüm (A ve B, biri ~3.000 biri ~5.000 üçgen; hangisinin hangisi olduğu Safa seçince söylenir) `Dunya` sahnesinde Storky'nin yanında, `KarakterTesti` nesnesinde. Seçimden sonra ve her build'den önce `KarakterTesti` silinir, kaybeden sürüm kaldırılır. Onaydan sonra `Pip01`.
 2. **Ses ve müzik:** liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler. Üretimden önce ses listesi yeni NPC'lere göre güncellenir: Fountain Square'deki mandolin çalan müzisyenin sesi eklenecek; süpürme, sulama gibi iş seslerine bakılacak. Sesler gelince ses altyapısı kurulur.
 3. **Görev ve hikâyenin oyuna bağlanması.**
 4. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması, hızlı uçarken ekran kenarında rüzgâr çizgileri (KARARLAR "Hız hissi"; oyunda henüz yok).

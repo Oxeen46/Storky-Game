@@ -62,6 +62,13 @@ Renk, ölçü ve aksesuar `KADRO` sözlüğündedir. Percy'nin ölçüsü farkl�
 
 **Adım klipleri:** `Yurume` ve `Kosma` IK ile üretilir (`ADIM`, `adim_klibi`). Klibin doğal hızı yürümede 1,94, koşmada 4,38 m/s'dir; `ADIM` değişirse `LeylekModel`'deki `yurumeDogalHiz` ve `kosmaDogalHiz` de güncellenir.
 
+**İnsanlar:** yeni insan sırası:
+1. Model: `blender -b --factory-startup --python Kaynak/Blender/InsanUret.py -- <Ad> <3000|5000> <cikti.fbx>` → `Models/Karakterler/Insanlar/`. Ölçü `OLCU`, renk `RENK`, kişi `KADRO`. Çıktıda açık kenar ve dişli yüz 0 olmalı.
+2. Hareketler: `InsanHareketleri.py` Meshy'den inen GLB'leri (`Varliklar/InsanHareketleri/`) tek `Insan_Animasyonlar.fbx` yapar. T pozu alfabede ilk klip (`A_TPoz`) olmalı; Unity dosyanın duruşunu ilk klipten alır, yoksa bütün hareketler bozulur.
+3. Unity: `Storky > Insan kadrosunu kur` (T pozunu avatara yazar, `Insan.controller` ve prefab'lar). Model değişince yeniden çalıştırılır. Davranış `InsanNpc`'dedir (Bekleme, Yurume, Oturma, Yatma; göz kırpma, uyuma).
+
+Yürüme klibinin doğal hızı bu boyda 1,23 m/s'dir. Oturan 3 cm yukarı konur; hamakta yatan bezin en alçak yerinden 7 cm yukarı ve 7° ayak ucu kalkık konur.
+
 **Önizleme videosu:** geçici kamera ve güneşle EEVEE, 480 px, `media_type` VIDEO + MPEG4/H264; bitince geçici nesneler silinir, blend kaydedilmez. Örnekler `Others/Storky-Others/Varliklar/Storky/Animasyonlar/`.
 
 ## 3. Uçuş, yerde hareket, kamera

@@ -7,10 +7,13 @@ namespace Storky.Editor
     // Karakter modellerinin (Models/Karakterler) ice aktarma ayarlari: MODEL_STANDARDI bolum 8 ve 11.
     // Model FBX'i (or. Storky.fbx) kendi Generic avatarini kurar; animasyon FBX'i (*_Animasyonlar.fbx)
     // ayni iskeletin avatarini kopyalar ve klipleri adlandirir, donguleri isaretler.
+    // Insanlar (Models/Karakterler/Insanlar) Humanoid'dir: her model kendi avatarini kurar, hareketler
+    // Insan_Animasyonlar.fbx'ten ortak gelir ve her boya uyarlanir.
     public class KarakterIceAktarici : AssetPostprocessor
     {
         // Yollar
         const string karakterOnek = "Assets/_Game/Models/Karakterler/";
+        const string insanOnek = "Assets/_Game/Models/Karakterler/Insanlar/";
         const string animasyonSonEki = "_Animasyonlar.fbx";
         const string avatarKaynagi = "Assets/_Game/Models/Karakterler/Storky.fbx";
         const string percyOnek = "Percy";
@@ -22,11 +25,23 @@ namespace Storky.Editor
         {
             "Bekleme", "Yurume", "Kosma", "HavadaDusme", "Suzulme", "Itme", "Fren", "Parasut", "Batma",
             "BurunYukari", "BurunAsagi", "HizliSuzulme", "Tasima", "Kapaklanma",
-            "Konusma", "Sevinc", "Calisma"
+            "Konusma", "Sevinc", "Calisma",
+            "Oturma", "Yatma"
+        };
+
+        // Insan iskeleti: Unity Humanoid kemigi, bizim kemigimiz (InsanUret.py), hareket dosyasindaki kemik (Meshy)
+        static readonly string[,] insanKemikleri =
+        {
+            { "Hips", "Kalca", "Hips" }, { "Spine", "Omurga", "Spine02" }, { "Chest", "Gogus", "Spine01" }, { "UpperChest", "", "Spine" },
+            { "Neck", "Boyun", "neck" }, { "Head", "Bas", "Head" },
+            { "LeftShoulder", "Omuz_L", "LeftShoulder" }, { "LeftUpperArm", "UstKol_L", "LeftArm" }, { "LeftLowerArm", "AltKol_L", "LeftForeArm" }, { "LeftHand", "El_L", "LeftHand" },
+            { "RightShoulder", "Omuz_R", "RightShoulder" }, { "RightUpperArm", "UstKol_R", "RightArm" }, { "RightLowerArm", "AltKol_R", "RightForeArm" }, { "RightHand", "El_R", "RightHand" },
+            { "LeftUpperLeg", "UstBacak_L", "LeftUpLeg" }, { "LeftLowerLeg", "AltBacak_L", "LeftLeg" }, { "LeftFoot", "Ayak_L", "LeftFoot" }, { "LeftToes", "Parmak_L", "LeftToeBase" },
+            { "RightUpperLeg", "UstBacak_R", "RightUpLeg" }, { "RightLowerLeg", "AltBacak_R", "RightLeg" }, { "RightFoot", "Ayak_R", "RightFoot" }, { "RightToes", "Parmak_R", "RightToeBase" }
         };
 
         // Surum: ayarlar degisince artirilir
-        const uint surum = 4;
+        const uint surum = 6;
 
         public override uint GetVersion()
         {
@@ -37,6 +52,11 @@ namespace Storky.Editor
         bool KarakterMi()
         {
             return assetPath.StartsWith(karakterOnek) && assetPath.EndsWith(".fbx");
+        }
+
+        bool InsanMi()
+        {
+            return assetPath.StartsWith(insanOnek);
         }
 
         bool AnimasyonMu()
@@ -66,7 +86,17 @@ namespace Storky.Editor
             importer.optimizeGameObjects = false;
             importer.animationCompression = ModelImporterAnimationCompression.Optimal;
 
-            if (AnimasyonMu())
+            if (InsanMi())
+            {
+                importer.importAnimation = AnimasyonMu();
+                importer.animationType = ModelImporterAnimationType.Human;
+                importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                importer.autoGenerateAvatarMappingIfUnspecified = false;
+                // T pozu (skeleton) modelden okunup "Storky > Insan kadrosunu kur" ile yazilir; yazildiysa korunur
+                if (importer.humanDescription.skeleton.Length == 0)
+                    importer.humanDescription = InsanTanimi(AnimasyonMu() ? 2 : 1, new SkeletonBone[0]);
+            }
+            else if (AnimasyonMu())
             {
                 importer.importAnimation = true;
                 // Percy'nin ölçüsü farklı: klipleri kendi iskeletine bağlanır; diğer leylekler Storky'ninkini paylaşır
@@ -85,6 +115,28 @@ namespace Storky.Editor
                 importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
             }
             context.DependsOnSourceAsset(karakterMateryalYolu);
+        }
+
+        // Humanoid eslemesi: poz modelin kendi T pozundan alinir
+        public static HumanDescription InsanTanimi(int sutun, SkeletonBone[] tPozu)
+        {
+            var kemikler = new List<HumanBone>();
+            for (int i = 0; i < insanKemikleri.GetLength(0); i++)
+            {
+                if (insanKemikleri[i, sutun] == "") continue;
+                kemikler.Add(new HumanBone
+                {
+                    humanName = insanKemikleri[i, 0],
+                    boneName = insanKemikleri[i, sutun],
+                    limit = new HumanLimit { useDefaultValues = true }
+                });
+            }
+            return new HumanDescription
+            {
+                human = kemikler.ToArray(), skeleton = tPozu,
+                upperArmTwist = 0.5f, lowerArmTwist = 0.5f, upperLegTwist = 0.5f, lowerLegTwist = 0.5f,
+                armStretch = 0.05f, legStretch = 0.05f, feetSpacing = 0f, hasTranslationDoF = false
+            };
         }
 
         // Klipler: "Iskelet|Bekleme" -> "Bekleme"; donguler isaretlenir; root motion yok
@@ -106,10 +158,13 @@ namespace Storky.Editor
                 k.lockRootHeightY = true;
                 k.lockRootPositionXZ = true;
                 k.keepOriginalOrientation = true;
-                k.keepOriginalPositionY = true;
-                k.keepOriginalPositionXZ = true;
+                // Ayaktaki insanda yukseklik ayak tabanindan alinir (her boyda ayak yere basar)
+                k.heightFromFeet = InsanMi() && ad == "Bekleme";
+                k.keepOriginalPositionY = !k.heightFromFeet;
+                k.keepOriginalPositionXZ = !InsanMi();   // insanda klip kendi merkezine alinir
             }
-            importer.clipAnimations = klipler;
+            // A_TPoz yalnizca durus referansidir, klip olarak alinmaz
+            importer.clipAnimations = System.Array.FindAll(klipler, k => k.name != "A_TPoz");
         }
 
         // Materyal: butun karakter parcalarina Karakter.mat
