@@ -11,7 +11,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Alan | Durum |
 | --- | --- |
 | Dünya | İki ana ada ve 4 keşif adası dizili. 5 adacığın içeriği ve deniz bölgesi (M9 avcı tekneleri) dizilmedi. |
-| Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, 12 termik, checkpoint çalışıyor. |
+| Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, suya yürüyerek girme, 12 termik, checkpoint çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
 | Arayüz | Ana menü, basit duraklatma menüsü, ayarlar, tuş değiştirme, How to Play, harita (ışınlanmalı test sürümü). |
 | Karakterler | Adı olan 76 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle gelir. Diyalog kodu yok. |
@@ -102,7 +102,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 **Hareket**
 1. Eve ve fabrikaya gamepad ile birkaç kez girip çıkma; dışarıda duvar ve çit diplerinde yürüme.
 2. Değişken zıplama, koşma 10 m/s, konma sınırı 16 m/s, stamina göstergesi, How to Play metni yeterli mi.
-3. Kanat izleri, 35 m/s üstü hız çizgileri; suda yakınlık hissi, suya yürüyerek ve koşarak girme (kıyı dik; koşarken çok mu çabuk batıyor), tamamen batınca yanma, sıyırma damlacıkları. Gerçek PlayStation ve Nintendo kolu denenmedi.
+3. Kanat izleri, 35 m/s üstü hız çizgileri; suda yakınlık hissi, suya yürüyerek ve koşarak girme (kıyı dik; koşarken çok mu çabuk batıyor), alçak iskele kenarından suya düşme, tamamen batınca yanma, sıyırma damlacıkları. Gerçek PlayStation ve Nintendo kolu denenmedi.
 
 ## Yapılacaklar
 

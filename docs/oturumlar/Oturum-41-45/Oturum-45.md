@@ -34,21 +34,25 @@ Safa Oturum 44'ün yaşayan dünyasını oyunda gezdi: dünya boş ve cansız ge
 - Ölçüm derlemesi (1080p, RTX 4060 Laptop, editör açıkken): ortalama 3,00 ms, en ağır yer 3,64 ms (yaklaşık 330 ve 275 FPS). 68 kişiyle ortalama 2,37 ms'ydi. İlk ölçüm 3,27 ms'ydi; görünmeyen kişiler uyutulunca düştü.
 - İkinci derleme (yeni hız ve termiklerle): durduğu yerde 2,4–4,1 ms, uçarken en kötü kare 9–12 ms, ilk açılışta bir kez 140 ms; RAM 2,1 GB, VRAM 0,7 GB. Ayrıntı [OPTIMIZASYON](../../OPTIMIZASYON.md)'da.
 - Uçuş değişikliğini Antigravity inceledi; bulduğu 4 gerçek hata düzeltildi ve oyunda ölçüldü.
-- Son değişiklikler oyunda bir kez topluca denendi: stamina harcaması, vuruş yüksekliği, suda yarı batma ve tam batma, sığ suda yürüme, fabrikaya girip çıkma, üç yeni hareket; konsol temiz. Derlemede ve FPS olarak ölçülmedi (Safa ölçecek).
+- Son değişiklikler oyunda bir kez topluca denendi: stamina harcaması, vuruş yüksekliği, suda yarı batma ve tam batma, suya yürüyerek ve koşarak girme, fabrikaya girip çıkma, üç yeni hareket; konsol temiz. Derlemede ve FPS olarak ölçülmedi (Safa ölçecek).
 - RX 560'ta ölçülmedi.
 
 ## Kararlar
 
 - Bütün termikler 180 m, hız tavanı 40 m/s, frende L1/R1 ve daha güçlü yön verme (Safa). Oturum sonunda KARARLAR'a yazıldı.
 - Yeni stamina, vuruş, burun ve suda yanma değerleri KARARLAR'da. Yüksek hızda ek kamera uzaklaşması yapılmayacak (Safa).
+- Kıyıdan suya yürünür: derinleştikçe yavaşlanır, tamamen batınca yanılır; yüzme yok (Safa; KARARLAR'da).
 - Optimizasyonda canlı ve eşya sayısı azaltılmaz, kalite düşmez (Safa).
 - Termiklerin görünüşü değişecek, sınırları netleşecek; konuşulacak.
 - Leyleğin hareket ve mekanikleri ile kalan animasyonları sonra cilalanacak (DURUM).
 
 ## Test bekleyenler
 
-- Kalabalığın sayısı ve dağılımı, yürüyüşler, oturuşlar, bantlar, 180 m termikler, 40 m/s, fren manevraları, süzülme. Liste [DURUM](../../DURUM.md) "Bekleyen testler"de.
+- Kalabalığın sayısı ve dağılımı, yürüyüşler, oturuşlar, bantlar, 180 m termikler, 40 m/s, fren manevraları, süzülme.
+- Yeni stamina ve vuruş değerleri, burun hassasiyeti, hava izi ve hız çizgileri, suya yakınlık hissi, suya yürüyerek girme (koşarken 1,3 sn'de batıyor), alçak iskele kenarından suya düşme (ajan denemedi).
+- Takılmaların azalıp azalmadığı (derlemede ölçülmedi).
+- Liste [DURUM](../../DURUM.md) "Bekleyen testler"de.
 
 ## Sonraki adım
 
-- Build ve son test (Safa ve başkaları); sonra ses ve müzik (önce fal kredisi).
+- Build ve son test (Safa ve başkaları). Build'de bütün adalar gezilip oyun normal kapatılır, oluşan ısıtma kaydı projeye alınır (OPTIMIZASYON "Kalanlar" 1); sonra ses ve müzik (önce fal kredisi).
