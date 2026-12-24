@@ -70,6 +70,7 @@ namespace Storky.Editor
             foreach (var ad in new[] { "Zipla", "HavadaDusme", "YereInis", "Kalkis", "KanatAcma", "Konma", "Itme", "Kapaklanma", "Batma",
                                        "Konusma", "Selam", "Sevinc", "TuyDuzeltme", "GagaTakirdatma", "Calisma" })
                 govde.AddState(ad).motion = Klip(ad);
+            EkDurumlar(ac);
 
             // Üst katmanlar: ağırlıkları kod açar ve kapatır
             KatmanEkle(ac, KatmanVurus, kanat, "KanatVurus");
@@ -101,13 +102,30 @@ namespace Storky.Editor
         const string karakterKlasoru = "Assets/_Game/Models/Karakterler/";
         const string kadroKlasoru = "Assets/_Game/Prefabs/Karakterler";
         const string percyDenetleyici = klasor + "/Percy.overrideController";
-        static readonly string[] kadro = { "Omar01", "Simone01", "Janice01", "Mufettis01", "RakipKurye01", "LeylekIsci01", "LeylekIsci02", "LeylekIsci03", "Percy01" };
+        const string ekKlipYolu = karakterKlasoru + "LeylekEk_Animasyonlar.fbx";
+        static readonly string[] kadro =
+        {
+            "Omar01", "Simone01", "Janice01", "Mufettis01", "RakipKurye01", "LeylekIsci01", "LeylekIsci02", "LeylekIsci03", "Percy01",
+            "LeylekIsci04", "LeylekIsci05", "LeylekIsci06", "Kurye01", "Kurye02", "SivilLeylek01", "SivilLeylek02", "SivilLeylek03", "UcanLeylek01", "UcanLeylek02"
+        };
+
+        // Yalnız kalabalığın kullandığı durumlar (oturan leylek); oyuncunun durumlarına dokunmadan eklenir
+        static void EkDurumlar(AnimatorController ac)
+        {
+            var makine = ac.layers[0].stateMachine;
+            AnimatorState durum = null;
+            foreach (var d in makine.states) if (d.state.name == "Oturma") durum = d.state;
+            if (durum == null) durum = makine.AddState("Oturma");
+            durum.motion = Klip("Oturma", ekKlipYolu);
+            EditorUtility.SetDirty(ac);
+        }
 
         [MenuItem("Storky/Leylek kadrosunu kur")]
         public static void KadroKur()
         {
             if (!AssetDatabase.IsValidFolder(kadroKlasoru)) AssetDatabase.CreateFolder("Assets/_Game/Prefabs", "Karakterler");
             var ortak = AssetDatabase.LoadAssetAtPath<AnimatorController>(denetleyiciYolu);
+            EkDurumlar(ortak);
 
             // Percy: ayni durumlar, kendi iskeletinde uretilmis klipler
             var percy = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(percyDenetleyici);
@@ -120,7 +138,7 @@ namespace Storky.Editor
             var ciftler = new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<AnimationClip, AnimationClip>>();
             percy.GetOverrides(ciftler);
             for (int i = 0; i < ciftler.Count; i++)
-                ciftler[i] = new System.Collections.Generic.KeyValuePair<AnimationClip, AnimationClip>(ciftler[i].Key, Klip(ciftler[i].Key.name, karakterKlasoru + "Percy_Animasyonlar.fbx"));
+                ciftler[i] = new System.Collections.Generic.KeyValuePair<AnimationClip, AnimationClip>(ciftler[i].Key, Klip(ciftler[i].Key.name, karakterKlasoru + "Percy_Animasyonlar.fbx", false));
             percy.ApplyOverrides(ciftler);
             EditorUtility.SetDirty(percy);
 
@@ -140,11 +158,8 @@ namespace Storky.Editor
                 anim.runtimeAnimatorController = ad.StartsWith("Percy") ? percy : (RuntimeAnimatorController)ortak;
                 anim.applyRootMotion = false;
                 anim.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
-                // Dikey, ince karakter: kapsul (MODEL_STANDARDI bolum 10)
-                var kapsul = icerik.TryGetComponent(out CapsuleCollider c) ? c : icerik.AddComponent<CapsuleCollider>();
-                kapsul.center = new Vector3(0f, 0.55f, 0f);
-                kapsul.height = 1.1f;
-                kapsul.radius = 0.16f;
+                // Çarpışma yok: Storky kalabalığa takılmaz (KARAKTERLER 1d)
+                if (icerik.TryGetComponent(out CapsuleCollider c)) UnityEngine.Object.DestroyImmediate(c);
                 if (!icerik.TryGetComponent(out LeylekNpc npc)) npc = icerik.AddComponent<LeylekNpc>();
                 if (ad.StartsWith("LeylekIsci")) npc.tavir = LeylekNpc.Tavir.Calisma;
                 PrefabUtility.SaveAsPrefabAsset(icerik, yol);
@@ -169,10 +184,11 @@ namespace Storky.Editor
             return ac;
         }
 
-        static AnimationClip Klip(string ad, string yol = klipYolu)
+        static AnimationClip Klip(string ad, string yol = klipYolu, bool zorunlu = true)
         {
             foreach (var o in AssetDatabase.LoadAllAssetsAtPath(yol))
                 if (o is AnimationClip c && c.name == ad) return c;
+            if (!zorunlu) return null;
             throw new Exception("Klip yok: " + ad);
         }
 

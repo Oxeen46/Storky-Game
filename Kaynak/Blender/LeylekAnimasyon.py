@@ -588,6 +588,22 @@ def calisma():
 HIKAYE_KLIPLERI = [konusma, selam, sevinc, tuy_duzeltme, gaga_takirdatma, calisma]
 
 
+def oturma():
+    """Sandalyede: gövde dik, bacaklar öne uzanıp dizden sarkar; arada bakınır (LeylekKadro.py ekklip)."""
+    k = []
+    baslar = {0: (0, 0), 12: (0, 0), 16: (26, 0), 38: (26, 0), 42: (8, -7), 62: (8, -7), 66: (-30, 0), 92: (-30, 0), 96: (-10, 4), 112: (-10, 4), 117: (0, 0)}
+    for f in sorted(set(range(0, 120, 6)) | set(baslar)):
+        a = 2 * math.pi * f / 120
+        n = math.sin(a * 2)
+        onceki = max(x for x in baslar if x <= f); sonraki = min((x for x in baslar if x >= f), default=onceki)
+        t = 0 if sonraki == onceki else (f - onceki) / (sonraki - onceki)
+        yana, dik = (baslar[onceki][i] + (baslar[sonraki][i] - baslar[onceki][i]) * t for i in (0, 1))
+        sr, sl = math.sin(a * 2), math.sin(a * 2 + 2.2)
+        k.append((f, birlestir(katli(), govde(egilme=24 + .8 * n, boyun=-9 - .8 * n, bas=-8 + dik, yana=yana), konum(dz=.002 * n), kuyruk(asagi=26),
+                               bacak("R", 62, -30 + 4 * sr, -34 + 7 * sr, -6), bacak("L", 60, -26 + 4 * sl, -36 + 7 * sl, -6))))
+    return klip("Oturma", dongu_ekle(k, 120), True)
+
+
 def hikaye_klipleri():
     for f in HIKAYE_KLIPLERI:
         f()

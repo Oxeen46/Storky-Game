@@ -6,7 +6,7 @@ using UnityEngine;
 public class LeylekNpc : Canli
 {
     // Sürekli hareketler (Animator durum adlarıyla aynı; Bekleme "Yer" karışımıdır)
-    public enum Tavir { Bekleme, Konusma, Calisma, Sevinc }
+    public enum Tavir { Bekleme, Konusma, Calisma, Sevinc, Oturma, Ucus }
 
     // Ayarlar
     [Header("Hareket")]

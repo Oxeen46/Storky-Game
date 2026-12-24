@@ -62,9 +62,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d011a7a0f99569947bbe53dc4c950aa0, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3504746571910344737}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d011a7a0f99569947bbe53dc4c950aa0, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 5765537903349017489}
   m_SourcePrefab: {fileID: 100100000, guid: d011a7a0f99569947bbe53dc4c950aa0, type: 3}
 --- !u!1 &1976256575746993514 stripped
@@ -72,29 +69,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d011a7a0f99569947bbe53dc4c950aa0, type: 3}
   m_PrefabInstance: {fileID: 1705873819624853563}
   m_PrefabAsset: {fileID: 0}
---- !u!136 &3504746571910344737
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1976256575746993514}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.16
-  m_Height: 1.1
-  m_Direction: 1
-  m_Center: {x: 0, y: 0.55, z: 0}
 --- !u!114 &5765537903349017489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107,6 +81,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe8fade2b9ba40b4398f293eacf51e99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LeylekNpc
+  gorunmeMesafesi: 150
+  bakmaMesafesi: 5
   tavir: 0
   gecisSuresi: 0.2
   araHareketler:

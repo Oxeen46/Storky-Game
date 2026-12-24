@@ -3,6 +3,7 @@
 # Blender'da arka planda çalıştırılır (Kaynak/Blender klasöründen):
 #   blender -b --factory-startup --python LeylekKadro.py -- uret Omar01 Simone01 ...   (ad yazılmazsa hepsi)
 #   blender -b Storky.blend --python LeylekKadro.py -- klipler      (hikâye kliplerini Storky.blend'e ekler, ortak FBX'i yazar)
+#   blender -b --factory-startup --python LeylekKadro.py -- ekklip  (oturma klibini LeylekEk_Animasyonlar.fbx'e yazar)
 # Gövde, iskelet ve ağırlıklar LeylekUret.py'den gelir. Percy dışındakiler Storky'nin ölçüsünü aynen kullanır ve
 # Leylek_Animasyonlar.fbx'i paylaşır. Percy'nin ölçüsü farklıdır; klipleri Percy_Animasyonlar.fbx'tedir.
 # Aksesuarlar gövde yüzeyine ışın atılarak oturtulur (havada kalmaz) ve gövdeyle tek mesh'te birleşir.
@@ -35,6 +36,8 @@ RENK_ESYA.update({
     "altinK": (11, 12), "altinKA": (11, 13), "baret": (11, 10), "baretKoyu": (4, 4), "turuncu": (9, 1), "turuncuKoyu": (14, 2),
     "isTuruncu": (11, 11), "kizil": (8, 9), "kizilKoyu": (8, 8), "kizilAcik": (8, 10),
     "beyaz": (9, 15), "beyazGolge": (10, 15),
+    "mavi": (9, 6), "lacivert": (9, 7), "acikMavi": (10, 6), "kirmizi": (9, 0), "sari": (9, 2), "yesil": (9, 3), "yesilKoyu": (13, 7),
+    "hasir": (11, 7), "hasirKoyu": (12, 2), "kahve": (9, 11), "deri": (11, 5), "deriKoyu": (11, 4),
 })
 
 # ---------------------------------------------------------------- Yüzey ve biçim yardımcıları
@@ -206,18 +209,18 @@ def monokl(y, O, yz):
     tup(y, spline_ornekle(pts, 3), 0.0024, "zincir", "altinKA", n=4)
 
 
-def gozluk(y, O, yz):
+def gozluk(y, O, yz, renk="siyah"):
     ic = {}
     for s in (1, -1):
         m, e, r = _cerceve_yeri(O, yz, s)
-        c = cember_tup(y, m, e, r, 0.0044, "gozluk", "siyah")
+        c = cember_tup(y, m, e, r, 0.0044, "gozluk", renk)
         ic[s] = min(c, key=lambda p: s * p.x)
         dis = max(c, key=lambda p: s * p.x)
         sap = [dis] + [yz.nokta(dis.z + dz, s * a, 0.003) for a, dz in ((72, 0.001), (90, 0.002), (108, 0.0), (122, -0.008))]
-        tup(y, sap, 0.0036, "gozluk", "siyah", n=5)
+        tup(y, sap, 0.0036, "gozluk", renk, n=5)
     a, b = ic[-1], ic[1]
     ust = (a + b) / 2 + Vector((0, 0.004, 0.008))
-    tup(y, [a, a.lerp(ust, 0.6), ust, b.lerp(ust, 0.6), b], 0.004, "gozluk", "siyah", n=5)
+    tup(y, [a, a.lerp(ust, 0.6), ust, b.lerp(ust, 0.6), b], 0.004, "gozluk", renk, n=5)
 
 
 def boyun_bandi(y, yz, z, yatiklik, yari, kalin, ad, renk, gomme=0.004, n=18):
@@ -242,12 +245,12 @@ def papyon(y, O, yz):
     y.kure(c + Vector((0, 0.004, 0)), 0.0155, "papyon", "kirmiziKoyu", u=8, v=5)
 
 
-def kasket(y, O, yz):
-    """Baby Basket kasketi: kabarık, köşeli tepe, kısa siper."""
+def kasket(y, O, yz, renk="turuncu", koyu="turuncuKoyu"):
+    """Kurye kasketi: kabarık, köşeli tepe, kısa siper (varsayılan renk Baby Basket'in)."""
     s = SapkaYeri(O, egim=2)
     y.loft([s.halka(-0.010, 0.083, 0.087), s.halka(0.008, 0.083, 0.087), s.halka(0.010, 0.092, 0.097), s.halka(0.036, 0.099, 0.106),
-            s.halka(0.054, 0.076, 0.084)], "sapka", ["turuncuKoyu", "turuncu", "turuncu", "turuncu"], s.p(0, 0, -0.008), s.p(0, -0.004, 0.060))
-    y.kure(s.p(0, -0.004, 0.060), 0.010, "sapka", "turuncuKoyu", basik=0.6, u=8, v=4)
+            s.halka(0.054, 0.076, 0.084)], "sapka", [koyu, renk, renk, renk], s.p(0, 0, -0.008), s.p(0, -0.004, 0.060))
+    y.kure(s.p(0, -0.004, 0.060), 0.010, "sapka", koyu, basik=0.6, u=8, v=4)
     # siper
     n, ic, dis = 11, [], []
     for i in range(n):
@@ -257,16 +260,16 @@ def kasket(y, O, yz):
         dis.append(((0.082 + 0.008 * k) * math.cos(a), 0.086 * math.sin(a) + 0.050 * k, 0.002 - 0.008 * k))
     sol = [s.p(a[0], a[1], a[2] - 0.006) for a in ic]
     sag = [s.p(b[0], b[1], b[2] - 0.006) for b in dis]
-    serit(y, sol, sag, [s.m @ Vector((0, 0, 1))] * n, 0.006, "sapka", "turuncuKoyu")
+    serit(y, sol, sag, [s.m @ Vector((0, 0, 1))] * n, 0.006, "sapka", koyu)
 
 
-def atki(y, O, yz):
-    boyun_bandi(y, yz, 0.748, 0.016, 0.019, 0.016, "atki", "turuncu")
-    boyun_bandi(y, yz, 0.716, 0.026, 0.017, 0.015, "atki", "turuncuKoyu")
+def atki(y, O, yz, renk="turuncu", koyu="turuncuKoyu"):
+    boyun_bandi(y, yz, 0.748, 0.016, 0.019, 0.016, "atki", renk)
+    boyun_bandi(y, yz, 0.716, 0.026, 0.017, 0.015, "atki", koyu)
     # düğüm ve iki uç: göğüs yüzeyini izler
     aci0 = 24
-    y.kure(yz.nokta(0.712, aci0, 0.014), 0.021, "atki", "turuncu", basik=0.85, u=8, v=5)
-    for aci, son, en, renk in ((34, 0.565, 0.019, "turuncu"), (12, 0.605, 0.017, "turuncuKoyu")):
+    y.kure(yz.nokta(0.712, aci0, 0.014), 0.021, "atki", renk, basik=0.85, u=8, v=5)
+    for aci, son, en, r in ((34, 0.565, 0.019, renk), (12, 0.605, 0.017, koyu)):
         sol, sag, ust = [], [], []
         for i in range(6):
             t = i / 5
@@ -277,7 +280,35 @@ def atki(y, O, yz):
             sol.append(yz.nokta(z, a + da, 0.002))
             sag.append(yz.nokta(z, a - da, 0.002))
             ust.append(Vector((math.sin(math.radians(a)), math.cos(math.radians(a)), 0)))
-        serit(y, sol, sag, ust, 0.011, "atki", renk)
+        serit(y, sol, sag, ust, 0.011, "atki", r)
+
+
+def hasir_sapka(y, O, yz, kurdele="mavi"):
+    s = SapkaYeri(O, egim=6, yana=-3)
+    y.loft([s.halka(-0.004, 0.142, 0.150, dz=-0.004), s.halka(0.004, 0.144, 0.152, dz=-0.004), s.halka(0.010, 0.084, 0.088), s.halka(0.034, 0.081, 0.085),
+            s.halka(0.036, 0.077, 0.081), s.halka(0.066, 0.072, 0.076), s.halka(0.078, 0.056, 0.060)],
+           "sapka", ["hasirKoyu", "hasir", kurdele, "hasir", "hasir", "hasir"], s.p(0, 0, 0.0), s.p(0, 0, 0.074))
+
+
+def canta(y, O, yz, renk="deri", koyu="deriKoyu"):
+    """Kurye çantası: boyun dibinden geçen kayış, göğsün önünde kapaklı torba (uçarken göğsün altında kalır)."""
+    boyun_bandi(y, yz, 0.735, 0.060, 0.009, 0.006, "atki", koyu)
+    n = Vector((0, 1, -0.30)).normalized()
+    c = yz.nokta(0.640, 0, 0.0) + n * 0.024
+    c.x = 0
+    yuk = Vector((0, -n.z, n.y)).normalized()
+    X = Vector((1, 0, 0))
+
+    def kutu(ic, dis, en, ust, alt, renk):
+        def h(k, o):
+            return [c + X * (x * o) + yuk * (z * o) + n * k for x, z in ((-en, ust - .012), (-en + .012, ust), (en - .012, ust), (en, ust - .012), (en, alt + .016), (en - .016, alt), (-en + .016, alt), (-en, alt + .016))]
+        y.loft([h(ic, 1), h(dis - .008, 1), h(dis, .90)], "atki", renk, c + n * ic, c + n * dis)
+    kutu(-0.040, 0.026, 0.066, 0.040, -0.056, renk)
+    kutu(-0.030, 0.034, 0.071, 0.046, -0.012, koyu)
+    y.kure(c + n * 0.036 - yuk * 0.004, 0.010, "atki", "altinK", basik=0.7, u=8, v=4)
+    for s in (1, -1):                       # kayışın çantaya inen iki ucu
+        a = yz.nokta(0.735 - 0.050, s * 34, 0.003)
+        tup(y, [a, a.lerp(c + X * (s * 0.056) + yuk * 0.040, 0.5) + n * 0.004, c + X * (s * 0.056) + yuk * 0.036], 0.0075, "atki", koyu, n=6)
 
 
 def uzun_sac(y, O, yz):
@@ -471,6 +502,11 @@ OLCU_PERCY.update(
 )
 
 # ---------------------------------------------------------------- Kadro
+def renkli(parca, *renkler):
+    """Aksesuarı verilen renklerle kurar."""
+    return lambda y, O, yz: parca(y, O, yz, *renkler)
+
+
 # tuy: (ana, kanat, göz kapağı, uç tüy, ikincil tüy) palet hücreleri
 KADRO = {
     "Omar01": dict(tuy=((8, 3), (8, 2), (8, 2), (8, 1), (8, 1)), esya=[baret()]),
@@ -481,6 +517,17 @@ KADRO = {
     "LeylekIsci01": dict(tuy=((0, 12), (0, 11), (0, 11), (1, 1), (1, 2)), esya=[baret("isTuruncu", "turuncuKoyu")]),
     "LeylekIsci02": dict(tuy=((0, 4), (0, 3), (0, 2), (1, 1), (1, 2)), esya=[baret()]),
     "LeylekIsci03": dict(tuy=((0, 7), (0, 6), (12, 2), (12, 4), (12, 13)), esya=[baret("beyaz", "beyazGolge")]),
+    # Kalabalık (Oturum 44): fabrika, sokak ve gökyüzü
+    "LeylekIsci04": dict(tuy=((12, 3), (12, 4), (12, 13), (8, 1), (12, 13)), esya=[baret(), renkli(atki, "kirmizi", "bordo")]),
+    "LeylekIsci05": dict(tuy=((0, 13), (0, 12), (0, 11), (1, 1), (1, 2)), esya=[baret("mavi", "lacivert"), gozluk]),
+    "LeylekIsci06": dict(tuy=((12, 11), (12, 3), (12, 4), (12, 13), (12, 4)), esya=[baret("beyaz", "beyazGolge")]),
+    "Kurye01": dict(tuy=((0, 5), (0, 4), (0, 2), (1, 1), (1, 2)), esya=[renkli(kasket, "mavi", "lacivert")]),
+    "Kurye02": dict(tuy=((0, 12), (0, 11), (1, 5), (1, 1), (1, 3)), esya=[renkli(kasket, "acikMavi", "mavi"), renkli(atki, "sari", "altinK")]),
+    "SivilLeylek01": dict(tuy=((0, 8), (0, 7), (0, 6), (12, 4), (12, 13)), esya=[renkli(gozluk, "kahve")]),
+    "SivilLeylek02": dict(tuy=((0, 14), (0, 12), (1, 5), (1, 2), (1, 4)), esya=[renkli(atki, "kirmizi", "bordo")]),
+    "SivilLeylek03": dict(tuy=((0, 4), (0, 10), (12, 2), (8, 1), (8, 2)), esya=[hasir_sapka]),
+    "UcanLeylek01": dict(tuy=((0, 9), (0, 8), (0, 6), (12, 4), (12, 13)), esya=[renkli(atki, "yesil", "yesilKoyu")]),
+    "UcanLeylek02": dict(tuy=((0, 13), (0, 14), (0, 11), (1, 2), (1, 3)), esya=[canta]),
     "Percy01": dict(olcu=OLCU_PERCY, esya=[tuy_yaka, tepe_tuyleri]),
 }
 
@@ -641,6 +688,13 @@ def _ana(args):
             fbx_yaz(os.path.join(KARAKTERLER, ad + ".fbx"), [ob, ia])
             bpy.context.preferences.filepaths.save_version = 0
             bpy.ops.wm.save_as_mainfile(filepath=os.path.join(BLEND_KLASORU, ad + ".blend"), compress=True)
+    elif args[0] == "ekklip":
+        # Oturan leylek: ortak klip dosyasına dokunmadan ayrı dosya (LeylekEk_Animasyonlar.fbx)
+        sahneyi_bosalt()
+        karakter_uret("Omar01")
+        oturma()
+        dinlenme(bpy.data.objects[ISKELET_ADI])
+        animasyon_fbx(os.path.join(KARAKTERLER, "LeylekEk_Animasyonlar.fbx"))
     elif args[0] == "klipler":
         hikaye_klipleri()
         dinlenme(bpy.data.objects[ISKELET_ADI])
@@ -650,5 +704,5 @@ def _ana(args):
 
 if __name__ == "__main__" and "--" in sys.argv and sys.argv[-1] != "--":
     _a = sys.argv[sys.argv.index("--") + 1:]
-    if _a[0] in ("uret", "klipler"):
+    if _a[0] in ("uret", "klipler", "ekklip"):
         _ana(_a)
