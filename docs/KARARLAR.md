@@ -50,6 +50,7 @@ Git, iş dağıtımı, efor ve kontrol ölçüsü [CLAUDE.md](../CLAUDE.md)'de; 
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Repo | GitHub'da public. | Ders projesi; hoca görebilmeli. |
+| Build | Safa açıkça istemeden asla build alınmaz; geliştirme build'i ve ölçüm build'i de buna dahildir. | Safa, Oturum 46. |
 | Abonelikler | Claude Pro, Google AI Pro, Meshy Pro, fal (kullandıkça öde). | Gerekirse Safa ek bütçe ayırır. |
 | Antigravity ve Gemini | Değiştirilmemiş `agy`'yi yalnızca ana ajan çalıştırır; işleri, model seçimi ve kota bildirimi CLAUDE.md "Antigravity"dedir. Giriş bilgileri başka yazılımda kullanılmaz, araç değiştirilmez. Gemini CLI'ı hiçbir ajan çalıştırmaz; ayar dosyasında engellidir. | Safa, Oturum 23 ve 37: şartların 6. maddesi ve SSS (Aralık 2026) değiştirilmemiş `agy`'nin başka bir ajandan çağrılmasına izin veriyor; ihlalde yalnızca Antigravity erişimi askıya alınır. |
 | Görsel üretimi | Konsept, referans, ikon ve harita görsellerini Claude `agy` ile üretir. Konseptte her model için bir görsel üretir, beğenmezse yenisini üretir; Safa seçip onaylayınca modele geçilir. Kota dolarsa Claude Meshy'de `nano-banana` modeliyle üretir (görsel başına 3 kredi); istek dosyası `Others/Storky-Others/Istekler/`. | Safa, Oturum 23; kota yedeği Oturum 24'te Gemini'de elle üretimden Meshy'ye geçti. Seçim Oturum 37'de Safa'ya geçti. Akış `gorsel-istek` tarifinde. |
