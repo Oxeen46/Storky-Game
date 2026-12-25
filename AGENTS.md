@@ -11,6 +11,7 @@ Bu dosya repoya giren her ajanın ilk okuduğu yerdir. Önce aşağıdaki kurall
 - `_Legacy/` klasörünü okuma ve referans alma.
 - Alt ajanlar git komutu çalıştırmaz; commit'i yalnızca ana ajan atar.
 - Antigravity'yi (`agy`) yalnızca ana ajan çalıştırır; alt ajan isen çalıştırma. Gemini CLI'ı (`gemini`) hiçbir ajan çalıştırmaz.
+- Ortak araç kuralları: Unity CLI'da her komutta `--project-path UnityProject`. Blender canlı oturumdur: `read_factory_settings` çağırma, oturumu sıfırlama. Anahtar, token ve `.env` içeriğini dosyaya, commit'e veya sohbete yazma.
 - İsimlendirme: dosya, klasör, sahne, prefab, script, sınıf ve değişken adları Türkçe kelimelerle ama Türkçe karakter olmadan (ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u). Dosya ve sınıf adları PascalCase (`LeylekUcus.cs`), değişkenler camelCase. Belge içleri normal Türkçe; oyunda görünen metinler İngilizce ve metin tablosundadır.
 - Gruplama ölçülü olsun: bir klasör ancak içinde birden çok ilişkili dosya olacaksa açılır; tek dosyalık klasör ve derin iç içe yapı kurma. Oyun varlıkları `UnityProject/Assets/_Game/` altında türe göre (Scripts, Prefabs, Scenes, Models, Materials...) toplanır.
 - Unity varlıklarını `.meta` dosyalarıyla birlikte taşı. `.fbx` ve görseller Git LFS'tedir. Repoya `.blend` girmez (tek istisna `Kaynak/Blender/Storky.blend`); diğerleri `Others/Storky-Others/KaynakBlend/`'dedir. Library, Temp, Logs ve `.blend1` depoya girmez.

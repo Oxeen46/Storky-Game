@@ -1,4 +1,4 @@
-// Play'i sanal gamepad'le oynatıp mp4 kaydeder (sessiz). Neon'a izletmek için; kullanımı docs/TEKNIK.md bölüm 5.
+// Play'i sanal gamepad'le oynatıp mp4 kaydeder (sessiz). Neon'a izletmek için; kullanımı `neon-kontrol` tarifinde.
 // Unity'nin parçası değildir: Play'deyken `unity command script eval_file --file <bu dosyanın kopyası>` ile çalışır.
 // Her deneme için dosyayı geçici klasöre kopyala, "Senaryo" bölümünü değiştir. `using` satırı kabul edilmez, tam ad yazılır.
 

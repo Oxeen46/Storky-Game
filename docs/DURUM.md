@@ -17,6 +17,17 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Karakterler | Adı olan 76 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle gelir. Diyalog kodu yok. |
 | Ses, görev, ara sahne | Başlanmadı. |
 
+## Sonraki oturumun ilk işi (Safa, Oturum 47)
+
+Görev altyapısından önce ana hikâye ve çizgi roman hazırlığı. Ajan ilk mesajında Safa'ya doğrudan şunu sorar: **"Ana hikâyeyi son kez okudun mu, değiştirmek istediğin yer var mı?"** ve [HIKAYE](HIKAYE.md)'nin tam `file:///` bağlantısını verir. Soru penceresi kullanılmaz.
+
+Sonra sırayla:
+1. Safa'nın hikâye düzeltmeleri HIKAYE'ye işlenir.
+2. Oyuncunun neyi nasıl göreceği planlanır: açılış, görev başı ve sonu, çizgi roman sayfası, konuşma, konma işareti, siyah ekranlar. Plan Safa'ya sunulur.
+3. Çizgi roman şablonları (sayfa ve panel düzeni, balon, ses yazısı) ve ana hikâyenin gereken görselleri listelenip üretilir; Safa seçer.
+
+Karar olan: paneller oyunun kendi 3D sahnelerinden çekilir, yazılar arayüz metnidir (HIKAYE bölüm 6). Safa başka yol isterse önce o konuşulur.
+
 ## Yol haritası (Safa, Oturum 42)
 
 1. **Görev ve hikâyenin oyuna bağlanması.**
