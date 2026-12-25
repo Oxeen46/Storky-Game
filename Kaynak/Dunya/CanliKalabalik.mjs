@@ -206,7 +206,7 @@ const yonlu = l => l.map(p => [...p, Math.round(aralik(0, 360))]);
   const hepsi = yol(/./, 14, 1.4);
 
   const pazar = bolge('Kus pazari');
-  for (const e of bul(A, /Tezgahi/)) { const ad = kusAl(['Kucuk', 'Orta']); ekle(pazar.sabit, { ad, ...capa(e, { yer: [e.m === 'MeyveTezgahi01' ? 1.55 : 1.7, .2] }), altlik: ['Koli01', 1.5, 0, true], durus: 'Saticilik', konusur: true, secenek: [{ yer: [-1.7, .2] }, { yer: [0, -1], altlik: ['Koli01', 1.5, 0, true] }] }); }
+  for (const e of bul(A, /Tezgahi/)) { const ad = kusAl(['Kucuk', 'Orta']); ekle(pazar.sabit, { ad, ...capa(e, { yer: [e.p[0] < -2800 ? -1.78 : e.m === 'MeyveTezgahi01' ? 1.72 : 1.7, .2] }), altlik: ['Koli01', 1.5, 0, true], durus: 'Saticilik', konusur: true, secenek: [{ yer: [-1.7, .2] }, { yer: [0, -1], altlik: ['Koli01', 1.5, 0, true] }] }); }
   const kafe = bolge('Kus kafeleri');
   for (const e of sec(bul(A, /^KafeMasasi0[13]$/), 8, 3)) masaya(kafe, e, kusAl(['Kucuk', 'Orta']), kusAl(['Kucuk', 'Orta']), .47, .78);
   const bank = bolge('Kus banklari');

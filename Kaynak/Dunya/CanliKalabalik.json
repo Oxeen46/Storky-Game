@@ -393,7 +393,7 @@
       {"ad":"Kus174","capa":"BalikTezgahi01","yakin":[-2413.5,-350.8],"yer":[1.7,0.2],"altlik":["Koli01",1.5,0,true],"durus":"Saticilik","konusur":true,"secenek":[{"yer":[-1.7,0.2]},{"yer":[0,-1],"altlik":["Koli01",1.5,0,true]}]},
       {"ad":"Kus083","capa":"BalikTezgahi01","yakin":[-2413.5,-356.1],"yer":[1.7,0.2],"altlik":["Koli01",1.5,0,true],"durus":"Saticilik","konusur":true,"secenek":[{"yer":[-1.7,0.2]},{"yer":[0,-1],"altlik":["Koli01",1.5,0,true]}]},
       {"ad":"Kus139","capa":"BalikTezgahi01","yakin":[-2406.6,-356.1],"yer":[1.7,0.2],"altlik":["Koli01",1.5,0,true],"durus":"Saticilik","konusur":true,"secenek":[{"yer":[-1.7,0.2]},{"yer":[0,-1],"altlik":["Koli01",1.5,0,true]}]},
-      {"ad":"Kus172","capa":"CicekTezgahi01","yakin":[-2840.98,-61.08],"yer":[1.7,0.2],"altlik":["Koli01",1.5,0,true],"durus":"Saticilik","konusur":true,"secenek":[{"yer":[-1.7,0.2]},{"yer":[0,-1],"altlik":["Koli01",1.5,0,true]}]},
+      {"ad":"Kus172","capa":"CicekTezgahi01","yakin":[-2840.98,-61.08],"yer":[-1.78,0.2],"altlik":["Koli01",1.5,0,true],"durus":"Saticilik","konusur":true,"secenek":[{"yer":[-1.7,0.2]},{"yer":[0,-1],"altlik":["Koli01",1.5,0,true]}]},
       {"ad":"Kus118","capa":"CicekTezgahi01","yakin":[-2754.8,120],"yer":[1.7,0.2],"altlik":["Koli01",1.5,0,true],"durus":"Saticilik","konusur":true,"secenek":[{"yer":[-1.7,0.2]},{"yer":[0,-1],"altlik":["Koli01",1.5,0,true]}]}
       ] },
     { "ad": "Kus kafeleri",
