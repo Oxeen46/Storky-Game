@@ -81,6 +81,27 @@ namespace Storky.Editor
             return cikti.ToArray();
         }
 
+        // Sokak ağı (SokakAgiUretici): iki nokta arası yürünür yol, yarım metrede bir nokta; yoksa null
+        internal static List<Vector3> Yol(Vector3 a, Vector3 b)
+        {
+            var yol = Ara(new Vector2(a.x, a.z), new Vector2(b.x, b.z), a.y, out _, b.y);
+            return yol == null ? null : Yukselt(Yuvarla(Duzle(yol)));
+        }
+
+        // Noktada durulabilir mi ve zemini (bedel: taş 1, çimen daha çok, duvar dibi ek)
+        internal static bool Acik(Vector3 p, out float y, out float bedel)
+        {
+            var h = Bak(p.x, p.z, p.y);
+            y = h.y;
+            bedel = h.bedel;
+            return h.acik;
+        }
+
+        internal static bool Taslik(float bedel) => bedel < cimBedeli;
+        internal static bool GovdeSigar(Vector3 p) => !Dolu(p, govde);
+        internal static List<Vector3> Incelt(List<Vector3> yol) => yol.Count < 3 ? yol : Seyrelt(yol);
+        internal static bool ZeminY(Vector3 p, out float y) => Zemin(p.x, p.z, p.y + 1f, 2.4f, out y, out _);
+
         static float Dur(JToken t) => ((JArray)t).Count > 2 ? (float)t[2] : 0f;
 
         // Izgara
@@ -164,10 +185,10 @@ namespace Storky.Editor
         }
 
         // En kısa yol (A*)
-        static List<Vector3> Ara(Vector2 a, Vector2 b, float ya, out string neden)
+        static List<Vector3> Ara(Vector2 a, Vector2 b, float ya, out string neden, float yb = float.NaN)
         {
             neden = null;
-            float yb = YerY(b);
+            if (float.IsNaN(yb)) yb = YerY(b);
             // Bina çarpışması içi boş kabuktur: kapının iki yanındaki hücreler de denenir, içeride kalanın yolu çıkmaz
             var baslar = AcikYakin(a, ya);
             var sonlar = AcikYakin(b, yb);

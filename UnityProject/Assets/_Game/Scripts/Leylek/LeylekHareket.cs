@@ -393,6 +393,7 @@ public class LeylekHareket : MonoBehaviour
         TermikOrani = 0f;
         GorselOfset *= Mathf.Exp(-basamakYumusatma * dt);
 
+        Vector3 kareBasi = transform.position;
         switch (durum)
         {
             case Durum.Yerde: YerdeGuncelle(dt); break;
@@ -401,6 +402,7 @@ public class LeylekHareket : MonoBehaviour
             case Durum.Ucus: UcusGuncelle(dt); break;
             case Durum.Kapaklanma: KapaklanmaGuncelle(dt); break;
         }
+        KarakterdenKay(kareBasi, dt);
         HavaCheckpointGuncelle(dt);
 
         transform.rotation = Quaternion.Euler(0f, yaw, 0f);
@@ -1308,6 +1310,19 @@ public class LeylekHareket : MonoBehaviour
         durmaSayaci = 0f;
         Gec(Durum.Yerde);
         CheckpointKaydet();
+    }
+
+    // Karakterler katıdır ama yakmaz, üstlerine konulmaz (KarakterTemasi). Işınlanma karesinde bakılmaz
+    void KarakterdenKay(Vector3 once, float dt)
+    {
+        Vector3 yer = transform.position;
+        if ((yer - once).sqrMagnitude > 9f) return;
+        bool ucus = durum == Durum.Ucus;
+        float alt = ucus ? Merkez.y + ucusMerkezEki - ucusYaricapi : yer.y + 0.05f, ust = ucus ? Merkez.y + ucusMerkezEki + ucusYaricapi : yer.y + 1.1f;
+        if (!KarakterTemasi.Coz(once, ref yer, ucus ? ucusYaricapi : yaricap, alt, ust, durum != Durum.Yerde, dt, carpismaKatmanlari & ~(1 << suKatmani), out Vector3 n)) return;
+        transform.position = yer;
+        float ice = Vector3.Dot(yerHizi, n);
+        if (ice < 0f) yerHizi -= n * ice;
     }
 
     // Yardımcılar

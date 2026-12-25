@@ -7,8 +7,6 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.Animations;
-using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
 namespace Storky.Editor
@@ -32,28 +30,29 @@ namespace Storky.Editor
         const float capaMesafesi = 3f;
 
         static StringBuilder rapor;
-        static int yuruyenSayisi;
+        static int yuruyenSayisi, gezginSayisi;
         static Dictionary<string, List<Transform>> esyalar;
 
         // Menü
         [MenuItem("Storky/Dunya/Canlilari diz")]
         static void Menu() => Debug.Log(Diz());
 
-        public static string Diz()
+        // agKur: sokak ağını da baştan hesaplar (~1 dakika); dünya ya da duran kişiler değişince gerekir
+        public static string Diz(bool agKur = true)
         {
             if (Application.isPlaying) return "Play modunda calismaz";
             rapor = new StringBuilder();
             var plan = PlanOku();
             Physics.SyncTransforms();
             duranlar.Clear();
-            yuruyenSayisi = 0;
+            yuruyenSayisi = gezginSayisi = oturan = sigmayan = 0;
             EsyalariTopla("/Bolgeler/");
 
             Scene sahne = SahneAc();
             foreach (var g in sahne.GetRootGameObjects()) Object.DestroyImmediate(g);
             var kok = new GameObject("Canlilar");
             SceneManager.MoveGameObjectToScene(kok, sahne);
-            kok.AddComponent<CanliYonetici>();
+            YoneticiKur(kok);
 
             var kisiler = new Dictionary<string, Canli>();
             foreach (JObject bolge in plan["bolgeler"])
@@ -69,8 +68,17 @@ namespace Storky.Editor
             CanliYolu.Basla(engeller);
             try
             {
+                // Kapılı turu olan ve sokakta gezen kişi sokak ağına katılır; öbürleri kendi turunda döner
+                var ag = agKur ? SokakAgiUretici.Kur(rapor) : AssetDatabase.LoadAssetAtPath<SokakAgi>(SokakAgiUretici.agYolu);
+                GezginBasla(ag, kok);
                 foreach (JObject bolge in plan["bolgeler"])
-                    foreach (JObject k in bolge["yuruyen"] ?? new JArray()) Yuruyen(k, kok.transform.Find((string)bolge["ad"]), kisiler);
+                    foreach (JObject k in bolge["yuruyen"] ?? new JArray())
+                    {
+                        Transform grup = kok.transform.Find((string)bolge["ad"]);
+                        if (ag != null && ((string)bolge["ad"] == sokakGrubu || Kapili(k))) Gezgin(k, grup, kisiler, k["turlar"] == null);
+                        else Yuruyen(k, grup, kisiler);
+                    }
+                GezginBitir();
             }
             finally { CanliYolu.Bitir(); }
 
@@ -81,7 +89,7 @@ namespace Storky.Editor
             EditorSceneManager.MarkSceneDirty(sahne);
             EditorSceneManager.SaveScene(sahne);
             BuildListesi();
-            rapor.Insert(0, "Kisi: " + kisiler.Count + ", kalabalik yuruyen " + yuruyenSayisi + "\n");
+            rapor.Insert(0, "Kisi: " + kisiler.Count + ", gezgin " + gezginSayisi + ", turlu yuruyen " + yuruyenSayisi + ", oturan " + oturan + ", koltuga sigmayan " + sigmayan + "\n");
             return rapor.ToString();
         }
 
@@ -100,7 +108,7 @@ namespace Storky.Editor
             foreach (var g in sahne.GetRootGameObjects()) if (g.name == fabrikaKoku) Object.DestroyImmediate(g);
             var kok = new GameObject(fabrikaKoku);
             SceneManager.MoveGameObjectToScene(kok, sahne);
-            kok.AddComponent<CanliYonetici>();
+            YoneticiKur(kok);
             var kisiler = new Dictionary<string, Canli>();
             Physics.SyncTransforms();
             EsyalariTopla(fabrikaYolu);
@@ -110,6 +118,13 @@ namespace Storky.Editor
             EditorSceneManager.SaveScene(sahne);
             if (!acikti) EditorSceneManager.CloseScene(sahne, true);
             return "Fabrika: " + kisiler.Count + "\n" + rapor;
+        }
+
+        static void YoneticiKur(GameObject kok)
+        {
+            var y = kok.AddComponent<CanliYonetici>();
+            y.karakterMateryali = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Materials/Karakter.mat");
+            y.solanMateryal = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Materials/KarakterSolan.mat");
         }
 
         static JObject PlanOku()
@@ -270,23 +285,11 @@ namespace Storky.Editor
             Vector3 kokYeri = new Vector3(yer.x, zemin, yer.z);
             if (oturmaVar(k))
             {
-                var (kalca, alt, baldir) = KalcaOlc(ad, klip);
+                var (kalca, alt) = OturmaCozucu.KalcaOlc(AssetDatabase.LoadAssetAtPath<GameObject>(kisiKlasoru + ad + ".prefab"), klip);
                 kokYeri = new Vector3(yer.x, zemin + oturma - alt, yer.z) - yon * new Vector3(kalca.x, 0f, kalca.y);
                 float bosluk = kokYeri.y - zemin;
                 bool yatar = klip == "Yatma";
-                // Baldır koltuğun ön kenarının dışında kalır: içeride kalıyorsa kişi öne kayar
-                if (koltuk != null && !yatar && baldir > 0f)
-                {
-                    float kenar = OnKenar(koltuk, new Vector3(yer.x, zemin + oturma, yer.z), yon * Vector3.forward);
-                    float kay = Mathf.Clamp(kenar + 0.015f - baldir, 0f, 0.35f);
-                    kokYeri += yon * Vector3.forward * kay;
-                    rapor.AppendLine($"   kenar {kenar:F2} baldir {baldir:F2} kayma {kay:F2}");
-                }
-                if (c is Koylu && !yatar)
-                {
-                    float indir = k["ayak"] != null ? F(k, "ayak", 0f) : bosluk;
-                    if (Mathf.Abs(indir) > 0.015f && c.GetComponentsInChildren<Transform>().Any(t => t.name == "AltBacak_R")) Uzuv(c).ayakIndir = indir;
-                }
+                if (koltuk != null && !yatar) kokYeri += yon * Oturt(k, c, klip, koltuk, kokYeri, yon, bosluk, zemin + oturma, kalca.y);
                 if (k["bel"] != null) Uzuv(c).belKalkisi = F(k, "bel", 0f);
                 rapor.AppendLine($"{ad} oturur: koltuk {oturma:F2} kok +{bosluk:F2}");
             }
@@ -302,6 +305,49 @@ namespace Storky.Editor
             bool oturmaVar(JObject o) => o["oturma"] != null;
         }
 
+        // Oturanın bacağı koltuğa girmez: öne kayma, ayağı öne alma ve yükselme OturmaCozucu'dan. Kişinin kök ekseninde kaymayı döndürür.
+        // Ara veya sohbet klibinde sığmayan o klibi oynatmaz; asıl klipte de sığmıyorsa rapora yazılır
+        static int oturan, sigmayan;
+        static Vector3 Oturt(JObject k, Canli c, string klip, Transform koltuk, Vector3 kok, Quaternion yon, float bosluk, float koltukY, float kalcaZ)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(kisiKlasoru + (string)k["ad"] + ".prefab");
+            bool insan = c.GetComponent<Animator>().isHuman, kus = !insan && c is Koylu;
+            float indir = !insan ? 0f : k["ayak"] != null ? F(k, "ayak", 0f) : bosluk;
+            var ko = c as Koylu;
+            string sohbet = ko != null && k["sohbet"] != null ? ko.konusmaKlibi : klip;
+            string[] ara = ko != null ? ko.araHareketler : ((LeylekNpc)c).araHareketler;
+            var s = Dene(new[] { klip, sohbet }.Concat(ara).ToArray());
+            if (!s.tamam && ara.Length > 0)
+            {
+                rapor.AppendLine($"   {c.name}: {s.klip} sigmadi, ara hareketsiz");
+                if (ko != null) ko.araHareketler = ara = new string[0]; else ((LeylekNpc)c).araHareketler = ara = new string[0];
+                s = Dene(new[] { klip, sohbet });
+            }
+            if (!s.tamam && sohbet != klip)
+            {
+                rapor.AppendLine($"   {c.name}: {s.klip} sigmadi, sohbette oturusu degismez");
+                ko.konusmaKlibi = klip;
+                s = Dene(new[] { klip });
+            }
+            oturan++;
+            if (!s.tamam) { sigmayan++; rapor.AppendLine($"OTURMA SIGMADI: {c.name} / {koltuk.name} ({s.kesisen} an, {s.klip}, eşyanın {s.yer} yeri)"); }
+            if (kus)
+            {
+                Uzuv(c).bacakUzat = true;
+                Uzuv(c).bacakYer = koltukY - kok.y - s.yukselt;
+            }
+            else if (insan)
+            {
+                float son = k["ayak"] != null ? indir : indir + s.yukselt - s.sarkma;
+                if (Mathf.Abs(son) > 0.015f || s.ayakIleri > 0f) { Uzuv(c).ayakIndir = son; Uzuv(c).ayakIleri = s.ayakIleri; }
+            }
+            rapor.AppendLine($"   {koltuk.name.Split(' ')[0]} kayma {s.kayma:F2} ayak ileri {s.ayakIleri:F2} sarkma {s.sarkma:F2} yukseklik {s.yukselt:F3}");
+            return new Vector3(0f, s.yukselt, s.kayma);
+
+            OturmaCozucu.Sonuc Dene(string[] klipler) =>
+                OturmaCozucu.Coz(prefab, klipler, koltuk, kok, yon, indir, insan && k["ayak"] == null, koltukY - kok.y, kalcaZ, kus);
+        }
+
         static ElAyak Uzuv(Canli c) => c.TryGetComponent(out ElAyak e) ? e : c.gameObject.AddComponent<ElAyak>();
 
         // Sohbet eşleri birbirini görür
@@ -314,6 +360,68 @@ namespace Storky.Editor
                 if (kisiler.TryGetValue((string)k["ad"], out Canli a) && kisiler.TryGetValue(es, out Canli b)) a.sohbetEsi = b;
                 else rapor.AppendLine("SOHBET ESI YOK: " + k["ad"]);
             }
+        }
+
+        // ==================== Gezginler (sokak ağı) ====================
+
+        const string sokakGrubu = "Yuruyenler";
+        static SokakTrafigi trafik;
+        static float[] mahalleTop, alanTop;
+        static HashSet<int> dolanKapilar;
+
+        static IEnumerable<JToken> Turlari(JObject k) => k["turlar"] ?? new JArray(k["tur"]);
+        static bool Kapili(JObject k) => Turlari(k).First().Any(p => F2(p, 2) < 0f);
+
+        static void GezginBasla(SokakAgi ag, GameObject kok)
+        {
+            if (ag == null) return;
+            trafik = kok.AddComponent<SokakTrafigi>();
+            trafik.ag = ag;
+            mahalleTop = new float[ag.mahalleler.Length];
+            alanTop = new float[ag.alanlar.Length];
+            dolanKapilar = new HashSet<int>();
+        }
+
+        // Turunun ilk noktasına en yakın boş kapıdan başlar. Mahallelerin ve meydanların hedef sayısı eski turlardan çıkar
+        static void Gezgin(JObject k, Transform grup, Dictionary<string, Canli> kisiler, bool mahalleli)
+        {
+            string ad = (string)k["ad"];
+            Canli c = Koy(ad, grup, kisiler);
+            if (c == null) return;
+            var tur = Turlari(k).First();
+            var d = trafik.ag.dugumler;
+            Vector2 ilk = V2(tur.First());
+            int En(Vector2 p, SokakAgi.Tur t, bool bos, float sinir) => Enumerable.Range(0, d.Length).Where(i => d[i].tur == t && !(bos && dolanKapilar.Contains(i)))
+                .Select(i => (i, m: Vector2.Distance(p, new Vector2(d[i].yer.x, d[i].yer.z)))).Where(q => q.m < sinir).OrderBy(q => q.m).Select(q => q.i).DefaultIfEmpty(-1).First();
+            int kapi = En(ilk, SokakAgi.Tur.Kapi, true, 400f);
+            if (kapi < 0) { rapor.AppendLine("KAPI YOK: " + ad); Kaldir(ad, c, kisiler); return; }
+            dolanKapilar.Add(kapi);
+            mahalleTop[d[kapi].mahalle] += 1f;
+            // Meydanda geçirdiği pay: turundaki kapı dışı noktaların kaçı alanda
+            var ara = tur.Where(p => F2(p, 2) >= 0f).ToList();
+            foreach (var p in ara)
+            {
+                int durak = En(V2(p), SokakAgi.Tur.Durak, false, 12f);
+                if (durak >= 0) alanTop[d[durak].mahalle] += (Kapili(k) ? 0.6f : 1f) / ara.Count;
+            }
+            if (c is LeylekNpc npc) npc.araHareketler = new string[0];
+            var y = c.gameObject.AddComponent<Yuruyen>();
+            y.hiz = F(k, "hiz", 1.15f);
+            y.gezgin = true;
+            y.kapi = kapi;
+            y.mahalleli = mahalleli;
+            c.transform.position = d[kapi].yer;
+            gezginSayisi++;
+        }
+
+        static void GezginBitir()
+        {
+            if (trafik == null) return;
+            trafik.mahalleHedef = mahalleTop.Select(v => Mathf.RoundToInt(v)).ToArray();
+            trafik.alanHedef = alanTop.Select(v => v < 0.3f ? 0 : Mathf.CeilToInt(v)).ToArray();
+            rapor.AppendLine("Mahalle hedefi: " + string.Join(", ", trafik.ag.mahalleler.Select((m, i) => m + " " + trafik.mahalleHedef[i])));
+            rapor.AppendLine("Alan hedefi: " + string.Join(", ", trafik.ag.alanlar.Select((m, i) => m + " " + trafik.alanHedef[i])));
+            trafik = null;
         }
 
         // Yürüyen: kapı ve durak listesinden kapalı tur
@@ -448,94 +556,6 @@ namespace Storky.Editor
                     rapor.AppendLine("   ICINDE: " + c.name + " / " + h.name + " (" + h.transform.root.name + ", " + (h.transform.parent ? h.transform.parent.name : "") + ")");
                 }
             return var;
-        }
-
-        // Koltuğun ön kenarı: önden koltuğa doğru, oturma yüzeyinin hemen altından giden ışın (m, oturma noktasından öne)
-        static float OnKenar(Transform capa, Vector3 yer, Vector3 ileri)
-        {
-            var gecici = new List<MeshCollider>();
-            try
-            {
-                foreach (var f in capa.GetComponentsInChildren<MeshFilter>())
-                {
-                    if (f.sharedMesh == null) continue;
-                    var m = new GameObject("GeciciKoltuk").AddComponent<MeshCollider>();
-                    m.transform.SetPositionAndRotation(f.transform.position, f.transform.rotation);
-                    m.transform.localScale = f.transform.lossyScale;
-                    m.sharedMesh = f.sharedMesh;
-                    gecici.Add(m);
-                }
-                Physics.SyncTransforms();
-                const float uzak = 0.55f;
-                float en = 0f;
-                foreach (float alt in new[] { 0.03f, 0.06f, 0.10f })
-                    foreach (float yan in new[] { -0.09f, 0.09f })
-                        foreach (var m in gecici)
-                            if (m.Raycast(new Ray(yer + ileri * uzak + Vector3.Cross(Vector3.up, ileri) * yan - Vector3.up * alt, -ileri), out var h, uzak)) en = Mathf.Max(en, uzak - h.distance);
-                return en;
-            }
-            finally { foreach (var m in gecici) Object.DestroyImmediate(m.gameObject); }
-        }
-
-        // Oturma pozunda kalçanın yeri (yerel x, z) ve altının yüksekliği; kişi ölçeği dahildir
-        // baldir: kalçadan baldırın arkasına kadar öne uzaklık (insanda; kuşta 0)
-        static readonly Dictionary<string, (Vector2, float, float)> olculer = new Dictionary<string, (Vector2, float, float)>();
-        static (Vector2 kalca, float alt, float baldir) KalcaOlc(string ad, string klipAdi)
-        {
-            string anahtar = ad + "/" + klipAdi;
-            if (olculer.TryGetValue(anahtar, out var o)) return o;
-            var g = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(kisiKlasoru + ad + ".prefab"));
-            PlayableGraph graf = default;
-            var ag = new Mesh();
-            try
-            {
-                g.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
-                var anim = g.GetComponent<Animator>();
-                anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-                var klip = anim.runtimeAnimatorController.animationClips.First(k => k.name == klipAdi);
-                AnimationPlayableUtilities.PlayClip(anim, klip, out graf);
-                graf.SetTimeUpdateMode(DirectorUpdateMode.Manual);
-                graf.Evaluate(0f);
-                g.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
-                Vector3 kalca = g.GetComponentsInChildren<Transform>().First(t => t.name == "Kalca").position;
-                // Yalnız gövdeye bağlı köşeler sayılır: bacak ve ayak kalçanın altına gelebilir
-                float en = 0.12f * g.transform.localScale.y, alt = float.MaxValue;
-                foreach (var r in g.GetComponentsInChildren<SkinnedMeshRenderer>())
-                {
-                    r.BakeMesh(ag, true);
-                    var koseler = ag.vertices;
-                    var agirlik = r.sharedMesh.boneWeights;
-                    var kemikler = r.bones;
-                    for (int i = 0; i < koseler.Length; i++)
-                    {
-                        string kemik = kemikler[agirlik[i].boneIndex0].name;
-                        if (kemik != "Kalca" && !kemik.StartsWith("Omurga") && !kemik.StartsWith("UstBacak")) continue;
-                        Vector3 p = r.transform.TransformPoint(koseler[i]);
-                        if (Mathf.Abs(p.x - kalca.x) < en && Mathf.Abs(p.z - kalca.z) < en) alt = Mathf.Min(alt, p.y);
-                    }
-                }
-                float baldir = 0f;
-                if (anim.isHuman)
-                {
-                    baldir = float.MaxValue;
-                    for (int i = 0; i < 6; i++)
-                    {
-                        graf.GetRootPlayable(0).SetTime(klip.length * i / 6f);
-                        graf.Evaluate(0f);
-                        g.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
-                        foreach (var t in g.GetComponentsInChildren<Transform>())
-                            if (t.name.StartsWith("AltBacak_") || t.name.StartsWith("Ayak_")) baldir = Mathf.Min(baldir, t.position.z - kalca.z);
-                    }
-                    baldir -= 0.055f * g.transform.localScale.y;
-                }
-                return olculer[anahtar] = (new Vector2(kalca.x, kalca.z), alt, baldir);
-            }
-            finally
-            {
-                if (graf.IsValid()) graf.Destroy();
-                Object.DestroyImmediate(ag);
-                Object.DestroyImmediate(g);
-            }
         }
 
         // Sahne ve build listesi

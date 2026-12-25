@@ -22,6 +22,8 @@ Shader "Storky/Dunya"
         _BantRenk2 ("Bant rengi 2", Color) = (0.22, 0.23, 0.27, 1)
         _BantHiz ("Bant hızı (m/sn)", Float) = 0.45
         _BantBoy ("İki çizginin boyu (m)", Float) = 0.5
+        [Toggle(_SOLMA)] _SolmaAcik ("Solan karakter (yalnız KarakterSolan)", Float) = 0
+        _Solma ("Solma (0 görünür, 1 yok)", Range(0, 1)) = 0
     }
 
     SubShader
@@ -51,10 +53,20 @@ Shader "Storky/Dunya"
             half _BantBoy;
             half4 _BantRenk1;
             half4 _BantRenk2;
+            half _SolmaAcik;
+            half _Solma;
         CBUFFER_END
 
         TEXTURE2D(_BaseMap);
         SAMPLER(sampler_BaseMap);
+
+        // _SOLMA (Oturum 46): kapıya giren kişi nokta nokta kaybolur. Ayrı materyaldedir; öbür çizimlere yük bindirmez
+        void Sol(float4 ekran)
+        {
+            #if defined(_SOLMA)
+                clip(InterleavedGradientNoise(ekran.xy, 0) - _Solma);
+            #endif
+        }
 
         // Rüzgâr: nesnenin yerine göre faz değişir, yan yana duranlar aynı anda sallanmaz.
         // _DALGA (Oturum 37): bayrak. Kumaş parçasının pivotu direktedir; uzaklaştıkça genlik büyür, dalga direkten uca yürür.
@@ -106,6 +118,7 @@ Shader "Storky/Dunya"
             #pragma shader_feature_local_fragment _ _AKAN_SU _BANT
             #pragma multi_compile_fragment _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_fragment _SOLMA
             #pragma shader_feature_local_vertex _ _DALGA _ASILI _BITKI
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
@@ -189,6 +202,7 @@ Shader "Storky/Dunya"
                 #if defined(LOD_FADE_CROSSFADE)
                     LODFadeCrossFade(c.positionCS);
                 #endif
+                Sol(c.positionCS);
                 half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, c.uv).rgb * _BaseColor.rgb;
                 float3 n = normalize(c.normalWS);
                 #if !defined(_IC_MEKAN)
@@ -263,6 +277,7 @@ Shader "Storky/Dunya"
             #pragma vertex Kose
             #pragma fragment Parca
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_fragment _SOLMA
             #pragma shader_feature_local_vertex _ _DALGA _ASILI _BITKI
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
@@ -314,6 +329,7 @@ Shader "Storky/Dunya"
                 #if defined(LOD_FADE_CROSSFADE)
                     LODFadeCrossFade(c.positionCS);
                 #endif
+                Sol(c.positionCS);
                 return 0;
             }
             ENDHLSL
@@ -332,6 +348,7 @@ Shader "Storky/Dunya"
             #pragma vertex Kose
             #pragma fragment Parca
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_fragment _SOLMA
             #pragma shader_feature_local_vertex _ _DALGA _ASILI _BITKI
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
@@ -368,6 +385,7 @@ Shader "Storky/Dunya"
                 #if defined(LOD_FADE_CROSSFADE)
                     LODFadeCrossFade(c.positionCS);
                 #endif
+                Sol(c.positionCS);
                 return c.positionCS.z;
             }
             ENDHLSL
@@ -385,6 +403,7 @@ Shader "Storky/Dunya"
             #pragma vertex Kose
             #pragma fragment Parca
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_fragment _SOLMA
             #pragma shader_feature_local_vertex _ _DALGA _ASILI _BITKI
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
             // uzakta sadeleşme ve gizlenme noktalanarak yumuşak geçer (Oturum 41)
@@ -424,6 +443,7 @@ Shader "Storky/Dunya"
                 #if defined(LOD_FADE_CROSSFADE)
                     LODFadeCrossFade(c.positionCS);
                 #endif
+                Sol(c.positionCS);
                 return half4(NormalizeNormalPerPixel(c.normalWS), 0);
             }
             ENDHLSL

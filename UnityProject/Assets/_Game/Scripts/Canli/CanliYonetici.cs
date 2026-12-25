@@ -9,12 +9,16 @@ public class CanliYonetici : MonoBehaviour
 {
     // Ayarlar
     const int enCokTam = 45, karedeOlculen = 70, karedeDegisen = 5;
-    const float yakin = 50f, atlama = 30f;     // kamera bir karede bu kadar yer değiştirirse ışınlanmıştır
+    const float yakin = 50f, cevreUzakligi = 25f, atlama = 30f;     // kamera bir karede bu kadar yer değiştirirse ışınlanmıştır
+
+    [Tooltip("Karakterlerin materyali ve kapıda solarken takılan eşi.")]
+    public Material karakterMateryali, solanMateryal;
 
     // Durum
     static readonly List<Canli> hepsi = new List<Canli>();
     static readonly List<Canli> yakindakiler = new List<Canli>();
     static readonly List<Canli> gorunenler = new List<Canli>();
+    static readonly List<Canli> cevre = new List<Canli>();
     sealed class Yakinlik : IComparer<Canli> { public int Compare(Canli a, Canli b) => a.oncelik.CompareTo(b.oncelik); }
     static readonly Yakinlik yakinOnce = new Yakinlik();
     static bool hemen;      // yeni gelen var: sıradaki aralık beklenmez
@@ -27,6 +31,15 @@ public class CanliYonetici : MonoBehaviour
     public static void Cikar(Canli c) => hepsi.Remove(c);
     public static IReadOnlyList<Canli> Hepsi => hepsi;
     public static List<Canli> Yakindakiler => yakindakiler;      // kameranın 50 m çevresinde yer değiştirenler
+
+    void Awake()
+    {
+        if (solanMateryal == null) return;
+        Canli.karakterMateryali = karakterMateryali;
+        Canli.solanMateryal = solanMateryal;
+    }
+
+    public static List<Canli> Cevre => cevre;                    // Storky'nin çarpabileceği kadar yakındakiler (uçanlar hariç)
 
     void OnEnable()
     {
@@ -84,11 +97,13 @@ public class CanliYonetici : MonoBehaviour
     {
         gorunenler.Sort(yakinOnce);
         yakindakiler.Clear();
+        cevre.Clear();
         int tam = 0;
         foreach (Canli c in gorunenler)
         {
             if (c == null || !c.gameObject.activeInHierarchy) continue;
             if (c.YerDegistirir && c.oncelik < yakin) yakindakiler.Add(c);
+            if (c.oncelik < cevreUzakligi && !c.Ucan) cevre.Add(c);
             bool hareketli = c.YerDegistirir || tam < enCokTam;
             if (hareketli) tam++;
             c.verilecek = hareketli ? Canli.Duzey.Tam : Canli.Duzey.Donuk;

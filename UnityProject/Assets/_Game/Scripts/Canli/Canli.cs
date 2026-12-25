@@ -27,6 +27,8 @@ public abstract class Canli : MonoBehaviour
     // Parçalar
     protected Animator anim;
     protected Transform bas, boyun;
+    Transform kalca;
+    float yaricap;
     Renderer[] ciziciler;
     ElAyak uzuvlar;
 
@@ -39,8 +41,16 @@ public abstract class Canli : MonoBehaviour
     internal float oncelik;           // kameraya uzaklık (yönetici ölçer)
     internal Duzey verilecek;
 
+    // Kapıda solma: 1 görünür, 0 yok. Arada KarakterSolan materyali takılır (CanliYonetici tutar)
+    internal static Material solanMateryal, karakterMateryali;
+    static MaterialPropertyBlock solmaDegeri;
+    static readonly int solmaAdi = Shader.PropertyToID("_Solma");
+    public float Gorunum { get; private set; } = 1f;
+
     public Duzey Seviye { get; private set; }
     public bool YerDegistirir { get; private set; }       // yürüyen ya da uçan
+    public bool Ucan { get; private set; }
+    internal bool gecilir;            // Storky duvarla arasında sıkıştı: ayrılana kadar katı değil
     public Vector3 BasYeri => bas != null ? bas.position : transform.position + Vector3.up;
 
     // Tek seferlik hareket sırasında baş serbest kalır
@@ -68,7 +78,9 @@ public abstract class Canli : MonoBehaviour
         anim = GetComponent<Animator>();
         anim.applyRootMotion = false;
         anim.keepAnimatorStateOnDisable = true;
-        YerDegistirir = GetComponent<Yuruyen>() != null || GetComponent<GokTuru>() != null;
+        Ucan = GetComponent<GokTuru>() != null;
+        YerDegistirir = Ucan || GetComponent<Yuruyen>() != null;
+        yaricap = (anim.isHuman ? 0.24f : 0.22f) * Mathf.Clamp(transform.lossyScale.y, 0.6f, 1.2f);
         ciziciler = GetComponentsInChildren<Renderer>(true);
         uzuvlar = GetComponent<ElAyak>();
         faz = Mathf.Repeat(transform.position.x * 0.37f + transform.position.z * 0.61f, 1f);
@@ -76,6 +88,7 @@ public abstract class Canli : MonoBehaviour
         {
             if (t.name == "Bas") bas = t;
             else if (t.name == "Boyun" || t.name == "Boyun1") boyun = t;
+            else if (t.name == "Kalca") kalca = t;
         }
     }
 
@@ -107,7 +120,7 @@ public abstract class Canli : MonoBehaviour
     protected virtual void LateUpdate()
     {
         bool yakin = oncelik < inceMesafesi;
-        if (!yakin && (uzuvlar == null || uzuvlar.esya == null)) return;      // uzakta yalnız elindeki eşya yerine oturur
+        if (!yakin && (uzuvlar == null || !uzuvlar.HepGerek)) return;         // uzakta yalnız elindeki eşya ve oturan bacak yerine oturur
         if (!PozTaze) return;
         if (yakin) Bak();
         if (uzuvlar != null) uzuvlar.Uygula();
@@ -153,6 +166,34 @@ public abstract class Canli : MonoBehaviour
             r.enabled = Seviye != Duzey.Gizli && !kararBekliyor;
             r.shadowCastingMode = golge ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
         }
+    }
+
+    public void GorunumVer(float g)
+    {
+        if (Mathf.Approximately(g, Gorunum)) return;
+        bool solar = g > 0f && g < 1f, solardi = Gorunum > 0f && Gorunum < 1f;
+        Gorunum = g;
+        if (solar && solmaDegeri == null) solmaDegeri = new MaterialPropertyBlock();
+        if (solar) solmaDegeri.SetFloat(solmaAdi, 1f - g);
+        foreach (var r in ciziciler)
+        {
+            r.forceRenderingOff = g <= 0f;
+            if (solanMateryal == null) continue;
+            if (solar != solardi && r.sharedMaterial == (solar ? karakterMateryali : solanMateryal)) r.sharedMaterial = solar ? solanMateryal : karakterMateryali;
+            r.SetPropertyBlock(solar ? solmaDegeri : null);
+        }
+    }
+
+    // Katı sayılan gövde: ayakta ve otururken kalçanın altında tek silindir, yatarken kalça ve baş
+    internal void Govde(out Vector3 a, out Vector3 b, out float r, out float alt, out float ust)
+    {
+        Vector3 k = kalca != null ? kalca.position : transform.position, basYeri = BasYeri;
+        bool yatar = basYeri.y - k.y < 0.3f && new Vector2(basYeri.x - k.x, basYeri.z - k.z).sqrMagnitude > 0.06f;
+        a = k;
+        b = yatar ? basYeri : k;
+        r = yaricap;
+        alt = yatar ? k.y - 0.2f : transform.position.y;
+        ust = Mathf.Max(basYeri.y, k.y) + 0.12f;
     }
 
     // Baş: hedefe doğru yumuşak döner; hedef arkadaysa ya da yoksa öne döner
