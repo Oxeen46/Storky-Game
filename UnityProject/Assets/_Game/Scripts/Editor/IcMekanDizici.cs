@@ -230,7 +230,7 @@ namespace Storky.Editor
             var cikis = new GameObject("CikisKapisi").AddComponent<KapiGecisi>();
             cikis.transform.SetPositionAndRotation(new Vector3(0f, 0f, ev ? 4.4f : 13.25f), Quaternion.Euler(0f, 180f, 0f));
             cikis.alan = ev ? new Vector2(2f, 1.8f) : new Vector2(5f, 2.5f);
-            cikis.varisUzakligi = ev ? 2.6f : 4f;
+            cikis.varisUzakligi = ev ? 1.6f : 2.4f;
             cikis.simgeMesafesi = ev ? 12.5f : 22.5f;
             cikis.simgeYeri = ev ? new Vector2(0.2f, 0.85f) : new Vector2(0.35f, 1.5f);
         }

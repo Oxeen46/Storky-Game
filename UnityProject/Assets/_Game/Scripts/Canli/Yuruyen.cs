@@ -17,6 +17,7 @@ public class Yuruyen : MonoBehaviour
     public float hiz = 1.2f;
 
     // Sabitler
+    const float tempo = 1.35f;      // bütün yürüyenlerin hızını birlikte artırır (Safa, Oturum 46)
     const float ileriBakis = 0.55f, donusHizi = 260f, hizlanma = 2.2f, enYavas = 0.35f;
     const float storkyMesafesi = 1.5f, storkyBeklemesi = 6f;
     const float yanaCekilme = 0.45f, gorusBoyu = 2.2f, bakinmaAraligi = 0.2f, bakinmaUzakligi = 45f, gizliAdim = 0.4f;
@@ -96,7 +97,7 @@ public class Yuruyen : MonoBehaviour
         // Durağa yaklaşırken adımlarını yavaşlatır (bir anda durmaz)
         float kalan = yol[(sira + 1) % yol.Length].dur > 0f ? uzunluk[sira + 1] - s : float.MaxValue;
         float varis = Mathf.Max(enYavas, Mathf.Sqrt(2f * hizlanma * Mathf.Max(0f, kalan)));
-        Hizlan(onumde && storkyBekledi < storkyBeklemesi ? 0f : Mathf.Min(hiz, varis), dt);
+        Hizlan(onumde && storkyBekledi < storkyBeklemesi ? 0f : Mathf.Min(hiz * tempo, varis), dt);
 
         s += simdikiHiz * dt;
         if (s >= toplam) { s -= toplam; sira = -1; }

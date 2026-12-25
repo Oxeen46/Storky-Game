@@ -79,7 +79,7 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Bu kadar süre durunca konum checkpoint olur (sn).")]
     public float checkpointBekleme = 1f;
     [Tooltip("Kara üstünde uçarken bu aralıkla altındaki uygun yer checkpoint olur (sn; Safa, Oturum 46).")]
-    public float havaCheckpointAraligi = 5f;
+    public float havaCheckpointAraligi = 10f;
     [Tooltip("Altındaki yer uygun değilse bu kadar sonra yeniden bakılır (sn).")]
     public float havaCheckpointTekrari = 1f;
 

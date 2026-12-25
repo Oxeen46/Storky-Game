@@ -1372,7 +1372,7 @@ MonoBehaviour:
   simgeMesafesi: 12.5
   simgeYeri: {x: 0.2, y: 0.85}
   icSahne: 
-  varisUzakligi: 2.6
+  varisUzakligi: 1.6
 --- !u!4 &1614507271
 Transform:
   m_ObjectHideFlags: 0

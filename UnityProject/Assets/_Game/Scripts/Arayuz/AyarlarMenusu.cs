@@ -39,6 +39,11 @@ public class AyarlarMenusu : MonoBehaviour
     Button fpsSayacAcik, fpsSayacKapali, fpsAyrintiAcik, fpsAyrintiKapali;
     VisualElement fpsSatiri, fpsAyrintiSatiri;
     SliderInt fpsKaydirici;
+    // FPS sınırının kolla değişme hızı (sayı/sn) ve süreleri (sn)
+    const float fpsYavasHiz = 10f, fpsHizliHiz = 100f, fpsYavasSure = 0.8f, fpsHizlanmaSuresi = 1.5f;
+    const float fpsCubukEsigi = 0.3f, fpsTusIlkBekleme = 0.45f, fpsTusTekrari = 0.12f;
+    float fpsKesir, fpsSolSuresi, fpsSolYonu, fpsTusBekleme;
+    int fpsTusYonu;
     TextField fpsKutu;
     Label fpsBilgi;
     ScrollView tusListesi;
@@ -166,6 +171,7 @@ public class AyarlarMenusu : MonoBehaviour
         }
 
         if (sayfa == Sayfa.Nasil) NasilKaydir(gamepad, klavye);
+        if (sayfa == Sayfa.Grafik) FpsKolla(gamepad, klavye);
 
         if (start) Kapat();
         else if (esc || geriTusu) Geri();
@@ -411,6 +417,14 @@ public class AyarlarMenusu : MonoBehaviour
             fpsKayitIslemi = kok.schedule.Execute(FpsKaydiniBitir).StartingIn(fpsKayitGecikmesiMs);
         });
 
+        // Sağ-sol olaylarını kaydırıcı değil FpsKolla işler
+        kok.RegisterCallback<NavigationMoveEvent>(e =>
+        {
+            if (!FpsOdakta() || (e.direction != NavigationMoveEvent.Direction.Left && e.direction != NavigationMoveEvent.Direction.Right)) return;
+            e.StopPropagation();
+            fpsKaydirici.focusController.IgnoreEvent(e);
+        }, TrickleDown.TrickleDown);
+
         fpsKutu.isDelayed = true;
         fpsKutu.RegisterValueChangedCallback(e =>
         {
@@ -424,6 +438,58 @@ public class AyarlarMenusu : MonoBehaviour
             OyunAyarlari.FpsSiniriSec(fps);
             GrafikYenile();
         });
+    }
+
+    bool FpsOdakta() => fpsKaydirici.focusController?.focusedElement is VisualElement f && (f == fpsKaydirici || fpsKaydirici.Contains(f));
+
+    // FPS sınırı: yön tuşu ve klavye tek tek, sağ çubuk hızlı; sol çubuk yavaş başlar, basılı tutuldukça sağ çubuğun hızına çıkar
+    void FpsKolla(Gamepad gamepad, Keyboard klavye)
+    {
+        int tus = 0;
+        float sol = 0f, sag = 0f;
+        if (FpsOdakta() && !OyunAyarlari.VSync)
+        {
+            if (gamepad != null)
+            {
+                Vector2 solCubuk = gamepad.leftStick.ReadValue(), sagCubuk = gamepad.rightStick.ReadValue();
+                if (Mathf.Abs(solCubuk.x) > fpsCubukEsigi && Mathf.Abs(solCubuk.x) > Mathf.Abs(solCubuk.y)) sol = solCubuk.x;
+                if (Mathf.Abs(sagCubuk.x) > fpsCubukEsigi && Mathf.Abs(sagCubuk.x) > Mathf.Abs(sagCubuk.y)) sag = sagCubuk.x;
+                tus += (gamepad.dpad.right.isPressed ? 1 : 0) - (gamepad.dpad.left.isPressed ? 1 : 0);
+            }
+            if (klavye != null) tus += (klavye.rightArrowKey.isPressed ? 1 : 0) - (klavye.leftArrowKey.isPressed ? 1 : 0);
+            tus = Math.Sign(tus);
+        }
+        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+
+        // Tek tek: her basış 1; basılı tutulunca kısa bir beklemeden sonra yavaşça sürer
+        int adim = 0;
+        if (tus != fpsTusYonu)
+        {
+            fpsTusYonu = tus;
+            fpsTusBekleme = fpsTusIlkBekleme;
+            adim = tus;
+        }
+        else if (tus != 0 && (fpsTusBekleme -= dt) <= 0f)
+        {
+            fpsTusBekleme += fpsTusTekrari;
+            adim = tus;
+        }
+
+        // Çubuklar
+        if (sol == 0f || Mathf.Sign(sol) != Mathf.Sign(fpsSolYonu)) fpsSolSuresi = 0f;
+        else fpsSolSuresi += dt;
+        fpsSolYonu = sol;
+        float solHizi = Mathf.Lerp(fpsYavasHiz, fpsHizliHiz, Mathf.InverseLerp(fpsYavasSure, fpsYavasSure + fpsHizlanmaSuresi, fpsSolSuresi));
+        float hiz = sag != 0f ? sag * fpsHizliHiz : sol * solHizi;
+        if (hiz == 0f) fpsKesir = 0f;
+        else
+        {
+            fpsKesir += hiz * dt;
+            int tam = (int)fpsKesir;
+            fpsKesir -= tam;
+            adim += tam;
+        }
+        if (adim != 0) fpsKaydirici.value = Mathf.Clamp(fpsKaydirici.value + adim, fpsKaydirici.lowValue, fpsKaydirici.highValue);
     }
 
     // Yazıyı sayıya çevirir; sınırlara oturtur, sayı değilse false

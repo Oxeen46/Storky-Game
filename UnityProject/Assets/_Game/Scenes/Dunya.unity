@@ -6406,7 +6406,7 @@ MonoBehaviour:
   simgeMesafesi: 22.5
   simgeYeri: {x: 0.6, y: 1.5}
   icSahne: FabrikaIc
-  varisUzakligi: 4
+  varisUzakligi: 2.2
 --- !u!1001 &924837255
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13581,7 +13581,7 @@ MonoBehaviour:
   simgeMesafesi: 12.5
   simgeYeri: {x: 0.15, y: 0.75}
   icSahne: StorkyEviIc
-  varisUzakligi: 2.2
+  varisUzakligi: 1.6
 --- !u!1 &1979955817
 GameObject:
   m_ObjectHideFlags: 0
@@ -15161,6 +15161,8 @@ MonoBehaviour:
   enDikEgim: 50
   duvardaDurmaAcisi: 25
   checkpointBekleme: 1
+  havaCheckpointAraligi: 10
+  havaCheckpointTekrari: 1
   kalkisSuresi: 1
   durustanYukseklik: 6
   kosarakYukseklik: 4

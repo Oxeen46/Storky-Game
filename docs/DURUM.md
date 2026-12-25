@@ -21,7 +21,7 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 
 ## Yol haritası (Safa, Oturum 42)
 
-0. **Son test:** Oturum 45 build'inde FPS düşüşleri stamina halkasından çıktı, düzeltildi; derlemede ölçülmedi ([OPTIMIZASYON](OPTIMIZASYON.md)). RX 560'ta ortalama 90–100 FPS. Gölgelendirici kaydı bir Development Build'de toplanacak (OPTIMIZASYON "Kalanlar" 1). Oturum 46'nın checkpoint, Continue ve New Game işlerini Safa henüz test etmedi.
+0. **Son test:** Oturum 45 build'inde FPS düşüşleri stamina halkasından çıktı, düzeltildi; derlemede ölçülmedi ([OPTIMIZASYON](OPTIMIZASYON.md)). RX 560'ta ortalama 90–100 FPS. Gölgelendirici kaydı bir Development Build'de toplanacak (OPTIMIZASYON "Kalanlar" 1). Oturum 46'nın checkpoint ve Continue işlerini Safa denedi, çalışıyor.
 1. **Görev ve hikâyenin oyuna bağlanması.**
 2. **Ses ve müzik** (görevlerden sonra; Safa, Oturum 46): ses listesi baştan ele alınacak, şimdiden ses yeri hazırlanmaz. Eski liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
@@ -74,41 +74,30 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 
 ## Bekleyen testler (Safa)
 
-**Yeni build'de**
-1. Ana menü ve duraklatmadaki Main Menu düğmesi: fareyle; gamepad simgesinin boyu ve yeri.
-2. Ayarlar: VSync ve FPS sınırı.
-3. Adalar arasında uçuş: uzak bölge, küçük eşya, ağaç, buğday ve arazi geçişleri göze batıyor mu; arazi parçalarının sınırında çatlak var mı.
-4. RX 560'ta FPS; çok uzaktaki bulutların yükü.
-5. Klavyedeki takılma sürüyor mu (F2 kare süresini gösterir).
+Oturum 46'da 26 maddelik liste büyük ölçüde denendi ve beğenildi; kalanlar:
 
-**Yaşayan dünya (Oturum 44–45)**
-1. Hata notları part 2'deki 38 yer: düzelmiş mi.
-2. Kalabalık: hangi yer hâlâ boş, hangisi fazla dolu; birbirine benzeyen göze batıyor mu.
-3. Yürüyüş hızı ve adımlar; bankta, kafede, şezlongda oturanlar.
-4. Bantlar (fabrikanın içi ve dışarıdaki Cradle Conveyor): üstünde durunca taşıma hızı iyi mi.
-5. Termikler (hepsi 180 m), 40 m/s hız, frende L1/R1 ve çubukla manevra, yeni süzülme; yeni stamina değerleri ve daha keskin burun.
-6. Storky yürüyenin önünde durunca kişi durur, biraz sonra devam eder; bu davranış iyi mi.
-7. Sallanan tekneye konulmaz: yana kayılır, içinde sıkışınca dışarı sıçranır. His nasıl?
-8. Dik yamaca yavaşça yaslanınca konulur ve aşağı kayılır; istemeden konma oluyor mu.
+**Editörde (Play)**
+1. FPS sınırı ayarının kolla değişmesi (sol çubuk hızlanan, sağ çubuk hızlı, yön tuşu tek tek).
+2. Kapıdan girip çıkınca yeni, daha yakın yer; yürüyenlerin yeni hızı (`Yuruyen.tempo` 1,35).
+3. Sallanan tekneye konmaya çalışma: yana kayılır, içinde sıkışınca dışarı sıçranır.
 
-**Dünya**
-1. Ev ve fabrika pencerelerinden manzara, yürürken; fabrikanın yeni içi.
-2. Baca dumanı; fabrikanın kapısına uçarak konma.
-3. Market Street ve kale kapısı; South Gardens ve South Villas tarla çitleri; seyir terasları ve yeni yollar; Reedmarsh tahta yolu; The Lighthouse camları.
-4. Kayalıklara uçarak konma; nehirlerin ve bulutların uçarken görünüşü.
-
-**Hareket**
-1. Eve ve fabrikaya gamepad ile birkaç kez girip çıkma; dışarıda duvar ve çit diplerinde yürüme.
-2. Değişken zıplama, koşma 10 m/s, konma sınırı 16 m/s, stamina göstergesi, How to Play metni yeterli mi.
-3. Kanat izleri, 35 m/s üstü hız çizgileri; suda yakınlık hissi, suya yürüyerek ve koşarak girme (kıyı dik; koşarken çok mu çabuk batıyor), alçak iskele kenarından suya düşme, tamamen batınca yanma, sıyırma damlacıkları. Gerçek PlayStation ve Nintendo kolu denenmedi.
+**Sıradaki build'de** (build'i Safa ister)
+1. Stamina halkası düzeltmesi: laptopta FPS düşüşü bitti mi; RX 560'ta FPS.
+2. Klavyeyle oynarken takılma; adalar arasında uçuşta geçişler.
 
 ## Yapılacaklar
 
 **Belgeler**
 - **GDD düzenlenecek (Safa, Oturum 43):** şirket içi terfi rekabetini anlatıyor; hikâyenin son hâlinde yok, tek rakip Baby Basket. Aynı anda AGENTS ve KARARLAR'daki kaynak sırası da ele alınır (öneri: KARARLAR, GDD'nin üstüne çıksın).
 
+**Safa'nın istekleri (Oturum 46)**
+- **Kayıt ekranı:** ana menüde Continue ve New Game yerine tek Play düğmesi. Açılan ekranda örneğin 4 kayıt yuvası olur: dolu yuva seçilince oradan sürer, boş yuva seçilince yeni oyun başlar. New Game'in iki basışı kalkar, yuva seçiminde de iki basış istenmez. Yuva sayısı ve dolu yuvanın silinmesi konuşulacak.
+- **How to Play:** metni güncellenecek ve ekranı daha okunaklı olacak.
+- **Yürüyenler:** rotalar çok uzun ve geniş olacak; oyuncu uzaklaşıp dönünce aynı kişiyi aynı yerde görmeyecek. Yöntem önerildi, Safa'nın seçimi bekleniyor. Oturanlar ve duranlar sabit kalabilir.
+- Bazı oturuşlarda hâlâ bozukluk var; şimdilik iş istenmedi.
+
 **Leylek (Safa, Oturum 45)**
-- Hareketleri ve mekanikleri cilalanacak; ayrıntı konuşulacak.
+- Uçuş mekanikleri daha iyi ama cilası bitmedi (Safa, Oturum 46); ayrıntı konuşulacak.
 - Hazır ama Storky'nin oyunda kullanmadığı klipler: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`; 10 çizgi roman pozu yapılmadı.
 - Görevleri bekleyen hazır hareketler: `Donakalma` (M3) ve `KundakAlma` ([TEKNIK](TEKNIK.md) bölüm 3, `LeylekModel`). `Uzanma` kapılarda çalışıyor. Safa'nın şimdilik istemediği öneriler: irkilme (M9), seslenme (*Echo Rocks*), silkelenme (M6), uyanma, esneme.
 - Simoné'nin oturup kalkma animasyonu yok: hikâyede başka yerde gerekince ekran karanlıkken taşınır.
