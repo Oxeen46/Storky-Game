@@ -62,7 +62,7 @@ Gece görevi başlatıldığında "That night…" çizgi roman karesi, gece ış
 - **Gündüz:** Sıcak, hafif altın öğleden sonra ışığı.
 - **Gece:** Yalnızca bebek teslim edilen görevler (ana görevler ve teslimat panosu). Serbest dolaşımda gece olmaz.
 - **Gece görünüşü:** Zifiri karanlık değildir; her şey net görünür. Parlak, soğuk mavi ay ışığı ve güçlü bir genel gece aydınlığı; koyu lacivert gök, ay ve yıldızlar. Pencereler, sokak lambaları ve deniz feneri parlar. Lambalar gerçek ışık kaynağı değil, parlayan yüzeydir (`Dunya_Parlak` materyali ve hafif parıltı efekti); bu yüzden ucuzdur. Termik, stamina ve uçuş kuralları gündüzle aynıdır.
-- **Gece görevinin akışı:** (1) Görev başlangıç noktasında başlatılır (bölüm 14). (2) Çizgi roman karesi: *"That night…"* (O gece…); ışık bu karenin arkasında geceye geçer. (3) Storky StorkWorks'te, gagasında kundakla başlar; teslimatı yapar. (4) Fabrikaya geri uçar ve Cargo Yard'daki rapor noktasına konarak görevi bildirir. (5) Siyah ekran. Horoz sesi: *"COCK-A-DOODLE-DOO!"* Storky sabah evinde uyanır; yine gündüzdür.
+- **Gece görevinin akışı:** (1) Görev başlangıç noktasında başlatılır (bölüm 14). (2) Çizgi roman karesi: *"That night…"* (O gece…); ışık bu karenin arkasında geceye geçer. (3) Storky StorkWorks'te, yerdeki kundağın yanında başlar; kundağı gagasıyla alır (Safa, Oturum 47) ve teslimatı yapar. (4) Fabrikaya geri uçar ve Cargo Yard'daki rapor noktasına konarak görevi bildirir. (5) Siyah ekran. Horoz sesi: *"COCK-A-DOODLE-DOO!"* Storky sabah evinin **içinde** uyanır; yine gündüzdür (Safa, Oturum 47).
 
 ### 3. Yerler ve adlar
 
@@ -167,12 +167,12 @@ NPC yanında etkileşim → karakterlerin birbirine dönmesi → yakın kamera �
 **➕ Ayrıntı (Oturum 9):**
 - **Sır:** Storky insanlara hiçbir zaman teslimattan söz etmez. Gece teslimatlarında insanlarla konuşulmaz; yalnızca uykusunda konuşan insanlarla "az kalsın" şakaları olur.
 - **Taşıma:** Leylek yalnızca kundağı taşır (Timmy de kundakta taşınır). Yan görevlerde eşya taşınmaz.
-- **Animasyon:** Bebek alma ve bırakma animasyonu yok; kısa kararmayla geçilir.
+- **Animasyon:** Kundak her teslimatta gagayla alınır (`KundakAlma`; Safa, Oturum 47). Bırakma animasyonu yok; kısa kararmayla geçilir.
 - **Kontroller:** Her hareketin ipucu ilk kullanımda bir kez görünür.
 - **Yok:** Rüzgâr, hava akıntısı, bacaya konma.
 - **Mekân:** Etkileşim yalnızca yerde. İç mekânlar: Storky'nin evi ve fabrika içi (Cradle Line salonu, Simoné'nin ofisi); gerekirse sonra eklenir.
 - **Mekanik:** Her şey bölüm 13'teki yapı taşlarından kurulur.
-- **Yazı:** Modellerde okunur yazı yok. Adresler sembolle verilir.
+- **Yazı:** Modellerde okunur yazı yok (istisnalar KARARLAR "Modelde yazı"). Adresler sembolle verilir.
 
 ---
 
@@ -280,8 +280,8 @@ Villamar'da bir çocuk annesine nereden geldiğini sorar. Annesi "Seni leylekler
 > **✅ Karar (Oturum 21, yazarın açıklaması):** M4 yarış değil, **takip** görevidir (yarışı kodlamak zor olacağı için değiştirildi).
 > 1. Rakip kurye belirlenmiş bir rotada uçar; Storky onu takip eder.
 > 2. Görevin ortasında rakip yere konar. Storky yanına gidip etkileşir; çizgi roman paneli girer.
-> 3. Panelde Storky rakibin kundağını alır.
-> 4. Oynanışa dönülür: Storky kundağı doğru adrese teslim eder, sonra fabrikaya dönüp rapor verir.
+> 3. Panelde rakip kundağı yere bırakıp kaçar.
+> 4. Oynanışa dönülür: Storky kundağı yerden gagasıyla alır (Safa, Oturum 47), doğru adrese teslim eder, sonra fabrikaya dönüp rapor verir.
 >
 > **✅ Karar (Safa, Oturum 40):** Rakip çok uzaklaşırsa görev başarısız olur.
 
@@ -367,6 +367,8 @@ Villamar'da bir çocuk annesine nereden geldiğini sorar. Annesi "Seni leylekler
 - **Akış:** Müfettişin analitik beceri sınavında basit matematik soruları ekranda metin olarak görünür; oyuncu doğru cevaba karşılık gelen halkadan geçer. Yanlış halkada mevcut kontrol noktası tekrar edilir veya süre cezası uygulanır. Yeni matematik sistemi gerekmemesi için sorular ve doğru halka eşleşmeleri sabit görev verisi olabilir. Sayısal metin entegrasyonu yetişmezse mevcut sembol eşleştirme parkuru kullanılır. Finalde Storky en yüksek puanı alır.
 
 > **✅ Karar (Oturum 21):** Matematik halkaları kullanılır. Soru ve cevaplar arayüz yazısıdır (metin tablosundan); modellerde yazı yoktur. Parkurun ayırt edici özellikleri korunur: yan yana iki kapı, hızlı karar, süre ve yanlış kapıya ceza.
+
+> **✅ Karar (Safa, Oturum 47):** Parkur ayrı sahnede değil, Featherby'nin üstünde kurulur.
 
 **➕ Ayrıntı (Oturum 9):** Parkur havada kurulur: Launch Tower → Lighthouse → Cliffside → Plume Square. 6 noktada yan yana iki kapı durur. Yanlış kapı süreye +5 saniye ekler. Öne çıkardığı: hızlı karar, Air Roll ile kapı geçişi.
 
@@ -465,7 +467,7 @@ Adres fişi bölge ve sembollerle verilir. Hedef ev haritada ve mesafe işaretin
 
 ### 16. Duraklatma ekranı ve harita
 
-Sol: **Resume, Map, Corkboard, Settings, Quit.** Orta: seçilen menü; sağ: aktif görev ve adres fişi. Harita el çizimi 2D; konum, bölgeler, termikler, aktif hedef, sıradaki görev, görülen NPC'ler, bulunan mini oyunlar ve bölgesel kartpostal sayıları görünür. Bulunmamış kartpostallar ve mini oyunlar gizlidir. Keşfedilmemiş adalar "?" ile gösterilir. Minimap yoktur.
+Sol: **Resume, Map, Corkboard, How to Play, Settings, Quit.** Orta: seçilen menü; sağ: aktif görev ve adres fişi. Harita el çizimi 2D; konum, bölgeler, termikler, aktif hedef, sıradaki görev, görülen NPC'ler, bulunan mini oyunlar ve bölgesel kartpostal sayıları görünür. Bulunmamış kartpostallar ve mini oyunlar gizlidir. Keşfedilmemiş adalar "?" ile gösterilir. Minimap yoktur.
 
 **➕ Ayrıntı (Oturum 9):** Oyun durur, arkada görünür ve hafifçe kararır. Orta alan ekranın ~%60'ıdır; ilk açılışta boştur, oyun görünür. Sağ panel normalde alınmış görevlerin listesi ve seçili görevin detayıdır (adres fişi, hedef, ne isteniyor); ayarlarda bir ayarın üstündeyken o ayarın açıklamasıdır. Harita tek bir 2D resimdir; kartpostal sayısı bölge başına gösterilir (ör. 2/4).
 
@@ -481,7 +483,7 @@ M3 sonrası Cargo Yard'da açılır. Rastgele Villamar evine süreli standart ge
 
 ### 18. Yan görevler (20)
 
-Safa'nın yan görev tasarımı korunur. Gündüz, isteğe bağlı, yaklaşık 2–5 dakika. Eşya taşıma gerektirmez; konuşma, bulma, konma, keşif ve halka/toplama sistemleri kullanılır. Tamamlanan görev NPC selamını değiştirir ve ev panosuna teşekkür notu ekler. İnsanlara şirketin sırrı açıklanmaz.
+Safa'nın yan görev tasarımı korunur. Gündüz, isteğe bağlı, yaklaşık 2–5 dakika. Eşya taşıma gerektirmez; konuşma, bulma, konma, keşif ve halka/toplama sistemleri kullanılır. Tamamlanan görev NPC selamını değiştirir ve Corkboard'a teşekkür notu ekler. İnsanlara şirketin sırrı açıklanmaz.
 
 **➕ Ayrıntı (Oturum 9):** Türler: **Mesaj** (konuş, uç, konuş) · **Bulma** (bul, kon, konuş; bulunan kendisi eve döner) · **Keşif** (git, kon, bak, dönüp anlat) · **Toplama** (içinden geç) · **Parkur** (süreli halkalar).
 
@@ -489,7 +491,7 @@ Safa'nın yan görev tasarımı korunur. Gündüz, isteğe bağlı, yaklaşık 2
 | --- | --- | --- | --- | --- |
 | *Dinner at Six* | Mrs. Wren / Plume Square | Cormac'a yemek saatini bildir, cevabı getir. | Mrs. Wren çalıkuşudur; Cormac fenerdeki kardeşidir (karabatak). | Mesaj |
 | *Grandpa's Stroll* | Minik baykuş / The Grove | Reedmarsh'ta dedeyi bul. | Konuşunca dede eve yürür. | Bulma |
-| *Kites in the Trees* | Yavru kuşlar / South Gardens | Üç ağaca kon; yavrular uçurtmaları çeksin. | Uçurtmalar ağaç tepelerine takılıdır; yavrular ipten çeker. | Keşif |
+| *Kites in the Trees* | Yavru kuşlar / South Gardens | Üç ağaca kon; yavrular uçurtmaları çeksin. | Uçurtmalar ağaç tepelerine takılıdır; yavrular ipten çeker. ❓ Ağaca konulmadığı için iş değişecek (DURUM). | Keşif |
 | *Council Quorum* | Meclis kâtibi / Roost Hall | Üç üyeye toplantıyı hatırlat. | Kâtip bir kazdır; üç üye geç kalmıştır. | Mesaj |
 | *Omar's Dare* | Omar / StorkWorks | Kule, fener, şamandıra halkaları; 90 sn. | Kule tepesi, fener ve liman şamandırası. | Parkur |
 | *Flag Check* | Liman başkanı / Harbor | Beş teknenin bayrak halkasından geç. | Liman başkanı bir martıdır; tekneler bağlıdır. | Toplama |
@@ -498,11 +500,11 @@ Safa'nın yan görev tasarımı korunur. Gündüz, isteğe bağlı, yaklaşık 2
 | *Tomato Truce* | Rossi ve Bianchi / Old Town | Kavgalı komşular arasında mesaj taşı. | Domates kavgası; 3 kez mesaj taşınır, sonunda barışırlar. | Mesaj |
 | *The One That Got Away* | Balıkçı / Villamar Harbor | Dev balık sanılan çizmeyi bul. | "Dev balığın" görüldüğü kayalığa konulur; eski bir çizme çıkar. | Keşif |
 | *The Painter's View* | Lucia / Fountain Square | Üç seyir noktasına kon. | Ressam Lucia'nın tablosu sonra meydanda sergilenir. | Keşif |
-| *Bella the Goat* | Çiftçi / Olive Groves | Kaçan keçiyi bul. | Keçi tepeye kaçmıştır; konuşunca eve döner. | Bulma |
+| *Bella the Goat* | Çiftçi / Olive Groves | Kaçan keçiyi bul. | Keçi tepeye kaçmıştır; konuşunca eve döner. ❓ Oyunda keçi yok (DURUM). | Bulma |
 | *Bunting Check* | Şenlik komitesi / Market Street | Beş süs ipinin altından geç. | Şenlik hazırlığı. | Toplama |
 | *The Kids' Dare* | Çocuklar / Fountain Square | Köprü, kemer, çatı halkaları; süreli. | Taş köprünün altı, liman kemeri, belediye çatısı. | Parkur |
 | *Nonna's Secret* | Nonna / Old Town | Üç komşuya gizli malzemeyi sor. | Cevap: "love… and oregano" (sevgi… ve kekik). | Mesaj |
-| *Sleepy Biscotti* | Kedi sahibi / Bell Tower Hill | Uyuyan kedinin yanına kon. | Kedi çan kulesinin tepesinde uyur; uyanınca kendisi iner. | Bulma |
+| *Sleepy Biscotti* | Kedi sahibi / Bell Tower Hill | Uyuyan kedinin yanına kon. | Kedi çan kulesinin tepesinde uyur; uyanınca kendisi iner. ❓ Oyunda kedi yok (DURUM). | Bulma |
 | *The Fort Ghost* | Rookstone Fort | Üç ses noktasına kon; Pip'in kuzeni çıkar. | "Hayalet", tuba çalışan Pip'in kuzenidir. | Keşif |
 | *Echo Rocks* | Twisty Canyon | Hoopla için üç yankı kayasına kon. | Hoopla münzevi bir ibibiktir; her kayada seslenilir. | Keşif |
 | *Message in a Bottle* | Sunny Lagoon | Haritadaki üç kartpostalı bul. | Kumdaki şişeden çıkan harita 3 noktayı gösterir. | Bulma |
@@ -517,7 +519,7 @@ Pip M3 sonrasında Storky'nin evinde tanıtılır. Gündüz oynanır, yıldızl�
 **➕ Ayrıntı (Oturum 9):**
 - **Dağılım:** Featherby 2, Villamar 2, her keşif adasında 1. Her biri tek bir fikir; bulunduğu yerin havasından doğar.
 - **Bulma:** Bayrak ana yolun dışındadır (avlunun içi, çatının arkası, kayanın ardı); çok gizli değil, meraklı bakan bulur. Bulununca "New Pastime found! (3/8)" (Yeni oyun bulundu!) yazar.
-- **Hedef:** En üstteki Pip'in rekorunu geçip birinci olmak. Madalyalar ve kupa evdeki panoya asılır.
+- **Hedef:** En üstteki Pip'in rekorunu geçip birinci olmak. Madalyalar ve kupa Corkboard'da görünür.
 
 | Mini oyun | Yer / oynanış | Hedef skor | ➕ Ayrıntı (Oturum 9) |
 | --- | --- | --- | --- |
@@ -534,7 +536,7 @@ Pip M3 sonrasında Storky'nin evinde tanıtılır. Gündüz oynanır, yıldızl�
 
 ### 20. Keşif adaları
 
-Her adada uzaktan görülen simge, küçük termik, bir mini oyun, bir yan görev, üç kartpostal. M3 sonrası erişilebilir.
+Her adada uzaktan görülen simge, orta termik, bir mini oyun, bir yan görev, üç kartpostal. M3 sonrası erişilebilir.
 
 | Ada | Tema / simge | Mini oyun / yan görev |
 | --- | --- | --- |
@@ -543,11 +545,11 @@ Her adada uzaktan görülen simge, küçük termik, bir mini oyun, bir yan göre
 | **Sunny Lagoon** | Lagün / palmiye ve iskele | *Balloon Bonanza* / *Message in a Bottle* |
 | **Windmill Knoll** | Yeşil tepe / değirmen | *Mill Run* / *The Miller's Flags* |
 
-**➕ Ayrıntı (Oturum 9):** Küçük termik ~50 m. Keşif adalarında insan yaşamaz.
+**➕ Ayrıntı (Oturum 9):** Termiğin çapı 45 m. Keşif adalarında insan yaşamaz.
 
 ### 21. Kartpostallar ve pano
 
-20 kartpostal: dört keşif adasında üçer, Featherby ve Villamar'da dörder. Yerleri haritada gösterilmez; içinden geçilerek toplanır. **Storky's Corkboard** evde ve duraklatma menüsünde erişilir; kartpostallar, teşekkür notları, Pip madalyaları ve kupası burada görünür.
+20 kartpostal: dört keşif adasında üçer, Featherby ve Villamar'da dörder. Yerleri haritada gösterilmez; içinden geçilerek toplanır. **Storky's Corkboard** yalnızca duraklatma ekranındadır, evde pano yoktur (Safa, Oturum 47); kartpostallar, teşekkür notları, Pip madalyaları ve kupası burada görünür.
 
 **➕ Ayrıntı (Oturum 9):** Kartpostallar parlaktır; her biri bulunduğu yerin resmidir.
 
@@ -583,11 +585,13 @@ Ana hikâye yaklaşık 1,5 saat; 20 yan görev yaklaşık 1 saat; 8 mini oyun il
 
 ### 24. Öncelik
 
+Tablodaki tarihler ilk plandandır ve geçmiştir; sıra geçerlidir. Hedef: 22 Ocak 2027'den önce yayın.
+
 | Öncelik | İçerik / önceki takvim hedefi |
 | --- | --- |
 | **A** | M1–M2, fabrika içi, Featherby, konuşma, konma ve halka, açılış, duraklatma ekranı — 15 Aralık ilk oynanabilir hedefi. |
 | **A** | M3–M9, gece ışığı, Villamar, teslimat, adres fişi, Stepping Stones, avcı görev entegrasyonu, harita ve pano — 8 Ocak yayın adayı hedefi. |
-| **B** | Dört ana ada mini oyunu (Featherby/Villamar), sekiz yan görev, ev panosu, The Daisy gerekiyorsa — takvime sığarsa. |
+| **B** | Dört ana ada mini oyunu (Featherby/Villamar), sekiz yan görev, Corkboard, The Daisy gerekiyorsa — takvime sığarsa. |
 | **C** | Dört keşif adası mini oyunu, kalan 12 yan görev, kartpostallar, altın tüy — zaman kalırsa. |
 
 > **✅ Karar (Oturum 21):** The Daisy M7'de kullanılır (A önceliğinde M7 ile birlikte). Şafak ışık ayarı ve final dönüş müziği A önceliğinde M9 ile birliktedir.
@@ -603,7 +607,7 @@ Ana hikâye yaklaşık 1,5 saat; 20 yan görev yaklaşık 1 saat; 8 mini oyun il
 
 **Açık kalanlar:**
 - ❓ *Canyon Rally* rakibi (öneri: Baby Basket kuryesi).
-- ❓ Rakip kuryenin ve müfettişin görünüşü.
+- ✓ Rakip kuryenin ve müfettişin görünüşü: modelleri hazır, Safa onayladı (KARAKTERLER 1a).
 - ✓ **Ev numaraları (Safa, Oturum 28):** Bölge baş harfleri, tire, numara (`SV-12`); KARARLAR "Ev numaraları". Numaranın evdeki yeri DURUM "Alınacak kararlar"da.
 - ❓ **Mini oyunlar:** Kesin değil; yapım aşamasına gelince yeniden düşünülecek. Buradaki öneriler o zamana kadar kalır (Safa, Oturum 40).
 - ❓ **Yan görevler:** Listeye sadık kalınmaya çalışılır; yapılırken vakte göre azaltılabilir, sadeleştirilebilir ya da hikâyesi değişebilir. Ana görevler sabittir (Safa, Oturum 40).

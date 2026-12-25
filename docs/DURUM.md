@@ -17,16 +17,8 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Karakterler | Adı olan 76 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle gelir. Diyalog kodu yok. |
 | Ses, görev, ara sahne | Başlanmadı. |
 
-Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebilir (Safa, Oturum 13).
-
-## Sıradaki oturumun ilk işleri (Safa, Oturum 46)
-
-1. **KARARLAR'ı baştan gözden geçirmek.** Belge ~200 satır ve 54 KB; eskiyen, çelişen ve başka belgede tekrar eden maddeler var. Ajan önce çelişki, eskimiş ve tekrar listesini her maddede önerisiyle çıkarır, Safa karar verir, sonra belge kısalır. Öneri: KARARLAR'da yalnızca hâlâ geçerli kural kalsın; sayılar TEKNIK'e, hikâye ayrıntısı HIKAYE'ye gitsin. "Alınacak kararlar"daki "KARARLAR'da eskiyen satırlar" ve GDD ile kaynak sırası da burada çözülür.
-2. **CLAUDE.md ve AGENTS.md'yi güncellemek.** KARARLAR bittikten sonra, okuma tablosu yeni düzene göre yazılır; değişiklik önce Safa'ya önerilir.
-
 ## Yol haritası (Safa, Oturum 42)
 
-0. **Son test:** Oturum 45 build'inde FPS düşüşleri stamina halkasından çıktı, düzeltildi; derlemede ölçülmedi ([OPTIMIZASYON](OPTIMIZASYON.md)). RX 560'ta ortalama 90–100 FPS. Oturum 46'nın toplu işleri (hata notları, oturanlar, sokak ağı, katı karakterler, yuvalar, How to Play) Safa'nın editör testinden geçti; sokakları arkadaşı deneyecek ("Bekleyen testler").
 1. **Görev ve hikâyenin oyuna bağlanması.**
 2. **Ses ve müzik** (görevlerden sonra; Safa, Oturum 46): ses listesi baştan ele alınacak, şimdiden ses yeri hazırlanmaz. Eski liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
@@ -35,11 +27,12 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 
 Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
-**KARARLAR'da eskiyen satırlar**
-- Ana menü, duraklatmadan ana menüye dönüş ve yeni çizim mesafeleri KARARLAR'a yazılsın mı? (öneri: test beğenilirse evet)
+**Görevler bağlanırken bakılacak (Safa, Oturum 47)**
+- ***Kites in the Trees*** (yan görev, South Gardens): "üç ağaca kon" diyor ama ağaca konulmaz. Öneri: üç ağacın tacından geçmek.
+- ***Bella the Goat*** ve ***Sleepy Biscotti*** (yan görevler): oyunda keçi ve kedi yok. Öneri: kaçan kaz (*Bella the Goose*) ve uyuyan evcil güvercin; ikisinin de modeli var.
+- **Sallanan tekneler:** Safa denemedi, kararı sonra verecek. Şimdi uçarak konulamıyor, zıplayıp çıkılabiliyor, checkpoint kaydedilmiyor; içinde sıkışan leylek 0,3 sn sonra dışarı sıçrıyor, suya düşebiliyor. Öneri: böyle kalsın.
 
 **Dünya**
-- **Hobi bahçesi çiti:** KARARLAR'da demir çit ve kemer yazıyor; dünyada ahşap çit ve 2 çitlik boşluk var. Öneri: ahşap kalsın.
 - **Eski evler:** sade duran eski evler yeni binaların yanında kalsın mı, zenginleştirilsin mi?
 - **Kuş evi oranı:** 0,63 ölçek ve kapı ölçüsü hâlâ istenen gibi mi?
 - **Ev numarasının yeri:** öneri posta kutusunda ve kapının yanında küçük levhada.
@@ -47,29 +40,20 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - **Fabrika bayrak direği:** 16 m/s üstünde çarpmak yanma; böyle kalsın mı?
 
 **Uçuş ve su**
-- **Termik görünüşü (Safa, Oturum 45):** değişecek; sınırları daha net çizilecek. Nasıl olacağı konuşulacak (KARARLAR şimdi "sınır çizgisi yok" diyor).
-- **Dik yamaca konma (Oturum 44, hata notu 13):** 50–70° yamaca yavaşça yaslanan leylek artık 0,15 sn sonra konup aşağı kayıyor. KARARLAR "Çarpma" ise konulamayan dik yüzeye yavaş değmenin hiçbir şey yapmadığını söyler. Öneri: test beğenilirse KARARLAR değişsin.
-- **Tekneye zıplayarak çıkma (Oturum 46):** uçarak konulamıyor ama yukarıdan düşünce ya da zıplayınca Storky sallanan teknede durabiliyor; KARARLAR hareketli eşyaya konulmaz der. Öneri: kalsın (checkpoint kaydedilmiyor, zararsız).
-- **Sallanan teknede sıkışma (Oturum 44):** içeride kalan leylek 0,3 sn sonra dışarı sıçrıyor, suya düşebiliyor. Öneri: kalsın.
+- **Termik görünüşü (Safa, Oturum 45):** değişecek; sınırları daha net çizilecek. Nasıl olacağı konuşulacak. Eski fikirler: tepede küçük bulut, yükselen tüy ve yaprak, taban tozu, ısı dalgalanması, içeride rüzgâr sesi.
 - Termikte ileri hız kazanma.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
 - Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
 
 **Hikâye ve karakterler**
-- **Kalabalık:** KARARLAR 70 kişi diyor; dünyada 835 canlı var. Öneri: test beğenilirse KARARLAR güncellensin.
-- Keçi ve kedi çıkınca *Bella the Goat* ve *Sleepy Biscotti* ne olacak?
 - Canyon Rally rakibi (öneri: Baby Basket kuryesi); Fort Ghost görevini kim verir (öneri: iskeledeki martı).
 - Ada başına 3 kartpostal yerine dünyada 50 gizli kartpostal (öneri).
 - M3'e kadar adalara geçiş nasıl kapanacak: izin mi, engel yok mu?
 - Dolaşan canlılar Storky'ye daha çok tepki verecek mi? Şimdi yalnızca yakındakine bakıyorlar, yürüyen önü kesilince duruyor. Leylekler kanatlarını jest için kullanacak mı?
-- Mini oyunlar kesin değil; yapım aşamasında yeniden düşünülür (Safa, Oturum 40).
-
-**Çalışma düzeni**
-- Model klasör düzeni (`KararAlinmadi` → `Begendim` / `Begenmedim`) KARARLAR "Others klasörü" satırına ve `model-hatti` tarifine işlensin mi?
 
 ## Safa'nın onayını bekleyen modeller
 
-Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller/MODEL_TAKIP.md`'de de durur.
+Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösterilir, onaydan sonra girer (KARARLAR "Model onayı"). Liste `Others/Storky-Others/Modeller/MODEL_TAKIP.md`'de de durur.
 
 - **Oturum 45:** kalabalık modelleri (Halk001–496, Kus001–176, Leylek001–058) ve Capa01.
 - **Oturum 44:** bütün karakterler (35 insan, 22 kuş, 10 yeni leylek sürümü), EkmekTezgahi01, çatısı onarılan 80 bina, evin mutfak ve banyosu, fabrika bandı ve makineleri.
@@ -80,10 +64,6 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 
 ## Bekleyen testler (Safa)
 
-Oturum 46'nın yuvaları, silmesi, How to Play'i ve oturanları beğenildi; karakterlere çarpınca kayma ve hata notu düzeltmeleri kabul edildi (Safa).
-
-FPS ayarı (kol), kapı çıkışları (kapıya 1,6–2,2 m) ve uçarken tekneye konamama ajan tarafından Play'de denendi, çalışıyor. Yürüyüş hızı (`Yuruyen.tempo` 1,35) sokak testiyle birlikte değerlendirilir.
-
 **Safa**
 1. Sallanan tekneler (6 tane, F3 haritasından ışınlanılabilir). Uçarak konmaya çalış: Storky yana kaymalı. İskeleden zıplayınca üstünde durabilir.
    - Villamar limanı, iskelelerin yanı: 3 balıkçı teknesi (x 2097, z −134 ve −148; x 2166, z −79).
@@ -91,17 +71,17 @@ FPS ayarı (kol), kapı çıkışları (kapıya 1,6–2,2 m) ve uçarken tekneye
    - Sunny Lagoon: 1 yelkenli (x 672, z −794).
 
 **Arkadaş testi**
-1. Sokaklar: kalabalık, yürüyüş, kapıda solma; uzun oynayınca belli olur.
+1. Sokaklar: kalabalık, yürüyüş hızı (`Yuruyen.tempo` 1,35), kapıda solma; uzun oynayınca belli olur.
 2. Eski hata notu yerleri; yeni not gelirse bakılır.
 
 **Sıradaki build'de** (build'i Safa ister)
-1. Stamina halkası düzeltmesi: laptopta FPS düşüşü bitti mi; RX 560'ta FPS.
+1. Stamina halkası düzeltmesi: laptopta FPS düşüşü bitti mi; RX 560'ta FPS (önceki ortalama 90–100). Ayrıntı [OPTIMIZASYON](OPTIMIZASYON.md).
 2. Klavyeyle oynarken takılma; adalar arasında uçuşta geçişler.
 
 ## Yapılacaklar
 
 **Belgeler**
-- **GDD düzenlenecek (Safa, Oturum 43):** şirket içi terfi rekabetini anlatıyor; hikâyenin son hâlinde yok, tek rakip Baby Basket. Aynı anda AGENTS ve KARARLAR'daki kaynak sırası da ele alınır (öneri: KARARLAR, GDD'nin üstüne çıksın).
+- **GDD düzenlenecek (Safa, Oturum 43):** şirket içi terfi rekabetini anlatıyor; hikâyede yok, tek rakip Baby Basket.
 
 **Safa'nın istekleri (Oturum 46)**
 - **Çökme:** Oturum 45 build'i bir bilgisayarda 5 kez oynarken kesildi; Safa'nın iki bilgisayarında çökmedi. O bilgisayarda başka programlar da çöküyor. Ölçüm kaydı artık saniyede bir yazılıyor ve oyun çökerse sonraki açılışta Unity günlüğü `Olcumler`'e kopyalanıyor; yeni build'de bakılacak. Ölçüm kaydı son sürümde kaldırılır.
@@ -109,10 +89,11 @@ FPS ayarı (kol), kapı çıkışları (kapıya 1,6–2,2 m) ve uçarken tekneye
 **Leylek (Safa, Oturum 45)**
 - Uçuş mekanikleri daha iyi ama cilası bitmedi (Safa, Oturum 46); ayrıntı konuşulacak.
 - Hazır ama Storky'nin oyunda kullanmadığı klipler: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`; 10 çizgi roman pozu yapılmadı.
-- Görevleri bekleyen hazır hareketler: `Donakalma` (M3) ve `KundakAlma` ([TEKNIK](TEKNIK.md) bölüm 3, `LeylekModel`). `Uzanma` kapılarda çalışıyor. Safa'nın şimdilik istemediği öneriler: irkilme (M9), seslenme (*Echo Rocks*), silkelenme (M6), uyanma, esneme.
+- Görevleri bekleyen hazır hareketler: `Donakalma` (M3) ve `KundakAlma` (bütün teslimatlar; kendiliğinden hizalama yazılacak, [TEKNIK](TEKNIK.md) bölüm 3 "Kundak alma"). `Uzanma` kapılarda çalışıyor. Safa'nın şimdilik istemediği öneriler: irkilme (M9), seslenme (*Echo Rocks*), silkelenme (M6), uyanma, esneme.
 - Simoné'nin oturup kalkma animasyonu yok: hikâyede başka yerde gerekince ekran karanlıkken taşınır.
 
 **Kod ve ayar**
+- Neon'un Play kaydında gördükleri (Oturum 47, doğrulanmadı): koşarken açık kanat bank ve oturan kuşun içinden geçiyor; F2 yazısı açık gökte zor okunuyor.
 - Termikte ileri hız kendiliğinden artıyor olabilir (`yavasBurunAcisi`; doğrulanmadı).
 - Yerleşimdeki çift nesne (her eşya boş kök + model) sadeleşecekti; yapıldığı kayıtlı değil.
 - Play'e giriş ~14–16 sn sürüyor; sonra konuşulacak.

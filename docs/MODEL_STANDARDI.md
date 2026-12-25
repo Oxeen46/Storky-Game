@@ -45,7 +45,7 @@ Oyundaki her 3D varlık bu standarda uyar. Oyun kararları [KARARLAR](KARARLAR.m
 | Işık | Gerçek zamanlı tek güneş ışığı, sabit öğleden sonra açısı; hafif kademeli geçiş. Ortam ışığı gök renginden. Lightmap yok (boyutu şişirir; gün döngüsü olmadığı için de gerek yok). |
 | Atmosfer | Uzaklık arttıkça renkler gök rengine karışır (yükseklik ve mesafe sisi). Adalar uzaktan yumuşak, yakından canlı görünür. |
 | Son işlem | Hafif renk ayarı ve ton eşleme, düşük bloom, hafif kenar kararması. Ekran alanı ortam kapatması (SSAO, derinlikten, opak çizimden sonra; sahne ikinci kez çizilmez): köşeler ve ağaç altları hafif kararır. Uçuşta alan derinliği (bulanıklık) yok. |
-| Yazı | Modellerde okunur yazı yok. Tabela, afiş ve dükkân işaretleri sembol, şekil ve renkle anlatılır; oyun dili değişse de model değişmez. |
+| Yazı | Modellerde okunur yazı yok (istisna: park, bahçe ve zeytinlik adı, ev numarası). Tabela, afiş ve dükkân işaretleri sembol, şekil ve renkle anlatılır; oyun dili değişse de model değişmez. |
 | Saydamlık | Mümkün olduğunca yok. Yapraklar, çitler ve camlar katı mesh'tir. Alpha yalnızca VFX, su ve arayüzde. |
 | Kenar yumuşatma | Fasetli dünyada kenarlar çok göze çarpar; kenar yumuşatma şart (bölüm 14). |
 
@@ -68,7 +68,10 @@ Hangi yere girilir ve nasıl geçilir: KARARLAR "İç mekânlar" ve "İç mekân
 
 - Açık dünyadaki hiçbir modelin içi yoktur; kapılar kapalı, pencereler opaktır.
 - İç mekân ayrı sahnedir ve dış modelin boyutuna uymak zorunda değildir; ama pencere sayısı ve konumu dış görünüşle tutarlıdır.
-- Aynı palet ve materyaller kullanılır. Bir iç sahnenin toplamı ~50.000 üçgeni geçmez (fabrika istisna, KARARLAR).
+- Aynı palet ve materyaller kullanılır. Bir iç sahnenin toplamı ~50.000 üçgeni geçmez (fabrika istisna: ~58 bin).
+- **Storky'nin evi:** içi dıştan 1,2 kat büyük. Eşya leylek boyuna göre: masa üstündekilerle 1,3 ölçek (yüzey 0,78 m), komodin 1,35, yuva yatak ~2,4 m.
+- **Fabrika:** salon ~44 × 26 m, dışına uyar: 6 bölmeli testere dişi çatı, tek kapı, dıştakiyle eşleşen pencereler. Simoné'nin ofisi aynı sahnede, asma katta, kalın duvarlı; salona bakan camı saydam, girişi kapısız geçit, masa ve koltuk karşıda. Makinelerden duvara kablolar, sağ ön köşede bol koli.
+- **Çocuk odası** iki sahnenin setidir: açılışta kızın (sıcak yamalı yorgan, ayıcık), M5 sonunda Timmy'nin (mavi-yeşil yorgan, oyuncak tekne).
 - Pencerelerin arkasında, binanın dünyadaki gerçek yerinden çekilmiş 360° görüntü durur.
 
 ## 4. Üçgen bütçeleri
@@ -147,11 +150,11 @@ Karakter listesi, görünüş, klipler, sıra ve onay kapıları [KARAKTERLER](K
 | Konu | Kural |
 | --- | --- |
 | Rig türü | Leylek ve kuş NPC'ler Generic rig (Blender'da elle kurulur; Meshy kuşu iskeletlendiremez). İnsanlar Humanoid rig: tek temel gövde Meshy auto-rig ile bir kez iskeletlendirilir, beş siluet aynı iskeleti ve animasyonları paylaşır; ağırlıklar Blender'da betikle verilir. Dört ayaklı hayvan yok. |
-| Ortak gövde | Adlı bütün leylekler Storky'nin 37 kemikli iskeletini ve animasyonlarını paylaşır (KARARLAR "Leylek iskeleti"); boy ve oran farkı kemik ölçeğiyle, tür farkı baş, gaga, boyun, bacak boyu ve renk hücresiyle verilir. Kuşların 3 gövde tipi ve insanların temel gövdeleri KARAKTERLER bölüm 1 ve 2'de. |
+| Ortak gövde | Adlı bütün leylekler Storky'nin 37 kemikli iskeletini ve animasyonlarını paylaşır (KARAKTERLER 2e; Percy'nin ölçüsü ve klipleri ayrıdır); boy ve oran farkı kemik ölçeğiyle, tür farkı baş, gaga, boyun, bacak boyu ve renk hücresiyle verilir. Kuşların 3 gövde tipi ve insanların temel gövdeleri KARAKTERLER bölüm 1 ve 2'de. |
 | Kemik etkisi | Vertex başına en fazla 4 kemik (NPC'lerde 2 yeterliyse 2). |
 | Animasyon | 30 kare/sn, root motion kapalı, Unity'de anahtar kare sıkıştırması "Optimal". Döngüler başta ve sonda birebir eşleşir. |
-| Klip adları | Türkçe, PascalCase: `Yurume`, `Kosma`, `KanatVurus`, `Suzulme`, `Fren`, `Konma`... Leylek listesi [KARARLAR](KARARLAR.md) Genel "Leylek animasyonları"nda. |
-| Performans | NPC Animator'larında ekran dışında güncelleme kapalı (Cull Update Transforms); en yakın 25 kişi tam hareketli, 150 m'den sonra gizlenir, gölge 45 m'ye kadar çizilir. Mesafeler RX 560'ta ölçülmedi; sonuca göre değişir. |
+| Klip adları | Türkçe, PascalCase: `Yurume`, `Kosma`, `KanatVurus`, `Suzulme`, `Fren`, `Konma`... Listeler KARAKTERLER 2f'de. |
+| Performans | NPC Animator'larında ekran dışında güncelleme kapalı (Cull Update Transforms); en yakın 45 kişi tam hareketli, 150 m'den sonra gizlenir, gölge 45 m'ye kadar çizilir. Mesafeler RX 560'ta ölçülmedi; sonuca göre değişir. |
 | Göz | Storky'nin göz yapısı: ayrı küre göz akı, ayrı bebek, kırpan kapak. Boyayla çizilmez. |
 | Gölgeleme | Yumuşak; giysi, saç, gaga, tırnak, şapka siperi ve ayakkabı kenarında sert. |
 

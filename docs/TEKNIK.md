@@ -1,6 +1,6 @@
 # Storky · Teknik notlar
 
-Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat edildiği. Karar değildir (kararlar [KARARLAR](KARARLAR.md)'da). Yalnızca işine denk gelen bölümü oku. Dünyayı dizme zinciri [YERLESTIRME](YERLESTIRME.md)'dedir.
+Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat edildiği. Ne ve neden [KARARLAR](KARARLAR.md)'da, onaylı sayılar ve yöntem buradadır; çelişirse KARARLAR geçerlidir. Yalnızca işine denk gelen bölümü oku. Dünyayı dizme zinciri [YERLESTIRME](YERLESTIRME.md)'dedir.
 
 | Bölüm | Ne zaman |
 | --- | --- |
@@ -134,6 +134,34 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 
 **Ağaç tacı:** `AgacTaci.cs` ve `TacYavaslat`: hız 0,3 sn'de yarıya, en az 6 m/s.
 
+**Kundak alma (Oturum 47 kararı; hizalama henüz yazılmadı, ilk teslimat göreviyle gelir):** klip kundağın leyleğin tam 0,55 m önünde durmasını ister; oyuncu ise herhangi bir açıdan gelir. Bu yüzden etkileşime basınca:
+1. Kontrol kilitlenir. Leyleğin duracağı yer, kundaktan leyleğin geldiği yöne 0,55 m'dir; orası dolu ya da eğimliyse çevredeki en yakın uygun açı seçilir.
+2. Leylek ~0,3 sn'de yürüme adımıyla o noktaya kayar ve yüzünü kundağa döner. Hareketi `LeylekHareket` yapar; root motion kapalı kalır.
+3. `KundakAl(tutunca)` oynar. 22. karede yerdeki kundak gizlenir, gagadaki görünür; kalan küçük fark için yerdeki kundak son ~0,1 sn'de gaga düğümüne çekilir.
+4. Klip bitince kontrol geri verilir.
+
+Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin hazır `Animator.MatchTarget`'ı root motion'la çalışır, bizde kapalı olduğu için kullanılmaz.
+
+**Hareketin kalan ayrıntıları (onaylı davranış):**
+
+| Konu | Değer |
+| --- | --- |
+| Burun | En çok 70°. Yana itilen çubuktaki küçük aşağı-yukarı burnu oynatmaz. |
+| Kanat vuruşu | Kısa sürede en hızlı yükselişe çıkar, yavaşça söner; art arda vuruşlar üst üste biner. |
+| Fren | Alçalma yere ~2 m kala en çok ~2 m/sn'dir, 1 m yukarıdan yumuşakça azalır. İleri-geri hıza ~0,7 sn'de varılır. Gövde dik, bacaklar aşağı, kuyruk yelpaze; hız sıfırken paraşüt pozu ve hafif tutunma çırpması. |
+| Air Roll | ~0,25 sn'de yatar ve düzelir; L1 ve R1 birlikteyse düz. Düze varınca kısa oturma sallantısı. Çubukla dönerken ~20° görsel eğilme. |
+| Dönüş | Yatıkken ters yöne çubuk dönüşü yavaşlatır; hız kaybı yatış açısına göre kademeli azalır. |
+| Yer etkisi göstergesi | Stamina halkasının solunda üst üste iki kalın altın sarısı yukarı ok, halkayla aynı malzeme. |
+| Zıplama | Kısa basış ~0,3 m, basılı tutmak (~0,25 sn) ~2,4 m. |
+| Ters yöne dönüş | 5 m/s üstünde, 120°'den fazla ters yöne basınca ~0,25 sn fren, gövde ~12° geriye. |
+| Duvar | 25°'den dik basınca durur; daha eğikte açıyla orantılı yavaş kayar. |
+| Dik zemin | 50° üstünde aşağı kayma: ivme 25 m/s², en çok 12 m/s. |
+| Çarpma | 16 m/s üstünde ~35°'den dik temas yanmadır. Kapaklanan leylek hızının bir kısmıyla yuvarlanır, duvardan seker (~1 sn). |
+| Su sıyırma | 10 m/s'den yavaşken değince başlar. Batma ~1 sn; damlacıklar sudan çıkınca ~1,5 sn'de kaybolur. Deniz y = 0, nehirde yüzey çarpıştırıcının üstü; kanatlar ölçüme girmez. |
+| Kamera | Yerde hareket yönü kameraya yürürken ~0,1, tam koşuda ~0,3 sn gecikmeyle yetişir. Kalkışta ~0,5 sn geçiş. Frende ~1 sn'de ~2 m geri ve ~20° yukarı. |
+| Termik | İtme son ~10 m'de söner. |
+| Stamina halkası | Kalın, ortada küçük delik, ince koyu kenar, ışıltı yok; üst yarı açık, alt yarı ana renk, üstte beyaz parlama. Tepeden saat yönünde dolar, her şeyin önünde çizilir. Yetmeyen harekette ~1 sn kırmızı yanıp söner. |
+
 **Termik görünüşü:** parçacık izleriyle sarmal şeritler. Hız eğrisinin x, y ve z'si aynı türde olmalı; yoksa Unity hızı uygulamaz.
 
 ## 4. Arayüz, etkileşim, iç mekân
@@ -141,6 +169,8 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 - **Menüler:** UI Toolkit; görünüm `Assets/_Game/Arayuz/`, kod `Scripts/Arayuz/`. `AnaMenu`, `AyarlarMenusu` (Esc / Start), `OyunAyarlari` (VSync, FPS sınırı; PlayerPrefs), `Tuslar` (değiştirilebilir tuşlar, kol tanıma), `Metinler` (metin tablosu; tuş `{buttonSouth}` gibi yer tutucuyla yazılır).
 - **HUD:** stamina halkası, etkileşim noktası, tuş kutusu ve F2 bilgisi `LeylekHud`'dadır; ayrı panel ayarı `PanelAyarlari_Hud.asset`. Halkanın boş ve dolu hâli açılışta boyanır, oyunda yalnızca karıştırılır; her karede baştan boyamak 4060 Laptop'ta kareyi 7–12 ms'ye çıkarıyordu (Oturum 46).
 - **Harita:** `HaritaEkrani`, Select / F3. Son sürümde `testSurumu` kapatılır.
+- **Kayıt yuvası yazısı:** yer adı, oyun süresi, son tarih. **How to Play konuları:** kontroller, uçuş, stamina, alçak uçuş, termik, konma, kaza, kayıt, harita.
+- **Etkileşim noktası uzaklığı:** evde 12,5 m, fabrikada 22,5 m.
 - **Etkileşim:** temel sınıf `EtkilesimNoktasi`; mektup ve karakter konuşması da bundan türetilir. Seçimi `LeylekEtkilesim` yapar.
 - **İç mekân:** `Scripts/IcMekan/` (`KapiGecisi`, `IcMekanSahnesi`, `IcMekanGecisi`). Sahneler `Scenes/IcMekan/`; `Storky/Ic mekan/Sahneleri kur` yerleşimi `Kaynak/Dunya/IcMekanYerlesim.json`'dan baştan kurar, elle değişikliği siler. Lambalar yalnızca `IcMekan.mat` ile görünür. İç sahne oyunda 200 m yukarı taşınır (0 m ve altı su sayılır). Çocuk odasında `Kiz` açık, `Timmy` kapalı gruptur. Plan ve eşya listesi `Others/Storky-Others/IcMekanPlani.md`'de; iç mekân işinden önce okunur.
 
@@ -154,6 +184,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
   - İsteğe tuşların saniyesini, beklenen sonucu ve "yalnızca oyuncunun fark edeceği kusurlar, saniyesi ve kanıtıyla; yoksa yok de" yazılır. Beklenti yazılmazsa testin kendi etkisini de kusur sayar.
   - Hareket için "saniyede 10 kare ile izle" denir; varsayılan saniyede 1 karedir.
   - Neon arkadan çekimde gövde ve bacak duruşunu yanlış okur (iki kez "bacaklar sarkıyor" dedi, yandan bakınca toplanmıştı). Poz sorulacaksa betiğin yandan çektiği png'ler verilir. F2 bilgisindeki "Yatış" yalnızca Air Roll'dur.
+  - Uzun belge karşılaştırması tek istekte 6 dakikada bitmedi; konulara bölünüp 4 `agy` aynı anda çalışınca 5 dakikanın altında bitti.
   - `agy` izin alamadığı işi atlayıp hatasız çıkar: yanıtın boş ya da yarım olmadığına bakılır.
   - Kayıt sessizdir; oyuna ses gelince betiğe ses eklenir. Süre: görüntü ~45 sn, ses ~1 dk, video 1–2 dk. Dört iş haftalık kotanın ~%3'ünü harcadı.
 - **Takılmaya karşı kurulanlar (Oturum 45; derlemede ölçülmedi):**

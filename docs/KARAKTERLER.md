@@ -1,10 +1,10 @@
 # Storky · Karakterler ve hareketli modeller
 
-Oturum 25'te hazırlandı, Oturum 32'de Safa'nın onayıyla kesinleşti. Storky hariç bütün canlılar bu belgeye göre sıfırdan yapılır (KARARLAR); önceki denemeler örnek alınmaz. Ölçek, yön, palet, dışa aktarma ve isim kuralları [MODEL_STANDARDI](MODEL_STANDARDI.md)'ndadır.
+Oturum 25'te hazırlandı, Oturum 32'de Safa'nın onayıyla kesinleşti. Storky hariç bütün canlılar bu belgeye göre sıfırdan yapılır ; önceki denemeler örnek alınmaz. Ölçek, yön, palet, dışa aktarma ve isim kuralları [MODEL_STANDARDI](MODEL_STANDARDI.md)'ndadır.
 
 Kapsam: iskeleti ve animasyonu olan bütün canlılar. Bitkiler ve eşyalar bölüm 3'te.
 
-**Oyunda yalnızca kuş ve insan var.** Keçi, kedi ve yengeç yapılmaz (Safa, Oturum 32). HIKAYE'de bunların geçtiği yerler (*Bella the Goat*, *Sleepy Biscotti*) ayrıca ele alınacak; o zamana kadar bu görevlerin karakterleri de yapılmaz (bölüm 1e).
+**Oyunda yalnızca kuş ve insan var.** Keçi, kedi ve yengeç yapılmaz (Safa, Oturum 32). HIKAYE'de bunların geçtiği iki yan görev (*Bella the Goat*, *Sleepy Biscotti*) DURUM "Alınacak kararlar"dadır; o zamana kadar bu görevlerin karakterleri de yapılmaz (bölüm 1e).
 
 ## 1. Canlı listesi
 
@@ -95,8 +95,8 @@ Aşağıdaki tablo Oturum 44'ün 68 kişisidir. Safa az bulduğu için Oturum 45
 
 - **Beden:** İnsanda 5 siluet (erkek, kadın, iri, çocuk, yaşlı), kuşta 3 gövde (küçük, orta, su kuşu) ve hazır leylek. Kişi = beden + saç veya şapka + kıyafet + renk + boy. Birebir aynı görünen iki kişi olmaz; betik denetler.
 - **Oturan hep oturur, yürüyen hep yürür.** Kimse bir işten ötekine geçmez.
-- **Yürüyenler:** Kapının önünde belirir, önceden çizilip engellere karşı denenmiş rotayı izler, bir yerde 5–10 saniye durur, başka bir kapıda kaybolur, az sonra başka kapıdan çıkar. Anlık yol bulma yok, kapı açılmaz. Herkesin kendi turu var. Durağa yaklaşırken yavaşlar; karşıdan gelene yol verir. Parkta, meydanda ve kıyıda gezenlerin kapısı yoktur, kapalı bir turda dolaşır. Storky önüne geçerse durup bakar, ~6 saniye sonra devam eder.
-- **Çarpışma yok:** Storky kalabalığa çarpıp yanmaz.
+- **Yürüyenler:** Sokak ağında kapıdan kapıya gezer (Oturum 46): uzak bir kapı seçer, girerken solar, bir süre sonra çıkıp yeni kapı seçer; kapı açılmaz. Durağa yaklaşırken yavaşlar; karşıdan gelene yol verir. Parkta, meydanda ve kıyıda gezenlerin kapısı yoktur, kapalı bir turda dolaşır. Storky önüne geçerse durup bakar, ~6 saniye sonra devam eder.
+- **Katıdırlar:** Storky yanlarından kayar, hiçbir hızda yanmaz, üstlerine konmaz (Oturum 46). Uçan kuşlar katı değildir.
 - **Performans (RX 560'ta ölçülecek):** en yakın 45 kişi tam hareketli, uzaktaki sabitler donar, görünen yürüyen donmaz, ~150 m sonrası görünmez, gölge yalnızca yakında.
 - Gece sokaklar boştur; yalnızca StorkWorks çalışır, hamaktaki baba uyur. Keşif adalarında insan yoktur.
 - Kişiler bölge sahnesine değil ayrı sahneye konur (TEKNIK bölüm 1). Yer, duruş ve turlar `Kaynak/Dunya/CanliYerlesim.json` (elle) ve `CanliKalabalik.json` (üretilen) dosyalarındadır.
@@ -109,6 +109,8 @@ Aşağıdaki tablo Oturum 44'ün 68 kişisidir. Safa az bulduğu için Oturum 45
 Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 
 ## 2. Karakter standardı
+
+**Storky:** beyaz gövde, siyah uç tüyler, kırmızı-turuncu gaga ve bacak; genç olduğu için gagası biraz kısa ve yuvarlak uçlu. Gözler orta boy çizgi film. ~4.000 üçgen, tek mesh; şapka, altın tüy ve kundak ayrı parçalardır.
 
 ### 2a. Görünüş
 
@@ -153,7 +155,7 @@ Adımlar [TEKNIK](TEKNIK.md) bölüm 2'dedir. Önceki denemelerde düzensiz yüz
 
 | Grup | İskelet |
 | --- | --- |
-| Leylek gövdesi | Storky'nin 37 kemiği, aynen. |
+| Leylek gövdesi | Storky'nin 37 kemiği (34'ü büker): kök, kalça, 2 omurga, 3 boyun, baş, üst ve alt gaga, 2 göz kapağı, kuyruk kökü ve iki yelpaze, her bacakta 4, her kanatta 6. İki bağlantı noktası: baş üstü (şapka, altın tüy) ve gaga (kundak). Dinlenme pozunda kanatlar açık. İç tüyler tek siyah şerittir, uçtaki 7 parmak tüy iki kemik arasında paylaşılır; ayrı iç tüy blokları katlanınca dağılıyordu. |
 | Kuşlar | Üç gövde tipinde aynı kemik adları ve aynı hiyerarşi (Storky'ninkinin sadesi): kök, kalça, omurga, boyun, baş, alt ve üst gaga, 2 göz kapağı, kuyruk, bacaklar, kanatlar; baş üstü ve gaga bağlantı noktası. Generic rig. Yerdeki kuşta katlı kanat kemiği, uçan kuşta açık kanat kemikleri vardır; açık kanat katlanmaz, bir kuş ya yerde ya gökte olur. |
 | İnsanlar | Tek ortak iskelet (temel gövdenin Meshy auto-rig'i), Unity'de Humanoid. Ek kemikler: 2 göz kapağı, ağız, iki elde eşya bağlantısı. |
 
@@ -165,7 +167,7 @@ Vertex başına en fazla 4 kemik. Göz kırpma, ağız açma ve konuşana dönme
 
 | Grup | Ortak klipler | Özel klipler |
 | --- | --- | --- |
-| Leylek gövdesi | Storky'nin klipleri; ek: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`, `Calisma`, `Oturma`, `Uzanma`, `KundakAlma`, `Donakalma` | Çizgi roman pozları (KARARLAR) |
+| Leylek gövdesi | **Oynanış:** `Bekleme`, `Yurume`, `Kosma`, `Zipla`, `HavadaDusme`, `YereInis`, `Kalkis`, `Konma`, `Suzulme`, `KanatVurus` (kuvvet animasyon olayıyla), `Itme`, `Fren`, `KanatAcma`, `Kapaklanma`, `Batma`, `Uzanma`, `KundakAlma`, `Donakalma`; karışım pozları `BurunYukari`, `BurunAsagi`, `HizliSuzulme`. **Hikâye:** `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`, `Calisma`, `Oturma` | 10 çizgi roman pozu (henüz yapılmadı): konuşma, işaret etme, şaşırma, gülme, omuz silkme, uçuş, uyuma, selam, donup kalma, sessizce kaçma |
 | Kuşlar (3 gövde ayrı) | `Bekleme`, `Yurume`, `Konusma`, `Selam`, `EtrafaBakma`, `Gagalama`, `Saticilik`, `Oturma`, `OturmaKonusma`, `YerdeOturma`, `KanatCirpma`, `Suzulme` | Pip'in kuzeni `Calgi` · görevlerle: yavru kuş `IpCekme`, ördek yavrusu `Kosma` |
 | İnsanlar (hepsi paylaşır) | `Bekleme`, `EtrafaBakma`, `Yurume`, `Kosma`, `Konusma`, `Anlatma`, `Selam`, `Oturma`, `OturmaIcme`, `OturmaSohbet`, `OturmaUyuklama`, `Yatma`, `Saticilik`, `Tezgah`, `Supurme`, `Sulama`, `BalikTutma`, `AgOnarma`, `KumOynama`, `Calgi`, `Capalama`, `Toplama` | Görevlerle: Lucia `ResimYapma`, Rossi ve Bianchi `Tartisma`, baba `UykudaDonme` |
 

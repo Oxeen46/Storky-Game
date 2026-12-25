@@ -59,13 +59,38 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 
 `ek` alanları: `ad` (planın verdiği ad), `teslimat` (adres numarası), `yalniz` (yalnızca o görevde görünür; örnek M9 avcı tekneleri), `ust`, `en`, `gom` (parça o kadar metre gömülür: yamaçta dik duran kaya, kaktüs ve ağaç).
 
+## Yerleşim kuralları (onaylı)
+
+Ne ve neden [KARARLAR](KARARLAR.md) "Dünya"dadır. South Villas'ta onaylanan kurallar bütün dünyada geçerlidir, her bölge kendi türüne uyarlanır (örnek plan `Others/Storky-Others/BolgePlani/SouthVillas_Plan.html`).
+
+| Konu | Kural |
+| --- | --- |
+| Ana adalar | ~1.500 × 1.200 m, organik kıyılı; Kuş Adası batıda, İnsan Adası doğuda, arası ~3,9 km. Dünya ~10 × 6 km. Featherby'nin batısı ~55 m uçurumlu yayla; Villamar'ın en yükseği Bell Tower Hill. |
+| Konma adacıkları | Ana adalar arasında ~650 m arayla 5 tane. M9 avcı tekneleri bunların arasındadır. |
+| Kayalıklar | 40 tane, dengeli ama simetrik değil (komşular ~350–600 m), harita kenarında yok: 6 büyük (termikli), 11 orta (8–12 m), 23 küçük (4–7 m). |
+| Keşif adaları | Rookstone Fort ~380 × 320 m, Twisty Canyon ~600 × 480, Sunny Lagoon ~520 × 400, Windmill Knoll ~480 × 400. |
+| Mahalleler | Evler sıkı mahallelerde; aralarında adı olan park, çayır, tarla ve koru açık kalır. Kuş Adası'nda ~490, Villamar'da ~375 ev; Villamar'da ev arası ~9 m. |
+| Karakter evleri | Storky: The Grove. Simoné'nin villası: Cliffside burnu. Omar ve Janice: Old Featherby. Timmy: South Villas. Hammock House (M3): Villamar. |
+| Villa sokağı, ön | Garaj yok. Ön bahçe açık çim, çitsiz; kapıdan kaldırıma yürüme yolu; posta kutusu yolun yanında (kırmızı silindir kutu yalnızca meydanda). Kapının iki yanında çalı, geniş evde köşelerde çiçek; bahçe derinse bir süs ağacı (teslimat evinde yok, kapı görünsün). |
+| Villa sokağı, arka | Yan ve arka sınırda kesintisiz ahşap çit, kapısız, parçalar üst üste binmez; Featherby'de kuş ölçeğinde. Köşelerde meyve ağacı; bazı evlerde kulübe ya da lavanta (evler kopya olmaz). |
+| Villa sokağı, yol | Bordür ile kaldırım arasındaki şeritte iki parselde bir ağaç, sokak başına tek tür. Lambalar ~30 m arayla iki yanda sırayla; kavşakta, kapı önünde ve yürüme yolunda yok. |
+| Sokak eşyası | Bank yalnızca parkta, meydanda ve dükkân önünde. Oyuncak ve oyun aleti yalnızca parkta ve Timmy'nin bahçesinde. Kumsalda ve alçak kıyıda ağaç yok. |
+| Parklar | Patika, çiçek tarhı, ağaç sırası, bank, piknik masası ya da çardak, çeşme. Oyun alanı kum zeminli, çevresinde bank ve çöp kutusu. |
+| Bahçe ve tarla | Meyve bahçesi, zeytinlik ve hobi bahçesinde ağaç sıraları kalır; hepsinin adı vardır. Çit ve ekin kuma gelmez. |
+| Old Town | Dükkânlı sokaklar taş döşeli yaya sokağı; kafe masaları doğal dağılır. |
+| Ev numarası | Bölge içinde sırayla (Old Town `OT-5`, Riverside `R-30`). |
+| Eşya sayısı | Az ve mantıklı; elde model var diye konmaz. |
+| Simge yapılar | Plandaki tabanı doldurur (Town Hall 30 × 20 m, Roost Hall 22 × 14, Great Windmill 11 × 11). Küçük gelen model büyütülür. |
+| Meyve ve sebze | Yeni tezgâh, araba ve ağaçta 18 parçalık ortak set kullanılır; seçilmiş eski kasa ve yığınlar kendi meyvesiyle kalır. |
+| Arazi biçimi | Ana adalarda çayır, koru ve zeytinlikte belirgin tepe, mahallede hafif eğim; yol ve meydan düz, yana yatmaz. Keşif adalarında hafif dalga. Bütün yollarda çarpışma var. |
+
 ## Uyulan ölçüler
 
 - Binalar arasında en az 1 m boşluk var ya da bitişik sıra evlerdir; leyleğin sıkışacağı dar aralık bırakılmadı. Kalan tek yer: Old Featherby (-2707, 23), 0,88 m. Unity'de çarpışmayla kapatılır.
 - Yollar, kapı önleri, teslimat kapıları, görev noktaları, konma yerleri ve parkur rotaları boştur.
 - Beş adacığın ortasında 8 m yarıçaplı açık çim vardır.
 - Ana caddelerde (North Avenue, East, South, Harbor, Bell Tower Road) ev yoktur. Araba yoktur.
-- Çit ve duvarlar bahçe kapısında, yolda ve patikada açıktır. Patikaya taş basamak konmaz, yol düz rampadır (Safa, Oturum 40); istinat duvarları yolun yamaç tarafına konur.
+- Çit ve duvarlar park ve bahçe girişinde, yolda ve patikada açıktır; villa bahçesinin arka çiti kesintisizdir. Patikaya taş basamak konmaz, yol düz rampadır (Safa, Oturum 40); istinat duvarları yolun yamaç tarafına konur.
 
 ## Unity'de sıra
 
@@ -88,6 +113,6 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 - **Projeden çıkarılanlar (Oturum 41, 39 model):** hiçbir sahnede, betikte veya görevde kullanılmıyordu. `ModelKatalog.json`'da `"kullanilmaz": true`. Biri gerekirse FBX'i `Others/Storky-Others/Modeller`'den geri konur, işaret kaldırılır, prefab yeniden kurulur.
 - **Projeden çıkarılanlar (Oturum 46, 10 model):** Havuz01, BatikTekne02, EskiCizme02, Koltuk01, Yatak01, Gardirop01, PostaKutusu01, SebzeSepeti01, Tabela01, Mandolin01. Geri koyma yolu aynı.
 - **Efekt ve oyun nesnesi:** bulutlar (sahnede zaten var); Dalga01, deniz üstünde engel olarak oyun sırasında çıkar.
-- **İç mekân ve görev anında çıkanlar:** Kitaplik01, Soba01, MudurMasasi01, MudurKoltugu01, BesikMakinesi01, KumandaPaneli01, MasaLambasi01, MantarPano01, DosyaYigini01, Damga01, Mektup01, Caydanlik01, PipKupasi01, FizzberrySisesi01, Mandolin02, Tuba01.
+- **İç mekân ve görev anında çıkanlar:** Kitaplik01, Soba01, MudurMasasi01, MudurKoltugu01, BesikMakinesi01, KumandaPaneli01, MasaLambasi01, MantarPano01 (evde yok, duraklatma ekranı için), DosyaYigini01, Damga01, Mektup01, Caydanlik01, PipKupasi01, FizzberrySisesi01, Mandolin02, Tuba01.
 
 Yer bulunamayan 4 küçük eşya (Plume Square'de bir kiraz ağacı, Hidden Pond'da bir kayık, Rookstone iskele yolunda bir yön direği ve bir halat) konmadı; oyunu etkilemez.
