@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 45](oturumlar/Oturum-41-45/Oturum-45.md) · Kalabalık dünya: 835 canlı, taşıyan bantlar, 180 m termikler, 40 m/s hız, çevik fren, yeni uçuş ve su efektleri; takılma optimizasyonu yapıldı
+**Son oturum:** [Oturum 46](oturumlar/Oturum-46-50/Oturum-46.md) · Sokak ağı, 4 kayıt yuvası, katı karakterler, How to Play, hata notları; Safa editörde denedi ve beğendi
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
@@ -18,6 +18,11 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Ses, görev, ara sahne | Başlanmadı. |
 
 Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebilir (Safa, Oturum 13).
+
+## Sıradaki oturumun ilk işleri (Safa, Oturum 46)
+
+1. **KARARLAR'ı baştan gözden geçirmek.** Belge ~200 satır ve 54 KB; eskiyen, çelişen ve başka belgede tekrar eden maddeler var. Ajan önce çelişki, eskimiş ve tekrar listesini her maddede önerisiyle çıkarır, Safa karar verir, sonra belge kısalır. Öneri: KARARLAR'da yalnızca hâlâ geçerli kural kalsın; sayılar TEKNIK'e, hikâye ayrıntısı HIKAYE'ye gitsin. "Alınacak kararlar"daki "KARARLAR'da eskiyen satırlar" ve GDD ile kaynak sırası da burada çözülür.
+2. **CLAUDE.md ve AGENTS.md'yi güncellemek.** KARARLAR bittikten sonra, okuma tablosu yeni düzene göre yazılır; değişiklik önce Safa'ya önerilir.
 
 ## Yol haritası (Safa, Oturum 42)
 
@@ -78,6 +83,12 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 Oturum 46'nın yuvaları, silmesi, How to Play'i ve oturanları beğenildi; karakterlere çarpınca kayma ve hata notu düzeltmeleri kabul edildi (Safa).
 
 FPS ayarı (kol), kapı çıkışları (kapıya 1,6–2,2 m) ve uçarken tekneye konamama ajan tarafından Play'de denendi, çalışıyor. Yürüyüş hızı (`Yuruyen.tempo` 1,35) sokak testiyle birlikte değerlendirilir.
+
+**Safa**
+1. Sallanan tekneler (6 tane, F3 haritasından ışınlanılabilir). Uçarak konmaya çalış: Storky yana kaymalı. İskeleden zıplayınca üstünde durabilir.
+   - Villamar limanı, iskelelerin yanı: 3 balıkçı teknesi (x 2097, z −134 ve −148; x 2166, z −79).
+   - Featherby Harbor, iskelelerin yanı: 2 yelkenli (x −2363, z −438; x −2359, z −338).
+   - Sunny Lagoon: 1 yelkenli (x 672, z −794).
 
 **Arkadaş testi**
 1. Sokaklar: kalabalık, yürüyüş, kapıda solma; uzun oynayınca belli olur.
