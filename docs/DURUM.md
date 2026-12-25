@@ -21,7 +21,7 @@ Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebi
 
 ## Yol haritası (Safa, Oturum 42)
 
-0. **Son test:** Oturum 45 build'inde FPS düşüşleri stamina halkasından çıktı, düzeltildi; derlemede ölçülmedi ([OPTIMIZASYON](OPTIMIZASYON.md)). RX 560'ta ortalama 90–100 FPS. Oturum 46'nın toplu işleri (hata notları, oturanlar, sokak ağı, katı karakterler, yuvalar, How to Play) editörde denendi; Safa'nın testini bekliyor ("Bekleyen testler").
+0. **Son test:** Oturum 45 build'inde FPS düşüşleri stamina halkasından çıktı, düzeltildi; derlemede ölçülmedi ([OPTIMIZASYON](OPTIMIZASYON.md)). RX 560'ta ortalama 90–100 FPS. Oturum 46'nın toplu işleri (hata notları, oturanlar, sokak ağı, katı karakterler, yuvalar, How to Play) Safa'nın editör testinden geçti; sokakları arkadaşı deneyecek ("Bekleyen testler").
 1. **Görev ve hikâyenin oyuna bağlanması.**
 2. **Ses ve müzik** (görevlerden sonra; Safa, Oturum 46): ses listesi baştan ele alınacak, şimdiden ses yeri hazırlanmaz. Eski liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
@@ -74,16 +74,16 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 
 ## Bekleyen testler (Safa)
 
+Oturum 46'nın yuvaları, silmesi, How to Play'i ve oturanları beğenildi; karakterlere çarpınca kayma ve hata notu düzeltmeleri kabul edildi (Safa).
+
 **Editörde (Play)**
-1. Ana menü: Play → 4 yuva; yeni oyun, sürdürme, silme onayı. Ayarlar (VSync, FPS, tuşlar) oyunun adı değiştiği için bir kez varsayılana döner.
-2. How to Play: okunuyor mu, konular yeterli mi?
-3. Sokaklar: kalabalık yeterli mi, yürüyüş doğal mı, kapıda solma iyi mi?
-4. Karakterlere yürüyerek ve uçarak çarpma: yanından kayma hissi.
-5. Oturan insanlar ve kuşlar (kafe, bank, meyhane, iskele).
-6. Hata notu düzeltmeleri: StorkWorks boruları, Beach Promenade köprüsü, rıhtım ucu, kuyu, kaydırak, bayrak, paket masası, horoz, kazan üstü, soba borusu, yıkık kule, fabrika eşiği, koliye çıkan kuş satıcılar.
-7. FPS sınırı ayarının kolla değişmesi (sol çubuk hızlanan, sağ çubuk hızlı, yön tuşu tek tek).
-8. Kapıdan girip çıkınca yeni, daha yakın yer; yürüyenlerin yeni hızı (`Yuruyen.tempo` 1,35).
-9. Sallanan tekneye konmaya çalışma: yana kayılır, içinde sıkışınca dışarı sıçranır.
+1. FPS sınırı ayarının kolla değişmesi (sol çubuk hızlanan, sağ çubuk hızlı, yön tuşu tek tek).
+2. Kapıdan girip çıkınca yeni, daha yakın yer; yürüyenlerin yeni hızı (`Yuruyen.tempo` 1,35).
+3. Sallanan tekneye konmaya çalışma: yana kayılır, içinde sıkışınca dışarı sıçranır.
+
+**Arkadaş testi**
+1. Sokaklar: kalabalık, yürüyüş, kapıda solma; uzun oynayınca belli olur.
+2. Eski hata notu yerleri; yeni not gelirse bakılır.
 
 **Sıradaki build'de** (build'i Safa ister)
 1. Stamina halkası düzeltmesi: laptopta FPS düşüşü bitti mi; RX 560'ta FPS.
