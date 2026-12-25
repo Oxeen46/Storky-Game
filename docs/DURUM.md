@@ -91,12 +91,8 @@ Oturum 46'da 26 maddelik liste büyük ölçüde denendi ve beğenildi; kalanlar
 - **GDD düzenlenecek (Safa, Oturum 43):** şirket içi terfi rekabetini anlatıyor; hikâyenin son hâlinde yok, tek rakip Baby Basket. Aynı anda AGENTS ve KARARLAR'daki kaynak sırası da ele alınır (öneri: KARARLAR, GDD'nin üstüne çıksın).
 
 **Safa'nın istekleri (Oturum 46)**
-- **Çökme (öncelikli):** Oturum 45 build'inin 6 ölçümünün 5'i kapanış yazılmadan, oynarken kesilmiş (140, 565, 335, 150 ve 1335. sn). Yer ortak değil, sebep bilinmiyor; o bilgisayarın `Player.log`, `Player-prev.log` ve `Crashes` klasörü gerekiyor.
-- **19 hata notu (25 Aralık):** öneriler Safa'ya yazıldı, kararı bekleniyor. Notlar `Downloads/HataNotlari/`'de.
-- **Kayıt ekranı:** ana menüde Continue ve New Game yerine tek Play düğmesi. Açılan ekranda örneğin 4 kayıt yuvası olur: dolu yuva seçilince oradan sürer, boş yuva seçilince yeni oyun başlar. New Game'in iki basışı kalkar, yuva seçiminde de iki basış istenmez. Yuva sayısı ve dolu yuvanın silinmesi konuşulacak.
-- **How to Play:** metni güncellenecek ve ekranı daha okunaklı olacak.
-- **Yürüyenler:** rotalar çok uzun ve geniş olacak; oyuncu uzaklaşıp dönünce aynı kişiyi aynı yerde görmeyecek. Yöntem seçildi: **sokak ağı** (herkes rastgele bir kapı seçip yürür, içeri girer, sonra yeni kapıya gider; oyuncu uzaktayken de ilerler; çocuklar ve sahildekiler kendi yerinde kalır). Henüz başlanmadı; işler toplu yapılacak.
-- Bazı oturuşlarda hâlâ bozukluk var; şimdilik iş istenmedi.
+- **Toplu iş planı:** [TOPLU_IS_PLANI](TOPLU_IS_PLANI.md); çökme izi, 19 hata notu, oturanlar, sokak ağı, kayıt yuvaları, How to Play ve optimizasyon. Safa onaylamadan başlanmaz.
+- **Çökme:** Oturum 45 build'i bir bilgisayarda 5 kez oynarken kesildi; Safa'nın iki bilgisayarında çökmedi. Yeni build'de yeniden denenecek.
 
 **Leylek (Safa, Oturum 45)**
 - Uçuş mekanikleri daha iyi ama cilası bitmedi (Safa, Oturum 46); ayrıntı konuşulacak.
