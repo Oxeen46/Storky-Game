@@ -455,7 +455,7 @@ def bastion(m, tohum=1):
     random.seed(tohum)
     r, H = 6.8, 7.0
     n = 8
-    m.silindir((0, 0, -0.5), r + 0.6, 1.0, KUMTASI_K, kenar=n)
+    m.silindir((0, 0, -0.42), r + 0.6, 1.16, KUMTASI_K, kenar=n)          # kaide: üstü toprağın 16 cm üstünde (Oturum 46)
     for i in range(n):
         a0 = 2 * math.pi * i / n
         a1 = 2 * math.pi * (i + 1) / n
@@ -469,11 +469,27 @@ def bastion(m, tohum=1):
                 if random.random() < 0.75:
                     ox, oy = cx + k * L / 4 * math.cos((a0 + a1) / 2 + math.pi / 2), cy + k * L / 4 * math.sin((a0 + a1) / 2 + math.pi / 2)
                     m.kutu((ox, oy, h + 0.5), (L / 3, 1.4, 1.0), KUMTASI_K, don_z=(a0 + a1) / 2 + math.pi / 2)
-    # içerde moloz
-    for k in range(5):
-        m.kutu((random.uniform(-3, 3), random.uniform(-3, 3), 0.4), (random.uniform(1, 2), random.uniform(1, 2), 0.8),
-               KUMTASI_K, don_z=random.uniform(0, 3))
-    m.kutu((0, 0, 0.05), (r * 1.5, r * 1.5, 0.1), "D4.3")
+    # zemin (Oturum 46): duvarların içine kadar halka halka taş döşeme; taşlar arasında derz, alttaki kaide görünür
+    g = random.Random(tohum + 40)
+    def kose(q, i, k):                                    # k eşit parçalı sekizgen halkanın i. köşesi, köşe yarıçapı q
+        a, u = divmod(i, k // n) if k > n else (i, 0)
+        p0, p1 = [Vector((math.cos(2 * math.pi * j / n), math.sin(2 * math.pi * j / n))) * q for j in (a, a + 1)]
+        return p0.lerp(p1, u / (k // n) if k > n else 0)
+    for q0, q1, k in ((0.0, 1.5, 1), (1.5, 3.05, 8), (3.05, 4.6, 16), (4.6, 6.1, 24)):
+        for i in range(k):
+            P = [kose(q1, j, n) for j in range(n)] if k == 1 else [kose(q0, i, k), kose(q1, i, k), kose(q1, i + 1, k), kose(q0, i + 1, k)]
+            c = sum(P, Vector((0, 0))) / len(P)
+            P = [c + (p - c) * (1 - 0.045 / max(0.3, (p - c).length)) for p in P]
+            m.cokgen_prizma([tuple(p) for p in P], 0.1, 0.2 + g.uniform(-0.012, 0.014), g.choice(["D6.6", "D6.7", "D6.7", "D6.8"]))
+    # moloz: çöken iki duvarın dibine yaslanmış, birbirine girmeyen eğik bloklar
+    for ac, q, b, don, eg in ((112, 4.5, (1.5, 1.0, 0.9), 20, 14), (136, 4.7, (1.2, 0.9, 1.2), 48, -10), (160, 4.4, (1.6, 1.0, 0.8), 74, 12),
+                              (124, 3.0, (0.9, 0.7, 0.6), 65, -8), (150, 2.9, (0.8, 0.8, 0.5), 10, 9), (176, 3.2, (0.6, 0.5, 0.4), 40, 0), (138, 1.9, (0.5, 0.4, 0.3), 25, 0)):
+        a = math.radians(ac)
+        c = (q * math.cos(a), q * math.sin(a), 0.2 + b[2] / 2 - 0.05 - abs(math.sin(math.radians(eg))) * b[1] / 4)
+        m.kutu(c, b, g.choice([KUMTASI_K, "D6.7", "D6.7"]), don_z=math.radians(don), don_x=math.radians(eg))
+        if b[2] > 0.55: m.carpisma_kutu(c, b, math.radians(don))
+    for i in range(4):                                    # döşemenin çarpışması: dört dikdörtgen sekizgeni kaplar
+        m.carpisma_kutu((0, 0, 0.0), (11.2, 4.7, 0.4), math.pi / 4 * i + math.pi / 8)
 
 
 def sur_duvari(m, L=12.0, H=5.0, yikik=False, tohum=2):

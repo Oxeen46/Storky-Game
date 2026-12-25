@@ -59,14 +59,14 @@ namespace Storky.Editor
             // 70 cm'den kısa ama katı: kutular palet üstünde yığılı durur, leylek üstlerine konar
             (Sinif.Basit, "Koli01"),
             (Sinif.Basit, "AgYigini01 AgYigini02 BalikKasasi01 BalikKasasi02 EskiSandik01 Fici01 HalatRulosu01 HalatRulosu02 IstakozKapani01 IstakozKapani02 KabakYigini01 KabakYigini02 MeyveKasasi01 MeyveKasasi02 PaketTartisi01 PaketYigini01 Palet01 PeynirYigini01 PeynirYigini02 SamanBalyasi01 SamanBalyasi02 UnCuvali01 UnCuvali02 ZeytinKupu01 ZeytinKupu02 Merdiven01 OturmaDuvari01 KapiSaksisi01 KapiSaksisi02"),
-            (Sinif.Ince, "SokakLambasi01 KusLamba01 BayrakDirek01 BayrakDirek02 PostaKutusu03 Tabela01 YonDirek01 KusPostaKutusu01 PostaKutusu01 PostaKutusu02 CopKutusu01 ElArabasi01 NotaSehpasi01"),
-            (Sinif.Yapi, "EskiTop01 BuharMotoru01 BalikTezgahi01 CicekTezgahi01 MeyveTezgahi01 PazarCardagi01 TasKuyu01 Kayik01 Cardak01 Pergola01 Kaydirak01 Salincak01 MeyveArabasi01 DondurmaArabasi01 DuvarCesmesi01 DuvarCesmesi02 YikikDuvar01 TasFirin01 DagitimMasasi01 LifeguardTower01 KargoArabasi01 BahceKulubesi01 Havuz01 Hamak01 CradleConveyor01 PipeBridge01 BoruDirsek01 PlajBari01 KampCadiri01 YuzenSal01 KumtasiDuvar01"),
+            (Sinif.Ince, "SokakLambasi01 KusLamba01 BayrakDirek01 BayrakDirek02 PostaKutusu03 Tabela01 YonDirek01 KusPostaKutusu01 PostaKutusu01 PostaKutusu02 CopKutusu01 ElArabasi01 NotaSehpasi01 SobaBorusu01"),
+            (Sinif.Yapi, "EskiTop01 BuharMotoru01 BalikTezgahi01 CicekTezgahi01 MeyveTezgahi01 PazarCardagi01 TasKuyu01 Kayik01 Cardak01 Pergola01 Kaydirak01 Salincak01 MeyveArabasi01 DondurmaArabasi01 DuvarCesmesi01 DuvarCesmesi02 YikikDuvar01 TasFirin01 DagitimMasasi01 LifeguardTower01 KargoArabasi01 BahceKulubesi01 Havuz01 Hamak01 CradleConveyor01 PipeBridge01 BuharHatti01 BoruDirsek01 PlajBari01 KampCadiri01 YuzenSal01 KumtasiDuvar01"),
             (Sinif.Konma, "MeydanCesmesi01 KusAniti01 BalikciHeykeli01 BoruVana01 BoruAyagi01 BuharKazani01 DisliMakine01 KucukBaca01 Samandira01 AdacikFeneri01 Sezlong01 BuyukSaksi01"),
             (Sinif.Agac, "Cinar01 Sogut01 Hus01"),
             // çiçeği katı olmayan saksı ve kasa: FBX'teki kutusu kalır
             (Sinif.Bitki, "CicekKasasi01"),
             (Sinif.Iskele, "YuruyusYoluDuz01 YuruyusYoluUc01 YuruyusYoluKose01 Iskele34x5 Iskele40x5 Iskele42x5 Iskele52x5 Iskele60x6"),
-            (Sinif.Kit, "DemirCit01 GirisKemeri01 RihtimDuz01 RihtimMerdiven01 RihtimKose01 CitAhsap01 CitBeyaz01 KusCit01 BahceKapisi01 KusBahceKapisi01 IstinatDuvari01 IstinatDuvari02 TasDuvar01 KaldirimDuz01 KaldirimKose01 KaldirimRampa01 AhsapKopru02 TasKopru02 KusTasKopru01 Basamak01 Basamak02 Dalga01"));
+            (Sinif.Kit, "DemirCit01 GirisKemeri01 RihtimDuz01 RihtimDolgu01 RihtimMerdiven01 RihtimKose01 CitAhsap01 CitBeyaz01 KusCit01 BahceKapisi01 KusBahceKapisi01 IstinatDuvari01 IstinatDuvari02 TasDuvar01 KaldirimDuz01 KaldirimKose01 KaldirimRampa01 AhsapKopru02 TasKopru02 KusTasKopru01 Basamak01 Basamak02 Dalga01"));
 
         // görev eşyası ve toplanabilir: çarpışması görev yapılırken konuşulur
         static readonly string[] tasOnleri = { "KiyiTasi", "TasObegi", "TasYigini" };

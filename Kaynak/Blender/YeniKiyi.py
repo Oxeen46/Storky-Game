@@ -499,6 +499,16 @@ def RihtimDuz01():
 
 
 @model
+def RihtimDolgu01():
+    """Rıhtımın arkasıyla yol arasındaki açıklığı kapatan taş zemin (Oturum 46): 8 x 2,6 m. Pivot RihtimDuz01 gibi: ön kenarın başı, üst yüzey."""
+    n = Nesne("RihtimDolgu01", 24)
+    blok(n, (4, -1.3, -1.32), (8, 2.6, 2.6), "D6.2", at="z-")
+    doseme_duz(n, 0, 8, -2.6, 0, 0.0, (0.95, 0.65), ["D6.3", "D6.4", "D6.8", "D6.9"])
+    n.c_kutu((4, -1.3, -1.3), (8, 2.6, 2.6))
+    n.bitir("Kiyi", [((0.6, 1, 0.5), 1.15), ((-0.8, -1, 0.8), 1.15), ((0.3, 1, 0.12), 1.15)], None, zemin=False)
+
+
+@model
 def RihtimKose01():
     """4 x 4 m dış köşe. Pivot: RihtimDuz01'in bitiş ucuna oturur; deniz +Y ve +X."""
     n = Nesne("RihtimKose01", 22)
@@ -865,6 +875,26 @@ def BoruDuz01():
 
 
 @model
+def BuharHatti01():
+    """Kazandan buhar motorunun silindirine üstten inen buhar hattı (Oturum 46). Pivot: kazan ucunda eksen; +Y boyunca 7,1 m gider, dirsekle 1,15 m iner."""
+    n = Nesne("BuharHatti01", 54)
+    r, L, D, q = 0.24, 7.1, 1.15, 0.55
+    P = [(0, 0, 0), (0, 2.4, 0), (0, 4.8, 0)] + [(0, L - q + math.sin(a) * q, -q + math.cos(a) * q) for a in [math.pi / 2 * i / 5 for i in range(6)]] + [(0, L, -D)]
+    n.boru(P, r, BAKIR, 10, kapak=False)
+    def bilezik(c, don, R1, h, renk):
+        n.torna([(r - 0.01, -h), (R1, -h), (R1, h), (r - 0.01, h)], renk, 10, c, don, acik=True)
+    for y in (0.3, L - q - 0.12): bilezik((0, y, 0), (-90, 0, 0), r + 0.09, 0.05, "D11.3")          # flanşlar
+    for y in (2.4, 4.8): bilezik((0, y, 0), (-90, 0, 0), r + 0.035, 0.05, "D11.10")
+    bilezik((0, L, -D + 0.09), (0, 0, 0), r + 0.12, 0.06, "D11.3")                                   # silindire oturan taban
+    n.torna([(0.13, 0), (0.13, 0.2), (0.17, 0.24), (0.05, 0.3), (0.035, 0.46)], ["D11.10", "D11.10", "D11.10", "D11.4"], 8, (0, 3.6, r - 0.03), kapak=(False, True))      # vana
+    n.boru([(math.cos(a) * 0.2, 3.6 + math.sin(a) * 0.2, r + 0.4) for a in [2 * math.pi * i / 10 for i in range(10)]], 0.028, "D13.0", 5, kapali=True)
+    for a in (0, 90): n.kutu((0, 3.6, r + 0.4), (0.38, 0.03, 0.03), "D13.0", (0, 0, a + 45))
+    n.c_kutu((0, L / 2, 0), (2 * r, L, 2 * r))
+    n.c_kutu((0, L, -D / 2), (2 * r, 2 * r, D))
+    n.bitir("StorkWorks", [((0.9, 0.8, 0.5), 1.1), ((-1, -0.6, 0.6), 1.1), ((1, 0.1, 0.1), 1.1)], None, zemin=False)
+
+
+@model
 def BoruDirsek01():
     """90 derece dirsek. Pivot: giriş ucunda eksen (+Y'ye doğru); çıkış (1,2, 1,2) noktasında +X'e bakar."""
     n = Nesne("BoruDirsek01", 52)
@@ -1056,10 +1086,11 @@ def Kaydirak01():
     P.append((0, Y1 + 0.35, 0.27))
     U = [(-0.33, 0.2), (-0.3, 0.23), (-0.265, 0.2), (-0.235, 0.05), (-0.16, 0.0), (0.16, 0.0), (0.235, 0.05), (0.265, 0.2), (0.3, 0.23), (0.33, 0.2), (0.28, 0.0), (0.18, -0.05), (-0.18, -0.05), (-0.28, 0.0)]
     n.boru(P, 1.0, "D13.2", kesit=U, yukari=(0, 0, 1))
-    for y, z in ((0.95, 0.72), (2.1, 0.27)):
+    for y in (0.95, 2.1):                                               # oluğun altına yaslanan travers ve iki ayağı (Oturum 46)
+        z = next(a[2] + (b[2] - a[2]) * (y - a[1]) / (b[1] - a[1]) for a, b in zip(P, P[1:]) if a[1] <= y <= b[1]) - 0.05
+        n.kutu((0, y, z - 0.015), (0.74, 0.055, 0.07), "D13.4", pah=0.01)
         for s in (-1, 1):
-            n.boru([(s * 0.24, y, z), (s * 0.34, y, -0.05)], 0.032, "D13.4", 6)
-        n.boru([(-0.28, y, z * 0.75), (0.28, y, z * 0.75)], 0.026, "D13.4", 6)
+            n.boru([(s * 0.32, y, z), (s * 0.36, y, -0.05)], 0.032, "D13.4", 6)
     n.c_kutu((0, -0.9, H), (1.1, 1.05, 0.15))
     n.c_kutu((0, -0.9, 1.4), (1.0, 0.95, 2.8))
     n.c_kabuk([(x, y, z) for x in (-0.33, 0.33) for y, z in ((Y0, H + 0.2), (Y0, H - 0.1), (1.0, 0.85), (1.0, 0.5), (Y1 + 0.35, 0.45), (Y1 + 0.35, 0.2))])

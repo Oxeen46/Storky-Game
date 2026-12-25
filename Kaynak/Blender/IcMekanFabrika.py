@@ -111,6 +111,7 @@ def kapi(n, x, w, h, cam_parca):
         n.silindir((x + s * 0.14, y + 0.13, 0.95), (x + s * 0.14, y + 0.13, 1.4), 0.035, "D11.10", 6)
         for zz in (1.0, 1.35):
             n.kutu((x + s * 0.14, y + 0.09, zz), (0.04, 0.1, 0.04), "D11.9")
+    n.kutu((x, -0.19, 0.015), (w, 0.46, 0.03), TAS, alt=False)         # taş eşik: kapıyla salon zemini arasındaki boşluğu kapatır (Oturum 46)
     n.kutu((x, y + 0.02, zc + 0.06), (w, 0.16, 0.14), KREM)
     for i in (1, 2, 3):                                               # yelpaze kayıtları
         q = math.pi * i / 4
@@ -535,6 +536,80 @@ def paket(n, c, b, renk, kurdele, don=0, fiyonk=True):
             n.kutu((s * 0.05, 0, b[2] + 0.03), (0.09, 0.03, 0.05), kurdele, don=(0, s * 25, 0))
 
 
+# ---------------------------------------------------------------- Bebek eşyaları (z: oturduğu yüzey)
+def battaniye(n, c, b, renkler, kurdele, don=0):
+    """Katlanmış battaniye yığını, çevresinde ince kurdele."""
+    with n.yer(c, (0, 0, don)):
+        for i, r in enumerate(renkler):
+            n.kutu((0.006 * (-1) ** i, 0, 0.03 + i * 0.06), (b[0] - 0.02 * (i % 2), b[1] - 0.015 * (i % 2), 0.062), r, pah=0.018)
+        h = 0.06 * len(renkler)
+        n.kutu((0, 0, h / 2 + 0.004), (0.045, b[1] + 0.014, h + 0.008), kurdele)
+
+
+def battaniye_rulo(n, x, y, z, renkler):
+    """Raf gözünde üst üste üç rulo battaniye; uçları öne bakar."""
+    r = 0.072
+    for (dx, dz), h in zip(((-r - 0.002, r), (r + 0.002, r), (0, r + r * 1.74)), renkler):
+        n.silindir((x + dx, y - 0.15, z + dz), (x + dx, y + 0.15, z + dz), r, h, 9)
+        n.silindir((x + dx, y + 0.148, z + dz), (x + dx, y + 0.155, z + dz), r * 0.55, "D13.7" if h != "D13.7" else "D10.13", 9)
+
+
+def bez_yigini(n, x, y, z, kat, olcek=1.0):
+    """Bebek bezi: kabarık beyaz bezler, ikişerli yığın."""
+    with n.yer((x, y, z), (0, 0, 0), olcek):
+        for s in (-1, 1):
+            for i in range(kat):
+                n.kutu((s * 0.095, 0, 0.032 + i * 0.064), (0.18, 0.25, 0.066), "D13.7", pah=0.024)
+                n.kutu((s * 0.095, 0.118, 0.034 + i * 0.064), (0.12, 0.022, 0.03), ("D10.3", "D10.2")[i % 2], pah=0.004)
+
+
+def biberon(n, x, y, z, renk):
+    n.torna([(0.045, 0), (0.05, 0.015), (0.05, 0.08), (0.05, 0.115), (0.036, 0.135)], ["D13.7", "D13.7", "D13.11", "D13.11"], 10, (x, y, z), kapak=(True, True))
+    n.torna([(0.043, 0.133), (0.043, 0.162), (0.03, 0.168)], renk, 10, (x, y, z), kapak=(True, True))
+    n.torna([(0.024, 0.167), (0.012, 0.185), (0.014, 0.202), (0.0, 0.21)], "D12.11", 8, (x, y, z), kapak=(True, False))
+
+
+def patik(n, x, y, z, renk, don=0):
+    """Bir çift örgü patik; burunları öne bakar."""
+    with n.yer((x, y, z), (0, 0, don)):
+        for s in (-1, 1):
+            n.kure((s * 0.055, 0.035, 0.034), 0.045, renk, 1, (0.9, 1.3, 0.76))
+            n.torna([(0.037, 0.02), (0.036, 0.085), (0.044, 0.088), (0.044, 0.11), (0.03, 0.11), (0.028, 0.08), (0, 0.08)], [renk, "D13.7", "D13.7", "D13.7", "D13.7", "D13.7"], 9, (s * 0.055, -0.012, 0))
+
+
+def cingirak(n, x, y, z, don=0):
+    """Yatık çıngırak: iki renkli top, sap, halka."""
+    with n.yer((x, y, z), (0, 0, don)):
+        n.kure((0, 0.11, 0.055), 0.055, "D13.2", 2)
+        n.torna([(0.058, -0.012), (0.058, 0.012)], "D13.0", 12, (0, 0.11, 0.055), (90, 0, 0))
+        n.silindir((0, 0.06, 0.05), (0, -0.07, 0.022), 0.012, "D13.7", 6)
+        n.boru([(math.cos(a) * 0.032, -0.1 + math.sin(a) * 0.032, 0.014) for a in [2 * math.pi * i / 10 for i in range(10)]], 0.011, "D13.4", 5, kapali=True)
+
+
+def ayicik(n, x, y, z, boy):
+    """Oturan küçük oyuncak ayı; boy: oturur yüksekliği."""
+    with n.yer((x, y, z), (0, 0, 0), boy / 0.3):
+        K, A, S = "D12.11", "D12.13", "D13.8"
+        n.kure((0, 0, 0.082), 0.082, K, 2, (1, 0.9, 1)); n.kure((0, 0.03, 0.08), 0.058, A, 1, (1, 0.95, 1.05)); n.kure((0, 0.005, 0.215), 0.074, K, 2, (1.06, 0.95, 0.95))
+        n.kure((0, 0.066, 0.2), 0.03, A, 1, (1.1, 0.8, 0.85)); n.kure((0, 0.09, 0.207), 0.009, S, 1)
+        for s in (-1, 1):
+            n.kure((s * 0.058, 0, 0.275), 0.026, K, 1, (1, 0.6, 1)); n.kure((s * 0.028, 0.068, 0.232), 0.008, S, 1)
+            n.kure((s * 0.058, 0.085, 0.032), 0.032, K, 1, (0.95, 1.5, 0.98)); n.kure((s * 0.085, 0.03, 0.115), 0.026, K, 1, (0.8, 0.9, 1.9), (0, s * -28, 0))
+
+
+def kundak(n, x, y, z, don=0):
+    """Tablada hazırlanan kundak: yatık bohça, iki renkli bez, çapraz kurdele; yüz görünmez."""
+    with n.yer((x, y, z), (0, 0, don)):
+        n.kutu((0, 0, 0.006), (0.74, 0.5, 0.012), "D10.3")
+        n.kure((0, 0, 0.125), 0.13, "D7.5", 2, (2.05, 1.0, 0.92))
+        n.kure((0.19, 0, 0.13), 0.115, "D13.7", 2, (1.05, 1.02, 1.0))
+        for u in (-0.1, 0.05):
+            r = 0.13 * math.sqrt(max(0, 1 - (u / 0.2665) ** 2)) + 0.004
+            n.torna([(r, -0.016), (r + 0.004, 0), (r, 0.016)], "D13.5", 14, (u, 0, 0.125), (0, 90, 0), olcek=(0.92, 1))
+        for s in (-1, 1):
+            n.kutu((0.05 + s * 0.045, 0, 0.262), (0.09, 0.035, 0.035), "D13.5", (0, s * -24, 0), pah=0.008)
+
+
 @model
 def DagitimMasasi01():
     """Paket dağıtım tezgâhı (yenisi, Safa Oturum 31: eskisi küçük ve rafları dayanaksızdı). 3,4 x 1,4 m, tabla 0,85 m;
@@ -564,25 +639,28 @@ def DagitimMasasi01():
     for k in range(1, 6):                                             # bölmeler
         x = -W / 2 + 0.1 + (W - 0.2) * k / 6
         n.kutu((x, ry, (raflar[0] + rz1) / 2), (0.035, rd, rz1 - raflar[0]), AH)
-    # paketler: raflarda, tablada ve alt rafta
-    renk = ["D10.0", "D10.2", "D10.3", "D10.4", "D10.5", "D10.13", "D13.7"]
-    kur = ["D13.0", "D13.5", "D13.2", "D13.7"]
-    r = n.rng
-    for i, z in enumerate([raflar[0], raflar[1], raflar[2]]):
-        for k in range(6):
-            if r.random() < 0.3:
-                continue
-            x = -W / 2 + 0.1 + (W - 0.2) * (k + 0.5) / 6
-            s = r.uniform(0.18, 0.26)
-            paket(n, (x, ry + 0.03, z + 0.02), (s * 1.3, s, s * 0.9), r.choice(renk), r.choice(kur), r.uniform(-10, 10), False)
-    for (x, y, s) in ((-1.1, 0.25, 0.34), (-0.65, 0.35, 0.26), (0.5, 0.3, 0.3), (1.15, 0.15, 0.4), (1.2, 0.2, 0.24)):
-        paket(n, (x, y, H + (0.42 if s == 0.24 else 0)), (s * 1.2, s, s * 0.8), r.choice(renk), r.choice(kur), r.uniform(-20, 20))
-    for x in (-1.1, -0.4, 0.5, 1.1):
-        s = r.uniform(0.3, 0.38)
-        paket(n, (x, r.uniform(-0.1, 0.1), 0.28), (s * 1.3, s, s * 0.8), r.choice(renk), r.choice(kur), r.uniform(-15, 15))
+    # bebek eşyaları (Oturum 46): raf gözlerinde, tablada ve alt rafta; her şey bir yüzeye oturur
+    gx = lambda k: -W / 2 + 0.1 + (W - 0.2) * (k + 0.5) / 6
+    PEMBE, MAVI, NANE, SARI, LILA, KR = "D10.2", "D10.3", "D10.4", "D10.13", "D10.5", "D13.7"
+    z = raflar[0] + 0.02
+    battaniye_rulo(n, gx(0), ry + 0.03, z, [PEMBE, KR, MAVI]); bez_yigini(n, gx(1), ry + 0.03, z, 3); biberon(n, gx(2) - 0.1, ry + 0.05, z, MAVI)
+    biberon(n, gx(2) + 0.08, ry + 0.02, z, PEMBE); battaniye(n, (gx(3), ry + 0.02, z), (0.38, 0.3), [SARI, KR, NANE], "D13.0")
+    patik(n, gx(4), ry + 0.06, z, PEMBE); battaniye_rulo(n, gx(5), ry + 0.03, z, [NANE, SARI, KR])
+    z = raflar[1] + 0.02
+    battaniye(n, (gx(0), ry + 0.02, z), (0.38, 0.3), [MAVI, KR, LILA], "D13.5"); patik(n, gx(1), ry + 0.06, z, MAVI); battaniye_rulo(n, gx(2), ry + 0.03, z, [LILA, PEMBE, KR])
+    bez_yigini(n, gx(3), ry + 0.03, z, 2); ayicik(n, gx(4), ry + 0.02, z, 0.22); biberon(n, gx(5) - 0.09, ry + 0.02, z, NANE); biberon(n, gx(5) + 0.09, ry + 0.05, z, SARI)
+    z = raflar[2] + 0.02
+    bez_yigini(n, gx(0), ry + 0.03, z, 3); battaniye_rulo(n, gx(1), ry + 0.03, z, [KR, SARI, PEMBE]); battaniye(n, (gx(2), ry + 0.02, z), (0.38, 0.3), [NANE, KR, PEMBE], "D13.2")
+    biberon(n, gx(3), ry + 0.04, z, PEMBE); battaniye_rulo(n, gx(4), ry + 0.03, z, [MAVI, KR, NANE]); patik(n, gx(5), ry + 0.06, z, SARI)
+    # tabla: hazırlanan kundak, katlı battaniye, biberonlar, çıngırak, bir kurdeleli kutu
+    kundak(n, -1.05, 0.2, H, 12); battaniye(n, (0.62, 0.24, H), (0.46, 0.36), [PEMBE, KR, MAVI, KR], "D13.0", 8); ayicik(n, 1.38, 0.2, H, 0.3)
+    biberon(n, 0.98, 0.34, H, MAVI); biberon(n, 1.1, 0.24, H, SARI); cingirak(n, -0.42, 0.32, H, 35); patik(n, 0.26, 0.14, H, NANE, 20)
+    # alt raf: bez yığınları ve büyük kutular
+    bez_yigini(n, -1.15, 0.02, 0.28, 2, 1.45); bez_yigini(n, -0.68, 0.06, 0.28, 2, 1.45); bez_yigini(n, 1.18, 0.0, 0.28, 2, 1.45)
+    paket(n, (0.42, 0.02, 0.28), (0.5, 0.4, 0.3), SARI, "D13.5", 6, False); battaniye(n, (-0.2, 0.05, 0.28), (0.4, 0.34), [LILA, KR, MAVI], "D13.7")
     # kurdele makarası ve etiket kâğıtları
     n.torna([(0.0, 0.0), (0.1, 0.0), (0.1, 0.02), (0.07, 0.02), (0.07, 0.1), (0.1, 0.1), (0.1, 0.12), (0.0, 0.12)],
-            ["D3.13", "D3.13", "D13.0", "D13.0", "D13.0", "D3.13", "D3.13"], kenar=8, c=(-0.1, 0.35, H), don=(90, 0, 0))
+            ["D3.13", "D3.13", "D13.0", "D13.0", "D13.0", "D3.13", "D3.13"], kenar=8, c=(-0.1, 0.35, H + 0.1), don=(90, 0, 0))
     for i in range(3):
         n.kutu((0.05 + i * 0.03, 0.45 - i * 0.02, H + 0.003 + i * 0.002), (0.18, 0.12, 0.004), "D13.7", don=(0, 0, 8 * i - 8))
     n.c_kutu((0, 0, H / 2), (W, D, H))

@@ -232,6 +232,11 @@ namespace Storky.Editor
                 var esya = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(esyaKlasoru + (string)a[0] + ".prefab"), grup);
                 esya.transform.SetPositionAndRotation(new Vector3(yer.x, zemin, yer.z), yon * Quaternion.Euler(0f, a.Count > 2 ? (float)a[2] : 0f, 0f));
                 esya.transform.localScale = Vector3.one * ao;
+                if (a.Count > 3 && (bool)a[3])   // ters cevrilmis: duz tabani ustte kalir
+                {
+                    float boy = esya.GetComponentsInChildren<Renderer>().Max(r => r.bounds.max.y) - zemin;
+                    esya.transform.SetPositionAndRotation(esya.transform.position + Vector3.up * boy, esya.transform.rotation * Quaternion.Euler(0f, 0f, 180f));
+                }
                 koltuk = esya.transform;
                 GameObjectUtility.SetStaticEditorFlags(esya, 0);
                 float ust = esya.GetComponentsInChildren<Renderer>().Max(r => r.bounds.max.y) - zemin;

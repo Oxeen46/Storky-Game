@@ -315,41 +315,46 @@ def BuyukSaksi01():
 
 
 # ---------------------------------------------------------------- Bayraklar
-def bayrak(ad, zemin_r, serit, simge, simge_r):
+def bayrak(ad, zemin_r, serit, simge, simge_r, W=1.8, H=1.1, z0=4.7, M=12, satir=(0.14, 0.86), catal=0.0, merkez=0.5, olcek=0.36):
     """6 m direk ve 1,8 x 1,1 m bez. Bez ayrı parça ('Kumas', pivot direkte), 12 dilimli; dalgayı Unity'de shader verir.
-    Simge bezin içine kesilir: üst üste yüz yoktur."""
+    Simge bezin içine kesilir: üst üste yüz yoktur. catal: uçtaki kırlangıç kuyruğu kesiğinin derinliği (m)."""
     n = Nesne(ad, 60)
     n.torna([(0.42, -0.1), (0.42, 0.14), (0.3, 0.14), (0.3, 0.3), (0.045, 0.37)], ["D6.9", "D6.10", "D6.9", "D6.10"], 8, faz=0.5, acik=True)
     n.torna([(0.06, 0.3), (0.045, 5.95), (0, 5.95)], "D7.5", 8, acik=True)
     n.torna([(0, 5.93), (0.1, 6.02), (0.1, 6.08), (0, 6.17)], "D11.10", 8, acik=True)
-    W, H, z0, x0, M = 1.8, 1.1, 4.7, 0.04, 12
-    P = [Vector((W * i / M, v)) for i in range(M + 1) for v in (0, H * 0.14, H * 0.86, H)]
-    K = [(4 * i + a, 4 * i + a + 1) for i in range(M + 1) for a in range(3)] + [(4 * i + a, 4 * i + 4 + a) for i in range(M) for a in range(4)]
+    x0, S = 0.04, len(satir) + 2
+    P = [Vector((W * i / M, H * v)) for i in range(M + 1) for v in (0, *satir, 1)]
+    K = [(S * i + a, S * i + a + 1) for i in range(M + 1) for a in range(S - 1)] + [(S * i + a, S * i + S + a) for i in range(M) for a in range(S)]
+    if catal:
+        P.append(Vector((W - catal, H / 2)))
+        K += [(S * M, len(P) - 1), (len(P) - 1, S * M + S - 1)]
     sekil = []
     for s in simge:
         k = len(P)
-        P += [Vector((W * 0.5 + a * H * 0.36, H * 0.5 + b * H * 0.36)) for a, b in s]
+        P += [Vector((W * merkez + a * H * olcek, H * 0.5 + b * H * olcek)) for a, b in s]
         K += [(k + i, k + (i + 1) % len(s)) for i in range(len(s))]
         sekil.append(s)
     V, _, F, *_ = delaunay_2d_cdt(P, K, [], 0, 1e-5)
 
     def icinde(p, s):
-        x, y, c = (p.x - W * 0.5) / (H * 0.36), (p.y - H * 0.5) / (H * 0.36), False
+        x, y, c = (p.x - W * merkez) / (H * olcek), (p.y - H * 0.5) / (H * olcek), False
         for i in range(len(s)):
             (x1, y1), (x2, y2) = s[i], s[i - 1]
             if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
                 c = not c
         return c
-    renk = []
+    renk, yuzler = [], []
     for f in F:
         p = sum((V[i] for i in f), Vector((0, 0))) / len(f)
+        if catal and p.x > W - catal * (1 - abs(2 * p.y / H - 1)): continue
+        yuzler.append(f)
         r = serit if p.y < H * 0.14 or p.y > H * 0.86 else zemin_r
         for s, h in zip(sekil, simge_r):
             if icinde(p, s): r = h
         renk.append(r)
     n.parca("Kumas", (x0, 0, z0))
     for s in (-1, 1):
-        n.ag([(x0 + v.x, s * 0.008, z0 + v.y) for v in V], [tuple(f) if s < 0 else tuple(reversed(f)) for f in F], lambda i: renk[i], kapali=False)
+        n.ag([(x0 + v.x, s * 0.008, z0 + v.y) for v in V], [tuple(f) if s < 0 else tuple(reversed(f)) for f in yuzler], lambda i: renk[i], kapali=False)
     n.govde()
     n.c_silindir((0, 0, 0), 0.12, 6.0)
     n.bitir("Esya", KOSE, True)
@@ -368,10 +373,16 @@ def BayrakDirek01():
 
 @model
 def BayrakDirek02():
-    """Featherby bayrağı: yeşil bez, sarı şerit, beyaz uçan kuş simgesi."""
-    kus = [(0.95, 0.12), (0.66, 0.26), (0.46, 0.18), (0.22, 0.3), (0.02, 0.92), (-0.3, 0.98), (-0.24, 0.28), (-0.62, 0.02), (-1.05, 0.02),
-           (-0.8, -0.18), (-0.34, -0.24), (0.1, -0.28), (0.44, -0.08), (0.62, 0.1)]
-    bayrak("BayrakDirek02", "D13.3", "D13.2", [kus], ["D13.7"])
+    """Featherby bayrağı (Oturum 46): 2,4 x 1,5 m kırlangıç kuyruklu yeşil bez, sarı şerit, uçan leylek: beyaz gövde, siyah kanat ucu,
+    kırmızı gaga ve bacak."""
+    bacak = [(-0.70, -0.06), (-1.42, -0.17), (-1.62, -0.30), (-1.36, -0.27), (-0.72, -0.17)]
+    govde = [(1.06, 0.32), (0.96, 0.43), (0.80, 0.41), (0.56, 0.16), (0.42, 0.10), (-0.30, 0.03), (-0.62, 0.00), (-0.98, -0.10), (-0.60, -0.22),
+             (0.02, -0.27), (0.46, -0.16), (0.74, 0.10), (0.92, 0.20), (1.04, 0.22)]
+    kanat = [(0.42, 0.08), (0.34, 0.52), (0.02, 0.96), (-0.34, 0.70), (-0.36, 0.34), (-0.30, 0.02)]
+    uc = [(0.02, 0.96), (-0.58, 1.20), (-0.60, 0.98), (-0.80, 0.90), (-0.72, 0.70), (-0.86, 0.56), (-0.68, 0.42), (-0.74, 0.24), (-0.46, 0.14), (-0.30, 0.02), (-0.14, 0.40), (-0.20, 0.72)]
+    gaga = [(1.04, 0.35), (1.72, 0.20), (1.03, 0.22)]
+    bayrak("BayrakDirek02", "D13.3", "D13.2", [bacak, govde, kanat, uc, gaga], ["D13.0", "D13.7", "D13.7", "D13.8", "D13.0"],
+           W=2.4, H=1.5, z0=4.35, M=18, satir=(0.13, 0.32, 0.5, 0.68, 0.87), catal=0.55, merkez=0.45, olcek=0.27)
 
 
 # ---------------------------------------------------------------- Kuş banyosu

@@ -247,7 +247,7 @@ def AhsapKopru02():
     for y in ay:
         zt = yol(y) - 0.36
         for s in (-1, 1):
-            n.silindir((s * (W / 2 + 0.05), y, -5.2), (s * (W / 2 - 0.3), y, zt), 0.2, "D3.7", 6, r2=0.17)
+            n.silindir((s * (W / 2 + 0.05), y, -7.6), (s * (W / 2 - 0.3), y, zt), 0.2, "D3.7", 6, r2=0.17)      # dere tabanına girer
             n.torna([(0.21, -2.6), (0.21, -2.45), (0.14, -2.45)], "D11.1", 6, (s * (W / 2 - 0.12), y, 0), acik=True)
         n.kutu((0, y, zt - 0.12), (W + 0.5, 0.28, 0.3), "D3.2", pah=0.03)
         blok(n, (0, y + 0.16, -1.5), (W * 1.18, 0.1, 0.18), "D3.3", (0, 28, 0))
@@ -280,8 +280,19 @@ def AhsapKopru02():
         n.c_kabuk([(x, y, yol(y) + dz) for y in (y0, y1) for x in (-W / 2, W / 2) for dz in (0.06, -0.35)])
         for s in (-1, 1):
             n.c_kabuk([(s * (W / 2 - dx), y, yol(y) + dz) for y in (y0, y1) for dx in (0.04, 0.2) for dz in (0.0, 1.0)])
+    for s in (-1, 1):                               # iki uçta yola inen taş ayak ve tahta rampa (Oturum 46)
+        E, y0, y1, z0, z1 = W / 2 + 0.2, L / 2 - 0.1, L / 2 + 2.3, 0.0, -0.32
+        Q = [(x, s * y, z) for y, z in ((y0, z0), (y1, z1)) for x in (-E, E)]
+        U = [(x, y, -2.4) for x, y, z in Q]
+        n.ag(Q + U, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 2, 6, 4), (1, 5, 7, 3), (0, 4, 5, 1), (2, 3, 7, 6)], "D6.8")
+        e = math.degrees(math.atan((z1 - z0) / (y1 - y0)))
+        for i in range(5):
+            t = (i + 0.5) / 5
+            blok(n, (g.uniform(-0.04, 0.04), s * (y0 + 0.1 + (y1 - y0 - 0.1) * t), z0 + (z1 - z0) * t + 0.03), (W + g.uniform(-0.1, 0.12), (y1 - y0 - 0.1) / 5 - 0.04, 0.09),
+                 ["D3.4", "D3.3", "D3.5"][i % 3], (s * e, 0, g.uniform(-0.4, 0.4)))
+        n.c_kabuk([(x, s * y, z) for y, z in ((y0, z0 + 0.07), (y1, z1 + 0.07)) for x in (-E, E)] + U)
     for y in ay:
-        n.c_kutu((0, y, -2.6), (W + 0.4, 0.45, 5.0))
+        n.c_kutu((0, y, -3.8), (W + 0.4, 0.45, 7.4))
     n.bitir("Yapilar", [((1, 0.5, 0.35), 1.25), ((0.6, -1, 0.9), 1.25), ((1, 0.05, 0.02), 1.3)], True, zemin=False)
 
 

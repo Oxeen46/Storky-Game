@@ -272,8 +272,9 @@ if (Object.values(plan.adalar).some((g) => Object.values(g).some((rs) => rs.some
     y.lamba([-2616, 425.5], [-2616, 435]); y.lamba([-2588, 425.5], [-2588, 435]);
     // kazan dairesinin arkası: iki kazan ve ortada buhar motoru; borular duvara ve birbirine girer
     const kY = 5.95, boru = (p, yaw, ek = {}) => y.koy("BoruDuz01", p, yaw, { tur: "Yapilar", kural: "sabit", y: kY, ...ek });
-    for (const x of [-2536, -2520]) { y.koy("BuharKazani01", [x, 468.6], 180, { tur: "Yapilar" }); boru([x, 462.9], 0); }
-    y.koy("BuharMotoru01", [-2528, 468.4], 180, { tur: "Yapilar" }); boru([-2534.2, 468.6], 90, { olcek: 1.2 }); boru([-2526.6, 468.6], 90, { olcek: 1.2 });
+    for (const x of [-2536, -2520]) { y.koy("BuharKazani01", [x, 468.6], 180, { tur: "Yapilar" }); boru([x, 461.97], 0, { olcek: 1.35 }); }
+    y.koy("BuharMotoru01", [-2528, 468.4], 180, { tur: "Yapilar" }); boru([-2526.75, 468.6], 90, { olcek: 1.35 });
+    y.koy("BuharHatti01", [-2534.15, 468.5], 90, { tur: "Yapilar", kural: "sabit", y: 7.75 });   // sol kazandan silindire üstten iner (volanı aşar)
     // silolardan kazan dairesine kömür köprüleri
     for (const [a, b] of [[[-2487.5, 452], [-2516.2, 452]], [[-2496.6, 468.2], [-2516.2, 459]]]) { const L = uzak(a, b); y.koy("PipeBridge01", ara(a, b, 0.5), xYonu(birim(a, b)), { tur: "Yapilar", kural: "egik", olcek: L / 48 }); }
     y.bitir();
@@ -570,6 +571,11 @@ for (const ada of [F, V]) {
 }
 
 // ==================== Yaz ====================
+
+// ---------- Rıhtımın yoldan ayrıldığı üç uç: arkaya taş zemin (Oturum 46) ----------
+for (const [ada, ...r] of [["Featherby Isle", "RihtimDolgu01", -2398.66, 1.36, -333.25, 78.2, 1, "sabit"], ["Villamar", "RihtimDolgu01", 2066.98, 1.36, -251.01, 292.1, 1, "sabit"], ["Villamar", "RihtimDolgu01", 2248.21, 1.36, -55.72, 308.3, 1, "sabit"], ["Villamar", "RihtimDolgu01", 2246.03, 1.375, -53.2, 40.5, 0.5, "sabit"]]) {
+    const g = plan.adalar[ada]["Ada/Yapilar"]; if (!g.some((q) => q[0] === r[0] && q[1] === r[1])) g.push(r);
+}
 
 fs.writeFileSync(path.join(kok, "Yerlestirme.json"), JSON.stringify(plan).replace(/\],\[/g, "],\n["));
 fs.writeFileSync(path.join(kok, "Yerlesim_Uretilen.json"), JSON.stringify(yer));

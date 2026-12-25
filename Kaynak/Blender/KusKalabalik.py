@@ -54,6 +54,7 @@ def kur():
             else: k["renk"].update(zip(("sirt", "karin", "kapak", "kanat", "ucTuy", "kuyruk"), t))
             k["olcek"] = round(k.get("olcek", 1.0) * r.uniform(.92, 1.08), 3)
             k["parca"] = [p for p in k.get("parca", []) if (p[0] if isinstance(p, tuple) else p) in BEDEN] + giysi(r, tur)
+            k["parca"] = [(Q.ibik, {**p[1], "z": 0.004, "boy": 1.5}) if isinstance(p, tuple) and p[0] is Q.ibik else p for p in k["parca"]]     # şapka yok: ibik başın üstüne oturur (Oturum 46)
             i = imza(k)
             if all(sum(a != b for a, b in zip(i, v)) >= (1 if tur in SABIT else 2) for v in var): break
         else: raise RuntimeError("benzersiz kuş bulunamadı")

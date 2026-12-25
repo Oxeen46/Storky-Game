@@ -20,6 +20,7 @@ namespace Storky.Editor
         const string yerlesimGoreli = "Kaynak/Dunya/IcMekanYerlesim.json";
         const string sahneKlasoru = "Assets/_Game/Scenes/IcMekan";
         static readonly string[] modelKlasorleri = { "Assets/_Game/Models/Binalar/", "Assets/_Game/Models/Dekor/" };
+        const string prefabKlasoru = "Assets/_Game/Prefabs/Yerlesim/";
         const string materyalYolu = "Assets/_Game/Materials/IcMekan.mat";
         const string sonIslemAdi = "SonIslem t:VolumeProfile";
 
@@ -27,7 +28,7 @@ namespace Storky.Editor
         static readonly HashSet<string> carpismasiz = new HashSet<string>
         {
             "Hali01", "Hali02", "Mektup01", "CalarSaat01", "Caydanlik01", "MasaLambasi01", "LeylekTablosu01",
-            "Raf01", "Ayicik01", "OyuncakTekne01", "FabrikaKablolari01", "SobaBorusu01", "Ordekcik01", "Havlu01",
+            "Raf01", "Ayicik01", "OyuncakTekne01", "FabrikaKablolari01", "Ordekcik01", "Havlu01",
         };
 
         // Menu
@@ -126,8 +127,22 @@ namespace Storky.Editor
                 else if (ad.EndsWith("Ic")) r.shadowCastingMode = ShadowCastingMode.TwoSided;
             }
             EsyaHareketKurucu.Uygula(nesne, true);
-            if (!carpismasiz.Contains(ad) && nesne.GetComponentInChildren<Collider>() == null) KutuEkle(nesne);
+            if (!carpismasiz.Contains(ad) && !SekilliCarpisma(nesne, ad) && nesne.GetComponentInChildren<Collider>() == null) KutuEkle(nesne);
             return nesne;
+        }
+
+        // Dis dunyadaki prefabin gorunuse uyan carpismasi iceride de kullanilir: kazanin kubbesi, soba borusu (hata notu 3 ve 19, Oturum 46).
+        // Oda kabugu ve bant kendi carpismasini korur
+        static bool SekilliCarpisma(GameObject nesne, string ad)
+        {
+            if (ad.EndsWith("Ic") || ad.StartsWith("IcBant")) return false;
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabKlasoru + ad + ".prefab");
+            Transform sekil = prefab != null ? prefab.transform.Find(CarpismaUretici.kokAdi) : null;
+            if (sekil == null) return false;
+            foreach (Collider c in nesne.GetComponentsInChildren<Collider>(true)) if (!c.isTrigger) UnityEngine.Object.DestroyImmediate(c);
+            GameObject kopya = UnityEngine.Object.Instantiate(sekil.gameObject, nesne.transform, false);
+            kopya.name = CarpismaUretici.kokAdi;
+            return true;
         }
 
         // Bandin ustunde ilerleyen kundaklar: "yer" yolun ortasi, "yuk" yolun boyu ve aralik (m)

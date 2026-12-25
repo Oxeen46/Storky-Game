@@ -14,7 +14,8 @@ pay, toplam = (int(x) for x in arg[0].split("/")) if arg else (0, 1)
 SADE = "sade" in arg
 GIRDI, CIKTI = (KL + r"\SadeGirdi", KL + r"\SadeCikti") if SADE else (KL + r"\Girdi", KL + r"\Cikti")
 os.makedirs(CIKTI, exist_ok=True)
-dosyalar = sorted(glob.glob(GIRDI + r"\*.obj"), key=os.path.getsize, reverse=True)[pay::toplam]
+YALNIZ = next((a[3:].split(",") for a in arg if a.startswith("ad=")), None)                 # ad=Sahne1,Sahne2: yalnız değişen bölgeler (Oturum 46)
+dosyalar = [f for f in sorted(glob.glob(GIRDI + r"\*.obj"), key=os.path.getsize, reverse=True) if not YALNIZ or os.path.basename(f)[:-4] in YALNIZ][pay::toplam]
 
 
 def bagli_parcalar(bm):
