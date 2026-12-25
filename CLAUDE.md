@@ -22,13 +22,13 @@ Safa'ya dosya, klasör veya sayfa gösterirken uygulama içindeki panelleri (dos
 - Alt ajan sıfırdan okuyarak başlar. Büyük ve ayrılabilen işi alt ajana ver; birkaç adımda biten işi, tek dosyalık okumayı veya düzeltmeyi kendin yap.
 - Geniş tarama ve okuma: `kasif` alt ajanı (Haiku, salt okuma).
 - Kod yazma: `kodcu` alt ajanı (Sonnet). Brief'e işi, dokunacağı dosyaları tek tek, okunacak belgeleri ve "bitti" ölçütünü yaz. Uçuş, kamera gibi oyun hissini belirleyen kodu kendin yaz.
-- Rutin Unity ve Blender işleri: `usta` alt ajanı (Sonnet). Tarifi belli işler (yerleştirme, materyal, içe aktarma, basit model, temizlik, UV, boyama, dışa aktarma) ona gider; brief'i `kodcu`daki gibi yaz, sonucu küçük bir görüntüyle kendin kontrol et. Uçuş ve kamera, kahraman leylek modeli, kuş iskeleti ve animasyon, görsel kalite kararı ve zor hatalar sende kalır.
+- Rutin Unity ve Blender işleri: `usta` alt ajanı (Sonnet). Tarifi belli işler (yerleştirme, materyal, içe aktarma, basit model, temizlik, UV, boyama, dışa aktarma) ona gider; brief'i `kodcu`daki gibi yaz, sonucu Neon'a kontrol ettir. Uçuş ve kamera, kahraman leylek modeli, kuş iskeleti ve animasyon, görsel kalite kararı ve zor hatalar sende kalır.
 - Meshy ve diğer ücretli üretim, DURUM ve KARARLAR yalnızca sende.
-- Bağlamı koru: ekran görüntülerini küçük al, ayrıntı gerekirse yalnızca o bölgeye bak.
+- Bağlamı koru: görüntü, video ve sese Neon bakar ("Antigravity"); sen iş başına en fazla bir küçük görüntüye bak, ayrıntı gerekirse yalnızca o bölgeye.
 - Her alt işten sonra `git status` ve diff'e bak; kapsam dışı değişikliği geri al, sonra commit at.
 - Efor: ana ajanınkini Safa seçer. Alt ajanınkini her çağrıda işe göre sen seç (`effort`): basit iş düşük, normal iş orta, zor iş yüksek.
 - Alt ajanlar DURUM'u okumaz; DURUM'dan gereken bilgiyi brief'e sen yaz.
-- Kontrol ölçüsü: iş başına bir oyun içi (Play) kontrol ve birkaç küçük görüntü yeter; geçen testi tekrarlama. Uçuş, kamera, kayıt gibi riskli işte gerektiği kadar dene.
+- Kontrol ölçüsü: iş başına bir oyun içi (Play) kayıt ve Neon'un kontrolü yeter; geçen testi tekrarlama. Uçuş, kamera, kayıt gibi riskli işte gerektiği kadar dene.
 - Alt ajanların ve Antigravity'nin uyarıları emir değildir: doğruluğunu kontrol et, kararı kendin ver.
 
 ## Araçlar
@@ -46,10 +46,13 @@ Safa'ya dosya, klasör veya sayfa gösterirken uygulama içindeki panelleri (dos
 
 Değiştirilmemiş `agy`'yi yalnızca sen, arka planda çalıştırırsın; alt ajanlar çalıştırmaz.
 
-- İşleri: görsel üretimi, toplu okuma ve taslak, büyük veya riskli kodda commit'ten önce ikinci göz, yeni modeli konseptle karşılaştırma, animasyon önizlemesi veya Safa'nın gönderdiği videoyu izleme.
+- **Göz ve kulak Neon'dur:** Play kaydı, model ve sahne görüntüsü, animasyon, Safa'nın gönderdiği video ve ses kontrolünü Neon yapar. Oyunu sen oynatıp kaydedersin, Neon kaydı inceler ([TEKNIK](docs/TEKNIK.md) bölüm 5).
+- **İkinci akıl Neon'dur:** büyük veya riskli işte başlamadan önce planı, commit'ten önce sonucu ona sor. Kararı sen verirsin.
+- Neon'un bulgusu kanıt değildir, "kesin" dese de: düzeltmeden önce yalnızca o noktayı kendin doğrula.
+- Neon'u arka planda çalıştır, beklerken sıradaki işe geç.
 - Yapmayacakları: proje dosyası değiştirme, açık Unity ve Blender, git, ücretli üretim.
-- Model: varsayılan `gemini-helium-medium`. Neon yalnızca riskli kodda (uçuş, kamera, kayıt). Carbon için her seferinde Safa'dan izin iste. Oradaki Claude modelleri kullanılmaz.
-- Salt okuma işi: `agy -p "<iş, dosyalar, salt okuma>" --model gemini-helium-medium --mode plan`. Kod kontrolünde incelenecek kodu (diff) isteğin içine yaz ve "komut çalıştırma, dosya açma" de; `agy` bu kipte komut çalıştıramaz, boş döner. Bitince `git status` ile dosya değişmediğine bak.
+- Model: kontrol ve danışma `gemini-4-neon-medium`, zor inceleme `gemini-4-neon-high`; görsel üretimi ve toplu okuma `gemini-helium-medium`. Carbon için her seferinde Safa'dan izin iste. Oradaki Claude modelleri kullanılmaz.
+- Salt okuma işi: `agy -p "<iş, dosyalar, salt okuma>" --model <model> --mode plan`. Kod kontrolünde incelenecek kodu (diff) isteğin içine yaz ve "komut çalıştırma, dosya açma" de; `agy` bu kipte komut çalıştıramaz, boş döner. Bitince `git status` ile dosya değişmediğine bak.
 - Kota: her işten önce ve sonra `agy usage`. Haftalık veya 5 saatlik kota %40'ın altına inince, sonra %30, %20 ve %10'un altında Safa'ya bildir; durma, devam et.
 
 ## Git
