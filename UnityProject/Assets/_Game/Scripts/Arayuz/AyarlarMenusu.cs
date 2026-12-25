@@ -33,8 +33,7 @@ public class AyarlarMenusu : MonoBehaviour
     Label baslik;
     VisualElement sayfaAna, sayfaGrafik, sayfaTuslar, sayfaNasil;
     Button devam, nasilDugme, grafikDugme, tuslarDugme, anaMenuDugme, cikis, geri;
-    ScrollView nasilListe;
-    const float nasilKaydirmaHizi = 900f;   // piksel / sn (gamepad ile)
+    VisualElement panel, nasilIcerik;
     Button vsyncAcik, vsyncKapali;
     Button fpsSayacAcik, fpsSayacKapali, fpsAyrintiAcik, fpsAyrintiKapali;
     VisualElement fpsSatiri, fpsAyrintiSatiri;
@@ -78,7 +77,7 @@ public class AyarlarMenusu : MonoBehaviour
         sayfaGrafik = kok.Q<VisualElement>("sayfaGrafik");
         sayfaTuslar = kok.Q<VisualElement>("sayfaTuslar");
         sayfaNasil = kok.Q<VisualElement>("sayfaNasil");
-        nasilListe = kok.Q<ScrollView>("nasilListe");
+        panel = kok.Q<VisualElement>("panel");
         nasilDugme = kok.Q<Button>("nasil");
         devam = kok.Q<Button>("devam");
         grafikDugme = kok.Q<Button>("grafik");
@@ -163,14 +162,13 @@ public class AyarlarMenusu : MonoBehaviour
             return;
         }
 
-        // Kol değişince tuş adları yenilenir
-        if (yazilanKol != Tuslar.Kol)
+        // Kol ya da kullanılan cihaz değişince tuş adları yenilenir
+        if (yazilanKol != Tuslar.Kol || yazilanGamepad != LeylekGiris.GamepadKullaniliyor)
         {
             TusYazilariniYenile();
-            NasilKur();
+            KonuGoster(konu);
         }
 
-        if (sayfa == Sayfa.Nasil) NasilKaydir(gamepad, klavye);
         if (sayfa == Sayfa.Grafik) FpsKolla(gamepad, klavye);
 
         if (start) Kapat();
@@ -266,6 +264,7 @@ public class AyarlarMenusu : MonoBehaviour
         Goster(sayfaTuslar, yeni == Sayfa.Tuslar);
         Goster(sayfaNasil, yeni == Sayfa.Nasil);
         Goster(geri, yeni != Sayfa.Ana);
+        panel.EnableInClassList("genis", yeni == Sayfa.Nasil);
 
         string anahtar = yeni == Sayfa.Ana ? "menu.baslik" : yeni == Sayfa.Grafik ? "menu.grafik" : yeni == Sayfa.Nasil ? "menu.nasil" : "menu.tuslar";
         baslik.text = Metinler.Al(anahtar);
@@ -274,7 +273,7 @@ public class AyarlarMenusu : MonoBehaviour
         Button hedef = null;
         if (yeni == Sayfa.Ana) hedef = devam;
         else if (yeni == Sayfa.Grafik) hedef = OyunAyarlari.VSync ? vsyncAcik : vsyncKapali;
-        else if (yeni == Sayfa.Nasil) { hedef = geri; nasilListe.scrollOffset = Vector2.zero; }
+        else if (yeni == Sayfa.Nasil) { KonuGoster(0); hedef = konuDugmeleri[0]; }
         else hedef = IlkTusDugmesi();
         if (hedef != null) kok.schedule.Execute(() => hedef.Focus());
     }
@@ -357,42 +356,87 @@ public class AyarlarMenusu : MonoBehaviour
 #endif
     }
 
-    // How to Play: bölümler metin tablosundan kurulur; gamepad'de sol çubuk ya da yön tuşu kaydırır
+    // How to Play: solda konular, sağda seçili konunun satırları (metin tablosundan). Tuşlar kullanılan cihaza göre simgeyle yazılır
     Tuslar.KolTuru yazilanKol;
+    bool yazilanGamepad;
+    Button[] konuDugmeleri;
+    int konu;
 
     void NasilKur()
     {
-        yazilanKol = Tuslar.Kol;
-        nasilListe.Clear();
+        VisualElement konular = kok.Q<VisualElement>("nasilKonular");
+        nasilIcerik = kok.Q<VisualElement>("nasilIcerik");
         int.TryParse(Metinler.Al("nasil.sayi"), out int sayi);
+        konuDugmeleri = new Button[sayi];
         for (int i = 0; i < sayi; i++)
         {
-            var baslikYazi = new Label(Metinler.Al($"nasil.{i}.baslik"));
-            baslikYazi.AddToClassList("nasil-baslik");
-            nasilListe.Add(baslikYazi);
-            foreach (string satir in Tuslar.Doldur(Metinler.Al($"nasil.{i}.satirlar")).Split('\n'))
+            int sira = i;
+            var dugme = new Button { text = Metinler.Al($"nasil.{i}.baslik") };
+            dugme.AddToClassList("nasil-konu");
+            dugme.RegisterCallback<FocusInEvent>(_ => KonuGoster(sira));
+            Tikla(dugme, () => KonuGoster(sira));
+            konular.Add(dugme);
+            konuDugmeleri[i] = dugme;
+        }
+        KonuGoster(0);
+    }
+
+    void KonuGoster(int sira)
+    {
+        konu = sira;
+        yazilanKol = Tuslar.Kol;
+        yazilanGamepad = LeylekGiris.GamepadKullaniliyor;
+        for (int i = 0; i < konuDugmeleri.Length; i++) konuDugmeleri[i].EnableInClassList("nasil-secili", i == sira);
+
+        nasilIcerik.Clear();
+        NasilEkle(nasilIcerik, new Label(Metinler.Al($"nasil.{sira}.baslik")), "nasil-baslik");
+        string metin = Metinler.Al($"nasil.{sira}.satirlar");
+        bool tuslu = metin.IndexOf('|') >= 0;      // tuşlu konuda tuşsuz satır da yazı sütununda durur
+        foreach (string satir in metin.Split('\n'))
+        {
+            int ayrac = satir.IndexOf('|');
+            VisualElement oge = NasilEkle(nasilIcerik, new VisualElement(), "nasil-satir");
+            if (tuslu)
             {
-                var satirYazi = new Label("• " + satir);
-                satirYazi.AddToClassList("nasil-satir");
-                nasilListe.Add(satirYazi);
+                VisualElement tuslar = NasilEkle(oge, new VisualElement(), "nasil-tuslar");
+                if (ayrac > 0) foreach (string ad in satir.Substring(0, ayrac).Split(new[] { '{', '}' }, StringSplitOptions.RemoveEmptyEntries))
+                    foreach (string yazi in TusAdlari(ad)) TusSimgesi(tuslar, yazi);
             }
+            NasilEkle(oge, new Label(satir.Substring(ayrac + 1)), "nasil-yazi");
         }
     }
 
-    void NasilKaydir(Gamepad gamepad, Keyboard klavye)
+    static T NasilEkle<T>(VisualElement ust, T oge, string sinif) where T : VisualElement
     {
-        float y = 0f;
-        if (gamepad != null)
+        oge.AddToClassList(sinif);
+        ust.Add(oge);
+        return oge;
+    }
+
+    void TusSimgesi(VisualElement ust, string yazi)
+    {
+        var simge = NasilEkle(ust, new Label(yazi), "nasil-tus");
+        // Ön tuşlar renkli yuvarlaktır (Nintendo'da harflerin yeri ve rengi farklıdır, düz kalır)
+        if (!yazilanGamepad || yazilanKol != Tuslar.KolTuru.Xbox || yazi != "A" && yazi != "B" && yazi != "X" && yazi != "Y") return;
+        simge.AddToClassList("nasil-tus-yuvarlak");
+        simge.AddToClassList("nasil-tus-" + yazi);
+    }
+
+    // Metindeki tuş adının kullanılan cihazdaki karşılığı; oyuncunun değiştirdiği tuş yazılır
+    string[] TusAdlari(string ad)
+    {
+        bool pad = yazilanGamepad;
+        Tuslar.Cihaz cihaz = pad ? Tuslar.Cihaz.Gamepad : Tuslar.Cihaz.KlavyeFare;
+        switch (ad)
         {
-            y = gamepad.leftStick.ReadValue().y + gamepad.rightStick.ReadValue().y + gamepad.dpad.ReadValue().y;
-            if (Mathf.Abs(y) < 0.2f) y = 0f;
+            case "yon":
+                if (pad) return new[] { Metinler.Al("tus.solCubuk") };
+                return new[] { Tuslar.Ad(Tuslar.Islem.Ileri, cihaz), Tuslar.Ad(Tuslar.Islem.Sol, cihaz), Tuslar.Ad(Tuslar.Islem.Geri, cihaz), Tuslar.Ad(Tuslar.Islem.Sag, cihaz) };
+            case "bakis": return new[] { Metinler.Al(pad ? "tus.sagCubuk" : "tus.fare") };
+            case "harita": return new[] { pad ? Tuslar.Doldur("{select}") : "F3" };
+            case "hata": return new[] { pad ? Metinler.Al("tus.asagi") : "F4" };
         }
-        if (klavye != null)
-        {
-            if (klavye.upArrowKey.isPressed || klavye.wKey.isPressed) y += 1f;
-            if (klavye.downArrowKey.isPressed || klavye.sKey.isPressed) y -= 1f;
-        }
-        if (y != 0f) nasilListe.scrollOffset += new Vector2(0f, -Mathf.Clamp(y, -1f, 1f) * nasilKaydirmaHizi * Time.unscaledDeltaTime);
+        return new[] { Enum.TryParse(ad, out Tuslar.Islem islem) ? Tuslar.Ad(islem, cihaz) : ad };
     }
 
     // Grafik

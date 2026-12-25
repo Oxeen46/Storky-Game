@@ -174,17 +174,109 @@
     flex-shrink: 1;
 }
 
-/* How to Play (Oturum 29) */
-.nasil-baslik {
-    margin: 16px 0 4px 0;
+/* How to Play (Oturum 29; konular solda, tuş simgeli satırlar sağda: Oturum 46) */
+.genis {
+    width: 1320px;
+}
+
+.nasil {
+    flex-direction: row;
+    min-height: 580px;
+    margin-bottom: 10px;
+}
+
+.nasil-konular {
+    width: 270px;
+    margin-right: 30px;
+}
+
+.nasil-konu {
+    height: 56px;
+    margin: 4px 0;
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 12px;
     font-size: 27px;
+    -unity-text-align: middle-left;
+    padding-left: 20px;
+    background-color: rgb(233, 220, 194);
+    color: rgb(38, 62, 78);
+}
+
+.nasil-konu:hover {
+    background-color: rgb(244, 205, 150);
+}
+
+.nasil-secili, .nasil-secili:hover {
+    background-color: rgb(217, 98, 52);
+    color: rgb(255, 255, 255);
+}
+
+.nasil-konu:focus {
+    border-color: rgb(30, 122, 140);
+}
+
+.nasil-icerik {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: 6px 0 0 30px;
+    border-left-width: 3px;
+    border-color: rgb(233, 220, 194);
+}
+
+.nasil-baslik {
+    margin-bottom: 16px;
+    font-size: 40px;
     -unity-font-style: bold;
     color: rgb(217, 98, 52);
 }
 
 .nasil-satir {
-    margin: 3px 0 3px 14px;
-    font-size: 21px;
+    flex-direction: row;
+    align-items: center;
+    min-height: 48px;
+    margin: 5px 0;
+}
+
+.nasil-tuslar {
+    flex-direction: row;
+    justify-content: flex-end;
+    width: 330px;
+    margin-right: 22px;
+}
+
+.nasil-tus {
+    min-width: 46px;
+    height: 46px;
+    margin: 0 0 0 8px;
+    padding: 0 12px;
+    border-width: 0 0 4px 0;
+    border-color: rgb(20, 36, 47);
+    border-radius: 10px;
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    background-color: rgb(52, 80, 98);
+    color: rgb(255, 255, 255);
+}
+
+.nasil-tus-yuvarlak {
+    width: 46px;
+    padding: 0;
+    border-width: 0;
+    border-radius: 23px;
+    font-size: 25px;
+}
+
+.nasil-tus-A { background-color: rgb(70, 150, 60); }
+.nasil-tus-B { background-color: rgb(200, 58, 46); }
+.nasil-tus-X { background-color: rgb(44, 108, 190); }
+.nasil-tus-Y { background-color: rgb(214, 160, 32); }
+
+.nasil-yazi {
+    flex-grow: 1;
+    flex-basis: 0;
+    font-size: 28px;
     white-space: normal;
     color: rgb(38, 62, 78);
 }

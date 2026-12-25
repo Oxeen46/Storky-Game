@@ -42,6 +42,9 @@ public static class BolgeBulucu
         return en == null ? "" : en.ad;
     }
 
+    // Kayıttaki yer gibi, hep dışarıda olan bir konumun bölgesi
+    public static string DunyaBolgesi(Vector3 p) => EnYakin(p)?.ad ?? "";
+
     static NoktaVeri EnYakin(Vector3 p)
     {
         if (veri == null || veri.noktalar == null) return null;

@@ -36,6 +36,8 @@ public static class OyunAyarlari
         FpsAyrinti = PlayerPrefs.GetInt(fpsAyrintiAnahtari, 0) == 1;
         FpsSiniri = FpsDuzelt(PlayerPrefs.GetInt(fpsAnahtari, varsayilanFps));
         KareHiziUygula();
+        // Test derlemesinde L3 + R3 Unity'nin hata ayıklama ekranını açmasın (Safa, Oturum 46)
+        UnityEngine.Rendering.DebugManager.instance.enableRuntimeUI = false;
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.playModeStateChanged -= EditordeGeriAl;
         UnityEditor.EditorApplication.playModeStateChanged += EditordeGeriAl;

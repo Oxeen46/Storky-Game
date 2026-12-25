@@ -1,16 +1,20 @@
 using System;
+using System.Globalization;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using Cursor = UnityEngine.Cursor;
 
 // Ana menü (Safa, Oturum 41): oyun bununla açılır; sağ altta gamepad simgesi durur (Oturum 42). Arkasında oyundan alınmış bir görüntü durur.
 // Bölgeler bu sırada arkada yüklenir; dünya çizilmez. Play'e basılınca yükleme beklenir ve ekran solarak oyuna geçilir.
-// Duraklatma menüsünden de açılır (Ac); oyun kapanmaz, Continue leyleği bıraktığı yerden sürdürür.
-// Kayıt varsa (OyunKaydi) ilk düğme Continue olur ve son checkpoint'ten başlatır; New Game iki kez basılınca baştan başlatır.
+// Duraklatma menüsünden de açılır (Ac); oyun kapanmaz.
+// Play 4 kayıt yuvasını gösterir (Safa, Oturum 46): dolu yuva son checkpoint'ten, oynanan yuva leyleğin bıraktığı yerden sürer; boş
+// yuva yeni oyundur. Yuva ayrı bir tuşla silinir; yalnızca silme onay ister.
 [RequireComponent(typeof(UIDocument))]
 public class AnaMenu : MonoBehaviour
 {
     enum Asama { Menu, Bekleme, Solma }
+    enum Ekran { Menu, Yuvalar, Silme }
     enum Baslangic { Surdur, Kayit, Yeni }
 
     // Bağlantılar
@@ -34,16 +38,20 @@ public class AnaMenu : MonoBehaviour
     float solma;
     bool odakBekliyor;
     bool ayarlarAcikti;
+    Ekran ekran;
     Baslangic baslangic;
-    bool yeniEmin;
+    int secilenYuva;
+    int ekranKaresi;        // ekran bu karede değişti: aynı basış yeni ekranda da sayılmasın
     LeylekGiris giris;
     Camera kamera;
     int kameraMaskesi;
 
     // Arayüz öğeleri
-    VisualElement kok, icerik, gamepad;
-    Button oyna, yeni;
-    Label yukleniyor;
+    VisualElement kok, icerik, gamepad, yuvaSayfasi, silmeSorusu;
+    Button oyna, silmeVazgec;
+    Label yukleniyor, yuvaBilgi, silmeYazi;
+    readonly Button[] yuvaDugmeleri = new Button[OyunKaydi.YuvaSayisi], silDugmeleri = new Button[OyunKaydi.YuvaSayisi];
+    readonly Label[] yerYazilari = new Label[OyunKaydi.YuvaSayisi], ayrintiYazilari = new Label[OyunKaydi.YuvaSayisi];
 
     // Kurulum
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -68,16 +76,50 @@ public class AnaMenu : MonoBehaviour
         kok.Q<Label>("ad").text = Metinler.Al("anaMenu.ad");
         kok.Q<Label>("gamepadYazi").text = Metinler.Al("anaMenu.gamepad");
         yukleniyor.text = Metinler.Al("anaMenu.yukleniyor");
-        Bagla(oyna, "anaMenu.oyna", Oyna);
-        yeni = kok.Q<Button>("yeni");
-        Bagla(yeni, "anaMenu.yeni", YeniOyun);
-        yeni.RegisterCallback<BlurEvent>(_ => YeniSor(false));
-        yeni.RegisterCallback<PointerLeaveEvent>(_ => YeniSor(false));
-        Bagla(kok.Q<Button>("nasil"), "menu.nasil", () => ayarlar.NasilAc());
-        Bagla(kok.Q<Button>("grafik"), "menu.grafik", () => ayarlar.GrafikAc());
-        Bagla(kok.Q<Button>("tuslar"), "menu.tuslar", () => ayarlar.TuslarAc());
-        Bagla(kok.Q<Button>("cikis"), "menu.cikis", AyarlarMenusu.Cik);
+        Bagla(oyna, "anaMenu.oyna", Ekran.Menu, () => EkranaGec(Ekran.Yuvalar));
+        Bagla(kok.Q<Button>("nasil"), "menu.nasil", Ekran.Menu, () => ayarlar.NasilAc());
+        Bagla(kok.Q<Button>("grafik"), "menu.grafik", Ekran.Menu, () => ayarlar.GrafikAc());
+        Bagla(kok.Q<Button>("tuslar"), "menu.tuslar", Ekran.Menu, () => ayarlar.TuslarAc());
+        Bagla(kok.Q<Button>("cikis"), "menu.cikis", Ekran.Menu, AyarlarMenusu.Cik);
+        YuvalariKur();
         return true;
+    }
+
+    void YuvalariKur()
+    {
+        yuvaSayfasi = kok.Q<VisualElement>("yuvaSayfasi");
+        silmeSorusu = kok.Q<VisualElement>("silmeSorusu");
+        yuvaBilgi = kok.Q<Label>("yuvaBilgi");
+        silmeYazi = kok.Q<Label>("silmeYazi");
+        silmeVazgec = kok.Q<Button>("silmeVazgec");
+        kok.Q<Label>("yuvaBaslik").text = Metinler.Al("yuva.baslik");
+        kok.Q<Label>("silmeBaslik").text = Metinler.Al("yuva.silBaslik");
+        Bagla(kok.Q<Button>("yuvaGeri"), "menu.geri", Ekran.Yuvalar, () => EkranaGec(Ekran.Menu));
+        Bagla(silmeVazgec, "yuva.vazgec", Ekran.Silme, () => EkranaGec(Ekran.Yuvalar));
+        Bagla(kok.Q<Button>("silmeOnay"), "yuva.sil", Ekran.Silme, Sil);
+
+        VisualElement liste = kok.Q<VisualElement>("yuvalar");
+        for (int i = 0; i < OyunKaydi.YuvaSayisi; i++)
+        {
+            int yuva = i;
+            VisualElement satir = Ekle(liste, new VisualElement(), "ana-yuva-satir");
+            Button dugme = yuvaDugmeleri[i] = Ekle(satir, new Button(), "ana-yuva");
+            Ekle(dugme, new Label((i + 1).ToString()) { pickingMode = PickingMode.Ignore }, "ana-yuva-no");
+            VisualElement yazilar = Ekle(dugme, new VisualElement { pickingMode = PickingMode.Ignore }, "ana-yuva-yazilar");
+            yerYazilari[i] = Ekle(yazilar, new Label { pickingMode = PickingMode.Ignore }, "ana-yuva-yer");
+            ayrintiYazilari[i] = Ekle(yazilar, new Label { pickingMode = PickingMode.Ignore }, "ana-yuva-ayrinti");
+            Bagla(dugme, null, Ekran.Yuvalar, () => YuvaBaslat(yuva));
+            // Fare için; gamepad ve klavyede ayrı tuş var
+            silDugmeleri[i] = Ekle(satir, new Button { focusable = false }, "ana-yuva-sil");
+            Bagla(silDugmeleri[i], "yuva.sil", Ekran.Yuvalar, () => SilmeyiSor(yuva));
+        }
+    }
+
+    static T Ekle<T>(VisualElement ust, T oge, string sinif) where T : VisualElement
+    {
+        oge.AddToClassList(sinif);
+        ust.Add(oge);
+        return oge;
     }
 
     void OnEnable()
@@ -88,9 +130,7 @@ public class AnaMenu : MonoBehaviour
             return;
         }
         OyunKaydi.Yaz();
-        oyna.text = Metinler.Al(OyunKaydi.Var ? "anaMenu.devam" : "anaMenu.oyna");
-        yeni.EnableInClassList("gizli", !OyunKaydi.Var);
-        YeniSor(false);
+        ekran = Ekran.Menu;
         IcerigiGoster(true);
         yukleniyor.AddToClassList("gizli");
         kok.style.opacity = 1f;
@@ -117,19 +157,23 @@ public class AnaMenu : MonoBehaviour
     }
 
     // Ayarlar üstteyken basışlar yok sayılır
-    void Bagla(Button dugme, string metin, Action islem)
+    void Bagla(Button dugme, string metin, Ekran yeri, Action islem)
     {
-        dugme.text = Metinler.Al(metin);
+        if (metin != null) dugme.text = Metinler.Al(metin);
         dugme.clicked += () =>
         {
-            if (Acik && asama == Asama.Menu && !AyarlarMenusu.Acik) islem();
+            if (Acik && asama == Asama.Menu && ekran == yeri && !AyarlarMenusu.Acik && Time.frameCount != ekranKaresi) islem();
         };
     }
 
     void IcerigiGoster(bool goster)
     {
-        icerik.EnableInClassList("gizli", !goster);
+        icerik.EnableInClassList("gizli", !goster || ekran != Ekran.Menu);
+        yuvaSayfasi.EnableInClassList("gizli", !goster || ekran == Ekran.Menu);
+        silmeSorusu.EnableInClassList("gizli", !goster || ekran != Ekran.Silme);
         gamepad.EnableInClassList("gizli", !goster);
+        // Soru açıkken arkadaki yuvalar gezintiye girmez
+        yuvaSayfasi.SetEnabled(ekran != Ekran.Silme);
     }
 
     // Duraklatma menüsünün "Main Menu" düğmesi
@@ -166,29 +210,98 @@ public class AnaMenu : MonoBehaviour
         else if (odakBekliyor)
         {
             odakBekliyor = false;
-            oyna.Focus();
+            (ekran == Ekran.Menu ? oyna : ekran == Ekran.Silme ? silmeVazgec : yuvaDugmeleri[secilenYuva]).Focus();
+        }
+        if (ekran != Ekran.Menu && !ayarlarAcik) YuvaTuslari();
+    }
+
+    // Kayıt yuvaları
+    void EkranaGec(Ekran yeni)
+    {
+        if (yeni == Ekran.Yuvalar)
+        {
+            if (ekran == Ekran.Menu) secilenYuva = SonOynanan();
+            YuvalariYaz();
+        }
+        ekran = yeni;
+        ekranKaresi = Time.frameCount;
+        IcerigiGoster(true);
+        odakBekliyor = true;
+    }
+
+    static int SonOynanan()
+    {
+        if (OyunKaydi.Yuva >= 0) return OyunKaydi.Yuva;
+        int son = 0;
+        for (int i = 0; i < OyunKaydi.YuvaSayisi; i++)
+            if (OyunKaydi.Dolu(i) && (!OyunKaydi.Dolu(son) || OyunKaydi.Tarih(i) > OyunKaydi.Tarih(son))) son = i;
+        return son;
+    }
+
+    void YuvalariYaz()
+    {
+        for (int i = 0; i < OyunKaydi.YuvaSayisi; i++)
+        {
+            bool dolu = OyunKaydi.Dolu(i);
+            yuvaDugmeleri[i].EnableInClassList("ana-yuva-bos", !dolu);
+            silDugmeleri[i].style.visibility = dolu ? Visibility.Visible : Visibility.Hidden;
+            yerYazilari[i].text = dolu ? YerAdi(i) : Metinler.Al("yuva.yeni");
+            ayrintiYazilari[i].text = dolu ? Ayrinti(i) : "";
+            ayrintiYazilari[i].EnableInClassList("gizli", !dolu);
         }
     }
 
-    public void Oyna() => Basla(OyunKaydi.Basladi ? Baslangic.Surdur : OyunKaydi.Var ? Baslangic.Kayit : Baslangic.Yeni);
-
-    // Kaydın üstüne yazacağı için ikinci basış ister
-    void YeniOyun()
+    static string YerAdi(int yuva)
     {
-        if (yeniEmin) Basla(Baslangic.Yeni);
-        else YeniSor(true);
+        string ad = BolgeBulucu.DunyaBolgesi(OyunKaydi.Konum(yuva));
+        return string.IsNullOrEmpty(ad) ? string.Format(Metinler.Al("yuva.yer"), yuva + 1) : ad;
     }
 
-    void YeniSor(bool sor)
+    static string Ayrinti(int yuva)
     {
-        yeniEmin = sor;
-        yeni.text = Metinler.Al(sor ? "anaMenu.yeniEmin" : "anaMenu.yeni");
+        TimeSpan sure = OyunKaydi.Sure(yuva);
+        string s = sure.TotalHours >= 1 ? string.Format(Metinler.Al("yuva.saat"), (int)sure.TotalHours, sure.Minutes) : string.Format(Metinler.Al("yuva.dakika"), sure.Minutes);
+        DateTime t = OyunKaydi.Tarih(yuva);
+        return t == DateTime.MinValue ? s : s + "   ·   " + t.ToString("d MMM yyyy, HH:mm", CultureInfo.InvariantCulture);
     }
 
-    void Basla(Baslangic nereden)
+    // Geri ve silme tuşları; onay (A, Enter) düğmenin kendisindedir
+    void YuvaTuslari()
+    {
+        bool gamepadVar = LeylekGiris.GamepadKullaniliyor;
+        yuvaBilgi.text = Tuslar.Doldur(Metinler.Al(gamepadVar ? "yuva.bilgiGamepad" : "yuva.bilgiKlavye"));
+        for (int i = 0; i < yuvaDugmeleri.Length; i++)
+            if (yuvaDugmeleri[i].focusController?.focusedElement == yuvaDugmeleri[i]) secilenYuva = i;
+        if (Time.frameCount == ekranKaresi) return;
+
+        var klavye = Keyboard.current;
+        var pad = Gamepad.current;
+        if (klavye != null && klavye.escapeKey.wasPressedThisFrame || pad != null && pad.buttonEast.wasPressedThisFrame)
+            EkranaGec(ekran == Ekran.Silme ? Ekran.Yuvalar : Ekran.Menu);
+        else if (ekran == Ekran.Yuvalar && (klavye != null && klavye.deleteKey.wasPressedThisFrame || pad != null && pad.buttonWest.wasPressedThisFrame))
+            SilmeyiSor(secilenYuva);
+    }
+
+    void SilmeyiSor(int yuva)
+    {
+        if (!OyunKaydi.Dolu(yuva)) return;
+        secilenYuva = yuva;
+        silmeYazi.text = YerAdi(yuva) + "\n" + Ayrinti(yuva) + "\n" + Metinler.Al("yuva.silUyari");
+        EkranaGec(Ekran.Silme);
+    }
+
+    void Sil()
+    {
+        OyunKaydi.Sil(secilenYuva);
+        EkranaGec(Ekran.Yuvalar);
+    }
+
+    // Dolu yuva sürer, boş yuva yeni oyundur
+    public void YuvaBaslat(int yuva)
     {
         if (!Acik || asama != Asama.Menu) return;
-        baslangic = nereden;
+        baslangic = yuva == OyunKaydi.Yuva ? Baslangic.Surdur : OyunKaydi.Dolu(yuva) ? Baslangic.Kayit : Baslangic.Yeni;
+        secilenYuva = yuva;
         asama = Asama.Bekleme;
         cizilenKare = 0;
         IcerigiGoster(false);
@@ -215,12 +328,12 @@ public class AnaMenu : MonoBehaviour
     {
         Baslangic nereden = baslangic;
         baslangic = Baslangic.Surdur;
-        OyunKaydi.Baslat();
+        if (nereden != Baslangic.Surdur) OyunKaydi.Sec(secilenYuva);
         LeylekHareket leylek = giris != null ? giris.GetComponent<LeylekHareket>() : null;
         if (nereden == Baslangic.Surdur || leylek == null) return;
         if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
         Physics.SyncTransforms();
-        if (nereden == Baslangic.Kayit) leylek.KayittanBasla(OyunKaydi.Konum, OyunKaydi.Yaw);
+        if (nereden == Baslangic.Kayit) leylek.KayittanBasla(OyunKaydi.Konum(secilenYuva), OyunKaydi.Yaw(secilenYuva));
         else leylek.BastanBasla();
         var leylekKamera = FindAnyObjectByType<LeylekKamera>();
         if (leylekKamera != null) leylekKamera.IsinlanmayaUy(leylek.Yaw);

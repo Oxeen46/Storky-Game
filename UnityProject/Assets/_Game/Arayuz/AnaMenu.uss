@@ -93,3 +93,154 @@
 .ana-oyna:focus {
     border-color: rgb(250, 243, 228);
 }
+
+/* Kayıt yuvaları (Safa, Oturum 46) */
+.ana-yuva-sayfasi {
+    width: 780px;
+    margin-left: 130px;
+}
+
+.ana-yuva-baslik {
+    margin-bottom: 18px;
+    font-size: 62px;
+    -unity-font-style: bold;
+    color: rgb(250, 243, 228);
+    text-shadow: 0 4px 8px rgba(12, 28, 40, 0.6);
+}
+
+.ana-yuva-satir {
+    flex-direction: row;
+    margin: 7px 0;
+}
+
+.ana-yuva {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    height: 112px;
+    margin: 0;
+    padding: 0 26px 0 0;
+    border-width: 5px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 16px;
+    background-color: rgb(250, 243, 228);
+}
+
+.ana-yuva:hover {
+    background-color: rgb(244, 205, 150);
+}
+
+.ana-yuva:focus {
+    border-color: rgb(217, 98, 52);
+}
+
+.ana-yuva-no {
+    width: 92px;
+    font-size: 46px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(217, 98, 52);
+}
+
+.ana-yuva-yazilar {
+    flex-grow: 1;
+}
+
+.ana-yuva-yer {
+    font-size: 33px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    color: rgb(38, 62, 78);
+}
+
+.ana-yuva-ayrinti {
+    margin-top: 2px;
+    font-size: 23px;
+    -unity-text-align: middle-left;
+    color: rgb(88, 104, 112);
+}
+
+.ana-yuva-bos {
+    background-color: rgba(250, 243, 228, 0.72);
+}
+
+.ana-yuva-sil {
+    width: 120px;
+    margin: 0 0 0 10px;
+    border-width: 5px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 16px;
+    font-size: 23px;
+    -unity-text-align: middle-center;
+    background-color: rgb(233, 220, 194);
+    color: rgb(150, 48, 32);
+}
+
+.ana-yuva-sil:hover {
+    background-color: rgb(244, 205, 150);
+}
+
+.ana-yuva-geri {
+    width: 260px;
+    margin-top: 16px;
+}
+
+.ana-yuva-bilgi {
+    margin-top: 12px;
+    font-size: 25px;
+    color: rgb(250, 243, 228);
+    text-shadow: 0 2px 5px rgba(12, 28, 40, 0.8);
+}
+
+.ana-perde {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(12, 28, 40, 0.6);
+}
+
+.ana-soru {
+    width: 720px;
+    padding: 36px 44px;
+    border-radius: 20px;
+    background-color: rgb(250, 243, 228);
+}
+
+.ana-soru-baslik {
+    font-size: 42px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(38, 62, 78);
+}
+
+.ana-soru-yazi {
+    margin: 14px 0 22px 0;
+    font-size: 26px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: rgb(88, 104, 112);
+}
+
+.ana-soru-dugmeler {
+    flex-direction: row;
+}
+
+.ana-soru-dugme {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0 8px;
+    background-color: rgb(233, 220, 194);
+}
+
+.ana-sil, .ana-sil:hover {
+    background-color: rgb(176, 58, 40);
+    color: rgb(255, 255, 255);
+}
+
+.gizli {
+    display: none;
+}

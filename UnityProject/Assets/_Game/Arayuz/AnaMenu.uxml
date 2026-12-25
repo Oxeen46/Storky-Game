@@ -4,11 +4,26 @@
         <ui:VisualElement name="icerik" class="ana-icerik">
             <ui:Label name="ad" class="ana-ad" picking-mode="Ignore" />
             <ui:Button name="oyna" class="ana-dugme ana-oyna" />
-            <ui:Button name="yeni" class="ana-dugme" />
             <ui:Button name="nasil" class="ana-dugme" />
             <ui:Button name="grafik" class="ana-dugme" />
             <ui:Button name="tuslar" class="ana-dugme" />
             <ui:Button name="cikis" class="ana-dugme" />
+        </ui:VisualElement>
+        <ui:VisualElement name="yuvaSayfasi" class="ana-yuva-sayfasi gizli">
+            <ui:Label name="yuvaBaslik" class="ana-yuva-baslik" picking-mode="Ignore" />
+            <ui:VisualElement name="yuvalar" />
+            <ui:Button name="yuvaGeri" class="ana-dugme ana-yuva-geri" />
+            <ui:Label name="yuvaBilgi" class="ana-yuva-bilgi" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="silmeSorusu" class="ana-perde gizli">
+            <ui:VisualElement class="ana-soru">
+                <ui:Label name="silmeBaslik" class="ana-soru-baslik" picking-mode="Ignore" />
+                <ui:Label name="silmeYazi" class="ana-soru-yazi" picking-mode="Ignore" />
+                <ui:VisualElement class="ana-soru-dugmeler">
+                    <ui:Button name="silmeVazgec" class="ana-dugme ana-soru-dugme" />
+                    <ui:Button name="silmeOnay" class="ana-dugme ana-soru-dugme ana-sil" />
+                </ui:VisualElement>
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="gamepad" class="ana-gamepad" picking-mode="Ignore">
             <ui:VisualElement name="gamepadSimge" class="ana-gamepad-simge" picking-mode="Ignore" />

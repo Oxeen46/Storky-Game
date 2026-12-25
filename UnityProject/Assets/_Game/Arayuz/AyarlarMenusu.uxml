@@ -57,7 +57,10 @@
             </ui:VisualElement>
 
             <ui:VisualElement name="sayfaNasil" class="sayfa">
-                <ui:ScrollView name="nasilListe" class="liste" />
+                <ui:VisualElement class="nasil">
+                    <ui:VisualElement name="nasilKonular" class="nasil-konular" />
+                    <ui:VisualElement name="nasilIcerik" class="nasil-icerik" />
+                </ui:VisualElement>
             </ui:VisualElement>
 
             <ui:Button name="geri" class="dugme" />
