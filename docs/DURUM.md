@@ -11,17 +11,17 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Alan | Durum |
 | --- | --- |
 | Dünya | İki ana ada ve 4 keşif adası dizili. 5 adacığın içeriği ve deniz bölgesi (M9 avcı tekneleri) dizilmedi. |
-| Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, suya yürüyerek girme, 12 termik, checkpoint, oyunu kapatınca Continue ile sürdürme çalışıyor. |
+| Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, suya yürüyerek girme, 12 termik, checkpoint, 4 kayıt yuvası çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
 | Arayüz | Ana menü, basit duraklatma menüsü, ayarlar, tuş değiştirme, How to Play, harita (ışınlanmalı test sürümü). |
-| Karakterler | Adı olan 76 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle gelir. Diyalog kodu yok. |
+| Karakterler | Adı olan 76 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle gelir. Diyalog kodu yok. |
 | Ses, görev, ara sahne | Başlanmadı. |
 
 Dünya bir temeldir, son hâli değildir; ileride yeni yer ve ayrıntı eklenebilir (Safa, Oturum 13).
 
 ## Yol haritası (Safa, Oturum 42)
 
-0. **Son test:** Oturum 45 build'inde FPS düşüşleri stamina halkasından çıktı, düzeltildi; derlemede ölçülmedi ([OPTIMIZASYON](OPTIMIZASYON.md)). RX 560'ta ortalama 90–100 FPS. Gölgelendirici kaydı bir Development Build'de toplanacak (OPTIMIZASYON "Kalanlar" 1). Oturum 46'nın checkpoint ve Continue işlerini Safa denedi, çalışıyor.
+0. **Son test:** Oturum 45 build'inde FPS düşüşleri stamina halkasından çıktı, düzeltildi; derlemede ölçülmedi ([OPTIMIZASYON](OPTIMIZASYON.md)). RX 560'ta ortalama 90–100 FPS. Oturum 46'nın toplu işleri (hata notları, oturanlar, sokak ağı, katı karakterler, yuvalar, How to Play) editörde denendi; Safa'nın testini bekliyor ("Bekleyen testler").
 1. **Görev ve hikâyenin oyuna bağlanması.**
 2. **Ses ve müzik** (görevlerden sonra; Safa, Oturum 46): ses listesi baştan ele alınacak, şimdiden ses yeri hazırlanmaz. Eski liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
@@ -74,12 +74,16 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 
 ## Bekleyen testler (Safa)
 
-Oturum 46'da 26 maddelik liste büyük ölçüde denendi ve beğenildi; kalanlar:
-
 **Editörde (Play)**
-1. FPS sınırı ayarının kolla değişmesi (sol çubuk hızlanan, sağ çubuk hızlı, yön tuşu tek tek).
-2. Kapıdan girip çıkınca yeni, daha yakın yer; yürüyenlerin yeni hızı (`Yuruyen.tempo` 1,35).
-3. Sallanan tekneye konmaya çalışma: yana kayılır, içinde sıkışınca dışarı sıçranır.
+1. Ana menü: Play → 4 yuva; yeni oyun, sürdürme, silme onayı. Ayarlar (VSync, FPS, tuşlar) oyunun adı değiştiği için bir kez varsayılana döner.
+2. How to Play: okunuyor mu, konular yeterli mi?
+3. Sokaklar: kalabalık yeterli mi, yürüyüş doğal mı, kapıda solma iyi mi?
+4. Karakterlere yürüyerek ve uçarak çarpma: yanından kayma hissi.
+5. Oturan insanlar ve kuşlar (kafe, bank, meyhane, iskele).
+6. Hata notu düzeltmeleri: StorkWorks boruları, Beach Promenade köprüsü, rıhtım ucu, kuyu, kaydırak, bayrak, paket masası, horoz, kazan üstü, soba borusu, yıkık kule, fabrika eşiği, koliye çıkan kuş satıcılar.
+7. FPS sınırı ayarının kolla değişmesi (sol çubuk hızlanan, sağ çubuk hızlı, yön tuşu tek tek).
+8. Kapıdan girip çıkınca yeni, daha yakın yer; yürüyenlerin yeni hızı (`Yuruyen.tempo` 1,35).
+9. Sallanan tekneye konmaya çalışma: yana kayılır, içinde sıkışınca dışarı sıçranır.
 
 **Sıradaki build'de** (build'i Safa ister)
 1. Stamina halkası düzeltmesi: laptopta FPS düşüşü bitti mi; RX 560'ta FPS.
@@ -91,8 +95,7 @@ Oturum 46'da 26 maddelik liste büyük ölçüde denendi ve beğenildi; kalanlar
 - **GDD düzenlenecek (Safa, Oturum 43):** şirket içi terfi rekabetini anlatıyor; hikâyenin son hâlinde yok, tek rakip Baby Basket. Aynı anda AGENTS ve KARARLAR'daki kaynak sırası da ele alınır (öneri: KARARLAR, GDD'nin üstüne çıksın).
 
 **Safa'nın istekleri (Oturum 46)**
-- **Toplu iş planı:** [TOPLU_IS_PLANI](TOPLU_IS_PLANI.md); çökme izi, 19 hata notu, oturanlar, sokak ağı, kayıt yuvaları, How to Play ve optimizasyon. Kararlar tamam; Safa "başla" deyince başlanır.
-- **Çökme:** Oturum 45 build'i bir bilgisayarda 5 kez oynarken kesildi; Safa'nın iki bilgisayarında çökmedi. Yeni build'de yeniden denenecek.
+- **Çökme:** Oturum 45 build'i bir bilgisayarda 5 kez oynarken kesildi; Safa'nın iki bilgisayarında çökmedi. O bilgisayarda başka programlar da çöküyor. Ölçüm kaydı artık saniyede bir yazılıyor ve oyun çökerse sonraki açılışta Unity günlüğü `Olcumler`'e kopyalanıyor; yeni build'de bakılacak. Ölçüm kaydı son sürümde kaldırılır.
 
 **Leylek (Safa, Oturum 45)**
 - Uçuş mekanikleri daha iyi ama cilası bitmedi (Safa, Oturum 46); ayrıntı konuşulacak.
@@ -101,7 +104,6 @@ Oturum 46'da 26 maddelik liste büyük ölçüde denendi ve beğenildi; kalanlar
 - Simoné'nin oturup kalkma animasyonu yok: hikâyede başka yerde gerekince ekran karanlıkken taşınır.
 
 **Kod ve ayar**
-- L3 + R3 Unity'nin Rendering Debugger ekranını açıyor; kapatılacak.
 - Termikte ileri hız kendiliğinden artıyor olabilir (`yavasBurunAcisi`; doğrulanmadı).
 - Yerleşimdeki çift nesne (her eşya boş kök + model) sadeleşecekti; yapıldığı kayıtlı değil.
 - Play'e giriş ~14–16 sn sürüyor; sonra konuşulacak.

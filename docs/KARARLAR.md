@@ -9,6 +9,7 @@ Bu dosyadaki sayılar başlangıç değeridir; Play testine göre ayarlanır, ge
 | Konu | Karar | Not |
 | --- | --- | --- |
 | Platform | Windows PC; dağıtım Microsoft Store. | |
+| Oyunun ve şirketin adı | Oyun **Storky**, şirket **StorkWorks** (Unity ayarı ve kayıt klasörü). | Safa, Oturum 46. |
 | Motor | Unity 6000.3.27f1, URP, Input System. | |
 | Unity proje ayarı | Force Text serileştirme, Visible Meta Files. | |
 | Görsel yön | Sıcak, stilize low poly. Ayrıntılı kurallar [MODEL_STANDARDI](MODEL_STANDARDI.md)'nda. | Palet ve low poly hissi için referans: ISLANDERS, Poly Skies, The Tree, Impossible Pizza Delivery; kopyalanmaz. |
@@ -88,7 +89,7 @@ Git, iş dağıtımı, efor ve kontrol ölçüsü [CLAUDE.md](../CLAUDE.md)'de; 
 | Kendi ev | Storky'nin kendi evi var, Koru mahallesinde; oyun orada başlar. | İlk iş görevi Kargo avlusunda başlar. |
 | Karakterler | [HIKAYE](HIKAYE.md)'deki gibi: Storky (beyaz leylek, kurye), Bossman Simoné (bölge müdürü; silindir şapka ve monokl), Janice (Feather Resources; uzun kızıl saç), Machine Operator Omar (Cradle Line operatörü; baret, kahverengi tüy), Timmy (insan çocuk, yalnızca M5), Pip (serçe), Baby Basket kuryesi, müfettiş, Mayor Rosa. StorkWorks'te yalnızca leylekler çalışır. | Safa, Oturum 21. Gale ve Quill hikâyeden çıktı (modelleri dekor, rakip kurye veya skor için kullanılabilir); Pemberton → Simoné, Doris → Janice, Hector → Omar. Janice dişi; dişi ve erkek aynı gövde. |
 | Karakter modelleri | Storky hariç bütün canlılar (leylekler, kuşlar, insanlar, hayvanlar) sıfırdan yapılır; Oturum 23–24'te üretilen canlı modellerin hiçbiri oyuna girmez. Canlılar kendi kalite standardına göre yapılır. | Safa, Oturum 25. Liste ve standart [KARAKTERLER](KARAKTERLER.md)'de. |
-| Dolaşan canlılar | Hikâye karakterlerinden ayrı olarak ortalıkta dolaşan leylekler, başka kuşlar ve insanlar olur. | Safa, Oturum 25. 70 kişi (Oturum 44; az gelirse artırılır). Birebir aynı görünen iki kişi olmaz; oturan hep oturur, yürüyen hep yürür; yürüyenler kapıdan çıkıp başka kapıda kaybolur. Yerler [KARAKTERLER](KARAKTERLER.md) bölüm 1d'de; Storky'ye tepkileri DURUM "Alınacak kararlar"da. |
+| Dolaşan canlılar | Hikâye karakterlerinden ayrı olarak ortalıkta dolaşan leylekler, başka kuşlar ve insanlar olur. | Safa, Oturum 25. 70 kişi (Oturum 44; az gelirse artırılır). Birebir aynı görünen iki kişi olmaz; oturan hep oturur, yürüyen hep yürür; yürüyenler sokak ağında kapıdan kapıya gezer: uzak bir kapı seçer, girerken solar, bir süre sonra çıkıp yeni kapı seçer (Safa, Oturum 46). Yerler [KARAKTERLER](KARAKTERLER.md) bölüm 1d'de; Storky'ye tepkileri DURUM "Alınacak kararlar"da. |
 | Mini oyunlar | 8 tane: Kuş Adası 2, İnsan Adası 2, her keşif adasında 1. Basit, tek fikirli ve bulunduğu yerin temasına bağlı. Gündüz oynanır. | Her birinde çevrimdışı liderlik tablosu (Pip, Omar, Janice, diğer uygun NPC'lerin hazır skorları + oyuncunun en iyisi); hedef en üstteki Pip'i geçmek. |
 | Air Roll kullanımı | Yoğun kullanım parkurlarda. | Açık dünyada keskin dönüş için. |
 
@@ -213,7 +214,8 @@ Git, iş dağıtımı, efor ve kontrol ölçüsü [CLAUDE.md](../CLAUDE.md)'de; 
 | Suya yürüyerek girme | Kıyıdan suya yürünür ve koşulur; derinleştikçe yavaşlanır, model tamamen batınca yanılır. Yüzme yok. | Safa, Oturum 45. |
 | Karada sığ temas | Yanmadır. | |
 | Checkpoint | Uçarken her 10 sn'de bir leyleğin altındaki yer kaydedilir; suyun üstünde kaydedilmez. Altı uygun değilse (su, ağaç, dik yer, hareketli obje) eski nokta kalır. Yerde sabit bir yüzeyde 1 sn durunca da kaydedilir. Tek konum tutulur. Şimdilik görevlerde de aynı çalışır. | Safa, Oturum 46. Dönüşte kısa kararma, stamina dolu, taşınan bebek geri gelir. |
-| Oyunu kapatıp açma | Ana menüde Continue son checkpoint'ten başlatır; biten görevler ve toplananlar kendiliğinden kaydedilir, yarım kalan görev baştan başlar. | Safa, Oturum 46. |
+| Kayıt yuvaları | Ana menüde tek Play düğmesi 4 yuvayı açar; dolu yuva son checkpoint'ten sürdürür, boş yuva yeni oyun başlatır. Yuvada yer adı, oyun süresi ve son tarih yazar. Yuva silinebilir; silme onay ister. Biten görevler ve toplananlar kendiliğinden kaydedilir, yarım kalan görev baştan başlar. | Safa, Oturum 46. |
+| Karaktere çarpma | Karakterler katıdır: Storky yerde de havada da yanından kayar. Karaktere çarpmak hiçbir hızda yakmaz, üstüne konulmaz. Uçan kuşlar katı değildir. | Safa, Oturum 46. |
 | Konma aralığı | Açık dünyada iki konma noktası arası en fazla ~650 m / ~50 sn uçuş. | |
 
 ## Arayüz
@@ -222,7 +224,7 @@ Git, iş dağıtımı, efor ve kontrol ölçüsü [CLAUDE.md](../CLAUDE.md)'de; 
 | --- | --- | --- |
 | Duraklatma ekranı | Oyun durur ve arkada görünür. Ekran üçe bölünür: solda menü seçenekleri; ortada (~%60) seçilen şeyin içeriği (harita, ayar listesi; boşken oyun görünür); sağda alınmış görevlerin listesi ve seçili görevin detayı (adres fişi, hedef, ne isteniyor). | Ayarlarda bir ayarın üstündeyken sağ panel o ayarın açıklamasını gösterir. Bu ekran yapılana kadar tek panelli basit menü kullanılır: devam, grafik, tuşlar, çıkış; Esc veya Start ile açılır (Safa, Oturum 28). |
 | Açılış | Unity logosu kapalı. Oyun doğrudan ana menüyle açılır; ayrı gamepad ekranı yok. Ana menünün sağ alt köşesinde (ekranın 1/4 genişlik × 1/6 yükseklik dilimi) beyaz gamepad simgesi ve altında "Gamepad Recommended" yazısı durur. | Safa, Oturum 42. |
-| How to Play | Duraklatma menüsünde; ilk oynayışta kendiliğinden anlaşılmayanlar: stamina halkası ve renkleri, kırmızı yanıp sönme, altın oklar, konma ve kaza, otomatik kayıt, termik, kalkış ve zıplama, Air Roll ve kamera, harita; en altta gamepad ve klavye kontrolleri. | Safa, Oturum 29. Metinler metin tablosunda. |
+| How to Play | Duraklatma menüsünde; solda konu listesi, sağda kısa satırlar ve tuş simgeleri. Konular: kontroller, uçuş, stamina, alçak uçuş, termik, konma, kaza, kayıt, harita. | Safa, Oturum 46. Metinler metin tablosunda. |
 | Test sürümü | Test edenlere giden build'de harita ve ışınlanma açık (Harita nesnesinde "testSurumu"); geliştirme bilgisi açık başlar (F2 kapatır; Safa, Oturum 35). Son sürümde ışınlanma kapatılır. | Safa, Oturum 29. Build'i Safa alır. |
 | Harita | El çizimi tarzında 2D harita, duraklatma ekranında. Storky'nin yeri, bölge adları, termikler, aktif görev hedefi, sıradaki ana görevin başlangıcı, görülmüş yan görev karakterleri, bulunmuş mini oyunlar ve bölge başına kartpostal sayısı görünür. | Kartpostalların yeri ve bulunmamış mini oyunlar gösterilmez; keşfederek bulunur. Gidilmemiş keşif adası "?" görünür. |
 | Minimap | Yok. | |

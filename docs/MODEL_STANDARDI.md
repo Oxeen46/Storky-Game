@@ -179,7 +179,7 @@ Karar iki soruyla verilir: leylek buna çarpar mı, üstüne konar mı? Önce bo
 | Yapi | Bina, tekne, tezgâh, araba, kuyu | Gerçek duvar, çatı, baca, balkon, tente ve çardak; pencere, panjur, denizlik gibi küçük çıkıntılar yok | Üst yüzey en çok 10 cm sapar |
 | Ince | Direk, lamba, tabela, posta kutusu | 1–6 dışbükey parça | Leylek en çok 15 cm gömülür |
 | Kit, Iskele | Yan yana dizilen çit, duvar, rıhtım, köprü, iskele | Çitin arası kapalı; kenarlar komşu parçayla hizalı; sazlar ve halat katı değil | Üst yüzey en çok 20 cm sapar |
-| Yok | Kalabalık (NPC) | Yok; Storky çarpıp yanmaz | |
+| Kod | Karakter (NPC) | Modelde çarpışma yok; oyunda dik silindir sayılır, Storky yanından kayar ve yanmaz (TEKNIK "Yaşayan dünya") | |
 | Hareketli | Dönen, sallanan ya da yüzen eşya | Kendi sınıfının çarpışması; hareket eden parçayla birlikte oynar. Üstüne konulmaz (KARARLAR "Konma"). | |
 | Agac | Ağaç | Yalnızca gövde; taç hızı yarıya indiren tetik alanı | |
 | Arazi | Arazi | Kendi mesh'i veya sadeleştirilmiş hâli | |
