@@ -49,6 +49,8 @@ public class LeylekHud : MonoBehaviour
     float doluSure;
     Texture2D halkaDoku;
     Color32[] halkaPiksel;
+    float[] halkaAci, halkaKeskinlik;   // piksel başına: tepeden saat yönünde açı (0..1) ve dolgu sınırının keskinliği
+    readonly Dictionary<(Color, bool, Malzeme), (Color32[] bos, Color32[] dolu)> halkaKaliplari = new Dictionary<(Color, bool, Malzeme), (Color32[] bos, Color32[] dolu)>();
     float sonOran = -1f;
     Malzeme halkaMalzeme;
     Color sonRenk;
@@ -95,6 +97,11 @@ public class LeylekHud : MonoBehaviour
         if (leylek == null) leylek = FindAnyObjectByType<LeylekHareket>();
         if (stamina == null && leylek != null) stamina = leylek.GetComponent<LeylekStamina>();
         if (leylek != null) etkilesim = leylek.GetComponent<LeylekEtkilesim>();
+        // Halkanın bütün renkleri açılışta boyanır; oyun sırasında yalnız karıştırılır
+        HalkaKalibi(yesil, false);
+        HalkaKalibi(sari, false);
+        HalkaKalibi(kirmizi, false);
+        HalkaKalibi(kirmizi, true);
     }
 
     void OnEnable()
@@ -650,10 +657,44 @@ public class LeylekHud : MonoBehaviour
         {
             halkaOgesi.style.backgroundImage = new StyleBackground(halkaDoku);   // ağaç yeniden kurulduysa
         }
-        HalkaBoya(halkaPiksel, halkaBoyu, oran, renk, yanip, malzeme);
+        HalkaKaristir(oran, renk, yanip);
         halkaDoku.SetPixels32(halkaPiksel);
         halkaDoku.Apply(false);
         halkaOgesi.MarkDirtyRepaint();
+    }
+
+    // Halkayı baştan boyamak ~10 ms sürüyordu ve stamina değiştikçe her karede oluyordu (Oturum 46).
+    // Boş ve dolu hâli bir kez boyanır; her piksel, dolgu sınırına göre ikisinin karışımıdır (HalkaBoya ile aynı sonuç).
+    (Color32[] bos, Color32[] dolu) HalkaKalibi(Color renk, bool yanip)
+    {
+        var anahtar = (renk, yanip, malzeme);
+        if (halkaKaliplari.TryGetValue(anahtar, out var kalip)) return kalip;
+        kalip = (new Color32[halkaBoyu * halkaBoyu], new Color32[halkaBoyu * halkaBoyu]);
+        HalkaBoya(kalip.bos, halkaBoyu, -1f, renk, yanip, malzeme);
+        HalkaBoya(kalip.dolu, halkaBoyu, 2f, renk, yanip, malzeme);
+        halkaKaliplari[anahtar] = kalip;
+        return kalip;
+    }
+
+    void HalkaKaristir(float oran, Color renk, bool yanip)
+    {
+        if (halkaAci == null)
+        {
+            halkaAci = new float[halkaBoyu * halkaBoyu];
+            halkaKeskinlik = new float[halkaBoyu * halkaBoyu];
+            for (int i = 0; i < halkaAci.Length; i++)
+            {
+                float u = (i % halkaBoyu + 0.5f) / halkaBoyu * 2f - 1f, v = (i / halkaBoyu + 0.5f) / halkaBoyu * 2f - 1f;
+                halkaAci[i] = Mathf.Repeat(Mathf.Atan2(u, v) / (2f * Mathf.PI), 1f);
+                halkaKeskinlik[i] = Mathf.PI * halkaBoyu * Mathf.Sqrt(u * u + v * v);
+            }
+        }
+        var (bos, dolu) = HalkaKalibi(renk, yanip);
+        for (int i = 0; i < halkaPiksel.Length; i++)
+        {
+            float d = (oran - halkaAci[i]) * halkaKeskinlik[i];
+            halkaPiksel[i] = d <= 0f ? bos[i] : d >= 1f ? dolu[i] : Color32.Lerp(bos[i], dolu[i], d);
+        }
     }
 
     public static void HalkaBoya(Color32[] halkaPiksel, int halkaBoyu, float oran, Color renk, bool yanip, Malzeme malzeme)

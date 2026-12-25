@@ -132,7 +132,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 ## 4. Arayüz, etkileşim, iç mekân
 
 - **Menüler:** UI Toolkit; görünüm `Assets/_Game/Arayuz/`, kod `Scripts/Arayuz/`. `AnaMenu`, `AyarlarMenusu` (Esc / Start), `OyunAyarlari` (VSync, FPS sınırı; PlayerPrefs), `Tuslar` (değiştirilebilir tuşlar, kol tanıma), `Metinler` (metin tablosu; tuş `{buttonSouth}` gibi yer tutucuyla yazılır).
-- **HUD:** stamina halkası, etkileşim noktası, tuş kutusu ve F2 bilgisi `LeylekHud`'dadır; ayrı panel ayarı `PanelAyarlari_Hud.asset`.
+- **HUD:** stamina halkası, etkileşim noktası, tuş kutusu ve F2 bilgisi `LeylekHud`'dadır; ayrı panel ayarı `PanelAyarlari_Hud.asset`. Halkanın boş ve dolu hâli açılışta boyanır, oyunda yalnızca karıştırılır; her karede baştan boyamak 4060 Laptop'ta kareyi 7–12 ms'ye çıkarıyordu (Oturum 46).
 - **Harita:** `HaritaEkrani`, Select / F3. Son sürümde `testSurumu` kapatılır.
 - **Etkileşim:** temel sınıf `EtkilesimNoktasi`; mektup ve karakter konuşması da bundan türetilir. Seçimi `LeylekEtkilesim` yapar.
 - **İç mekân:** `Scripts/IcMekan/` (`KapiGecisi`, `IcMekanSahnesi`, `IcMekanGecisi`). Sahneler `Scenes/IcMekan/`; `Storky/Ic mekan/Sahneleri kur` yerleşimi `Kaynak/Dunya/IcMekanYerlesim.json`'dan baştan kurar, elle değişikliği siler. Lambalar yalnızca `IcMekan.mat` ile görünür. İç sahne oyunda 200 m yukarı taşınır (0 m ve altı su sayılır). Çocuk odasında `Kiz` açık, `Timmy` kapalı gruptur. Plan ve eşya listesi `Others/Storky-Others/IcMekanPlani.md`'de; iç mekân işinden önce okunur.
