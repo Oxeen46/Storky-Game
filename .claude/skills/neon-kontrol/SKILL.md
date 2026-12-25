@@ -14,7 +14,7 @@ cd <dosyaların klasörü>
 timeout 280 agy -p "<istek>" --model gemini-4-neon-medium --mode plan --print-timeout 4m
 ```
 
-- İsteğe her zaman "KOMUT ÇALIŞTIRMA (terminal, grep, python yok); yalnızca dosya okuma aracını kullan" yaz. `agy` izin alamadığı işi atlayıp hatasız çıkar: yanıt boş ya da yarımsa iş yapılmamıştır. İzinleri açan bayrağı kullanma.
+- İsteğe her zaman "Yalnızca dosya okuma aracını kullan; metin aramak için PowerShell `Select-String` serbest, boru (`|`) ve ek kullanma, başka komut çalıştırma, plan yazma, doğrudan cevap ver" yaz. Antigravity ayarında yalnızca `Select-String` ve `findstr` izinlidir (Safa, Oturum 47); boru, zincir ve `$` içeren komut izin almaz. `agy` izin alamadığı işi atlayıp hatasız çıkar: yanıt boş ya da yarımsa iş yapılmamıştır. İzinleri açan bayrağı kullanma.
 - Uzun işi konulara bölüp en çok 4 `agy`'yi aynı anda çalıştır; tek büyük istek süreye takılır.
 - Bitince `git status` ile dosya değişmediğine bak.
 
@@ -23,16 +23,24 @@ timeout 280 agy -p "<istek>" --model gemini-4-neon-medium --mode plan --print-ti
 Bu sırayla yaz, soru en sonda olsun:
 1. Bilgi: neye bakıyor, hangi dosyalar.
 2. Beklenen sonuç ve bilerek yapılanlar. Yazılmazsa testin kendi etkisini de kusur sayar.
-3. Soru: "Yalnızca oyuncunun fark edeceği kusurlar, en çok 5 tane, her biri saniyesi veya yeri ve kanıtıyla. Yoksa 'yok' de."
+3. Soru: "Yalnızca oyuncunun fark edeceği kusurlar, her biri saniyesi veya yeri ve kanıtıyla. Yoksa 'yok' de." Küçük testte "en çok 5 tane" ekle, büyük incelemede sayı sınırı koyma.
+4. "Ayrıca sormadığım ama gözüne çarpan şeyleri ayrı başlıkta yaz."
 
 ## 3. Play kaydı
 
-1. Play'e gir, `AnaMenu.YuvaBaslat(3)` ile boş 4. yuvayı aç (doluysa başka boş yuva; Safa'nın kaydına dokunma).
-2. `Kaynak/PlayKaydi.cs`'yi geçici klasöre kopyala, senaryosunu yaz, `script eval_file` ile çalıştır. 12 sn'lik video ~10 sn'de çıkar, sessizdir.
-3. Play'i kapat, denemenin açtığı kaydı sil (4. yuvada `Kayit_Editor4.json`).
+1. Play'e gir, `script eval` içinde `UnityEngine.Object.FindAnyObjectByType<AnaMenu>().YuvaBaslat(3);` ile boş 4. yuvayı aç (doluysa başka boş yuva; Safa'nın kaydına dokunma).
+2. `Kaynak/PlayKaydi.cs`'yi geçici klasöre kopyala, senaryosunu yaz, `script eval_file` ile çalıştır. 12 sn'lik kayıt ~10 sn'de çıkar: sessiz video, sayı tablosu (`.csv`) ve yandan ile önden yakın kareler.
+3. Play'i kapat, denemenin açtığı kaydı sil (4. yuvada `Kayit_Editor4.json` ve `.yedek`).
 4. İsteğe tuşların saniyesini ve "saniyede 10 kare ile izle" yaz; varsayılan saniyede 1 karedir.
 
-Neon arkadan çekimde gövde ve bacak duruşunu yanlış okur; poz sorulacaksa betiğin yandan çektiği png'leri ver. F2 bilgisindeki "Yatış" yalnızca Air Roll'dur. Hız, yükseklik, konum gibi sayılar videodan okutulmaz, oyundan alınır.
+Kim neye bakar:
+- **Sayılar (`.csv`) sende:** kalktı mı, kondu mu, hız, yükseklik, stamina. Neon'a sorulmaz.
+- **Yakın kareler Neon'da:** gövde, bacak ve kanat duruşu. Arkadan çekilen videodan duruşu yanlış okur.
+- **Video Neon'da:** akış, geçiş, kamera, efekt.
+
+Kayıt sırasında FPS yazısının düşmesi kaydın kendisindendir, kusur değildir.
+
+Unity CLI'yı yalnızca ana ajan kullanır; Neon'a verilmez, çünkü iki ajan aynı anda birbirinin testini bozar (Safa, Oturum 47). F2 bilgisindeki "Yatış" yalnızca Air Roll'dur.
 
 ## 4. Belge ve kod taraması
 

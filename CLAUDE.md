@@ -45,7 +45,7 @@ Safa'ya dosya, klasör veya sayfa gösterirken uygulama içindeki panelleri (dos
 
 Değiştirilmemiş `agy`'yi yalnızca sen, arka planda çalıştırırsın; alt ajanlar çalıştırmaz.
 
-- **Göz ve kulak Neon'dur:** Play kaydı, model ve sahne görüntüsü, animasyon, Safa'nın gönderdiği video ve ses kontrolünü Neon yapar. Oyunu sen oynatıp kaydedersin, Neon kaydı inceler. Adımlar, komut ve istek kalıbı `neon-kontrol` tarifindedir.
+- **Göz ve kulak Neon'dur:** Play kaydı, model ve sahne görüntüsü, animasyon, Safa'nın gönderdiği video ve ses kontrolünü Neon yapar. Oyunu sen oynatıp kaydedersin; sayılara sen, görüntü, video ve sese Neon bakar. Unity CLI Neon'a verilmez. Adımlar, komut ve istek kalıbı `neon-kontrol` tarifindedir.
 - **İkinci akıl Neon'dur:** büyük veya riskli işte başlamadan önce planı, commit'ten önce sonucu ona sor. Kararı sen verirsin.
 - Neon'un bulgusu kanıt değildir, "kesin" dese de: düzeltmeden önce yalnızca o noktayı kendin doğrula.
 - Neon'u arka planda çalıştır, beklerken sıradaki işe geç.

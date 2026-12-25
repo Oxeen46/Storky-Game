@@ -1,11 +1,11 @@
-// Play'i sanal gamepad'le oynatıp mp4 kaydeder (sessiz). Neon'a izletmek için; kullanımı `neon-kontrol` tarifinde.
+// Play'i sanal gamepad'le oynatıp üç çıktı verir: mp4 (sessiz), saniyede 10 satır sayı (.csv) ve yakın kareler (.png). Neon'a izletmek için; kullanımı `neon-kontrol` tarifinde.
 // Unity'nin parçası değildir: Play'deyken `unity command script eval_file --file <bu dosyanın kopyası>` ile çalışır.
 // Her deneme için dosyayı geçici klasöre kopyala, "Senaryo" bölümünü değiştir. `using` satırı kabul edilmez, tam ad yazılır.
 
 // Senaryo: süre, çıktı ve saniyeye göre tuşlar
 const string yol = @"CIKTI_YOLU";       // .mp4; bitince yanına .bitti yazılır
 const int sure = 12;                     // saniye
-float[] resimler = { 6f, 10f };           // bu saniyelerde leyleği yandan gösteren küçük png
+float[] resimler = { 6f, 10f };           // bu saniyelerde leyleğin yandan ve önden küçük png'si
 UnityEngine.InputSystem.LowLevel.GamepadState Tuslar(float t)
 {
     var g = new UnityEngine.InputSystem.LowLevel.GamepadState
@@ -15,6 +15,18 @@ UnityEngine.InputSystem.LowLevel.GamepadState Tuslar(float t)
     };
     bool a = t > 1f && t < 1.15f || t > 1.35f && t < 1.5f || t > 3f && t < 6f && t % 0.6f < 0.2f;   // zıpla, kalk, çırp
     return a ? g.WithButton(UnityEngine.InputSystem.LowLevel.GamepadButton.South) : g;
+}
+
+// Yakın kare: geçici kamera leyleğin yönüne göre konur, çekince silinir
+void YakinKare(LeylekHareket leylek, Vector3 yer, string ad)
+{
+    var g = new GameObject("GeciciYakin"); var c = g.AddComponent<Camera>(); c.CopyFrom(Camera.main); c.fieldOfView = 35f;
+    var t = leylek.transform;
+    g.transform.position = t.position + Quaternion.Euler(0, leylek.Yaw, 0) * yer; g.transform.LookAt(t.position + Vector3.up * 0.4f);
+    var h = new RenderTexture(480, 270, 24); c.targetTexture = h; c.Render(); RenderTexture.active = h;
+    var p = new Texture2D(480, 270); p.ReadPixels(new Rect(0, 0, 480, 270), 0, 0); p.Apply(); RenderTexture.active = null;
+    System.IO.File.WriteAllBytes(yol + "_" + ad + ".png", p.EncodeToPNG());
+    c.targetTexture = null; UnityEngine.Object.Destroy(g); UnityEngine.Object.Destroy(h); UnityEngine.Object.Destroy(p);
 }
 
 // Kayıt
@@ -28,6 +40,8 @@ System.Collections.IEnumerator Kaydet(LeylekHareket leylek)
     var video = new UnityEditor.Media.MediaEncoder(yol, ayar);
     var hedef = new RenderTexture(en, boy, 0);
     var kare = new Texture2D(en, boy, TextureFormat.RGBA32, false);
+    var stamina = leylek.GetComponent<LeylekStamina>();
+    var sayilar = new System.Text.StringBuilder("saniye;durum;hiz;dikeyHiz;yerUstu;burun;stamina;x;y;z\n");
     int eskiHiz = Time.captureFramerate;
     Time.captureFramerate = kareHizi;
     try
@@ -44,22 +58,23 @@ System.Collections.IEnumerator Kaydet(LeylekHareket leylek)
             RenderTexture.active = null;
             video.AddFrame(kare);
             UnityEngine.Object.Destroy(ekran);
+            float sn = i / (float)kareHizi;
+            if (i % 3 == 0)
+                sayilar.AppendLine(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:0.0};{1};{2:0.0};{3:0.0};{4:0.0};{5:0};{6:0.0};{7:0.0};{8:0.0};{9:0.0}",
+                    sn, leylek.AnlikDurum, leylek.Hiz, leylek.DikeyHiz, leylek.YerUstu, leylek.Pitch, stamina != null ? stamina.Deger : -1f,
+                    leylek.transform.position.x, leylek.transform.position.y, leylek.transform.position.z));
             foreach (float r in resimler)
                 if (i == (int)(r * kareHizi))
                 {
-                    var g = new GameObject("GeciciYan"); var c = g.AddComponent<Camera>(); c.CopyFrom(Camera.main); c.fieldOfView = 35f;
-                    var t = leylek.transform; var yon = Quaternion.Euler(0, leylek.Yaw, 0);
-                    g.transform.position = t.position + yon * new Vector3(4.5f, 0.6f, 0f); g.transform.LookAt(t.position + Vector3.up * 0.4f);
-                    var h = new RenderTexture(480, 270, 24); c.targetTexture = h; c.Render(); RenderTexture.active = h;
-                    var p = new Texture2D(480, 270); p.ReadPixels(new Rect(0, 0, 480, 270), 0, 0); p.Apply(); RenderTexture.active = null;
-                    System.IO.File.WriteAllBytes(yol + "_" + r + ".png", p.EncodeToPNG());
-                    c.targetTexture = null; UnityEngine.Object.Destroy(g); UnityEngine.Object.Destroy(h); UnityEngine.Object.Destroy(p);
+                    YakinKare(leylek, new Vector3(4.5f, 0.6f, 0f), r + "_yan");
+                    YakinKare(leylek, new Vector3(2.6f, 1f, 3.6f), r + "_on");
                 }
         }
     }
     finally
     {
         video.Dispose();
+        System.IO.File.WriteAllText(yol + ".csv", sayilar.ToString());
         Time.captureFramerate = eskiHiz;
         UnityEngine.InputSystem.InputSystem.RemoveDevice(kol);
         UnityEngine.Object.Destroy(hedef);

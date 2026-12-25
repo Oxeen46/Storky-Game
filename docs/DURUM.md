@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 46](oturumlar/Oturum-46-50/Oturum-46.md) · Sokak ağı, 4 kayıt yuvası, katı karakterler, How to Play, hata notları; Safa editörde denedi ve beğendi
+**Son oturum:** [Oturum 47](oturumlar/Oturum-46-50/Oturum-47.md) · Neon düzeni, KARARLAR ve DURUM sadeleşti, kural dosyaları güncellendi
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
@@ -104,7 +104,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 - Simoné'nin oturup kalkma animasyonu yok: hikâyede başka yerde gerekince ekran karanlıkken taşınır.
 
 **Kod ve ayar**
-- Neon'un Play kaydında gördükleri (Oturum 47, doğrulanmadı): koşarken açık kanat bank ve oturan kuşun içinden geçiyor; F2 yazısı açık gökte zor okunuyor.
+- Neon'un Play kaydında gördükleri (Oturum 47, doğrulanmadı): koşarken açık kanat bank ve oturan kuşun içinden geçiyor; F2 yazısı açık gökte zor okunuyor. ~35 m/s'de leylek ekranda küçülüyor ve stamina halkası yanında büyük kalıyor.
 - Termikte ileri hız kendiliğinden artıyor olabilir (`yavasBurunAcisi`; doğrulanmadı).
 - Yerleşimdeki çift nesne (her eşya boş kök + model) sadeleşecekti; yapıldığı kayıtlı değil.
 - Play'e giriş ~14–16 sn sürüyor; sonra konuşulacak.
