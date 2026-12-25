@@ -44,6 +44,7 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 **Uçuş ve su**
 - **Termik görünüşü (Safa, Oturum 45):** değişecek; sınırları daha net çizilecek. Nasıl olacağı konuşulacak (KARARLAR şimdi "sınır çizgisi yok" diyor).
 - **Dik yamaca konma (Oturum 44, hata notu 13):** 50–70° yamaca yavaşça yaslanan leylek artık 0,15 sn sonra konup aşağı kayıyor. KARARLAR "Çarpma" ise konulamayan dik yüzeye yavaş değmenin hiçbir şey yapmadığını söyler. Öneri: test beğenilirse KARARLAR değişsin.
+- **Tekneye zıplayarak çıkma (Oturum 46):** uçarak konulamıyor ama yukarıdan düşünce ya da zıplayınca Storky sallanan teknede durabiliyor; KARARLAR hareketli eşyaya konulmaz der. Öneri: kalsın (checkpoint kaydedilmiyor, zararsız).
 - **Sallanan teknede sıkışma (Oturum 44):** içeride kalan leylek 0,3 sn sonra dışarı sıçrıyor, suya düşebiliyor. Öneri: kalsın.
 - Termikte ileri hız kazanma.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
@@ -76,10 +77,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Liste `Others/Storky-Others/Modeller
 
 Oturum 46'nın yuvaları, silmesi, How to Play'i ve oturanları beğenildi; karakterlere çarpınca kayma ve hata notu düzeltmeleri kabul edildi (Safa).
 
-**Editörde (Play)**
-1. FPS sınırı ayarının kolla değişmesi (sol çubuk hızlanan, sağ çubuk hızlı, yön tuşu tek tek).
-2. Kapıdan girip çıkınca yeni, daha yakın yer; yürüyenlerin yeni hızı (`Yuruyen.tempo` 1,35).
-3. Sallanan tekneye konmaya çalışma: yana kayılır, içinde sıkışınca dışarı sıçranır.
+FPS ayarı (kol), kapı çıkışları (kapıya 1,6–2,2 m) ve uçarken tekneye konamama ajan tarafından Play'de denendi, çalışıyor. Yürüyüş hızı (`Yuruyen.tempo` 1,35) sokak testiyle birlikte değerlendirilir.
 
 **Arkadaş testi**
 1. Sokaklar: kalabalık, yürüyüş, kapıda solma; uzun oynayınca belli olur.

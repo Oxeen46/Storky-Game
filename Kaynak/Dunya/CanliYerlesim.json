@@ -127,8 +127,8 @@
   "fabrika": [
     { "ad": "LeylekIsci02", "yer": [-13.5, 2.7], "don": 180, "y": 0, "durus": "Calisma" },
     { "ad": "LeylekIsci05", "yer": [7.5, -0.7], "don": 0, "y": 0, "durus": "Calisma" },
-    { "ad": "Omar01", "yer": [-1.5, 8.5], "don": 160, "y": 0, "durus": "Bekleme" },
-    { "ad": "Janice01", "yer": [0.8, 4.7], "don": 180, "y": 0, "durus": "Calisma" },
+    { "ad": "Omar01", "yer": [-1.5, 8.5], "don": 160, "y": 0, "durus": "Bekleme", "sohbet": "Janice01" },
+    { "ad": "Janice01", "yer": [-1.02, 7.2], "don": 340, "y": 0, "durus": "Bekleme", "sohbet": "Omar01" },
     { "ad": "Simone01", "capa": "MudurKoltugu01", "yakin": [21.0, -10.4], "yer": [0, 0.08], "y": 2.8, "oturma": 0.45, "durus": "Oturma" }
   ]
 }
