@@ -31,15 +31,23 @@ public class ElAyak : MonoBehaviour
     [Header("Oturma")]
     [Tooltip("Oturulan yer klipten bu kadar yüksek (m); ayaklar aynı kadar aşağı uzanır (eksiyse yukarı çekilir).")]
     public float ayakIndir;
+    [Tooltip("Ayaklar klipteki yerinden bu kadar öne basar (m): baldır koltuğun altına girmez.")]
+    public float ayakIleri;
+    [Tooltip("Kuş: bacağını koltuğun içinden sarkıtmaz, üstünde öne uzatır.")]
+    public bool bacakUzat;
+    [Tooltip("Koltuğun kökten yüksekliği (m); kuşun uzattığı bacak buna yaslanır.")]
+    public float bacakYer;
     [Tooltip("Uzanırken üst gövdenin kalkışı (derece).")]
     public float belKalkisi;
 
     // Sabitler
     const float supurmeSuresi = 1.9f, supurmeEni = 0.40f;
+    const float bacakPayi = 0.028f, ayakDikligi = 55f, bacakAcikligi = 0.10f;   // kuşun uzanan bacağı: koltuktan yükseklik (m), parmakların kalkışı (derece), yana açılma
 
     // Parçalar
     struct Uzuv { public Transform ust, alt, uc, tutan; }
     Uzuv sagKol, solKol, sagBacak, solBacak;
+    readonly Transform[] kusSag = new Transform[4], kusSol = new Transform[4];   // uyluk, incik, tarsus, parmak
     Transform bas, omurga;
     Quaternion esyaDonus;
     bool hazir;
@@ -70,9 +78,20 @@ public class ElAyak : MonoBehaviour
                 case "UstBacak_L": solBacak.ust = t; break;
                 case "AltBacak_L": solBacak.alt = t; break;
                 case "Ayak_L": solBacak.uc = t; break;
+                case "Uyluk_R": kusSag[0] = t; break;
+                case "Incik_R": kusSag[1] = t; break;
+                case "Tarsus_R": kusSag[2] = t; break;
+                case "Parmak_R": kusSag[3] = t; break;
+                case "Uyluk_L": kusSol[0] = t; break;
+                case "Incik_L": kusSol[1] = t; break;
+                case "Tarsus_L": kusSol[2] = t; break;
+                case "Parmak_L": kusSol[3] = t; break;
             }
         }
     }
+
+    // Uzaktan da her karede uygulanır: yoksa bacak uzaktayken koltuğa girer, yaklaşınca yerine atlar
+    public bool HepGerek => esya != null || ayakIndir != 0f || ayakIleri != 0f || bacakUzat || belKalkisi != 0f;
 
     public void Uygula() => Uygula(Time.time);
 
@@ -81,7 +100,12 @@ public class ElAyak : MonoBehaviour
         if (!hazir) Hazirla();
         zaman += faz;
         if (belKalkisi != 0f) omurga.rotation = Quaternion.AngleAxis(belKalkisi, transform.right) * omurga.rotation;
-        if (ayakIndir != 0f)
+        if (bacakUzat)
+        {
+            KusBacagi(kusSag, 1f);
+            KusBacagi(kusSol, -1f);
+        }
+        else if ((ayakIndir != 0f || ayakIleri != 0f) && sagBacak.uc != null)
         {
             Bacak(sagBacak);
             Bacak(solBacak);
@@ -169,8 +193,23 @@ public class ElAyak : MonoBehaviour
     {
         Quaternion ayak = b.uc.rotation;
         Vector3 orta = (b.ust.position + b.uc.position) * 0.5f;
-        Coz(b, b.uc.position - transform.up * ayakIndir, b.alt.position - orta + transform.forward * 0.05f);
+        Coz(b, b.uc.position - transform.up * ayakIndir + transform.forward * ayakIleri, b.alt.position - orta + transform.forward * 0.05f);
         b.uc.rotation = ayak;
+    }
+
+    // Kuş bacağı: gövdenin altından çıkar, koltuğun üstünde dümdüz öne uzanır, parmaklar yukarı bakar
+    void KusBacagi(Transform[] k, float yan)
+    {
+        if (k[0] == null || k[3] == null) return;
+        Quaternion parmak = Quaternion.AngleAxis(-ayakDikligi, transform.right) * k[3].rotation;
+        float boy = 0f;
+        for (int i = 0; i < 3; i++) boy += Vector3.Distance(k[i].position, k[i + 1].position);
+        float h = k[0].position.y - (transform.position.y + bacakYer + bacakPayi);
+        float y = Mathf.Clamp(h / Mathf.Max(boy, 0.01f), -0.7f, 0.7f);
+        Vector3 yon = transform.forward + transform.right * (yan * bacakAcikligi);
+        yon = yon.normalized * Mathf.Sqrt(1f - y * y) - transform.up * y;
+        for (int i = 0; i < 3; i++) k[i].rotation = Quaternion.FromToRotation(k[i + 1].position - k[i].position, yon) * k[i].rotation;
+        k[3].rotation = parmak;
     }
 
     // İki kemikli çözüm: uç hedefe gider, orta eklem verilen yöne bükülür

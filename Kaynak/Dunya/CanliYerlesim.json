@@ -76,8 +76,8 @@
       "sabit": [
         { "ad": "Calikusu01", "capa": "MeyveTezgahi01", "yakin": [-2840.7, -55.69], "yer": [1.55, 0.2], "altlik": ["Koli01", 1.5, 0, true], "durus": "Saticilik", "konusur": true },
         { "ad": "Guvercin01", "capa": "EkmekTezgahi01", "yakin": [-2840.32, -66.45], "yer": [0, -0.6], "altlik": ["Koli01", 1.5, 0, true], "durus": "Saticilik", "konusur": true },
-        { "ad": "SivilLeylek01", "capa": "KafeMasasi03", "yakin": [-2808.23, -95.18], "yer": [-0.75, 0.06], "don": 90, "oturma": 0.47, "durus": "Oturma", "sohbet": "Serce01" },
-        { "ad": "Serce01", "capa": "KafeMasasi03", "yakin": [-2808.23, -95.18], "yer": [0.8, -0.03], "don": -90, "oturma": 0.47, "durus": "Oturma", "sohbet": "SivilLeylek01", "konusma": "OturmaKonusma" },
+        { "ad": "SivilLeylek01", "capa": "KafeMasasi03", "yakin": [-2808.23, -95.18], "yer": [-0.85, 0.06], "don": 90, "oturma": 0.47, "durus": "Oturma", "sohbet": "Serce01" },
+        { "ad": "Serce01", "capa": "KafeMasasi03", "yakin": [-2808.23, -95.18], "yer": [0.88, -0.03], "don": -90, "oturma": 0.47, "durus": "Oturma", "sohbet": "SivilLeylek01", "konusma": "OturmaKonusma" },
         { "ad": "Ordek01", "capa": "KusBank01", "yakin": [-2800.5, -60], "yer": [0.2, 0], "oturma": 0.36, "durus": "Oturma", "sohbet": "SivilLeylek02", "konusma": "OturmaKonusma" },
         { "ad": "SivilLeylek02", "capa": "KusBank01", "yakin": [-2800.5, -60], "yer": [-0.2, 1.7], "don": 170, "durus": "Bekleme", "sohbet": "Ordek01" }
       ],

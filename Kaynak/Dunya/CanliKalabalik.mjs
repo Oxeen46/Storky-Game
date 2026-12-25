@@ -100,7 +100,7 @@ function banka(b, e, a, c) {
   if (c) { k(a, -o.x, c); k(c, o.x, a); } else k(a, zar() < .5 ? -o.x : o.x * .9);
 }
 function masaya(b, e, a, c, h, x) {
-  const s = a.startsWith('Halk');
+  const s = a.startsWith('Halk'); if (e.m === 'KafeMasasi03') x = yuv(x + .08);      // meyhane sandalyesi masadan uzakta
   ekle(b.sabit, { ad: a, ...capa(e, { yer: [-x, e.m === 'KafeMasasi03' ? .06 : 0], don: 90 }), oturma: h, durus: 'Oturma', sohbet: c, konusma: s ? 'OturmaSohbet' : 'OturmaKonusma' });
   ekle(b.sabit, { ad: c, ...capa(e, { yer: [x, e.m === 'KafeMasasi03' ? -.03 : 0], don: -90 }), oturma: h, durus: 'Oturma', sohbet: a, konusma: s ? 'OturmaSohbet' : 'OturmaKonusma' });
 }
