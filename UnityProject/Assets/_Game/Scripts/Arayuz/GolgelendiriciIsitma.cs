@@ -4,12 +4,12 @@ using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 
 // Gölgelendiricileri ana menünün arkasında ısıtır (Oturum 45): ilk kez görülen gölgelendirici uçarken takılma yapmasın.
-// Liste oyundan toplanır: her oyun, kullandığı gölgelendirici durumlarını kapanırken kaydeder (persistentDataPath); aynı sürümün sonraki
-// açılışı onu ısıtır. Kayıt projeye alınıp "koleksiyon"a bağlanırsa ilk açılış da ısınmış başlar (TEKNIK bölüm 5).
+// Liste yalnız geliştirme derlemesinde toplanır (Unity normal derlemede izlemeyi desteklemez; kayıt boş kalıyordu, Oturum 46): oyun
+// kapanırken kaydeder (persistentDataPath). Kayıt projeye alınıp "koleksiyon"a bağlanır; normal derleme onu ısıtır (TEKNIK bölüm 5).
 public class GolgelendiriciIsitma : MonoBehaviour
 {
     // Ayarlar
-    [Tooltip("Derlenmiş oyundan alınan kayıt; boşsa yalnız bu bilgisayardaki kayıt kullanılır.")]
+    [Tooltip("Geliştirme derlemesinden alınan kayıt; boşsa ısıtma yapılmaz.")]
     public GraphicsStateCollection koleksiyon;
     [Tooltip("Play'e basılınca ısıtmanın bitmesi en çok bu kadar beklenir (sn).")]
     public float enCokBekleme = 8f;
@@ -39,10 +39,10 @@ public class GolgelendiriciIsitma : MonoBehaviour
     // Yaşam döngüsü (editörde gölgelendirici çeşitleri farklıdır; orada çalışmaz)
     void Awake()
     {
-        if (File.Exists(Dosya))
+        if (Debug.isDebugBuild && File.Exists(Dosya))
         {
             eski = new GraphicsStateCollection();
-            if (!eski.LoadFromFile(Dosya)) eski = null;
+            if (!eski.LoadFromFile(Dosya) || eski.totalGraphicsStateCount == 0) eski = null;
         }
         GraphicsStateCollection secilen = eski ?? koleksiyon;
         if (secilen != null && secilen.graphicsDeviceType == SystemInfo.graphicsDeviceType && secilen.totalGraphicsStateCount > 0)
@@ -52,6 +52,7 @@ public class GolgelendiriciIsitma : MonoBehaviour
             sinir = enCokBekleme;
             suruyor = true;
         }
+        if (!Debug.isDebugBuild) return;
         iz = new GraphicsStateCollection();
         if (!iz.BeginTrace()) iz = null;
     }

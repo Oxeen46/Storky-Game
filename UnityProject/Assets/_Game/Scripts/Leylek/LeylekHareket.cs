@@ -78,6 +78,10 @@ public class LeylekHareket : MonoBehaviour
     public float duvardaDurmaAcisi = 25f;
     [Tooltip("Bu kadar süre durunca konum checkpoint olur (sn).")]
     public float checkpointBekleme = 1f;
+    [Tooltip("Kara üstünde uçarken bu aralıkla altındaki uygun yer checkpoint olur (sn; Safa, Oturum 46).")]
+    public float havaCheckpointAraligi = 5f;
+    [Tooltip("Altındaki yer uygun değilse bu kadar sonra yeniden bakılır (sn).")]
+    public float havaCheckpointTekrari = 1f;
 
     // Kalkış
     [Header("Kalkış")]
@@ -326,7 +330,6 @@ public class LeylekHareket : MonoBehaviour
     // Ölçü küresi Ignore Raycast katmanında bir tetiktir (kendi ışınlarımız ve başka hiçbir şey onu görmez).
     SphereCollider olcuKuresi;
     readonly Collider[] ortusenler = new Collider[16];
-    Termik oncekiTermik;
     float frenOrani;
     bool frendeGeziniyor;   // frende çubukla ileri-geri gidildi; bırakınca çabuk durulur
     float dususTepeY;
@@ -337,6 +340,10 @@ public class LeylekHareket : MonoBehaviour
     // Checkpoint
     Vector3 checkpointKonum;
     float checkpointYaw;
+    float havaCheckpointSayaci;
+    Vector3 baslangicKonum;
+    float baslangicYaw;
+    const float checkpointAramaDerinligi = 400f, checkpointYaricapi = 0.7f, checkpointEnDikEgim = 30f, checkpointPuruz = 0.35f;
 
     const float deri = 0.02f;
     float egimCos;
@@ -367,6 +374,8 @@ public class LeylekHareket : MonoBehaviour
     {
         egimCos = Mathf.Cos(enDikEgim * Mathf.Deg2Rad);
         transform.position = ZemineOtur(transform.position);
+        baslangicKonum = transform.position;
+        baslangicYaw = yaw;
         CheckpointKaydet();
         Gec(Durum.Yerde);
     }
@@ -392,6 +401,7 @@ public class LeylekHareket : MonoBehaviour
             case Durum.Ucus: UcusGuncelle(dt); break;
             case Durum.Kapaklanma: KapaklanmaGuncelle(dt); break;
         }
+        HavaCheckpointGuncelle(dt);
 
         transform.rotation = Quaternion.Euler(0f, yaw, 0f);
     }
@@ -890,16 +900,10 @@ public class LeylekHareket : MonoBehaviour
         alcalma *= Mathf.Clamp01((kanatBitisSuresi - kanatSonrasiMuafiyet) / Mathf.Max(0.01f, kanatAlcalmaDonusu));
 
         // Termik: alçalmayı karşılar ve net "güç" kadar yükseltir; tepede söner (leylek tepeye yakın asılı kalır).
-        // L2 ile durunca da yerinde yükselinir (fren alçalması da karşılanır). Girişte taban checkpoint olur.
+        // L2 ile durunca da yerinde yükselinir (fren alçalması da karşılanır).
         Termik termik = Termik.Bul(transform.position, out float termikOran);
         float termikDikey = termik != null ? (termik.guc + alcalma) * termikOran : 0f;
         TermikOrani = termikOran;
-        if (termik != null && termik != oncekiTermik)
-        {
-            checkpointKonum = termik.Taban;
-            checkpointYaw = yaw;
-        }
-        oncekiTermik = termik;
 
         // Kanat vuruşu: yalnızca yükseklik; bitmeden yenisi yok; fren basılıyken kilitli. Hızlıyken daha az yükseklik.
         // Yükseliş yumuşaktır: itki iki aşamada söner, yükselme hızı ~kanatYumusakligi sürede tepe yapar ve yavaşça azalır.
@@ -1194,14 +1198,70 @@ public class LeylekHareket : MonoBehaviour
         if (transform.position.y < denizSeviyesi) SudaBatiyor = true;
     }
 
-    // Checkpoint (tek konum)
-    void CheckpointKaydet()
+    // Checkpoint (tek konum); dışarıdaki her checkpoint kalıcı kayda da geçer
+    void CheckpointKaydet() => CheckpointVer(transform.position);
+
+    void CheckpointVer(Vector3 konum)
     {
-        checkpointKonum = transform.position;
+        checkpointKonum = konum;
         checkpointYaw = yaw;
+        if (!IcMekan) OyunKaydi.KonumVer(konum, yaw);
     }
 
-    // Başlangıç ve dönüş noktası arazi değişince (ör. termik tabanı) toprağın altında kalabilir: zemini yukarıdan arar
+    // Uçarken: aralık dolunca altındaki yer uygunsa kaydedilir; değilse (su, ağaç, dik yer) eski nokta kalır, az sonra yeniden bakılır
+    void HavaCheckpointGuncelle(float dt)
+    {
+        if (durum != Durum.Ucus && durum != Durum.Kalkis || IcMekan)
+        {
+            if (durum != Durum.Havada) havaCheckpointSayaci = 0f;
+            return;
+        }
+        havaCheckpointSayaci += dt;
+        if (havaCheckpointSayaci < havaCheckpointAraligi) return;
+        if (AltindaUygunYer(out Vector3 yer))
+        {
+            havaCheckpointSayaci = 0f;
+            CheckpointVer(yer);
+        }
+        else havaCheckpointSayaci = havaCheckpointAraligi - havaCheckpointTekrari;
+    }
+
+    // Leyleğin altında, ayakta durulabilecek kuru, sabit, düzce ve çevresi boş yer
+    bool AltindaUygunYer(out Vector3 yer)
+    {
+        yer = default;
+        if (!Physics.Raycast(Merkez, Vector3.down, out RaycastHit h, checkpointAramaDerinligi, carpismaKatmanlari, QueryTriggerInteraction.Ignore)) return false;
+        if (h.point.y <= denizSeviyesi + 0.1f || SuMu(h.collider) || HareketliMi(h.collider)
+            || h.collider.GetComponentInParent<TasiyanBant>() != null
+            || h.normal.y < Mathf.Cos(checkpointEnDikEgim * Mathf.Deg2Rad)) return false;
+
+        // çevresi: çit, direk, saçak ucu ve basamaklı yer elenir
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 p = h.point + Quaternion.Euler(0f, i * 45f, 0f) * Vector3.forward * checkpointYaricapi;
+            if (!Physics.Raycast(p + Vector3.up, Vector3.down, out RaycastHit k, 1f + checkpointPuruz * 2f, carpismaKatmanlari, QueryTriggerInteraction.Ignore)
+                || SuMu(k.collider) || Mathf.Abs(k.point.y - h.point.y) > checkpointPuruz) return false;
+        }
+        // gövdenin sığacağı boşluk; ağaç tacının altı da olmaz
+        if (Physics.CheckCapsule(h.point + Vector3.up * 0.85f, h.point + Vector3.up * 1.4f, 0.4f, carpismaKatmanlari, QueryTriggerInteraction.Ignore)) return false;
+        if (AgacTaci.Icinde(h.point + Vector3.up * 1f, 0.8f) || AgacTaci.Icinde(h.point + Vector3.up * 3f, 1f)) return false;
+        yer = h.point;
+        return true;
+    }
+
+    // Kayıttan başlama ve yeni oyun (AnaMenu, bölgeler yüklenince çağırır). Kayıttaki yer artık yoksa ya da suysa ev
+    public void KayittanBasla(Vector3 konum, float yeniYaw)
+    {
+        Vector3 yer = ZemineOtur(konum);
+        bool saglam = Physics.Raycast(yer + Vector3.up, Vector3.down, out RaycastHit h, 1.5f, carpismaKatmanlari, QueryTriggerInteraction.Ignore)
+                      && !SuMu(h.collider) && h.point.y > denizSeviyesi;
+        if (saglam) Yerlestir(yer, yeniYaw);
+        else BastanBasla();
+    }
+
+    public void BastanBasla() => Yerlestir(baslangicKonum, baslangicYaw);
+
+    // Başlangıç ve dönüş noktası arazi değişince toprağın altında kalabilir: zemini yukarıdan arar
     Vector3 ZemineOtur(Vector3 konum)
     {
         // içeride yukarıdan aranırsa çatı bulunur

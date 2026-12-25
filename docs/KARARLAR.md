@@ -170,7 +170,7 @@ Git, iş dağıtımı, efor ve kontrol ölçüsü [CLAUDE.md](../CLAUDE.md)'de; 
 | Rüzgâr ve zaman | Genel rüzgâr sistemi yok. Gün döngüsü yok. | |
 | Dünya sınırı | Yükseklikte görünmez tavan yok, ama kanat vuruşu 120 m'den sonra zayıflar, 150 m'de artık yükseltmez. Harita kenarında, adalardan ~1 km uzakta yoğunlaşan sis; leylek nazikçe geri çevrilir. | Görünmez duvar yok. Yükseklik: Safa, Oturum 43 (oyundaki hâli geçerli). |
 | Termik | Dikey silindir, üç sınıf (aşağıda); adalarda ve denizdeki büyük kayalıklarda, açık denizde yok. İçinde tepeye yükselinir (asılıyken net 15 m/s, merkezde ve kenarda aynı), itme son ~10 m'de söner. Termik yalnızca yükseklik verir; leyleğin hızına dokunmaz, hızı kontrol etmek oyuncuya aittir. | L2 ile paraşüt pozunda yerinde yükselinir; daire çizmek gerekmez. Safa, Oturum 18. |
-| Termik ve checkpoint | Termik aynı zamanda checkpoint'tir. | |
+| Termik ve checkpoint | Termik checkpoint değildir; termiğe özel hiçbir kayıt yoktur. | Safa, Oturum 46. |
 | Termik sınıfları | Hepsi 180 m yükseklikte. Çap: ana adalarda 60 m (büyük), keşif adalarında 45 m (orta), büyük kayalıklarda 30 m (küçük). | Çaplar: Safa, Oturum 22; yükseklik: Oturum 45. |
 | Termik sayısı | Her ana adada 1 büyük, her keşif adasında 1 orta, her büyük kayalıkta 1 küçük (toplam 12). | |
 | Termik görünüşü | Zelda tarzı yukarı hava akımı: tabandan tepeye spiral çizerek süzülen ince beyaz rüzgâr çizgileri; sınır çizgisi yok. Sonradan eklenecekler (henüz kararlaştırılmadı): tepede küçük low poly bulut, yükselen tüy ve yaprak, taban tozu, hafif ısı dalgalanması, içeride yumuşak rüzgâr sesi. | Hep açık ve sabit; ayarlanabilir Termik prefab'ı (çap, yükseklik, güç). Safa, Oturum 18: yalnızca rüzgâr çizgileri yapıldı. |
@@ -211,7 +211,8 @@ Git, iş dağıtımı, efor ve kontrol ölçüsü [CLAUDE.md](../CLAUDE.md)'de; 
 | Su sıyırma | Modelin o anki pozundaki boyunun ~%75'i kadar suya yaklaşınca (henüz değmeden) başlar, 10 m/s'den yavaşken değince başlar: su sıyırma, sürtünme sesi; hız kaybı yok, süre sınırı yok, leylek yüzeyde tutulmaz (sıyırmayı sürdürmek oyuncunun işi). Hız ne olursa olsun yalnızca modelin tamamı suya girince leylek çırpınarak batar (~1 sn) → checkpoint; o ana kadar çıkılabilir. Deniz yüzeyi y = 0, nehirde yüzey çarpıştırıcının üstü; kanatlar ölçüme girmez. Uyarı: suya değerken ekranın alt kenarında su damlacıkları ve hafif gamepad titreşimi; sudan çıkınca damlacıklar ~1,5 sn'de yavaşça kaybolur. | Dalgaya her temas yanmadır. Tamamen batma kuralı: Safa, Oturum 45. |
 | Suya yürüyerek girme | Kıyıdan suya yürünür ve koşulur; derinleştikçe yavaşlanır, model tamamen batınca yanılır. Yüzme yok. | Safa, Oturum 45. |
 | Karada sığ temas | Yanmadır. | |
-| Checkpoint | Leylek su dışındaki sabit bir yüzeyde 1 sn durunca konumu kaydedilir; termiğe girince de kaydedilir; hareketli objeler sayılmaz. Tek konum tutulur, ek maliyet yok. | Dönüşte kısa kararma, stamina dolu, taşınan bebek geri gelir. |
+| Checkpoint | Uçarken her 5 sn'de bir leyleğin altındaki yer kaydedilir; suyun üstünde kaydedilmez. Altı uygun değilse (su, ağaç, dik yer, hareketli obje) eski nokta kalır. Yerde sabit bir yüzeyde 1 sn durunca da kaydedilir. Tek konum tutulur. Şimdilik görevlerde de aynı çalışır. | Safa, Oturum 46. Dönüşte kısa kararma, stamina dolu, taşınan bebek geri gelir. |
+| Oyunu kapatıp açma | Ana menüde Continue son checkpoint'ten başlatır; biten görevler ve toplananlar kendiliğinden kaydedilir, yarım kalan görev baştan başlar. | Safa, Oturum 46. |
 | Konma aralığı | Açık dünyada iki konma noktası arası en fazla ~650 m / ~50 sn uçuş. | |
 
 ## Arayüz

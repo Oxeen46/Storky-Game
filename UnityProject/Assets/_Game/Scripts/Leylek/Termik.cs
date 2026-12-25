@@ -3,7 +3,7 @@ using UnityEngine;
 
 // Termik prototipi (KARARLAR "Stamina ve termik"): dikey silindir; içinde yavaşça tepeye yükselinir, itme tepedeki son metrelerde söner.
 // Nesnenin konumu termiğin tabanıdır (zemine konur). Görünüş: tabandan spiral çizerek yükselen, uçları incelen yarı saydam rüzgâr şeritleri.
-// Leylek termiğe girince taban noktası checkpoint olur.
+// Checkpoint değildir (Safa, Oturum 46).
 public class Termik : MonoBehaviour
 {
     // Ayarlar

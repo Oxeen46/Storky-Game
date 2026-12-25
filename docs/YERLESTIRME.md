@@ -85,9 +85,9 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 ## Bilerek yerleştirilmeyenler
 
 - **Yol araziye çizildiği için yedek:** YuruyusYoluKose01.
-- **Aynı işin ikinci modeli:** BatikTekne02, EskiCizme02.
 - **Projeden çıkarılanlar (Oturum 41, 39 model):** hiçbir sahnede, betikte veya görevde kullanılmıyordu. `ModelKatalog.json`'da `"kullanilmaz": true`. Biri gerekirse FBX'i `Others/Storky-Others/Modeller`'den geri konur, işaret kaldırılır, prefab yeniden kurulur.
+- **Projeden çıkarılanlar (Oturum 46, 10 model):** Havuz01, BatikTekne02, EskiCizme02, Koltuk01, Yatak01, Gardirop01, PostaKutusu01, SebzeSepeti01, Tabela01, Mandolin01. Geri koyma yolu aynı.
 - **Efekt ve oyun nesnesi:** bulutlar (sahnede zaten var); Dalga01, deniz üstünde engel olarak oyun sırasında çıkar.
-- **İç mekân ve görev anında çıkanlar:** Gardirop01, Kitaplik01, Koltuk01, Yatak01, Soba01, MudurMasasi01, MudurKoltugu01, BesikMakinesi01, KumandaPaneli01, MasaLambasi01, MantarPano01, DosyaYigini01, Damga01, Mektup01, Caydanlik01, PipKupasi01, FizzberrySisesi01, Mandolin01 ve 02, Tuba01.
+- **İç mekân ve görev anında çıkanlar:** Kitaplik01, Soba01, MudurMasasi01, MudurKoltugu01, BesikMakinesi01, KumandaPaneli01, MasaLambasi01, MantarPano01, DosyaYigini01, Damga01, Mektup01, Caydanlik01, PipKupasi01, FizzberrySisesi01, Mandolin02, Tuba01.
 
 Yer bulunamayan 4 küçük eşya (Plume Square'de bir kiraz ağacı, Hidden Pond'da bir kayık, Rookstone iskele yolunda bir yön direği ve bir halat) konmadı; oyunu etkilemez.

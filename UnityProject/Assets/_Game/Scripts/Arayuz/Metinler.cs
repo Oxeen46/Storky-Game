@@ -19,6 +19,9 @@ public static class Metinler
         // Ana menü (kalan düğmeler duraklatma menüsüyle ortak)
         ["anaMenu.ad"] = "Storky",
         ["anaMenu.oyna"] = "Play",
+        ["anaMenu.devam"] = "Continue",
+        ["anaMenu.yeni"] = "New Game",
+        ["anaMenu.yeniEmin"] = "Start over? Press again",
         ["anaMenu.yukleniyor"] = "Loading...",
         ["anaMenu.gamepad"] = "Gamepad Recommended",
 
@@ -31,7 +34,7 @@ public static class Metinler
         ["nasil.2.baslik"] = "Landing and Crashing",
         ["nasil.2.satirlar"] = "You can land on any solid surface except water: roofs, chimneys, boats, poles.\nSlow down to land ({leftTrigger} brakes). Touching down too fast or hitting a wall head-on is a crash.\nFalling from high up without opening your wings is also a crash. Press {buttonSouth} while falling to open them.\nFalling into water sends you back to your last save point.",
         ["nasil.3.baslik"] = "Saving",
-        ["nasil.3.satirlar"] = "The game saves automatically when you stand still for 1 second or fly into a thermal.",
+        ["nasil.3.satirlar"] = "The game saves automatically: every 5 seconds while you fly over land, and when you stand still for 1 second.\nIt never saves over water. After a crash, and when you continue the game later, you start from the last save point.",
         ["nasil.4.baslik"] = "Thermals",
         ["nasil.4.satirlar"] = "White wind lines spiraling upward are thermals. Fly into one to rise without using stamina.",
         ["nasil.5.baslik"] = "Takeoff and Jumping",

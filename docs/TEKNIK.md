@@ -123,6 +123,8 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 
 **Konma:** dik yamaca (50–70°) yavaşça yaslanan leylek 0,15 sn sonra konar ve aşağı kayar (`yamacaKonmaEgimi`); hareketli eşyaya konulmaz (bölüm 1).
 
+**Checkpoint ve kayıt:** uçarken `havaCheckpointAraligi` (5 sn) dolunca `AltindaUygunYer` bakar (kuru, 30°'den az eğimli, çevresi düz, üstü boş, ağaç altı değil); uygun değilse `havaCheckpointTekrari` (1 sn) sonra yeniden. Dışarıdaki her checkpoint `OyunKaydi`'na geçer: `persistentDataPath/Kayit.json` (editörde `Kayit_Editor.json`), 30 sn'de bir arka planda, menüye dönünce ve kapanırken yazılır. İçeride kapatılan oyun kapının önünde başlar. Tek kayıt vardır; kayıt varken ana menüde Continue ve New Game (iki basış ister, `AnaMenu.YeniOyun`) çıkar. Görev ilerlemesi de `OyunKaydi.Veri`'ye eklenecek. Dosyanın yeri şirket ve oyun adına bağlıdır; adlar değişirse eski kayıt bulunmaz.
+
 **Su:** sıyırma bölgesi modelin boyuna oranla hesaplanır (`suYaklasmaOrani` 0,75). Model tamamen batmadan yanma yok (`suBatmaOrani` 1). Suda dibe basılıp yürünür: `ZeminBul`, `basilanSuDerinligi`'ne (1,6 m; leyleğin boyundan büyük olmalı) kadar suyun dibini verir. Hız derinlikle azalır (`suYavaslamaDerinligi` 1,1 m'de yürüyüşün 0,3'ü), 0,55 m'den sonra damla uyarısı çıkar, tamamen batınca (`Batti`, ~1 m) yanılır. Önü 1,6 m'den derinse leylek kenardan düşer gibi suya düşer. `Kon`'da derinlik ayaktan değil dipten ölçülür, çünkü değme anında ayak ~0,2 m dibin altına iner. Suda dururken checkpoint kaydedilmez. **Suya yakınlık hissi** `Su.shader`'dadır: alçaldıkça sıklaşan kopuk dalga çizgileri (`_DokuBoyu`, `_DokuGucu`), leyleğin su üstündeki gölgesi ve 4 m altında halkalar; leyleğin yerini `LeylekEfektleri` global verir (`_StorkyKus`, `_StorkyKusYon`).
 
 **Ağaç tacı:** `AgacTaci.cs` ve `TacYavaslat`: hız 0,3 sn'de yarıya, en az 6 m/s.
@@ -148,7 +150,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
   - `CanliYonetici`: uzaklık karede 70 canlı ölçülür, yalnız görünenler sıralanır, karede en çok 5 canlının düzeyi değişir. Yeni canlı gelince ya da kamera ışınlanınca tur tek karede biter. 40 m'den uzakta baş çevirme, göz ve ağız hesaplanmaz.
   - `UzakVekiller`: karede en çok 1 ms parça açıp kapatır (`kareBasinaSure`).
   - Çöp toplama elle çağrılır: menüden çıkarken, kapı geçişinde ve kaza kararmasında. `OnGUI` yalnız su damlası varken açıktır.
-  - `GolgelendiriciIsitma` (AnaMenu nesnesinde): derlenmiş oyun kullandığı gölgelendirici durumlarını kapanırken `%USERPROFILE%/AppData/LocalLow/<şirket>/<oyun>/Golgelendirici_*.graphicsstate` dosyasına yazar, sonraki açılışta ana menünün arkasında ısıtır. İlk açılışın da ısınması için bu dosya projeye alınıp `koleksiyon` alanına bağlanır; build'den sonra bütün adalar gezilmiş bir oyunun kaydı alınmalıdır.
+  - `GolgelendiriciIsitma` (AnaMenu nesnesinde): `koleksiyon` alanındaki kaydı ana menünün arkasında ısıtır; alan boşsa ısıtma yapılmaz. Kayıt yalnızca **Development Build**'de toplanır (normal build'de Unity izlemez, dosya boş çıkar): bütün adalar gezilip oyun kapatılınca `%USERPROFILE%/AppData/LocalLow/<şirket>/<oyun>/Golgelendirici_*.graphicsstate` oluşur; projeye alınıp alana bağlanır.
 - **Hata notları:** test edenlerin klasörü `Others/Storky-Others/HataNotlari/<kişi>/`'ye açılır, `Storky/Dunya/Hata notlari` penceresinde listelenir.
 
 ## 6. Build

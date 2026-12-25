@@ -5,11 +5,13 @@ using Cursor = UnityEngine.Cursor;
 
 // Ana menü (Safa, Oturum 41): oyun bununla açılır; sağ altta gamepad simgesi durur (Oturum 42). Arkasında oyundan alınmış bir görüntü durur.
 // Bölgeler bu sırada arkada yüklenir; dünya çizilmez. Play'e basılınca yükleme beklenir ve ekran solarak oyuna geçilir.
-// Duraklatma menüsünden de açılır (Ac); oyun kapanmaz, Play leyleği bıraktığı yerden sürdürür.
+// Duraklatma menüsünden de açılır (Ac); oyun kapanmaz, Continue leyleği bıraktığı yerden sürdürür.
+// Kayıt varsa (OyunKaydi) ilk düğme Continue olur ve son checkpoint'ten başlatır; New Game iki kez basılınca baştan başlatır.
 [RequireComponent(typeof(UIDocument))]
 public class AnaMenu : MonoBehaviour
 {
     enum Asama { Menu, Bekleme, Solma }
+    enum Baslangic { Surdur, Kayit, Yeni }
 
     // Bağlantılar
     [SerializeField] AyarlarMenusu ayarlar;
@@ -32,13 +34,15 @@ public class AnaMenu : MonoBehaviour
     float solma;
     bool odakBekliyor;
     bool ayarlarAcikti;
+    Baslangic baslangic;
+    bool yeniEmin;
     LeylekGiris giris;
     Camera kamera;
     int kameraMaskesi;
 
     // Arayüz öğeleri
     VisualElement kok, icerik, gamepad;
-    Button oyna;
+    Button oyna, yeni;
     Label yukleniyor;
 
     // Kurulum
@@ -65,6 +69,10 @@ public class AnaMenu : MonoBehaviour
         kok.Q<Label>("gamepadYazi").text = Metinler.Al("anaMenu.gamepad");
         yukleniyor.text = Metinler.Al("anaMenu.yukleniyor");
         Bagla(oyna, "anaMenu.oyna", Oyna);
+        yeni = kok.Q<Button>("yeni");
+        Bagla(yeni, "anaMenu.yeni", YeniOyun);
+        yeni.RegisterCallback<BlurEvent>(_ => YeniSor(false));
+        yeni.RegisterCallback<PointerLeaveEvent>(_ => YeniSor(false));
         Bagla(kok.Q<Button>("nasil"), "menu.nasil", () => ayarlar.NasilAc());
         Bagla(kok.Q<Button>("grafik"), "menu.grafik", () => ayarlar.GrafikAc());
         Bagla(kok.Q<Button>("tuslar"), "menu.tuslar", () => ayarlar.TuslarAc());
@@ -79,6 +87,10 @@ public class AnaMenu : MonoBehaviour
             enabled = false;
             return;
         }
+        OyunKaydi.Yaz();
+        oyna.text = Metinler.Al(OyunKaydi.Var ? "anaMenu.devam" : "anaMenu.oyna");
+        yeni.EnableInClassList("gizli", !OyunKaydi.Var);
+        YeniSor(false);
         IcerigiGoster(true);
         yukleniyor.AddToClassList("gizli");
         kok.style.opacity = 1f;
@@ -158,9 +170,25 @@ public class AnaMenu : MonoBehaviour
         }
     }
 
-    public void Oyna()
+    public void Oyna() => Basla(OyunKaydi.Basladi ? Baslangic.Surdur : OyunKaydi.Var ? Baslangic.Kayit : Baslangic.Yeni);
+
+    // Kaydın üstüne yazacağı için ikinci basış ister
+    void YeniOyun()
+    {
+        if (yeniEmin) Basla(Baslangic.Yeni);
+        else YeniSor(true);
+    }
+
+    void YeniSor(bool sor)
+    {
+        yeniEmin = sor;
+        yeni.text = Metinler.Al(sor ? "anaMenu.yeniEmin" : "anaMenu.yeni");
+    }
+
+    void Basla(Baslangic nereden)
     {
         if (!Acik || asama != Asama.Menu) return;
+        baslangic = nereden;
         asama = Asama.Bekleme;
         cizilenKare = 0;
         IcerigiGoster(false);
@@ -172,6 +200,7 @@ public class AnaMenu : MonoBehaviour
     void BeklemeGuncelle()
     {
         if (yukleyici != null && !yukleyici.Hazir || !GolgelendiriciIsitma.Bitti) return;
+        LeylegiKoy();
         KamerayiAc();
         if (++cizilenKare < isinmaKaresi) return;
         GC.Collect();       // yüklemenin çöpü menünün arkasında toplanır
@@ -179,6 +208,22 @@ public class AnaMenu : MonoBehaviour
         solma = 0f;
         yukleniyor.AddToClassList("gizli");
         Time.timeScale = 1f;
+    }
+
+    // Bölgeler yüklendikten sonra bir kez: leylek kayıttaki ya da baştaki yerine konur
+    void LeylegiKoy()
+    {
+        Baslangic nereden = baslangic;
+        baslangic = Baslangic.Surdur;
+        OyunKaydi.Baslat();
+        LeylekHareket leylek = giris != null ? giris.GetComponent<LeylekHareket>() : null;
+        if (nereden == Baslangic.Surdur || leylek == null) return;
+        if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
+        Physics.SyncTransforms();
+        if (nereden == Baslangic.Kayit) leylek.KayittanBasla(OyunKaydi.Konum, OyunKaydi.Yaw);
+        else leylek.BastanBasla();
+        var leylekKamera = FindAnyObjectByType<LeylekKamera>();
+        if (leylekKamera != null) leylekKamera.IsinlanmayaUy(leylek.Yaw);
     }
 
     void SolmaGuncelle()

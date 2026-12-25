@@ -4,6 +4,7 @@
         <ui:VisualElement name="icerik" class="ana-icerik">
             <ui:Label name="ad" class="ana-ad" picking-mode="Ignore" />
             <ui:Button name="oyna" class="ana-dugme ana-oyna" />
+            <ui:Button name="yeni" class="ana-dugme" />
             <ui:Button name="nasil" class="ana-dugme" />
             <ui:Button name="grafik" class="ana-dugme" />
             <ui:Button name="tuslar" class="ana-dugme" />

@@ -96,6 +96,7 @@ public class IcMekanGecisi : MonoBehaviour
             Shader.SetGlobalVector(idIcKonum, Vector3.up * icYukseklik);
             SceneManager.SetActiveScene(ic);
             leylek.IcMekan = true;
+            OyunKaydi.KonumVer(kapi.Varis, kapi.VarisYaw);   // içerideyken kapatılan oyun kapının önünde başlar
             leylek.KosmaKapali = !sahne.kosmaAcik;
             LambaIsigi(true);
             kamera.IcMekan(true, sahne.kameraMesafe);
