@@ -8,11 +8,13 @@ using UnityEngine;
 // Her saniye bir satır (konum, bölge, durum, FPS, kare süreleri); takılma olunca ayrıca hemen bir satır yazar.
 // Yer: derlemede exe'nin yanındaki Olcumler klasörü. Editörde kayıt tutulmaz.
 // Dosya: Olcum_YYYY-MM-DD_HH-mm-ss.csv, ayırıcı ";", ondalık nokta.
+// Saniyede bir diske yazılır; düzgün kapanışta son satır "# Kapanis" olur. Bir öncekinde o satır yoksa oyun çökmüş sayılır:
+// açılışta önceki oturumun günlüğü ve çökme klasörü Olcumler/Cokme_* içine kopyalanır.
 public class OlcumKaydi : MonoBehaviour
 {
     // Ayarlar
     const float satirAraligi = 1f;     // sn
-    const float bosaltmaAraligi = 5f;  // sn
+    const string kapanisIzi = "# Kapanis";
     const string baslik = "Zaman;Tur;Bolge;X;Y;Z;YerUstu;Hiz;Durum;IcMekan;FPS;OrtMs;EnKotuMs;Low1;Low01;CpuMs;RenderMs;GpuMs;Takilma";
 
     // Durum
@@ -20,7 +22,7 @@ public class OlcumKaydi : MonoBehaviour
     StreamWriter yazici;
     readonly StringBuilder satir = new StringBuilder(256);
     LeylekHareket leylek;
-    float saniyeSayaci, bosaltmaSayaci;
+    float saniyeSayaci;
 
     static readonly CultureInfo kultur = CultureInfo.InvariantCulture;
 
@@ -44,6 +46,7 @@ public class OlcumKaydi : MonoBehaviour
         {
             string klasor = KayitKlasoru();
             Directory.CreateDirectory(klasor);
+            CokmeyiTopla(klasor);
             string ad = "Olcum_" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss", kultur) + ".csv";
             var akis = new FileStream(Path.Combine(klasor, ad), FileMode.Create, FileAccess.Write, FileShare.Read);
             yazici = new StreamWriter(akis, new UTF8Encoding(false), 8192);
@@ -74,7 +77,7 @@ public class OlcumKaydi : MonoBehaviour
     void Kapat()
     {
         if (yazici == null) return;
-        try { yazici.Flush(); yazici.Dispose(); }
+        try { yazici.WriteLine(kapanisIzi + " " + Time.realtimeSinceStartup.ToString("0.0", kultur)); yazici.Dispose(); }
         catch (Exception h) { Debug.LogWarning("OlcumKaydi: kayıt kapatılamadı: " + h.Message); }
         yazici = null;
     }
@@ -91,14 +94,6 @@ public class OlcumKaydi : MonoBehaviour
             saniyeSayaci -= satirAraligi;
             if (saniyeSayaci > satirAraligi) saniyeSayaci = 0f;
             SatirYaz("saniye", 0f);
-        }
-
-        bosaltmaSayaci += dt;
-        if (bosaltmaSayaci >= bosaltmaAraligi)
-        {
-            bosaltmaSayaci = 0f;
-            try { yazici.Flush(); }
-            catch (Exception h) { Debug.LogWarning("OlcumKaydi: yazılamadı: " + h.Message); Kapat(); }
         }
     }
 
@@ -143,8 +138,54 @@ public class OlcumKaydi : MonoBehaviour
         satir.Append(KareOlcer.GpuMs.ToString("0.00", kultur)).Append(';');
         satir.Append(KareOlcer.TakilmaSayisi.ToString(kultur));
 
-        try { yazici.WriteLine(satir.ToString()); }
-        catch (Exception h) { Debug.LogWarning("OlcumKaydi: yazılamadı: " + h.Message); Kapat(); }
+        try { yazici.WriteLine(satir.ToString()); yazici.Flush(); }
+        catch (Exception h) { Debug.LogWarning("OlcumKaydi: yazılamadı: " + h.Message); yazici = null; }
+    }
+
+    // Çökme izi: son ölçüm dosyası kapanışsız bitmişse önceki oturumun günlüğünü ve çökme klasörlerini yanına alır
+    static void CokmeyiTopla(string klasor)
+    {
+        try
+        {
+            string[] eskiler = Directory.GetFiles(klasor, "Olcum_*.csv");
+            if (eskiler.Length == 0) return;
+            Array.Sort(eskiler, StringComparer.Ordinal);
+            string son = eskiler[eskiler.Length - 1];
+            if (SonSatir(son).StartsWith(kapanisIzi, StringComparison.Ordinal)) return;
+
+            string hedef = Path.Combine(klasor, "Cokme_" + Path.GetFileNameWithoutExtension(son).Substring("Olcum_".Length));
+            if (Directory.Exists(hedef)) return;
+            Directory.CreateDirectory(hedef);
+
+            string gunluk = Application.consoleLogPath;
+            if (!string.IsNullOrEmpty(gunluk))
+            {
+                string onceki = Path.Combine(Path.GetDirectoryName(gunluk), "Player-prev.log");
+                if (File.Exists(onceki)) File.Copy(onceki, Path.Combine(hedef, "Player-prev.log"), true);
+            }
+
+            // Yalnızca o oturumda oluşan çökme klasörleri (Unity: %TEMP%/<şirket>/<oyun>/Crashes)
+            string cokmeler = Path.Combine(Application.temporaryCachePath, "Crashes");
+            if (!Directory.Exists(cokmeler)) return;
+            DateTime bas = File.GetCreationTime(son);
+            foreach (string c in Directory.GetDirectories(cokmeler))
+            {
+                if (Directory.GetLastWriteTime(c) < bas) continue;
+                string alt = Path.Combine(hedef, Path.GetFileName(c));
+                Directory.CreateDirectory(alt);
+                foreach (string d in Directory.GetFiles(c)) File.Copy(d, Path.Combine(alt, Path.GetFileName(d)), true);
+            }
+        }
+        catch (Exception h) { Debug.LogWarning("OlcumKaydi: çökme izi toplanamadı: " + h.Message); }
+    }
+
+    static string SonSatir(string yol)
+    {
+        using var akis = new FileStream(yol, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        akis.Seek(-Math.Min(akis.Length, 512), SeekOrigin.End);
+        using var okuyucu = new StreamReader(akis);
+        string[] satirlar = okuyucu.ReadToEnd().Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+        return satirlar.Length > 0 ? satirlar[satirlar.Length - 1] : "";
     }
 
     // Sistem bilgisi: bir kez, # ile başlayan yorum satırı
