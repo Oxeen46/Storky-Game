@@ -1,6 +1,6 @@
 # Storky · Toplu iş planı (Oturum 46)
 
-**Durum:** plan; Safa onaylayana kadar hiçbir işe başlanmaz. İşler bitince bu belge silinir, kalıcı bilgi TEKNIK ve KARARLAR'a geçer.
+**Durum:** kararlar tamam; Safa "başla" deyince 1. adımdan başlanır. İşler bitince bu belge silinir, kalıcı bilgi TEKNIK ve KARARLAR'a geçer.
 
 Kural: Safa istemeden build alınmaz. Her adım ayrı commit olur ve oyunda denenir.
 
@@ -89,19 +89,18 @@ Kişi boyunu korur: kapıya doğru son adımını atarken ~0,4 sn'de solar, çı
 
 ### Karakter çarpışması (1)
 
-**Konuşuluyor; karar değil.** Safa katı karakter istiyor: dünya geniş, sıkışma nadir. Öneri:
+**Karar (Safa, Oturum 46):** karakterler katı olur; dünya geniş, sıkışma nadir. Karaktere çarpmak hiçbir hızda yakmaz.
 
 | Durum | Ne olur |
 | --- | --- |
 | Yerde yürürken ya da koşarken | Karakter katıdır; Storky durur ya da yanından kayar. Yürüyen şimdiki gibi durur, sonra yanından dolaşır. |
-| Havada 16 m/s ve altında | Duvar gibi: yanma yok, Storky yanından kayar. Karakterin üstüne konulmaz. |
-| Havada 16 m/s üstünde | Storky yanar (duvarla aynı kural). Karakter devrilmez, yalnızca şimdiki tepkisini verir. |
+| Havada, her hızda | Storky yanından kayar, yanma yok. Karakter devrilmez, şimdiki tepkisini verir. Karakterin üstüne konulmaz. |
 | Uçan kuşlar | Katı olmaz. |
 
 - Kenara kaçma hareketi yapılmaz: oturan, satıcı ve balıkçı kaçamaz, yeni animasyon ister.
 - Sıkışma önlemi: iç içe kalınırsa o karakterin çarpışması ayrılana kadar kapanır; kapıda solan karakter katı değildir.
 - Yalnızca Storky'nin yakınındakilerin çarpışması açılır.
-- Onaylanırsa MODEL_STANDARDI'ndaki "Kalabalık: çarpışma yok" satırı değişir.
+- İş yapılınca MODEL_STANDARDI'ndaki "Kalabalık: çarpışma yok" satırı değişir.
 
 ## 5. Kayıt yuvaları ve How to Play
 
@@ -133,6 +132,6 @@ Kişi boyunu korur: kapıya doğru son adımını atarken ~0,4 sn'de solar, çı
 - 4 kayıt yuvası; silme onay ister.
 - Development Build alınmaz.
 - Sokak ağı planı kabul edildi.
-- **Açık:** karakter çarpışması (bölüm 4).
+- Karakterler katı, çarpınca yanma yok (bölüm 4).
 
-Blender yalnızca 2. adımda gerekir: Safa açar, eklentide Connect'e basar.
+Blender yalnızca 2. adımda gerekir: ajan açar (Safa izin verdi); bağlantı kendiliğinden gelmezse Safa'ya söylenir.

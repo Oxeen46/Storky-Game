@@ -91,7 +91,7 @@ Oturum 46'da 26 maddelik liste büyük ölçüde denendi ve beğenildi; kalanlar
 - **GDD düzenlenecek (Safa, Oturum 43):** şirket içi terfi rekabetini anlatıyor; hikâyenin son hâlinde yok, tek rakip Baby Basket. Aynı anda AGENTS ve KARARLAR'daki kaynak sırası da ele alınır (öneri: KARARLAR, GDD'nin üstüne çıksın).
 
 **Safa'nın istekleri (Oturum 46)**
-- **Toplu iş planı:** [TOPLU_IS_PLANI](TOPLU_IS_PLANI.md); çökme izi, 19 hata notu, oturanlar, sokak ağı, kayıt yuvaları, How to Play ve optimizasyon. Safa onaylamadan başlanmaz.
+- **Toplu iş planı:** [TOPLU_IS_PLANI](TOPLU_IS_PLANI.md); çökme izi, 19 hata notu, oturanlar, sokak ağı, kayıt yuvaları, How to Play ve optimizasyon. Kararlar tamam; Safa "başla" deyince başlanır.
 - **Çökme:** Oturum 45 build'i bir bilgisayarda 5 kez oynarken kesildi; Safa'nın iki bilgisayarında çökmedi. Yeni build'de yeniden denenecek.
 
 **Leylek (Safa, Oturum 45)**
