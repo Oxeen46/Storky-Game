@@ -7,10 +7,6 @@
     overflow: hidden;
 }
 
-.cr-kararti {
-    background-color: rgb(0, 0, 0);
-}
-
 .cr-kagit {
     position: absolute;
     background-color: rgb(248, 239, 219);
@@ -26,14 +22,8 @@
     transform-origin: 0 0;
 }
 
-/* Panel */
+/* Panel. Gölge yalnızca sağ ve alt şerittir; içi boştur ki pencereden oyun görünsün */
 .cr-golge {
-    position: absolute;
-    background-color: rgb(222, 205, 172);
-}
-
-/* Canlı pencerenin gölgesi yalnızca sağ ve alt şerittir; içi oyunu örtmez */
-.cr-golge-canli {
     position: absolute;
     border-right-width: 9px;
     border-bottom-width: 11px;
@@ -74,7 +64,7 @@
     color: rgba(18, 21, 33, 0.25);
 }
 
-/* Yazılar */
+/* Yazılar: balon ve anlatıcı Comic Neue, ses yazısı ve levha Bangers */
 .cr-yazi {
     position: absolute;
     translate: -50% -50%;
@@ -87,6 +77,7 @@
     padding: 0;
     white-space: normal;
     -unity-text-align: middle-center;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
     color: rgb(18, 21, 33);
 }
 
@@ -95,8 +86,7 @@
 }
 
 .cr-konusma .cr-metin {
-    font-size: 27px;
-    -unity-font-style: bold-and-italic;
+    font-size: 31px;
 }
 
 .cr-bagirma {
@@ -104,8 +94,8 @@
 }
 
 .cr-bagirma .cr-metin {
-    font-size: 38px;
-    -unity-font-style: bold-and-italic;
+    font-size: 50px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
 }
 
 .cr-anlatici {
@@ -116,14 +106,14 @@
 }
 
 .cr-anlatici .cr-metin {
-    font-size: 28px;
-    -unity-font-style: italic;
+    font-size: 32px;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-BoldItalic.ttf");
 }
 
 .cr-ses .cr-metin {
-    font-size: 92px;
+    font-size: 110px;
     white-space: nowrap;
-    -unity-font-style: bold-and-italic;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
     color: rgb(255, 196, 40);
     -unity-text-outline-width: 4px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -131,13 +121,28 @@
 }
 
 .cr-logo .cr-metin {
-    font-size: 170px;
-    -unity-font-style: bold;
+    font-size: 200px;
     letter-spacing: 6px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
     color: rgb(255, 250, 236);
     -unity-text-outline-width: 5px;
     -unity-text-outline-color: rgb(18, 21, 33);
     text-shadow: 7px 9px 0 rgb(217, 98, 52);
+}
+
+.cr-tabela {
+    padding: 10px 26px;
+    border-width: 5px;
+    border-color: rgb(255, 250, 236);
+    background-color: rgb(178, 52, 38);
+}
+
+.cr-tabela .cr-metin {
+    font-size: 84px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(255, 250, 236);
 }
 
 /* Alt köşedeki tuş yazısı */
@@ -151,7 +156,8 @@
 .cr-ipucu-yazi {
     margin: 0;
     padding: 0 6px;
-    font-size: 21px;
+    font-size: 23px;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
     white-space: nowrap;
     color: rgb(92, 82, 66);
 }

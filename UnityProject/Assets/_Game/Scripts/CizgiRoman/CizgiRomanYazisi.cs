@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-// Çizgi roman yazısı: balon, köşeli balon, anlatıcı kutusu, ses yazısı ya da oyunun adı. Balonun şekli yazının boyuna göre çizilir.
+// Çizgi roman yazısı: balon, köşeli balon, anlatıcı kutusu, ses yazısı, oyunun adı ya da yer levhası. Balonun şekli yazının boyuna göre çizilir.
 public class CizgiRomanYazisi : VisualElement
 {
     static readonly Color cizgiRengi = new Color(0.07f, 0.08f, 0.13f);
@@ -22,7 +22,7 @@ public class CizgiRomanYazisi : VisualElement
         style.rotate = new Rotate(veri.egim);
 
         string metin = Metinler.Al(veri.metin);
-        var yazi = new Label(tur == CizgiRomanVerisi.YaziTuru.Anlatici ? metin : metin.ToUpperInvariant()) { pickingMode = PickingMode.Ignore };
+        var yazi = new Label(tur == CizgiRomanVerisi.YaziTuru.Anlatici || tur == CizgiRomanVerisi.YaziTuru.Tabela ? metin : metin.ToUpperInvariant()) { pickingMode = PickingMode.Ignore };
         yazi.AddToClassList("cr-metin");
         yazi.style.maxWidth = veri.genislik;
         if (veri.boyut > 0f) yazi.style.fontSize = veri.boyut;

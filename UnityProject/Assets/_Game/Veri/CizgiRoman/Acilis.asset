@@ -32,6 +32,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        birlikte: 0
     - ad: Acilis_2
       yer:
         serializedVersion: 2
@@ -50,6 +51,7 @@ MonoBehaviour:
         genislik: 270
         boyut: 0
         egim: 0
+        birlikte: 0
     - ad: Acilis_3
       yer:
         serializedVersion: 2
@@ -68,6 +70,7 @@ MonoBehaviour:
         genislik: 260
         boyut: 0
         egim: 0
+        birlikte: 0
     - ad: Acilis_4
       yer:
         serializedVersion: 2
@@ -86,6 +89,7 @@ MonoBehaviour:
         genislik: 560
         boyut: 0
         egim: 0
+        birlikte: 0
       - tur: 3
         metin: cr.acilis.4ses
         yer: {x: 0.2, y: 0.72}
@@ -93,6 +97,7 @@ MonoBehaviour:
         genislik: 500
         boyut: 0
         egim: -12
+        birlikte: 1
   - paneller:
     - ad: Acilis_5
       yer:
@@ -112,6 +117,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        birlikte: 0
     - ad: Acilis_6
       yer:
         serializedVersion: 2
@@ -123,37 +129,20 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
-      - tur: 4
-        metin: anaMenu.ad
-        yer: {x: 0.5, y: 0.78}
+      - tur: 5
+        metin: cr.acilis.6
+        yer: {x: 0.25, y: 0.8}
         kuyruk: {x: 0.5, y: 0.5}
-        genislik: 1000
+        genislik: 700
         boyut: 0
-        egim: -4
-    - ad: Acilis_7
+        egim: 0
+        birlikte: 0
+    - ad: Oyun
       yer:
         serializedVersion: 2
         x: 44
         y: 546
-        width: 760
-        height: 490
-      resim: {fileID: 2800000, guid: 0be2e8d06d3fc9644bc5b7322a80f0f3, type: 3}
-      canli: 0
-      kayma: {x: 0.03, y: -0.02}
-      yazilar:
-      - tur: 3
-        metin: cr.acilis.7
-        yer: {x: 0.5, y: 0.9}
-        kuyruk: {x: 0.5, y: 0.5}
-        genislik: 760
-        boyut: 58
-        egim: -5
-    - ad: Oyun
-      yer:
-        serializedVersion: 2
-        x: 828
-        y: 546
-        width: 1048
+        width: 1832
         height: 490
       resim: {fileID: 0}
       canli: 1

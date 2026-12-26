@@ -32,6 +32,7 @@ MonoBehaviour:
         genislik: 420
         boyut: 0
         egim: 0
+        birlikte: 0
     - ad: 
       yer:
         serializedVersion: 2
@@ -50,6 +51,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        birlikte: 0
       - tur: 1
         metin: cr.sablon.cevap
         yer: {x: 0.64, y: 0.52}
@@ -57,6 +59,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        birlikte: 0
     - ad: 
       yer:
         serializedVersion: 2
@@ -75,6 +78,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        birlikte: 0
     - ad: 
       yer:
         serializedVersion: 2
@@ -91,8 +95,9 @@ MonoBehaviour:
         yer: {x: 0.5, y: 0.45}
         kuyruk: {x: 0.5, y: 0.5}
         genislik: 900
-        boyut: 170
+        boyut: 210
         egim: -9
+        birlikte: 1
   - paneller:
     - ad: 
       yer:
@@ -112,6 +117,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        birlikte: 0
     - ad: Oyun
       yer:
         serializedVersion: 2
@@ -130,3 +136,4 @@ MonoBehaviour:
         genislik: 620
         boyut: 0
         egim: 0
+        birlikte: 0

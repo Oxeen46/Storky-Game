@@ -8,9 +8,9 @@ public static class BolumKur
 {
     const string veriYolu = "Assets/_Game/Veri/CizgiRoman/", resimYolu = "Assets/_Game/Textures/CizgiRoman/";
 
-    // Yazım kısaltmaları: Y = yazı, P = panel (sol, üst, genişlik, yükseklik)
+    // Ses yazısı öncekiyle aynı basışta gelir, balon kendi basışını bekler. Yazım kısaltmaları: Y = yazı, P = panel (sol, üst, genişlik, yükseklik)
     static V.Yazi Y(T tur, string metin, float x, float y, float kx = 0.5f, float ky = 0.5f, float en = 340, float egim = 0, float boyut = 0) =>
-        new V.Yazi { tur = tur, metin = metin, yer = new Vector2(x, y), kuyruk = new Vector2(kx, ky), genislik = en, egim = egim, boyut = boyut };
+        new V.Yazi { tur = tur, metin = metin, yer = new Vector2(x, y), kuyruk = new Vector2(kx, ky), genislik = en, egim = egim, boyut = boyut, birlikte = tur == T.Ses };
     static V.Panel P(string ad, float x, float y, float en, float boy, params V.Yazi[] yazilar) =>
         new V.Panel { ad = ad, yer = new Rect(x, y, en, boy), resim = Resim(ad), yazilar = yazilar, kayma = new Vector2(0.03f, -0.02f) };
     static V.Panel Canli(float x, float y, float en, float boy, params V.Yazi[] yazilar) =>
@@ -25,7 +25,7 @@ public static class BolumKur
             S(P("", 44, 40, 1080, 480, Y(T.Anlatici, "cr.sablon.anlatici", 0.24f, 0.1f, en: 420)),
               P("", 1148, 40, 728, 480, Y(T.Konusma, "cr.sablon.konusma", 0.36f, 0.2f, 0.25f, 0.75f), Y(T.Konusma, "cr.sablon.cevap", 0.64f, 0.52f, 0.8f, 0.95f)),
               P("", 44, 546, 640, 490, Y(T.Bagirma, "cr.sablon.bagirma", 0.5f, 0.3f, 0.35f, 0.8f)),
-              P("", 708, 546, 1168, 490, Y(T.Ses, "cr.sablon.ses", 0.5f, 0.45f, en: 900, egim: -9, boyut: 170))),
+              P("", 708, 546, 1168, 490, Y(T.Ses, "cr.sablon.ses", 0.5f, 0.45f, en: 900, egim: -9, boyut: 210))),
             S(P("", 44, 40, 560, 996, Y(T.Anlatici, "cr.sablon.sayfa2", 0.5f, 0.07f)),
               Canli(628, 40, 1248, 996, Y(T.Anlatici, "cr.sablon.canli", 0.5f, 0.93f, en: 620))),
         },
@@ -36,16 +36,15 @@ public static class BolumKur
               P("Acilis_3", 44, 546, 678, 490, Y(T.Konusma, "cr.acilis.3", 0.25f, 0.2f, 0.56f, 0.4f, 260)),
               P("Acilis_4", 746, 546, 1130, 490, Y(T.Anlatici, "cr.acilis.4", 0.27f, 0.1f, en: 560), Y(T.Ses, "cr.acilis.4ses", 0.2f, 0.72f, en: 500, egim: -12))),
             S(P("Acilis_5", 44, 40, 760, 480, Y(T.Anlatici, "cr.acilis.5", 0.5f, 0.88f)),
-              P("Acilis_6", 828, 40, 1048, 480, Y(T.Logo, "anaMenu.ad", 0.5f, 0.78f, en: 1000, egim: -4)),
-              P("Acilis_7", 44, 546, 760, 490, Y(T.Ses, "cr.acilis.7", 0.5f, 0.9f, en: 760, egim: -5, boyut: 58)),
-              Canli(828, 546, 1048, 490)),
+              P("Acilis_6", 828, 40, 1048, 480, Y(T.Tabela, "cr.acilis.6", 0.25f, 0.8f, en: 700)),
+              Canli(44, 546, 1832, 490)),
         },
         ["M1_Tur"] = () => new[]
         {
             S(P("M1_1", 44, 40, 800, 480, Y(T.Konusma, "cr.m1.1", 0.52f, 0.11f, 0.41f, 0.5f, 520)),
               P("M1_2", 868, 40, 1008, 480, Y(T.Konusma, "cr.m1.2", 0.46f, 0.13f, 0.41f, 0.5f, 460)),
               P("M1_3", 44, 546, 620, 490, Y(T.Konusma, "cr.m1.3", 0.64f, 0.14f, 0.56f, 0.44f, 400)),
-              P("M1_4", 688, 546, 330, 490, Y(T.Ses, "cr.m1.4ses", 0.5f, 0.14f, en: 400, egim: -8, boyut: 72)),
+              P("M1_4", 688, 546, 330, 490, Y(T.Ses, "cr.m1.4ses", 0.5f, 0.14f, en: 400, egim: -8, boyut: 92)),
               P("M1_5", 1042, 546, 400, 490, Y(T.Konusma, "cr.m1.5", 0.5f, 0.86f, -0.05f, 0.5f, 310)),
               Canli(1466, 546, 410, 490)),
         },

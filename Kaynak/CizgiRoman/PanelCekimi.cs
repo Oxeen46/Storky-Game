@@ -47,13 +47,6 @@ public static class PanelCekimi
         g.transform.SetPositionAndRotation(y, d);
     }
     static void GagaAc(GameObject g, float derece = 22) => Kemik(g, "GagaAlt").Rotate(g.transform.right, derece, Space.World);
-    // Yalnızca göz kapağı kapanır; gövde pozu korunur
-    static void GozKapa(GameObject g)
-    {
-        var hepsi = g.GetComponentsInChildren<Transform>(true); var poz = hepsi.Select(t => (t.localPosition, t.localRotation, t.localScale)).ToArray();
-        klipLeylek["GozKirpma"].SampleAnimation(g, klipLeylek["GozKirpma"].length * 0.5f);
-        for (int i = 0; i < hepsi.Length; i++) if (!hepsi[i].name.StartsWith("GozKapagi")) { hepsi[i].localPosition = poz[i].Item1; hepsi[i].localRotation = poz[i].Item2; hepsi[i].localScale = poz[i].Item3; }
-    }
     static void Lamba(Vector3 yer, Color renk, float guc, float menzil)
     {
         var g = new GameObject("GeciciLamba"); gecici.Add(g); g.transform.position = yer; var l = g.AddComponent<Light>(); l.type = LightType.Point; l.color = renk; l.intensity = guc; l.range = menzil; l.shadows = LightShadows.None;
@@ -141,12 +134,6 @@ public static class PanelCekimi
             var ileri = (fab + Vector3.up * 14 - yer).normalized; var sag = Vector3.Cross(Vector3.up, ileri).normalized;
             var s = Storky(yer + ileri * 3.6f + sag * 0.3f + Vector3.up * 0.28f, Quaternion.LookRotation(sag - ileri * 0.9f).eulerAngles.y, "Suzulme", 0.5f, true, true); s.transform.rotation *= Quaternion.Euler(-10, 0, -16);
             await Cek("Acilis_6", 1048, 480, yer, fab + Vector3.up * 14, 50);
-        },
-        ["Acilis_7"] = async () =>
-        {
-            await Kapidan("StorkyEviIc"); var yatak = Bul("KusYuvaYatak01", new Vector3(-3, 200, 0)).position; var calar = Bul("CalarSaat01", yatak); var saat = calar.position; calar.rotation = Quaternion.Euler(0, 48, 0);
-            var s = Storky(yatak + new Vector3(-0.1f, 0.22f, 0.05f), 70, "Oturma", 1f); GozKapa(s); Egil(s, "Boyun1", Vector3.right, 48); Egil(s, "Boyun2", Vector3.right, 30); Egil(s, "Bas", Vector3.right, 12); GagaAc(s, 16);
-            await Cek("Acilis_7", 760, 490, saat + new Vector3(0.95f, 0.55f, 1.05f), saat + new Vector3(0.12f, 0.08f, -0.55f), 52); await Disari();
         },
         ["M1_1"] = async () =>
         {

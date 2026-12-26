@@ -26,13 +26,13 @@ Her işte bu dosya okunur. [DURUM](docs/DURUM.md)'u oturum başında yalnızca a
 | --- | --- |
 | 3D model, doku, palet, iskelet, animasyon | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) ilk sayfası ve oradaki tabloda işine denk gelen bölümler · Storky ve leyleklerde [TEKNIK](docs/TEKNIK.md) bölüm 2 · Karakter veya animasyonsa [KARAKTERLER](docs/KARAKTERLER.md) · [KARARLAR](docs/KARARLAR.md): Genel (görsel yön, renk paleti, ölçek, karakter görünüşü, hazır modeller) ve Çalışma düzeni (model onayı, model üretimi) ve Dünya · Karakterse [HIKAYE](docs/HIKAYE.md) bölüm 4 ve 23 |
 | Uçuş, yerde hareket, kamera, kontroller | [KARARLAR](docs/KARARLAR.md): Uçuş, Stamina ve termik, Kontroller ve kamera, Yerde hareket, Başarısızlık ve kayıt, Reddedilenler · [TEKNIK](docs/TEKNIK.md) bölüm 3 |
-| Görev, diyalog, hikâye, mini oyun | [HIKAYE](docs/HIKAYE.md) ilgili bölüm ve bölüm 13 (yapı taşları) · [KARARLAR](docs/KARARLAR.md): Oyun ve görevler |
+| Görev, diyalog, hikâye, mini oyun | [HIKAYE](docs/HIKAYE.md) ilgili bölüm ve bölüm 13 (yapı taşları) · [ANLATIM](docs/ANLATIM.md) · [KARARLAR](docs/KARARLAR.md): Oyun ve görevler |
 | Arayüz, menü, harita | [KARARLAR](docs/KARARLAR.md): Arayüz, Genel (oyun dili, geniş ekran) · [HIKAYE](docs/HIKAYE.md) bölüm 15–16 · [TEKNIK](docs/TEKNIK.md) bölüm 4 |
 | Dünya, ada, yerleşim, arazi | [KARARLAR](docs/KARARLAR.md): Dünya · [YERLESTIRME](docs/YERLESTIRME.md) (Unity'de dizme kuralları) · [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 3, 4, 9, 10 · [TEKNIK](docs/TEKNIK.md) bölüm 1 · [HIKAYE](docs/HIKAYE.md) bölüm 3 ve 20 |
 | Işık, son işlem, grafik ayarları, performans | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 2, 5, 14 · [KARARLAR](docs/KARARLAR.md): Genel (gün saati, grafik ayarları, test donanımı) · [TEKNIK](docs/TEKNIK.md) bölüm 5 |
 | Test, ölçüm, build | [TEKNIK](docs/TEKNIK.md) bölüm 5, 6, 8 |
 | Ses ve müzik | [KARARLAR](docs/KARARLAR.md): Çalışma düzeni (ses üretimi) · [GDD](docs/Storky_GDD.pdf) bölüm 10 |
-| Çizgi roman sayfaları | [HIKAYE](docs/HIKAYE.md) bölüm 6 ve ilgili görev · [KARARLAR](docs/KARARLAR.md): Genel (anlatım) |
+| Çizgi roman sayfaları | [ANLATIM](docs/ANLATIM.md) · [HIKAYE](docs/HIKAYE.md) bölüm 6 ve ilgili görev · [KARARLAR](docs/KARARLAR.md): Genel (anlatım) |
 | Konsept ve referans görsel | [MODEL_STANDARDI](docs/MODEL_STANDARDI.md) bölüm 2 · [KARARLAR](docs/KARARLAR.md): Genel (görsel yön, ada renk kimliği, karakter görünüşü) |
 | Çalışma düzeni, araçlar, harcama | [CLAUDE.md](CLAUDE.md) · [KARARLAR](docs/KARARLAR.md): Çalışma düzeni |
 
@@ -47,5 +47,6 @@ Her işte bu dosya okunur. [DURUM](docs/DURUM.md)'u oturum başında yalnızca a
 | [KARAKTERLER](docs/KARAKTERLER.md) | Karakter listesi, iskeletler, klipler, üretim sırası |
 | [YERLESTIRME](docs/YERLESTIRME.md) | Dünya planının Unity'de nasıl dizileceği |
 | [HIKAYE](docs/HIKAYE.md) | Hikâye, karakterler, görevler, yan içerik |
+| [ANLATIM](docs/ANLATIM.md) | Oyuncunun hikâyeyi ne zaman, neyle gördüğü; çizgi roman sayfalarının kuralları |
 | [GDD](docs/Storky_GDD.pdf) | Oyunun genel tanımı (bilerek yüzeysel) |
 | [oturumlar](docs/oturumlar/) | Her oturumda ne yapıldığı |

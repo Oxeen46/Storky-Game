@@ -73,7 +73,7 @@ public static class Metinler
         ["cr.acilis.4"] = "Every grown-up thinks it's just a bedtime story.",
         ["cr.acilis.4ses"] = "Zzz...",
         ["cr.acilis.5"] = "It isn't.",
-        ["cr.acilis.7"] = "Cock-a-doodle-doo!",
+        ["cr.acilis.6"] = "StorkWorks\n<size=45%>Baby Production Plant</size>",
         ["cr.m1.1"] = "Hey there, you must be the new guy. Come on, I'll show you around.",
         ["cr.m1.2"] = "Anyway, darling, I'm Janice. I work in Feather Resources.",
         ["cr.m1.3"] = "If you do your job well, we won't have to see much of each other.",

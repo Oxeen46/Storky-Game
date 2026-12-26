@@ -1734,7 +1734,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3f5c13e434f45bd40ae5900fed704db0, type: 2}
   - {fileID: 11400000, guid: 4e912321a65f8a541b68c51f9f6c19ac, type: 2}
   testSurumu: 1
-  kararmaSuresi: 0.35
+  kuculmeSuresi: 1.1
+  solmaSuresi: 0.45
   panelSuresi: 0.28
   yaziAraligi: 0.35
   yaziSuresi: 0.2
