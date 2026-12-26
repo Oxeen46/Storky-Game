@@ -1,6 +1,6 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 47](oturumlar/Oturum-46-50/Oturum-47.md) · Neon düzeni, KARARLAR ve DURUM sadeleşti, kural dosyaları güncellendi
+**Son oturum:** [Oturum 48](oturumlar/Oturum-46-50/Oturum-48.md) · Anlatım kuruldu, ana hikâyenin tamamı ve teslimat panosu oyunda
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
@@ -20,9 +20,10 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 ## Sıradaki işler
 
-1. Safa ana hikâyeyi baştan sona oynar; notlarına göre sayfa, süre ve çekim düzeltmeleri.
-2. Yan görevler (20) ve mini oyunlar (8) (HIKAYE bölüm 18–19). Başlamadan aşağıdaki "Görevler bağlanırken bakılacak" kararları gerekir. M3 sabahı Pip'in mini oyunları tanıtması da onlarla gelir.
-3. Duraklatma ekranındaki görev ve pano bilgisi, kartpostallar.
+1. Safa ve arkadaşı ana hikâyeyi oynayıp not alıyor; notlara göre sayfa, süre ve çekim düzeltmeleri.
+2. **Optimizasyon (Safa, Oturum 48): sonraki oturumda, build almadan önce yapılacak.** Önce ölçüm, sonra düzeltme; başlangıç noktası [OPTIMIZASYON](OPTIMIZASYON.md). Oturum 48'de eklenenler de ölçülür: gece ve yanan pencereler, çizgi roman görselleri (bellek), görev efektleri.
+3. Yan görevler (20) ve mini oyunlar (8) (HIKAYE bölüm 18–19). Başlamadan aşağıdaki "Görevler bağlanırken bakılacak" kararları gerekir. M3 sabahı Pip'in mini oyunları tanıtması da onlarla gelir.
+4. Duraklatma ekranındaki görev ve pano bilgisi, kartpostallar.
 
 ## Yol haritası (Safa, Oturum 42)
 
@@ -73,7 +74,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 
 ## Bekleyen testler (Safa)
 
-**Safa**
+**Safa ve arkadaşı**
 0. Ana hikâye baştan sona: yeni oyun, M1–M9, final, pano. Takılma, süreler (M7, pano), M4 kovalama hızı, M9 ışıkları, sayfaların okunuşu.
 1. Sallanan tekneler (6 tane, F3 haritasından ışınlanılabilir). Uçarak konmaya çalış: Storky yana kaymalı. İskeleden zıplayınca üstünde durabilir.
    - Villamar limanı, iskelelerin yanı: 3 balıkçı teknesi (x 2097, z −134 ve −148; x 2166, z −79).
@@ -84,7 +85,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 1. Sokaklar: kalabalık, yürüyüş hızı (`Yuruyen.tempo` 1,35), kapıda solma; uzun oynayınca belli olur.
 2. Eski hata notu yerleri; yeni not gelirse bakılır.
 
-**Sıradaki build'de** (build'i Safa ister)
+**Sıradaki build'de** (build'i Safa ister; önce optimizasyon)
 1. Stamina halkası düzeltmesi: laptopta FPS düşüşü bitti mi; RX 560'ta FPS (önceki ortalama 90–100). Ayrıntı [OPTIMIZASYON](OPTIMIZASYON.md).
 2. Klavyeyle oynarken takılma; adalar arasında uçuşta geçişler.
 

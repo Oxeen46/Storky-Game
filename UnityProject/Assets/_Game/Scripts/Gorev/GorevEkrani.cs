@@ -291,7 +291,7 @@ public class GorevEkrani : MonoBehaviour
     void IpucuCiz(bool serbest)
     {
         bool gamepad = LeylekGiris.GamepadKullaniliyor;
-        if (ipucuAnahtar != null && ipucuGorunum <= 0f || ipucuAnahtar == cizilenIpucu && gamepad != cizilenGamepad) IpucuKur(gamepad);
+        if (ipucuAnahtar != null && (ipucuGorunum <= 0f || ipucuAnahtar == cizilenIpucu && gamepad != cizilenGamepad)) IpucuKur(gamepad);
         bool acik = serbest && ipucuAnahtar != null && ipucuAnahtar == cizilenIpucu;
         ipucuGorunum = Mathf.MoveTowards(ipucuGorunum, acik ? 1f : 0f, Time.unscaledDeltaTime * 4f);
         Goster(ipucu, ipucuGorunum > 0f);
