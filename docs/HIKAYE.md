@@ -477,6 +477,8 @@ M3 sonrası Cargo Yard'da açılır. Rastgele Villamar evine süreli standart ge
 
 **➕ Ayrıntı (Oturum 9):** Akış: "That night…" → fabrikadan kundak → rastgele bir Villamar evine süreli teslimat → rapor → sabah.
 
+**➕ Ayrıntı (Oturum 48):** Oyunda 17 ev var. Süre biterse teslimat yine sayılır ama "Late!" olur. M3 raporunda Omar panoyu haber verir; dönüşte Omar tek satırla karşılar. Sabah toplam ve zamanında sayısı görünür.
+
 ---
 
 ## F · Yan içerik

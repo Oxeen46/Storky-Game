@@ -6,31 +6,27 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 ## Aşama
 
-**Dünya, hareket ve karakterler hazır; ses ve görev yok.**
+**Ana hikâye baştan sona oynanıyor (açılış, M1–M9, final, teslimat panosu); yan görevler, mini oyunlar ve ses yok.**
 
 | Alan | Durum |
 | --- | --- |
-| Dünya | İki ana ada ve 4 keşif adası dizili. 5 adacığın içeriği ve deniz bölgesi (M9 avcı tekneleri) dizilmedi. |
+| Dünya | İki ana ada ve 4 keşif adası dizili. 5 adacığın içeriği dizilmedi; M9'un avcı tekneleri yalnızca o görevde görünür. |
 | Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, suya yürüyerek girme, 12 termik, checkpoint, 4 kayıt yuvası çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
 | Arayüz | Ana menü, basit duraklatma menüsü, ayarlar, tuş değiştirme, How to Play, harita (ışınlanmalı test sürümü). |
-| Karakterler | Adı olan 76 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle gelir. Diyalog kodu yok. |
-| Ses, görev, ara sahne | Başlanmadı. |
+| Karakterler | Adı olan 76 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
+| Görev ve ara sahne | Ana hikâye ve pano oyunda, bütün çizgi roman sayfalarıyla ([ANLATIM](ANLATIM.md)). Betikle baştan sona denendi; gerçek uçuşla süre ve zorluk ayarlanmadı. |
+| Yan görev, mini oyun, ses | Başlanmadı. |
 
-## Sonraki oturumun ilk işi (Safa, Oturum 47)
+## Sıradaki işler
 
-Görev altyapısından önce ana hikâye ve çizgi roman hazırlığı. Ajan ilk mesajında Safa'ya doğrudan şunu sorar: **"Ana hikâyeyi son kez okudun mu, değiştirmek istediğin yer var mı?"** ve [HIKAYE](HIKAYE.md)'nin tam `file:///` bağlantısını verir. Soru penceresi kullanılmaz.
-
-Sonra sırayla:
-1. Safa'nın hikâye düzeltmeleri HIKAYE'ye işlenir.
-2. Oyuncunun neyi nasıl göreceği planlanır: açılış, görev başı ve sonu, çizgi roman sayfası, konuşma, konma işareti, siyah ekranlar. Plan Safa'ya sunulur.
-3. Çizgi roman şablonları (sayfa ve panel düzeni, balon, ses yazısı) ve ana hikâyenin gereken görselleri listelenip üretilir; Safa seçer.
-
-Karar olan: paneller oyunun kendi 3D sahnelerinden çekilir, yazılar arayüz metnidir (HIKAYE bölüm 6). Safa başka yol isterse önce o konuşulur.
+1. Safa ana hikâyeyi baştan sona oynar; notlarına göre sayfa, süre ve çekim düzeltmeleri.
+2. Yan görevler (20) ve mini oyunlar (8) (HIKAYE bölüm 18–19). Başlamadan aşağıdaki "Görevler bağlanırken bakılacak" kararları gerekir. M3 sabahı Pip'in mini oyunları tanıtması da onlarla gelir.
+3. Duraklatma ekranındaki görev ve pano bilgisi, kartpostallar.
 
 ## Yol haritası (Safa, Oturum 42)
 
-1. **Görev ve hikâyenin oyuna bağlanması.**
+1. **Görev ve hikâyenin oyuna bağlanması:** ana hikâye bitti, yan görevler ve mini oyunlar kaldı.
 2. **Ses ve müzik** (görevlerden sonra; Safa, Oturum 46): ses listesi baştan ele alınacak, şimdiden ses yeri hazırlanmaz. Eski liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
 
@@ -54,12 +50,14 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - **Termik görünüşü (Safa, Oturum 45):** değişecek; sınırları daha net çizilecek. Nasıl olacağı konuşulacak. Eski fikirler: tepede küçük bulut, yükselen tüy ve yaprak, taban tozu, ısı dalgalanması, içeride rüzgâr sesi.
 - Termikte ileri hız kazanma.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
-- Dalga uyarısının biçimi, parkur görevleri ve parkur checkpoint'leri.
+- Parkur görevleri ve parkur checkpoint'leri. (Dalga uyarısı oyunda: önce köpük belirir, sonra dalga yükselir.)
 
 **Hikâye ve karakterler**
 - Canyon Rally rakibi (öneri: Baby Basket kuryesi); Fort Ghost görevini kim verir (öneri: iskeledeki martı).
 - Ada başına 3 kartpostal yerine dünyada 50 gizli kartpostal (öneri).
-- M3'e kadar adalara geçiş nasıl kapanacak: izin mi, engel yok mu?
+- M3'e kadar adalara geçiş nasıl kapanacak: izin mi, engel yok mu? Şimdi engel yok.
+- **Konma işareti:** Safa Oturum 48'de ışık sütununu kaldırttı (ekranda nokta, yaklaşınca yerde halka). KARARLAR'daki satır eski hâli anlatıyor; öneri: satır buna göre düzeltilsin.
+- Timmy'nin kendi modeli yok, `ParkCocuk01` kullanılıyor. Öneri: Safa sayfada görsün, isterse yapılsın.
 - Dolaşan canlılar Storky'ye daha çok tepki verecek mi? Şimdi yalnızca yakındakine bakıyorlar, yürüyen önü kesilince duruyor. Leylekler kanatlarını jest için kullanacak mı?
 
 ## Safa'nın onayını bekleyen modeller
@@ -76,6 +74,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 ## Bekleyen testler (Safa)
 
 **Safa**
+0. Ana hikâye baştan sona: yeni oyun, M1–M9, final, pano. Takılma, süreler (M7, pano), M4 kovalama hızı, M9 ışıkları, sayfaların okunuşu.
 1. Sallanan tekneler (6 tane, F3 haritasından ışınlanılabilir). Uçarak konmaya çalış: Storky yana kaymalı. İskeleden zıplayınca üstünde durabilir.
    - Villamar limanı, iskelelerin yanı: 3 balıkçı teknesi (x 2097, z −134 ve −148; x 2166, z −79).
    - Featherby Harbor, iskelelerin yanı: 2 yelkenli (x −2363, z −438; x −2359, z −338).
@@ -99,8 +98,8 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 
 **Leylek (Safa, Oturum 45)**
 - Uçuş mekanikleri daha iyi ama cilası bitmedi (Safa, Oturum 46); ayrıntı konuşulacak.
-- Hazır ama Storky'nin oyunda kullanmadığı klipler: `Konusma`, `Selam`, `Sevinc`, `TuyDuzeltme`, `GagaTakirdatma`; 10 çizgi roman pozu yapılmadı.
-- Görevleri bekleyen hazır hareketler: `Donakalma` (M3) ve `KundakAlma` (bütün teslimatlar; kendiliğinden hizalama yazılacak, [TEKNIK](TEKNIK.md) bölüm 3 "Kundak alma"). `Uzanma` kapılarda çalışıyor. Safa'nın şimdilik istemediği öneriler: irkilme (M9), seslenme (*Echo Rocks*), silkelenme (M6), uyanma, esneme.
+- Hazır ama Storky'nin oyunda kullanmadığı klipler: `TuyDuzeltme`, `GagaTakirdatma`.
+- Safa'nın şimdilik istemediği öneriler: irkilme (M9), seslenme (*Echo Rocks*), silkelenme (M6), uyanma, esneme.
 - Simoné'nin oturup kalkma animasyonu yok: hikâyede başka yerde gerekince ekran karanlıkken taşınır.
 
 **Kod ve ayar**
@@ -110,9 +109,9 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 - Play'e giriş ~14–16 sn sürüyor; sonra konuşulacak.
 
 **Dünya**
-- Konma işareti, balonlar, kartpostal, avcı projektörü, fener huzmesi ve gece ışıkları yapılmadı; görevle ya da gece sahnesiyle gelir.
+- Balonlar, kartpostal ve deniz feneri huzmesi yapılmadı; yan görevlerle gelir.
 - Su derinliği: sığda açık, derinde koyu, kıyıda geçiş (deniz, nehir, göl); yöntem ve performans konuşulacak.
-- Deniz bölgesi (M9) ve 5 adacığın içeriği.
+- 5 adacığın içeriği.
 - Görev eşyaları ve kartpostallar görevler yapılırken geri gelir (`Koyucu.mjs` `GOREV_KAPALI`, `DekorUret.mjs`).
 - Çocuk odası penceresinin görüntüsü yok (Villamar'da binası yok).
 - `docs/DunyaPlani/DunyaPlani.html` keşif adalarının eski hâlini gösterir; güncel hâl oyunun haritasındadır (`UnityProject/Assets/_Game/Textures/Harita/`).
@@ -124,9 +123,8 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 - İstenirse ayrıntı: Barn01, GrainShed01, DepotShed01 ve BeachKiosk01'in arkası boş duvar gibi.
 
 **İç mekân ve sahneler**
-- Mektup, kayıt, Timmy'nin sabah ışığı.
-- Müfettiş, rakip kurye ve Mayor Rosa görevleriyle yerleşir.
-- Üretilecekler: şafak ışığı, M9 projektör hüzmesi, final dönüş müziği.
+- Final dönüş müziği yok (ses işiyle gelir).
+- Simoné'nin şapkası ve monoklü, Omar'ın bareti modele yapışık; sayfalarda çıkaramıyorlar.
 
 ## Bilinen küçük sorunlar
 

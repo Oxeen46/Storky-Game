@@ -166,7 +166,7 @@ public static class BolumKur
         ["M9_Ofis"] = () => new[]
         {
             S(R(50, Canli(44, Y(T.Konusma, "cr.m9.1", 0.5f, 0.13f, 0.4f, 0.4f, 520)), P("M9a_01", 56, Y(T.Konusma, "cr.m9.2", 0.26f, 0.17f, 0.45f, 0.38f, 380))),
-              R(50, P("M9a_02", 100, Y(T.Konusma, "cr.m9.3", 0.34f, 0.86f, 0.24f, 0.72f, 460)))),
+              R(50, P("M9a_02", 100, Y(T.Konusma, "cr.m9.3", 0.50f, 0.87f, 0.31f, 0.68f, 460)))),
             S(R(60, P("M9a_03", 100, Y(T.Ses, "cr.m9.4ses", 0.86f, 0.86f, egim: -6, boyut: 110))),
               R(40, P("M9a_04", 50, Y(T.Anlatici, "cr.m9.5", 0.5f, 0.12f, en: 760)), P("M9a_05", 50, Y(T.Konusma, "cr.m9.6", 0.25f, 0.2f, 0.45f, 0.42f, 360)))),
             S(R(50, P("M9a_06", 100, Y(T.Konusma, "cr.m9.7", 0.18f, 0.15f, 0.235f, 0.36f, 460))),

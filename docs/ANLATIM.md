@@ -27,33 +27,35 @@ Oyuncunun hikâyeyi neyle ve ne zaman gördüğü. Hikâyenin kendisi ve replikl
 
 ## Bölümler
 
-Bütün sahnelerin sayfa, panel, görsel ve yazı önerisi karar sayfasındadır: `Others/Storky-Others/CizgiRomanPlani/CizgiRomanPlani.html` (öneriler yanındaki `Oneriler.js`'te). Safa orada düzenler ve Kaydet'e basar; dosya İndirilenler'e `Storky_CizgiRomanKararlari.json` adıyla iner. Açılışı Safa düzenledi, ölçü odur; diğer sahneler aynı tempoda yazılmış **öneridir**. Sayfada "taslak" işaretli yazılar HIKAYE'de yoktur, onay bekler.
+Ana hikâyenin bütün sayfaları oyundadır (Oturum 48). Açılış ve M1 turunun düzeni Safa'nın kararıdır; M3–M9 ve finalin sayfalarını Safa'nın verdiği inisiyatifle ajan aynı tempoda düzenledi, Safa'nın bakışını bekler. Düzenin kaynağı `Kaynak/CizgiRoman/BolumKur.cs`'tir; `Others/Storky-Others/CizgiRomanPlani/` içindeki karar sayfası eski hâli gösterir.
 
 **Tempo (açılıştan):** Her sayfa tek bir olayı anlatır. Önce yer, sonra kişi, sonra olay gösterilir. Biri şaşırıyorsa yüzü ayrı paneldir. Yeni kişi, işi görülmeden önce adıyla tanıtılır. Panel başına en çok iki kısa yazı.
 
-| Sahne | Sayfa | İçerik | Durum |
-| --- | --- | --- | --- |
-| Açılış | siyah ekran + 6 | "StorkWorks presents", tek cümle; uyku vakti, soru ve şaşıran anne, masal mı, StorkWorks ve gökte STORKY adı, Storky kim, mektup | Oyunda |
-| M1 turu | 4 | Janice, Cradle Line, kule, şapka ve ofis | Oyunda |
-| M3 | 2 + 1 | İlk gece; kapıdaki kundak | Öneri |
-| M4 | 1 + 2 | Yabancı kurye; yüzleşme | Öneri |
-| M5 | 5 + 2 | Timmy; rüya | Öneri |
-| M6 | 2 + 1 | Fırtına; ıslak dönüş | Öneri |
-| M7 | 3 | Fizzberry | Öneri |
-| M8 | 1 + 1 | Müfettiş; acil belge | Öneri |
-| M9 | 4 + 2 | Avcılar; başkanın kapısı | Öneri |
-| Final | 4 | Altın tüy | Öneri |
-| Ortak "That night…" | 1 | Kendi başlangıç sahnesi olmayan geceler: M7 ve teslimat panosu | Öneri |
+| Bölüm | Ne zaman | İçerik |
+| --- | --- | --- |
+| `Acilis` | Yeni oyun: siyah ekran + 9 sayfa | İki ada; çocuk yatakta, soru ve şaşıran anne, "It isn't."; StorkWorks ve STORKY adı; Featherby'de sabah ve horoz; Storky sırt üstü uyuyor; mektup, sevinç, telaş |
+| `M1_Tur` | Omar'la konuşunca | Janice, Cradle Line, kule, şapka ve ofis |
+| `Gece` | M2, M7 ve pano geceleri | Ortak "That night…" |
+| `M3_Gece`, `M3_Baba` | İlk gece; teslimattan sonra | Avlu ve deniz; kapıdaki kundak |
+| `M4_Cagri`, `M4_Yuzlesme` | Kovalamadan önce ve sonra | Yabancı kurye; yüzleşme |
+| `M5_Timmy`, `M5_Sabah` | Fabrikaya girince; teslimattan sonra | Timmy; rüya sandığı sabah |
+| `M6_Firtina`, `M6_Sabah` | Gecenin başı; dönüşten sonra | Fırtına; ıslak dönüş |
+| `M7_Fizzberry` | Omar'la konuşunca | Fazla mesai ve Fizzberry |
+| `M8_Mufettis`, `M8_Zarf` | Sınavdan önce ve sonra | Müfettiş; acil belge |
+| `M9_Ofis`, `M9_Rosa` | Ofiste; teslimattan sonra | Avcılar; başkanın kapısı |
+| `Final` | Şafakta dönünce | Altın tüy |
 
-M2'nin sayfası yoktur.
+M2'nin kendi sayfası yoktur; gecesi ortak sayfayla başlar.
 
 ## Açılış ve Görev 1'in akışı (oyunda)
 
-1. Yeni oyun: siyah ekranda iki yazı (kendiliğinden geçer, basınca hızlanır), sonra 6 sayfa. Müzik yeri hazır, dosyası yok (`Acilis.asset` → `muzik`).
-2. Storky evinde. "Mission 1 / Day One" yazısı, hedef "Leave the house".
+1. Yeni oyun: siyah ekranda iki yazı (kendiliğinden geçer, basınca hızlanır), sonra 9 sayfa. Müzik yeri hazır, dosyası yok (`Acilis.asset` → `muzik`).
+2. Storky evinde. "Mission 1 / Day One" yazısı, hedef "Leave the house". Mektup ortada yoktur; Storky evden çıkınca komodinin üstünde durur.
 3. Fabrikaya uçuş; kapının önünde konma halkası. İpuçları yeri gelince bir kez çıkar: yürü, kalk, süzül, hızlan, kon.
 4. İçeride Omar; konuşma M1 turuna, turun canlı son paneli ofise bağlanır. Simoné ile konuşma.
-5. "Fly to the Cargo Yard"; konunca "Mission complete". M2 henüz yok, oyun serbest devam eder.
+5. "Fly to the Cargo Yard"; konunca "Mission complete" ve Görev 2.
+
+Bütün görevler aynı kalıptadır: gündüz konuşma → gece sayfası → avluda kundak → teslimat (yakın çekim ve damga) → dönüş → rapor → Storky sabah evinde uyanır. Konuşmada Storky karşısındakinden uygun uzaklığa kayar, sonra kamera yaklaşır. Dönüş F basılı tutularak geçilir; finaldeki geçilmez.
 
 Yarıda çıkan son adımdan sürdürür; açılışı bitirmeyen açılışı, konuşmayı bitirmeyen Omar'ı yeniden görür.
 
@@ -61,6 +63,6 @@ Yarıda çıkan son adımdan sürdürür; açılışı bitirmeyen açılışı, 
 
 - **Oynatıcı:** `Scripts/CizgiRoman/CizgiRoman.cs`; `Oynat(bolum, bitince, sonSayfada)`. Süreler bileşende ayarlanır. Görünüş `Materials/CizgiRoman.mat` (kontur, renk kademesi, nokta); panel resimleri ve canlı panel aynı materyali kullanır.
 - **Sayfa düzeni:** `Veri/CizgiRoman/` içindeki bölümler `Kaynak/CizgiRoman/BolumKur.cs`'ten kurulur; elle değil oradan değiştirilir, yoksa sonraki kurulum siler.
-- **Panel resmi:** Önce `BolumKur` (panelin ölçüsü), sonra çekim, sonra yine `BolumKur` (resimleri bağlar). `Kaynak/CizgiRoman/PanelCekimi.cs` oyunu oynatırken sahneyi kurar, karakterleri pozlar ve çeker. Gece ışığı orada geçicidir; oyunun gece ayarı görevlerle yapılacak.
-- **Deneme tuşları (geçici):** F5 boş şablon, F6 açılış, F7 M1 turu; kolda yön tuşu sol, yukarı, sağ. Unity arka plandayken betikle tuş denemek için `InputSystem.EnableDevice(Keyboard.current)` gerekir.
-- **Geçici modeller:** anne `ParkAnne01`, kız `KizCocuk01`.
+- **Panel resmi:** Önce `BolumKur` (panelin ölçüsü), sonra çekim, sonra yine `BolumKur` (resimleri bağlar). `Kaynak/CizgiRoman/PanelCekimi.cs` oyunu oynatırken sahneyi kurar, karakterleri pozlar ve çeker. Gecesi oyunun kendi gecesidir (`GunSaati`).
+- **Deneme tuşları (geçici):** F8 sıradaki göreve geçer; F5 boş şablon, F6 açılış, F7 M1 turu; kolda yön tuşu sol, yukarı, sağ. Unity arka plandayken betikle tuş denemek için `InputSystem.EnableDevice(Keyboard.current)` ve `InputSystem.settings.editorInputBehaviorInPlayMode = AllDeviceInputAlwaysGoesToGameView` gerekir.
+- **Geçici modeller:** anne `ParkAnne01`, kız `KizCocuk01`, Timmy `ParkCocuk01`.
