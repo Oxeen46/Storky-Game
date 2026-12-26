@@ -17,30 +17,30 @@ Oyuncunun hikâyeyi neyle ve ne zaman gördüğü. Hikâyenin kendisi ve replikl
 
 ## Sayfanın kuralları
 
-- **Başlangıç:** Oyun donar, çizgi roman görünüşüne geçer ve küçülerek ilk panelin yerine oturur; ilk resim onun üstünde belirir. Siyah ekran yok.
+- **Başlangıç:** Oyun donar, çizgi roman görünüşüne geçer ve küçülerek ilk panelin yerine oturur. Oyun içinden girilen sahnelerde ilk panel o donmuş görüntü olarak kalır, üstüne resim gelmez; açılışta ilk panel resimdir. Siyah ekran yok.
 - **Her basış tek şey açar:** sıradaki balon, o yoksa sıradaki panel. Panel ilk yazısıyla birlikte gelir. Ses yazısı ("ZZZ…") basış beklemez, öncekiyle gelir. Bir şey açılırken basılırsa hemen tamamlanır. Sayfa bitince sola kayar.
-- A / Space / Enter / sol tık ilerletir; B / Esc basılı tutunca bölüm geçilir.
-- Bölümün son paneli **canlıdır:** kayıtlı resim ya da ekran görüntüsü değil, kâğıtta açılan pencereden görünen oyunun kendisidir. Son basışta sayfa o panele yaklaşır, çizgi ve nokta görünüşü silinir, kontrol oyuncuya geçer. Bu yüzden bölüm bitince Storky'nin duracağı yer sayfa açılmadan hazır olmalıdır.
+- A / Space / Enter / sol tık ilerletir. Atlama yoktur (Safa, Oturum 48); isteyen art arda basar.
+- Bölümün son paneli **canlıdır:** kayıtlı resim ya da ekran görüntüsü değil, kâğıtta açılan pencereden görünen oyunun kendisidir. Son basışta sayfa o panele yaklaşır, çizgi ve nokta görünüşü silinir, kontrol oyuncuya geçer. Bu yüzden bölüm bitince Storky'nin duracağı yer sayfa açılmadan hazır olmalıdır. İlk ve son panel aynı yeri göstermesin diye Storky, sayfa açıkken yeni yerine taşınır.
 - Balon ve anlatıcı kutusu Comic Neue, ses yazısı ve yer levhası Bangers (`Yazitipleri/`, OFL).
 - Yazılar metin tablosundadır (`cr.<bölüm>.<sıra>`), görüntüye yazı konmaz.
 - Panel dört yandan yaklaşık %6 kırpılır (içinde ağır ağır kaydığı için); önemli şey kenara konmaz.
 
 ## Bölümler
 
-| Bölüm | Sayfa | İçerik | Yerde konuşma |
-| --- | --- | --- | --- |
-| Açılış | Yeniden kurgulanıyor | Şimdiki 2 sayfa (F6) denemedir, Safa aceleye gelmiş buldu. Kesin olanlar: Storky'nin yatakta uyuduğu panel yok; fabrika panelinde oyunun adı değil, köşede "StorkWorks" ve altında "Baby Production Plant" levhası var. | – |
-| M1 | 1 | Janice'in turu: karşılama, Cradle Line, dinlenme alanı, kalkış kulesi, şapka → oyun | Omar (kapıda), Simoné (ofiste) |
-| M2 | – | – | Omar |
-| M3 | 1 panel | "That night…"; ışık arkasında geceye geçer | Omar, Pip |
-| M4 | 1 | Rakip kundağı bırakıp kaçar | Simoné |
-| M5 | 2 + 1 panel | Timmy ortaya çıkar, bayılır, kundaklanır; teslimat sonrası tek panel | – |
-| M6 | 1 panel | Dönüşte ıslanmış Storky | – |
-| M7 | 1 | Vardiya uzar, Fizzberry | Simoné |
-| M8 | – | – | Janice, Simoné |
-| M9 | 3 | Brifing sonrası ve final | Simoné |
+Bütün sahnelerin sayfa, panel, görsel ve yazı önerisi karar sayfasındadır: `Others/Storky-Others/CizgiRomanPlani/CizgiRomanPlani.html` (öneriler yanındaki `Oneriler.js`'te). Safa orada düzenler ve Kaydet'e basar; dosya İndirilenler'e `Storky_CizgiRomanKararlari.json` adıyla iner. Aşağıdaki sayılar **öneridir**, Safa'nın kararı gelince güncellenir.
 
-Gece görevlerinin hepsi "That night…" paneliyle geceye geçer.
+| Sahne | Sayfa | İçerik | Yerde konuşma |
+| --- | --- | --- | --- |
+| Açılış | 5 | Uyku vakti, soru, masal mı, StorkWorks, Storky'nin ilk günü. Kesin olanlar: Storky'nin yatakta uyuduğu panel yok; fabrikada "StorkWorks / Baby Production Plant" levhası var | – |
+| M1 | 2 | Janice'in turu, şapka | Omar (kapıda), Simoné (ofiste) |
+| Ortak "That night…" | 1 | Gece görevlerinin başında, ortadaki kare göreve göre değişir | – |
+| M2, M3, M8 | – | Kendi sahnesi yok; M3 "That night…" ile başlar, uyuyan baba görev içi küçük andır | Omar, Pip, Janice, Simoné |
+| M4 | 1 | Rakip kundağı bırakıp kaçar | Simoné |
+| M5 | 4 + 1 | Timmy ortaya çıkar, bayılır, kundaklanır; sonunda rüya sanır | – |
+| M6 | 1 | Dönüşte ıslanmış Storky | – |
+| M7 | 2 | Vardiya uzar, Fizzberry | Simoné |
+| M9 | 2 + 1 | Avcı haberi; başkanın kapısı | Simoné |
+| Final | 3 | Karşılama, altın tüy, kapanış | – |
 
 ## Nasıl yapılır
 
