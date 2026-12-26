@@ -72,6 +72,9 @@ public abstract class Canli : MonoBehaviour
         }
     }
 
+    // Görevin uçurduğu karakter (RakipUcus)
+    public void UcanYap() => Ucan = YerDegistirir = true;
+
     // Yaşam döngüsü
     protected virtual void Awake()
     {

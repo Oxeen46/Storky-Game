@@ -17,6 +17,8 @@ public class LeylekStamina : MonoBehaviour
     public float konmaDolumSuresi = 2f;
 
     // Durum
+    // Fizzberry (Görev 7): harcanmaz, gösterge mordur
+    [System.NonSerialized] public bool sinirsiz;
     public float Deger { get; private set; }
     public float Oran => havuz > 0f ? Deger / havuz : 0f;
     public bool Bos => Deger <= 0f;
@@ -34,6 +36,7 @@ public class LeylekStamina : MonoBehaviour
     // Harcama
     public bool VurusHarca()
     {
+        if (sinirsiz) return true;
         // vuruş ancak tam maliyeti karşılanırsa yapılır
         if (Deger < vurusMaliyeti) { SonYetersizZaman = Time.time; return false; }
         Deger -= vurusMaliyeti;
@@ -43,6 +46,7 @@ public class LeylekStamina : MonoBehaviour
     // yuksekHizOrani: 0 = itme tavanı ve altı, 1 = en yüksek hız
     public bool ItmeHarca(float dt, float yuksekHizOrani)
     {
+        if (sinirsiz) return true;
         if (Deger <= 0f) { SonYetersizZaman = Time.time; return false; }
         float maliyet = yuksekHizOrani > 0f ? yuksekHizItmeMaliyeti : itmeMaliyeti;
         Deger = Mathf.Max(0f, Deger - maliyet * dt);

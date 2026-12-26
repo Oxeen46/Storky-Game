@@ -112,7 +112,7 @@ public class CizgiRoman : MonoBehaviour
     }
 
     // Bölümü açar; bitince oyun kaldığı yerden sürer. sonSayfada: son sayfa kurulurken çağrılır, oyun o sırada görünmez
-    // (Storky'yi başka yere koymak için); tek sayfalık bölümde çağrılmaz.
+    // (Storky'yi başka yere koymak için). Tek sayfalık bölümde ilk panel donar donmaz çağrılır.
     public void Oynat(CizgiRomanVerisi veri, Action bitti = null, Action sonSayfada = null)
     {
         if (Acik || veri == null || veri.sayfalar.Length == 0) return;
@@ -498,6 +498,7 @@ public class CizgiRoman : MonoBehaviour
         VisualElement resim = new VisualElement();
         Ekle(paneller[0].kutu, resim, "cr-donmus");
         resim.style.backgroundImage = Background.FromRenderTexture(donmus);
+        if (bolum.sayfalar.Length == 1) sonSayfada?.Invoke();
     }
 
     void DonmusuSil()

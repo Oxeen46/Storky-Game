@@ -1,4 +1,4 @@
-// Konma işareti (KonmaIsareti.cs): ışık sütunu, yerdeki halka ve yükselen tüyler tek çizimde. Türü uv2.x verir: 0 sütun, 1 halka, 2 tüy.
+// Konma işareti (KonmaIsareti.cs): yerdeki halka ve yükselen tüyler tek çizimde. Türü uv2.x verir: 1 halka, 2 tüy.
 Shader "Storky/KonmaIsareti"
 {
     Properties
@@ -6,7 +6,6 @@ Shader "Storky/KonmaIsareti"
         [HDR] _Renk ("Renk", Color) = (1, 0.82, 0.36, 1)
         [HDR] _TuyRengi ("Tüy rengi", Color) = (1, 0.97, 0.9, 1)
         _Gorunum ("Görünüm", Range(0, 1)) = 1
-        _Sutun ("Sütun", Range(0, 1)) = 1
         _Parlama ("Parlama", Range(0, 1)) = 0
         _Yaricap ("Yarıçap", Float) = 6
     }
@@ -29,7 +28,7 @@ Shader "Storky/KonmaIsareti"
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Renk, _TuyRengi;
-                half _Gorunum, _Sutun, _Parlama;
+                half _Gorunum, _Parlama;
                 float _Yaricap;
             CBUFFER_END
 
@@ -66,16 +65,7 @@ Shader "Storky/KonmaIsareti"
                 half yakin = saturate((distance(c.dunya, _WorldSpaceCameraPos) - 1.0) / 3.0);
                 half3 renk = _Renk.rgb;
                 half a;
-                if (c.tur.x < 0.5)
-                {
-                    // Sütun: yukarı doğru söner, kenarları yumuşaktır, içinde yavaş ışık telleri döner
-                    float3 bakis = normalize(_WorldSpaceCameraPos - c.dunya);
-                    float3 disari = normalize(float3(cos(c.uv.x * 6.28319), 0, sin(c.uv.x * 6.28319)));
-                    half yuz = abs(dot(disari, normalize(float3(bakis.x, 0, bakis.z) + 1e-4)));
-                    half tel = 0.75 + 0.25 * sin(c.uv.x * 6.28319 * 5.0 + _Time.y * 0.5);
-                    a = pow(1.0 - c.uv.y, 1.6) * smoothstep(0.0, 0.9, yuz) * tel * 0.34 * _Sutun;
-                }
-                else if (c.tur.x < 1.5)
+                if (c.tur.x < 1.5)
                 {
                     // Halka: yavaşça büyüyüp küçülür; konunca dışa doğru parlar
                     float r = length(c.uv) * 1.3, nabiz = 0.88 + 0.08 * sin(_Time.y * 1.8);

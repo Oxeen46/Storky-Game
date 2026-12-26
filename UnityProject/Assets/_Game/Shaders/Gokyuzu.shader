@@ -62,7 +62,9 @@ Shader "Storky/Gokyuzu"
                 float aci = saturate(dot(yon, gunesYonu));
                 float disk = smoothstep(1.0 - _GunesBoyu * _GunesBoyu * 0.5, 1.0 - _GunesBoyu * _GunesBoyu * 0.3, aci);
                 float hale = pow(aci, 600.0) * _GunesHalesi + pow(aci, 60.0) * _GunesHalesi * 0.25;
-                renk += _GunesRengi.rgb * (disk * 3.0 + hale);
+                // Gece güneşin yerinde ay durur; şafakta yıldız yoktur
+                renk += _GunesRengi.rgb * (disk * 3.0 + hale) * saturate(1.0 - _StorkyGece * 1.6);
+                if (_StorkyGece > 0.5) renk += StorkyGeceGogu(yon, gunesYonu) * _StorkyGece;
 
                 return half4(renk, 1);
             }

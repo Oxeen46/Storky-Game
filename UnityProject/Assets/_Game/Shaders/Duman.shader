@@ -78,6 +78,7 @@ Shader "Storky/Duman"
                 half3 renk = lerp(_GolgeRenk.rgb, _AydinlikRenk.rgb, isik);
                 renk = lerp(renk, _AltRenk.rgb, saturate(-n.y) * 0.6);
                 renk *= lerp(1.0, gunes.color, 0.3);
+                renk = lerp(renk, renk * half3(0.26, 0.36, 0.60), _StorkyGece);     // gece: ay ışığında
 
                 // dağılma, sonra sis; bulutlar uzakta da okunsun: sis biraz azaltılır
                 float3 yon = normalize(c.positionWS - _WorldSpaceCameraPos);

@@ -181,6 +181,8 @@ public class LeylekModel : MonoBehaviour
         else
         {
             isinlanmaGoruldu = false;
+            // Yığılmışken görev ya da harita başka yere koydu: gövde yerinde kalmasın
+            if (yigilma.Acik && durum != LeylekHareket.Durum.Kapaklanma) GorunusuSifirla();
             if (durum == LeylekHareket.Durum.Kapaklanma && !batiyor)
             {
                 // en az bir tam takla; ondan sonra yere değince fizik devralır (dönüş sürer, leylek yığılır)

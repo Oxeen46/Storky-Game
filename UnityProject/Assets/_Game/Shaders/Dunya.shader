@@ -24,6 +24,8 @@ Shader "Storky/Dunya"
         _BantBoy ("İki çizginin boyu (m)", Float) = 0.5
         [Toggle(_SOLMA)] _SolmaAcik ("Solan karakter (yalnız KarakterSolan)", Float) = 0
         _Solma ("Solma (0 görünür, 1 yok)", Range(0, 1)) = 0
+        _Parlama ("Beyaz parlama (projektörde Storky)", Range(0, 1)) = 0
+        _GeceIsigi ("Gece pencere ve lamba ışığı (karakterde 0)", Range(0, 1)) = 1
     }
 
     SubShader
@@ -55,6 +57,8 @@ Shader "Storky/Dunya"
             half4 _BantRenk2;
             half _SolmaAcik;
             half _Solma;
+            half _GeceIsigi;
+            half _Parlama;
         CBUFFER_END
 
         TEXTURE2D(_BaseMap);
@@ -167,6 +171,21 @@ Shader "Storky/Dunya"
                 return lerp(cam, half3(0.50, 0.64, 0.72), 0.55 * yan * yan * yan);
             }
 
+            // Gece ışığı (GunSaati): cam hücresi evden eve değişen sıcak ışıkla yanar, "Parlayan ışık" satırı (14) kendi rengiyle parlar.
+            // Dönen değer: rgb ışık, a yüzeyin renginin yerini ne kadar aldığı.
+            half4 GeceIsigi(half3 albedo, float2 uv, float2 uvYuzey, float3 kok)
+            {
+                float2 hucre = floor(float2(uv.x, 1.0 - uv.y) * 16.0);
+                half guc = _StorkyGece * _GeceIsigi;
+                if (hucre.y == 14.0 && hucre.x < 12.0) return half4(albedo * 1.9, guc);
+                if (hucre.y != 11.0 || hucre.x < 13.0) return 0;
+                float ev = frac(sin(dot(floor(kok.xz), float2(12.9898, 78.233))) * 43758.5453);
+                if (ev < 0.30) return 0;
+                half2 yer = saturate((frac(uvYuzey * 16.0) - 0.1) / 0.8);
+                half ic = 1.0 - 0.45 * smoothstep(0.2, 0.75, length((yer - half2(0.5, 0.55)) * half2(1.0, 0.8)));
+                return half4(lerp(half3(1.0, 0.52, 0.18), half3(1.0, 0.74, 0.36), frac(ev * 7.7)) * 1.35 * ic, guc);
+            }
+
             // Çeşme suyu (KARARLAR "Meydan çeşmesi"): parçanın pivotu çeşmenin ortasıdır. Açık renkli çizgiler havuzda
             // ortadan dışa halka halka, dökülen suda aşağı doğru akar.
             half3 AkanSuRengi(half3 albedo, float3 os, float3 n)
@@ -256,6 +275,13 @@ Shader "Storky/Dunya"
                     LIGHT_LOOP_END
                     renk += albedo * lamba * ao;
                 #else
+                    if (_StorkyGece > 0.0)
+                    {
+                        half4 gece = GeceIsigi(albedo, c.uv, c.uvYuzey, TransformObjectToWorld(float3(0, 0, 0)));
+                        renk += albedo * StorkyLambalar(c.positionWS, n) * _StorkyGece;
+                        renk = lerp(renk, gece.rgb, gece.a);
+                    }
+                    renk = lerp(renk, half3(1.35, 1.35, 1.25), _Parlama);
                     renk = StorkySisUygula(renk, c.positionWS);
                 #endif
                 return half4(renk, 1);

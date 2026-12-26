@@ -75,6 +75,8 @@ Shader "Storky/Bulut"
                 half3 renk = lerp(_GolgeRenk.rgb, _AydinlikRenk.rgb, isik);
                 renk = lerp(renk, _AltRenk.rgb, saturate(-n.y) * 0.6);
                 renk *= lerp(1.0, gunes.color, 0.3);
+                // gece: ay ışığında lacivert
+                renk = lerp(renk, renk * half3(0.20, 0.29, 0.52), _StorkyGece);
 
                 // bulutlar uzakta da okunsun: sis biraz azaltılır
                 float3 yon = normalize(c.positionWS - _WorldSpaceCameraPos);

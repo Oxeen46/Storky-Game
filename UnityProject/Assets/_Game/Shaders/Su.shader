@@ -217,6 +217,10 @@ Shader "Storky/Su"
                 renk *= lerp(0.82, 1.06, ndl) * golge;
                 renk *= lerp(1.0, gunes.color, 0.25);
 
+                // gece: ışık azalınca deniz de kararır (rengi ışıktan değil derinlikten gelir)
+                renk = lerp(renk, renk * half3(0.13, 0.23, 0.42) + half3(0.0, 0.004, 0.014), _StorkyGece);
+                half3 kopukRengi = _KopukRengi.rgb * lerp(half3(1, 1, 1), half3(0.40, 0.52, 0.82), _StorkyGece);
+
                 // gök yansıması: yandan bakınca su göğün rengini alır
                 half fresnel = pow(1.0 - saturate(dot(n, bakis)), 4.0);
                 float3 yansimaYonu = reflect(-bakis, n);
@@ -241,7 +245,7 @@ Shader "Storky/Su"
                     ag = AgCizgisi(agYeri * 0.24 + 3.7, _Time.y * 0.5, piksel * 0.24, 0.011) * iriMaske * 0.7 * (1.0 - smoothstep(90.0, 260.0, uzak));
                     [branch] if (uzak < 60.0) ag = max(ag, AgCizgisi(agYeri, _Time.y * 0.9, piksel, 0.03) * sikMaske * (1.0 - smoothstep(14.0, 60.0, uzak)));
                 }
-                renk = lerp(renk, renk * 1.18 + half3(0.10, 0.13, 0.13), ag * _DokuGucu);
+                renk = lerp(renk, renk * 1.18 + half3(0.10, 0.13, 0.13) * lerp(1.0, 0.35, _StorkyGece), ag * _DokuGucu);
 
                 // leylek: altına düşen gölge alçaldıkça küçülür ve koyulaşır; suya çok yakınken halkalar açılır
                 [branch] if (_StorkyKus.w > 0.5)
@@ -263,7 +267,7 @@ Shader "Storky/Su"
                         float halkaYeri = mesafe * 0.8 - _Time.y * 1.5 + DegerGurultu(konum.xz * 1.6) * 0.35;
                         half halka = smoothstep(0.80, 0.87, frac(halkaYeri)) * (1.0 - smoothstep(0.90, 0.97, frac(halkaYeri)));
                         halka *= smoothstep(0.30, 0.55, DegerGurultu(konum.xz * 2.4 + 31.0));
-                        renk = lerp(renk, _KopukRengi.rgb, halka * yakin * yakin * 0.42 * saturate(1.0 - mesafe / 3.4) * smoothstep(0.35, 0.9, mesafe));
+                        renk = lerp(renk, kopukRengi, halka * yakin * yakin * 0.42 * saturate(1.0 - mesafe / 3.4) * smoothstep(0.35, 0.9, mesafe));
                     }
                 }
 
@@ -276,7 +280,7 @@ Shader "Storky/Su"
                 half cizgi = abs(derinlik - cizgiYeri) < cizgiKalinlik ? (1.0 - evre) : 0.0;
                 kopuk = max(kopuk, cizgi * step(0.35, gurultu));
                 kopuk *= gokMu ? 0.0 : 1.0;
-                renk = lerp(renk, _KopukRengi.rgb * lerp(0.85, 1.0, golge), kopuk);
+                renk = lerp(renk, kopukRengi * lerp(0.85, 1.0, golge), kopuk);
 
                 // kıyıda hafif saydamlık (kum altta görünür)
                 half alfa = lerp(_KiyiSeffaflik, 1.0, saturate(derinlik / max(_SeffaflikDerinlik, 0.01)));

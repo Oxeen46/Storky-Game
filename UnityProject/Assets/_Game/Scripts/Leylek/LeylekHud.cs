@@ -24,6 +24,8 @@ public class LeylekHud : MonoBehaviour
     public Color yesil = new Color(0.3f, 1f, 0.18f);
     public Color sari = new Color(1f, 0.86f, 0.08f);
     public Color kirmizi = new Color(1f, 0.2f, 0.15f);
+    [Tooltip("Fizzberry: sınırsız stamina.")]
+    public Color mor = new Color(0.78f, 0.28f, 1f);
     // Malzeme: halka dolgusu ve okların görünüşü (Safa seçecek, Oturum 29)
     public enum Malzeme { Duz, Toon, Jel, AcikMetal, Cam, Neon, Metal }
     [Tooltip("Gösterge ve okların malzemesi.")]
@@ -102,6 +104,7 @@ public class LeylekHud : MonoBehaviour
         HalkaKalibi(sari, false);
         HalkaKalibi(kirmizi, false);
         HalkaKalibi(kirmizi, true);
+        HalkaKalibi(mor, false);
     }
 
     void OnEnable()
@@ -549,7 +552,7 @@ public class LeylekHud : MonoBehaviour
 
         bool yerEtkisi = leylek.YerEtkisinde && leylek.AnlikDurum == LeylekHareket.Durum.Ucus;
         bool yetersiz = Time.time - stamina.SonYetersizZaman < yetersizSuresi;
-        bool goster = doluSure < doluGizlemeSuresi || yerEtkisi || yetersiz;
+        bool goster = doluSure < doluGizlemeSuresi || stamina.sinirsiz || yerEtkisi || yetersiz;
         gorunurluk = Mathf.MoveTowards(gorunurluk, goster ? 1f : 0f, Time.unscaledDeltaTime * (goster ? 8f : 3f));
         if (gorunurluk <= 0.001f) { halkaKonumVar = false; return false; }
 
@@ -570,8 +573,9 @@ public class LeylekHud : MonoBehaviour
 
         bool yanip = yetersiz && Mathf.Repeat(Time.time * 7f, 1f) < 0.5f;
         Color renk = stamina.Tukendi ? kirmizi : stamina.Azaldi ? sari : yesil;
+        if (stamina.sinirsiz) renk = mor;
         if (yanip) renk = kirmizi;
-        HalkaHazirla(stamina.Oran, renk, yanip);
+        HalkaHazirla(stamina.sinirsiz ? 1f : stamina.Oran, renk, yanip);
 
         halkaOgesi.style.width = r * 2f;
         halkaOgesi.style.height = r * 2f;

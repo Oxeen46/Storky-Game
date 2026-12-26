@@ -1,24 +1,24 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Konulacak yer (KARARLAR "Konma işareti"): uzaktan görünen yumuşak ışık sütunu, yerde büyüyüp küçülen halka, yükselen tüyler.
-// Yaklaşınca sütun solar, konunca halka bir kez parlar ve kapanır. Örgü kodla kurulur, hareketi gölgelendirici yapar.
+// İçine konulacak yer (Safa, Oturum 48: ışık sütunu yok): yaklaşınca yerde beliren, büyüyüp küçülen halka ve yükselen tüyler.
+// Uzaktan yönü ekrandaki nokta gösterir (GorevEkrani). Konunca halka bir kez parlar ve kapanır. Örgü kodla kurulur, hareketi gölgelendirici yapar.
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class KonmaIsareti : MonoBehaviour
 {
     // Ayarlar
     [Tooltip("Halkanın yarıçapı (m); konma da bu alanda sayılır.")]
     public float yaricap = 6f;
-    [SerializeField] float sutunBoyu = 90f;
-    [Tooltip("Sütunun solmaya başladığı ve bittiği uzaklık (m).")]
-    [SerializeField] Vector2 sutunSolmasi = new Vector2(90f, 25f);
+    [Tooltip("Halkanın belirmeye başladığı ve tam göründüğü uzaklık (m).")]
+    [SerializeField] Vector2 belirme = new Vector2(190f, 120f);
     [SerializeField] int tuySayisi = 16;
 
     // Durum
-    static readonly int idGorunum = Shader.PropertyToID("_Gorunum"), idSutun = Shader.PropertyToID("_Sutun"), idParlama = Shader.PropertyToID("_Parlama"), idYaricap = Shader.PropertyToID("_Yaricap");
+    static readonly int idGorunum = Shader.PropertyToID("_Gorunum"), idParlama = Shader.PropertyToID("_Parlama"), idYaricap = Shader.PropertyToID("_Yaricap");
     MeshRenderer cizici;
     MaterialPropertyBlock degerler;
     Mesh orgu;
+    const float orguYaricapi = 6f;
     float gorunum, parlama;
     bool acik;
     Vector3 istenen;
@@ -34,10 +34,13 @@ public class KonmaIsareti : MonoBehaviour
     void OnDestroy() => Destroy(orgu);
 
     // Yönetim
-    public void Goster(Vector3 yer)
+    public void Goster(Vector3 yer, float cap = 0f)
     {
         acik = true;
-        if (yer == istenen) return;
+        if (cap <= 0f) cap = 6f;
+        if (yer == istenen && cap == yaricap) return;
+        yaricap = cap;
+        transform.localScale = new Vector3(cap / orguYaricapi, 1f, cap / orguYaricapi);
         istenen = yer;
         transform.position = Zemin(yer);
     }
@@ -71,35 +74,19 @@ public class KonmaIsareti : MonoBehaviour
         if (!cizici.enabled) return;
         Camera k = Camera.main;
         float uzak = k != null ? Vector3.Distance(k.transform.position, transform.position) : 0f;
-        degerler.SetFloat(idGorunum, gorunum);
-        degerler.SetFloat(idSutun, Mathf.InverseLerp(sutunSolmasi.y, sutunSolmasi.x, uzak));
+        degerler.SetFloat(idGorunum, gorunum * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(belirme.x, belirme.y, uzak)));
         degerler.SetFloat(idParlama, parlama);
-        degerler.SetFloat(idYaricap, yaricap);
+        degerler.SetFloat(idYaricap, orguYaricapi);
         cizici.SetPropertyBlock(degerler);
     }
 
-    // Örgü: uv2.x türü verir (0 sütun, 1 halka, 2 tüy), uv2.y tüyün tohumudur
+    // Örgü: uv2.x türü verir (1 halka, 2 tüy), uv2.y tüyün tohumudur
     Mesh OrguKur()
     {
         var kose = new List<Vector3>();
         var uv = new List<Vector2>();
         var tur = new List<Vector2>();
         var ucgen = new List<int>();
-
-        const int dilim = 32;
-        for (int i = 0; i <= dilim; i++)
-        {
-            float a = i * Mathf.PI * 2f / dilim, x = Mathf.Cos(a), z = Mathf.Sin(a);
-            for (int j = 0; j < 2; j++)
-            {
-                kose.Add(new Vector3(x * yaricap * 0.7f, j * sutunBoyu, z * yaricap * 0.7f));
-                uv.Add(new Vector2((float)i / dilim, j));
-                tur.Add(Vector2.zero);
-            }
-            if (i == dilim) break;
-            int n = i * 2;
-            ucgen.AddRange(new[] { n, n + 1, n + 2, n + 2, n + 1, n + 3 });
-        }
 
         void Dortgen(Vector3 k, System.Func<float, float, Vector3> yer, Vector2 t)
         {
@@ -113,7 +100,7 @@ public class KonmaIsareti : MonoBehaviour
             }
             ucgen.AddRange(new[] { n, n + 2, n + 1, n + 1, n + 2, n + 3 });
         }
-        Dortgen(Vector3.up * 0.12f, (u, v) => new Vector3(u, 0f, v) * yaricap * 1.3f, new Vector2(1f, 0f));
+        Dortgen(Vector3.up * 0.12f, (u, v) => new Vector3(u, 0f, v) * orguYaricapi * 1.3f, new Vector2(1f, 0f));
         for (int i = 0; i < tuySayisi; i++) Dortgen(Vector3.zero, (u, v) => Vector3.zero, new Vector2(2f, (i + 0.5f) / tuySayisi));
 
         var m = new Mesh { name = "KonmaIsareti" };
@@ -121,7 +108,7 @@ public class KonmaIsareti : MonoBehaviour
         m.SetUVs(0, uv);
         m.SetUVs(1, tur);
         m.SetTriangles(ucgen, 0);
-        m.bounds = new Bounds(Vector3.up * sutunBoyu * 0.5f, new Vector3(yaricap * 3f, sutunBoyu + 4f, yaricap * 3f));
+        m.bounds = new Bounds(Vector3.up * 4f, new Vector3(orguYaricapi * 3f, 10f, orguYaricapi * 3f));
         return m;
     }
 }

@@ -26,13 +26,15 @@ public abstract class EtkilesimNoktasi : MonoBehaviour
     public abstract string YaziAnahtari { get; }
     public virtual bool Kullanilabilir => true;
     public abstract void Etkiles();
+    // Basınca Storky gagasını uzatır; kendi hareketi olan etkileşim kapatır
+    public virtual bool GagaUzatir => true;
 
     // Yaşam döngüsü
     protected virtual void OnEnable() => Acik.Add(this);
     protected virtual void OnDisable() => Acik.Remove(this);
 
     // Nokta etkileşim alanında mı
-    public bool Icinde(Vector3 p)
+    public virtual bool Icinde(Vector3 p)
     {
         Vector3 y = transform.InverseTransformPoint(p);
         return Mathf.Abs(y.x) <= alan.x * 0.5f && y.z >= -0.5f && y.z <= alan.y && Mathf.Abs(y.y) < 1.5f;

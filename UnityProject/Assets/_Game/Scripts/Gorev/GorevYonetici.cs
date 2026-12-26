@@ -1,28 +1,31 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
-// Hikâyenin akışı (docs/HIKAYE.md, docs/ANLATIM.md). Şimdilik açılış ve Görev 1 "Day One":
-// siyah ekran ve açılış sayfaları → evden çık → fabrikaya uç, kapının önüne kon → Omar'la konuş → Janice'in turu (çizgi roman) →
-// ofiste Simoné → Cargo Yard'a uç. Adım kayıt yuvasında tutulur; yarıda bırakılan konuşma Omar'dan yeniden başlar.
-// Görevlerden önceki kayıtlar ve ölçüm turu görevsizdir (Adim.Yok).
+// Hikâyenin akışı (docs/HIKAYE.md, docs/ANLATIM.md; nasıl çalıştığı docs/TEKNIK.md "Görev sistemi").
+// Bu dosya çekirdektir: kayıt, akışın sırası ve görevlerin kullandığı yapı taşları (konuş, konul, kundak al, teslim et, sayfa göster...).
+// Görevlerin kendisi GorevYonetici.Gorevler1.cs (açılış, M1-M3), .Gorevler2.cs (M4-M7) ve .Gorevler3.cs (M8, M9, final) içindedir.
+// Kayıtta tek sayı durur: 10-12 Görev 1'in adımları, n0 "Görev n-1 bitti", n1 "Görev n sürüyor". Yarım kalan görev baştan başlar.
+// Görevlerden önceki kayıtlar ve ölçüm turu görevsizdir (0).
 [RequireComponent(typeof(Diyalog), typeof(GorevEkrani))]
-public class GorevYonetici : MonoBehaviour
+public partial class GorevYonetici : MonoBehaviour
 {
-    public enum Adim { Yok = 0, Acilis = 10, Fabrika = 11, Avlu = 12, Gorev1Bitti = 20 }
+    // Adımlar
+    const int yok = 0, acilisAdimi = 10, fabrikaAdimi = 11, avluAdimi = 12, hikayeBitti = 100;
     // Bir kez gösterilen ipuçları; sıra kayıttaki bittir
-    enum Ipucu { Yuru, Kalk, Suzul, Hizlan, Kon }
+    enum Ipucu { Yuru, Kalk, Suzul, Hizlan, Kon, Kundak, Termik, Adacik, Dalga }
 
-    // Bağlantılar
+    // Bağlantılar (Kaynak/CizgiRoman/BolumKur.cs doldurur)
     [SerializeField] CizgiRoman cizgiRoman;
-    [SerializeField] CizgiRomanVerisi acilis, janiceTuru;
+    [SerializeField] CizgiRomanVerisi[] bolumler = { };
     [SerializeField] KonmaIsareti konmaIsareti;
-
-    // Yerler (dünya; zemine ışınla oturtulur)
-    [Header("Yerler")]
-    [Tooltip("Fabrikanın önündeki konma yeri.")]
-    [SerializeField] Vector3 fabrikaOnu = new Vector3(-2620f, 8.2f, 362f);
-    [Tooltip("Cargo Yard'daki konma yeri.")]
-    [SerializeField] Vector3 avlu = new Vector3(-2478f, 8.4f, 250f);
+    [SerializeField] DalgaTehlikesi dalga;
+    [Tooltip("Görevlerin sahneye koyduğu karakter ve eşyalar.")]
+    [SerializeField] GameObject[] kaliplar = { };
+    [SerializeField] Material huzmeMalzemesi, halkaMalzemesi;
+    [Tooltip("Adlı yerler: çocuk nesnelerin yeri ve yönü. Sahnede oynatılabilir.")]
+    [SerializeField] Transform yerler;
 
     // İç mekândaki yerler (iç sahnenin kendi ölçüsü; w: yön)
     [Header("İç mekân (w: yön)")]
@@ -30,26 +33,29 @@ public class GorevYonetici : MonoBehaviour
     [SerializeField] Vector4 storkyOfiste = new Vector4(18.2f, 2.8f, -10.5f, 90f);
     [SerializeField] Vector4 janiceOfiste = new Vector4(18.1f, 2.8f, -9.2f, 115f);
 
+    [Tooltip("Son sürümde kapatılır: F8 (gamepad: sağ çubuğa bas) sıradaki göreve geçer.")]
+    [SerializeField] bool testSurumu = true;
+
     const string evSahnesi = "StorkyEviIc", fabrikaSahnesi = "FabrikaIc";
-    const float yuruIpucuYolu = 2.5f, suzulmeSuresi = 9f, hizIpucuSuresi = 8f, konmaIpucuUzakligi = 220f, selamUzakligi = 6f;
 
     // Durum
     public static GorevYonetici Aktif { get; private set; }
     // Denemeler açılışı atlayabilir (Kaynak/Oyna.sh)
     public static bool AcilisKapali;
-    public Adim Simdi { get; private set; }
+    public int Simdi { get; private set; }
 
     GorevEkrani ekran;
     Diyalog diyalog;
     LeylekHareket leylek;
     LeylekGiris giris;
     LeylekModel model;
+    LeylekStamina stamina;
+    LeylekEtkilesim etkilesim;
     LeylekKamera kamera;
-    LeylekNpc omar, janice, simone;
-    int ipuclari;
-    float ucusSuresi, yurunenYol, hizIpucuGecen;
-    Vector3 oncekiYer;
-    bool fabrikayaKondu, selamVerdi;
+    Transform gecici;               // görevin sahneye koydukları; adım değişince silinir
+    Vector3? hedefYeri;             // haritadaki hedef
+    Vector3 ucusAyari;              // hizTavani, itmeTavani, itmeIvmesi (Fizzberry'den önceki)
+    readonly List<GameObject> gizlenenler = new List<GameObject>();
 
     // Kurulum
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -68,6 +74,9 @@ public class GorevYonetici : MonoBehaviour
         kamera = FindAnyObjectByType<LeylekKamera>();
         giris = leylek.GetComponent<LeylekGiris>();
         model = leylek.GetComponent<LeylekModel>();
+        stamina = leylek.GetComponent<LeylekStamina>();
+        etkilesim = leylek.GetComponent<LeylekEtkilesim>();
+        ucusAyari = new Vector3(leylek.hizTavani, leylek.itmeTavani, leylek.itmeIvmesi);
     }
 
     void OnEnable() => IcMekanGecisi.Girildi += IceriGirildi;
@@ -76,173 +85,464 @@ public class GorevYonetici : MonoBehaviour
     // Ana menü bir yuvayı açtı; dünya ve leylek yerinde, menü daha kapanmadı
     public void YuvaAcildi(bool yeni)
     {
-        StopAllCoroutines();
-        diyalog.Kapat();
-        ekran.IpucuVer(null);
-        ucusSuresi = yurunenYol = hizIpucuGecen = 0f;
-        fabrikayaKondu = false;
-        oncekiYer = leylek.transform.position;
-        if (yeni) OyunKaydi.GorevVer((int)(AcilisKapali ? Adim.Yok : Adim.Acilis));
+        if (yeni) OyunKaydi.GorevVer(AcilisKapali ? yok : acilisAdimi);
         ipuclari = OyunKaydi.Ipuclari;
-        Simdi = (Adim)OyunKaydi.Gorev;
-        model.sapka = Simdi >= Adim.Avlu;
-        konmaIsareti.Gizle();
-        // Açılışı bitirmeden çıkan yeniden izler
-        if (Simdi == Adim.Acilis) StartCoroutine(AcilisiOynat());
+        int adim = OyunKaydi.Gorev;
+        // Yarım kalan görev baştan başlar: Storky avluda, gündüz
+        bool yarim = adim > 20 && adim % 10 != 0;
+        Baslat(yarim ? adim / 10 * 10 : adim, yarim);
     }
 
-    void AdimaGec(Adim yeni)
+    void Baslat(int adim, bool avluya)
+    {
+        StopAllCoroutines();
+        Temizle();
+        Simdi = adim;
+        model.sapka = Simdi >= avluAdimi;
+        model.altinTuy = Simdi >= hikayeBitti;
+        yurunenYol = ucusSuresi = hizIpucuGecen = 0f;
+        oncekiYer = leylek.transform.position;
+        if (avluya) StorkyKoy("AvluKonma");
+        if (Simdi != yok) StartCoroutine(Hikaye());
+    }
+
+    // Görevden kalan her şey: karakter, kundak, gece, hız, yazılar
+    void Temizle()
+    {
+        diyalog.Kapat();
+        ekran.Temizle();
+        konmaIsareti.Gizle();
+        dalga.Sifirla();
+        GeciciSil();
+        gorevYazisi = null;
+        hedefYeri = null;
+        teslimKalibi = "BantKundagi01";
+        donusIpucu = false;
+        model.kundak = model.donakaldi = false;
+        Fizzberry(false);
+        kamera.SahnedenCik(true);
+        giris.etkin = true;
+        if (!IcMekanGecisi.Iceride) GunSaati.Gec(GunSaati.Vakit.Gunduz);
+    }
+
+    void GeciciSil()
+    {
+        if (gecici != null) Destroy(gecici.gameObject);
+        gecici = new GameObject("Gecici").transform;
+        gecici.SetParent(transform, false);
+        foreach (GameObject g in gizlenenler) if (g != null) g.SetActive(true);
+        gizlenenler.Clear();
+    }
+
+    void AdimaGec(int yeni)
     {
         Simdi = yeni;
-        OyunKaydi.GorevVer((int)yeni);
+        OyunKaydi.GorevVer(yeni);
     }
 
-    // Açılış: siyah ekranın arkasında Storky evine konur
-    IEnumerator AcilisiOynat()
+    // Hikâyenin sırası
+    IEnumerator Hikaye()
     {
-        cizgiRoman.Oynat(acilis, () =>
+        if (Simdi == acilisAdimi) yield return Acilis();
+        while (AnaMenu.Acik) yield return null;
+        if (Simdi == fabrikaAdimi) yield return Gorev1Fabrika();
+        if (Simdi == avluAdimi) yield return Gorev1Avlu();
+        while (Simdi < hikayeBitti)
         {
-            AdimaGec(Adim.Fabrika);
-            ekran.Bildir("gorev.1.ust", "gorev.1.ad");
-        });
-        while (AnaMenu.Acik || !IcMekanGecisi.GecisHazir) yield return null;
-        IcMekanGecisi.Aktif.KapidanGec(Kapi(evSahnesi));
-        while (IcMekanGecisi.Mesgul) yield return null;
-        IceKoy(evBaslangic);
-        oncekiYer = leylek.transform.position;
-    }
-
-    // Fabrikaya girilince (ekran daha siyah): Janice yok, Omar kapıya dönük bekler
-    void IceriGirildi(string sahne)
-    {
-        if (sahne != fabrikaSahnesi || Simdi != Adim.Fabrika) return;
-        foreach (LeylekNpc k in FindObjectsByType<LeylekNpc>(FindObjectsSortMode.None))
-        {
-            if (k.name.StartsWith("Omar")) omar = k;
-            else if (k.name.StartsWith("Janice")) janice = k;
-            else if (k.name.StartsWith("Simone")) simone = k;
+            int no = Simdi / 10;
+            yield return no switch
+            {
+                2 => Gorev2(), 3 => Gorev3(), 4 => Gorev4(), 5 => Gorev5(), 6 => Gorev6(), 7 => Gorev7(), 8 => Gorev8(), _ => Gorev9(),
+            };
         }
-        if (omar == null || janice == null || simone == null)
-        {
-            Debug.LogError("GorevYonetici: fabrikada Omar, Janice ya da Simone yok.", this);
-            return;
-        }
-        selamVerdi = false;
-        janice.gameObject.SetActive(false);
-        omar.sohbetEsi = janice.sohbetEsi = null;
-        omar.TavirDegistir(LeylekNpc.Tavir.Bekleme);
-        Vector3 yon = leylek.transform.position - omar.transform.position;
-        omar.transform.rotation = Quaternion.Euler(0f, Mathf.Atan2(yon.x, yon.z) * Mathf.Rad2Deg, 0f);
-        omar.gameObject.AddComponent<KonusmaNoktasi>().konus = OmarlaKonus;
     }
 
-    // Görev 1 konuşmaları
-    void OmarlaKonus()
+    // Görevin oynanan kısmı başladı ya da bitti: ekranda adı, kayıtta adımı
+    void Basladi(int no)
     {
-        diyalog.Baslat(new[]
-        {
-            new Diyalog.Satir(omar, null, "kisi.omar", "m1.omar.1"),
-            new Diyalog.Satir(null, omar, "kisi.storky", "m1.storky.1"),
-            new Diyalog.Satir(omar, null, "kisi.omar", "m1.omar.2"),
-            new Diyalog.Satir(omar, null, "kisi.omar", "m1.omar.3", IcCekim(new Vector3(18.9f, 4.35f, -5.0f), new Vector3(20.75f, 3.75f, -10.4f), 30f)),
-        }, () => cizgiRoman.Oynat(janiceTuru, SimoneyleKonus, OfiseKoy), true);
+        AdimaGec(no * 10 + 1);
+        ekran.Bildir("gorev." + no + ".ust", "gorev." + no + ".ad");
     }
 
-    // Çizgi romanın son sayfası kurulurken: herkes ofiste, Storky'nin şapkası başında
-    void OfiseKoy()
+    void Tamamlandi(int no)
     {
-        if (omar.TryGetComponent(out KonusmaNoktasi n)) Destroy(n);
-        model.sapka = true;
-        janice.gameObject.SetActive(true);
-        janice.transform.SetPositionAndRotation(IcMekanGecisi.IcNokta(janiceOfiste), Quaternion.Euler(0f, janiceOfiste.w, 0f));
-        janice.TavirDegistir(LeylekNpc.Tavir.Bekleme);
-        IceKoy(storkyOfiste);
-        Vector3 bas = IcMekanGecisi.IcNokta(storkyOfiste);
-        kamera.SahneyeGec(bas + new Vector3(-1.5f, 1.45f, 1.0f), bas + new Vector3(1.6f, 0.75f, 0f), 46f, true);
+        AdimaGec(no * 10 + 10);
+        ekran.Bildir("gorev.bitti", "gorev." + no + ".ad");
     }
 
-    void SimoneyleKonus()
-    {
-        diyalog.Baslat(new[]
-        {
-            new Diyalog.Satir(janice, simone, "kisi.janice", "m1.janice.1", IcCekim(new Vector3(19.75f, 4.2f, -10.95f), new Vector3(18.2f, 3.5f, -9.35f), 42f)),
-            new Diyalog.Satir(simone, janice, "kisi.simone", "m1.simone.1"),
-            new Diyalog.Satir(null, simone, "kisi.storky", "m1.storky.2", IcCekim(new Vector3(19.7f, 4.1f, -10.0f), new Vector3(18.2f, 3.5f, -10.5f), 42f)),
-            new Diyalog.Satir(simone, null, "kisi.simone", "m1.simone.2"),
-            new Diyalog.Satir(simone, null, "kisi.simone", "m1.simone.3"),
-            new Diyalog.Satir(simone, null, "kisi.simone", "m1.simone.4"),
-        }, () => AdimaGec(Adim.Avlu));
-    }
-
-    // Akış
+    // Test: sıradaki görevin başı
     void Update()
     {
-        if (AnaMenu.Acik || CizgiRoman.Acik || Diyalog.Acik || IcMekanGecisi.Mesgul || Time.timeScale <= 0f) return;
-        if (Simdi != Adim.Fabrika && Simdi != Adim.Avlu)
+        if (!Serbest) return;
+        var k = UnityEngine.InputSystem.Keyboard.current;
+        if (testSurumu && Simdi != yok && Simdi < hikayeBitti && k != null && k.f8Key.wasPressedThisFrame)
         {
-            ekran.HedefVer(null, null);
-            ekran.IpucuVer(null);
-            konmaIsareti.Gizle();
+            if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
+            int yeni = Simdi < 20 ? 20 : (Simdi / 10 + 1) * 10;
+            OyunKaydi.GorevVer(yeni);
+            Baslat(yeni, true);
             return;
         }
-        HedefGuncelle();
         IpucuGuncelle(Time.deltaTime);
     }
 
-    void HedefGuncelle()
+    // Yapı taşları
+
+    // Oyuncu oyunda: menü, sayfa, konuşma, kapı geçişi yok
+    static bool Serbest => !AnaMenu.Acik && !CizgiRoman.Acik && !Diyalog.Acik && !IcMekanGecisi.Mesgul && Time.timeScale > 0f;
+    bool Yerde => leylek.AnlikDurum == LeylekHareket.Durum.Yerde;
+
+    Transform Yer(string ad)
     {
-        bool fabrikada = Simdi == Adim.Fabrika, yerde = leylek.AnlikDurum == LeylekHareket.Durum.Yerde;
+        Transform t = yerler != null ? yerler.Find(ad) : null;
+        if (t != null) return t;
+        Debug.LogError("GorevYonetici: 'Gorev/Yerler' altında yer yok: " + ad, this);
+        return transform;
+    }
+
+    void StorkyKoy(string yer)
+    {
+        Transform t = Yer(yer);
+        Physics.SyncTransforms();
+        leylek.Yerlestir(t.position, t.eulerAngles.y);
+        kamera.SahnedenCik(true);
+        kamera.IsinlanmayaUy(t.eulerAngles.y);
+        oncekiYer = t.position;
+    }
+
+    GameObject Koy(string kalip, Vector3 konum, float yaw)
+    {
+        foreach (GameObject k in kaliplar)
+            if (k != null && k.name == kalip) { GameObject g = Instantiate(k, konum, Quaternion.Euler(0f, yaw, 0f), gecici); g.name = kalip; return g; }
+        Debug.LogError("GorevYonetici: kalıp bağlı değil: " + kalip, this);
+        return new GameObject(kalip);
+    }
+
+    // Karakteri adlı yere koyar; zemine oturur
+    LeylekNpc Kisi(string kalip, string yer)
+    {
+        Transform t = Yer(yer);
+        return Koy(kalip, t.position, t.eulerAngles.y).GetComponent<LeylekNpc>();
+    }
+
+    // Sahnedeki bir şeyi görev bitene kadar gizler
+    void Sakla(GameObject g)
+    {
+        if (g == null || !g.activeSelf) return;
+        g.SetActive(false);
+        gizlenenler.Add(g);
+    }
+
+    // Hedef yazısı, nokta ve haritadaki yer; içerideyken önce kapı gösterilir. Halka yalnızca içine konulacak yerdedir
+    bool HedefGoster(string yazi, Vector3 yer, float yukseklik = 2f, float halka = 0f, params object[] degerler)
+    {
+        hedefYeri = yer;
         if (IcMekanGecisi.Iceride)
         {
             konmaIsareti.Gizle();
-            if (fabrikada && IcMekanGecisi.SahneAdi == fabrikaSahnesi && omar != null)
-            {
-                ekran.HedefVer("gorev.1.omar", omar.transform.position + Vector3.up * 1.6f);
-                if (!selamVerdi && Vector3.Distance(leylek.transform.position, omar.transform.position) < selamUzakligi)
-                {
-                    selamVerdi = true;
-                    omar.Oynat("Selam");
-                }
-                return;
-            }
-            KapiGecisi cikis = CikisKapisi();
-            ekran.HedefVer(fabrikada ? "gorev.1.evdenCik" : "gorev.1.fabrikadanCik", cikis != null ? cikis.SimgeKonumu : (Vector3?)null);
-            return;
+            KapiGecisi c = CikisKapisi();
+            ekran.HedefVer(IcMekanGecisi.SahneAdi == fabrikaSahnesi ? "gorev.fabrikadanCik" : "gorev.evdenCik", c != null ? c.SimgeKonumu : (Vector3?)null);
+            return false;
         }
+        ekran.HedefVer(yazi, yer + Vector3.up * yukseklik, degerler);
+        if (halka > 0f) konmaIsareti.Goster(yer, halka); else konmaIsareti.Gizle();
+        return true;
+    }
 
-        Vector3 yer = fabrikada ? fabrikaOnu : avlu;
-        bool kondu = yerde && Yatay(leylek.transform.position - yer) < konmaIsareti.yaricap;
-        if (fabrikada)
+    void HedefKapat()
+    {
+        hedefYeri = null;
+        ekran.HedefVer(null, null);
+        konmaIsareti.Gizle();
+    }
+
+    // Halkanın içine konmasını bekler
+    IEnumerator Konul(Vector3 yer, string yazi, float halka = 6f, Func<bool> birak = null, params object[] degerler)
+    {
+        while (birak == null || !birak())
         {
-            if (kondu && !fabrikayaKondu)
+            if (Serbest && HedefGoster(yazi, yer, 2f, halka, degerler) && Yerde && Yatay(leylek.transform.position - yer) < halka && Mathf.Abs(leylek.transform.position.y - yer.y) < 3f)
             {
-                fabrikayaKondu = true;
                 konmaIsareti.Parla();
+                break;
             }
-            KapiGecisi kapi = Kapi(fabrikaSahnesi);
-            // Kapının yanına başka yerden konan da kapıya yönlendirilir; uzaklaşınca konma yeri yeniden belirir
-            float kapiyaUzak = Vector3.Distance(leylek.transform.position, kapi.transform.position);
-            if (yerde && kapiyaUzak < 25f) fabrikayaKondu = true;
-            else if (kapiyaUzak > 60f) fabrikayaKondu = false;
-            if (!fabrikayaKondu) konmaIsareti.Goster(yer);
-            else konmaIsareti.Gizle();
-            ekran.HedefVer(fabrikayaKondu ? "gorev.1.gir" : "gorev.1.fabrika", fabrikayaKondu ? kapi.SimgeKonumu : yer + Vector3.up * 2f);
-            return;
+            yield return null;
         }
-        if (kondu)
+        hedefYeri = null;
+        ekran.HedefVer(null, null);
+    }
+
+    // Karakterin yanına gidip konuşmasını bekler; karakter yaklaşan Storky'ye döner
+    IEnumerator KonusmayaGit(Canli kim, string yazi, Func<bool> iceride = null)
+    {
+        bool basildi = false, selam = false;
+        var nokta = kim.gameObject.AddComponent<KonusmaNoktasi>();
+        nokta.konus = () => basildi = true;
+        if (kim is LeylekNpc n) { n.sohbetEsi = null; n.TavirDegistir(LeylekNpc.Tavir.Bekleme); }
+        while (!basildi)
         {
-            konmaIsareti.Parla();
-            AdimaGec(Adim.Gorev1Bitti);
-            ekran.Bildir("gorev.bitti", "gorev.1.ad");
-            return;
+            if (kim == null) yield break;
+            if (Serbest)
+            {
+                if (iceride != null && iceride()) { hedefYeri = null; konmaIsareti.Gizle(); ekran.HedefVer(yazi, kim.transform.position + Vector3.up * 1.6f); }
+                else HedefGoster(yazi, kim.transform.position, 1.7f);
+                Vector3 d = leylek.transform.position - kim.transform.position;
+                if (d.magnitude < 9f)
+                {
+                    kim.transform.rotation = Quaternion.RotateTowards(kim.transform.rotation, Quaternion.Euler(0f, Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, 0f), 200f * Time.deltaTime);
+                    if (!selam && d.magnitude < 6f && Yerde) { selam = true; if (kim is LeylekNpc l) l.Oynat("Selam"); else if (kim is Koylu k) k.Oynat("Selam"); }
+                }
+            }
+            yield return null;
         }
-        konmaIsareti.Goster(yer);
-        ekran.HedefVer("gorev.1.avlu", yer + Vector3.up * 2f);
+        Destroy(nokta);
+        HedefKapat();
+    }
+
+    // Konuşma: satırlar "kim, metin"; kim null ise Storky, karşısındaki en yakın öteki konuşandır
+    IEnumerator Konus(bool sahnedeKal, params (Canli kim, string metin)[] satirlar)
+    {
+        var liste = new Diyalog.Satir[satirlar.Length];
+        for (int i = 0; i < liste.Length; i++)
+        {
+            Canli kim = satirlar[i].kim, kime = null;
+            if (kim == null)
+                for (int u = 1; u < liste.Length && kime == null; u++)
+                {
+                    if (i - u >= 0) kime = satirlar[i - u].kim;
+                    if (kime == null && i + u < liste.Length) kime = satirlar[i + u].kim;
+                }
+            liste[i] = new Diyalog.Satir(kim, kime, KisiAdi(kim), satirlar[i].metin);
+        }
+        yield return Konus(sahnedeKal, liste);
+    }
+
+    IEnumerator Konus(bool sahnedeKal, Diyalog.Satir[] satirlar)
+    {
+        HedefKapat();
+        bool bitti = false;
+        diyalog.Baslat(satirlar, () => bitti = true, sahnedeKal);
+        while (!bitti) yield return null;
+    }
+
+    static string KisiAdi(Canli kim)
+    {
+        if (kim == null) return "kisi.storky";
+        string ad = kim.name.ToLowerInvariant();
+        foreach (string k in new[] { "omar", "janice", "simone", "pip", "mufettis" }) if (ad.StartsWith(k)) return "kisi." + k;
+        return ad.StartsWith("hamak") ? "kisi.baba" : "kisi.rakip";
+    }
+
+    // Çizgi roman bölümü. sonSayfada: sayfaların arkasında sahne değişir. siyahaBiter: bitince ekran siyah kalır (sabah gelir)
+    IEnumerator Sayfalar(string bolum, Action sonSayfada = null, bool siyahaBiter = false)
+    {
+        HedefKapat();
+        CizgiRomanVerisi veri = Array.Find(bolumler, b => b != null && b.name == bolum);
+        if (veri == null || veri.sayfalar.Length == 0)
+        {
+            Debug.LogWarning("GorevYonetici: çizgi roman bölümü yok: " + bolum, this);
+            yield return ekran.PerdeKay(true, 0.4f);
+            sonSayfada?.Invoke();
+            giris.etkin = true;
+            if (!siyahaBiter) yield return ekran.PerdeKay(false, 0.6f);
+            yield break;
+        }
+        bool bitti = false;
+        cizgiRoman.Oynat(veri, () =>
+        {
+            bitti = true;
+            if (siyahaBiter) ekran.PerdeHemen(true);
+        }, () =>
+        {
+            kamera.SahnedenCik(true);
+            sonSayfada?.Invoke();
+        });
+        while (!bitti) yield return null;
+    }
+
+    // Siyah ekranın arkasında iş yapar; yazı verilirse ekranda biraz durur
+    IEnumerator Kararma(Action ortada, string ust = null, string alt = null, float bekle = 1.6f)
+    {
+        HedefKapat();
+        giris.etkin = false;
+        ekran.PerdeYazisi(ust, alt);
+        yield return ekran.PerdeKay(true, 0.35f);
+        ortada?.Invoke();
+        if (ust != null || alt != null) yield return new WaitForSecondsRealtime(bekle);
+        for (int i = 0; i < 3; i++) yield return null;
+        giris.etkin = true;
+        yield return ekran.PerdeKay(false, 0.45f);
+        ekran.PerdeYazisi(null, null);
+    }
+
+    // Yerdeki kundağı alana kadar bekler
+    IEnumerator KundakAl(Kundak k, string yazi, params object[] degerler)
+    {
+        while (!k.Alindi)
+        {
+            if (Serbest) HedefGoster(yazi, k.transform.position, 0.9f, 0f, degerler);
+            yield return null;
+        }
+        IpucuBitti(Ipucu.Kundak);
+        HedefKapat();
+        Destroy(k.gameObject);
+    }
+
+    Kundak KundakKoy(string yer, string kalip = "BantKundagi01") => KundakKoy(Yer(yer).position, Yer(yer).eulerAngles.y, kalip);
+    Kundak KundakKoy(Vector3 konum, float yaw, string kalip = "BantKundagi01") 
+    {
+        GeceLambasi(konum + Quaternion.Euler(0f, yaw, 0f) * new Vector3(0.8f, 2.2f, 0.9f), 1.6f);
+        return Koy(kalip, konum, yaw).AddComponent<Kundak>();
+    }
+
+    // Gece alınacak kundak ve teslimat kapısı sıcak bir ışıkla seçilir
+    void GeceLambasi(Vector3 yer, float guc)
+    {
+        if (GunSaati.Simdi != GunSaati.Vakit.Gece) return;
+        var l = new GameObject("GeceLambasi").AddComponent<GeceLambasi>();
+        l.transform.SetParent(gecici, false);
+        l.transform.position = yer;
+        l.guc = guc;
+    }
+
+    // Teslimat: kapının önündeki halkaya konulur, ekran kararır, kundak kapıdadır; kamera kapıyı gösterir, damga vurulur.
+    // Yer nesnesi kundağın kapıdaki yeridir, ileri yönü sokağa bakar; halka onun önündedir.
+    IEnumerator Teslim(string kapi, string yazi, string adres, Action kapida = null, string damga = "gorev.teslim", Func<bool> birak = null, float halkaUzakligi = 4.5f)
+    {
+        Transform k = Yer(kapi);
+        Vector3 halka = Zemin(k.position + k.forward * halkaUzakligi);
+        ekran.AdresVer(adres);
+        GeceLambasi(k.position + k.forward * 1.9f - k.right * 0.7f + Vector3.up * 2.3f, 2.2f);
+        yield return Konul(halka, yazi, 4.5f, birak);
+        ekran.AdresVer(null);
+        if (birak != null && birak()) yield break;
+
+        giris.etkin = false;
+        ekran.PerdeYazisi(null, null);
+        yield return ekran.PerdeKay(true, 0.3f);
+        model.kundak = false;
+        Koy(teslimKalibi, k.position, k.eulerAngles.y);
+        Vector3 yan = k.right * 1.15f, storky = Zemin(k.position + k.forward * 0.95f + yan);
+        leylek.Yerlestir(storky, Quaternion.LookRotation(Duz(k.position - storky)).eulerAngles.y);
+        Vector3 bak = k.position + k.right * 0.35f + Vector3.up * 0.55f;
+        kamera.SahneyeGec(KapiKamerasi(k, bak), bak, 42f, true);
+        kamera.IsinlanmayaUy(k.eulerAngles.y);
+        kapida?.Invoke();
+        for (int i = 0; i < 3; i++) yield return null;
+        yield return ekran.PerdeKay(false, 0.3f);
+        yield return new WaitForSeconds(0.35f);
+        ekran.Damgala(damga);
+        yield return new WaitForSeconds(2f);
+    }
+    string teslimKalibi = "BantKundagi01";
+
+    // Teslimattan sonra oyuna döner
+    void SahneyiBirak()
+    {
+        kamera.SahnedenCik();
+        giris.etkin = true;
+    }
+
+    // Kısa çekim: oyun durmaz, kontrol bırakılır (yalnızca yerdeyken)
+    IEnumerator Cekim(Vector3 yer, Vector3 hedef, float gorus, float saniye, bool hemen = true)
+    {
+        giris.etkin = false;
+        kamera.SahneyeGec(KameraYeri(hedef, yer), hedef, gorus, hemen);
+        yield return new WaitForSeconds(saniye);
+    }
+
+    // Kapının önünde çalı, saksı, direk olabilir: önü açık ilk yer seçilir
+    Vector3 KapiKamerasi(Transform k, Vector3 bak)
+    {
+        foreach (Vector3 a in new[] { new Vector3(-1.5f, 1.25f, 3.7f), new Vector3(0.2f, 1.6f, 4.3f), new Vector3(1.9f, 1.5f, 3.8f), new Vector3(-0.8f, 2.5f, 4.0f), new Vector3(0.8f, 3.1f, 3.9f) })
+        {
+            Vector3 yer = k.position + k.right * a.x + Vector3.up * a.y + k.forward * a.z, d = bak + k.forward * 0.9f - yer;
+            if (!Physics.CheckSphere(yer, 0.35f, kamera.carpismaKatmanlari, QueryTriggerInteraction.Ignore) && !Physics.SphereCast(yer, 0.3f, d.normalized, out _, d.magnitude, kamera.carpismaKatmanlari, QueryTriggerInteraction.Ignore)) return yer;
+        }
+        return KameraYeri(bak, k.position + k.forward * 3.6f + Vector3.up * 1.6f);
+    }
+
+    // Kamera duvarın içine girmesin
+    Vector3 KameraYeri(Vector3 bakilan, Vector3 istenen)
+    {
+        Vector3 d = istenen - bakilan;
+        return Physics.SphereCast(bakilan, 0.25f, d.normalized, out RaycastHit h, d.magnitude, kamera.carpismaKatmanlari, QueryTriggerInteraction.Ignore) && h.distance > 1.2f
+            ? bakilan + d.normalized * h.distance : istenen;
+    }
+
+    // Avluya dönüş. Uzun yol istenirse geçilir: etkileşim tuşu basılı tutulur
+    IEnumerator Donus(string yazi, bool gecilir = true, string yer = "AvluKonma")
+    {
+        Transform t = Yer(yer);
+        float basili = 0f;
+        bool gecildi = false;
+        yield return null;
+        donusIpucu = gecilir;
+        yield return Konul(t.position, yazi, 6f, () =>
+        {
+            if (!gecilir || !Serbest || IcMekanGecisi.Iceride || leylek.AnlikDurum == LeylekHareket.Durum.Kapaklanma || etkilesim != null && etkilesim.Yakindaki != null) basili = 0f;
+            else basili = Tuslar.Basili(Tuslar.Islem.Etkilesim) ? basili + Time.deltaTime : 0f;
+            return gecildi = basili > 0.7f;
+        });
+        donusIpucu = false;
+        if (gecildi) yield return Kararma(() => StorkyKoy(yer));
+    }
+
+    // Gece biter: siyah ekran, horoz, sabah evde
+    IEnumerator Sabah()
+    {
+        HedefKapat();
+        giris.etkin = false;
+        ekran.PerdeYazisi(null, null);
+        yield return ekran.PerdeKay(true, 0.6f);
+        if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
+        GeciciSil();
+        dalga.Sifirla();
+        model.kundak = false;
+        kamera.SahnedenCik(true);
+        GunSaati.Gec(GunSaati.Vakit.Gunduz);
+        StorkyKoy("AvluKonma");
+        while (!IcMekanGecisi.GecisHazir) yield return null;
+        IcMekanGecisi.Aktif.KapidanGec(Kapi(evSahnesi));
+        ekran.PerdeYazisi("gorev.sabah", "cr.acilis.13ses");
+        float t = Time.unscaledTime;
+        while (IcMekanGecisi.Mesgul || Time.unscaledTime - t < 2f) yield return null;
+        IceKoy(evBaslangic);
+        giris.etkin = true;
+        yield return ekran.PerdeKay(false, 0.8f);
+        ekran.PerdeYazisi(null, null);
+    }
+
+    // Gece avlu: Storky kundağın başında (çizgi romanın arkasında kurulur)
+    Kundak GeceAvlu(string kalip = "BantKundagi01")
+    {
+        if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
+        GeciciSil();
+        GunSaati.Gec(GunSaati.Vakit.Gece);
+        StorkyKoy("AvluGece");
+        return KundakKoy("AvluKundak", kalip);
+    }
+
+    // Aşırı hız ve sınırsız stamina (Görev 7)
+    void Fizzberry(bool acik)
+    {
+        stamina.sinirsiz = acik;
+        leylek.hizTavani = acik ? 62f : ucusAyari.x;
+        leylek.itmeTavani = acik ? 50f : ucusAyari.y;
+        leylek.itmeIvmesi = acik ? 26f : ucusAyari.z;
     }
 
     // İpuçları: her biri yeri gelince bir kez; oyuncu hareketi yapınca kapanır
+    const float yuruIpucuYolu = 2.5f, suzulmeSuresi = 9f, hizIpucuSuresi = 8f, konmaIpucuUzakligi = 220f;
+    int ipuclari;
+    float ucusSuresi, yurunenYol, hizIpucuGecen, yaziBitis;
+    Vector3 oncekiYer;
+    bool donusIpucu;
+    string gorevYazisi;             // görevin o anki ipucu; uçuş ipuçlarından önce gelir
+
     void IpucuGuncelle(float dt)
     {
+        if (Simdi == yok) return;
         LeylekHareket.Durum d = leylek.AnlikDurum;
         bool ucuyor = d == LeylekHareket.Durum.Ucus || d == LeylekHareket.Durum.Kalkis, yerde = d == LeylekHareket.Durum.Yerde;
         Vector3 yer = leylek.transform.position;
@@ -251,43 +551,54 @@ public class GorevYonetici : MonoBehaviour
         oncekiYer = yer;
         ucusSuresi = ucuyor ? ucusSuresi + dt : 0f;
 
-        if (yurunenYol > yuruIpucuYolu) Bitti(Ipucu.Yuru);
-        if (ucuyor) Bitti(Ipucu.Kalk);
-        if (ucusSuresi > suzulmeSuresi) Bitti(Ipucu.Suzul);
-        if (Goster(Ipucu.Hizlan) && ucusSuresi > suzulmeSuresi && ((hizIpucuGecen += dt) > hizIpucuSuresi)) Bitti(Ipucu.Hizlan);
-
-        float hedefe = Yatay(yer - (Simdi == Adim.Fabrika ? fabrikaOnu : avlu));
-        bool yaklasti = ucuyor && hedefe < konmaIpucuUzakligi;
-        if (yerde && hedefe < konmaIpucuUzakligi && Goster(Ipucu.Kon) && !Goster(Ipucu.Kalk)) Bitti(Ipucu.Kon);
+        if (yurunenYol > yuruIpucuYolu) IpucuBitti(Ipucu.Yuru);
+        if (ucuyor) IpucuBitti(Ipucu.Kalk);
+        if (ucusSuresi > suzulmeSuresi) IpucuBitti(Ipucu.Suzul);
+        if (Goster(Ipucu.Hizlan) && ucusSuresi > suzulmeSuresi && (hizIpucuGecen += dt) > hizIpucuSuresi) IpucuBitti(Ipucu.Hizlan);
+        float hedefe = hedefYeri.HasValue ? Yatay(yer - hedefYeri.Value) : float.MaxValue;
+        if (yerde && hedefe < konmaIpucuUzakligi && Goster(Ipucu.Kon) && !Goster(Ipucu.Kalk)) IpucuBitti(Ipucu.Kon);
+        if (gorevYazisi != null && Time.time > yaziBitis) gorevYazisi = null;
 
         ekran.IpucuVer(Goster(Ipucu.Yuru) && yerde ? "ipucu.yuru"
             : IcMekanGecisi.Iceride ? null
             : Goster(Ipucu.Kalk) && !ucuyor ? "ipucu.kalk"
-            : yaklasti && Goster(Ipucu.Kon) ? "ipucu.kon"
+            : gorevYazisi ?? (ucuyor && hedefe < konmaIpucuUzakligi && Goster(Ipucu.Kon) ? "ipucu.kon"
             : ucuyor && Goster(Ipucu.Suzul) ? "ipucu.suzul"
-            : ucuyor && Goster(Ipucu.Hizlan) ? "ipucu.hizlan" : null);
+            : ucuyor && Goster(Ipucu.Hizlan) ? "ipucu.hizlan"
+            : donusIpucu && etkilesim.Yakindaki == null ? "ipucu.donus" : null));
     }
 
     bool Goster(Ipucu i) => (ipuclari & 1 << (int)i) == 0;
 
-    void Bitti(Ipucu i)
+    void IpucuBitti(Ipucu i)
     {
         if (!Goster(i)) return;
         ipuclari |= 1 << (int)i;
         OyunKaydi.IpucuVer(ipuclari);
     }
 
+    // Görevin anlattığı ipucu: bir kez, belli süre
+    void IpucuAnlat(Ipucu i, string yazi, float saniye = 8f)
+    {
+        if (!Goster(i)) return;
+        IpucuBitti(i);
+        gorevYazisi = yazi;
+        yaziBitis = Time.time + saniye;
+    }
+
     // Harita
     public static bool HaritaHedefi(out Vector3 yer)
     {
-        yer = default;
-        if (Aktif == null || Aktif.Simdi != Adim.Fabrika && Aktif.Simdi != Adim.Avlu) return false;
-        yer = Aktif.Simdi == Adim.Fabrika ? Aktif.fabrikaOnu : Aktif.avlu;
-        return true;
+        yer = Aktif != null && Aktif.hedefYeri.HasValue ? Aktif.hedefYeri.Value : default;
+        return Aktif != null && Aktif.hedefYeri.HasValue;
     }
 
     // Yardımcılar
     static float Yatay(Vector3 v) => new Vector2(v.x, v.z).magnitude;
+    static Vector3 Duz(Vector3 v) => new Vector3(v.x, 0f, v.z);
+
+    static Vector3 Zemin(Vector3 p) =>
+        Physics.Raycast(p + Vector3.up * 2f, Vector3.down, out RaycastHit h, 8f, ~(1 << 2), QueryTriggerInteraction.Ignore) ? h.point : p;
 
     static KapiGecisi Kapi(string icSahne)
     {
@@ -311,14 +622,6 @@ public class GorevYonetici : MonoBehaviour
         Physics.SyncTransforms();
         leylek.Yerlestir(IcMekanGecisi.IcNokta(yer), yer.w);
         kamera.IsinlanmayaUy(yer.w);
+        oncekiYer = leylek.transform.position;
     }
-
-#if UNITY_EDITOR
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(fabrikaOnu, 6f);
-        Gizmos.DrawWireSphere(avlu, 6f);
-    }
-#endif
 }

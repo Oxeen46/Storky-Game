@@ -36,7 +36,7 @@ public class LeylekEtkilesim : MonoBehaviour
             Yakindaki = n;
         }
         if (Yakindaki == null || !basildi) return;
-        if (model != null) model.Uzan();
+        if (model != null && Yakindaki.GagaUzatir) model.Uzan();
         Yakindaki.Etkiles();
     }
 }

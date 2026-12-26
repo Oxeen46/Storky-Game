@@ -1318,6 +1318,19 @@ public class LeylekHareket : MonoBehaviour
         if (durum == Durum.Yerde) yaw = Mathf.MoveTowardsAngle(yaw, hedefYaw, derece);
     }
 
+    // Yerde küçük kayma: konuşmadan önce aralık açma, kundağın başına geçme. Duvarda durur
+    public void Kay(Vector3 adim)
+    {
+        adim.y = 0f;
+        if (durum == Durum.Yerde) Tasi(adim, out _, false);
+    }
+
+    // Görevdeki tehlike (dalga, avcı): mevcut kaza kuralı işler, son checkpoint'ten sürülür
+    public void Carpildi(bool su)
+    {
+        if (durum != Durum.Kapaklanma) Kapaklan(su);
+    }
+
     // Karakterler katıdır ama yakmaz, üstlerine konulmaz (KarakterTemasi). Işınlanma karesinde bakılmaz
     void KarakterdenKay(Vector3 once, float dt)
     {

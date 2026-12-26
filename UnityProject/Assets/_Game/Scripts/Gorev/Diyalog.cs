@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 
 // Oyunun içindeki konuşma (docs/HIKAYE.md bölüm 7): iki taraf birbirine döner, kamera yaklaşır, altta isim ve altyazı çıkar.
 // Yazı harf harf gelir; ilk basış yazıyı tamamlar, sonraki basış sıradaki satıra geçer. Uçarken konuşulmaz.
+// Konuşma başlarken Storky karşısındakinden belli bir uzaklığa çekilir; gagalar iç içe geçmez (Safa, Oturum 48).
 // Kamera, dinleyenin omzunun arkasından konuşana bakar; konuşan değişince karşı omza keser, hep aynı yanda kalır.
 [RequireComponent(typeof(GorevEkrani))]
 public class Diyalog : MonoBehaviour
@@ -12,11 +13,11 @@ public class Diyalog : MonoBehaviour
     // Konuşan ya da dinleyen; null olan taraf Storky'dir
     public readonly struct Satir
     {
-        public readonly LeylekNpc kim, kime;
+        public readonly Canli kim, kime;
         public readonly string ad, metin;
         // Doluysa omuz kamerası yerine bu çekim kullanılır (önü eşyayla kapalı yerler, konuşulan şeyi gösterme)
         public readonly Cekim? cekim;
-        public Satir(LeylekNpc kim, LeylekNpc kime, string ad, string metin, Cekim? cekim = null)
+        public Satir(Canli kim, Canli kime, string ad, string metin, Cekim? cekim = null)
         {
             this.kim = kim;
             this.kime = kime;
@@ -47,6 +48,9 @@ public class Diyalog : MonoBehaviour
     [Tooltip("Kameranın dinleyenin başına göre yeri: yana, yukarı, arkaya (m).")]
     [SerializeField] Vector3 omuz = new Vector3(0.62f, 0.16f, 0.75f);
     [SerializeField, Range(20f, 70f)] float gorusAcisi = 38f;
+
+    [Tooltip("İki konuşanın arası (m): leylekle ve ondan küçük ya da insan olanla.")]
+    [SerializeField] Vector2 aralik = new Vector2(2.05f, 1.7f);
 
     const float storkyBasYuksekligi = 0.95f, kameraPayi = 0.2f, konusmaTekrari = 2f;
 
@@ -102,10 +106,12 @@ public class Diyalog : MonoBehaviour
     {
         YanSec(satirlar[0]);
         yield return null;      // etkileşim basışı ilk satırı geçmesin
+        yield return AralikAc(satirlar[0]);
+        YanSec(satirlar[0]);
         foreach (Satir s in satirlar)
         {
             KamerayiKoy(s);
-            if (s.kim != null) s.kim.TavirDegistir(LeylekNpc.Tavir.Konusma);
+            Konustur(s.kim, true);
             string metin = Metinler.Al(s.metin), ad = Metinler.Al(s.ad);
             float harf = 0f, sonrakiKonusma = 0f;
             while (true)
@@ -123,10 +129,10 @@ public class Diyalog : MonoBehaviour
                 bool basildi = IleriBasildi();
                 if (basildi && !bitmedi) break;
                 harf = basildi ? metin.Length : harf + yaziHizi * Time.deltaTime;
-                if (harf >= metin.Length && s.kim != null) s.kim.TavirDegistir(LeylekNpc.Tavir.Bekleme);
+                if (harf >= metin.Length) Konustur(s.kim, false);
                 ekran.DiyalogGoster(ad, metin, Mathf.Min(metin.Length, (int)harf));
             }
-            if (s.kim != null) s.kim.TavirDegistir(LeylekNpc.Tavir.Bekleme);
+            Konustur(s.kim, false);
         }
 
         ekran.DiyalogKapat();
@@ -153,6 +159,34 @@ public class Diyalog : MonoBehaviour
                || p != null && p.buttonSouth.wasPressedThisFrame;
     }
 
+    // Leylek ve köylü aynı sözle konuşur ve susar
+    static void Konustur(Canli kim, bool konusuyor)
+    {
+        if (kim is LeylekNpc l) l.TavirDegistir(konusuyor ? LeylekNpc.Tavir.Konusma : LeylekNpc.Tavir.Bekleme);
+        else if (kim is Koylu k) k.DurusVer(konusuyor ? k.konusmaKlibi : "Bekleme");
+    }
+
+    // Storky geri çekilir; arkası kapalıysa karşısındaki çekilir. Kamera bu sırada yaklaşmaya başlar
+    IEnumerator AralikAc(Satir s)
+    {
+        Canli es = s.kim != null ? s.kim : s.kime;
+        if (es == null) yield break;
+        float istenen = es is LeylekNpc ? aralik.x : aralik.y, sure = 0f;
+        while (sure < 0.7f)
+        {
+            Vector3 d = leylek.transform.position - es.transform.position;
+            d.y = 0f;
+            if (d.magnitude >= istenen - 0.03f) yield break;
+            Vector3 yon = d.sqrMagnitude > 0.01f ? d.normalized : es.transform.forward;
+            Vector3 once = leylek.transform.position;
+            leylek.Kay(yon * Mathf.Min(istenen - d.magnitude, 2.6f * Time.deltaTime));
+            if (sure > 0.05f && (leylek.transform.position - once).sqrMagnitude < 1e-6f) es.transform.position -= yon * Mathf.Min(istenen - d.magnitude, 2.6f * Time.deltaTime);
+            Birbirine(s);
+            sure += Time.deltaTime;
+            yield return null;
+        }
+    }
+
     // İki taraf birbirine döner
     void Birbirine(Satir s)
     {
@@ -161,7 +195,7 @@ public class Diyalog : MonoBehaviour
         Don(s.kime, Yer(s.kim), adim);
     }
 
-    void Don(LeylekNpc kim, Vector3 hedef, float adim)
+    void Don(Canli kim, Vector3 hedef, float adim)
     {
         Vector3 yon = hedef - Yer(kim);
         float yaw = Mathf.Atan2(yon.x, yon.z) * Mathf.Rad2Deg;
@@ -169,9 +203,9 @@ public class Diyalog : MonoBehaviour
         else kim.transform.rotation = Quaternion.RotateTowards(kim.transform.rotation, Quaternion.Euler(0f, yaw, 0f), adim);
     }
 
-    Vector3 Yer(LeylekNpc kim) => kim == null ? leylek.transform.position : kim.transform.position;
-    // Başın yeri canlandırmayla oynadığı için ayağından ölçülür
-    Vector3 Bas(LeylekNpc kim) => kim == null ? leylek.transform.position + Vector3.up * storkyBasYuksekligi : kim.transform.position + Vector3.up * (storkyBasYuksekligi * kim.transform.lossyScale.y);
+    Vector3 Yer(Canli kim) => kim == null ? leylek.transform.position : kim.transform.position;
+    // Leyleğin başı canlandırmayla oynadığı için ayağından ölçülür
+    Vector3 Bas(Canli kim) => kim == null ? leylek.transform.position + Vector3.up * storkyBasYuksekligi : kim is LeylekNpc ? kim.transform.position + Vector3.up * (storkyBasYuksekligi * kim.transform.lossyScale.y) : kim.BasYeri + Vector3.up * 0.1f;
 
     // Kamera
     void KamerayiKoy(Satir s)

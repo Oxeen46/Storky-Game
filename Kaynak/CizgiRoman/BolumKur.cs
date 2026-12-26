@@ -1,5 +1,6 @@
 // Çizgi roman bölümlerini (sayfa düzeni, balon yerleri) ve Dunya sahnesindeki CizgiRoman nesnesini kurar. Editörde, Play kapalıyken:
 // unity command script run --file <tam yol>/Kaynak/CizgiRoman/BolumKur.cs --entry BolumKur.Yap --project-path UnityProject
+// Ardından Kaynak/Gorev/GorevKur.cs çalıştırılır (görevlere bölümleri bağlar).
 // Panel görüntüleri Textures/CizgiRoman/<ad>.png'dir; PanelCekimi.cs çeker. Görüntüsü olmayan panel gri örnek çizilir.
 using System.Collections.Generic; using System.IO; using System.Linq; using UnityEditor; using UnityEditor.SceneManagement; using UnityEngine; using UnityEngine.UIElements;
 using V = CizgiRomanVerisi; using T = CizgiRomanVerisi.YaziTuru;
@@ -118,38 +119,9 @@ public static class BolumKur
         var d = s.FindProperty("denemeler"); d.arraySize = veriler.Count;
         for (int i = 0; i < veriler.Count; i++) d.GetArrayElementAtIndex(i).objectReferenceValue = veriler[i];
         s.ApplyModifiedPropertiesWithoutUndo();
-        GorevNesnesi(cr, veriler);
         AssetDatabase.SaveAssets();
         EditorSceneManager.MarkSceneDirty(cr.gameObject.scene);
         EditorSceneManager.SaveScene(cr.gameObject.scene);
         return "kuruldu: " + string.Join(", ", bolumler.Keys);
-    }
-
-    // Dunya'daki "Gorev" nesnesi: görev akışı, konuşma, ekran yazıları ve konma işareti
-    static void GorevNesnesi(CizgiRoman cr, List<V> veriler)
-    {
-        const string matYolu = "Assets/_Game/Materials/KonmaIsareti.mat";
-        var mat = AssetDatabase.LoadAssetAtPath<Material>(matYolu);
-        if (mat == null) { mat = new Material(Shader.Find("Storky/KonmaIsareti")); AssetDatabase.CreateAsset(mat, matYolu); }
-        var gorev = Object.FindAnyObjectByType<GorevYonetici>();
-        if (gorev == null) gorev = new GameObject("Gorev", typeof(UIDocument), typeof(GorevEkrani), typeof(Diyalog), typeof(GorevYonetici)).GetComponent<GorevYonetici>();
-        var belge = gorev.GetComponent<UIDocument>();
-        belge.panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/_Game/Arayuz/PanelAyarlari_Hud.asset");
-        belge.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/_Game/Arayuz/Gorev.uxml");
-        belge.sortingOrder = 1;
-        var isaret = gorev.GetComponentInChildren<KonmaIsareti>(true);
-        if (isaret == null)
-        {
-            isaret = new GameObject("KonmaIsareti", typeof(MeshFilter), typeof(MeshRenderer), typeof(KonmaIsareti)).GetComponent<KonmaIsareti>();
-            isaret.transform.SetParent(gorev.transform);
-        }
-        var cizici = isaret.GetComponent<MeshRenderer>();
-        cizici.sharedMaterial = mat; cizici.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; cizici.receiveShadows = false;
-        var s = new SerializedObject(gorev);
-        s.FindProperty("cizgiRoman").objectReferenceValue = cr;
-        s.FindProperty("acilis").objectReferenceValue = veriler.First(v => v.name == "Acilis");
-        s.FindProperty("janiceTuru").objectReferenceValue = veriler.First(v => v.name == "M1_Tur");
-        s.FindProperty("konmaIsareti").objectReferenceValue = isaret;
-        s.ApplyModifiedPropertiesWithoutUndo();
     }
 }

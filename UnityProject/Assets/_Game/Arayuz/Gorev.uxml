@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="Gorev.uss" />
     <ui:VisualElement name="kok" class="gv-tam" picking-mode="Ignore">
+        <ui:VisualElement name="kenar" class="gv-tam" picking-mode="Ignore" />
         <ui:VisualElement name="isaret" class="gv-isaret" picking-mode="Ignore">
             <ui:VisualElement name="isaretOk" class="gv-isaret-ok" picking-mode="Ignore">
                 <ui:VisualElement class="gv-isaret-uc" picking-mode="Ignore" />
@@ -11,6 +12,18 @@
         <ui:VisualElement name="hedef" class="gv-hedef" picking-mode="Ignore">
             <ui:VisualElement class="gv-elmas gv-elmas-kucuk" picking-mode="Ignore" />
             <ui:Label name="hedefYazi" class="gv-hedef-yazi" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="sure" class="gv-sure" picking-mode="Ignore" />
+        <ui:VisualElement name="fis" class="gv-fis" picking-mode="Ignore">
+            <ui:Label name="fisUst" class="gv-fis-ust" picking-mode="Ignore" />
+            <ui:Label name="fisYazi" class="gv-fis-yazi" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="altyazi" class="gv-altyazi" picking-mode="Ignore">
+            <ui:Label name="altyaziAd" class="gv-altyazi-ad" picking-mode="Ignore" />
+            <ui:Label name="altyaziMetin" class="gv-altyazi-metin" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gv-damga-yeri" picking-mode="Ignore">
+            <ui:Label name="damga" class="gv-damga" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="bildirim" class="gv-bildirim" picking-mode="Ignore">
             <ui:Label name="bildirimUst" class="gv-bildirim-ust" picking-mode="Ignore" />
@@ -24,5 +37,9 @@
                 <ui:Label name="diyalogAd" class="gv-ad" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="perde" class="gv-tam gv-perde" picking-mode="Ignore">
+        <ui:Label name="perdeUst" class="gv-perde-ust" picking-mode="Ignore" />
+        <ui:Label name="perdeAlt" class="gv-perde-alt" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>
