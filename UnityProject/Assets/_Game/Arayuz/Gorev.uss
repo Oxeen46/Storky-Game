@@ -1,0 +1,208 @@
+/* Görev ekranı: hedef yazısı, ekrandaki hedef işareti, ipucu, görev adı ve konuşma altyazısı. Yazı tipleri çizgi romanla aynıdır. */
+.gv-tam {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gv-tam Label {
+    margin: 0;
+    padding: 0;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
+}
+
+/* Hedef işareti */
+.gv-isaret {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    align-items: center;
+}
+
+.gv-elmas {
+    position: absolute;
+    left: -13px;
+    top: -13px;
+    width: 26px;
+    height: 26px;
+    rotate: 45deg;
+    border-width: 4px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(255, 214, 72);
+}
+
+.gv-elmas-kucuk {
+    position: relative;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    border-width: 3px;
+    margin-right: 18px;
+}
+
+.gv-isaret-yazi {
+    position: absolute;
+    top: 24px;
+    font-size: 26px;
+    white-space: nowrap;
+    color: rgb(255, 250, 236);
+    -unity-text-outline-width: 1.5px;
+    -unity-text-outline-color: rgb(18, 21, 33);
+    text-shadow: 2px 2px 3px rgba(18, 21, 33, 0.8);
+}
+
+.gv-isaret-ok {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+}
+
+.gv-isaret-uc {
+    position: absolute;
+    left: 24px;
+    top: -9px;
+    width: 0;
+    height: 0;
+    border-top-width: 9px;
+    border-bottom-width: 9px;
+    border-left-width: 15px;
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-left-color: rgb(255, 214, 72);
+}
+
+/* Hedef yazısı: üst orta */
+.gv-hedef {
+    position: absolute;
+    top: 34px;
+    align-self: center;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 26px 10px 22px;
+    border-radius: 14px;
+    border-width: 3px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgba(18, 21, 33, 0.82);
+}
+
+.gv-hedef-yazi {
+    font-size: 28px;
+    color: rgb(255, 250, 236);
+}
+
+/* Görev adı */
+.gv-bildirim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 22%;
+    align-items: center;
+}
+
+.gv-bildirim .gv-bildirim-ust {
+    font-size: 34px;
+    letter-spacing: 3px;
+    color: rgb(255, 250, 236);
+    text-shadow: 2px 3px 0 rgb(18, 21, 33);
+}
+
+.gv-bildirim .gv-bildirim-ad {
+    font-size: 120px;
+    letter-spacing: 4px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(255, 222, 122);
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: rgb(18, 21, 33);
+    text-shadow: 6px 7px 0 rgb(18, 21, 33);
+}
+
+/* İpucu: alt orta, tuş ve yazı */
+.gv-ipucu {
+    position: absolute;
+    bottom: 64px;
+    align-self: center;
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 24px;
+    border-radius: 16px;
+    background-color: rgba(18, 21, 33, 0.82);
+}
+
+.gv-ipucu .gv-tus {
+    min-width: 44px;
+    height: 44px;
+    margin-right: 6px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 26px;
+    -unity-text-align: middle-center;
+    color: rgb(18, 21, 33);
+    background-color: rgb(255, 247, 230);
+}
+
+.gv-ipucu .gv-ipucu-yazi {
+    margin-left: 8px;
+    margin-right: 22px;
+    font-size: 27px;
+    color: rgb(255, 250, 236);
+}
+
+.gv-ipucu .gv-son {
+    margin-right: 0;
+}
+
+/* Konuşma */
+.gv-diyalog {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 56px;
+    align-items: center;
+}
+
+.gv-kutu {
+    width: 1240px;
+    min-height: 178px;
+    padding: 46px 56px 34px 56px;
+    border-radius: 22px;
+    border-width: 5px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(255, 250, 236);
+}
+
+.gv-kutu .gv-metin {
+    white-space: normal;
+    font-size: 34px;
+    color: rgb(18, 21, 33);
+}
+
+.gv-kutu .gv-ad {
+    position: absolute;
+    left: 40px;
+    top: -34px;
+    padding: 4px 26px;
+    border-width: 5px;
+    border-radius: 12px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(255, 214, 72);
+    font-size: 40px;
+    letter-spacing: 2px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(18, 21, 33);
+}
+
+.gv-kutu .gv-tus-yazi {
+    position: absolute;
+    right: 26px;
+    bottom: 10px;
+    font-size: 21px;
+    color: rgb(92, 82, 66);
+}

@@ -126,7 +126,7 @@ public class LeylekHud : MonoBehaviour
     void LateUpdate()
     {
         if (kok == null) return;
-        if (leylek == null || AyarlarMenusu.Acik || HaritaEkrani.Acik || AnaMenu.Acik || CizgiRoman.Acik || HataBildirimi.Acik)
+        if (leylek == null || AyarlarMenusu.Acik || HaritaEkrani.Acik || AnaMenu.Acik || CizgiRoman.Acik || Diyalog.Acik || HataBildirimi.Acik)
         {
             kok.style.display = DisplayStyle.None;
             return;

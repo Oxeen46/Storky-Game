@@ -1742,6 +1742,8 @@ MonoBehaviour:
   cevirmeSuresi: 0.55
   buyumeSuresi: 1.1
   kaymaSuresi: 9
+  perdeSureleri: {x: 1, y: 2.2, z: 0.9, w: 0.7}
+  perdeAcilmasi: 1.2
 --- !u!114 &307628028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2670,6 +2672,116 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6f5938f9bfdd8eb4baa4d89645c1a7f9, type: 3}
   m_PrefabInstance: {fileID: 439571925}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &443108797
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 443108802}
+  - component: {fileID: 443108801}
+  - component: {fileID: 443108800}
+  - component: {fileID: 443108799}
+  - component: {fileID: 443108798}
+  m_Layer: 0
+  m_Name: Gorev
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &443108798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443108797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa355da2e3b0e4c4aac9088e75ec8d9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GorevYonetici
+  cizgiRoman: {fileID: 307628027}
+  acilis: {fileID: 11400000, guid: 3f5c13e434f45bd40ae5900fed704db0, type: 2}
+  janiceTuru: {fileID: 11400000, guid: 4e912321a65f8a541b68c51f9f6c19ac, type: 2}
+  konmaIsareti: {fileID: 1043373324}
+  fabrikaOnu: {x: -2620, y: 8.2, z: 362}
+  avlu: {x: -2478, y: 8.4, z: 250}
+  evBaslangic: {x: -0.3, y: 0, z: -0.2, w: 4}
+  storkyOfiste: {x: 18.2, y: 2.8, z: -10.5, w: 90}
+  janiceOfiste: {x: 18.1, y: 2.8, z: -9.2, w: 115}
+--- !u!114 &443108799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443108797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b63e0e45d3ed39b43af8973c56f2ef6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Diyalog
+  yaziHizi: 48
+  donmeHizi: 300
+  omuz: {x: 0.62, y: 0.16, z: 0.75}
+  gorusAcisi: 38
+--- !u!114 &443108800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443108797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c880e478fe96ea44ab88204329d7976f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GorevEkrani
+  kenarPayi: 90
+  bildirimSuresi: 3.6
+--- !u!114 &443108801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443108797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: bea6165db8fc3354593b7d963f919756, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 38d6475b93f4532478cafc764344d7b8, type: 3}
+  m_SortingOrder: 1
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &443108802
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443108797}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1043373327}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &447231623
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7335,6 +7447,113 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 136fd1bdb552d264f93071a21802b484, type: 3}
   m_PrefabInstance: {fileID: 1040194450}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1043373323
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1043373327}
+  - component: {fileID: 1043373326}
+  - component: {fileID: 1043373325}
+  - component: {fileID: 1043373324}
+  m_Layer: 0
+  m_Name: KonmaIsareti
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1043373324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043373323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d5071419972e7f4ebbcbe9273c53416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KonmaIsareti
+  yaricap: 6
+  sutunBoyu: 90
+  sutunSolmasi: {x: 90, y: 25}
+  tuySayisi: 16
+--- !u!23 &1043373325
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043373323}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 91c6791462c110d4facbd292e0569793, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1043373326
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043373323}
+  m_Mesh: {fileID: 0}
+--- !u!4 &1043373327
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043373323}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 443108802}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1048040982
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15816,3 +16035,4 @@ SceneRoots:
   - {fileID: 1017517531}
   - {fileID: 786145850}
   - {fileID: 307628029}
+  - {fileID: 443108802}

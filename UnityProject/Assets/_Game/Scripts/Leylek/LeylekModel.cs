@@ -69,7 +69,7 @@ public class LeylekModel : MonoBehaviour
     [Header("Hareketler")]
     [Tooltip("Tek ayak üstünde donup kalır; kapatılınca bekleme duruşuna döner (M3).")]
     public bool donakaldi;
-    const string klipUzanma = "Uzanma", klipKundakAlma = "KundakAlma";
+    const string klipKonusma = "Konusma", klipUzanma = "Uzanma", klipKundakAlma = "KundakAlma";
     const float kundakTutmaAni = 22f / 30f;      // LeylekAnimasyon.py KUNDAK_TUTMA
     const float yarimKalmaHizi = 1f;             // yürümeye başlarsa hareket yarıda kesilir (yoksa kayar)
 
@@ -206,6 +206,7 @@ public class LeylekModel : MonoBehaviour
 
     // Gagasını öne uzatır (kapı, pano, eşya)
     public void Uzan() => YerHareketi(klipUzanma);
+    public void Konus() => YerHareketi(klipKonusma);
 
     // Önündeki kundağı gagasıyla alır. tutunca: gaga düğümü tuttuğu an; yerdeki kundağı o an gizlemek çağırana düşer.
     // Kundak, leyleğin 0,55 m önünde yerde durmalıdır.

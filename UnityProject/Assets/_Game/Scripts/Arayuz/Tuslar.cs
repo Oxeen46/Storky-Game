@@ -112,6 +112,22 @@ public static class Tuslar
     public static string Doldur(string metin) =>
         Regex.Replace(metin, @"\{([a-zA-Z]+)\}", e => KolTusu("<Gamepad>/" + e.Groups[1].Value) ?? e.Value);
 
+    // Metindeki tuş adının kullanılan cihazdaki karşılığı; oyuncunun değiştirdiği tuş yazılır
+    public static string[] Adlari(string ad, bool pad)
+    {
+        Cihaz cihaz = pad ? Cihaz.Gamepad : Cihaz.KlavyeFare;
+        switch (ad)
+        {
+            case "yon":
+                if (pad) return new[] { Metinler.Al("tus.solCubuk") };
+                return new[] { Ad(Islem.Ileri, cihaz), Ad(Islem.Sol, cihaz), Ad(Islem.Geri, cihaz), Ad(Islem.Sag, cihaz) };
+            case "bakis": return new[] { Metinler.Al(pad ? "tus.sagCubuk" : "tus.fare") };
+            case "harita": return new[] { pad ? Doldur("{select}") : "F3" };
+            case "hata": return new[] { pad ? Metinler.Al("tus.asagi") : "F4" };
+        }
+        return new[] { Enum.TryParse(ad, out Islem islem) ? Ad(islem, cihaz) : ad };
+    }
+
     static string KolTusu(string yol) => Metinler.Bul($"tus.{Kol}.{yol}") ?? Metinler.Bul("tus." + yol);
 
     // Değiştirme: basılan ilk uygun tuş atanır; tuş başka işlemdeyse ikisi yer değiştirir

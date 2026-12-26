@@ -1312,6 +1312,12 @@ public class LeylekHareket : MonoBehaviour
         CheckpointKaydet();
     }
 
+    // Konuşurken karşısındakine döner (yalnızca yerde)
+    public void Don(float hedefYaw, float derece)
+    {
+        if (durum == Durum.Yerde) yaw = Mathf.MoveTowardsAngle(yaw, hedefYaw, derece);
+    }
+
     // Karakterler katıdır ama yakmaz, üstlerine konulmaz (KarakterTemasi). Işınlanma karesinde bakılmaz
     void KarakterdenKay(Vector3 once, float dt)
     {

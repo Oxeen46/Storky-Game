@@ -9,7 +9,7 @@ using Cursor = UnityEngine.Cursor;
 // Bölgeler bu sırada arkada yüklenir; dünya çizilmez. Play'e basılınca yükleme beklenir ve ekran solarak oyuna geçilir.
 // Duraklatma menüsünden de açılır (Ac); oyun kapanmaz.
 // Play 4 kayıt yuvasını gösterir (Safa, Oturum 46): dolu yuva son checkpoint'ten, oynanan yuva leyleğin bıraktığı yerden sürer; boş
-// yuva yeni oyundur. Yuva ayrı bir tuşla silinir; yalnızca silme onay ister.
+// yuva yeni oyundur; onun açılışını GorevYonetici oynatır ve menü siyaha solar. Yuva ayrı bir tuşla silinir; yalnızca silme onay ister.
 [RequireComponent(typeof(UIDocument))]
 public class AnaMenu : MonoBehaviour
 {
@@ -320,7 +320,7 @@ public class AnaMenu : MonoBehaviour
         asama = Asama.Solma;
         solma = 0f;
         yukleniyor.AddToClassList("gizli");
-        Time.timeScale = 1f;
+        if (!CizgiRoman.Acik) Time.timeScale = 1f;
     }
 
     // Bölgeler yüklendikten sonra bir kez: leylek kayıttaki ya da baştaki yerine konur
@@ -337,6 +337,7 @@ public class AnaMenu : MonoBehaviour
         else leylek.BastanBasla();
         var leylekKamera = FindAnyObjectByType<LeylekKamera>();
         if (leylekKamera != null) leylekKamera.IsinlanmayaUy(leylek.Yaw);
+        if (GorevYonetici.Aktif != null) GorevYonetici.Aktif.YuvaAcildi(nereden == Baslangic.Yeni);
     }
 
     void SolmaGuncelle()
@@ -357,8 +358,12 @@ public class AnaMenu : MonoBehaviour
     {
         Acik = false;
         KamerayiAc();
-        Time.timeScale = 1f;
-        if (giris != null) giris.etkin = true;
+        // Açılış başladıysa zamanı ve girdiyi o yönetir
+        if (!CizgiRoman.Acik)
+        {
+            Time.timeScale = 1f;
+            if (giris != null) giris.etkin = true;
+        }
         kok.style.display = DisplayStyle.None;
         enabled = false;
     }

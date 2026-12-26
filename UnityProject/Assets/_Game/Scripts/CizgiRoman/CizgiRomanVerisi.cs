@@ -6,8 +6,8 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Storky/Cizgi roman", fileName = "CizgiRoman")]
 public class CizgiRomanVerisi : ScriptableObject
 {
-    // Konusma: kuyruklu balon. Bagirma: köşeli balon. Anlatici: sarı kutu. Ses: büyük eğik ses yazısı. Logo: oyunun adı. Tabela: yer adı levhası.
-    public enum YaziTuru { Anlatici, Konusma, Bagirma, Ses, Logo, Tabela }
+    // Konusma: kuyruklu balon. Bagirma: köşeli balon. Anlatici: sarı kutu. Ses: büyük eğik ses yazısı. Logo: oyunun adı. Tabela: yer adı levhası. Mektup: kâğıt.
+    public enum YaziTuru { Anlatici, Konusma, Bagirma, Ses, Logo, Tabela, Mektup }
 
     [Serializable]
     public class Yazi
@@ -50,5 +50,9 @@ public class CizgiRomanVerisi : ScriptableObject
         public Panel[] paneller = { };
     }
 
+    [Tooltip("Sayfalardan önce siyah ekranda sırayla beliren yazılar (metin anahtarları). Doluysa bölüm oyundan değil, siyahtan başlar.")]
+    public string[] perde = { };
+    [Tooltip("Bölüm boyunca çalan müzik; boşsa sessiz.")]
+    public AudioClip muzik;
     public Sayfa[] sayfalar = { };
 }

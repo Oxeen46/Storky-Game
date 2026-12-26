@@ -62,7 +62,7 @@ public class HaritaEkrani : MonoBehaviour
     LeylekHareket leylek;
     LeylekGiris giris;
     LeylekKamera kamera;
-    VisualElement kok, pencere, resimKatmani, isaretKatmani, storky;
+    VisualElement kok, pencere, resimKatmani, isaretKatmani, storky, hedef;
     Label seciliYazi;
     readonly List<VisualElement> adaResimleri = new List<VisualElement>();
     readonly List<Nokta> noktalar = new List<Nokta>();
@@ -183,6 +183,10 @@ public class HaritaEkrani : MonoBehaviour
             adaYazilari.Add((y, new Vector2(a.x, a.z)));
         }
 
+        hedef = new VisualElement { pickingMode = PickingMode.Ignore };
+        hedef.AddToClassList("harita-hedef");
+        isaretKatmani.Add(hedef);
+
         storky = new VisualElement { pickingMode = PickingMode.Ignore };
         storky.AddToClassList("harita-storky");
         var ok = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -214,7 +218,7 @@ public class HaritaEkrani : MonoBehaviour
             giristeBekleyenVar = false;
             giris.etkin = saklananGirisEtkin;
         }
-        if (AyarlarMenusu.Acik || AnaMenu.Acik || CizgiRoman.Acik || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
+        if (AyarlarMenusu.Acik || AnaMenu.Acik || CizgiRoman.Acik || Diyalog.Acik || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
 
         var klavye = Keyboard.current;
         var gamepad = Gamepad.current;
@@ -503,6 +507,11 @@ public class HaritaEkrani : MonoBehaviour
             yazi.style.display = buyukAd ? DisplayStyle.Flex : DisplayStyle.None;
             Yazi(yazi, EkranKonumu(yer));
         }
+
+        // Aktif görevin hedefi
+        bool hedefVar = GorevYonetici.HaritaHedefi(out Vector3 h);
+        hedef.style.display = hedefVar ? DisplayStyle.Flex : DisplayStyle.None;
+        if (hedefVar) Konumla(hedef, EkranKonumu(new Vector2(h.x, h.z)));
 
         Vector3 p = IcMekanGecisi.HaritaKonumu(leylek.transform.position);
         Konumla(storky, EkranKonumu(new Vector2(p.x, p.z)));

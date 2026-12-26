@@ -103,6 +103,19 @@
     background-color: rgb(255, 140, 58);
 }
 
+/* Aktif görevin hedefi */
+.harita-hedef {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    margin-top: -15px;
+    rotate: 45deg;
+    border-width: 4px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(255, 214, 72);
+}
+
 /* Storky */
 .harita-storky {
     position: absolute;

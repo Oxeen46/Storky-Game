@@ -4,5 +4,8 @@
         <ui:VisualElement name="kagit" class="cr-tam" picking-mode="Ignore" />
         <ui:VisualElement name="sayfa" class="cr-sayfa" picking-mode="Ignore" />
         <ui:Label name="ipucu" class="cr-ipucu" picking-mode="Ignore" />
+        <ui:VisualElement name="perde" class="cr-tam cr-perde" picking-mode="Ignore">
+            <ui:Label name="perdeYazi" class="cr-perde-yazi" picking-mode="Ignore" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

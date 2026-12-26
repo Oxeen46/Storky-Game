@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
   m_Name: BosSablon
   m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
   sayfalar:
   - paneller:
     - ad: Oyun
@@ -19,8 +21,8 @@ MonoBehaviour:
         serializedVersion: 2
         x: 44
         y: 40
-        width: 1080
-        height: 480
+        width: 1085
+        height: 485
       resim: {fileID: 0}
       canli: 1
       kayma: {x: 0, y: -0.02}
@@ -36,10 +38,10 @@ MonoBehaviour:
     - ad: 
       yer:
         serializedVersion: 2
-        x: 1148
+        x: 1153
         y: 40
-        width: 728
-        height: 480
+        width: 723
+        height: 485
       resim: {fileID: 0}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
@@ -64,9 +66,9 @@ MonoBehaviour:
       yer:
         serializedVersion: 2
         x: 44
-        y: 546
-        width: 640
-        height: 490
+        y: 551
+        width: 633
+        height: 485
       resim: {fileID: 0}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
@@ -82,10 +84,10 @@ MonoBehaviour:
     - ad: 
       yer:
         serializedVersion: 2
-        x: 708
-        y: 546
-        width: 1168
-        height: 490
+        x: 701
+        y: 551
+        width: 1175
+        height: 485
       resim: {fileID: 0}
       canli: 0
       kayma: {x: 0.03, y: -0.02}

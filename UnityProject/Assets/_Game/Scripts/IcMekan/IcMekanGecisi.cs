@@ -21,6 +21,11 @@ public class IcMekanGecisi : MonoBehaviour
     public static bool Iceride => Aktif != null && Aktif.sahne != null;
     public static string YerAdi => Iceride ? Aktif.sahne.yerAdi : "";
     public float Karartma { get; private set; }
+    // İçeri girildi, ekran daha siyah: görev, karakterlerin yerini burada değiştirir (iç sahnenin adı)
+    public static event System.Action<string> Girildi;
+    public static string SahneAdi => Iceride ? Aktif.sahne.gameObject.scene.name : "";
+    // İç sahnedeki yerin oyundaki karşılığı
+    public static Vector3 IcNokta(Vector3 p) => p + Vector3.up * icYukseklik;
     // Kapılar kullanılabilir mi (geçiş sürmüyor, bölge sahneleri yüklendi)
     public static bool GecisHazir => Aktif != null && !Aktif.gecisSuruyor && (Aktif.bolgeler == null || Aktif.bolgeler.Hazir);
 
@@ -31,7 +36,7 @@ public class IcMekanGecisi : MonoBehaviour
     BolgeYukleyici bolgeler;
 
     // Durum
-    bool gecisSuruyor;
+    bool gecisSuruyor, girisAcikti;
     KapiGecisi disKapi;
     IcMekanSahnesi sahne;
     Scene dunyaSahnesi;
@@ -101,6 +106,7 @@ public class IcMekanGecisi : MonoBehaviour
             LambaIsigi(true);
             kamera.IcMekan(true, sahne.kameraMesafe);
             Koy(cikis);
+            Girildi?.Invoke(kapi.icSahne);
         }
         yield return Ac();
     }
@@ -205,6 +211,7 @@ public class IcMekanGecisi : MonoBehaviour
     IEnumerator Karar()
     {
         gecisSuruyor = true;
+        girisAcikti = giris.etkin;
         giris.etkin = false;
         while (Karartma < 1f) { Karartma = Mathf.MoveTowards(Karartma, 1f, Adim()); yield return null; }
         yield return null;
@@ -215,7 +222,7 @@ public class IcMekanGecisi : MonoBehaviour
         System.GC.Collect();    // çöp ekran kararmışken toplanır, uçarken değil
         // Yeni sahnenin ilk kareleri (yükleme takılması) siyah ekranın arkasında kalır
         for (int i = 0; i < 4; i++) yield return null;
-        giris.etkin = true;
+        giris.etkin = girisAcikti;
         while (Karartma > 0f) { Karartma = Mathf.MoveTowards(Karartma, 0f, Adim()); yield return null; }
         gecisSuruyor = false;
     }

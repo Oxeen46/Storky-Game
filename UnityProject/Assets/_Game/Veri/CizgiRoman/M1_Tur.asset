@@ -12,110 +12,275 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
   m_Name: M1_Tur
   m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
   sayfalar:
   - paneller:
-    - ad: M1_1
+    - ad: Oyun
       yer:
         serializedVersion: 2
         x: 44
         y: 40
-        width: 800
-        height: 480
-      resim: {fileID: 2800000, guid: 87347f2fea76bae42b37e574504d1962, type: 3}
+        width: 796
+        height: 485
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+    - ad: M1_01
+      yer:
+        serializedVersion: 2
+        x: 864
+        y: 40
+        width: 1012
+        height: 485
+      resim: {fileID: 2800000, guid: cfa8cbe32d74b6b45924651ff94a38af, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 1
         metin: cr.m1.1
-        yer: {x: 0.52, y: 0.11}
-        kuyruk: {x: 0.41, y: 0.5}
-        genislik: 520
+        yer: {x: 0.27, y: 0.17}
+        kuyruk: {x: 0.4, y: 0.42}
+        genislik: 360
         boyut: 0
         egim: 0
         birlikte: 0
-    - ad: M1_2
+    - ad: M1_02
       yer:
         serializedVersion: 2
-        x: 868
-        y: 40
-        width: 1008
-        height: 480
-      resim: {fileID: 2800000, guid: 4b7b168b3c9589b47bd7437900a6086d, type: 3}
+        x: 44
+        y: 551
+        width: 1012
+        height: 485
+      resim: {fileID: 2800000, guid: 6e0e3a6c7b6736d42964238b95d42d0a, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 1
         metin: cr.m1.2
-        yer: {x: 0.46, y: 0.13}
-        kuyruk: {x: 0.41, y: 0.5}
-        genislik: 460
+        yer: {x: 0.28, y: 0.17}
+        kuyruk: {x: 0.4, y: 0.42}
+        genislik: 360
         boyut: 0
         egim: 0
         birlikte: 0
-    - ad: M1_3
+    - ad: M1_03
       yer:
         serializedVersion: 2
-        x: 44
-        y: 546
-        width: 620
-        height: 490
-      resim: {fileID: 2800000, guid: fc2a1955ac5363d4f9e7608a4a170dfc, type: 3}
-      canli: 0
-      kayma: {x: 0.03, y: -0.02}
-      yazilar:
-      - tur: 1
-        metin: cr.m1.3
-        yer: {x: 0.64, y: 0.14}
-        kuyruk: {x: 0.56, y: 0.44}
-        genislik: 400
-        boyut: 0
-        egim: 0
-        birlikte: 0
-    - ad: M1_4
-      yer:
-        serializedVersion: 2
-        x: 688
-        y: 546
-        width: 330
-        height: 490
-      resim: {fileID: 2800000, guid: be5dea7712b0e624ebcae51f741a7125, type: 3}
+        x: 1080
+        y: 551
+        width: 796
+        height: 485
+      resim: {fileID: 2800000, guid: 597a68708759ca8408338983b31bb10b, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 3
-        metin: cr.m1.4ses
-        yer: {x: 0.5, y: 0.14}
+        metin: cr.m1.3
+        yer: {x: 0.78, y: 0.2}
         kuyruk: {x: 0.5, y: 0.5}
-        genislik: 400
-        boyut: 92
-        egim: -8
+        genislik: 340
+        boyut: 130
+        egim: 0
         birlikte: 1
-    - ad: M1_5
+  - paneller:
+    - ad: M1_04
       yer:
         serializedVersion: 2
-        x: 1042
-        y: 546
-        width: 400
-        height: 490
-      resim: {fileID: 2800000, guid: c565b3eda02b56f47b8e2b6713d2ad90, type: 3}
+        x: 44
+        y: 40
+        width: 1832
+        height: 446
+      resim: {fileID: 2800000, guid: 8c45362bd740a444db0ac46d2c8a444b, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 1
+        metin: cr.m1.4
+        yer: {x: 0.34, y: 0.16}
+        kuyruk: {x: 0.56, y: 0.45}
+        genislik: 460
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 1
         metin: cr.m1.5
-        yer: {x: 0.5, y: 0.86}
-        kuyruk: {x: -0.05, y: 0.5}
-        genislik: 310
+        yer: {x: 0.8, y: 0.16}
+        kuyruk: {x: 0.625, y: 0.45}
+        genislik: 480
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M1_05
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 512
+        width: 1085
+        height: 524
+      resim: {fileID: 2800000, guid: 465bc3c8faa76d1459028e783b16cbc7, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 5
+        metin: cr.m1.6
+        yer: {x: 0.27, y: 0.87}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 700
+        boyut: 64
+        egim: 0
+        birlikte: 0
+      - tur: 3
+        metin: cr.m1.6ses
+        yer: {x: 0.62, y: 0.15}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 900
+        boyut: 96
+        egim: -6
+        birlikte: 1
+    - ad: M1_06
+      yer:
+        serializedVersion: 2
+        x: 1153
+        y: 512
+        width: 723
+        height: 524
+      resim: {fileID: 2800000, guid: 2f8b0d2f64f88824baa05beab17bce8f, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+  - paneller:
+    - ad: M1_07
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1049
+        height: 485
+      resim: {fileID: 2800000, guid: d3eee5757f5d9a24bb4ea83adbb1870a, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m1.7
+        yer: {x: 0.72, y: 0.17}
+        kuyruk: {x: 0.6, y: 0.45}
+        genislik: 460
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 3
+        metin: cr.m1.7ses
+        yer: {x: 0.2, y: 0.24}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 90
+        egim: -10
+        birlikte: 1
+    - ad: M1_08
+      yer:
+        serializedVersion: 2
+        x: 1117
+        y: 40
+        width: 759
+        height: 485
+      resim: {fileID: 2800000, guid: 4edf65949d880194f84979be9f943d55, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m1.8ses
+        yer: {x: 0.3, y: 0.2}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 100
+        egim: -8
+        birlikte: 1
+    - ad: M1_09
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 1832
+        height: 485
+      resim: {fileID: 2800000, guid: 8d93f618f8b22f64888d3f35bb04d61e, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m1.9
+        yer: {x: 0.76, y: 0.2}
+        kuyruk: {x: 0.585, y: 0.48}
+        genislik: 480
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: M1_10
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1012
+        height: 485
+      resim: {fileID: 2800000, guid: 5ac40de57614aca4f80cf770e1cd76ee, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m1.10
+        yer: {x: 0.27, y: 0.17}
+        kuyruk: {x: 0.4, y: 0.42}
+        genislik: 400
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M1_11
+      yer:
+        serializedVersion: 2
+        x: 1080
+        y: 40
+        width: 796
+        height: 485
+      resim: {fileID: 2800000, guid: 701bc6c78f19c534a87787173d121500, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m1.11ses
+        yer: {x: 0.74, y: 0.18}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 110
+        egim: 7
+        birlikte: 1
+    - ad: M1_12
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 759
+        height: 485
+      resim: {fileID: 2800000, guid: 2f254721a39ad1f4aa48192a616b1e42, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m1.12
+        yer: {x: 0.21, y: 0.15}
+        kuyruk: {x: 0.36, y: 0.42}
+        genislik: 220
         boyut: 0
         egim: 0
         birlikte: 0
     - ad: Oyun
       yer:
         serializedVersion: 2
-        x: 1466
-        y: 546
-        width: 410
-        height: 490
+        x: 827
+        y: 551
+        width: 1049
+        height: 485
       resim: {fileID: 0}
       canli: 1
       kayma: {x: 0, y: -0.02}

@@ -1,52 +1,81 @@
 // Çizgi roman bölümlerini (sayfa düzeni, balon yerleri) ve Dunya sahnesindeki CizgiRoman nesnesini kurar. Editörde, Play kapalıyken:
 // unity command script run --file <tam yol>/Kaynak/CizgiRoman/BolumKur.cs --entry BolumKur.Yap --project-path UnityProject
 // Panel görüntüleri Textures/CizgiRoman/<ad>.png'dir; PanelCekimi.cs çeker. Görüntüsü olmayan panel gri örnek çizilir.
-using System.Collections.Generic; using System.IO; using UnityEditor; using UnityEditor.SceneManagement; using UnityEngine; using UnityEngine.UIElements;
+using System.Collections.Generic; using System.IO; using System.Linq; using UnityEditor; using UnityEditor.SceneManagement; using UnityEngine; using UnityEngine.UIElements;
 using V = CizgiRomanVerisi; using T = CizgiRomanVerisi.YaziTuru;
 
 public static class BolumKur
 {
     const string veriYolu = "Assets/_Game/Veri/CizgiRoman/", resimYolu = "Assets/_Game/Textures/CizgiRoman/";
 
-    // Ses yazısı öncekiyle aynı basışta gelir, balon kendi basışını bekler. Yazım kısaltmaları: Y = yazı, P = panel (sol, üst, genişlik, yükseklik)
+    // Sayfa satırlardan, satır panellerden oluşur; boy ve en yüzdedir (satırlar ve bir satırın panelleri 100'e tamamlanır).
+    // Ses yazısı öncekiyle aynı basışta gelir, balon kendi basışını bekler. Kısaltmalar: Y = yazı (panele göre yeri, kuyruğun ucu), P = panel, R = satır, S = sayfa
     static V.Yazi Y(T tur, string metin, float x, float y, float kx = 0.5f, float ky = 0.5f, float en = 340, float egim = 0, float boyut = 0) =>
         new V.Yazi { tur = tur, metin = metin, yer = new Vector2(x, y), kuyruk = new Vector2(kx, ky), genislik = en, egim = egim, boyut = boyut, birlikte = tur == T.Ses };
-    static V.Panel P(string ad, float x, float y, float en, float boy, params V.Yazi[] yazilar) =>
-        new V.Panel { ad = ad, yer = new Rect(x, y, en, boy), resim = Resim(ad), yazilar = yazilar, kayma = new Vector2(0.03f, -0.02f) };
-    static V.Panel Canli(float x, float y, float en, float boy, params V.Yazi[] yazilar) =>
-        new V.Panel { ad = "Oyun", canli = true, yer = new Rect(x, y, en, boy), yazilar = yazilar };
-    static V.Sayfa S(params V.Panel[] p) => new V.Sayfa { paneller = p };
+    static V.Panel P(string ad, float en, params V.Yazi[] yazilar) =>
+        new V.Panel { ad = ad, yer = new Rect(0, 0, en, 0), resim = Resim(ad), yazilar = yazilar, kayma = new Vector2(0.03f, -0.02f) };
+    static V.Panel Canli(float en, params V.Yazi[] yazilar) => new V.Panel { ad = "Oyun", canli = true, yer = new Rect(0, 0, en, 0), yazilar = yazilar };
+    static (float boy, V.Panel[] p) R(float boy, params V.Panel[] p) => (boy, p);
+    static V.Sayfa S(params (float boy, V.Panel[] p)[] satirlar)
+    {
+        const float sol = 44, ust = 40, en = 1832, boy = 996, araX = 24, araY = 26;
+        float y = ust;
+        foreach (var s in satirlar)
+        {
+            float h = Mathf.Round((boy - araY * (satirlar.Length - 1)) * s.boy / 100), x = sol;
+            foreach (var p in s.p)
+            {
+                float w = Mathf.Round((en - araX * (s.p.Length - 1)) * p.yer.width / 100);
+                p.yer = new Rect(x, y, w, h);
+                x += w + araX;
+            }
+            y += h + araY;
+        }
+        return new V.Sayfa { paneller = satirlar.SelectMany(s => s.p).ToArray() };
+    }
+
+    // Açılıştaki siyah ekran yazıları
+    static readonly Dictionary<string, string[]> perdeler = new Dictionary<string, string[]> { ["Acilis"] = new[] { "cr.acilis.perde1", "cr.acilis.perde2" } };
 
     // Bölümler
     static readonly Dictionary<string, System.Func<V.Sayfa[]>> bolumler = new Dictionary<string, System.Func<V.Sayfa[]>>
     {
         ["BosSablon"] = () => new[]
         {
-            S(Canli(44, 40, 1080, 480, Y(T.Anlatici, "cr.sablon.anlatici", 0.24f, 0.1f, en: 420)),
-              P("", 1148, 40, 728, 480, Y(T.Konusma, "cr.sablon.konusma", 0.36f, 0.2f, 0.25f, 0.75f), Y(T.Konusma, "cr.sablon.cevap", 0.64f, 0.52f, 0.8f, 0.95f)),
-              P("", 44, 546, 640, 490, Y(T.Bagirma, "cr.sablon.bagirma", 0.5f, 0.3f, 0.35f, 0.8f)),
-              P("", 708, 546, 1168, 490, Y(T.Ses, "cr.sablon.ses", 0.5f, 0.45f, en: 900, egim: -9, boyut: 210))),
-            S(P("", 44, 40, 560, 996, Y(T.Anlatici, "cr.sablon.sayfa2", 0.5f, 0.07f)),
-              Canli(628, 40, 1248, 996, Y(T.Anlatici, "cr.sablon.canli", 0.5f, 0.93f, en: 620))),
+            S(R(50, Canli(60, Y(T.Anlatici, "cr.sablon.anlatici", 0.24f, 0.1f, en: 420)),
+                    P("", 40, Y(T.Konusma, "cr.sablon.konusma", 0.36f, 0.2f, 0.25f, 0.75f), Y(T.Konusma, "cr.sablon.cevap", 0.64f, 0.52f, 0.8f, 0.95f))),
+              R(50, P("", 35, Y(T.Bagirma, "cr.sablon.bagirma", 0.5f, 0.3f, 0.35f, 0.8f)),
+                    P("", 65, Y(T.Ses, "cr.sablon.ses", 0.5f, 0.45f, en: 900, egim: -9, boyut: 210)))),
+            S(R(100, P("", 31, Y(T.Anlatici, "cr.sablon.sayfa2", 0.5f, 0.07f)),
+                     Canli(69, Y(T.Anlatici, "cr.sablon.canli", 0.5f, 0.93f, en: 620)))),
         },
         ["Acilis"] = () => new[]
         {
-            S(P("Acilis_1", 44, 40, 1130, 480, Y(T.Anlatici, "cr.acilis.1", 0.17f, 0.1f)),
-              P("Acilis_2", 1198, 40, 678, 480, Y(T.Konusma, "cr.acilis.2", 0.74f, 0.17f, 0.54f, 0.5f, 270)),
-              P("Acilis_3", 44, 546, 678, 490, Y(T.Konusma, "cr.acilis.3", 0.25f, 0.2f, 0.56f, 0.4f, 260)),
-              P("Acilis_4", 746, 546, 1130, 490, Y(T.Anlatici, "cr.acilis.4", 0.27f, 0.1f, en: 560), Y(T.Ses, "cr.acilis.4ses", 0.2f, 0.72f, en: 500, egim: -12))),
-            S(P("Acilis_5", 44, 40, 760, 480, Y(T.Anlatici, "cr.acilis.5", 0.5f, 0.88f)),
-              P("Acilis_6", 828, 40, 1048, 480, Y(T.Tabela, "cr.acilis.6", 0.25f, 0.8f, en: 700)),
-              Canli(44, 546, 1832, 490)),
+            S(R(55, P("Acilis_01", 100, Y(T.Anlatici, "cr.acilis.1", 0.14f, 0.09f))),
+              R(45, P("Acilis_02", 34), P("Acilis_03", 33), P("Acilis_04", 33, Y(T.Konusma, "cr.acilis.2", 0.72f, 0.16f, 0.5f, 0.42f, 220)))),
+            S(R(50, P("Acilis_05", 60, Y(T.Konusma, "cr.acilis.3", 0.45f, 0.15f, 0.70f, 0.47f, 300)), P("Acilis_06", 40, Y(T.Ses, "cr.acilis.4ses", 0.8f, 0.24f, egim: 8, boyut: 130))),
+              R(50, P("Acilis_07", 45, Y(T.Konusma, "cr.acilis.5", 0.17f, 0.13f, 0.35f, 0.24f, 200), Y(T.Konusma, "cr.acilis.6", 0.30f, 0.85f, 0.38f, 0.36f, 400)),
+                    P("Acilis_08", 55, Y(T.Konusma, "cr.acilis.7", 0.74f, 0.2f, 0.58f, 0.44f, 300)))),
+            S(R(42, P("Acilis_09", 38, Y(T.Konusma, "cr.acilis.8", 0.75f, 0.22f, 0.51f, 0.47f, 270)), P("Acilis_10", 62, Y(T.Anlatici, "cr.acilis.9", 0.31f, 0.11f, en: 620))),
+              R(58, P("Acilis_11", 100, Y(T.Anlatici, "cr.acilis.10", 0.88f, 0.9f)))),
+            S(R(38, P("Acilis_12", 45), P("Acilis_13", 55, Y(T.Tabela, "cr.acilis.11", 0.28f, 0.76f, en: 700))),
+              R(62, P("Acilis_14", 45), P("Acilis_15", 55, Y(T.Logo, "cr.acilis.12", 0.5f, 0.22f, en: 1000)))),
+            S(R(50, P("Acilis_16", 56, Y(T.Ses, "cr.acilis.13ses", 0.42f, 0.14f, en: 900, egim: -5, boyut: 92)), P("Acilis_17", 44)),
+              R(50, P("Acilis_18", 44, Y(T.Anlatici, "cr.acilis.14", 0.24f, 0.11f)),
+                    P("Acilis_19", 56, Y(T.Anlatici, "cr.acilis.15", 0.22f, 0.11f, en: 420), Y(T.Anlatici, "cr.acilis.16", 0.74f, 0.89f, en: 460)))),
+            S(R(50, P("Acilis_20", 50, Y(T.Ses, "cr.acilis.17ses", 0.27f, 0.76f, egim: -10, boyut: 100)), P("Acilis_21", 50, Y(T.Mektup, "cr.acilis.18", 0.5f, 0.52f, en: 620))),
+              R(50, Canli(100))),
         },
         ["M1_Tur"] = () => new[]
         {
-            S(P("M1_1", 44, 40, 800, 480, Y(T.Konusma, "cr.m1.1", 0.52f, 0.11f, 0.41f, 0.5f, 520)),
-              P("M1_2", 868, 40, 1008, 480, Y(T.Konusma, "cr.m1.2", 0.46f, 0.13f, 0.41f, 0.5f, 460)),
-              P("M1_3", 44, 546, 620, 490, Y(T.Konusma, "cr.m1.3", 0.64f, 0.14f, 0.56f, 0.44f, 400)),
-              P("M1_4", 688, 546, 330, 490, Y(T.Ses, "cr.m1.4ses", 0.5f, 0.14f, en: 400, egim: -8, boyut: 92)),
-              P("M1_5", 1042, 546, 400, 490, Y(T.Konusma, "cr.m1.5", 0.5f, 0.86f, -0.05f, 0.5f, 310)),
-              Canli(1466, 546, 410, 490)),
+            S(R(50, Canli(44), P("M1_01", 56, Y(T.Konusma, "cr.m1.1", 0.27f, 0.17f, 0.4f, 0.42f, 360))),
+              R(50, P("M1_02", 56, Y(T.Konusma, "cr.m1.2", 0.28f, 0.17f, 0.4f, 0.42f, 360)), P("M1_03", 44, Y(T.Ses, "cr.m1.3", 0.78f, 0.2f, boyut: 130)))),
+            S(R(46, P("M1_04", 100, Y(T.Konusma, "cr.m1.4", 0.34f, 0.16f, 0.56f, 0.45f, 460), Y(T.Konusma, "cr.m1.5", 0.80f, 0.16f, 0.625f, 0.45f, 480))),
+              R(54, P("M1_05", 60, Y(T.Tabela, "cr.m1.6", 0.27f, 0.87f, en: 700, boyut: 64), Y(T.Ses, "cr.m1.6ses", 0.62f, 0.15f, en: 900, egim: -6, boyut: 96)), P("M1_06", 40))),
+            S(R(50, P("M1_07", 58, Y(T.Konusma, "cr.m1.7", 0.72f, 0.17f, 0.6f, 0.45f, 460), Y(T.Ses, "cr.m1.7ses", 0.2f, 0.24f, egim: -10, boyut: 90)), P("M1_08", 42, Y(T.Ses, "cr.m1.8ses", 0.3f, 0.2f, egim: -8, boyut: 100))),
+              R(50, P("M1_09", 100, Y(T.Konusma, "cr.m1.9", 0.76f, 0.2f, 0.585f, 0.48f, 480)))),
+            S(R(50, P("M1_10", 56, Y(T.Konusma, "cr.m1.10", 0.27f, 0.17f, 0.4f, 0.42f, 400)), P("M1_11", 44, Y(T.Ses, "cr.m1.11ses", 0.74f, 0.18f, egim: 7, boyut: 110))),
+              R(50, P("M1_12", 42, Y(T.Konusma, "cr.m1.12", 0.21f, 0.15f, 0.36f, 0.42f, 220)), Canli(58))),
         },
     };
 
@@ -71,6 +100,7 @@ public static class BolumKur
             var v = AssetDatabase.LoadAssetAtPath<V>(yol);
             if (v == null) { v = ScriptableObject.CreateInstance<V>(); AssetDatabase.CreateAsset(v, yol); }
             v.sayfalar = b.Value();
+            v.perde = perdeler.TryGetValue(b.Key, out var perde) ? perde : new string[0];
             EditorUtility.SetDirty(v); veriler.Add(v);
         }
         const string matYolu = "Assets/_Game/Materials/CizgiRoman.mat";
@@ -88,9 +118,38 @@ public static class BolumKur
         var d = s.FindProperty("denemeler"); d.arraySize = veriler.Count;
         for (int i = 0; i < veriler.Count; i++) d.GetArrayElementAtIndex(i).objectReferenceValue = veriler[i];
         s.ApplyModifiedPropertiesWithoutUndo();
+        GorevNesnesi(cr, veriler);
         AssetDatabase.SaveAssets();
         EditorSceneManager.MarkSceneDirty(cr.gameObject.scene);
         EditorSceneManager.SaveScene(cr.gameObject.scene);
         return "kuruldu: " + string.Join(", ", bolumler.Keys);
+    }
+
+    // Dunya'daki "Gorev" nesnesi: görev akışı, konuşma, ekran yazıları ve konma işareti
+    static void GorevNesnesi(CizgiRoman cr, List<V> veriler)
+    {
+        const string matYolu = "Assets/_Game/Materials/KonmaIsareti.mat";
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(matYolu);
+        if (mat == null) { mat = new Material(Shader.Find("Storky/KonmaIsareti")); AssetDatabase.CreateAsset(mat, matYolu); }
+        var gorev = Object.FindAnyObjectByType<GorevYonetici>();
+        if (gorev == null) gorev = new GameObject("Gorev", typeof(UIDocument), typeof(GorevEkrani), typeof(Diyalog), typeof(GorevYonetici)).GetComponent<GorevYonetici>();
+        var belge = gorev.GetComponent<UIDocument>();
+        belge.panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/_Game/Arayuz/PanelAyarlari_Hud.asset");
+        belge.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/_Game/Arayuz/Gorev.uxml");
+        belge.sortingOrder = 1;
+        var isaret = gorev.GetComponentInChildren<KonmaIsareti>(true);
+        if (isaret == null)
+        {
+            isaret = new GameObject("KonmaIsareti", typeof(MeshFilter), typeof(MeshRenderer), typeof(KonmaIsareti)).GetComponent<KonmaIsareti>();
+            isaret.transform.SetParent(gorev.transform);
+        }
+        var cizici = isaret.GetComponent<MeshRenderer>();
+        cizici.sharedMaterial = mat; cizici.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; cizici.receiveShadows = false;
+        var s = new SerializedObject(gorev);
+        s.FindProperty("cizgiRoman").objectReferenceValue = cr;
+        s.FindProperty("acilis").objectReferenceValue = veriler.First(v => v.name == "Acilis");
+        s.FindProperty("janiceTuru").objectReferenceValue = veriler.First(v => v.name == "M1_Tur");
+        s.FindProperty("konmaIsareti").objectReferenceValue = isaret;
+        s.ApplyModifiedPropertiesWithoutUndo();
     }
 }

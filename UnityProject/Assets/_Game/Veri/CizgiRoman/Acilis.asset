@@ -12,128 +12,389 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
   m_Name: Acilis
   m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde:
+  - cr.acilis.perde1
+  - cr.acilis.perde2
+  muzik: {fileID: 0}
   sayfalar:
   - paneller:
-    - ad: Acilis_1
+    - ad: Acilis_01
       yer:
         serializedVersion: 2
         x: 44
         y: 40
-        width: 1130
-        height: 480
-      resim: {fileID: 2800000, guid: 6926a4c06006edc4abe27b0aa73e8e95, type: 3}
+        width: 1832
+        height: 534
+      resim: {fileID: 2800000, guid: 36c01f3856183434f973b2e188f95465, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 0
         metin: cr.acilis.1
-        yer: {x: 0.17, y: 0.1}
+        yer: {x: 0.14, y: 0.09}
         kuyruk: {x: 0.5, y: 0.5}
         genislik: 340
         boyut: 0
         egim: 0
         birlikte: 0
-    - ad: Acilis_2
+    - ad: Acilis_02
       yer:
         serializedVersion: 2
-        x: 1198
-        y: 40
-        width: 678
-        height: 480
-      resim: {fileID: 2800000, guid: 1879e5190a072b44ba0da547e1d4ff64, type: 3}
+        x: 44
+        y: 600
+        width: 607
+        height: 436
+      resim: {fileID: 2800000, guid: 9d6f058b964778443bf8cbc207204b32, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: Acilis_03
+      yer:
+        serializedVersion: 2
+        x: 675
+        y: 600
+        width: 589
+        height: 436
+      resim: {fileID: 2800000, guid: b21d28e50f52b46459e77d8420c1f955, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: Acilis_04
+      yer:
+        serializedVersion: 2
+        x: 1288
+        y: 600
+        width: 589
+        height: 436
+      resim: {fileID: 2800000, guid: 9e43e4910308e3b4284f6352095ab664, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 1
         metin: cr.acilis.2
-        yer: {x: 0.74, y: 0.17}
-        kuyruk: {x: 0.54, y: 0.5}
-        genislik: 270
+        yer: {x: 0.72, y: 0.16}
+        kuyruk: {x: 0.5, y: 0.42}
+        genislik: 220
         boyut: 0
         egim: 0
         birlikte: 0
-    - ad: Acilis_3
+  - paneller:
+    - ad: Acilis_05
       yer:
         serializedVersion: 2
         x: 44
-        y: 546
-        width: 678
-        height: 490
-      resim: {fileID: 2800000, guid: 9b59cc3364ea3e041902ffbd10c937c1, type: 3}
+        y: 40
+        width: 1085
+        height: 485
+      resim: {fileID: 2800000, guid: b9e243938867c96498cdf1c24914d8f3, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 1
         metin: cr.acilis.3
-        yer: {x: 0.25, y: 0.2}
-        kuyruk: {x: 0.56, y: 0.4}
-        genislik: 260
+        yer: {x: 0.45, y: 0.15}
+        kuyruk: {x: 0.7, y: 0.47}
+        genislik: 300
         boyut: 0
         egim: 0
         birlikte: 0
-    - ad: Acilis_4
+    - ad: Acilis_06
       yer:
         serializedVersion: 2
-        x: 746
-        y: 546
-        width: 1130
-        height: 490
-      resim: {fileID: 2800000, guid: 7b1fa9abf84f6614ca4be18a1caf4504, type: 3}
+        x: 1153
+        y: 40
+        width: 723
+        height: 485
+      resim: {fileID: 2800000, guid: 1848c5b276f2a1446aabe53930b1520c, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
-      - tur: 0
-        metin: cr.acilis.4
-        yer: {x: 0.27, y: 0.1}
+      - tur: 3
+        metin: cr.acilis.4ses
+        yer: {x: 0.8, y: 0.24}
         kuyruk: {x: 0.5, y: 0.5}
-        genislik: 560
+        genislik: 340
+        boyut: 130
+        egim: 8
+        birlikte: 1
+    - ad: Acilis_07
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 814
+        height: 485
+      resim: {fileID: 2800000, guid: 85ad46e87fbeac44da650adf275a85b2, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.acilis.5
+        yer: {x: 0.17, y: 0.13}
+        kuyruk: {x: 0.35, y: 0.24}
+        genislik: 200
         boyut: 0
         egim: 0
         birlikte: 0
-      - tur: 3
-        metin: cr.acilis.4ses
-        yer: {x: 0.2, y: 0.72}
-        kuyruk: {x: 0.5, y: 0.5}
-        genislik: 500
+      - tur: 1
+        metin: cr.acilis.6
+        yer: {x: 0.3, y: 0.85}
+        kuyruk: {x: 0.38, y: 0.36}
+        genislik: 400
         boyut: 0
-        egim: -12
-        birlikte: 1
+        egim: 0
+        birlikte: 0
+    - ad: Acilis_08
+      yer:
+        serializedVersion: 2
+        x: 882
+        y: 551
+        width: 994
+        height: 485
+      resim: {fileID: 2800000, guid: db1134940837c3046b7b8f02ff60592a, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.acilis.7
+        yer: {x: 0.74, y: 0.2}
+        kuyruk: {x: 0.58, y: 0.44}
+        genislik: 300
+        boyut: 0
+        egim: 0
+        birlikte: 0
   - paneller:
-    - ad: Acilis_5
+    - ad: Acilis_09
       yer:
         serializedVersion: 2
         x: 44
         y: 40
-        width: 760
-        height: 480
-      resim: {fileID: 2800000, guid: 989624cb4e1147b408f5cb09501933f1, type: 3}
+        width: 687
+        height: 407
+      resim: {fileID: 2800000, guid: d04b60f31834d3d45b8b6c48da321b4d, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.acilis.8
+        yer: {x: 0.75, y: 0.22}
+        kuyruk: {x: 0.51, y: 0.47}
+        genislik: 270
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Acilis_10
+      yer:
+        serializedVersion: 2
+        x: 755
+        y: 40
+        width: 1121
+        height: 407
+      resim: {fileID: 2800000, guid: 4945218b8eb30b441ad668fdd273ab3e, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 0
-        metin: cr.acilis.5
-        yer: {x: 0.5, y: 0.88}
+        metin: cr.acilis.9
+        yer: {x: 0.31, y: 0.11}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 620
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Acilis_11
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 473
+        width: 1832
+        height: 563
+      resim: {fileID: 2800000, guid: dd5a33b2a6608c94d8d71bea40d75988, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.acilis.10
+        yer: {x: 0.88, y: 0.9}
         kuyruk: {x: 0.5, y: 0.5}
         genislik: 340
         boyut: 0
         egim: 0
         birlikte: 0
-    - ad: Acilis_6
+  - paneller:
+    - ad: Acilis_12
       yer:
         serializedVersion: 2
-        x: 828
+        x: 44
         y: 40
-        width: 1048
-        height: 480
-      resim: {fileID: 2800000, guid: 32dccab6f4448e6468f4a428333307e3, type: 3}
+        width: 814
+        height: 369
+      resim: {fileID: 2800000, guid: 76481ac08c243044ca8291bed923e8a3, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: Acilis_13
+      yer:
+        serializedVersion: 2
+        x: 882
+        y: 40
+        width: 994
+        height: 369
+      resim: {fileID: 2800000, guid: 27e6bb6492886bd49800b700a1921d47, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 5
-        metin: cr.acilis.6
-        yer: {x: 0.25, y: 0.8}
+        metin: cr.acilis.11
+        yer: {x: 0.28, y: 0.76}
         kuyruk: {x: 0.5, y: 0.5}
         genislik: 700
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Acilis_14
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 435
+        width: 814
+        height: 601
+      resim: {fileID: 2800000, guid: ee5ebef4f2273e7499779a6e8645d473, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: Acilis_15
+      yer:
+        serializedVersion: 2
+        x: 882
+        y: 435
+        width: 994
+        height: 601
+      resim: {fileID: 2800000, guid: be975a8de1d722e41b7a8434447e62a9, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 4
+        metin: cr.acilis.12
+        yer: {x: 0.5, y: 0.22}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 1000
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: Acilis_16
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1012
+        height: 485
+      resim: {fileID: 2800000, guid: c3f7aecafeea20a49b961efc87763f7c, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.acilis.13ses
+        yer: {x: 0.42, y: 0.14}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 900
+        boyut: 92
+        egim: -5
+        birlikte: 1
+    - ad: Acilis_17
+      yer:
+        serializedVersion: 2
+        x: 1080
+        y: 40
+        width: 796
+        height: 485
+      resim: {fileID: 2800000, guid: c8f8c9e3810a0db4fa6b7f87526ff594, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: Acilis_18
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 796
+        height: 485
+      resim: {fileID: 2800000, guid: 772d4d8adb2cd834a9dabb1069550f6a, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.acilis.14
+        yer: {x: 0.24, y: 0.11}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Acilis_19
+      yer:
+        serializedVersion: 2
+        x: 864
+        y: 551
+        width: 1012
+        height: 485
+      resim: {fileID: 2800000, guid: 0e6d9041a2c99f243bcfa404f11f7c0f, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.acilis.15
+        yer: {x: 0.22, y: 0.11}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 420
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 0
+        metin: cr.acilis.16
+        yer: {x: 0.74, y: 0.89}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 460
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: Acilis_20
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 126fa80d16dc55f469ae2015e0d86a22, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.acilis.17ses
+        yer: {x: 0.27, y: 0.76}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 100
+        egim: -10
+        birlikte: 1
+    - ad: Acilis_21
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 40
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: d5dbd7b53edbcf24bab9d4b9e68dc832, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 6
+        metin: cr.acilis.18
+        yer: {x: 0.5, y: 0.52}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 620
         boyut: 0
         egim: 0
         birlikte: 0
@@ -141,9 +402,9 @@ MonoBehaviour:
       yer:
         serializedVersion: 2
         x: 44
-        y: 546
+        y: 551
         width: 1832
-        height: 490
+        height: 485
       resim: {fileID: 0}
       canli: 1
       kayma: {x: 0, y: -0.02}

@@ -172,6 +172,7 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 - **Kayıt yuvası yazısı:** yer adı, oyun süresi, son tarih. **How to Play konuları:** kontroller, uçuş, stamina, alçak uçuş, termik, konma, kaza, kayıt, harita.
 - **Etkileşim noktası uzaklığı:** evde 12,5 m, fabrikada 22,5 m.
 - **Etkileşim:** temel sınıf `EtkilesimNoktasi`; mektup ve karakter konuşması da bundan türetilir. Seçimi `LeylekEtkilesim` yapar.
+- **Görev:** `Scripts/Gorev/`. `GorevYonetici` adımları yürütür (adım numarası kayıttaki `gorev`; 0 görevsiz eski kayıttır), `Diyalog` yerde konuşma ve kamerası (önü kapalı yerde satıra `Cekim` verilir), `GorevEkrani` hedef, ipucu ve bildirim, `KonmaIsareti` konma halkası, `KonusmaNoktasi` konuşulacak kişi. Sahnedeki "Gorev" nesnesini `BolumKur.cs` kurar.
 - **İç mekân:** `Scripts/IcMekan/` (`KapiGecisi`, `IcMekanSahnesi`, `IcMekanGecisi`). Sahneler `Scenes/IcMekan/`; `Storky/Ic mekan/Sahneleri kur` yerleşimi `Kaynak/Dunya/IcMekanYerlesim.json`'dan baştan kurar, elle değişikliği siler. Lambalar yalnızca `IcMekan.mat` ile görünür. İç sahne oyunda 200 m yukarı taşınır (0 m ve altı su sayılır). Çocuk odasında `Kiz` açık, `Timmy` kapalı gruptur. Plan ve eşya listesi `Others/Storky-Others/IcMekanPlani.md`'de; iç mekân işinden önce okunur.
 
 ## 5. Test ve ölçüm
@@ -180,7 +181,7 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 - **Son ölçüm (Oturum 45, 1080p, VSync kapalı, RTX 4060 Laptop, Unity editörü açıkken):** kare ortalaması 3,00 ms (en ağır yer Villamar sokağı ve Olive Groves, 3,64 ms), GPU 1,14 ms, en çok 1,48 M üçgen, bellek ~1.340 MB. 835 canlı dahil; Oturum 44'te 68 kişiyle 2,37 ms, Oturum 41'de 2,18 ms'ydi. RX 560'ta ölçülmedi.
 - **Kademeler kurulurken kullanılacak GPU kazançları:** MSAA 4x → 2x %10, SSAO kapalı %7, gölge 2048 %6, çim kapalı %10.
 - **Uçuşu ajan nasıl dener:** Play'de `script eval` ile sanal gamepad eklenir (`InputSystem.AddDevice<Gamepad>`), tetikler `leftTrigger` / `rightTrigger` değeriyle verilir. Komutlar arası gecikme ~0,5 sn'dir; kısa basış böyle denenemez, kalkış yansımayla `KalkisBaslat` çağrılarak başlatılır. Tekrarlanabilir ölçüm için bileşenler kapatılıp `UcusGuncelle` sabit adımla çağrılır. Bitince sanal gamepad silinir, Run In Background kapatılır.
-- **Oyunu açıp deneme:** `Kaynak/Oyna.sh` (`ac`, `dene`, `kapat`); denemeler tek açılışta toplanır.
+- **Oyunu açıp deneme:** `Kaynak/Oyna.sh` (`ac`, `dene`, `kapat`; `ac acilis` açılış ve görevle başlatır); denemeler tek açılışta toplanır.
 - **Neon'a kontrol ettirme:** `neon-kontrol` tarifi (`.claude/skills/neon-kontrol/`); kayıt betiği `Kaynak/PlayKaydi.cs`, sessizdir, oyuna ses gelince ses eklenir.
 - **Takılmaya karşı kurulanlar (Oturum 45; derlemede ölçülmedi):**
   - `CimCizici`: çim yerleri arka plan iş parçacığında, hücre görünmeden ~110 m önce hesaplanır; karede en çok 8 hücre (bütün araziler toplamı) ekran kartına gider, tamponlar havuzdan alınır. İç mekâna girip çıkınca hücreler yeniden ayrılmaz.

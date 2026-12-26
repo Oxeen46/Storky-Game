@@ -400,7 +400,7 @@ public class AyarlarMenusu : MonoBehaviour
             {
                 VisualElement tuslar = NasilEkle(oge, new VisualElement(), "nasil-tuslar");
                 if (ayrac > 0) foreach (string ad in satir.Substring(0, ayrac).Split(new[] { '{', '}' }, StringSplitOptions.RemoveEmptyEntries))
-                    foreach (string yazi in TusAdlari(ad)) TusSimgesi(tuslar, yazi);
+                    foreach (string yazi in Tuslar.Adlari(ad, yazilanGamepad)) TusSimgesi(tuslar, yazi);
             }
             NasilEkle(oge, new Label(satir.Substring(ayrac + 1)), "nasil-yazi");
         }
@@ -420,23 +420,6 @@ public class AyarlarMenusu : MonoBehaviour
         if (!yazilanGamepad || yazilanKol != Tuslar.KolTuru.Xbox || yazi != "A" && yazi != "B" && yazi != "X" && yazi != "Y") return;
         simge.AddToClassList("nasil-tus-yuvarlak");
         simge.AddToClassList("nasil-tus-" + yazi);
-    }
-
-    // Metindeki tuş adının kullanılan cihazdaki karşılığı; oyuncunun değiştirdiği tuş yazılır
-    string[] TusAdlari(string ad)
-    {
-        bool pad = yazilanGamepad;
-        Tuslar.Cihaz cihaz = pad ? Tuslar.Cihaz.Gamepad : Tuslar.Cihaz.KlavyeFare;
-        switch (ad)
-        {
-            case "yon":
-                if (pad) return new[] { Metinler.Al("tus.solCubuk") };
-                return new[] { Tuslar.Ad(Tuslar.Islem.Ileri, cihaz), Tuslar.Ad(Tuslar.Islem.Sol, cihaz), Tuslar.Ad(Tuslar.Islem.Geri, cihaz), Tuslar.Ad(Tuslar.Islem.Sag, cihaz) };
-            case "bakis": return new[] { Metinler.Al(pad ? "tus.sagCubuk" : "tus.fare") };
-            case "harita": return new[] { pad ? Tuslar.Doldur("{select}") : "F3" };
-            case "hata": return new[] { pad ? Metinler.Al("tus.asagi") : "F4" };
-        }
-        return new[] { Enum.TryParse(ad, out Tuslar.Islem islem) ? Tuslar.Ad(islem, cihaz) : ad };
     }
 
     // Grafik

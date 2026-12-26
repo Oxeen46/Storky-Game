@@ -5,7 +5,7 @@ using UnityEngine;
 
 // Kalıcı kayıt: 4 yuva (Safa, Oturum 46). Her yuva son checkpoint'i, oyun süresini ve son tarihi tutar; dolu yuva oradan sürer.
 // Dosyalar: persistentDataPath/Kayit1.json ... Kayit4.json (editörde Kayit_Editor1.json ...). Checkpoint değiştikçe bellekte tutulur;
-// en çok 30 sn'de bir arka planda, ana menüye dönünce ve oyun kapanırken yazılır. Görevler ve toplananlar da buraya eklenecek.
+// en çok 30 sn'de bir arka planda, ana menüye dönünce ve oyun kapanırken yazılır. Görev adımı da buradadır; toplananlar eklenecek.
 public static class OyunKaydi
 {
     [Serializable]
@@ -16,6 +16,8 @@ public static class OyunKaydi
         public float yaw;
         public float sure;      // oynanan süre (sn); menüde ve duraklatınca ilerlemez
         public long tarih;      // son yazma, yerel saat (DateTime.Ticks)
+        public int gorev;       // GorevYonetici.Adim; görevlerden önceki kayıtlarda 0
+        public int ipuclari;    // bir kez gösterilen ipuçları (bit)
     }
 
     // Ayarlar
@@ -147,6 +149,25 @@ public static class OyunKaydi
         v.tarih = DateTime.Now.Ticks;
         degisti = true;
         if (Time.unscaledTime - sonYazma >= yazmaAraligi) Yaz();
+    }
+
+    // Görev adımı ve gösterilen ipuçları; adım değişince hemen yazılır
+    public static int Gorev => Yuva >= 0 && veriler[Yuva] != null ? veriler[Yuva].gorev : 0;
+    public static int Ipuclari => Yuva >= 0 && veriler[Yuva] != null ? veriler[Yuva].ipuclari : 0;
+
+    public static void GorevVer(int adim)
+    {
+        if (Yuva < 0 || veriler[Yuva] == null) return;
+        veriler[Yuva].gorev = adim;
+        degisti = true;
+        Yaz();
+    }
+
+    public static void IpucuVer(int bitler)
+    {
+        if (Yuva < 0 || veriler[Yuva] == null) return;
+        veriler[Yuva].ipuclari = bitler;
+        degisti = true;
     }
 
     public static void Yaz()

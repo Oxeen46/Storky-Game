@@ -13,7 +13,7 @@
    {"ad": "KusMutfak01", "yer": [3.985, 0.0, 0.0], "aci": 90.0, "olcek": 1.0},
    {"ad": "KusTuvalet01", "yer": [5.943, -1.907, 0.0], "aci": 150.0, "olcek": 1.0},
    {"ad": "KusYuvaYatak01", "yer": [-2.95, -0.4, 0.0], "aci": -82.0, "olcek": 1.0},
-   {"ad": "Mektup01", "yer": [-3.379, 2.067, 0.63], "aci": -110.0, "olcek": 1.0},
+   {"ad": "Mektup01", "yer": [0.25, 3.55, 0.01], "aci": 24.0, "olcek": 1.0},
    {"ad": "Sandalye01", "yer": [2.944, 1.7, 0.0], "aci": -60.0, "olcek": 1.0},
    {"ad": "Soba01", "yer": [-2.378, -2.834, 0.0], "aci": -40.0, "olcek": 1.0},
    {"ad": "SobaBorusu01", "yer": [-2.378, -2.834, 1.4], "aci": 0.0, "olcek": 1.0},

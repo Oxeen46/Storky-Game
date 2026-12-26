@@ -166,3 +166,34 @@
     white-space: nowrap;
     color: rgb(92, 82, 66);
 }
+
+/* Mektup: kâğıt */
+.cr-mektup {
+    padding: 26px 40px;
+    border-width: 5px;
+    border-top-width: 16px;
+    border-color: rgb(18, 21, 33);
+    border-top-color: rgb(178, 52, 38);
+    background-color: rgb(255, 250, 236);
+}
+
+.cr-mektup .cr-metin {
+    font-size: 40px;
+    -unity-text-align: middle-left;
+}
+
+/* Sayfadan önceki siyah ekran */
+.cr-perde {
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(0, 0, 0);
+}
+
+.cr-perde-yazi {
+    max-width: 1300px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    font-size: 58px;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-BoldItalic.ttf");
+    color: rgb(255, 250, 236);
+}

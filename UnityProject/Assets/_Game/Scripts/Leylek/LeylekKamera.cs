@@ -141,6 +141,38 @@ public class LeylekKamera : MonoBehaviour
         }
     }
 
+    // Konuşma kamerası (Diyalog, GorevYonetici): oyun kamerasından yumuşak ayrılır, çekimden çekime keser, sonunda geri döner
+    const float sahneGecisSuresi = 0.6f;
+    bool sahnede;
+    Vector3 sahneKonum;
+    Quaternion sahneRot = Quaternion.identity;
+    float sahneFov, sahneAgirlik;
+
+    public void SahneyeGec(Vector3 konum, Vector3 hedef, float fov, bool hemen = false)
+    {
+        sahnede = true;
+        sahneKonum = konum;
+        sahneRot = Quaternion.LookRotation(hedef - konum);
+        sahneFov = fov;
+        if (hemen) sahneAgirlik = 1f;
+    }
+
+    public void SahnedenCik(bool hemen = false)
+    {
+        sahnede = false;
+        if (hemen) sahneAgirlik = 0f;
+    }
+
+    void SahneyeKaristir(float dt)
+    {
+        sahneAgirlik = Mathf.MoveTowards(sahneAgirlik, sahnede ? 1f : 0f, dt / sahneGecisSuresi);
+        if (sahneAgirlik <= 0f) return;
+        LeylekGizle(false);
+        float w = Mathf.SmoothStep(0f, 1f, sahneAgirlik);
+        transform.SetPositionAndRotation(Vector3.Lerp(transform.position, sahneKonum, w), Quaternion.Slerp(transform.rotation, sahneRot, w));
+        kamera.fieldOfView = Mathf.Lerp(kamera.fieldOfView, sahneFov, w);
+    }
+
     // Işınlanınca kamera leyleğin arkasına geçer
     public void IsinlanmayaUy(float yaw)
     {
@@ -322,5 +354,6 @@ public class LeylekKamera : MonoBehaviour
         konum.y = Mathf.Max(konum.y, denizUstuEnAz);
         transform.SetPositionAndRotation(konum, rot);
         kamera.fieldOfView = Mathf.Lerp(fovYavas, Mathf.Lerp(fovYavas, fovHizli, hizOran), w);
+        SahneyeKaristir(dt);
     }
 }
