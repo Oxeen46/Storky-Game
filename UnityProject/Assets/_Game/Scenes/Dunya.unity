@@ -1949,6 +1949,21 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 065b75368ff6cd94aacc7d77740ddf92, type: 2}
   - {fileID: 11400000, guid: 3f5c13e434f45bd40ae5900fed704db0, type: 2}
   - {fileID: 11400000, guid: 4e912321a65f8a541b68c51f9f6c19ac, type: 2}
+  - {fileID: 11400000, guid: 2414cc5e6516a45459c124e6bd25093e, type: 2}
+  - {fileID: 11400000, guid: 07b51563745f35446a803dc13f957209, type: 2}
+  - {fileID: 11400000, guid: de27ed123ba6fde4ab3f1b7647a2b6f1, type: 2}
+  - {fileID: 11400000, guid: 2d7b7a6e605947b4088b47097d488dc0, type: 2}
+  - {fileID: 11400000, guid: 0a61ec4f8e2652946a646f9a69253741, type: 2}
+  - {fileID: 11400000, guid: e8ce9d63d42d2d34fafe8df68d8392b9, type: 2}
+  - {fileID: 11400000, guid: a76828ef7975cd54baeacb8a18a7638e, type: 2}
+  - {fileID: 11400000, guid: ad69d8043ef08ec4fa01bbc341a727b8, type: 2}
+  - {fileID: 11400000, guid: a57162cc3bcd75c46b86370615e46a9f, type: 2}
+  - {fileID: 11400000, guid: 805c86dfaaa4c744fbd12f1bad92a3c9, type: 2}
+  - {fileID: 11400000, guid: 1861af919343a274f8b69bbb1a5336cc, type: 2}
+  - {fileID: 11400000, guid: 2e293dfcf55023f47a6a24c5add2f302, type: 2}
+  - {fileID: 11400000, guid: 35308298d6d97b44d80010db9f0d6cb9, type: 2}
+  - {fileID: 11400000, guid: 010c5d90d52f82244bceb05e0796410d, type: 2}
+  - {fileID: 11400000, guid: bdf9e5e7f6a07df4bafa968da448bf56, type: 2}
   testSurumu: 1
   kuculmeSuresi: 1.1
   solmaSuresi: 0.45
@@ -3078,7 +3093,22 @@ MonoBehaviour:
   cizgiRoman: {fileID: 307628027}
   bolumler:
   - {fileID: 11400000, guid: 3f5c13e434f45bd40ae5900fed704db0, type: 2}
+  - {fileID: 11400000, guid: bdf9e5e7f6a07df4bafa968da448bf56, type: 2}
+  - {fileID: 11400000, guid: 2414cc5e6516a45459c124e6bd25093e, type: 2}
   - {fileID: 11400000, guid: 4e912321a65f8a541b68c51f9f6c19ac, type: 2}
+  - {fileID: 11400000, guid: de27ed123ba6fde4ab3f1b7647a2b6f1, type: 2}
+  - {fileID: 11400000, guid: 07b51563745f35446a803dc13f957209, type: 2}
+  - {fileID: 11400000, guid: 2d7b7a6e605947b4088b47097d488dc0, type: 2}
+  - {fileID: 11400000, guid: 0a61ec4f8e2652946a646f9a69253741, type: 2}
+  - {fileID: 11400000, guid: a76828ef7975cd54baeacb8a18a7638e, type: 2}
+  - {fileID: 11400000, guid: e8ce9d63d42d2d34fafe8df68d8392b9, type: 2}
+  - {fileID: 11400000, guid: ad69d8043ef08ec4fa01bbc341a727b8, type: 2}
+  - {fileID: 11400000, guid: a57162cc3bcd75c46b86370615e46a9f, type: 2}
+  - {fileID: 11400000, guid: 805c86dfaaa4c744fbd12f1bad92a3c9, type: 2}
+  - {fileID: 11400000, guid: 1861af919343a274f8b69bbb1a5336cc, type: 2}
+  - {fileID: 11400000, guid: 2e293dfcf55023f47a6a24c5add2f302, type: 2}
+  - {fileID: 11400000, guid: 35308298d6d97b44d80010db9f0d6cb9, type: 2}
+  - {fileID: 11400000, guid: 010c5d90d52f82244bceb05e0796410d, type: 2}
   konmaIsareti: {fileID: 1043373324}
   dalga: {fileID: 1920300016}
   kaliplar:

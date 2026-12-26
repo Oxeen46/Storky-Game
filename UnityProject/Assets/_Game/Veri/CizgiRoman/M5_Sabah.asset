@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M5_Sabah
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 687
+        height: 466
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+    - ad: M5b_01
+      yer:
+        serializedVersion: 2
+        x: 755
+        y: 40
+        width: 1121
+        height: 466
+      resim: {fileID: 2800000, guid: 86b8e9dc360967040ae91e4de5f25250, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m5b.1
+        yer: {x: 0.3, y: 0.2}
+        kuyruk: {x: 0.44, y: 0.42}
+        genislik: 240
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M5b_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 532
+        width: 1832
+        height: 504
+      resim: {fileID: 2800000, guid: 290ff9eada2e27f44b3363f3fc6db276, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 2
+        metin: cr.m5b.2
+        yer: {x: 0.8, y: 0.2}
+        kuyruk: {x: 0.6, y: 0.42}
+        genislik: 520
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 1
+        metin: cr.m5b.3
+        yer: {x: 0.17, y: 0.16}
+        kuyruk: {x: 0.35, y: 0.32}
+        genislik: 420
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: M5b_03
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 904
+        height: 996
+      resim: {fileID: 2800000, guid: f37fa3ddc583c28499eaa82c170a2238, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m5b.4
+        yer: {x: 0.32, y: 0.16}
+        kuyruk: {x: 0.45, y: 0.4}
+        genislik: 300
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M5b_04
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 40
+        width: 904
+        height: 996
+      resim: {fileID: 2800000, guid: 6dd57e1530162cd45889e42927abc2ae, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []

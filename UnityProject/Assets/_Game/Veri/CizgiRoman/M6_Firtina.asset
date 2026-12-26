@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M6_Firtina
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 759
+        height: 485
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+    - ad: M6a_01
+      yer:
+        serializedVersion: 2
+        x: 827
+        y: 40
+        width: 1049
+        height: 485
+      resim: {fileID: 2800000, guid: 75e5dd8b391180d479914c0752d3c1b9, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.gece
+        yer: {x: 0.16, y: 0.11}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 3
+        metin: cr.m6.1ses
+        yer: {x: 0.66, y: 0.2}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 800
+        boyut: 120
+        egim: -7
+        birlikte: 1
+    - ad: M6a_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: e8fceeab007307f45b0ea061b48c2ade, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: M6a_03
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 551
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 54fb8f5b2fa4bcf45a89179f461f20a4, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m6.2
+        yer: {x: 0.28, y: 0.18}
+        kuyruk: {x: 0.44, y: 0.4}
+        genislik: 380
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: M6a_04
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1832
+        height: 504
+      resim: {fileID: 2800000, guid: 4725144df6431e64baaca047a73b7b2c, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.m6.3
+        yer: {x: 0.24, y: 0.11}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 760
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 570
+        width: 1832
+        height: 466
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []

@@ -51,6 +51,7 @@ Shader "Storky/PencereKupHarita"
             TEXTURECUBE(_KupHarita);
             SAMPLER(sampler_KupHarita);
             TEXTURECUBE(_Uzaklik);
+            float _StorkyGece;          // GunSaati: 0 gunduz, 1 gece (goruntu gunduz cekildi, gece karartilir)
             float3 _StorkyIcKonum;      // ic sahnenin dunyadaki yeri (IcMekanGecisi verir; editorde 0)
 
             #define ADIM 56
@@ -144,7 +145,9 @@ Shader "Storky/PencereKupHarita"
                 _KupHarita.GetDimensions(en, boy);
                 float lod = max(0.0, log2(max(length(fwidth(yon)) * en * 0.5, 1e-4)));
                 half3 renk = SAMPLE_TEXTURECUBE_LOD(_KupHarita, sampler_KupHarita, gorulen, lod).rgb * _Renk.rgb * _Parlaklik;
-                renk = lerp(renk, half3(0.86, 0.93, 1.0), _Pus);
+                half acik = dot(renk, half3(0.3, 0.59, 0.11));
+                renk = lerp(renk, half3(0.045, 0.085, 0.22) * (0.25 + 1.1 * acik * acik), saturate(_StorkyGece));
+                renk = lerp(renk, half3(0.86, 0.93, 1.0), _Pus * (1.0 - 0.9 * saturate(_StorkyGece)));
                 // camin kenara dogru hafif parlamasi
                 half f = pow(1.0h - saturate(abs(dot(n, yon))), 3.0h) * _KenarParlama;
                 return half4(lerp(renk, half3(1, 1, 1), f), 1);

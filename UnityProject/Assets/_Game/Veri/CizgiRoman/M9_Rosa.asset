@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M9_Rosa
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 832
+        height: 485
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+    - ad: M9b_01
+      yer:
+        serializedVersion: 2
+        x: 900
+        y: 40
+        width: 976
+        height: 485
+      resim: {fileID: 2800000, guid: b3572f587f6733544a1bb4008279493d, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m9b.1ses
+        yer: {x: 0.26, y: 0.2}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 700
+        boyut: 0
+        egim: -7
+        birlikte: 1
+    - ad: M9b_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 795ed20b94a0be942ac15a0142dea5b7, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: M9b_03
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 551
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 518a3ea86e4d14c4eab1736490e766e0, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+  - paneller:
+    - ad: M9b_04
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1832
+        height: 563
+      resim: {fileID: 2800000, guid: e7586b148f5d1124ab3716b969702007, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m9b.2
+        yer: {x: 0.24, y: 0.2}
+        kuyruk: {x: 0.43, y: 0.36}
+        genislik: 440
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M9b_05
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 629
+        width: 723
+        height: 407
+      resim: {fileID: 2800000, guid: fcfc6a48e9f2a374db3ae8894a4c3235, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 791
+        y: 629
+        width: 1085
+        height: 407
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []

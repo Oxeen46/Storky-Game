@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M8_Zarf
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 759
+        height: 485
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m8b.1
+        yer: {x: 0.5, y: 0.13}
+        kuyruk: {x: 0.5, y: 0.35}
+        genislik: 460
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M8b_01
+      yer:
+        serializedVersion: 2
+        x: 827
+        y: 40
+        width: 1049
+        height: 485
+      resim: {fileID: 2800000, guid: 6b27d50c7ec03cd448f8e2ba42f544e8, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 2
+        metin: cr.m8b.2
+        yer: {x: 0.26, y: 0.24}
+        kuyruk: {x: 0.44, y: 0.42}
+        genislik: 500
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M8b_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 232f6e25110844449a5f1a7b9c08833e, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m8b.3ses
+        yer: {x: 0.76, y: 0.2}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 140
+        egim: 0
+        birlikte: 1
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 551
+        width: 904
+        height: 485
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m8b.4
+        yer: {x: 0.5, y: 0.87}
+        kuyruk: {x: 1.1, y: 0.8}
+        genislik: 420
+        boyut: 0
+        egim: 0
+        birlikte: 0

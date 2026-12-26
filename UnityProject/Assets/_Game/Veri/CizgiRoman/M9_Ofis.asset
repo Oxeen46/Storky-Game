@@ -1,0 +1,241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M9_Ofis
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 796
+        height: 485
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m9.1
+        yer: {x: 0.5, y: 0.13}
+        kuyruk: {x: 0.4, y: 0.4}
+        genislik: 520
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M9a_01
+      yer:
+        serializedVersion: 2
+        x: 864
+        y: 40
+        width: 1012
+        height: 485
+      resim: {fileID: 2800000, guid: 61dc235bc477abf47abdd9eae2fd5fae, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m9.2
+        yer: {x: 0.26, y: 0.17}
+        kuyruk: {x: 0.45, y: 0.38}
+        genislik: 380
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M9a_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 1832
+        height: 485
+      resim: {fileID: 2800000, guid: 677515e5988ecf14db2f0af04ac34128, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m9.3
+        yer: {x: 0.36, y: 0.13}
+        kuyruk: {x: 0.19, y: 0.42}
+        genislik: 460
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: M9a_03
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1832
+        height: 582
+      resim: {fileID: 2800000, guid: 1bc40d513c09380479a7c33360a5e4f8, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m9.4ses
+        yer: {x: 0.86, y: 0.86}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 110
+        egim: -6
+        birlikte: 1
+    - ad: M9a_04
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 648
+        width: 904
+        height: 388
+      resim: {fileID: 2800000, guid: 3e4b715e6748f2341a9b0f84431cda86, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.m9.5
+        yer: {x: 0.5, y: 0.12}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 760
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M9a_05
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 648
+        width: 904
+        height: 388
+      resim: {fileID: 2800000, guid: c7a59f07fcde1fa46b876a8cc86d46dd, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m9.6
+        yer: {x: 0.25, y: 0.2}
+        kuyruk: {x: 0.45, y: 0.42}
+        genislik: 360
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: M9a_06
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1832
+        height: 485
+      resim: {fileID: 2800000, guid: ed2ac029b71e2ee4fb5e56b2f9afc0b7, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m9.7
+        yer: {x: 0.18, y: 0.15}
+        kuyruk: {x: 0.235, y: 0.36}
+        genislik: 460
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M9a_07
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: bc60a32bc6aa6dc4694401e97a86101e, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m9.8
+        yer: {x: 0.21, y: 0.15}
+        kuyruk: {x: 0.44, y: 0.34}
+        genislik: 340
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M9a_08
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 551
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 6fe41427c0ad5c640878b80e611dc484, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m9.9
+        yer: {x: 0.27, y: 0.17}
+        kuyruk: {x: 0.52, y: 0.5}
+        genislik: 400
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: M9a_09
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1832
+        height: 485
+      resim: {fileID: 2800000, guid: 8a563bef420c04d47a92ac728a5b62f5, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: M9a_10
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 832
+        height: 485
+      resim: {fileID: 2800000, guid: 704174a552c76354db13857bd454df6e, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m9.10
+        yer: {x: 0.29, y: 0.17}
+        kuyruk: {x: 0.52, y: 0.52}
+        genislik: 400
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 1
+        metin: cr.m9.11
+        yer: {x: 0.84, y: 0.84}
+        kuyruk: {x: 1.05, y: 0.7}
+        genislik: 220
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 900
+        y: 551
+        width: 976
+        height: 485
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []

@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M3_Baba
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 723
+        height: 466
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+    - ad: M3b_01
+      yer:
+        serializedVersion: 2
+        x: 791
+        y: 40
+        width: 1085
+        height: 466
+      resim: {fileID: 2800000, guid: 13fbd2888856e4246b94b1440dcdd585, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m3b.1ses
+        yer: {x: 0.74, y: 0.2}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 130
+        egim: 8
+        birlikte: 1
+    - ad: M3b_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 532
+        width: 1012
+        height: 504
+      resim: {fileID: 2800000, guid: 01bbdd3914598b14cbefe1461bd4c07c, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m3b.2
+        yer: {x: 0.24, y: 0.18}
+        kuyruk: {x: 0.44, y: 0.36}
+        genislik: 380
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 1080
+        y: 532
+        width: 796
+        height: 504
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []

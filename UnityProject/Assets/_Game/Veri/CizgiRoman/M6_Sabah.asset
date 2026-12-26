@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M6_Sabah
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 687
+        height: 485
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+    - ad: M6b_01
+      yer:
+        serializedVersion: 2
+        x: 755
+        y: 40
+        width: 1121
+        height: 485
+      resim: {fileID: 2800000, guid: de9161bda4ef51c4abc1641c91167c9e, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 2
+        metin: cr.m6b.1
+        yer: {x: 0.27, y: 0.23}
+        kuyruk: {x: 0.62, y: 0.42}
+        genislik: 480
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M6b_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 0db26eb9f6cfb3f4da504f3712177614, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m6b.2ses
+        yer: {x: 0.3, y: 0.2}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 700
+        boyut: 120
+        egim: -8
+        birlikte: 1
+    - ad: M6b_03
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 551
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 4954e8aad409a4f4e8899c88bde55e85, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m6b.3
+        yer: {x: 0.27, y: 0.17}
+        kuyruk: {x: 0.05, y: 0.5}
+        genislik: 400
+        boyut: 0
+        egim: 0
+        birlikte: 0

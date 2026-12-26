@@ -1,0 +1,229 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M7_Fizzberry
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 759
+        height: 485
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+    - ad: M7_01
+      yer:
+        serializedVersion: 2
+        x: 827
+        y: 40
+        width: 1049
+        height: 485
+      resim: {fileID: 2800000, guid: 71260c266315ef54a82904b17ddbf74f, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m7.1
+        yer: {x: 0.25, y: 0.2}
+        kuyruk: {x: 0.45, y: 0.42}
+        genislik: 420
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M7_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 1832
+        height: 485
+      resim: {fileID: 2800000, guid: a19bf72e36f9c9244b14047d396d7b3b, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m7.2
+        yer: {x: 0.24, y: 0.2}
+        kuyruk: {x: 0.45, y: 0.4}
+        genislik: 460
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: M7_03
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1085
+        height: 466
+      resim: {fileID: 2800000, guid: f362b83466d259741b254d25b272f8c5, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m7.3
+        yer: {x: 0.23, y: 0.18}
+        kuyruk: {x: 0.35, y: 0.42}
+        genislik: 380
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 1
+        metin: cr.m7.4
+        yer: {x: 0.81, y: 0.17}
+        kuyruk: {x: 0.66, y: 0.38}
+        genislik: 300
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M7_04
+      yer:
+        serializedVersion: 2
+        x: 1153
+        y: 40
+        width: 723
+        height: 466
+      resim: {fileID: 2800000, guid: abc1f473202eaf44599e022ec1ffedf4, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m7.5
+        yer: {x: 0.26, y: 0.17}
+        kuyruk: {x: 0.44, y: 0.5}
+        genislik: 240
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M7_05
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 532
+        width: 1012
+        height: 504
+      resim: {fileID: 2800000, guid: ab761dbbf916c844497900c7d0faddff, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: M7_06
+      yer:
+        serializedVersion: 2
+        x: 1080
+        y: 532
+        width: 796
+        height: 504
+      resim: {fileID: 2800000, guid: ec0a05404d6a6c64ea88cba575b3ae0b, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 5
+        metin: cr.m7.6
+        yer: {x: 0.27, y: 0.86}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 460
+        boyut: 60
+        egim: 0
+        birlikte: 0
+      - tur: 3
+        metin: cr.m7.6ses
+        yer: {x: 0.72, y: 0.17}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 600
+        boyut: 110
+        egim: 8
+        birlikte: 1
+  - paneller:
+    - ad: M7_07
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 13ed19f10debbc44da3463e30b043ce4, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m7.7
+        yer: {x: 0.7, y: 0.17}
+        kuyruk: {x: 0.62, y: 0.42}
+        genislik: 460
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M7_08
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 40
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 8638fce4e97fc8d449a697e137a761fc, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m7.8
+        yer: {x: 0.74, y: 0.16}
+        kuyruk: {x: 0.66, y: 0.42}
+        genislik: 400
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 1
+        metin: cr.m7.9
+        yer: {x: 0.27, y: 0.85}
+        kuyruk: {x: 0.36, y: 0.5}
+        genislik: 420
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M7_09
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 723
+        height: 485
+      resim: {fileID: 2800000, guid: 4df3a9baaf7720045ade8ccd3a32f42b, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m7.10ses
+        yer: {x: 0.3, y: 0.2}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 130
+        egim: -10
+        birlikte: 1
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 791
+        y: 551
+        width: 1085
+        height: 485
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []

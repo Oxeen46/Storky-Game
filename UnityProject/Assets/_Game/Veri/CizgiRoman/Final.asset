@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: Final
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 759
+        height: 466
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+    - ad: Final_01
+      yer:
+        serializedVersion: 2
+        x: 827
+        y: 40
+        width: 1049
+        height: 466
+      resim: {fileID: 2800000, guid: b73e072e032c1b442a2889fa14cd41f9, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 2
+        metin: cr.final.1
+        yer: {x: 0.24, y: 0.22}
+        kuyruk: {x: 0.57, y: 0.4}
+        genislik: 460
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Final_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 532
+        width: 1832
+        height: 504
+      resim: {fileID: 2800000, guid: 18c3977d271272149b9b73d0dd7bf2c5, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.final.2ses
+        yer: {x: 0.5, y: 0.15}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 900
+        boyut: 170
+        egim: -4
+        birlikte: 1
+  - paneller:
+    - ad: Final_03
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 6e4d2fbfccbc3f145bed6d1fef7a1cbb, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.final.3
+        yer: {x: 0.27, y: 0.17}
+        kuyruk: {x: 0.44, y: 0.42}
+        genislik: 360
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Final_04
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 40
+        width: 904
+        height: 485
+      resim: {fileID: 2800000, guid: 5cd45144755a4f74ebc49910cdeaf66b, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.final.4
+        yer: {x: 0.25, y: 0.16}
+        kuyruk: {x: 0.27, y: 0.42}
+        genislik: 300
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Final_05
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 1832
+        height: 485
+      resim: {fileID: 2800000, guid: b124a211c59b17c4ebe81e437a5ea979, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.final.5
+        yer: {x: 0.28, y: 0.24}
+        kuyruk: {x: 0.45, y: 0.48}
+        genislik: 300
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: Final_06
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 904
+        height: 466
+      resim: {fileID: 2800000, guid: 361cd73b094716d41a5239458e7724bb, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.final.6
+        yer: {x: 0.33, y: 0.15}
+        kuyruk: {x: 0.62, y: 0.44}
+        genislik: 540
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Final_07
+      yer:
+        serializedVersion: 2
+        x: 972
+        y: 40
+        width: 904
+        height: 466
+      resim: {fileID: 2800000, guid: e1aa37f6e7171c84ebbf09fa249adaf7, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.final.7
+        yer: {x: 0.33, y: 0.15}
+        kuyruk: {x: 0.57, y: 0.44}
+        genislik: 540
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Final_08
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 532
+        width: 1085
+        height: 504
+      resim: {fileID: 2800000, guid: c18dcd84135e4f047b62086274d972b8, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.final.8ses
+        yer: {x: 0.26, y: 0.24}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 150
+        egim: -8
+        birlikte: 1
+    - ad: Final_09
+      yer:
+        serializedVersion: 2
+        x: 1153
+        y: 532
+        width: 723
+        height: 504
+      resim: {fileID: 2800000, guid: 5560e78f1382d7745a84f78af195adf5, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.final.9
+        yer: {x: 0.3, y: 0.16}
+        kuyruk: {x: 0.45, y: 0.48}
+        genislik: 320
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: Final_10
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1049
+        height: 446
+      resim: {fileID: 2800000, guid: cb9c09c2371f12d469ccbec284b143da, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar: []
+    - ad: Final_11
+      yer:
+        serializedVersion: 2
+        x: 1117
+        y: 40
+        width: 759
+        height: 446
+      resim: {fileID: 2800000, guid: f9d537cd9f72898448ff8432e2977ae0, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.final.10
+        yer: {x: 0.28, y: 0.16}
+        kuyruk: {x: 0.45, y: 0.45}
+        genislik: 260
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Final_12
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 512
+        width: 723
+        height: 524
+      resim: {fileID: 2800000, guid: a99f3f18b731ec44cad716a62068e67f, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 4
+        metin: cr.final.11
+        yer: {x: 0.5, y: 0.83}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 700
+        boyut: 130
+        egim: 0
+        birlikte: 0
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 791
+        y: 512
+        width: 1085
+        height: 524
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []

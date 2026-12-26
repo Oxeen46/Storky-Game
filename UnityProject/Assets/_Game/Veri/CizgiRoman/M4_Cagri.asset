@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M4_Cagri
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 759
+        height: 466
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+    - ad: M4a_01
+      yer:
+        serializedVersion: 2
+        x: 827
+        y: 40
+        width: 1049
+        height: 466
+      resim: {fileID: 2800000, guid: 70c7100cfc49d3d4ab42bd0053f89286, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.gece
+        yer: {x: 0.16, y: 0.11}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 1
+        metin: cr.m4a.2
+        yer: {x: 0.66, y: 0.15}
+        kuyruk: {x: 0.4, y: 0.38}
+        genislik: 420
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: M4a_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 532
+        width: 1012
+        height: 504
+      resim: {fileID: 2800000, guid: 3b2d63523e5daf34ea155a411a9293c1, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 5
+        metin: cr.m4a.3
+        yer: {x: 0.2, y: 0.86}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 460
+        boyut: 56
+        egim: 0
+        birlikte: 0
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 1080
+        y: 532
+        width: 796
+        height: 504
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar:
+      - tur: 2
+        metin: cr.m4a.4
+        yer: {x: 0.5, y: 0.86}
+        kuyruk: {x: 0.1, y: 1.1}
+        genislik: 640
+        boyut: 0
+        egim: 0
+        birlikte: 0

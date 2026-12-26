@@ -18,6 +18,58 @@ MonoBehaviour:
   muzik: {fileID: 0}
   sayfalar:
   - paneller:
+    - ad: Acilis_Dunya
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1832
+        height: 996
+      resim: {fileID: 2800000, guid: 71c54062c58b3d4409cf5c4db0db79cc, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.acilis.dunya1
+        yer: {x: 0.5, y: 0.07}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 760
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 0
+        metin: cr.acilis.dunya2
+        yer: {x: 0.76, y: 0.8}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 520
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 5
+        metin: cr.acilis.villamar
+        yer: {x: 0.76, y: 0.3}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 600
+        boyut: 74
+        egim: 0
+        birlikte: 1
+      - tur: 0
+        metin: cr.acilis.dunya3
+        yer: {x: 0.24, y: 0.8}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 520
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 5
+        metin: cr.acilis.featherby
+        yer: {x: 0.24, y: 0.3}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 600
+        boyut: 74
+        egim: 0
+        birlikte: 1
+  - paneller:
     - ad: Acilis_01
       yer:
         serializedVersion: 2
@@ -213,13 +265,13 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
-      - tur: 0
+      - tur: 7
         metin: cr.acilis.10
-        yer: {x: 0.88, y: 0.9}
+        yer: {x: 0.76, y: 0.8}
         kuyruk: {x: 0.5, y: 0.5}
-        genislik: 340
+        genislik: 900
         boyut: 0
-        egim: 0
+        egim: -5
         birlikte: 0
   - paneller:
     - ad: Acilis_12
@@ -246,10 +298,10 @@ MonoBehaviour:
       yazilar:
       - tur: 5
         metin: cr.acilis.11
-        yer: {x: 0.28, y: 0.76}
+        yer: {x: 0.19, y: 0.17}
         kuyruk: {x: 0.5, y: 0.5}
-        genislik: 700
-        boyut: 0
+        genislik: 420
+        boyut: 44
         egim: 0
         birlikte: 0
     - ad: Acilis_14
@@ -279,6 +331,34 @@ MonoBehaviour:
         yer: {x: 0.5, y: 0.22}
         kuyruk: {x: 0.5, y: 0.5}
         genislik: 1000
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: Acilis_Sabah
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1832
+        height: 996
+      resim: {fileID: 2800000, guid: 93c5516891fb48f4c97c443fd8463164, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 5
+        metin: cr.acilis.sabah1
+        yer: {x: 0.5, y: 0.13}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 700
+        boyut: 84
+        egim: 0
+        birlikte: 0
+      - tur: 0
+        metin: cr.acilis.sabah2
+        yer: {x: 0.15, y: 0.92}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 460
         boyut: 0
         egim: 0
         birlikte: 0
@@ -398,13 +478,71 @@ MonoBehaviour:
         boyut: 0
         egim: 0
         birlikte: 0
-    - ad: Oyun
+    - ad: Acilis_22
       yer:
         serializedVersion: 2
         x: 44
         y: 551
         width: 1832
         height: 485
+      resim: {fileID: 2800000, guid: f03c279747f6eab40a704b01dd54bacf, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 2
+        metin: cr.acilis.19
+        yer: {x: 0.25, y: 0.32}
+        kuyruk: {x: 0.44, y: 0.42}
+        genislik: 560
+        boyut: 0
+        egim: 0
+        birlikte: 0
+  - paneller:
+    - ad: Acilis_23
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1049
+        height: 504
+      resim: {fileID: 2800000, guid: 3b5e1af19a1ec2547a3d89345ebab2bf, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.acilis.20
+        yer: {x: 0.28, y: 0.22}
+        kuyruk: {x: 0.47, y: 0.46}
+        genislik: 480
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Acilis_24
+      yer:
+        serializedVersion: 2
+        x: 1117
+        y: 40
+        width: 759
+        height: 504
+      resim: {fileID: 2800000, guid: bfe3b844415d4ae46aa9e638050172d9, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 2
+        metin: cr.acilis.21
+        yer: {x: 0.5, y: 0.17}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 560
+        boyut: 0
+        egim: 0
+        birlikte: 0
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 570
+        width: 1832
+        height: 466
       resim: {fileID: 0}
       canli: 1
       kayma: {x: 0, y: -0.02}

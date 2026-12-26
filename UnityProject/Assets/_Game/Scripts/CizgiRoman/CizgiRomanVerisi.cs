@@ -7,7 +7,8 @@ using UnityEngine;
 public class CizgiRomanVerisi : ScriptableObject
 {
     // Konusma: kuyruklu balon. Bagirma: köşeli balon. Anlatici: sarı kutu. Ses: büyük eğik ses yazısı. Logo: oyunun adı. Tabela: yer adı levhası. Mektup: kâğıt.
-    public enum YaziTuru { Anlatici, Konusma, Bagirma, Ses, Logo, Tabela, Mektup }
+    // Vurgu: tek cümlelik, sayfanın bütün ağırlığını taşıyan söz.
+    public enum YaziTuru { Anlatici, Konusma, Bagirma, Ses, Logo, Tabela, Mektup, Vurgu }
 
     [Serializable]
     public class Yazi

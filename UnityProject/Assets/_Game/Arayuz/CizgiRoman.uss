@@ -129,6 +129,17 @@
     text-shadow: 6px 7px 0 rgb(18, 21, 33);
 }
 
+.cr-vurgu .cr-metin {
+    font-size: 190px;
+    white-space: nowrap;
+    letter-spacing: 4px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(255, 214, 72);
+    -unity-text-outline-width: 6px;
+    -unity-text-outline-color: rgb(18, 21, 33);
+    text-shadow: 9px 11px 0 rgb(178, 52, 38);
+}
+
 .cr-logo .cr-metin {
     font-size: 200px;
     letter-spacing: 6px;
