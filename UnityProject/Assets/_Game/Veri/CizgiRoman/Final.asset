@@ -80,7 +80,7 @@ MonoBehaviour:
       - tur: 1
         metin: cr.final.3
         yer: {x: 0.27, y: 0.17}
-        kuyruk: {x: 0.44, y: 0.42}
+        kuyruk: {x: 0.6, y: 0.43}
         genislik: 360
         boyut: 0
         egim: 0
@@ -98,8 +98,8 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.final.4
-        yer: {x: 0.25, y: 0.16}
-        kuyruk: {x: 0.27, y: 0.42}
+        yer: {x: 0.3, y: 0.16}
+        kuyruk: {x: 0.15, y: 0.47}
         genislik: 300
         boyut: 0
         egim: 0
@@ -194,8 +194,8 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.final.9
-        yer: {x: 0.3, y: 0.16}
-        kuyruk: {x: 0.45, y: 0.48}
+        yer: {x: 0.27, y: 0.16}
+        kuyruk: {x: 0.4, y: 0.4}
         genislik: 320
         boyut: 0
         egim: 0

@@ -39,22 +39,6 @@ MonoBehaviour:
         birlikte: 0
       - tur: 0
         metin: cr.acilis.dunya2
-        yer: {x: 0.76, y: 0.8}
-        kuyruk: {x: 0.5, y: 0.5}
-        genislik: 520
-        boyut: 0
-        egim: 0
-        birlikte: 0
-      - tur: 5
-        metin: cr.acilis.villamar
-        yer: {x: 0.76, y: 0.3}
-        kuyruk: {x: 0.5, y: 0.5}
-        genislik: 600
-        boyut: 74
-        egim: 0
-        birlikte: 1
-      - tur: 0
-        metin: cr.acilis.dunya3
         yer: {x: 0.24, y: 0.8}
         kuyruk: {x: 0.5, y: 0.5}
         genislik: 520
@@ -64,6 +48,22 @@ MonoBehaviour:
       - tur: 5
         metin: cr.acilis.featherby
         yer: {x: 0.24, y: 0.3}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 600
+        boyut: 74
+        egim: 0
+        birlikte: 1
+      - tur: 0
+        metin: cr.acilis.dunya3
+        yer: {x: 0.76, y: 0.8}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 520
+        boyut: 0
+        egim: 0
+        birlikte: 0
+      - tur: 5
+        metin: cr.acilis.villamar
+        yer: {x: 0.76, y: 0.3}
         kuyruk: {x: 0.5, y: 0.5}
         genislik: 600
         boyut: 74
@@ -221,7 +221,7 @@ MonoBehaviour:
         serializedVersion: 2
         x: 44
         y: 40
-        width: 687
+        width: 868
         height: 407
       resim: {fileID: 2800000, guid: d04b60f31834d3d45b8b6c48da321b4d, type: 3}
       canli: 0
@@ -229,18 +229,18 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.acilis.8
-        yer: {x: 0.75, y: 0.22}
-        kuyruk: {x: 0.51, y: 0.47}
-        genislik: 270
+        yer: {x: 0.79, y: 0.24}
+        kuyruk: {x: 0.58, y: 0.44}
+        genislik: 280
         boyut: 0
         egim: 0
         birlikte: 0
     - ad: Acilis_10
       yer:
         serializedVersion: 2
-        x: 755
+        x: 936
         y: 40
-        width: 1121
+        width: 940
         height: 407
       resim: {fileID: 2800000, guid: 4945218b8eb30b441ad668fdd273ab3e, type: 3}
       canli: 0
@@ -511,9 +511,9 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.acilis.20
-        yer: {x: 0.28, y: 0.22}
-        kuyruk: {x: 0.47, y: 0.46}
-        genislik: 480
+        yer: {x: 0.22, y: 0.2}
+        kuyruk: {x: 0.41, y: 0.4}
+        genislik: 380
         boyut: 0
         egim: 0
         birlikte: 0
@@ -530,8 +530,8 @@ MonoBehaviour:
       yazilar:
       - tur: 2
         metin: cr.acilis.21
-        yer: {x: 0.5, y: 0.17}
-        kuyruk: {x: 0.5, y: 0.5}
+        yer: {x: 0.5, y: 0.16}
+        kuyruk: {x: 0.5, y: 0.34}
         genislik: 560
         boyut: 0
         egim: 0

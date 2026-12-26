@@ -21,13 +21,26 @@ public partial class GorevYonetici
         ekran.Bildir("gorev.1.ust", "gorev.1.ad");
     }
 
+    // Açılışta mektup kapının altından gelir; Storky evden çıkınca komodinin üstündedir (Safa, Oturum 48)
+    void MektupKoy()
+    {
+        Renderer mektup = null, komodin = null;
+        foreach (Renderer r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+        {
+            if (r.gameObject.scene.name != evSahnesi) continue;
+            if (r.name.StartsWith("Mektup")) mektup = r;
+            else if (r.name.StartsWith("KusKomodin")) komodin = r;
+        }
+        if (mektup == null || komodin == null) return;
+        if (Simdi == acilisAdimi) { mektup.gameObject.SetActive(false); return; }
+        Bounds b = komodin.bounds;
+        mektup.transform.SetPositionAndRotation(new Vector3(b.center.x + 0.14f, b.max.y, b.center.z + 0.08f), Quaternion.Euler(0f, komodin.transform.eulerAngles.y + 12f, 0f));
+    }
+
     // İçeri girildi, ekran daha siyah
     void IceriGirildi(string sahne)
     {
-        // Açılışta mektup kapının altından gelir; Storky evden çıkınca komodinin üstündedir (Safa, Oturum 48)
-        if (sahne == evSahnesi && Simdi == acilisAdimi)
-            foreach (Renderer r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
-                if (r.name.StartsWith("Mektup") && r.gameObject.scene.name == evSahnesi) r.gameObject.SetActive(false);
+        if (sahne == evSahnesi) MektupKoy();
         if (sahne != fabrikaSahnesi || Simdi == yok) return;
         icOmar = icJanice = icSimone = null;
         foreach (LeylekNpc k in FindObjectsByType<LeylekNpc>(FindObjectsSortMode.None))
@@ -205,7 +218,7 @@ public partial class GorevYonetici
         yield return Donus("gorev.donus");
         omar = Kisi("Omar01", "AvluOmar");
         yield return KonusmayaGit(omar, "gorev.omar");
-        yield return Konus(false, (omar, "m3.omar.4"), (null, "m3.storky.3"));
+        yield return Konus(false, (omar, "m3.omar.4"), (null, "m3.storky.3"), (omar, "m3.omar.5"));
         yield return Sabah();
         Tamamlandi(3);
     }

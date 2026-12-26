@@ -191,8 +191,8 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.m5.10
-        yer: {x: 0.24, y: 0.17}
-        kuyruk: {x: 0.44, y: 0.5}
+        yer: {x: 0.22, y: 0.17}
+        kuyruk: {x: 0.37, y: 0.38}
         genislik: 240
         boyut: 0
         egim: 0
@@ -210,8 +210,8 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.m5.11
-        yer: {x: 0.24, y: 0.17}
-        kuyruk: {x: 0.44, y: 0.5}
+        yer: {x: 0.22, y: 0.17}
+        kuyruk: {x: 0.37, y: 0.38}
         genislik: 240
         boyut: 0
         egim: 0
@@ -260,8 +260,8 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.m5.13
-        yer: {x: 0.5, y: 0.88}
-        kuyruk: {x: 0.5, y: 0.6}
+        yer: {x: 0.4, y: 0.88}
+        kuyruk: {x: 0.27, y: 0.62}
         genislik: 560
         boyut: 0
         egim: 0
@@ -279,9 +279,9 @@ MonoBehaviour:
       yazilar:
       - tur: 2
         metin: cr.m5.14
-        yer: {x: 0.24, y: 0.17}
-        kuyruk: {x: 0.35, y: 0.48}
-        genislik: 400
+        yer: {x: 0.25, y: 0.16}
+        kuyruk: {x: 0.35, y: 0.42}
+        genislik: 420
         boyut: 0
         egim: 0
         birlikte: 0
@@ -361,8 +361,8 @@ MonoBehaviour:
         birlikte: 0
       - tur: 1
         metin: cr.m5.19
-        yer: {x: 0.72, y: 0.18}
-        kuyruk: {x: 0.42, y: 0.36}
+        yer: {x: 0.7, y: 0.18}
+        kuyruk: {x: 0.32, y: 0.35}
         genislik: 300
         boyut: 0
         egim: 0

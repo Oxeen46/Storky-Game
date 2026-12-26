@@ -67,8 +67,8 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.m9.3
-        yer: {x: 0.36, y: 0.13}
-        kuyruk: {x: 0.19, y: 0.42}
+        yer: {x: 0.34, y: 0.86}
+        kuyruk: {x: 0.24, y: 0.72}
         genislik: 460
         boyut: 0
         egim: 0

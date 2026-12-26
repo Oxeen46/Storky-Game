@@ -85,9 +85,9 @@ public class GorevEkrani : MonoBehaviour
     // İpucu: "{Zipla}|yazı" parçaları \n ile ayrılır; null kapatır
     public void IpucuVer(string anahtar) => ipucuAnahtar = anahtar;
 
-    public void Bildir(string ustAnahtar, string adAnahtar)
+    public void Bildir(string ustAnahtar, string adAnahtar, params object[] degerler)
     {
-        bildirimUst.text = Metinler.Al(ustAnahtar);
+        bildirimUst.text = string.Format(Metinler.Al(ustAnahtar), degerler);
         bildirimAd.text = Metinler.Al(adAnahtar);
         bildirimZamani = Time.time;
     }

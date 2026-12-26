@@ -53,14 +53,14 @@ public static class BolumKur
         ["Acilis"] = () => new[]
         {
             S(R(100, P("Acilis_Dunya", 100, Y(T.Anlatici, "cr.acilis.dunya1", 0.5f, 0.07f, en: 760),
-                    Y(T.Anlatici, "cr.acilis.dunya2", 0.76f, 0.80f, en: 520), Y(T.Tabela, "cr.acilis.villamar", 0.76f, 0.30f, en: 600, boyut: 74, birlikte: true),
-                    Y(T.Anlatici, "cr.acilis.dunya3", 0.24f, 0.80f, en: 520), Y(T.Tabela, "cr.acilis.featherby", 0.24f, 0.30f, en: 600, boyut: 74, birlikte: true)))),
+                    Y(T.Anlatici, "cr.acilis.dunya2", 0.24f, 0.80f, en: 520), Y(T.Tabela, "cr.acilis.featherby", 0.24f, 0.30f, en: 600, boyut: 74, birlikte: true),
+                    Y(T.Anlatici, "cr.acilis.dunya3", 0.76f, 0.80f, en: 520), Y(T.Tabela, "cr.acilis.villamar", 0.76f, 0.30f, en: 600, boyut: 74, birlikte: true)))),
             S(R(55, P("Acilis_01", 100, Y(T.Anlatici, "cr.acilis.1", 0.14f, 0.09f))),
               R(45, P("Acilis_02", 34), P("Acilis_03", 33), P("Acilis_04", 33, Y(T.Konusma, "cr.acilis.2", 0.72f, 0.16f, 0.5f, 0.42f, 220)))),
             S(R(50, P("Acilis_05", 60, Y(T.Konusma, "cr.acilis.3", 0.45f, 0.15f, 0.70f, 0.47f, 300)), P("Acilis_06", 40, Y(T.Ses, "cr.acilis.4ses", 0.8f, 0.24f, egim: 8, boyut: 130))),
               R(50, P("Acilis_07", 45, Y(T.Konusma, "cr.acilis.5", 0.17f, 0.13f, 0.35f, 0.24f, 200), Y(T.Konusma, "cr.acilis.6", 0.30f, 0.85f, 0.38f, 0.36f, 400)),
                     P("Acilis_08", 55, Y(T.Konusma, "cr.acilis.7", 0.74f, 0.2f, 0.58f, 0.44f, 300)))),
-            S(R(42, P("Acilis_09", 38, Y(T.Konusma, "cr.acilis.8", 0.75f, 0.22f, 0.51f, 0.47f, 270)), P("Acilis_10", 62, Y(T.Anlatici, "cr.acilis.9", 0.31f, 0.11f, en: 620))),
+            S(R(42, P("Acilis_09", 48, Y(T.Konusma, "cr.acilis.8", 0.79f, 0.24f, 0.58f, 0.44f, 280)), P("Acilis_10", 52, Y(T.Anlatici, "cr.acilis.9", 0.31f, 0.11f, en: 620))),
               R(58, P("Acilis_11", 100, Y(T.Vurgu, "cr.acilis.10", 0.76f, 0.80f, en: 900, egim: -5)))),
             S(R(38, P("Acilis_12", 45), P("Acilis_13", 55, Y(T.Tabela, "cr.acilis.11", 0.19f, 0.17f, en: 420, boyut: 44))),
               R(62, P("Acilis_14", 45), P("Acilis_15", 55, Y(T.Logo, "cr.acilis.12", 0.5f, 0.22f, en: 1000)))),
@@ -70,7 +70,7 @@ public static class BolumKur
                     P("Acilis_19", 56, Y(T.Anlatici, "cr.acilis.15", 0.22f, 0.11f, en: 420), Y(T.Anlatici, "cr.acilis.16", 0.74f, 0.89f, en: 460)))),
             S(R(50, P("Acilis_20", 50, Y(T.Ses, "cr.acilis.17ses", 0.27f, 0.76f, egim: -10, boyut: 100)), P("Acilis_21", 50, Y(T.Mektup, "cr.acilis.18", 0.5f, 0.52f, en: 620))),
               R(50, P("Acilis_22", 100, Y(T.Bagirma, "cr.acilis.19", 0.25f, 0.32f, 0.44f, 0.42f, 560)))),
-            S(R(52, P("Acilis_23", 58, Y(T.Konusma, "cr.acilis.20", 0.28f, 0.22f, 0.47f, 0.46f, 480)), P("Acilis_24", 42, Y(T.Bagirma, "cr.acilis.21", 0.5f, 0.17f, 0.5f, 0.5f, 560))),
+            S(R(52, P("Acilis_23", 58, Y(T.Konusma, "cr.acilis.20", 0.22f, 0.20f, 0.41f, 0.40f, 380)), P("Acilis_24", 42, Y(T.Bagirma, "cr.acilis.21", 0.5f, 0.16f, 0.5f, 0.34f, 560))),
               R(48, Canli(100))),
         },
         ["M1_Tur"] = () => new[]
@@ -93,8 +93,8 @@ public static class BolumKur
         {
             S(R(48, Canli(42), P("M3a_01", 58, Y(T.Anlatici, "cr.gece", 0.17f, 0.12f))),
               R(52, P("M3a_02", 50), P("M3a_03", 50, Y(T.Anlatici, "cr.m3.1", 0.5f, 0.13f, en: 700)))),
-            S(R(55, P("M3a_04", 100, Y(T.Anlatici, "cr.m3.2", 0.2f, 0.12f, en: 600))),
-              R(45, P("M3a_05", 38, Y(T.Ses, "cr.m3.3ses", 0.26f, 0.24f, egim: -8)), Canli(62))),
+            S(R(45, P("M3a_05", 34, Y(T.Ses, "cr.m3.3ses", 0.28f, 0.24f, egim: -8)), P("M3a_04", 66, Y(T.Anlatici, "cr.m3.2", 0.27f, 0.13f, en: 600))),
+              R(55, Canli(100))),
         },
         ["M3_Baba"] = () => new[]
         {
@@ -120,15 +120,15 @@ public static class BolumKur
             S(R(50, P("M5_04", 58, Y(T.Konusma, "cr.m5.5", 0.5f, 0.11f, 0.50f, 0.36f, 520)), P("M5_05", 42, Y(T.Ses, "cr.m5.6ses", 0.4f, 0.18f, egim: -7, boyut: 100))),
               R(50, P("M5_06", 100, Y(T.Ses, "cr.m5.7ses", 0.5f, 0.16f, boyut: 150)))),
             S(R(58, P("M5_07", 100, Y(T.Bagirma, "cr.m5.8", 0.2f, 0.26f, 0.46f, 0.30f, 560), Y(T.Konusma, "cr.m5.9", 0.82f, 0.22f, 0.545f, 0.30f, 380))),
-              R(42, P("M5_08", 33, Y(T.Konusma, "cr.m5.10", 0.24f, 0.17f, 0.44f, 0.5f, 240)), P("M5_09", 33, Y(T.Konusma, "cr.m5.11", 0.24f, 0.17f, 0.44f, 0.5f, 240)), P("M5_10", 34))),
+              R(42, P("M5_08", 33, Y(T.Konusma, "cr.m5.10", 0.22f, 0.17f, 0.37f, 0.38f, 240)), P("M5_09", 33, Y(T.Konusma, "cr.m5.11", 0.22f, 0.17f, 0.37f, 0.38f, 240)), P("M5_10", 34))),
             S(R(50, P("M5_11", 100, Y(T.Ses, "cr.m5.12ses", 0.27f, 0.5f, en: 900, egim: -9, boyut: 260))),
-              R(50, P("M5_12", 45, Y(T.Konusma, "cr.m5.13", 0.5f, 0.88f, 0.5f, 0.6f, 560)), P("M5_13", 55, Y(T.Bagirma, "cr.m5.14", 0.24f, 0.17f, 0.35f, 0.48f, 400), Y(T.Konusma, "cr.m5.15", 0.77f, 0.15f, 0.69f, 0.46f, 380)))),
+              R(50, P("M5_12", 45, Y(T.Konusma, "cr.m5.13", 0.4f, 0.88f, 0.27f, 0.62f, 560)), P("M5_13", 55, Y(T.Bagirma, "cr.m5.14", 0.25f, 0.16f, 0.35f, 0.42f, 420), Y(T.Konusma, "cr.m5.15", 0.77f, 0.15f, 0.69f, 0.46f, 380)))),
             S(R(50, P("M5_14", 42, Y(T.Konusma, "cr.m5.16", 0.5f, 0.13f, 0.50f, 0.40f, 640)), P("M5_15", 58, Y(T.Konusma, "cr.m5.17", 0.30f, 0.16f, 0.40f, 0.44f, 500), Y(T.Konusma, "cr.m5.18", 0.16f, 0.84f, 0.34f, 0.62f, 260))),
-              R(50, P("M5_16", 42, Y(T.Anlatici, "cr.gece", 0.2f, 0.12f), Y(T.Konusma, "cr.m5.19", 0.72f, 0.18f, 0.42f, 0.36f, 300)), Canli(58))),
+              R(50, P("M5_16", 42, Y(T.Anlatici, "cr.gece", 0.2f, 0.12f), Y(T.Konusma, "cr.m5.19", 0.70f, 0.18f, 0.32f, 0.35f, 300)), Canli(58))),
         },
         ["M5_Sabah"] = () => new[]
         {
-            S(R(48, Canli(38), P("M5b_01", 62, Y(T.Konusma, "cr.m5b.1", 0.3f, 0.2f, 0.44f, 0.42f, 240))),
+            S(R(48, Canli(38), P("M5b_01", 62, Y(T.Konusma, "cr.m5b.1", 0.3f, 0.2f, 0.52f, 0.44f, 240))),
               R(52, P("M5b_02", 100, Y(T.Bagirma, "cr.m5b.2", 0.80f, 0.2f, 0.60f, 0.42f, 520), Y(T.Konusma, "cr.m5b.3", 0.17f, 0.16f, 0.35f, 0.32f, 420)))),
             S(R(100, P("M5b_03", 50, Y(T.Konusma, "cr.m5b.4", 0.32f, 0.16f, 0.45f, 0.4f, 300)), P("M5b_04", 50))),
         },
@@ -148,25 +148,25 @@ public static class BolumKur
         {
             S(R(50, Canli(42), P("M7_01", 58, Y(T.Konusma, "cr.m7.1", 0.25f, 0.2f, 0.45f, 0.42f, 420))),
               R(50, P("M7_02", 100, Y(T.Konusma, "cr.m7.2", 0.24f, 0.2f, 0.45f, 0.40f, 460)))),
-            S(R(48, P("M7_03", 60, Y(T.Konusma, "cr.m7.3", 0.23f, 0.18f, 0.35f, 0.42f, 380), Y(T.Konusma, "cr.m7.4", 0.81f, 0.17f, 0.66f, 0.38f, 300)), P("M7_04", 40, Y(T.Konusma, "cr.m7.5", 0.26f, 0.17f, 0.44f, 0.5f, 240))),
+            S(R(48, P("M7_03", 60, Y(T.Konusma, "cr.m7.3", 0.21f, 0.15f, 0.33f, 0.37f, 440), Y(T.Konusma, "cr.m7.4", 0.83f, 0.15f, 0.70f, 0.37f, 300)), P("M7_04", 40, Y(T.Konusma, "cr.m7.5", 0.24f, 0.17f, 0.38f, 0.42f, 240))),
               R(52, P("M7_05", 56), P("M7_06", 44, Y(T.Tabela, "cr.m7.6", 0.27f, 0.86f, en: 460, boyut: 60), Y(T.Ses, "cr.m7.6ses", 0.72f, 0.17f, en: 600, egim: 8, boyut: 110)))),
-            S(R(50, P("M7_07", 50, Y(T.Konusma, "cr.m7.7", 0.7f, 0.17f, 0.62f, 0.42f, 460)), P("M7_08", 50, Y(T.Konusma, "cr.m7.8", 0.74f, 0.16f, 0.66f, 0.42f, 400), Y(T.Konusma, "cr.m7.9", 0.27f, 0.85f, 0.36f, 0.5f, 420))),
+            S(R(50, P("M7_07", 50, Y(T.Konusma, "cr.m7.7", 0.7f, 0.17f, 0.62f, 0.42f, 460)), P("M7_08", 50, Y(T.Konusma, "cr.m7.8", 0.74f, 0.15f, 0.68f, 0.33f, 400), Y(T.Konusma, "cr.m7.9", 0.27f, 0.85f, 0.36f, 0.5f, 420))),
               R(50, P("M7_09", 40, Y(T.Ses, "cr.m7.10ses", 0.3f, 0.2f, egim: -10, boyut: 130)), Canli(60))),
         },
         ["M8_Mufettis"] = () => new[]
         {
             S(R(50, Canli(40), P("M8a_01", 60, Y(T.Konusma, "cr.m8.1", 0.25f, 0.18f, 0.45f, 0.40f, 420))),
-              R(50, P("M8a_02", 60, Y(T.Tabela, "cr.m8.2", 0.63f, 0.13f, en: 500, boyut: 60), Y(T.Konusma, "cr.m8.3", 0.24f, 0.2f, 0.24f, 0.5f, 380)), Canli(40, Y(T.Konusma, "cr.m8.4", 0.5f, 0.14f, 0.5f, 0.42f, 420)))),
+              R(50, P("M8a_02", 60, Y(T.Tabela, "cr.m8.2", 0.575f, 0.10f, en: 500, boyut: 60), Y(T.Tabela, "cr.m8.2a", 0.465f, 0.35f, en: 200, boyut: 56, birlikte: true), Y(T.Tabela, "cr.m8.2b", 0.685f, 0.35f, en: 200, boyut: 56, birlikte: true), Y(T.Konusma, "cr.m8.3", 0.18f, 0.19f, 0.24f, 0.5f, 330)), Canli(40, Y(T.Konusma, "cr.m8.4", 0.5f, 0.14f, 0.5f, 0.42f, 420)))),
         },
         ["M8_Zarf"] = () => new[]
         {
-            S(R(50, Canli(42, Y(T.Konusma, "cr.m8b.1", 0.5f, 0.13f, 0.5f, 0.35f, 460)), P("M8b_01", 58, Y(T.Bagirma, "cr.m8b.2", 0.26f, 0.24f, 0.44f, 0.42f, 500))),
+            S(R(50, Canli(42, Y(T.Konusma, "cr.m8b.1", 0.5f, 0.13f, 0.5f, 0.35f, 460)), P("M8b_01", 58, Y(T.Bagirma, "cr.m8b.2", 0.27f, 0.22f, 0.40f, 0.42f, 640))),
               R(50, P("M8b_02", 50, Y(T.Ses, "cr.m8b.3ses", 0.76f, 0.2f, boyut: 140)), Canli(50, Y(T.Konusma, "cr.m8b.4", 0.5f, 0.87f, 1.1f, 0.8f, 420)))),
         },
         ["M9_Ofis"] = () => new[]
         {
             S(R(50, Canli(44, Y(T.Konusma, "cr.m9.1", 0.5f, 0.13f, 0.4f, 0.4f, 520)), P("M9a_01", 56, Y(T.Konusma, "cr.m9.2", 0.26f, 0.17f, 0.45f, 0.38f, 380))),
-              R(50, P("M9a_02", 100, Y(T.Konusma, "cr.m9.3", 0.36f, 0.13f, 0.19f, 0.42f, 460)))),
+              R(50, P("M9a_02", 100, Y(T.Konusma, "cr.m9.3", 0.34f, 0.86f, 0.24f, 0.72f, 460)))),
             S(R(60, P("M9a_03", 100, Y(T.Ses, "cr.m9.4ses", 0.86f, 0.86f, egim: -6, boyut: 110))),
               R(40, P("M9a_04", 50, Y(T.Anlatici, "cr.m9.5", 0.5f, 0.12f, en: 760)), P("M9a_05", 50, Y(T.Konusma, "cr.m9.6", 0.25f, 0.2f, 0.45f, 0.42f, 360)))),
             S(R(50, P("M9a_06", 100, Y(T.Konusma, "cr.m9.7", 0.18f, 0.15f, 0.235f, 0.36f, 460))),
@@ -185,10 +185,10 @@ public static class BolumKur
         {
             S(R(48, Canli(42), P("Final_01", 58, Y(T.Bagirma, "cr.final.1", 0.24f, 0.22f, 0.57f, 0.40f, 460))),
               R(52, P("Final_02", 100, Y(T.Ses, "cr.final.2ses", 0.5f, 0.15f, en: 900, egim: -4, boyut: 170)))),
-            S(R(50, P("Final_03", 50, Y(T.Konusma, "cr.final.3", 0.27f, 0.17f, 0.44f, 0.42f, 360)), P("Final_04", 50, Y(T.Konusma, "cr.final.4", 0.25f, 0.16f, 0.27f, 0.42f, 300))),
+            S(R(50, P("Final_03", 50, Y(T.Konusma, "cr.final.3", 0.27f, 0.17f, 0.60f, 0.43f, 360)), P("Final_04", 50, Y(T.Konusma, "cr.final.4", 0.30f, 0.16f, 0.15f, 0.47f, 300))),
               R(50, P("Final_05", 100, Y(T.Konusma, "cr.final.5", 0.28f, 0.24f, 0.45f, 0.48f, 300)))),
             S(R(48, P("Final_06", 50, Y(T.Konusma, "cr.final.6", 0.33f, 0.15f, 0.62f, 0.44f, 540)), P("Final_07", 50, Y(T.Konusma, "cr.final.7", 0.33f, 0.15f, 0.57f, 0.44f, 540))),
-              R(52, P("Final_08", 60, Y(T.Ses, "cr.final.8ses", 0.26f, 0.24f, egim: -8, boyut: 150)), P("Final_09", 40, Y(T.Konusma, "cr.final.9", 0.3f, 0.16f, 0.45f, 0.48f, 320)))),
+              R(52, P("Final_08", 60, Y(T.Ses, "cr.final.8ses", 0.26f, 0.24f, egim: -8, boyut: 150)), P("Final_09", 40, Y(T.Konusma, "cr.final.9", 0.27f, 0.16f, 0.40f, 0.40f, 320)))),
             S(R(46, P("Final_10", 58), P("Final_11", 42, Y(T.Konusma, "cr.final.10", 0.28f, 0.16f, 0.45f, 0.45f, 260))),
               R(54, P("Final_12", 40, Y(T.Logo, "cr.final.11", 0.5f, 0.83f, en: 700, boyut: 130)), Canli(60))),
         },

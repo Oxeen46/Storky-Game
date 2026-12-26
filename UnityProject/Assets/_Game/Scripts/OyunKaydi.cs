@@ -18,6 +18,7 @@ public static class OyunKaydi
         public long tarih;      // son yazma, yerel saat (DateTime.Ticks)
         public int gorev;       // GorevYonetici.Adim; görevlerden önceki kayıtlarda 0
         public int ipuclari;    // bir kez gösterilen ipuçları (bit)
+        public int teslimat, zamaninda;     // panodan alınan teslimatlar
     }
 
     // Ayarlar
@@ -159,6 +160,19 @@ public static class OyunKaydi
     {
         if (Yuva < 0 || veriler[Yuva] == null) return;
         veriler[Yuva].gorev = adim;
+        degisti = true;
+        Yaz();
+    }
+
+    // Panodan alınan teslimatlar
+    public static int Teslimat => Yuva >= 0 && veriler[Yuva] != null ? veriler[Yuva].teslimat : 0;
+    public static int ZamanindaTeslimat => Yuva >= 0 && veriler[Yuva] != null ? veriler[Yuva].zamaninda : 0;
+
+    public static void TeslimatVer(bool zamaninda)
+    {
+        if (Yuva < 0 || veriler[Yuva] == null) return;
+        veriler[Yuva].teslimat++;
+        if (zamaninda) veriler[Yuva].zamaninda++;
         degisti = true;
         Yaz();
     }

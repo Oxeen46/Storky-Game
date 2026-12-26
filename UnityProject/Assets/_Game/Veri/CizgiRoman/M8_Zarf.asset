@@ -48,9 +48,9 @@ MonoBehaviour:
       yazilar:
       - tur: 2
         metin: cr.m8b.2
-        yer: {x: 0.26, y: 0.24}
-        kuyruk: {x: 0.44, y: 0.42}
-        genislik: 500
+        yer: {x: 0.27, y: 0.22}
+        kuyruk: {x: 0.4, y: 0.42}
+        genislik: 640
         boyut: 0
         egim: 0
         birlikte: 0

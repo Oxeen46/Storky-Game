@@ -1268,6 +1268,8 @@ public class LeylekHareket : MonoBehaviour
     {
         // içeride yukarıdan aranırsa çatı bulunur
         float yukari = IcMekan ? 0f : zeminAramaYuksekligi;
+        // Üstünde balkon ya da saçak varsa onun altından bakılır
+        if (Physics.Raycast(konum + Vector3.up * 0.5f, Vector3.up, out RaycastHit tavan, yukari + 1.5f, carpismaKatmanlari, QueryTriggerInteraction.Ignore)) yukari = Mathf.Max(0f, tavan.distance - 1.5f);
         if (ZeminBul(konum + Vector3.up * yukari, yukari + 50f, out RaycastHit zemin))
             konum.y = zemin.point.y;
         return konum;
@@ -1306,6 +1308,8 @@ public class LeylekHareket : MonoBehaviour
         checkpointKonum = konum;
         checkpointYaw = yeniYaw;
         CheckpointeDon();
+        SudaBatiyor = false;
+        Karartma = 0f;      // kaza kararırken çağrılabilir (görev süresi biter); karanlıkta kalmasın
         kaymaHizi = Vector3.zero;
         durmaSayaci = 0f;
         Gec(Durum.Yerde);

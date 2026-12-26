@@ -41,7 +41,7 @@ MonoBehaviour:
       - tur: 1
         metin: cr.m5b.1
         yer: {x: 0.3, y: 0.2}
-        kuyruk: {x: 0.44, y: 0.42}
+        kuyruk: {x: 0.52, y: 0.44}
         genislik: 240
         boyut: 0
         egim: 0

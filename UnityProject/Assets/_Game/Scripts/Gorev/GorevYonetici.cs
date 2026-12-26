@@ -5,7 +5,7 @@ using UnityEngine;
 
 // Hikâyenin akışı (docs/HIKAYE.md, docs/ANLATIM.md; nasıl çalıştığı docs/TEKNIK.md "Görev sistemi").
 // Bu dosya çekirdektir: kayıt, akışın sırası ve görevlerin kullandığı yapı taşları (konuş, konul, kundak al, teslim et, sayfa göster...).
-// Görevlerin kendisi GorevYonetici.Gorevler1.cs (açılış, M1-M3), .Gorevler2.cs (M4-M7) ve .Gorevler3.cs (M8, M9, final) içindedir.
+// Görevlerin kendisi GorevYonetici.Gorevler1.cs (açılış, M1-M3), .Gorevler2.cs (M4-M7) ve .Gorevler3.cs (M8, M9, final), panodaki teslimatlar .Pano.cs içindedir.
 // Kayıtta tek sayı durur: 10-12 Görev 1'in adımları, n0 "Görev n-1 bitti", n1 "Görev n sürüyor". Yarım kalan görev baştan başlar.
 // Görevlerden önceki kayıtlar ve ölçüm turu görevsizdir (0).
 [RequireComponent(typeof(Diyalog), typeof(GorevEkrani))]
@@ -117,7 +117,7 @@ public partial class GorevYonetici : MonoBehaviour
         gorevYazisi = null;
         hedefYeri = null;
         teslimKalibi = "BantKundagi01";
-        donusIpucu = false;
+        donusIpucu = panoda = false;
         model.kundak = model.donakaldi = false;
         Fizzberry(false);
         kamera.SahnedenCik(true);
@@ -173,6 +173,7 @@ public partial class GorevYonetici : MonoBehaviour
     // Test: sıradaki görevin başı
     void Update()
     {
+        PanoGuncelle();
         if (!Serbest) return;
         var k = UnityEngine.InputSystem.Keyboard.current;
         if (testSurumu && Simdi != yok && Simdi < hikayeBitti && k != null && k.f8Key.wasPressedThisFrame)
@@ -348,6 +349,7 @@ public partial class GorevYonetici : MonoBehaviour
             yield break;
         }
         bool bitti = false;
+        giris.etkin = true;     // konuşma ya da çekimden gelince kapalıdır; sayfalar kapanınca bulduğu hâli geri verir
         cizgiRoman.Oynat(veri, () =>
         {
             bitti = true;
@@ -407,7 +409,7 @@ public partial class GorevYonetici : MonoBehaviour
 
     // Teslimat: kapının önündeki halkaya konulur, ekran kararır, kundak kapıdadır; kamera kapıyı gösterir, damga vurulur.
     // Yer nesnesi kundağın kapıdaki yeridir, ileri yönü sokağa bakar; halka onun önündedir.
-    IEnumerator Teslim(string kapi, string yazi, string adres, Action kapida = null, string damga = "gorev.teslim", Func<bool> birak = null, float halkaUzakligi = 4.5f)
+    IEnumerator Teslim(string kapi, string yazi, string adres, Action kapida = null, string damga = "gorev.teslim", Func<bool> birak = null, float halkaUzakligi = 4.5f, Func<string> damgaSec = null)
     {
         Transform k = Yer(kapi);
         Vector3 halka = Zemin(k.position + k.forward * halkaUzakligi);
@@ -422,7 +424,7 @@ public partial class GorevYonetici : MonoBehaviour
         yield return ekran.PerdeKay(true, 0.3f);
         model.kundak = false;
         Koy(teslimKalibi, k.position, k.eulerAngles.y);
-        Vector3 yan = k.right * 1.15f, storky = Zemin(k.position + k.forward * 0.95f + yan);
+        Vector3 storky = KapidaYer(k);
         leylek.Yerlestir(storky, Quaternion.LookRotation(Duz(k.position - storky)).eulerAngles.y);
         Vector3 bak = k.position + k.right * 0.35f + Vector3.up * 0.55f;
         kamera.SahneyeGec(KapiKamerasi(k, bak), bak, 42f, true);
@@ -431,10 +433,21 @@ public partial class GorevYonetici : MonoBehaviour
         for (int i = 0; i < 3; i++) yield return null;
         yield return ekran.PerdeKay(false, 0.3f);
         yield return new WaitForSeconds(0.35f);
-        ekran.Damgala(damga);
+        ekran.Damgala(damgaSec != null ? damgaSec() : damga);
         yield return new WaitForSeconds(2f);
     }
     string teslimKalibi = "BantKundagi01";
+
+    // Storky kundağın yanında durur; çalının ya da saksının üstüne konmaz
+    Vector3 KapidaYer(Transform k)
+    {
+        foreach (float yan in new[] { 1.15f, -1.15f, 1.6f, -1.6f, 0.8f, -0.8f })
+        {
+            Vector3 p = Zemin(k.position + k.forward * 0.95f + k.right * yan);
+            if (p.y - k.position.y < 0.3f && !Physics.CheckCapsule(p + Vector3.up * 0.5f, p + Vector3.up * 1.1f, 0.25f, kamera.carpismaKatmanlari, QueryTriggerInteraction.Ignore)) return p;
+        }
+        return Zemin(k.position + k.forward * 1.6f + k.right * 0.8f);
+    }
 
     // Teslimattan sonra oyuna döner
     void SahneyiBirak()

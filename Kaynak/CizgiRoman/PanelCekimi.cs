@@ -150,6 +150,15 @@ public static class PanelCekimi
     static void Sakla(string ad, Vector3 yakin) { var t = Bul(ad, yakin); if (t != null && (t.position - yakin).magnitude < 8 && t.gameObject.activeSelf) { t.gameObject.SetActive(false); saklanan.Add(t.gameObject); } }
     static GameObject KundakKoy(Vector3 yer, float bakis, float olcek = 1, int tur = 1) => Esya("BantKundagi0" + tur, yer, Quaternion.Euler(0, bakis, 0), olcek);
     static readonly Color altin = new Color(1f, 0.76f, 0.16f), kaskRengi = new Color(1f, 0.80f, 0.10f), su = new Color(0.55f, 0.82f, 1f), mor = new Color(0.72f, 0.36f, 1f), yosun = new Color(0.16f, 0.42f, 0.20f);
+    // Belediye başkanının kapısı açık: içerinin sıcak ışığı kapı boşluğunu doldurur
+    static void AcikKapi()
+    {
+        var q = Quaternion.Euler(0, yon, 0);
+        if (!Physics.Raycast(P(0.05f, 2, 1), -(q * Vector3.forward), out var v, 6)) return;
+        float on = 2 - v.distance + 0.05f;
+        Isik(PrimitiveType.Cube, P(0.03f, on, 1.02f), new Vector3(0.90f, 1.96f, 0.02f), new Color(1f, 0.84f, 0.48f)).transform.rotation = q;
+    }
+
     static GameObject AltinKundak(Vector3 yer, float bakis, float olcek = 1)
     {
         var k = KundakKoy(yer, bakis, olcek); var b = k.GetComponentsInChildren<Renderer>().Select(r => r.bounds).Aggregate((p, q) => { p.Encapsulate(q); return p; });
@@ -556,7 +565,7 @@ public static class PanelCekimi
         },
         ["M5_15"] = async () =>
         {
-            await Fabrika(); Kur(kutular, 270); var j = Kisi("Janice01", P(-0.35f, 0), B(26), "Bekleme", 0.5f); GagaAc(j, 10); GozKis(j, 0.18f); var u = Kemik(j, "Soket_Gaga").position + Vector3.down * 0.25f; foreach (var y in new[] { 0f, 0.07f, 0.14f }) Esya("Battaniye01", u + Vector3.up * y, Quaternion.Euler(0, B(14 + 90 * y), 0), 0.36f);
+            await Fabrika(); Kur(kutular, 270); var j = Kisi("Janice01", P(-0.35f, 0), B(26), "Bekleme", 0.5f); GagaAc(j, 10); GozKis(j, 0.18f); var u = Kemik(j, "Soket_Gaga").position + Vector3.down * 0.25f + j.transform.forward * 0.16f; foreach (var y in new[] { 0f, 0.07f, 0.14f }) Esya("Battaniye01", u + Vector3.up * y, Quaternion.Euler(0, B(14 + 90 * y), 0), 0.36f);
             Storky(P(0.95f, -0.1f), B(-42), "Donakalma", 1.2f, true); await Cek("M5_15", P(0.2f, 2.6f, 0.95f), P(0.15f, 0, 1.02f), 42); await Disari();
         },
         ["M5_16"] = async () =>
@@ -678,7 +687,7 @@ public static class PanelCekimi
             // Dosyadaki resimler: gece denizinde tekne ve ışık
             void Resim(float x, float o, float a) { var q = d * Quaternion.Euler(0, a, 0); var m = M(x, o, 0.030f); void Parca(PrimitiveType t, Vector3 y, Vector3 b, Color r, float e = 0) => Isik(t, m + q * y, b, r).transform.rotation = q * Quaternion.Euler(0, e, 0); Parca(PrimitiveType.Cube, Vector3.zero, new Vector3(0.31f, 0.006f, 0.23f), new Color(0.98f, 0.96f, 0.90f)); Parca(PrimitiveType.Cube, new Vector3(0, 0.004f, 0), new Vector3(0.28f, 0.004f, 0.20f), new Color(0.08f, 0.13f, 0.34f)); Parca(PrimitiveType.Cube, new Vector3(0, 0.006f, -0.07f), new Vector3(0.28f, 0.004f, 0.06f), new Color(0.04f, 0.07f, 0.18f)); Parca(PrimitiveType.Cube, new Vector3(-0.03f, 0.009f, -0.035f), new Vector3(0.11f, 0.004f, 0.026f), new Color(0.30f, 0.11f, 0.09f)); Parca(PrimitiveType.Cube, new Vector3(-0.045f, 0.010f, -0.012f), new Vector3(0.035f, 0.004f, 0.028f), new Color(0.62f, 0.56f, 0.48f)); for (int i = 0; i < 5; i++) Parca(PrimitiveType.Cube, new Vector3(-0.02f + 0.022f * i, 0.008f, 0.002f + 0.020f * i), new Vector3(0.028f, 0.004f, 0.016f + 0.012f * i), new Color(1f, 0.90f, 0.46f), 42); }
             Resim(-0.20f, 0.14f, -7); Resim(0.21f, 0.10f, 9); Lamba(M(0, 0.3f, 0.9f), lambaRengi, 1.8f, 3f);
-            Kisi("Simone01", P(-0.95f, 0.1f), B(70), "Bekleme", 0.6f);
+            Kisi("Simone01", P(-0.84f, 0.34f), B(84), "Bekleme", 0.6f);
             await Cek("M9a_02", M(0.02f, 1.05f, 0.62f), M(0.0f, 0.05f, 0.0f), 40); await Disari();
         },
         ["M9a_03"] = async () =>
@@ -733,17 +742,17 @@ public static class PanelCekimi
         },
         ["M9b_02"] = async () =>
         {
-            var k = Baskan(); await Git(k + Vector3.up * 6); Kur(k, AcikYon(k, 5, 1)); Gece(Gokte(35, 140)); Fener(P(0, 0.4f, 1.6f), 1.4f, 7); var r = Kisi("MayorRosa01", P(0.02f, -0.1f), B(26), "Bekleme", 0.4f); Egil(r, "Omurga", Vector3.right, 24); Egil(r, "Bas", Vector3.right, 16); AgizAc(r, 1.4f); Egil(r, "UstKol_R", Vector3.right, -46); Egil(r, "AltKol_R", Vector3.right, -96); AltinKundak(P(0.50f, 0.42f), B(30), 1.1f);
+            var k = Baskan(); await Git(k + Vector3.up * 6); Kur(k, AcikYon(k, 5, 1)); Gece(Gokte(35, 140)); AcikKapi(); Fener(P(0.35f, 1.1f, 1.5f), 1.4f, 7); var r = Kisi("MayorRosa01", P(0.02f, -0.1f), B(26), "Bekleme", 0.4f); Egil(r, "Omurga", Vector3.right, 24); Egil(r, "Bas", Vector3.right, 16); AgizAc(r, 1.4f); Egil(r, "UstKol_R", Vector3.right, -46); Egil(r, "AltKol_R", Vector3.right, -96); AltinKundak(P(0.50f, 0.42f), B(30), 1.1f);
             await Cek("M9b_02", P(0.5f, 2.9f, 1.15f), P(0.02f, 0, 0.92f), 42);
         },
         ["M9b_03"] = async () =>
         {
-            var k = Baskan(); await Git(k + Vector3.up * 6); Kur(k, AcikYon(k, 5, 1)); Gece(Gokte(35, 140)); Fener(P(0, 0.4f, 1.4f), 1.6f, 7); AltinKundak(P(0, 0.4f), B(10), 1.5f); var r = Kisi("MayorRosa01", P(-0.95f, 0.25f), B(84), "Bekleme", 0.4f); Egil(r, "Omurga", Vector3.right, 62); Egil(r, "UstKol_R", Vector3.right, -52); Egil(r, "UstKol_L", Vector3.right, -38);
-            await Cek("M9b_03", P(0.25f, 1.9f, 0.95f), P(-0.08f, 0.35f, 0.42f), 40);
+            var k = Baskan(); await Git(k + Vector3.up * 6); Kur(k, AcikYon(k, 5, 1)); Gece(Gokte(35, 140)); AcikKapi(); Fener(P(0, 0.4f, 1.4f), 1.6f, 7); AltinKundak(P(0, 0.4f), B(10), 1.5f); var r = Kisi("MayorRosa01", P(-0.95f, 0.25f), B(84), "Bekleme", 0.4f); Egil(r, "Omurga", Vector3.right, 62); Egil(r, "UstKol_R", Vector3.right, -52); Egil(r, "UstKol_L", Vector3.right, -38);
+            await Cek("M9b_03", P(0.25f, 2.3f, 1.05f), P(-0.16f, 0.3f, 0.66f), 46);
         },
         ["M9b_04"] = async () =>
         {
-            var k = Baskan(); await Git(k + Vector3.up * 6); Kur(k, AcikYon(k, 5, 1)); Gece(Gokte(35, 140)); Fener(P(0.3f, 0.9f, 1.8f), 1.5f, 7); var r = Kucak("MayorRosa01", P(0, 0.1f), B(24), true); Egil(r, "Bas", Vector3.right, 30); AgizAc(r, 0.8f); KapakIndir(r, 80); await Cek("M9b_04", P(0.15f, 2.2f, 1.45f), P(0.05f, 0, 1.24f), 36);
+            var k = Baskan(); await Git(k + Vector3.up * 6); Kur(k, AcikYon(k, 5, 1)); Gece(Gokte(35, 140)); AcikKapi(); Fener(P(0.3f, 0.9f, 1.8f), 1.5f, 7); var r = Kucak("MayorRosa01", P(0, 0.1f), B(24), true); Egil(r, "Bas", Vector3.right, 30); AgizAc(r, 0.8f); KapakIndir(r, 80); await Cek("M9b_04", P(0.15f, 2.2f, 1.45f), P(0.05f, 0, 1.24f), 36);
         },
         ["M9b_05"] = async () =>
         {

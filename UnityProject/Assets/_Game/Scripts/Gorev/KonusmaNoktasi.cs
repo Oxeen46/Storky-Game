@@ -1,13 +1,14 @@
 using System;
 using UnityEngine;
 
-// Konuşulabilen karakter: görev, karakterin üstüne ekler ve ne olacağını verir
+// Konuşulabilen karakter ya da pano: görev üstüne ekler ve ne olacağını verir
 public class KonusmaNoktasi : EtkilesimNoktasi
 {
     public Action konus;
+    public string yazi = "etkilesim.konus";
     const float yakinlik = 3.2f;
 
-    public override string YaziAnahtari => "etkilesim.konus";
+    public override string YaziAnahtari => yazi;
     public override bool Kullanilabilir => konus != null && !Diyalog.Acik && !CizgiRoman.Acik;
     public override void Etkiles() => konus();
     public override bool GagaUzatir => false;

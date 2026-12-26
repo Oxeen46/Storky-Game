@@ -59,17 +59,33 @@ MonoBehaviour:
       yazilar:
       - tur: 5
         metin: cr.m8.2
-        yer: {x: 0.63, y: 0.13}
+        yer: {x: 0.575, y: 0.1}
         kuyruk: {x: 0.5, y: 0.5}
         genislik: 500
         boyut: 60
         egim: 0
         birlikte: 0
+      - tur: 5
+        metin: cr.m8.2a
+        yer: {x: 0.465, y: 0.35}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 200
+        boyut: 56
+        egim: 0
+        birlikte: 1
+      - tur: 5
+        metin: cr.m8.2b
+        yer: {x: 0.685, y: 0.35}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 200
+        boyut: 56
+        egim: 0
+        birlikte: 1
       - tur: 1
         metin: cr.m8.3
-        yer: {x: 0.24, y: 0.2}
+        yer: {x: 0.18, y: 0.19}
         kuyruk: {x: 0.24, y: 0.5}
-        genislik: 380
+        genislik: 330
         boyut: 0
         egim: 0
         birlikte: 0
