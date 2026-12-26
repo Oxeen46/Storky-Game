@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: BosSablon
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  sayfalar:
+  - paneller:
+    - ad: 
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1080
+        height: 480
+      resim: {fileID: 0}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.sablon.anlatici
+        yer: {x: 0.24, y: 0.1}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 420
+        boyut: 0
+        egim: 0
+    - ad: 
+      yer:
+        serializedVersion: 2
+        x: 1148
+        y: 40
+        width: 728
+        height: 480
+      resim: {fileID: 0}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.sablon.konusma
+        yer: {x: 0.36, y: 0.2}
+        kuyruk: {x: 0.25, y: 0.75}
+        genislik: 340
+        boyut: 0
+        egim: 0
+      - tur: 1
+        metin: cr.sablon.cevap
+        yer: {x: 0.64, y: 0.52}
+        kuyruk: {x: 0.8, y: 0.95}
+        genislik: 340
+        boyut: 0
+        egim: 0
+    - ad: 
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 546
+        width: 640
+        height: 490
+      resim: {fileID: 0}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 2
+        metin: cr.sablon.bagirma
+        yer: {x: 0.5, y: 0.3}
+        kuyruk: {x: 0.35, y: 0.8}
+        genislik: 340
+        boyut: 0
+        egim: 0
+    - ad: 
+      yer:
+        serializedVersion: 2
+        x: 708
+        y: 546
+        width: 1168
+        height: 490
+      resim: {fileID: 0}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.sablon.ses
+        yer: {x: 0.5, y: 0.45}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 900
+        boyut: 170
+        egim: -9
+  - paneller:
+    - ad: 
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 560
+        height: 996
+      resim: {fileID: 0}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.sablon.sayfa2
+        yer: {x: 0.5, y: 0.07}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 0
+        egim: 0
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 628
+        y: 40
+        width: 1248
+        height: 996
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.sablon.canli
+        yer: {x: 0.5, y: 0.93}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 620
+        boyut: 0
+        egim: 0

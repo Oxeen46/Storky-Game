@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: Acilis
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  sayfalar:
+  - paneller:
+    - ad: Acilis_1
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1130
+        height: 480
+      resim: {fileID: 2800000, guid: 6926a4c06006edc4abe27b0aa73e8e95, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.acilis.1
+        yer: {x: 0.17, y: 0.1}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 0
+        egim: 0
+    - ad: Acilis_2
+      yer:
+        serializedVersion: 2
+        x: 1198
+        y: 40
+        width: 678
+        height: 480
+      resim: {fileID: 2800000, guid: 1879e5190a072b44ba0da547e1d4ff64, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.acilis.2
+        yer: {x: 0.74, y: 0.17}
+        kuyruk: {x: 0.54, y: 0.5}
+        genislik: 270
+        boyut: 0
+        egim: 0
+    - ad: Acilis_3
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 546
+        width: 678
+        height: 490
+      resim: {fileID: 2800000, guid: 9b59cc3364ea3e041902ffbd10c937c1, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.acilis.3
+        yer: {x: 0.25, y: 0.2}
+        kuyruk: {x: 0.56, y: 0.4}
+        genislik: 260
+        boyut: 0
+        egim: 0
+    - ad: Acilis_4
+      yer:
+        serializedVersion: 2
+        x: 746
+        y: 546
+        width: 1130
+        height: 490
+      resim: {fileID: 2800000, guid: 7b1fa9abf84f6614ca4be18a1caf4504, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.acilis.4
+        yer: {x: 0.27, y: 0.1}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 560
+        boyut: 0
+        egim: 0
+      - tur: 3
+        metin: cr.acilis.4ses
+        yer: {x: 0.2, y: 0.72}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 500
+        boyut: 0
+        egim: -12
+  - paneller:
+    - ad: Acilis_5
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 760
+        height: 480
+      resim: {fileID: 2800000, guid: 989624cb4e1147b408f5cb09501933f1, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.acilis.5
+        yer: {x: 0.5, y: 0.88}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 0
+        egim: 0
+    - ad: Acilis_6
+      yer:
+        serializedVersion: 2
+        x: 828
+        y: 40
+        width: 1048
+        height: 480
+      resim: {fileID: 2800000, guid: 32dccab6f4448e6468f4a428333307e3, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 4
+        metin: anaMenu.ad
+        yer: {x: 0.5, y: 0.78}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 1000
+        boyut: 0
+        egim: -4
+    - ad: Acilis_7
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 546
+        width: 760
+        height: 490
+      resim: {fileID: 2800000, guid: 0be2e8d06d3fc9644bc5b7322a80f0f3, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.acilis.7
+        yer: {x: 0.5, y: 0.9}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 760
+        boyut: 58
+        egim: -5
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 828
+        y: 546
+        width: 1048
+        height: 490
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []

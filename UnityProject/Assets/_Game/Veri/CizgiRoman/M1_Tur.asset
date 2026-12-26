@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M1_Tur
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  sayfalar:
+  - paneller:
+    - ad: M1_1
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 800
+        height: 480
+      resim: {fileID: 2800000, guid: 87347f2fea76bae42b37e574504d1962, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m1.1
+        yer: {x: 0.52, y: 0.11}
+        kuyruk: {x: 0.41, y: 0.5}
+        genislik: 520
+        boyut: 0
+        egim: 0
+    - ad: M1_2
+      yer:
+        serializedVersion: 2
+        x: 868
+        y: 40
+        width: 1008
+        height: 480
+      resim: {fileID: 2800000, guid: 4b7b168b3c9589b47bd7437900a6086d, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m1.2
+        yer: {x: 0.46, y: 0.13}
+        kuyruk: {x: 0.41, y: 0.5}
+        genislik: 460
+        boyut: 0
+        egim: 0
+    - ad: M1_3
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 546
+        width: 620
+        height: 490
+      resim: {fileID: 2800000, guid: fc2a1955ac5363d4f9e7608a4a170dfc, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m1.3
+        yer: {x: 0.64, y: 0.14}
+        kuyruk: {x: 0.56, y: 0.44}
+        genislik: 400
+        boyut: 0
+        egim: 0
+    - ad: M1_4
+      yer:
+        serializedVersion: 2
+        x: 688
+        y: 546
+        width: 330
+        height: 490
+      resim: {fileID: 2800000, guid: be5dea7712b0e624ebcae51f741a7125, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m1.4ses
+        yer: {x: 0.5, y: 0.14}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 400
+        boyut: 72
+        egim: -8
+    - ad: M1_5
+      yer:
+        serializedVersion: 2
+        x: 1042
+        y: 546
+        width: 400
+        height: 490
+      resim: {fileID: 2800000, guid: c565b3eda02b56f47b8e2b6713d2ad90, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m1.5
+        yer: {x: 0.5, y: 0.86}
+        kuyruk: {x: -0.05, y: 0.5}
+        genislik: 310
+        boyut: 0
+        egim: 0
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 1466
+        y: 546
+        width: 410
+        height: 490
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []

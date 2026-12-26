@@ -3,7 +3,7 @@
 # Unity projesinin parçası değildir; ana ajan Git Bash'te çalıştırır. Kullanımı `neon-kontrol` tarifi bölüm 3'te.
 #
 #   bash Kaynak/Oyna.sh ac                                   Play'e girer, boş 4. test yuvasını başlatır
-#   bash Kaynak/Oyna.sh dene <dosya.cs> <Sinif.Metot> [sn]    denemeyi çalıştırır; oyun açık kalır (varsayılan süre sınırı 60 sn)
+#   bash Kaynak/Oyna.sh dene <dosya.cs> <Sinif.Metot> [sn] [args]  denemeyi çalıştırır; oyun açık kalır (varsayılan süre sınırı 60 sn)
 #   bash Kaynak/Oyna.sh kapat                                Play'den çıkar, 4. yuvayı temizler
 
 cd "$(dirname "$0")/.." || exit 1
@@ -35,7 +35,7 @@ ac() {
 dene() {
     [ -f "$1" ] && [ -n "$2" ] || { echo "Kullanım: dene <dosya.cs> <Sinif.Metot> [sn]"; exit 1; }
     sor "UnityEditor.EditorApplication.isPlaying" || { echo "HATA: oyun kapalı, önce 'ac'."; exit 1; }
-    unity command script run --file "$(cygpath -m "$1")" --entry "$2" --timeout "${3:-60}" $P 2>&1 | sed 's/\\r//g; s/\\n/\n/g; s/\\u002B/+/g' | cut -c1-2000 | head -80
+    unity command script run --file "$(cygpath -m "$1")" --entry "$2" --timeout "${3:-60}" ${4:+--args "$4"} $P 2>&1 | sed 's/\\r//g; s/\\n/\n/g; s/\\u002B/+/g' | cut -c1-2000 | head -80
     echo "Süre: ${SECONDS} sn"; hatalar
 }
 
@@ -49,7 +49,7 @@ kapat() {
 
 case "$1" in
     ac) ac ;;
-    dene) dene "$2" "$3" "$4" ;;
+    dene) dene "$2" "$3" "$4" "$5" ;;
     kapat) kapat ;;
     *) sed -n '2,7p' "$0" ;;
 esac

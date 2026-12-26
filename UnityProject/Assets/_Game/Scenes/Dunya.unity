@@ -1698,6 +1698,88 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7ffa63c7734dbdd4dbd3e23b56fe1b8c, type: 3}
   m_PrefabInstance: {fileID: 280514606}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &307628026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 307628029}
+  - component: {fileID: 307628028}
+  - component: {fileID: 307628027}
+  m_Layer: 0
+  m_Name: CizgiRoman
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &307628027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307628026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a30264a08f87f94083b78c6438bbb4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRoman
+  murekkep: {fileID: 2100000, guid: 4ebae0faaefce5749a18b1ec5074672a, type: 2}
+  denemeler:
+  - {fileID: 11400000, guid: 065b75368ff6cd94aacc7d77740ddf92, type: 2}
+  - {fileID: 11400000, guid: 3f5c13e434f45bd40ae5900fed704db0, type: 2}
+  - {fileID: 11400000, guid: 4e912321a65f8a541b68c51f9f6c19ac, type: 2}
+  testSurumu: 1
+  kararmaSuresi: 0.35
+  panelSuresi: 0.28
+  yaziAraligi: 0.35
+  yaziSuresi: 0.2
+  cevirmeSuresi: 0.55
+  buyumeSuresi: 1.1
+  gecmeSuresi: 0.7
+  kaymaSuresi: 9
+--- !u!114 &307628028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307628026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 85ff128b24487a443807ea5cfbaf5776, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 9395b6ca333e07d4cb0410acc8d81580, type: 3}
+  m_SortingOrder: 5
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &307628029
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307628026}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &343677084
 GameObject:
   m_ObjectHideFlags: 0
@@ -15733,3 +15815,4 @@ SceneRoots:
   - {fileID: 1647039449}
   - {fileID: 1017517531}
   - {fileID: 786145850}
+  - {fileID: 307628029}

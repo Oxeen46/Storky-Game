@@ -1,0 +1,52 @@
+using System;
+using UnityEngine;
+
+// Bir çizgi roman bölümü: sayfalar, panellerin yeri ve görüntüsü, balon ve ses yazıları.
+// Yerler 1920 x 1080'lik sayfaya göredir. Yazılar metin tablosunun anahtarlarıdır (Metinler), görüntüye yazı konmaz.
+[CreateAssetMenu(menuName = "Storky/Cizgi roman", fileName = "CizgiRoman")]
+public class CizgiRomanVerisi : ScriptableObject
+{
+    // Konusma: kuyruklu balon. Bagirma: köşeli balon. Anlatici: sarı kutu. Ses: büyük eğik ses yazısı. Logo: oyunun adı.
+    public enum YaziTuru { Anlatici, Konusma, Bagirma, Ses, Logo }
+
+    [Serializable]
+    public class Yazi
+    {
+        public YaziTuru tur = YaziTuru.Konusma;
+        [Tooltip("Metin tablosundaki anahtar.")]
+        public string metin;
+        [Tooltip("Yazının ortası; panelin sol üstü 0,0, sağ altı 1,1. Panelden taşabilir.")]
+        public Vector2 yer = new Vector2(0.5f, 0.2f);
+        [Tooltip("Balon kuyruğunun gösterdiği yer (ağız), panele göre.")]
+        public Vector2 kuyruk = new Vector2(0.5f, 0.5f);
+        [Tooltip("Yazının en geniş hâli (sayfa birimi).")]
+        public float genislik = 340f;
+        [Tooltip("Yazı boyu; 0 ise türün kendi boyu.")]
+        public float boyut;
+        [Tooltip("Eğim (derece).")]
+        public float egim;
+    }
+
+    [Serializable]
+    public class Panel
+    {
+        public string ad;
+        [Tooltip("Sayfadaki yeri: sol, üst, genişlik, yükseklik (1920 x 1080).")]
+        public Rect yer;
+        [Tooltip("Boşsa gri örnek panel çizilir.")]
+        public Texture2D resim;
+        [Tooltip("Oyunun kendisi bu pencereden görünür; panel büyüyünce oyuna geçilir. Bölümün son paneli olmalı.")]
+        public bool canli;
+        [Tooltip("Açıkken görüntü ağır ağır bu yöne kayar (panel boyunun oranı).")]
+        public Vector2 kayma = new Vector2(0f, -0.02f);
+        public Yazi[] yazilar = { };
+    }
+
+    [Serializable]
+    public class Sayfa
+    {
+        public Panel[] paneller = { };
+    }
+
+    public Sayfa[] sayfalar = { };
+}

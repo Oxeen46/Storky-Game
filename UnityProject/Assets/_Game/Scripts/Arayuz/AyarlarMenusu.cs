@@ -158,7 +158,7 @@ public class AyarlarMenusu : MonoBehaviour
 
         if (!Acik)
         {
-            if ((esc || start) && !AnaMenu.Acik) Ac(Sayfa.Ana);
+            if ((esc || start) && !AnaMenu.Acik && !CizgiRoman.Acik) Ac(Sayfa.Ana);
             return;
         }
 

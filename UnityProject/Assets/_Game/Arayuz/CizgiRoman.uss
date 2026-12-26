@@ -1,0 +1,166 @@
+.cr-kok, .cr-tam {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.cr-kararti {
+    background-color: rgb(0, 0, 0);
+}
+
+.cr-kagit {
+    position: absolute;
+    background-color: rgb(248, 239, 219);
+}
+
+/* Yerler 1920 x 1080'e göredir; ekrana sığdırmayı ve büyümeyi CizgiRoman yapar */
+.cr-sayfa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: 0 0;
+}
+
+/* Panel */
+.cr-golge {
+    position: absolute;
+    background-color: rgb(222, 205, 172);
+}
+
+/* Canlı pencerenin gölgesi yalnızca sağ ve alt şerittir; içi oyunu örtmez */
+.cr-golge-canli {
+    position: absolute;
+    border-right-width: 9px;
+    border-bottom-width: 11px;
+    border-color: rgb(222, 205, 172);
+}
+
+.cr-panel {
+    position: absolute;
+    overflow: hidden;
+    border-width: 7px;
+    border-color: rgb(18, 21, 33);
+}
+
+.cr-resim {
+    position: absolute;
+    left: -6%;
+    top: -6%;
+    width: 112%;
+    height: 112%;
+    background-color: rgb(196, 202, 206);
+    -unity-background-scale-mode: scale-and-crop;
+    align-items: center;
+    justify-content: center;
+}
+
+.cr-kapak {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(18, 21, 33);
+}
+
+.cr-ornek-no {
+    font-size: 150px;
+    -unity-font-style: bold;
+    color: rgba(18, 21, 33, 0.25);
+}
+
+/* Yazılar */
+.cr-yazi {
+    position: absolute;
+    translate: -50% -50%;
+    align-items: center;
+    justify-content: center;
+}
+
+.cr-metin {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: rgb(18, 21, 33);
+}
+
+.cr-konusma {
+    padding: 20px 34px;
+}
+
+.cr-konusma .cr-metin {
+    font-size: 27px;
+    -unity-font-style: bold-and-italic;
+}
+
+.cr-bagirma {
+    padding: 34px 50px;
+}
+
+.cr-bagirma .cr-metin {
+    font-size: 38px;
+    -unity-font-style: bold-and-italic;
+}
+
+.cr-anlatici {
+    padding: 12px 22px;
+    border-width: 4px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(255, 222, 122);
+}
+
+.cr-anlatici .cr-metin {
+    font-size: 28px;
+    -unity-font-style: italic;
+}
+
+.cr-ses .cr-metin {
+    font-size: 92px;
+    white-space: nowrap;
+    -unity-font-style: bold-and-italic;
+    color: rgb(255, 196, 40);
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: rgb(18, 21, 33);
+    text-shadow: 6px 7px 0 rgb(18, 21, 33);
+}
+
+.cr-logo .cr-metin {
+    font-size: 170px;
+    -unity-font-style: bold;
+    letter-spacing: 6px;
+    color: rgb(255, 250, 236);
+    -unity-text-outline-width: 5px;
+    -unity-text-outline-color: rgb(18, 21, 33);
+    text-shadow: 7px 9px 0 rgb(217, 98, 52);
+}
+
+/* Alt köşedeki tuş yazısı */
+.cr-ipucu {
+    position: absolute;
+    right: 44px;
+    bottom: 3px;
+    padding: 0 0 4px 0;
+}
+
+.cr-ipucu-yazi {
+    margin: 0;
+    padding: 0 6px;
+    font-size: 21px;
+    white-space: nowrap;
+    color: rgb(92, 82, 66);
+}
+
+.cr-gecme {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 4px;
+    background-color: rgb(217, 98, 52);
+}
