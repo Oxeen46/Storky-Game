@@ -53,12 +53,12 @@ Safa'ya dosya, klasör veya sayfa gösterirken uygulama içindeki panelleri (dos
 Değiştirilmemiş `agy`'yi yalnızca sen, arka planda çalıştırırsın; alt ajanlar çalıştırmaz.
 
 - **Göz ve kulak Neon'dur:** animasyon, efekt, kamera ve ses işinde iş başına bir kez Neon bakar; model ve sahne görüntüsünün toplu kontrolü ve Safa'nın gönderdiği video ve ses de ondadır. Safa'nın zaten bakacağı sıradan işte atla. Oyunu sen oynatıp kaydedersin; sayılara sen, görüntü, video ve sese Neon bakar. Unity CLI Neon'a verilmez. Adımlar, komut ve istek kalıbı `neon-kontrol` tarifindedir.
-- **İkinci akıl Neon'dur:** büyük veya riskli işte başlamadan önce planı, commit'ten önce sonucu ona sor. Kararı sen verirsin.
+- **İkinci akıl Neon'dur:** büyük veya riskli işte başlamadan önce planı bir kez ona sor. Sonucu yalnızca uçuş, kayıt sistemi veya çok dosyaya dokunan kodda, commit'ten önce sor. Kararı sen verirsin.
 - Neon'un bulgusu kanıt değildir, "kesin" dese de: düzeltmeden önce yalnızca o noktayı kendin doğrula.
 - Neon'u her zaman arka planda çalıştır, beklerken sıradaki işe geç; yapacak iş kalmadıysa sonucu o zaman bekle.
 - Yapmayacakları: proje dosyası değiştirme, açık Unity ve Blender, git, ücretli üretim.
 - Model: kontrol ve danışma `gemini-4-neon-medium`, zor inceleme `gemini-4-neon-high`; görsel üretimi ve toplu okuma `gemini-helium-medium`. Carbon için her seferinde Safa'dan izin iste. Oradaki Claude modelleri kullanılmaz.
-- Kota: her işten önce ve sonra `agy usage`. Haftalık veya 5 saatlik kota %40'ın altına inince, sonra %30, %20 ve %10'un altında Safa'ya bildir; durma, devam et.
+- Kota: oturumdaki ilk kullanımdan önce ve büyük toplu işlerden sonra `agy usage`. Haftalık veya 5 saatlik kota %40'ın altına inince, sonra %30, %20 ve %10'un altında Safa'ya bildir; durma, devam et.
 
 ## Git
 

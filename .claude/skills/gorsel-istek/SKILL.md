@@ -27,7 +27,7 @@ agy -p "Istekler/<dosya>.md dosyasındaki işi yap." --model gemini-helium-mediu
 - `agy` bazen "üretim başlatıldı" deyip erken döner; o zaman aynı klasörde `agy -c -p "Görsel tamamlanınca tam yolunu yaz." --model gemini-helium-medium` ile sür.
 - `agy` görseli istenen klasöre kaydedemez; `.jpg` olarak `C:\Users\SafaMaras\.gemini\antigravity-cli\brain\<konusma-id>\` içine yazar ve yolunu verir. Dosyayı sen PNG'ye çevirip istek dosyasındaki adla kaydet (PowerShell `System.Drawing`: `Image.FromFile(...).Save(yol, ImageFormat.Png)`).
 - Komutu `timeout 600` ve 10 dakikalık araç süresiyle çalıştır.
-- Görseli `agy`'nin yerleşik görsel alt ajanı üretir; görsel modeli seçilemez. Görselin kendi kotası olabilir: bir oturumda ~14 görselde 429 verdi, o sırada Gemini havuzu %96 görünüyordu. Her işten önce ve sonra `agy usage` ile bak; bildirim kuralı CLAUDE.md "Antigravity"de.
+- Görseli `agy`'nin yerleşik görsel alt ajanı üretir; görsel modeli seçilemez. Görselin kendi kotası olabilir: bir oturumda ~14 görselde 429 verdi, o sırada Gemini havuzu %96 görünüyordu. Oturumdaki ilk kullanımdan önce ve toplu üretimden sonra `agy usage` ile bak; bildirim kuralı CLAUDE.md "Antigravity"de.
 
 ## 3. Kota dolarsa (Meshy yedeği, Oturum 24)
 `agy` kota hatası verirse aynı İngilizce promptla Meshy'de üret:
