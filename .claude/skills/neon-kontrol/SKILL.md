@@ -26,11 +26,23 @@ Bu sırayla yaz, soru en sonda olsun:
 3. Soru: "Yalnızca oyuncunun fark edeceği kusurlar, her biri saniyesi veya yeri ve kanıtıyla. Yoksa 'yok' de." Küçük testte "en çok 5 tane" ekle, büyük incelemede sayı sınırı koyma.
 4. "Ayrıca sormadığım ama gözüne çarpan şeyleri ayrı başlıkta yaz."
 
-## 3. Play kaydı
+## 3. Play denemesi ve kaydı
 
-1. Play'e gir, `script eval` içinde `UnityEngine.Object.FindAnyObjectByType<AnaMenu>().YuvaBaslat(3);` ile boş 4. yuvayı aç (doluysa başka boş yuva; Safa'nın kaydına dokunma).
+Oyunu `Kaynak/Oyna.sh` açar ve kapatır. Açılış ~25 sn, kapanış ~10 sn, deneme birkaç saniyedir; denemeleri tek açılışta topla:
+
+```bash
+bash Kaynak/Oyna.sh ac
+bash Kaynak/Oyna.sh dene <dosya.cs> <Sinif.Metot> [süre sınırı sn]
+bash Kaynak/Oyna.sh kapat
+```
+
+`ac` boş 4. yuvayı başlatır, `kapat` onu siler; 4. yuva doluysa veya oyun zaten açıksa betik durur. Kod değişince önce `kapat`, derle, sonra `ac`. Menüde `timeScale` 0'dır: `Time.time` ile bekleme, `realtimeSinceStartup` kullan.
+
+Neon'a video gerekiyorsa:
+
+1. `Oyna.sh ac` ile oyunu aç.
 2. `Kaynak/PlayKaydi.cs`'yi geçici klasöre kopyala, senaryosunu yaz, `script eval_file` ile çalıştır. 12 sn'lik kayıt ~10 sn'de çıkar: sessiz video, sayı tablosu (`.csv`) ve yandan ile önden yakın kareler.
-3. Play'i kapat, denemenin açtığı kaydı sil (4. yuvada `Kayit_Editor4.json` ve `.yedek`).
+3. `Oyna.sh kapat`.
 4. İsteğe tuşların saniyesini ve "saniyede 10 kare ile izle" yaz; varsayılan saniyede 1 karedir.
 
 Kim neye bakar:

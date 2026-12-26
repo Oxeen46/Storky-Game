@@ -18,3 +18,4 @@
 *.mat merge=unityyamlmerge
 *.anim merge=unityyamlmerge
 *.controller merge=unityyamlmerge
+*.sh text eol=lf
