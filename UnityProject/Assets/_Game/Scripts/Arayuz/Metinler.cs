@@ -58,9 +58,9 @@ public static class Metinler
         ["yuva.bilgiKlavye"] = "Enter: Select      Delete: Delete save      Esc: Back",
 
         // Çizgi roman (docs/ANLATIM.md): cr.<bölüm>.<sıra>
-        ["cr.ipucuGamepad"] = "{buttonSouth}: Next      Hold {buttonEast}: Skip",
-        ["cr.ipucuKlavye"] = "Space: Next      Hold Esc: Skip",
-        ["cr.sablon.anlatici"] = "Caption box: the narrator speaks here.",
+        ["cr.ipucuGamepad"] = "{buttonSouth}: Next",
+        ["cr.ipucuKlavye"] = "Space: Next",
+        ["cr.sablon.anlatici"] = "You came in from here. This panel stays frozen.",
         ["cr.sablon.konusma"] = "This is a speech balloon.",
         ["cr.sablon.cevap"] = "And this is the reply. Longer lines wrap by themselves.",
         ["cr.sablon.bagirma"] = "Shouting!",

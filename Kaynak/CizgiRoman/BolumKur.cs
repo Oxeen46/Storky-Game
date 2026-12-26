@@ -22,7 +22,7 @@ public static class BolumKur
     {
         ["BosSablon"] = () => new[]
         {
-            S(P("", 44, 40, 1080, 480, Y(T.Anlatici, "cr.sablon.anlatici", 0.24f, 0.1f, en: 420)),
+            S(Canli(44, 40, 1080, 480, Y(T.Anlatici, "cr.sablon.anlatici", 0.24f, 0.1f, en: 420)),
               P("", 1148, 40, 728, 480, Y(T.Konusma, "cr.sablon.konusma", 0.36f, 0.2f, 0.25f, 0.75f), Y(T.Konusma, "cr.sablon.cevap", 0.64f, 0.52f, 0.8f, 0.95f)),
               P("", 44, 546, 640, 490, Y(T.Bagirma, "cr.sablon.bagirma", 0.5f, 0.3f, 0.35f, 0.8f)),
               P("", 708, 546, 1168, 490, Y(T.Ses, "cr.sablon.ses", 0.5f, 0.45f, en: 900, egim: -9, boyut: 210))),

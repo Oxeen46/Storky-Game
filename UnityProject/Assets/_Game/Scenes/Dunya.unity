@@ -1741,7 +1741,6 @@ MonoBehaviour:
   yaziSuresi: 0.2
   cevirmeSuresi: 0.55
   buyumeSuresi: 1.1
-  gecmeSuresi: 0.7
   kaymaSuresi: 9
 --- !u!114 &307628028
 MonoBehaviour:

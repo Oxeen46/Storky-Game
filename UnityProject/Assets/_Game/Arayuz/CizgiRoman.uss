@@ -49,6 +49,15 @@
     justify-content: center;
 }
 
+/* İlk panelde kalan oyun görüntüsü; çerçevenin altına da uzanır */
+.cr-donmus {
+    position: absolute;
+    left: -7px;
+    top: -7px;
+    right: -7px;
+    bottom: -7px;
+}
+
 .cr-kapak {
     position: absolute;
     left: 0;
@@ -149,24 +158,11 @@
 .cr-ipucu {
     position: absolute;
     right: 44px;
-    bottom: 3px;
-    padding: 0 0 4px 0;
-}
-
-.cr-ipucu-yazi {
+    bottom: 5px;
     margin: 0;
     padding: 0 6px;
     font-size: 23px;
     -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
     white-space: nowrap;
     color: rgb(92, 82, 66);
-}
-
-.cr-gecme {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 4px;
-    background-color: rgb(217, 98, 52);
 }

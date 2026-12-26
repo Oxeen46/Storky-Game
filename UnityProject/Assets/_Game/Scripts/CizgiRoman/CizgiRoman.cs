@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UIElements;
 
-// Çizgi roman ekranı (docs/ANLATIM.md). Her basış ya sıradaki balonu ya da sıradaki paneli açar; basılı tutunca (B / Esc) bölüm geçilir.
-// Başta oyun donar, çizgi romana döner ve küçülüp ilk panelin yerine oturur; ilk resim onun üstünde belirir.
-// Sonda tersi olur: son panel ("canli") kâğıtta açılan pencereden görünen oyunun kendisidir, büyüyüp ekranı kaplar.
-// İki geçişte de ekran görüntüsü alınmaz: kameranın görüntüsü pencereye sığacak kadar küçültülüp kaydırılır, bu yüzden hiçbir şey zıplamaz.
+// Çizgi roman ekranı (docs/ANLATIM.md). Her basış ya sıradaki balonu ya da sıradaki paneli açar; geçme yoktur.
+// Başta oyun donar, çizgi romana döner ve küçülüp ilk panelin yerine oturur. İlk panel "canli" ise oyunun o anki görüntüsü
+// orada donmuş kalır (tek kare kopyalanır, oyun ikinci kez çizilmez); resimliyse resim onun üstünde belirir.
+// Sonda tersi olur: son "canli" panel kâğıtta açılan pencereden görünen oyunun kendisidir, büyüyüp ekranı kaplar.
+// Kameranın görüntüsü pencereye sığacak kadar küçültülüp kaydırılır, bu yüzden geçişlerde hiçbir şey zıplamaz.
 [DefaultExecutionOrder(1000)]     // LeylekKamera'dan sonra
 [RequireComponent(typeof(UIDocument))]
 public class CizgiRoman : MonoBehaviour
@@ -33,7 +35,6 @@ public class CizgiRoman : MonoBehaviour
     [SerializeField, Min(0.01f)] float yaziSuresi = 0.2f;
     [SerializeField, Min(0.01f)] float cevirmeSuresi = 0.55f;
     [SerializeField, Min(0.01f)] float buyumeSuresi = 1.1f;
-    [SerializeField, Min(0.1f)] float gecmeSuresi = 0.7f;
     [Tooltip("Paneldeki ağır kaymanın süresi.")]
     [SerializeField, Min(1f)] float kaymaSuresi = 9f;
 
@@ -46,7 +47,7 @@ public class CizgiRoman : MonoBehaviour
     {
         public CizgiRomanVerisi.Panel veri;
         public VisualElement kutu, golge, resim, kapak;
-        public bool oyundan;            // oyun bu panele küçüldü; resmi oyunun üstünde belirir
+        public bool oyundan;            // oyun bu panele küçüldü
         public float sure;              // açılma süresi
         public float acilis = -1f;      // açılışından beri geçen süre; eksi ise kapalı
         public readonly List<VisualElement> yazilar = new List<VisualElement>();
@@ -58,19 +59,20 @@ public class CizgiRoman : MonoBehaviour
     Action bitince;
     Asama asama;
     int sayfaNo, acilan;
-    float sure, gecme;
-    bool cevrildi, girisAcikti, pencereAcik;
+    float sure;
+    bool cevrildi, girisAcikti, pencereAcik, dondur;
     float eskiZaman;
     readonly List<PanelOgesi> paneller = new List<PanelOgesi>();
 
     // Kamera penceresi
     Camera kamera;
     CizgiRomanMurekkep gorunus;
+    RenderTexture donmus;       // ilk panelde kalan oyun görüntüsü
     LeylekGiris giris;
 
     // Arayüz öğeleri
-    VisualElement ekran, kok, kagit, sayfa, ipucu, gecmeDolgu;
-    Label ipucuYazi;
+    VisualElement ekran, kok, kagit, sayfa;
+    Label ipucu;
     readonly VisualElement[] kagitlar = new VisualElement[4];
 
     // Kurulum
@@ -84,9 +86,7 @@ public class CizgiRoman : MonoBehaviour
         kagit = kok.Q<VisualElement>("kagit");
         for (int i = 0; i < kagitlar.Length; i++) kagitlar[i] = Ekle(kagit, new VisualElement(), "cr-kagit");
         sayfa = kok.Q<VisualElement>("sayfa");
-        ipucu = kok.Q<VisualElement>("ipucu");
-        ipucuYazi = kok.Q<Label>("ipucuYazi");
-        gecmeDolgu = kok.Q<VisualElement>("gecmeDolgu");
+        ipucu = kok.Q<Label>("ipucu");
         kok.style.display = DisplayStyle.None;
     }
 
@@ -111,7 +111,7 @@ public class CizgiRoman : MonoBehaviour
         bitince = bitti;
         Acik = true;
         asama = Asama.Kuculme;
-        sure = gecme = 0f;
+        sure = 0f;
         cevrildi = false;
 
         kamera = Camera.main;
@@ -125,9 +125,8 @@ public class CizgiRoman : MonoBehaviour
         // İlk panelin çerçevesi açık, içi boştur: oyun oradan görünür
         SayfayiKur(0);
         PanelOgesi ilk = paneller[0];
-        ilk.oyundan = !ilk.veri.canli;
-        if (ilk.oyundan) { ilk.sure = solmaSuresi; ilk.resim.style.opacity = 0f; }
-        else ilk.kapak.style.opacity = 0f;
+        ilk.oyundan = true;
+        if (ilk.resim != null) { ilk.sure = solmaSuresi; ilk.resim.style.opacity = 0f; }
         Goster(ilk, true);
         kok.style.display = DisplayStyle.Flex;
         ipucu.style.display = DisplayStyle.None;
@@ -146,7 +145,7 @@ public class CizgiRoman : MonoBehaviour
         switch (asama)
         {
             case Asama.Kuculme: KuculmeGuncelle(); break;
-            case Asama.Okuma: OkumaGuncelle(dt); break;
+            case Asama.Okuma: OkumaGuncelle(); break;
             case Asama.Cevirme: CevirmeGuncelle(); break;
         }
         if (Acik) PanelleriOynat(dt);
@@ -168,6 +167,7 @@ public class CizgiRoman : MonoBehaviour
         if (sure < kuculmeSuresi) return;
         ipucu.style.display = DisplayStyle.Flex;
         OkumayaGec();
+        if (paneller[0].veri.canli) dondur = true;
         PanelAc();
     }
 
@@ -177,13 +177,10 @@ public class CizgiRoman : MonoBehaviour
         sure = 0f;
     }
 
-    void OkumaGuncelle(float dt)
+    void OkumaGuncelle()
     {
-        ipucuYazi.text = Tuslar.Doldur(Metinler.Al(LeylekGiris.GamepadKullaniliyor ? "cr.ipucuGamepad" : "cr.ipucuKlavye"));
+        ipucu.text = Tuslar.Doldur(Metinler.Al(LeylekGiris.GamepadKullaniliyor ? "cr.ipucuGamepad" : "cr.ipucuKlavye"));
 
-        gecme = GecBasili() ? gecme + dt : 0f;
-        gecmeDolgu.style.width = Length.Percent(100f * Mathf.Clamp01(gecme / gecmeSuresi));
-        if (gecme >= gecmeSuresi) { BolumuGec(); return; }
         if (!IleriBasildi() || sure < 0.1f) return;
 
         // Açılmakta olan şey varsa önce o tamamlanır; sonra sıradaki balon, o da yoksa sıradaki panel gelir
@@ -191,7 +188,7 @@ public class CizgiRoman : MonoBehaviour
         if (!Bitti(son)) Tamamla(son);
         else if (son.acilanYazi < son.yazilar.Count) YaziAc(son, 0f);
         else if (acilan < paneller.Count) PanelAc();
-        else if (son.veri.canli) BuyumeyeGec();
+        else if (OyunPenceresi(son)) BuyumeyeGec();
         else if (sayfaNo + 1 < bolum.sayfalar.Length) { asama = Asama.Cevirme; sure = 0f; }
         else Bitir();
     }
@@ -200,7 +197,7 @@ public class CizgiRoman : MonoBehaviour
     {
         PanelOgesi p = paneller[acilan++];
         p.acilis = 0f;
-        if (p.veri.canli) CanliyiAc();
+        if (OyunPenceresi(p)) CanliyiAc();
         YaziAc(p, p.sure);
     }
 
@@ -244,22 +241,8 @@ public class CizgiRoman : MonoBehaviour
         PanelAc();
     }
 
-    // Geçme: son sayfanın bütün panelleri açılmış gelir ve oyuna büyür
-    void BolumuGec()
-    {
-        gecme = 0f;
-        gecmeDolgu.style.width = 0f;
-        CizgiRomanVerisi.Panel[] sonSayfa = bolum.sayfalar[bolum.sayfalar.Length - 1].paneller;
-        if (sonSayfa.Length == 0 || !sonSayfa[sonSayfa.Length - 1].canli) { Bitir(); return; }
-        if (sayfaNo != bolum.sayfalar.Length - 1) SayfayiKur(bolum.sayfalar.Length - 1);
-        while (acilan < paneller.Count) PanelAc();
-        foreach (PanelOgesi p in paneller)
-        {
-            while (p.acilanYazi < p.yazilar.Count) YaziAc(p, 0f);
-            Tamamla(p);
-        }
-        BuyumeyeGec();
-    }
+    // Bölümün son paneli olan canlı panel; ilk sayfanın başındaki canlı panel donmuş görüntüdür
+    bool OyunPenceresi(PanelOgesi p) => p.veri.canli && sayfaNo == bolum.sayfalar.Length - 1 && p == paneller[paneller.Count - 1];
 
     static bool IleriBasildi()
     {
@@ -268,13 +251,6 @@ public class CizgiRoman : MonoBehaviour
         var p = Gamepad.current;
         return k != null && (k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame) || f != null && f.leftButton.wasPressedThisFrame
                || p != null && p.buttonSouth.wasPressedThisFrame;
-    }
-
-    static bool GecBasili()
-    {
-        var k = Keyboard.current;
-        var p = Gamepad.current;
-        return k != null && k.escapeKey.isPressed || p != null && p.buttonEast.isPressed;
     }
 
     // Sayfa ve paneller
@@ -291,8 +267,9 @@ public class CizgiRoman : MonoBehaviour
             Yerlestir(p.golge, new Rect(v.yer.x + 9f, v.yer.y + 11f, v.yer.width, v.yer.height));
             p.kutu = Ekle(sayfa, new VisualElement(), "cr-panel");
             Yerlestir(p.kutu, v.yer);
-            if (v.canli) p.kapak = Ekle(p.kutu, new VisualElement(), "cr-kapak");
-            else
+            bool donuk = v.canli && no == 0 && paneller.Count == 0;
+            if (v.canli && !donuk) p.kapak = Ekle(p.kutu, new VisualElement(), "cr-kapak");
+            else if (!donuk)
             {
                 p.resim = Ekle(p.kutu, new VisualElement(), "cr-resim");
                 if (v.resim != null) p.resim.style.backgroundImage = new StyleBackground(v.resim);
@@ -338,8 +315,8 @@ public class CizgiRoman : MonoBehaviour
 
             // Panel: hafif büyüyerek yerine oturur. Canlı pencerenin çerçevesi oynamaz, kapağı açılır.
             float t = Mathf.Clamp01(p.acilis / p.sure);
-            if (p.veri.canli) p.kapak.style.opacity = 1f - t;
-            else
+            if (p.kapak != null) p.kapak.style.opacity = 1f - t;
+            else if (p.resim != null)
             {
                 if (p.oyundan) p.resim.style.opacity = t;
                 else
@@ -429,6 +406,7 @@ public class CizgiRoman : MonoBehaviour
             pencereAcik = true;
         }
         else PencereyiKapat();
+        if (dondur) Dondur(delik, en, boy);
         if (asama == Asama.Buyume && sure >= buyumeSuresi) Bitir();
     }
 
@@ -437,8 +415,39 @@ public class CizgiRoman : MonoBehaviour
     {
         PanelOgesi ilk = paneller[0], son = paneller[paneller.Count - 1];
         if (asama == Asama.Kuculme) return ilk;
-        if (son.veri.canli && son.acilis >= 0f) return son;
-        return ilk.oyundan && ilk.acilis < ilk.sure ? ilk : null;
+        if (OyunPenceresi(son) && son.acilis >= 0f) return son;
+        return dondur || ilk.oyundan && ilk.resim != null && ilk.acilis < ilk.sure ? ilk : null;
+    }
+
+    // Pencereden görünen kareyi kopyalayıp ilk panele resim olarak koyar; sonraki karede pencere kapanır
+    void Dondur(Rect delik, float en, float boy)
+    {
+        dondur = false;
+        int w = Screen.width, h = Screen.height;
+        int x = Mathf.RoundToInt(delik.x / en * w), y = Mathf.RoundToInt((1f - delik.yMax / boy) * h);
+        int pw = Mathf.RoundToInt(delik.width / en * w), ph = Mathf.RoundToInt(delik.height / boy * h);
+        var tam = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = Mathf.Max(1, UniversalRenderPipeline.asset.msaaSampleCount) };
+        RenderTexture eski = kamera.targetTexture;
+        kamera.targetTexture = tam;
+        kamera.Render();
+        kamera.targetTexture = eski;
+
+        DonmusuSil();
+        donmus = new RenderTexture(pw, ph, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        Graphics.Blit(tam, donmus, new Vector2((float)pw / w, (float)ph / h), new Vector2((float)x / w, (float)y / h));
+        tam.Release();
+        Destroy(tam);
+        VisualElement resim = new VisualElement();
+        Ekle(paneller[0].kutu, resim, "cr-donmus");
+        resim.style.backgroundImage = Background.FromRenderTexture(donmus);
+    }
+
+    void DonmusuSil()
+    {
+        if (donmus == null) return;
+        donmus.Release();
+        Destroy(donmus);
+        donmus = null;
     }
 
     void PencereyiKapat()
@@ -476,6 +485,8 @@ public class CizgiRoman : MonoBehaviour
         Acik = false;
         asama = Asama.Kapali;
         PencereyiKapat();
+        dondur = false;
+        DonmusuSil();
         if (kok != null) kok.style.display = DisplayStyle.None;
         sayfa?.Clear();
         paneller.Clear();

@@ -37,7 +37,7 @@ public class CizgiRomanVerisi : ScriptableObject
         public Rect yer;
         [Tooltip("Boşsa gri örnek panel çizilir.")]
         public Texture2D resim;
-        [Tooltip("Oyunun kendisi bu pencereden görünür; panel büyüyünce oyuna geçilir. Bölümün son paneli olmalı.")]
+        [Tooltip("Oyunun görüntüsü. Bölümün ilk paneliyse sahneye girildiği an donmuş kalır; son paneliyse oyunun kendisi görünür ve büyüyüp oyuna geçilir.")]
         public bool canli;
         [Tooltip("Açıkken görüntü ağır ağır bu yöne kayar (panel boyunun oranı).")]
         public Vector2 kayma = new Vector2(0f, -0.02f);

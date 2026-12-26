@@ -3,9 +3,6 @@
     <ui:VisualElement name="kok" class="cr-kok" picking-mode="Ignore">
         <ui:VisualElement name="kagit" class="cr-tam" picking-mode="Ignore" />
         <ui:VisualElement name="sayfa" class="cr-sayfa" picking-mode="Ignore" />
-        <ui:VisualElement name="ipucu" class="cr-ipucu" picking-mode="Ignore">
-            <ui:Label name="ipucuYazi" class="cr-ipucu-yazi" picking-mode="Ignore" />
-            <ui:VisualElement name="gecmeDolgu" class="cr-gecme" picking-mode="Ignore" />
-        </ui:VisualElement>
+        <ui:Label name="ipucu" class="cr-ipucu" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>
