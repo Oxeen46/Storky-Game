@@ -11,7 +11,7 @@ public class AvciHatti : MonoBehaviour
     [SerializeField] float sabir = 2.4f;
     [Tooltip("Hüzmenin boyu (m) ve yarı açısı (derece).")]
     [SerializeField] float huzmeBoyu = 300f;
-    [SerializeField, Range(1f, 15f)] float huzmeAcisi = 8f;
+    [SerializeField, Range(1f, 40f)] float huzmeAcisi = 22.9f;      // 8° idi; ağzı 3 kat genişledi (Safa, Oturum 51)
     [Tooltip("Projektörün teknedeki yeri (m).")]
     [SerializeField] Vector3 lamba = new Vector3(0f, 4.2f, -0.4f);
     [Tooltip("Yakalayınca takip süresi (sn) ve ışığın Storky'nin yanındaki hızı (m/s); oyuncudan yavaştır.")]

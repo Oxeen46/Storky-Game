@@ -204,6 +204,9 @@ public static class OyunKaydi
     public static void YanAl(int no) { if (!YanAlindi(no) && !YanBitti(no)) Degistir(v => v.alinan |= 1 << (no - 1)); }
     public static void YanBirak(int no) { if (YanAlindi(no)) Degistir(v => v.alinan &= ~(1 << (no - 1))); }
 
+    // Test paneli: biten yan görevi (yan > 0) ya da alınan emziği (emzik >= 0) geri alır
+    public static void TestGeriAl(int yan, int emzik) => Degistir(v => { if (yan > 0) v.yan &= ~(1 << (yan - 1)); if (emzik >= 0) v.emzik &= ~(1L << emzik); });
+
     public static bool EmzikAlindi(int sira) => Su != null && (Su.emzik >> sira & 1L) == 1L;
     public static int EmzikSayisi { get { int n = 0; for (int i = 0; i < 64; i++) if (EmzikAlindi(i)) n++; return n; } }
     public static void EmzikVer(int sira) => Degistir(v => v.emzik |= 1L << sira);

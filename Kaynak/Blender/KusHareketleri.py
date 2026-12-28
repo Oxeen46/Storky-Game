@@ -361,7 +361,7 @@ def suzulme(I, f, n):
 
 KLIPLER = [("Bekleme", bekleme, 120), ("Yurume", yurume, None), ("Konusma", konusma, 96), ("Selam", selam, 64), ("EtrafaBakma", etrafa_bakma, 74), ("Gagalama", gagalama, 126),
            ("Saticilik", saticilik, 120), ("Oturma", oturma, 128), ("OturmaKonusma", oturma_konusma, 96), ("YerdeOturma", yerde_oturma, 128)]
-OZEL = {"Kucuk": [("Calgi", calgi, 64), ("KanatCirpma", kanat_cirpma, 9), ("Suzulme", suzulme, 60)], "Orta": [], "Su": [("KanatCirpma", kanat_cirpma, 17), ("Suzulme", suzulme, 72)]}
+OZEL = {"Kucuk": [("Calgi", calgi, 64), ("KanatCirpma", kanat_cirpma, 9), ("Suzulme", suzulme, 60)], "Orta": [("KanatCirpma", kanat_cirpma, 10), ("Suzulme", suzulme, 60)], "Su": [("KanatCirpma", kanat_cirpma, 17), ("Suzulme", suzulme, 72)]}
 
 
 # ---------------------------------------------------------------- Yazım

@@ -80,6 +80,13 @@ public class MatematikParkuru : MonoBehaviour
         gecildi?.Invoke(dogru);
     }
 
+    // Test: kalan sorular doğru sayılır
+    public void TestBitir()
+    {
+        No = Dogru = sorular.Length;
+        foreach (MeshRenderer r in halkalar) r.enabled = false;
+    }
+
     void Boya()
     {
         for (int i = No; i < Mathf.Min(No + 2, sorular.Length); i++)

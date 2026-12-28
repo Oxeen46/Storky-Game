@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Big Kick (Windmill Knoll): denizin üstünde kapalı bir sahada beş penaltı. Storky kendi uçuşuyla topa bir kez değer;
-// golün kaç sayılacağı değme hızına bağlıdır. Kalede büyütülmüş bir insan vardır, Omar kenardan konuşur.
+// Big Kick (Windmill Knoll): denizin üstünde kapalı bir sahada on penaltı, süre yok. Storky kendi uçuşuyla topa bir kez değer;
+// golün kaç sayılacağı değme hızına bağlıdır. Kaleci tekerlekli bir makettir: iki direk arasında yerden, yavaşça gidip gelir (Safa, Oturum 51). Omar kenardan konuşur.
 // Topun zemin, kale ve duvarla teması fiziktir (kale katman 2: Storky içinden geçer); Storky'nin ve kalecinin teması burada hesaplanır.
 // Görünmez duvar ve tavan Storky'yi de topu da içeride tutar. Ölçüler merkeze göredir: y = 0 çim, kale +z ucunda.
 public class MiniTop : MiniOyun
@@ -16,20 +16,18 @@ public class MiniTop : MiniOyun
     [Tooltip("Duvara ve tavana bu kadar yakınken Storky yanmaz, seker (m).")]
     [SerializeField] float duvarPayi = 3f;
 
-    // Ayarlar: kale (Kale01: 14 × 7 × 3)
+    // Ayarlar: kale (Kale01: 21,7 × 7,2 × 3; genişliği Oturum 51'de 1,5 kat büyüdü)
     [Header("Kale")]
     [SerializeField] float kaleCizgisi = 32f;
-    [SerializeField] float kaleYariEn = 7.22f, kaleYuksekligi = 7.22f, kaleDerinligi = 3f;
+    [SerializeField] float kaleYariEn = 10.83f, kaleYuksekligi = 7.22f, kaleDerinligi = 3f;
 
     // Ayarlar: atışlar
     [Header("Penaltı")]
-    [SerializeField] int atisSayisi = 5;
+    [SerializeField] int atisSayisi = 10;
     [Tooltip("Penaltı noktasının kale çizgisine uzaklığı (m).")]
     [SerializeField] float penaltiMesafesi = 22f;
     [Tooltip("Storky'nin topun ne kadar gerisinde başladığı (m).")]
     [SerializeField] float kosuMesafesi = 20f;
-    [Tooltip("Topa değmek için süre (sn).")]
-    [SerializeField] float atisSuresi = 12f;
     [SerializeField] float sonucSuresi = 1.6f;
     [Tooltip("Vuruştan sonra topun sonucu en çok bu kadar beklenir (sn).")]
     [SerializeField] float vurusSonrasiSure = 6f;
@@ -61,31 +59,22 @@ public class MiniTop : MiniOyun
     [Tooltip("Topa bu kadar yakınken Storky yanmaz (m).")]
     [SerializeField] float korumaUzakligi = 8f;
 
-    // Ayarlar: kaleci
-    [Header("Kaleci")]
-    [SerializeField] string kaleciKalibi = "Halk012";
-    [SerializeField] float kaleciOlcegi = 1.7f;
-    [Tooltip("Kalıbın büyütülmeden önceki boyu (m).")]
-    [SerializeField] float kaleciBoyu = 1.7f;
-    [Tooltip("Kale çizgisinin ne kadar önünde durur (m).")]
-    [SerializeField] float kaleciOnu = 1f;
-    [SerializeField] float tepkiSuresi = 0.25f, dalisSuresi = 0.35f;
-    [Tooltip("Yana atlayışta gövde ortasının gittiği uzaklık (m).")]
-    [SerializeField] float dalisYani = 4.2f;
-    [Tooltip("Alçak ve yüksek atlayışta gövde ortasının yüksekliği (m).")]
-    [SerializeField] float alcakDalis = 1f, yuksekDalis = 4.2f;
-    [SerializeField] float alcakYatis = 80f, yuksekYatis = 50f;
-    [Tooltip("Gövde çizgisinin çevresinde topa uzanabildiği pay ve başının üstüne uzanan el boyu (m).")]
-    [SerializeField] float kolErisimi = 0.6f, elUzantisi = 0.5f;
-    [Tooltip("Vuruş anında Storky bu hızdaysa top kalecinin elinden kayar (m/s).")]
-    [SerializeField] float kurtarmaHizSiniri = 30f;
-    [Tooltip("Vuruştan önce kalecinin sağa sola salınımı (m).")]
-    [SerializeField] float kaleciSalinimi = 0.7f;
+    // Ayarlar: kaleci maketi
+    [Header("Kaleci maketi")]
+    [SerializeField] float maketOlcegi = 1.2f;
+    [Tooltip("Direkten direğe gidiş hızı (m/s).")]
+    [SerializeField] float maketHizi = 3.2f;
+    [Tooltip("Kale çizgisinin ne kadar önünde yürür (m).")]
+    [SerializeField] float maketOnu = 0.6f;
+    [Tooltip("Maketin gövdesi: yarı en ve boy (m, büyütülmeden önce).")]
+    [SerializeField] Vector2 maketGovdesi = new Vector2(1f, 4.5f);
+    [Tooltip("Maketin kolları: yarı en, alt ve üst yükseklik (m, büyütülmeden önce).")]
+    [SerializeField] Vector3 maketKollari = new Vector3(2.2f, 2.7f, 3.45f);
 
     // Ayarlar: Omar
     [Header("Omar")]
     [Tooltip("Omar'ın durduğu yer (x, z), merkeze göre.")]
-    [SerializeField] Vector2 omarYeri = new Vector2(-13f, 8f);
+    [SerializeField] Vector2 omarYeri = new Vector2(-21f, 14f);
 
     // Sabitler
     const float cimPayi = 1.5f, duvarKalinligi = 2f;
@@ -100,8 +89,7 @@ public class MiniTop : MiniOyun
     readonly List<Mesh> meshler = new List<Mesh>();
     PhysicsMaterial topFizigi;
     Rigidbody rb;
-    Transform top, topGorseli, topGolgesi, storkyGolgesi, kaleci;
-    Koylu kaleciKisi;
+    Transform top, topGorseli, topGolgesi, storkyGolgesi, maket;
     LeylekNpc omar;
     LeylekStamina stamina;
     MaterialPropertyBlock boya;
@@ -109,13 +97,12 @@ public class MiniTop : MiniOyun
 
     // Durum: oyun ve atış
     Vector3 merkez, donusYeri, oncekiStorky;
-    float donusYonu, atisKalan, sonucBekleme, vurusGecen, vurusHizi, vurusNabzi;
+    float donusYonu, sonucBekleme, vurusGecen, vurusHizi, vurusNabzi;
     int atis, gosterilenHiz, golSozu, kurtarisSozu, iskaSozu;
     bool kuruldu, oynaniyor, vuruldu, kaleciDegdi, eskiSinirsiz;
 
-    // Durum: kaleci
-    Vector3 kaleciOrta, dalisCikisi, dalisHedefi;
-    float kaleciYatis, dalisHedefYatisi, dalisBasi;
+    // Durum: kaleci maketi
+    float maketX, maketYonu = 1f, sallanma, sallanmaHizi;
 
     // Kurulum
     public override void Kur()
@@ -136,7 +123,7 @@ public class MiniTop : MiniOyun
         DuvarKur();
         KaleKur();
         TopKur();
-        KaleciKur();
+        MaketKur();
         OmarKur();
         topGolgesi = GolgeKur("TopGolgesi");
         storkyGolgesi = GolgeKur("StorkyGolgesi");
@@ -175,7 +162,6 @@ public class MiniTop : MiniOyun
             ekran.HedefVer(null, null);
             ekran.IpucuVer(null);
             ekran.PuanVer(null, null);
-            ekran.SureVer(null);
         }
         // yarıda bırakıldıysa saha kaybolur: Storky geldiği yere döner
         if (leylek != null && gameObject.scene.isLoaded && !SahaDisinda(leylek.transform.position - merkez))
@@ -241,8 +227,8 @@ public class MiniTop : MiniOyun
         ucgen.Clear();
         Cerceve(kose, ucgen, hx, -hz, hz, kalinlik, y);
         Serit(kose, ucgen, -hx, hx, kaleCizgisi - kalinlik * 0.5f, kaleCizgisi + kalinlik * 0.5f, y);   // kale çizgisi
-        Cerceve(kose, ucgen, 13f, kaleCizgisi - penaltiMesafesi - 5f, kaleCizgisi, kalinlik, y);         // ceza alanı
-        Cerceve(kose, ucgen, 9f, kaleCizgisi - 6f, kaleCizgisi, kalinlik, y);                            // kale alanı
+        Cerceve(kose, ucgen, 19.5f, kaleCizgisi - penaltiMesafesi - 5f, kaleCizgisi, kalinlik, y);         // ceza alanı
+        Cerceve(kose, ucgen, 13.5f, kaleCizgisi - 6f, kaleCizgisi, kalinlik, y);                            // kale alanı
 
         // penaltı noktasının çevresi
         const int n = 32;
@@ -374,21 +360,14 @@ public class MiniTop : MiniOyun
 
     Vector3 PenaltiNoktasi() => merkez + new Vector3(0f, topYaricapi, kaleCizgisi - penaltiMesafesi);
 
-    // Kaleci: büyütülmüş insan; atlayışı kodla canlandırılır, Storky'ye katı değildir
-    void KaleciKur()
+    // Kaleci: tekerlekli tahta maket; Storky'ye katı değildir
+    void MaketKur()
     {
-        GameObject g = koy(kaleciKalibi, merkez + new Vector3(0f, 0f, kaleCizgisi - kaleciOnu), 180f);
+        GameObject g = koy("KaleciMaket01", merkez + new Vector3(0f, 0f, kaleCizgisi - maketOnu), 180f);
         MiniDart.CarpismaKapat(g);
-        kaleci = g.transform;
-        kaleci.localScale *= kaleciOlcegi;
-        kaleciKisi = g.GetComponent<Koylu>();
-        if (kaleciKisi == null) return;
-        kaleciKisi.gorunmeMesafesi = 900f;
-        kaleciKisi.sohbetEsi = null;
-        kaleciKisi.selamVerir = false;
-        kaleciKisi.araHareketler = new string[0];
-        kaleciKisi.DurusVer("Bekleme");
-        kaleciKisi.UcanYap();
+        maket = g.transform;
+        maket.localScale *= maketOlcegi;
+        maketX = -MaketSiniri;
     }
 
     void OmarKur()
@@ -472,22 +451,17 @@ public class MiniTop : MiniOyun
         return g;
     }
 
-    // Atış: top noktaya, kaleci ortaya, Storky koşu yerine
+    // Atış: top noktaya, Storky koşu yerine; maket yürümeyi hiç kesmez
     void YeniAtis()
     {
         atis++;
         vuruldu = kaleciDegdi = false;
         sonucBekleme = 0f;
-        atisKalan = atisSuresi;
 
         Vector3 nokta = PenaltiNoktasi();
         rb.linearVelocity = rb.angularVelocity = Vector3.zero;
         rb.position = nokta;
         top.SetPositionAndRotation(nokta, Quaternion.identity);
-
-        kaleciOrta = new Vector3(0f, KaleciYariBoy, kaleCizgisi - kaleciOnu);
-        kaleciYatis = 0f;
-        KaleciYerlestir();
 
         leylek.Yerlestir(merkez + new Vector3(0f, 0f, kaleCizgisi - penaltiMesafesi - kosuMesafesi), 0f);
         kamera.SahnedenCik(true);
@@ -496,7 +470,6 @@ public class MiniTop : MiniOyun
         oncekiStorky = leylek.Merkez;
 
         HedefYaz(0);
-        ekran.SureVer(atisKalan);
     }
 
     void HedefYaz(int hizKademesi)
@@ -512,7 +485,7 @@ public class MiniTop : MiniOyun
         float dt = Time.deltaTime;
         if (dt > 0f)
         {
-            KaleciGuncelle();
+            MaketGuncelle(dt);
             if (oynaniyor) Oyna(dt);
             YanmazAyarla();
             oncekiStorky = leylek.Merkez;
@@ -538,9 +511,6 @@ public class MiniTop : MiniOyun
 
         if (!vuruldu)
         {
-            atisKalan -= dt;
-            ekran.SureVer(Mathf.Max(0f, atisKalan), atisKalan <= 4f);
-            if (atisKalan <= 0f) { Sonuclandir(Sonuc.Iska); return; }
             VurusDenetle();
             if (!vuruldu) HizGoster();
             return;
@@ -559,7 +529,6 @@ public class MiniTop : MiniOyun
         oynaniyor = false;
         Bitti = true;
         ekran.HedefVer(null, null);
-        ekran.SureVer(null);
     }
 
     // Duvar, tavan ve top yakınında ya da top vurulduktan sonra çarpınca seker; onun dışında kapaklanabilir
@@ -639,16 +608,13 @@ public class MiniTop : MiniOyun
         vurusHizi = hiz;
         vurusGecen = 0f;
         vurusNabzi = Mathf.InverseLerp(4f, 30f, guc);
-        KaleciAtla();
         ekran.HedefVer(hedefAnahtarlari[0], null, atis, atisSayisi);
-        ekran.SureVer(null);
     }
 
     void Sonuclandir(Sonuc sonuc)
     {
         if (!oynaniyor || sonucBekleme > 0f) return;
         sonucBekleme = sonucSuresi;
-        ekran.SureVer(null);
 
         if (sonuc == Sonuc.Gol)
         {
@@ -657,14 +623,12 @@ public class MiniTop : MiniOyun
             ekran.PuanVer("mini.3.sayac", Puan.ToString());
             ekran.Buyuk(string.Format(Metinler.Al("mini.3.gol"), gol), sonucSuresi);
             if (omar != null) omar.Oynat("Sevinc");
-            if (kaleciKisi != null) kaleciKisi.Oynat("EtrafaBakma");
             OmarSoyle(gol == 3 ? "mini.3.omar.gol3" : golSozu++ % 2 == 0 ? "mini.3.omar.gol1" : "mini.3.omar.gol2");
         }
         else if (sonuc == Sonuc.Kurtaris)
         {
             ekran.Buyuk(Metinler.Al("mini.3.kurtaris"), sonucSuresi);
             if (omar != null) omar.Oynat("GagaTakirdatma");
-            if (kaleciKisi != null) kaleciKisi.Oynat("Selam");
             OmarSoyle(kurtarisSozu++ % 2 == 0 ? "mini.3.omar.kurtaris1" : "mini.3.omar.kurtaris2");
         }
         else
@@ -677,61 +641,38 @@ public class MiniTop : MiniOyun
 
     void OmarSoyle(string anahtar) => ekran.Altyazi("kisi.omar", anahtar, 3f);
 
-    // Kaleci: vuruşta rastgele bir yana (sol, orta, sağ) alçak ya da yüksek atlar
-    float KaleciYariBoy => kaleciBoyu * kaleciOlcegi * 0.5f;
+    // Kaleci maketi: kızağın ucu direğe değince geri döner; top çarpınca geriye yaslanıp sallanır
+    float MaketSiniri => kaleYariEn - 1.55f * maketOlcegi - 0.3f;
 
-    void KaleciAtla()
+    void MaketGuncelle(float dt)
     {
-        int yon = Random.Range(-1, 2);
-        bool yuksek = Random.value < 0.5f;
-        // ortada: alçakta çömelir, yüksekte zıplar
-        float y = yuksek ? yuksekDalis : yon == 0 ? KaleciYariBoy - 0.4f : alcakDalis;
-        dalisCikisi = kaleciOrta;
-        dalisHedefi = new Vector3(yon * dalisYani, y, kaleciOrta.z);
-        dalisHedefYatisi = yon * (yuksek ? yuksekYatis : alcakYatis);
-        dalisBasi = Time.time + tepkiSuresi;
-    }
-
-    void KaleciGuncelle()
-    {
-        if (vuruldu)
+        maketX += maketYonu * maketHizi * dt;
+        if (Mathf.Abs(maketX) >= MaketSiniri)
         {
-            float k = Mathf.Clamp01((Time.time - dalisBasi) / Mathf.Max(0.01f, dalisSuresi));
-            k *= 2f - k;
-            kaleciOrta = Vector3.Lerp(dalisCikisi, dalisHedefi, k);
-            kaleciYatis = dalisHedefYatisi * k;
+            maketYonu = -Mathf.Sign(maketX);
+            maketX = Mathf.Clamp(maketX, -MaketSiniri, MaketSiniri);
         }
-        else if (oynaniyor && sonucBekleme <= 0f)
-            kaleciOrta = new Vector3(Mathf.Sin(Time.time * 1.7f) * kaleciSalinimi, KaleciYariBoy + Mathf.Abs(Mathf.Sin(Time.time * 5f)) * 0.12f, kaleCizgisi - kaleciOnu);
-        KaleciYerlestir();
+        sallanmaHizi += (-90f * sallanma - 5f * sallanmaHizi) * dt;
+        sallanma += sallanmaHizi * dt;
+        maket.SetPositionAndRotation(merkez + new Vector3(maketX, 0f, kaleCizgisi - maketOnu), Quaternion.Euler(0f, 180f, 0f) * Quaternion.Euler(sallanma, 0f, 0f));
     }
 
-    // Kalıbın kökü ayaklarındadır; gövde ortası çevresinde yana yatırılır (+: +x yanına)
-    void KaleciYerlestir()
+    // Top maketin gövdesine ya da kollarına değerse geri seker
+    void MaketTemasi(Vector3 p)
     {
-        Quaternion egim = Quaternion.AngleAxis(-kaleciYatis, Vector3.forward);
-        kaleci.SetPositionAndRotation(merkez + kaleciOrta - egim * Vector3.up * KaleciYariBoy, egim * Quaternion.Euler(0f, 180f, 0f));
-    }
-
-    // Ayaktan ele uzanan çizgiye yeterince yaklaşan top: yavaşsa kurtarılır, çok hızlıysa elinden kayar
-    void KaleciTemasi(Vector3 p)
-    {
-        Vector3 eksen = Quaternion.AngleAxis(-kaleciYatis, Vector3.forward) * Vector3.up;
-        Vector3 a = kaleciOrta - eksen * KaleciYariBoy, ab = eksen * (KaleciYariBoy * 2f + elUzantisi);
-        float t = Mathf.Clamp01(Vector3.Dot(p - a, ab) / ab.sqrMagnitude), erisim = topYaricapi + kolErisimi;
-        if ((p - a - ab * t).sqrMagnitude > erisim * erisim) return;
+        float s = maketOlcegi, z = kaleCizgisi - maketOnu;
+        float uzak = Mathf.Min(KutuyaUzaklik(p, new Vector3(maketX - maketGovdesi.x * s, 0f, z), new Vector3(maketX + maketGovdesi.x * s, maketGovdesi.y * s, z)),
+            KutuyaUzaklik(p, new Vector3(maketX - maketKollari.x * s, maketKollari.y * s, z), new Vector3(maketX + maketKollari.x * s, maketKollari.z * s, z)));
+        if (uzak > topYaricapi) return;
 
         kaleciDegdi = true;
         Vector3 v = rb.linearVelocity;
-        if (vurusHizi >= kurtarmaHizSiniri)
-        {
-            rb.linearVelocity = v * 0.85f;
-            return;
-        }
-        float yana = p.x >= kaleciOrta.x ? 4f : -4f;
-        rb.linearVelocity = new Vector3(v.x * 0.3f + yana, Mathf.Abs(v.y) * 0.3f + 3f, -Mathf.Max(4f, Mathf.Abs(v.z) * 0.3f));
+        sallanmaHizi = -Mathf.Clamp(v.magnitude * 3.5f, 40f, 150f);
+        rb.linearVelocity = new Vector3(v.x * 0.4f + (p.x >= maketX ? 3f : -3f), Mathf.Abs(v.y) * 0.3f + 3f, -Mathf.Max(5f, Mathf.Abs(v.z) * 0.4f));
         Sonuclandir(Sonuc.Kurtaris);
     }
+
+    static float KutuyaUzaklik(Vector3 p, Vector3 enAz, Vector3 enCok) => Vector3.Distance(p, Vector3.Max(enAz, Vector3.Min(enCok, p)));
 
     // Top fiziği: yer çekimi, yuvarlanma sürtünmesi, gol ve kaleci
     void FixedUpdate()
@@ -743,7 +684,7 @@ public class MiniTop : MiniOyun
         if (!oynaniyor || !vuruldu || sonucBekleme > 0f) return;
 
         if (p.z > kaleCizgisi + 0.2f && p.z < kaleCizgisi + kaleDerinligi + 0.5f && Mathf.Abs(p.x) < kaleYariEn && p.y < kaleYuksekligi) Sonuclandir(Sonuc.Gol);
-        else if (!kaleciDegdi) KaleciTemasi(p);
+        else if (!kaleciDegdi) MaketTemasi(p);
     }
 
     // Gölgeler

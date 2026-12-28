@@ -49,11 +49,11 @@ public static class PanelCekimi
         g.transform.SetPositionAndRotation(y, d);
         if (irkil && g.GetComponentsInChildren<Transform>(true).Any(x => x.name == "Boyun1")) { Egil(g, "Boyun1", Vector3.right, -10); Egil(g, "Bas", Vector3.right, 4); GagaAc(g, 10); }
     }
-    // Patron şapkalı Storky (Leylek Model'deki kalıplar ve ölçüler); süs: 1 monokl, 2 altın tüy, 3 üç tüy, 4 kâğıt leylek
-    static GameObject PatronStorky(Vector3 yer, float yon, string klip, float t, int sus)
+    // Asistan şapkalı Storky (Leylek Model'deki kalıplar ve ölçüler); süs: 1 monokl, 2 altın tüy, 3 üç tüy, 4 kâğıt leylek
+    static GameObject AsistanStorky(Vector3 yer, float yon, string klip, float t, int sus)
     {
         var g = Koy(null, yer, yon, true); var m = leylek.GetComponent<LeylekModel>(); Vector3 Al(string ad) => (Vector3)typeof(LeylekModel).GetField(ad, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static).GetValue(m);
-        foreach (var k in new[] { m.patronKalibi, m.patronSusleri[sus - 1] }) { var e = Object.Instantiate(k, g.transform); e.transform.localPosition = Al("sapkaYeri"); e.transform.localRotation = Quaternion.Euler(Al("sapkaEgimi")); e.transform.SetParent(Kemik(g, "Bas"), true); e.name = "PatronEsya"; if (icerisi) foreach (var r in e.GetComponentsInChildren<Renderer>()) r.materials = r.sharedMaterials.Select(x => { var y = new Material(x); if (y.HasProperty("_IcMekan")) { y.SetFloat("_IcMekan", 1); y.EnableKeyword("_IC_MEKAN"); } return y; }).ToArray(); }
+        foreach (var k in new[] { m.asistanKalibi, m.sapkaSusleri[sus - 1] }) { var e = Object.Instantiate(k, g.transform); e.transform.localPosition = Al("sapkaYeri"); e.transform.localRotation = Quaternion.Euler(Al("sapkaEgimi")); e.transform.SetParent(Kemik(g, "Bas"), true); e.name = "SapkaEsya"; if (icerisi) foreach (var r in e.GetComponentsInChildren<Renderer>()) r.materials = r.sharedMaterials.Select(x => { var y = new Material(x); if (y.HasProperty("_IcMekan")) { y.SetFloat("_IcMekan", 1); y.EnableKeyword("_IC_MEKAN"); } return y; }).ToArray(); }
         Pozla(g, klip, t); foreach (var ad in new[] { "Sapka", "Kundak", "AltinTuy" }) Kemik(g, ad).gameObject.SetActive(false); return g;
     }
     static void GagaAc(GameObject g, float derece = 22) => Kemik(g, "GagaAlt").Rotate(g.transform.right, derece, Space.World);
@@ -125,7 +125,7 @@ public static class PanelCekimi
     {
         kam.transform.position = yer; kam.transform.rotation = Quaternion.LookRotation(hedef - yer) * Quaternion.Euler(0, 0, yatis); kam.fieldOfView = fov; kam.ResetAspect();
         await Bekle(bekle);
-        var ruzgar = Object.FindObjectsByType<ParticleSystemRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Where(r => r.name == "RuzgarSeritleri" && r.enabled).ToArray(); foreach (var r in ruzgar) r.enabled = false;
+        var ruzgar = Object.FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Where(r => (r.name == "RuzgarSeritleri" || r.name == "Duvar" && r.GetComponentInParent<Termik>() != null) && r.enabled).ToArray(); foreach (var r in ruzgar) r.enabled = false;
         var mat = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Materials/CizgiRoman.mat"); if (mat == null) mat = new Material(Shader.Find("Storky/CizgiRoman"));
         var murekkep = new CizgiRomanMurekkep(mat, kam);
         var olcu = AssetDatabase.FindAssets("t:CizgiRomanVerisi").Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<CizgiRomanVerisi>).SelectMany(v => v.sayfalar).SelectMany(x => x.paneller).Where(p => p.ad == ad).Select(p => p.yer).DefaultIfEmpty(ad.StartsWith("Yuz_") ? new Rect(0, 0, 256, 256) : ad.StartsWith("Tablo0") || ad.StartsWith("Foto0") ? new Rect(0, 0, 524, 324) : new Rect(0, 0, 1800, 500)).First(); float kat = Mathf.Min(1.6f, 2048f / olcu.width);
@@ -333,7 +333,7 @@ public static class PanelCekimi
         {
             var kule = Bul("CanKulesi", new Vector3(2100, 0, 200)).position; var yon = new Vector3(-0.8f, 0, 0.6f).normalized; var yer = kule - yon * 60 + Vector3.up * 34;
             await Git(yer); var ay = Quaternion.LookRotation(yon) * Quaternion.Euler(-11, 13, 0) * Vector3.forward; Gece(ay);
-            var s = PatronStorky(yer + ay * 6.4f + Vector3.down * 0.55f, Quaternion.LookRotation(yon).eulerAngles.y + 78, "Suzulme", 0.4f, 4); s.transform.rotation *= Quaternion.Euler(0, 0, -14);
+            var s = AsistanStorky(yer + ay * 6.4f + Vector3.down * 0.55f, Quaternion.LookRotation(yon).eulerAngles.y + 78, "Suzulme", 0.4f, 4); s.transform.rotation *= Quaternion.Euler(0, 0, -14);
             await Cek("Son4_03", yer, yer + yon * 50 + Vector3.up * 4, 36);
         },
         ["Emzik_01"] = async () =>
@@ -513,7 +513,7 @@ public static class PanelCekimi
         ["M1_07"] = async () =>
         {
             await Fabrika(); var b = Bul("KusBank01", new Vector3(-4.5f, 200, 12.4f)).position;
-            var j = Kisi("Janice01", b + new Vector3(1.0f, 0, -1.5f), 200, "Konusma", 1.2f); GagaAc(j, 16); var i = Kisi("LeylekIsci01", b + new Vector3(-0.35f, 0.42f, -0.05f), 180, "Oturma", 2f); GozKis(i, 0.5f); Storky(b + new Vector3(2.1f, 0, -1.2f), 240, "Bekleme", 0.8f);
+            var j = Kisi("Janice01", b + new Vector3(1.0f, 0, -1.5f), 200, "Konusma", 1.2f); GagaAc(j, 16); var i = Kisi("LeylekIsci01", b + new Vector3(-0.3f, 0.03f, -0.07f), 180, "Oturma", 2f); GozKis(i, 0.5f); Storky(b + new Vector3(2.1f, 0, -1.2f), 240, "Bekleme", 0.8f);
             await Cek("M1_07", b + new Vector3(0.85f, 1.25f, -4.3f), b + new Vector3(0.95f, 0.75f, -0.8f), 41); await Disari();
         },
         ["M1_08"] = async () =>
@@ -904,11 +904,11 @@ public static class PanelCekimi
         },
         ["Final_07"] = async () =>
         {
-            await Ofis(); Kur(new Vector3(18.3f, 202.8f, -10.0f), 180); SafakOdasi(); var s = PatronStorky(P(0, 0), B(12), "Bekleme", 0.4f, 2); GagaAc(s, 14); await Cek("Final_07", P(0.03f, 1.75f, 1.02f), P(0, 0, 0.98f), 44); await Disari();
+            await Ofis(); Kur(new Vector3(18.3f, 202.8f, -10.0f), 180); SafakOdasi(); var s = AsistanStorky(P(0, 0), B(12), "Bekleme", 0.4f, 2); GagaAc(s, 14); await Cek("Final_07", P(0.03f, 1.75f, 1.02f), P(0, 0, 0.98f), 44); await Disari();
         },
         ["Final_08"] = async () =>
         {
-            await Ofis(); Kur(new Vector3(18.3f, 202.8f, -10.0f), 180); SafakOdasi(); var s = PatronStorky(P(0, 0), B(38), "Bekleme", 0.4f, 2); var b = s.GetComponentsInChildren<Transform>().Where(x => x.name == "PatronEsya").Last().GetComponentsInChildren<Renderer>().Select(r => r.bounds).Aggregate((p, q) => { p.Encapsulate(q); return p; }); var c = b.center; Lamba(c + new Vector3(0, 0.2f, -0.5f), altin, 2.6f, 1.6f);
+            await Ofis(); Kur(new Vector3(18.3f, 202.8f, -10.0f), 180); SafakOdasi(); var s = AsistanStorky(P(0, 0), B(38), "Bekleme", 0.4f, 2); var b = s.GetComponentsInChildren<Transform>().Where(x => x.name == "SapkaEsya").Last().GetComponentsInChildren<Renderer>().Select(r => r.bounds).Aggregate((p, q) => { p.Encapsulate(q); return p; }); var c = b.center; Lamba(c + new Vector3(0, 0.2f, -0.5f), altin, 2.6f, 1.6f);
             var d = Quaternion.Euler(0, yon, 0); for (int i = 0; i < 8; i++) { var v = d * Quaternion.Euler(0, 0, i * 45 + 12) * Vector3.up; Sus(new[] { c + v * 0.17f - d * Vector3.forward * 0.1f, c + v * (i % 2 == 0 ? 0.32f : 0.25f) - d * Vector3.forward * 0.1f }, 0.012f, new Color(1f, 0.92f, 0.52f)); }
             await Cek("Final_08", new Vector3(c.x, c.y, c.z) + d * new Vector3(0.05f, 0.05f, 0.86f), c + Vector3.down * 0.07f, 40, 6); await Disari();
         },

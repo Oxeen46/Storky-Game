@@ -88,6 +88,7 @@ public partial class GorevYonetici
         KapiGecisi kapi = Kapi(fabrikaSahnesi);
         while (!(Serbest && IcMekanGecisi.Iceride && IcMekanGecisi.SahneAdi == fabrikaSahnesi && icOmar != null))
         {
+            if (Gec()) TestIceri(kapi);
             if (Serbest) HedefGoster("gorev.fabrikayaGir", kapi.transform.position, kapi.SimgeKonumu.y - kapi.transform.position.y);
             yield return null;
         }
@@ -274,6 +275,7 @@ public partial class GorevYonetici
                 Transform k = Yer(secili);
                 Vector3 halka = Zemin(k.position + k.forward * 4.5f);
                 HedefGoster("gorev.6.kapi", halka, 2f, 4.5f, acik.Count);
+                if (Gec()) { TestYerde(halka); sonuc(secili); break; }
                 if (Yerde && Yatay(p - halka) < 4.5f && Mathf.Abs(p.y - halka.y) < 3f) { konmaIsareti.Parla(); sonuc(secili); break; }
             }
             yield return null;

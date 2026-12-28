@@ -13,13 +13,14 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Dünya | İki ana ada ve 4 keşif adası dizili. 5 adacığın içeriği dizilmedi; Görev 10'un avcı tekneleri yalnızca o görevde görünür. |
 | Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, suya yürüyerek girme, 12 termik, checkpoint, 4 kayıt yuvası çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
-| Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
+| Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, test paneli (F6; son sürümde yok), konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Oturum 50'de Safa'nın notlarıyla elden geçti; bot on ana görevi yeniden baştan sona oynadı. Süre, zorluk ve his gerçek uçuşla ayarlanmadı. |
-| Ses | Başlanmadı. |
+| Ses | Başlanmadı. Yeni ses listesi `Others/Storky-Others/Ses/Oturum51/`de; Safa sayfada seçecek. |
 
 ## Sıradaki işler
 
+0. **Görev tasarımı:** her görevin oynanış raporu `Others/Storky-Others/GERİ BİLDİRİMLER/Gorev Tasarim Raporu (Oturum 51).txt`de. Hiçbiri düzeltilmedi; hangilerinin yapılacağını Safa seçecek.
 1. **Mini harita ve büyük haritanın yenilenmesi** (Safa, Oturum 51: sıradaki iş). Fikirler `Others/Storky-Others/GorevTasarimi/Kaynak/istekler.md`'de.
 2. **Uçuş dengesi** (haritadan hemen sonra): düz süzülme, burun kaldırınca hız kaybı, Canberk'in notları. Safa'nın Build 5 notlarından henüz yapılmayanlar da burada: A basılı tutulunca sürekli çırpma (7.3), R2'ye basınca aşağı hızlanma (7.4).
 3. **Sonraya kalanlar** (Safa, Oturum 51): Safa'nın Görev 5–10 ve yan görevleri oynaması; yeni build'in performansı.
@@ -28,7 +29,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 ## Yol haritası (Safa, Oturum 42)
 
 1. **Görev ve hikâyenin oyuna bağlanması:** kuruldu; Safa'nın denemesi ve düzeltmeler kaldı.
-2. **Ses ve müzik** (en sonda, son rötuşlardan hemen önce; Safa, Oturum 51): ses listesi baştan ele alınacak, şimdiden ses yeri hazırlanmaz. Eski liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler.
+2. **Ses ve müzik** (en sonda, son rötuşlardan hemen önce; Safa, Oturum 51): ses listesi Oturum 51'de baştan yazıldı, üretim Safa'nın seçimini bekliyor. Eski liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
 
 ## Alınacak kararlar
@@ -63,6 +64,7 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 
 Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösterilir, onaydan sonra girer (KARARLAR "Model onayı"). Liste `Others/Storky-Others/Modeller/MODEL_TAKIP.md`'de de durur.
 
+- **Oturum 51:** AsistanSapkasi01, KaleciMaket01, genişletilen Kale01, Roll With It parkuru (KanyonParkuru01–12, KoridorDuvar, KoridorKapi, KoridorKemer, KoridorSal, KoridorSutun01/02), Mesale01, OrdekKanadi01. PatronSapkasi01 artık kullanılmıyor.
 - **Oturum 49:** Storky'nin yeni şapkası ve ağız içi (bütün leyleklerde), Alder01, Edna01, Lucia01, Rossi01, Gorevli01, ErkekCocuk01, klinik ve 30 görev eşyası (`Models/Dekor/GorevEsya/`).
 - **Oturum 45:** kalabalık modelleri (Halk001–496, Kus001–176, Leylek001–058) ve Capa01.
 - **Oturum 44:** bütün karakterler (35 insan, 22 kuş, 10 yeni leylek sürümü), EkmekTezgahi01, çatısı onarılan 80 bina, evin mutfak ve banyosu, fabrika bandı ve makineleri.
@@ -75,7 +77,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 
 **Safa ve arkadaşı**
 - Oturum 51'in son 7 maddesi (P1–P7, geri bildirim TXT'sinde "Test bekleyenler"): çözünürlük ve ekran kipi, açılış yazıları, kule freni, üçüncü kundak, ana menüdeki siyah yazılar, hızlı kaydırma, ince çubuk. Çözünürlük penceresi editörde bir kez açıldı; gerçek ekran değişimi yalnızca build'de denenebilir.
-- Diyalog ve çizgi roman sayfası (`Others/Storky-Others/IncelemeSayfalari/Storky_Inceleme.html`) Safa'nın arkadaşında; kararları gelince işlenecek.
+- **Oturum 51'in son listesi:** `Others/Storky-Others/GERİ BİLDİRİMLER/Test Listesi ve Duzeltilenler (Oturum 51).txt`. 14 hata notu, asistan sonları, penaltı, Roll With It, takip, projektör ve test paneli; hiçbiri oyunda oynanmadı.
 0. Oturum 50 düzeltmeleri: Görev 1–4, mini oyunlar, pano, duraklatma ekranı, harita. Görev 5–10 ve yan görevler hâlâ oynanmadı; eski liste [Oturum 49](oturumlar/Oturum-46-50/Oturum-49.md) notunda.
 1. Sallanan tekneler (6 tane, F3 haritasından ışınlanılabilir). Uçarak konmaya çalış: Storky yana kaymalı. İskeleden zıplayınca üstünde durabilir.
    - Villamar limanı, iskelelerin yanı: 3 balıkçı teknesi (x 2097, z −134 ve −148; x 2166, z −79).

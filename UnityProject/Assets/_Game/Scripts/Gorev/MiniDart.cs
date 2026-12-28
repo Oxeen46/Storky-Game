@@ -17,6 +17,8 @@ public class MiniDart : MiniOyun
     [SerializeField] float ilkEnUzak = 90f, enFazlaYukseklikFarki = 30f;
     [Tooltip("Tahtanın çevresinde düz ve boş olması gereken yarıçap (m).")]
     [SerializeField] float bosYaricap = 12f;
+    [Tooltip("Tahta, duran kişilere en az bu kadar uzağa konur (tahta alanının kenarından, m).")]
+    [SerializeField] float kisiPayi = 2f;
     [SerializeField] float enFazlaEngebe = 1.3f, enDikZemin = 14f, enAlcakZemin = 3f;
     [Tooltip("Havada asılı tahtanın altındaki en yüksek yüzeyden yüksekliği (m).")]
     [SerializeField] float havaPayi = 8f;
@@ -112,6 +114,7 @@ public class MiniDart : MiniOyun
     protected override void OnDestroy()
     {
         base.OnDestroy();
+        KisileriGeriAc();
         if (tablaAgi != null) Destroy(tablaAgi);
         if (isikAgi != null) Destroy(isikAgi);
         if (kenarAgi != null) Destroy(kenarAgi);
@@ -121,6 +124,7 @@ public class MiniDart : MiniOyun
     void Update()
     {
         IsikOynat();
+        if (simdiki >= 0) KisileriGizle();
         if (!basladi || Bitti) return;
         float dt = Time.deltaTime;
         kalan -= dt;
@@ -320,7 +324,56 @@ public class MiniDart : MiniOyun
         if (Physics.CheckBox(new Vector3(x, enUst + 4.8f, z), new Vector3(bosYaricap, 4f, bosYaricap), Quaternion.identity, maske, QueryTriggerInteraction.Ignore)) return false;
         if (AgacTaci.Icinde(new Vector3(x, enUst + 3f, z), bosYaricap)) return false;
         yer = new Vector3(x, enUst - 0.1f, z);
-        return true;
+        return !KisiVar(yer, bosYaricap + kisiPayi);
+    }
+
+    // Yakınında duran biri var mı
+    static bool KisiVar(Vector3 yer, float yaricap)
+    {
+        foreach (Canli c in CanliYonetici.Hepsi)
+        {
+            if (c == null || c.Ucan) continue;
+            Vector3 d = c.transform.position - yer;
+            if (d.x * d.x + d.z * d.z < yaricap * yaricap && Mathf.Abs(d.y) < 5f) return true;
+        }
+        return false;
+    }
+
+    // Gezerken tahtanın içine giren kişi, tahta gidene kadar gizlenir
+    readonly List<Canli> gizlenen = new List<Canli>();
+    float gizlemeZamani;
+
+    void KisileriGizle()
+    {
+        if (Time.time < gizlemeZamani) return;
+        gizlemeZamani = Time.time + 0.25f;
+        for (int i = gizlenen.Count - 1; i >= 0; i--)
+        {
+            if (gizlenen[i] != null && TahtadaMi(gizlenen[i])) continue;
+            if (gizlenen[i] != null) gizlenen[i].gameObject.SetActive(true);
+            gizlenen.RemoveAt(i);
+        }
+        int once = gizlenen.Count;
+        foreach (Canli c in CanliYonetici.Hepsi)
+            if (c != null && !c.Ucan && c.gameObject.activeInHierarchy && TahtadaMi(c)) gizlenen.Add(c);
+        for (int i = once; i < gizlenen.Count; i++) gizlenen[i].gameObject.SetActive(false);
+    }
+
+    bool TahtadaMi(Canli c)
+    {
+        foreach (Tahta t in tahtalar)
+        {
+            if (t == null || !t.kok.gameObject.activeSelf) continue;
+            Vector3 d = c.transform.position - t.kok.position;
+            if (d.x * d.x + d.z * d.z < (t.yaricap + 1f) * (t.yaricap + 1f) && Mathf.Abs(d.y) < 4f) return true;
+        }
+        return false;
+    }
+
+    void KisileriGeriAc()
+    {
+        foreach (Canli c in gizlenen) if (c != null) c.gameObject.SetActive(true);
+        gizlenen.Clear();
     }
 
     bool DuzZemin(float x, float z, out float y)

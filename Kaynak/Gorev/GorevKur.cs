@@ -39,11 +39,13 @@ public static class GorevKur
         "Yerlesim/AvciTekne01", "Yerlesim/AgYigini01", "Yerlesim/BalonKirmizi01", "Yerlesim/BalonMavi01", "Yerlesim/BalonSari01", "Yerlesim/BayrakDirek01",
         "Yerlesim/BebekBalonu01", "Yerlesim/BuyukX01", "Yerlesim/DartTahtasi01", "Yerlesim/DevElma01", "Yerlesim/DevTop01", "Yerlesim/ElArabasi01",
         "Yerlesim/Emzik01", "Yerlesim/Emzik02", "Yerlesim/Emzik03", "Yerlesim/EskiSandik01", "Yerlesim/FizzberrySisesi01", "Yerlesim/Hamak01", "Yerlesim/HaritaParcasi01",
-        "Yerlesim/Kale01", "Yerlesim/KanyonKayaEngel01", "Yerlesim/KanyonKemerEngel01", "Yerlesim/KanyonKayasi01", "Yerlesim/KanyonKayasi02",
-        "Yerlesim/KanyonKayasi03", "Yerlesim/KanyonKayasi04", "Yerlesim/KemerKapagi01", "Yerlesim/Koli01", "Yerlesim/Limon01", "Yerlesim/MeyveKasasi01", "Yerlesim/OrdekYavrusu01",
+        "Yerlesim/Kale01", "Yerlesim/KemerKapagi01", "Yerlesim/Koli01", "Yerlesim/Limon01", "Yerlesim/MeyveKasasi01", "Yerlesim/OrdekYavrusu01",
         "Yerlesim/PaketYigini01", "Yerlesim/PostaKutusu03", "Yerlesim/ElIlani01", "Yerlesim/Palet01", "Yerlesim/Parasut01", "Yerlesim/PipBayragi01", "Yerlesim/SamandiraKirmizi01", "Yerlesim/SamandiraSari01",
-        "Yerlesim/Sezlong01", "Yerlesim/SicakBalonEngel01", "Yerlesim/TabloCercevesi01", "Yerlesim/Tablo01", "Yerlesim/Tablo02", "Yerlesim/Tablo03", "Yerlesim/Tablo04", "Yerlesim/Foto01", "Yerlesim/Foto02", "Yerlesim/Foto03", "Yerlesim/KirmiziKundak", "Yerlesim/MaviKundak",
-        "Model/BantKundagi01", "Model/BantKundagi02",
+        "Yerlesim/Sezlong01", "Yerlesim/TabloCercevesi01", "Yerlesim/Tablo01", "Yerlesim/Tablo02", "Yerlesim/Tablo03", "Yerlesim/Tablo04", "Yerlesim/Foto01", "Yerlesim/Foto02", "Yerlesim/Foto03", "Yerlesim/KirmiziKundak", "Yerlesim/MaviKundak",
+        "Model/BantKundagi01", "Model/BantKundagi02", "Model/KaleciMaket01", "Model/OrdekKanadi01", "Model/Mesale01",
+        "Model/KanyonParkuru01", "Model/KanyonParkuru02", "Model/KanyonParkuru03", "Model/KanyonParkuru04", "Model/KanyonParkuru05", "Model/KanyonParkuru06",
+        "Model/KanyonParkuru07", "Model/KanyonParkuru08", "Model/KanyonParkuru09", "Model/KanyonParkuru10", "Model/KanyonParkuru11", "Model/KanyonParkuru12",
+        "Model/KoridorSutun01", "Model/KoridorSutun02", "Model/KoridorDuvar01", "Model/KoridorKemer01", "Model/KoridorSal01", "Model/KoridorKapi01",
     };
     // Sonların şapka süsleri (1-4)
     static readonly string[] sapkaSusleri = { "SapkaMonokl01", "SapkaAltinTuy01", "SapkaUcTuy01", "SapkaKagitLeylek01" };
@@ -120,11 +122,11 @@ public static class GorevKur
         SeritliKundak("KirmiziKundak", new Color(0.86f, 0.2f, 0.18f));
         SeritliKundak("MaviKundak", new Color(0.16f, 0.4f, 0.85f));
 
-        // Storky'nin patron şapkası
+        // Storky'nin sonlarda aldığı asistan şapkası
         var model = Object.FindAnyObjectByType<LeylekModel>();
         Undo.RecordObject(model, "Gorev");
-        model.patronKalibi = Kalip("Yerlesim/PatronSapkasi01") as GameObject;
-        model.patronSusleri = sapkaSusleri.Select(a => Kalip("Yerlesim/" + a) as GameObject).ToArray();
+        model.asistanKalibi = Kalip("Yerlesim/AsistanSapkasi01") as GameObject;
+        model.sapkaSusleri = sapkaSusleri.Select(a => Kalip("Yerlesim/" + a) as GameObject).ToArray();
         model.sapkaYeri = new Vector3(0f, 1.045f, 0.063f);
         EditorUtility.SetDirty(model);
         PrefabUtility.RecordPrefabInstancePropertyModifications(model);
@@ -160,6 +162,7 @@ public static class GorevKur
         s.FindProperty("yerler").objectReferenceValue = ust;
         s.FindProperty("huzmeMalzemesi").objectReferenceValue = Malzeme("Projektor", "Storky/Projektor");
         s.FindProperty("halkaMalzemesi").objectReferenceValue = Malzeme("ParkurHalkasi", "Storky/ParkurHalkasi");
+        s.FindProperty("golgeMalzemesi").objectReferenceValue = Malzeme("SuGolgesi", "Storky/SuGolgesi");
         s.FindProperty("yagmurMalzemesi").objectReferenceValue = Malzeme("Yagmur", "Storky/Yagmur");
         Liste(s.FindProperty("bolumler"), AssetDatabase.FindAssets("t:CizgiRomanVerisi", new[] { "Assets/_Game/Veri/CizgiRoman" }).Select(g => (Object)AssetDatabase.LoadAssetAtPath<CizgiRomanVerisi>(AssetDatabase.GUIDToAssetPath(g))).Where(v => v.name != "BosSablon").ToList());
         Liste(s.FindProperty("kaliplar"), kaliplar.Select(Kalip).ToList());

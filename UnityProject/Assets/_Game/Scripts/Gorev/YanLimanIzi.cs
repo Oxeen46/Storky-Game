@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Liman canavarının izi (Yan görev 7): suyun yüzünde koyu gölge ve köpük kabarcıkları. Görev yerini ve yönünü verir.
+// Liman canavarının izi (Yan görev 7): su yüzünde kuyruklu koyu gölge (Shaders/SuGolgesi) ve köpük kabarcıkları. Görev yerini ve yönünü verir.
 public class YanLimanIzi : MonoBehaviour
 {
     // Görev verir
@@ -13,7 +13,9 @@ public class YanLimanIzi : MonoBehaviour
     [SerializeField] float omur = 1.8f, siklik = 16f;
 
     // Durum
-    static readonly Color kopuk = new Color(0.85f, 0.96f, 1f), golgeRengi = new Color(0.04f, 0.13f, 0.19f);
+    const float golgeYuksekligi = 0.28f;            // en yüksek dalganın hemen üstü: dalgayla titremez
+    static readonly Color kopuk = new Color(0.85f, 0.96f, 1f);
+    static Mesh dortgen;
     Transform[] kabarciklar;
     float[] yaslar, boylar;
     Vector3[] hizlar;
@@ -21,7 +23,7 @@ public class YanLimanIzi : MonoBehaviour
     float birikim;
     int sira;
 
-    public void Kur(Material malzeme)
+    public void Kur(Material malzeme, Material golgeMalzemesi)
     {
         kabarciklar = new Transform[adet];
         yaslar = new float[adet];
@@ -32,7 +34,23 @@ public class YanLimanIzi : MonoBehaviour
             kabarciklar[i] = YanIkiYardim.Sekil(PrimitiveType.Sphere, malzeme, kopuk, transform);
             kabarciklar[i].gameObject.SetActive(false);
         }
-        golge = YanIkiYardim.Sekil(PrimitiveType.Sphere, malzeme, golgeRengi, transform);
+        if (dortgen == null)
+            dortgen = new Mesh
+            {
+                name = "LimanGolgesi",
+                vertices = new[] { new Vector3(-0.5f, 0f, -0.5f), new Vector3(-0.5f, 0f, 0.5f), new Vector3(0.5f, 0f, 0.5f), new Vector3(0.5f, 0f, -0.5f) },
+                uv = new[] { new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f) },
+                normals = new[] { Vector3.up, Vector3.up, Vector3.up, Vector3.up },
+                triangles = new[] { 0, 1, 2, 0, 2, 3 },
+            };
+        var g = new GameObject("Golge", typeof(MeshFilter), typeof(MeshRenderer));
+        g.GetComponent<MeshFilter>().sharedMesh = dortgen;
+        var r = g.GetComponent<MeshRenderer>();
+        r.sharedMaterial = golgeMalzemesi;
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+        golge = g.transform;
+        golge.SetParent(transform, false);
     }
 
     void Update()
@@ -41,10 +59,11 @@ public class YanLimanIzi : MonoBehaviour
         if (dt <= 0f || kabarciklar == null) return;
 
         golge.gameObject.SetActive(!kapali);
-        float salinim = 1f + 0.08f * Mathf.Sin(Time.time * 2.3f);
+        float salinim = 1f + 0.05f * Mathf.Sin(Time.time * 2.3f);
         Vector3 ileri = new Vector3(yon.x, 0f, yon.z);
-        golge.SetPositionAndRotation(new Vector3(yer.x, 0.06f, yer.z), ileri.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(ileri) : golge.rotation);
-        golge.localScale = new Vector3(3.6f * buyukluk * salinim, 0.12f, 6.5f * buyukluk / salinim);
+        golge.SetPositionAndRotation(new Vector3(yer.x, golgeYuksekligi, yer.z),
+            ileri.sqrMagnitude > 1e-6f ? Quaternion.Slerp(golge.rotation, Quaternion.LookRotation(ileri), 1f - Mathf.Exp(-4f * dt)) : golge.rotation);
+        golge.localScale = new Vector3(9f * buyukluk * salinim, 1f, 11f * buyukluk / salinim);
 
         birikim += kapali ? 0f : dt * siklik * buyukluk * (sutun ? 2f : 1f);
         for (; birikim >= 1f; birikim -= 1f) Dogur();

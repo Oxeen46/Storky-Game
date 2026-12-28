@@ -1,8 +1,9 @@
 using UnityEngine;
 
 // Görev 3'ün gizlice izlenen kuryesi: sabit hızla yolunda uçar, arada arkasını fenerle tarar. Önce feneri titrer, sonra dar bir huzme
-// arkasında bir yandan öbür yana gider (Safa, Oturum 50: avcı projektörü gibi, küçük ve net). Huzme Storky'yi bulunca ağır ağır peşinden gelir;
-// ışıkta kalınca gösterge dolar. Kayanın, adanın arkasındaki görülmez. Yolun sonunda konar.
+// arkasında bir yandan öbür yana gider. Huzme Storky'yi bulunca ağır ağır peşinden gelir; ışıkta kalınca gösterge dolar.
+// Görüş yalnızca yatay açıya bakar: Storky o açının içindeyse hangi yükseklikte olursa olsun görülür. Kuryenin önüne geçen her zaman
+// görülür (Safa, Oturum 51). Kayanın, adanın arkasındaki görülmez. Yolun sonunda konar.
 public class TakipKurye : MonoBehaviour
 {
     // Ayarlar (GorevYonetici verir)
@@ -15,14 +16,18 @@ public class TakipKurye : MonoBehaviour
     public float isaretSuresi = 2.5f, bakisSuresi = 4.6f;
     [Tooltip("Bu kadar yakındaki her zaman fark edilir (m).")]
     public float yakin = 13f;
-    [Tooltip("Huzmenin yarı açısı (derece) ve uzaklığı (m).")]
-    public float gorusAcisi = 11f, gorusUzakligi = 110f;
+    [Tooltip("Huzmenin yatay yarı açısı (derece) ve uzaklığı (m).")]
+    public float gorusAcisi = 16.5f, gorusUzakligi = 110f;
+    [Tooltip("Huzmenin çizilen dikey yarı açısı (derece). Görmeyi etkilemez: yükseklik önemsizdir.")]
+    public float huzmeDikligi = 42f;
     [Tooltip("Huzme arkada bu açı kadar sağa ve sola gider (derece).")]
-    public float taramaAcisi = 34f;
+    public float taramaAcisi = 51f;
     [Tooltip("Storky ışıktayken huzmenin peşinden dönme hızı (derece/sn).")]
     public float takipDonusu = 11f;
-    [Tooltip("Göstergenin dolma süresi: dibinde ve ışıkta (sn).")]
-    public float yakinDolma = 3f, gorusDolma = 5f;
+    [Tooltip("Göstergenin dolma süresi: dibinde, ışıkta ve kuryenin önünde (sn).")]
+    public float yakinDolma = 3f, gorusDolma = 5f, ondeDolma = 1.4f;
+    [Tooltip("Storky bu kadar öne geçince görülür (m).")]
+    public float ondePayi = 2f;
 
     [Tooltip("Doluyken yolun başında daire çizer; görev Storky havalanınca bırakır.")]
     public bool bekle;
@@ -36,6 +41,7 @@ public class TakipKurye : MonoBehaviour
     public bool Isaret { get; private set; }        // birazdan bakacak
     public bool Bakiyor { get; private set; }
     public bool Goruyor { get; private set; }
+    public bool Onde { get; private set; }          // Storky kuryenin önünde
     static readonly int idUyari = Shader.PropertyToID("_Uyari"), idGuc = Shader.PropertyToID("_Guc"), idRenk = Shader.PropertyToID("_Renk");
     static readonly Color isikRengi = new Color(1.15f, 1.7f, 2.1f), yakaladi = new Color(2.2f, 0.45f, 0.2f);
     LeylekHareket leylek;
@@ -46,7 +52,7 @@ public class TakipKurye : MonoBehaviour
     Mesh orgu;
     Transform fener;
     Renderer[] govde;
-    Vector2 bakis;                  // huzmenin arkaya göre yönü: sağ-sol, yukarı-aşağı (derece)
+    float bakis;                    // huzmenin arkaya göre yatay yönü (derece)
     float u, sayac, yatma, donus, daire, daireAgirlik, yan = 1f, uyari, beyaz;
 
     void Start()
@@ -64,7 +70,7 @@ public class TakipKurye : MonoBehaviour
         koni = g.transform;
         koni.SetParent(transform.parent, false);
         float r = Mathf.Tan(gorusAcisi * Mathf.Deg2Rad) * gorusUzakligi;
-        koni.localScale = new Vector3(r, r, gorusUzakligi);
+        koni.localScale = new Vector3(r, Mathf.Tan(huzmeDikligi * Mathf.Deg2Rad) * gorusUzakligi, gorusUzakligi);
         g.GetComponent<MeshFilter>().sharedMesh = orgu;
         koniCizici = g.GetComponent<MeshRenderer>();
         koniCizici.sharedMaterial = huzmeMalzemesi;
@@ -96,32 +102,34 @@ public class TakipKurye : MonoBehaviour
         Isaret = !Kondu && sayac < isaretSuresi && sayac > 0f;
         Bakiyor = !Kondu && sayac <= 0f && sayac > -bakisSuresi;
         if (sayac <= -bakisSuresi) sayac = Random.Range(bakisArasi.x, bakisArasi.y);
-        donus = Mathf.MoveTowards(donus, Isaret && sayac < 1f || Bakiyor ? 1f : 0f, dt * 2f);
+        donus = Mathf.MoveTowards(donus, Isaret && sayac < 1f || Bakiyor || Onde ? 1f : 0f, dt * 2f);
 
-        // Huzme: arkada bir yandan öbür yana, bir kez geri; yüksekliği Storky'yi ağır ağır izler
-        Vector3 d = kus - bas;
-        Quaternion arka = Quaternion.LookRotation(new Vector3(-transform.forward.x, 0f, -transform.forward.z));
-        Vector3 yerel = Quaternion.Inverse(arka) * d;
-        float dik = Mathf.Clamp(-Mathf.Atan2(yerel.y, new Vector2(yerel.x, yerel.z).magnitude) * Mathf.Rad2Deg, -28f, 28f);
-        if (!Bakiyor)
+        // Huzme: arkada bir yandan öbür yana, bir kez geri; hep yataydır. Storky öne geçince doğrudan ona döner
+        Vector3 d = kus - bas, yatay = new Vector3(d.x, 0f, d.z), ileri = new Vector3(transform.forward.x, 0f, transform.forward.z).normalized;
+        bool kapali = bekle || leylek.AnlikDurum == LeylekHareket.Durum.Kapaklanma;
+        Onde = !kapali && !Kondu && daireAgirlik <= 0f && Vector3.Dot(yatay, ileri) > ondePayi;
+        Quaternion arka = Quaternion.LookRotation(-ileri);
+        Vector3 yerel = Quaternion.Inverse(arka) * yatay;
+        float storkyYonu = Mathf.Atan2(yerel.x, yerel.z) * Mathf.Rad2Deg;
+        if (Onde) bakis = storkyYonu;
+        else if (!Bakiyor)
         {
-            if (Isaret && bakis.x == 0f) yan = Random.value < 0.5f ? -1f : 1f;
-            bakis = new Vector2(Isaret ? taramaAcisi * yan : 0f, dik * 0.6f);
+            if (Isaret && bakis == 0f) yan = Random.value < 0.5f ? -1f : 1f;
+            bakis = Isaret ? taramaAcisi * yan : 0f;
         }
-        else if (Goruyor) bakis = new Vector2(Mathf.MoveTowards(bakis.x, Mathf.Atan2(yerel.x, yerel.z) * Mathf.Rad2Deg, takipDonusu * dt), Mathf.MoveTowards(bakis.y, dik, takipDonusu * dt));
+        else if (Goruyor) bakis = Mathf.MoveTowardsAngle(bakis, storkyYonu, takipDonusu * dt);
         else
         {
-            bakis = new Vector2(Mathf.MoveTowards(bakis.x, -taramaAcisi * yan, taramaAcisi * 4f / bakisSuresi * dt), Mathf.MoveTowards(bakis.y, dik * 0.6f, 5f * dt));
-            if (Mathf.Abs(bakis.x + taramaAcisi * yan) < 0.5f) yan = -yan;
+            bakis = Mathf.MoveTowards(bakis, -taramaAcisi * yan, taramaAcisi * 4f / bakisSuresi * dt);
+            if (Mathf.Abs(bakis + taramaAcisi * yan) < 0.5f) yan = -yan;
         }
-        Vector3 yon = arka * (Quaternion.Euler(bakis.y, bakis.x, 0f) * Vector3.forward);
+        Vector3 yon = arka * (Quaternion.Euler(0f, bakis, 0f) * Vector3.forward);
 
-        // Görür mü
-        bool dibinde = Uzaklik < yakin, gordu = Bakiyor && Uzaklik < gorusUzakligi && Vector3.Angle(yon, d) < gorusAcisi * 1.08f
+        // Görür mü: öndeyse her zaman, arkadaysa yalnızca yatay açıya göre
+        bool dibinde = !kapali && Uzaklik < yakin, gordu = Onde || !kapali && Bakiyor && yatay.magnitude < gorusUzakligi && Vector3.Angle(yon, yatay) < gorusAcisi * 1.05f
                     && !Physics.Raycast(bas, d.normalized, d.magnitude - 1.5f, leylek.carpismaKatmanlari, QueryTriggerInteraction.Ignore);
-        if (bekle || leylek.AnlikDurum == LeylekHareket.Durum.Kapaklanma) dibinde = gordu = false;
         Goruyor = gordu;
-        Gosterge = Mathf.Clamp01(Gosterge + (dibinde ? dt / yakinDolma : gordu ? dt / gorusDolma : -dt * 0.2f));
+        Gosterge = Mathf.Clamp01(Gosterge + (Onde ? dt / ondeDolma : dibinde ? dt / yakinDolma : gordu ? dt / gorusDolma : -dt * 0.2f));
 
         // Işık ve Storky'nin parlaması
         uyari = Mathf.MoveTowards(uyari, gordu ? 1f : 0f, dt * 6f);
@@ -133,16 +141,19 @@ public class TakipKurye : MonoBehaviour
         degerler.SetColor(idRenk, Color.Lerp(isikRengi, yakaladi, uyari) * 1.6f);
         degerler.SetFloat(idGuc, 1f);
         fener.position = bas + yon * 0.5f;
-        fener.localScale = Vector3.one * (Bakiyor ? 0.7f : titrer ? 0.6f : 0.3f);
+        fener.localScale = Vector3.one * (Bakiyor || Onde ? 0.7f : titrer ? 0.6f : 0.3f);
         fener.GetComponent<Renderer>().SetPropertyBlock(degerler);
-        koniCizici.enabled = titrer || Bakiyor;
+        koniCizici.enabled = titrer || Bakiyor || Onde;
         if (!koniCizici.enabled) return;
         koni.SetPositionAndRotation(bas, Quaternion.LookRotation(yon));
         degerler.SetColor(idRenk, isikRengi);
-        degerler.SetFloat(idGuc, Bakiyor ? 0.95f : 0.16f);
+        degerler.SetFloat(idGuc, Bakiyor || Onde ? 0.95f : 0.16f);
         degerler.SetFloat(idUyari, uyari);
         koniCizici.SetPropertyBlock(degerler);
     }
+
+    // Test: yolun sonuna konar
+    public void TestBitir() { bekle = false; u = yol.Length; daireAgirlik = 0f; }
 
     // Göstergeyi sıfırlar (yeniden denemede)
     public void Unut() => Gosterge = 0f;
@@ -163,7 +174,7 @@ public class TakipKurye : MonoBehaviour
                 return;
             }
         }
-        float h = u > yol.Length - 2f ? Mathf.Min(hiz, 10f) : hiz;
+        float h = u > yol.Length - 2f ? Mathf.Min(hiz, 13f) : hiz;     // konarken çok yavaşlamaz: arkadan gelen Storky istemeden öne geçmesin
         Vector3 p = RakipUcus.YolNoktasi(yol, u), d = RakipUcus.YolNoktasi(yol, u + 0.01f) - p;
         u += h * hizCarpani * dt / Mathf.Max(1f, d.magnitude * 100f);
         if (u >= yol.Length - 1f)

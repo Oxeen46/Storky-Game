@@ -88,6 +88,7 @@ public partial class GorevYonetici
             else if (uzak > 60f) fabrikayaKondu = false;
             if (fabrikayaKondu) HedefGoster("gorev.fabrikayaGir", kapi.transform.position, kapi.SimgeKonumu.y - kapi.transform.position.y);
             else HedefGoster("gorev.1.fabrika", onu.position, 2f, 6f);
+            if (Gec()) TestIceri(kapi);
         }
 
         StopCoroutine(ders);
@@ -219,6 +220,7 @@ public partial class GorevYonetici
         while (!yol.Bitti)
         {
             if (Serbest) HedefGoster(yazi, yol.Siradaki, 0f, 0f, yol.No + 1, yol.halkalar.Length);
+            if (Gec()) yol.TestBitir();
             yield return null;
         }
         Destroy(yol.gameObject, 1f);
@@ -266,6 +268,7 @@ public partial class GorevYonetici
         while (!OyunKaydi.EmzikAlindi(0))
         {
             if (Serbest) HedefGoster("gorev.1.emzik", EmzikYeri(0), 1.4f);
+            if (Gec()) TestYerde(Zemin(EmzikYeri(0)));
             yield return null;
         }
         yield return KonusmayaGit(omar, "gorev.omaraDon");
@@ -631,6 +634,14 @@ public partial class GorevYonetici
                 yield return null;
                 if (!Serbest) continue;
                 Vector3 yer = kurye.transform.position;
+                if (Gec())
+                {
+                    // Kurye yolun sonuna konar, Storky gerisinden yaklaşır
+                    Vector3 sonu = kurye.yol[kurye.yol.Length - 1], geri = Duz(kurye.yol[kurye.yol.Length - 3] - sonu).normalized;
+                    kurye.TestBitir();
+                    TestHavada(sonu + geri * 80f + Vector3.up * 26f, sonu);
+                    continue;
+                }
                 if (kurye.bekle)
                 {
                     HedefGoster("gorev.3.havalan", yer, 1.6f);
@@ -647,7 +658,7 @@ public partial class GorevYonetici
                 else if (geride > sabir) son = "gorev.3.kacti";
                 HedefGoster("gorev.3.takip", yer, 1.6f);
                 // Bakış uyarısı ekranın üst ortasındadır: sağdaki hedef yazısı kaçırılabilir
-                ekran.UyariVer(kurye.Goruyor ? "gorev.3.goruyor" : kurye.Bakiyor ? "gorev.3.bakiyor" : kurye.Isaret ? "gorev.3.bakacak" : uzak ? "gorev.3.uzak" : kurye.Uzaklik < yakinSinir ? "gorev.3.yakin" : null, kurye.Bakiyor);
+                ekran.UyariVer(kurye.Onde ? "gorev.3.onde" : kurye.Goruyor ? "gorev.3.goruyor" : kurye.Bakiyor ? "gorev.3.bakiyor" : kurye.Isaret ? "gorev.3.bakacak" : uzak ? "gorev.3.uzak" : kurye.Uzaklik < yakinSinir ? "gorev.3.yakin" : null, kurye.Bakiyor || kurye.Onde);
                 ekran.GostergeVer(kurye.Gosterge > 0.02f ? kurye.Gosterge : (float?)null, "gorev.3.fark", kurye.Gosterge > 0.6f);
                 ekran.SureVer(uzak ? sabir - geride : (float?)null, true);
                 ekran.KenarVer(Mathf.Max(uzak ? 0.2f + 0.5f * geride / sabir : 0f, kurye.Gosterge * 0.7f));
@@ -663,19 +674,16 @@ public partial class GorevYonetici
         sonuc(kurye);
     }
 
-    // Baby Basket'ın deposu: damgalı kutular ve çalınan kundaklar
+    // Baby Basket'ın deposu: damgalı kutular
     void DepoKur()
     {
-        void Esya(string kalip, float x, float z, float yon, float ek = 0f) => Koy(kalip, Ust(1335f + x, 122f + z) + Vector3.up * ek, yon);
+        void Esya(string kalip, float x, float z, float yon) => Koy(kalip, Ust(1335f + x, 122f + z), yon);
         Esya("Palet01", 4f, 3f, 12f);
         Esya("Koli01", 6.5f, 1f, 20f);
         Esya("Koli01", 7.6f, 2.2f, 65f);
         Esya("Koli01", 6.2f, 5.2f, -15f);
         Esya("PaketYigini01", 3.2f, 7f, 80f);
         Esya("PaketYigini01", 8.4f, 5f, 200f);
-        Esya("BantKundagi01", 1.6f, 4.8f, 30f);
-        Esya("BantKundagi02", 2.8f, 5.0f, -10f);
-        Esya("BantKundagi01", 0.4f, 5.6f, 75f);
         Esya("ElArabasi01", -3.5f, 5.5f, 130f);
     }
 }

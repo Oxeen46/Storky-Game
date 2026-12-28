@@ -20,11 +20,11 @@ public class LeylekModel : MonoBehaviour
     public bool kundak;
     [Tooltip("Timmy'nin kundağı (Görev 4): aynı kundağın iki katı.")]
     public bool buyukKundak;
-    [Tooltip("0: kurye şapkası. 1-4: sonların patron şapkası (Görev 10).")]
-    public int patronSapkasi;
-    [Tooltip("Patron şapkası ve sonların şapka süsleri (1-4). Kaynak/Gorev/GorevKur.cs bağlar.")]
-    public GameObject patronKalibi;
-    public GameObject[] patronSusleri = { };
+    [Tooltip("0: kurye şapkası. 1-4: sonların asistan şapkası (Görev 10).")]
+    public int asistanSapkasi;
+    [Tooltip("Asistan şapkası ve sonların şapka süsleri (1-4). Kaynak/Gorev/GorevKur.cs bağlar.")]
+    public GameObject asistanKalibi;
+    public GameObject[] sapkaSusleri = { };
 
     // Gövde açıları
     [Header("Görünüş")]
@@ -86,7 +86,7 @@ public class LeylekModel : MonoBehaviour
     Animator anim;
     Renderer rSapka, rAltinTuy, rKundak;
     public const float buyukKundakOlcegi = 2f;
-    GameObject patron;
+    GameObject asistan;
     Transform kundakKemigi;
     readonly GameObject[] susler = new GameObject[4];
     int katmanVurus, katmanTasima, katmanGoz;
@@ -134,10 +134,9 @@ public class LeylekModel : MonoBehaviour
         foreach (var r in m.GetComponentsInChildren<SkinnedMeshRenderer>()) r.updateWhenOffscreen = true;
         // Ek eşyalar modelin ayağına göre yapılır (kök uzayı), dinlenme pozunda kemiğe bağlanır
         Transform bas = Bul(m.transform, "Bas");
-        kundakKemigi = rKundak != null ? rKundak.transform : bas;
-        if (rKundak is SkinnedMeshRenderer s && s.rootBone != null) kundakKemigi = s.rootBone;
-        patron = EkEsya(patronKalibi, m.transform, bas, sapkaYeri, sapkaEgimi);
-        for (int i = 0; i < susler.Length && i < patronSusleri.Length; i++) susler[i] = EkEsya(patronSusleri[i], m.transform, bas, sapkaYeri, sapkaEgimi);
+        KundakKemigiKur(m.transform);
+        asistan = EkEsya(asistanKalibi, m.transform, bas, sapkaYeri, sapkaEgimi);
+        for (int i = 0; i < susler.Length && i < sapkaSusleri.Length; i++) susler[i] = EkEsya(sapkaSusleri[i], m.transform, bas, sapkaYeri, sapkaEgimi);
 
         igneKoku = new GameObject("IgneYeri").transform;
         igneKoku.SetParent(m.transform, false);
@@ -259,6 +258,22 @@ public class LeylekModel : MonoBehaviour
         igne.transform.SetParent(igneKoku, true);
         igne.transform.localPosition = Vector3.zero;
         igne.transform.localRotation = Quaternion.identity;
+    }
+
+    // Kundağın kendi kemiği yoktur, gagaya bağlıdır; gaga büyümesin diye tutma noktasında ayrı bir kemik takılır, yalnızca o büyür
+    void KundakKemigiKur(Transform model)
+    {
+        Transform gaga = Bul(model, "GagaUst"), soket = Bul(model, "Soket_Gaga");
+        if (!(rKundak is SkinnedMeshRenderer s) || gaga == null || soket == null) return;
+        kundakKemigi = new GameObject("KundakOlcegi").transform;
+        kundakKemigi.SetParent(gaga, false);
+        kundakKemigi.position = soket.position;
+        Transform kemik = new GameObject("KundakKemigi").transform;
+        kemik.SetParent(gaga, false);
+        kemik.SetParent(kundakKemigi, true);
+        Transform[] kemikler = s.bones;
+        for (int i = 0; i < kemikler.Length; i++) if (kemikler[i] == gaga) kemikler[i] = kemik;
+        s.bones = kemikler;
     }
 
     static GameObject EkEsya(GameObject kalip, Transform model, Transform kemik, Vector3 yer, Vector3 egim)
@@ -440,13 +455,13 @@ public class LeylekModel : MonoBehaviour
 
     void Esyalar()
     {
-        bool patronda = sapka && patronSapkasi > 0 && patron != null;
-        if (rSapka) rSapka.enabled = sapka && !patronda;
-        if (rAltinTuy) rAltinTuy.enabled = altinTuy && sapka && !patronda;
+        bool sonda = sapka && asistanSapkasi > 0 && asistan != null;
+        if (rSapka) rSapka.enabled = sapka && !sonda;
+        if (rAltinTuy) rAltinTuy.enabled = altinTuy && sapka && !sonda;
         if (rKundak) rKundak.enabled = kundak;
-        if (kundakKemigi != null && rKundak != null) kundakKemigi.localScale = Vector3.one * (buyukKundak ? buyukKundakOlcegi : 1f);
-        Ac(patron, patronda);
-        for (int i = 0; i < susler.Length; i++) Ac(susler[i], patronda && patronSapkasi == i + 1);
+        if (kundakKemigi != null) kundakKemigi.localScale = Vector3.one * (buyukKundak ? buyukKundakOlcegi : 1f);
+        Ac(asistan, sonda);
+        for (int i = 0; i < susler.Length; i++) Ac(susler[i], sonda && asistanSapkasi == i + 1);
         Ac(igne, igneAcik && sapka);
     }
 

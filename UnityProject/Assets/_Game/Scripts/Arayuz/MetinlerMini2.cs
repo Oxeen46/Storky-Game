@@ -33,9 +33,9 @@ public static class MetinlerMini2
         // Big Kick: kart ve sonuç
         ["mini.3.ad"] = "Big Kick",
         ["mini.3.yer"] = "Windmill Knoll",
-        ["mini.3.ne"] = "Five penalties, one touch each. Send the giant beach ball past the keeper.",
-        ["mini.3.kural"] = "Run, take off and hit the ball with your body. You only get one touch.\nThe faster you are, the more it's worth: 1, 2 or 3 goals.\nHit its side to send it to a corner. Hit it from below to lift it.\nThe keeper picks a side and dives. Very fast shots slip through.\n12 seconds per kick. Crash before the touch and that kick is gone.",
-        ["mini.3.madalya"] = "Bronze 5 · Silver 9 · Gold 13",
+        ["mini.3.ne"] = "Ten penalties, one touch each, no clock. Send the giant beach ball past the wooden keeper.",
+        ["mini.3.kural"] = "Run, take off and hit the ball with your body. You only get one touch.\nThe faster you are, the more it's worth: 1, 2 or 3 goals.\nHit its side to send it to a corner. Hit it from below to lift it.\nThe keeper is a wooden cutout. It rolls slowly from post to post and never stops.\nNo clock: line up as long as you like. Crash before the touch and that kick is gone.",
+        ["mini.3.madalya"] = "Bronze 10 · Silver 18 · Gold 26",
         ["mini.3.soz.0"] = "The ball is that round thing. Hit it fast. You've got this!",
         ["mini.3.soz.0.kim"] = "kisi.pip",
         ["mini.3.soz.1"] = "I counted every goal, honey. Twice, so it looks like more.",
@@ -59,8 +59,8 @@ public static class MetinlerMini2
         ["mini.3.omar.gol1"] = "Okay, that one was pure luck, brozingo.",
         ["mini.3.omar.gol2"] = "Did you see that? I taught him that. Just now.",
         ["mini.3.omar.gol3"] = "Three goals in one kick? Is that legal? Don't ask.",
-        ["mini.3.omar.kurtaris1"] = "Faster, bro! He can't hold what he can't see.",
-        ["mini.3.omar.kurtaris2"] = "That man has very big hands. Rude.",
+        ["mini.3.omar.kurtaris1"] = "He only rolls left and right, bro! Kick where he isn't.",
+        ["mini.3.omar.kurtaris2"] = "Beaten by a piece of plywood. I won't tell anyone. Maybe Janice.",
         ["mini.3.omar.iska1"] = "The goal is the big white thing. Just saying.",
         ["mini.3.omar.iska2"] = "Beautiful flight. The ball really enjoyed watching.",
     };

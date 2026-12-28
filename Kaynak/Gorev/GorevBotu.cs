@@ -130,17 +130,17 @@ public class Bot : MonoBehaviour
         if (o.Bitti) { Bas(null); return true; } Vector3 s = l.transform.position;
         if (o is MiniKoridor)
         {
-            // Sıradaki sırada önü kapalıysa en yakın boş göze döner
-            float yanX = Ic<float>(o, "yanX"), yol = Ic<float>(o, "yol"), goz = Ic<float>(o, "gozEni"), sapma = Ic<float>(o, "sapma"), istenen = yanX; const int gs = 5;
-            foreach (var r in (System.Collections.IList)Ic<object>(o, "siralar"))
+            // Sıradaki sıranın en yakın boşluğuna döner
+            float yanX = Ic<float>(o, "yan"), yol = Ic<float>(o, "yol"), istenen = 0f, kalan = 60f;
+            foreach (MiniKoridor.Sira r in Ic<List<MiniKoridor.Sira>>(o, "siralar"))
             {
-                if (Ic<float>(r, "yol") < yol + 1f) continue;
-                var dolu = new bool[gs]; int n = Ic<int>(r, "sayi"); var en = (Array)Ic<object>(r, "engeller");
-                for (int i = 0; i < n; i++) dolu[Mathf.Clamp(Mathf.RoundToInt(Ic<float>(en.GetValue(i), "sonX") / goz) + gs / 2, 0, gs - 1)] = true;
-                float enAz = 1e9f; for (int k = 0; k < gs; k++) { float x = (k - gs / 2) * goz; if (!dolu[k] && Mathf.Abs(x - yanX) < enAz) { enAz = Mathf.Abs(x - yanX); istenen = x; } }
+                if (r.s + r.derin < yol) continue;
+                float enAz = 1e9f; foreach (Vector2 b in r.bosluklar) { float x = Mathf.Clamp(yanX, b.x + 1.2f, Mathf.Max(b.x + 1.2f, b.y - 1.2f)); if (Mathf.Abs(x - yanX) < enAz) { enAz = Mathf.Abs(x - yanX); istenen = x; } }
+                kalan = Mathf.Max(8f, r.s - yol);
                 break;
             }
-            float fark = istenen - yanX, hedefSapma = Mathf.Clamp(fark * 9f, -55f, 55f), kd = Mathf.DeltaAngle(sapma, hedefSapma);
+            MiniKoridor.Nokta(yol + 6f, out _, out Vector3 il);
+            float kd = Mathf.DeltaAngle(l.Yaw, Aci(il) + Mathf.Clamp(Mathf.Atan2((istenen - yanX) * 1.8f, kalan) * Mathf.Rad2Deg, -50f, 50f));
             if (Mathf.Abs(kd) > 25f) Gir(new Vector2(Mathf.Sign(kd), 0), 0, 0, kd > 0 ? GamepadButton.RightShoulder : GamepadButton.LeftShoulder); else Gir(new Vector2(Mathf.Clamp(kd / 10f, -1, 1), 0));
             return true;
         }

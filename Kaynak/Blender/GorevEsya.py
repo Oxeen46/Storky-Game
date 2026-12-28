@@ -1,5 +1,5 @@
 # Storky · Görev, yan görev ve mini oyun eşyaları: emzik, paraşüt, kundak, dart tahtası, kale, patron şapkası ve aksesuarları,
-# kanyon engelleri, bebek balonu, şamandıra ve diğerleri.
+# kaleci maketi, kanyon parkuru ve engelleri, bebek balonu, şamandıra ve diğerleri.
 # Canlı oturumda: exec(open(r"...\Kaynak\Blender\GorevEsya.py", encoding="utf-8").read()); uret(["Emzik01"])  (boş liste: hepsi)
 # Arka planda:    blender -b --factory-startup -P Kaynak/Blender/GorevEsya.py -- [Ad1 Ad2 ...]
 # Sahne sıfırlanmaz; yalnızca "GorevEsya" koleksiyonu kullanılır. FBX: Models/Dekor/GorevEsya/<Ad>.fbx
@@ -391,12 +391,12 @@ def DevTop01():
 @model
 def Kale01():
     n = Esya("Kale01")
-    W, H, r = 7.22, 7.22, 0.22
+    W, H, r = 10.83, 7.22, 0.22                                               # genişlik 1,5 kat (Safa, Oturum 51)
     n.don_yuz([(0, 0)] + [(r, H * i / 7) for i in range(8)] + [(0, H)], 8,
               lambda j, i: "D13.0" if (j - 1) % 2 else "D13.7", M=Matrix.Translation((W, 0, 0)))
     n.don_yuz([(0, 0)] + [(r, H * i / 7) for i in range(8)] + [(0, H)], 8,
               lambda j, i: "D13.0" if (j - 1) % 2 else "D13.7", M=Matrix.Translation((-W, 0, 0)))
-    n.don_yuz([(0, -W)] + [(r, -W + 2 * W * i / 13) for i in range(14)] + [(0, W)], 8,
+    n.don_yuz([(0, -W)] + [(r, -W + 2 * W * i / 19) for i in range(20)] + [(0, W)], 8,
               lambda j, i: "D13.0" if (j - 1) % 2 else "D13.7", M=Matrix.Translation((0, 0, H)) @ R(y=90))
     arka_y, ust_y = -2.9, -1.8
     for s in (-1, 1):
@@ -410,7 +410,7 @@ def Kale01():
 
     def file(a, b):
         n.boru([a, b], 0.032, "D7.3", 3)
-    nx, nz = 14, 7
+    nx, nz = 21, 7
     for i in range(1, nx):                                                    # arka ve üst
         x = -W + 2 * W * i / nx
         file((x, arka_y, 0.1), (x, ust_y, H))
@@ -429,7 +429,7 @@ def Kale01():
             y = ust_y * f
             file((x, y, 0.1), (x, y, H))
         file((x, -2.3, 0.1), (x, -2.3, H * (1 - (2.3 - 1.8) / 1.1)))
-    n.bitir_esya(pivot=(0, 0, 0), butce=1500)
+    n.bitir_esya(pivot=(0, 0, 0), butce=1900)
 
 
 # ---------------------------------------------------------------- Dev elma
@@ -458,7 +458,7 @@ def DevElma01():
     n.bitir_esya(pivot="merkez", boy_z=1.8, butce=400)
 
 
-# ---------------------------------------------------------------- Kanyon engelleri
+# ---------------------------------------------------------------- Kuru çalı
 def cali_kuru(n, c, boy, tohum):
     g = random.Random(tohum)
     c = Vector(c)
@@ -471,114 +471,377 @@ def cali_kuru(n, c, boy, tohum):
             n.kure(u, boy * 0.24, ("D1.14", "D1.15", "D1.14")[i // 2], 1, (1, 1, 0.7), bozul=0.4)
 
 
+# ---------------------------------------------------------------- Kaleci maketi (Big Kick): tekerlekli kızakta boyalı tahta kaleci
 @model
-def KanyonKayaEngel01():
-    n = Esya("KanyonKayaEngel01", 9)
-    g = random.Random(17)
-    zs = [(-3.45, 0.42), (-2.6, 0.82), (-1.55, 0.95), (-0.55, 0.90), (0.5, 1.0), (1.45, 0.91), (2.35, 0.74), (3.0, 0.42)]
-    K = 9
-    kay = [g.uniform(0.86, 1.06) for _ in range(K)]
-    prof, jit = [(0, -3.5)], [None]
-    for i in range(len(zs) - 1):
-        (z0, r0), (z1, r1) = zs[i], zs[i + 1]
-        u = [g.uniform(0.9, 1.08) for _ in range(K)]
-        prof += [(3.55 * max(r0, r1 * 0.9), z0), (3.55 * (r0 + r1) / 2 * 0.98, z1 - 0.14)]
-        jit += [u, u]
-    prof += [(3.55 * 0.36, 3.05), (0, 3.15)]
-    jit += [None, None]
-    tonlar = ["D4.6", "D4.8", "D8.11", "D4.9", "D6.6", "D4.7", "D8.12", "D4.9"]
+def KaleciMaket01():
+    n = Esya("KaleciMaket01", 12)
+    # Dış hat, önden: ayaklar, forma, iki yana açık kollar, kasket. x sağ, y yukarı (levha XY'de kurulur, sonra dikilir)
+    sag = [(0.0, 0.62), (0.26, 0.62), (0.34, 0.95), (0.95, 0.95), (1.02, 0.62), (1.42, 0.62), (1.40, 0.92), (1.02, 1.04), (0.92, 1.95), (0.98, 2.62),
+           (1.62, 2.90), (1.66, 2.70), (2.12, 2.74), (2.22, 3.10), (2.06, 3.46), (1.62, 3.44), (1.50, 3.24), (0.90, 3.18), (0.50, 3.26), (0.52, 3.42),
+           (0.62, 3.70), (0.62, 4.02), (0.80, 4.06), (0.80, 4.18), (0.56, 4.22), (0.40, 4.48), (0.0, 4.56)]
+    hat = sag[1:-1] + [(0.0, 4.56)] + [(-x, y) for x, y in reversed(sag[1:-1])]
+    dik = R(z=180) @ R(x=90)                                                  # ön yüz +Y'ye bakar
 
-    def renk(j, i):
-        if j == 0:
-            return "D4.6"
-        kat = (j - 1) // 2
-        if kat >= 7:
-            return "D4.10"
-        return tonlar[kat] if (j - 1) % 2 == 0 else "D4.10"
-    n.don_yuz(prof, K, renk, bicim=lambda j, i, a, r, z: (r * kay[i] * (jit[j][i] if jit[j] else 1), z + (0.30 * math.sin(a * 2 + j * 0.55) if jit[j] else 0)))
-    cali_kuru(n, (0.3, -0.2, 2.95), 1.05, 5)
-    n.bitir_esya(pivot="merkez", olcu=(7, 7, 7), butce=400)
+    def tahta(p, kal, on, renk, yan, delik=(), pah=0.02):
+        with n.yer():
+            n.T = n.T @ Matrix.Translation((0, on, 0)) @ dik
+            n.levha([(-x, y) for x, y in p], [[(-x, y) for x, y in h] for h in delik], kal, pah, renk, yan=yan)
+    tahta(hat, 0.20, 0.0, "D3.3", "D3.1", pah=0.03)
+
+    def boya_(p, renk, kat=1, yan=None):
+        tahta(p, 0.05, 0.10 + 0.045 * kat, renk, yan or renk, pah=0.012)
+    ayna = lambda p: [(-x, y) for x, y in reversed(p)]
+    # Şort, bacak ve ayakkabı
+    boya_([(-0.88, 1.52), (-0.84, 1.98), (0.84, 1.98), (0.88, 1.52), (0.10, 1.48), (0.0, 1.66), (-0.10, 1.48)], "D13.12")
+    for f in (lambda p: p, ayna):
+        boya_(f([(0.38, 1.02), (0.36, 1.46), (0.82, 1.48), (0.90, 1.02)]), "D10.1")
+        boya_(f([(0.37, 1.02), (0.37, 1.20), (0.87, 1.20), (0.90, 1.02)]), "D13.2", 2)
+        boya_(f([(0.32, 0.68), (0.38, 0.98), (0.92, 0.99), (1.34, 0.88), (1.36, 0.68)]), "D13.8")
+        # Kol ve büyük eldiven
+        boya_(f([(0.90, 2.66), (0.88, 3.10), (1.50, 3.18), (1.60, 2.96)]), "D13.1")
+        boya_(f([(1.64, 2.76), (1.54, 3.18), (1.66, 3.38), (2.02, 3.40), (2.15, 3.10), (2.07, 2.80)]), "D13.10", 2)
+        for i in range(3):
+            boya_(f([(1.72 + i * 0.13, 3.08), (1.71 + i * 0.13, 3.33), (1.75 + i * 0.13, 3.33), (1.76 + i * 0.13, 3.08)]), "D13.3", 3)
+    # Forma: turuncu, kalın sarı bant ve göğüste top işareti
+    boya_([(-0.84, 2.02), (-0.88, 2.62), (-0.82, 3.08), (-0.40, 3.16), (0.40, 3.16), (0.82, 3.08), (0.88, 2.62), (0.84, 2.02)], "D13.1")
+    boya_([(-0.86, 2.30), (-0.87, 2.52), (0.87, 2.52), (0.86, 2.30)], "D13.2", 2)
+    boya_(halka2(0, 2.82, 0.19, 0.19, 10), "D13.7", 2)
+    boya_(halka2(0, 2.82, 0.08, 0.08, 5), "D13.8", 3)
+    # Yüz, kasket, bıyık: çocuk resmi gibi yamuk
+    boya_([(-0.48, 3.34), (-0.56, 3.72), (-0.54, 4.04), (0.54, 4.04), (0.56, 3.72), (0.48, 3.34), (0.22, 3.20), (-0.22, 3.20)], "D10.1")
+    boya_([(-0.76, 4.05), (-0.76, 4.14), (-0.50, 4.18), (-0.36, 4.42), (0.0, 4.50), (0.36, 4.42), (0.50, 4.18), (0.76, 4.14), (0.76, 4.05)], "D13.0", 2)
+    for x, r in ((-0.22, 0.13), (0.24, 0.155)):
+        boya_(halka2(x, 3.86, r, r, 10), "D13.7", 2)
+        boya_(halka2(x + 0.03, 3.85, r * 0.42, r * 0.42, 6), "D13.8", 3)
+    boya_([(-0.40, 3.52), (-0.34, 3.66), (-0.06, 3.70), (0.0, 3.64), (0.06, 3.70), (0.34, 3.66), (0.40, 3.52), (0.10, 3.56), (0.0, 3.52), (-0.10, 3.56)], "D3.0", 2)
+    boya_([(-0.16, 3.36), (-0.14, 3.44), (0.14, 3.44), (0.16, 3.36), (0.0, 3.32)], "D13.13", 2)
+    # Arka destek: iki çapraz kalas, enine kuşak ve cıvatalar
+    for s in (-1, 1):
+        n.boru([(s * 0.62, -0.16, 3.05), (s * 0.62, -1.02, 0.55)], 0.075, "D3.2", 4)
+        n.kutu((s * 0.62, -0.17, 1.95), (0.16, 0.12, 2.6), "D3.2", pah=0.02)
+    n.kutu((0, -0.18, 2.98), (2.9, 0.12, 0.18), "D3.1", pah=0.02)
+    n.kutu((0, -0.62, 1.55), (1.4, 0.10, 0.14), "D3.1", pah=0.02)
+    # Kızak: çizgili tampon, dört tekerlek
+    n.kutu((0, -0.45, 0.50), (3.1, 1.50, 0.20), "D3.2", pah=0.03)
+    for i in range(8):
+        n.kutu((-1.3625 + i * 0.3893, 0.33, 0.50), (0.3893, 0.10, 0.26), "D13.0" if i % 2 else "D13.7", pah=0.015)
+    for sx in (-1, 1):
+        for y in (-0.98, 0.08):
+            M = Matrix.Translation((sx * 1.18, y, 0.24)) @ R(x=90)
+            n.don_yuz([(0, -0.09), (0.17, -0.09), (0.24, -0.06), (0.24, 0.06), (0.17, 0.09), (0, 0.09)], 12, ["D13.2", "D13.8", "D13.8", "D13.8", "D13.2"], M=M)
+            n.kutu((sx * 1.18, y, 0.36), (0.14, 0.26, 0.16), "D11.2", pah=0.02)
+    n.bitir_esya(pivot=(0, 0, 0), butce=2800)
 
 
-@model
-def KanyonKemerEngel01():
-    n = Esya("KanyonKemerEngel01", 21)
-    g = random.Random(31)
-    xs = [-7, -5.55, -5.15, -3.4, -1.75, -1.35, 1.35, 1.75, 3.4, 5.15, 5.55, 7]
-    zs = [0, 2.0, 4.0, 5.8, 7.3, 7.9, 9.6, 10.8, 12.0]
-    nx, nz = len(xs), len(zs)
+# ---------------------------------------------------------------- Roll With It: kanyon parkuru (Safa, Oturum 51)
+# Orta çizgi MiniKoridor.cs'teki "Orta" ile AYNIDIR; biri değişirse öbürü de değişir. Parkur kapalı bir halkadır, deniz y = 0.
+KORIDOR_YARI, KORIDOR_DURAK, KORIDOR_PARCA = 14.5, 300, 12
 
-    def derin(x, z):
-        ax = abs(x)
-        if ax <= 1.4:
-            return 2.0
-        if z >= 7.8:
-            return 1.92
-        if ax >= 5.5:
-            return 1.85
-        if (ax == 3.4 and z <= 7.4) or z <= 5.9:
-            return 0.85
-        return 1.9
-    V = []
-    ix = {}
+
+def koridor_orta(t):
+    r = 360 + 30 * math.sin(2 * t + 0.6) + 44 * math.sin(3 * t + 2.1) + 22 * math.sin(5 * t + 0.4)
+    return Vector((r * math.sin(t), r * math.cos(t), 0))
+
+
+def koridor_duraklari():
+    """Eşit aralıklı duraklar: (yer, ileri, sağ)."""
+    N = 24000
+    P = [koridor_orta(TAU * i / N) for i in range(N + 1)]
+    u = [0.0]
+    for i in range(N):
+        u.append(u[-1] + (P[i + 1] - P[i]).length)
+    out, j = [], 0
+    for k in range(KORIDOR_DURAK):
+        s = u[-1] * k / KORIDOR_DURAK
+        while u[j + 1] < s:
+            j += 1
+        p = P[j].lerp(P[j + 1], (s - u[j]) / (u[j + 1] - u[j]))
+        f = (P[j + 1] - P[j]).normalized()
+        out.append((p, f, Vector((f.y, -f.x, 0))))
+    return out
+
+
+def cizgili_direk(n, x, y, z0, z1, r, bant=1.4, kenar=6, renk=("D13.0", "D13.7")):
+    k = max(2, round((z1 - z0) / bant))
+    n.don_yuz([(r, z0 + (z1 - z0) * i / k) for i in range(k + 1)] + [(0, z1 + r * 0.6)], kenar, lambda j, i: renk[j % 2], M=Matrix.Translation((x, y, 0)))
+
+
+def koridor_parcasi(no):
+    from mathutils import noise as gur
+    n = Esya("KanyonParkuru%02d" % (no + 1), 100 + no)
+    g = random.Random(500 + no)
+    D = koridor_duraklari()
+    adim = KORIDOR_DURAK // KORIDOR_PARCA
+    sira = [(no * adim + i) % KORIDOR_DURAK for i in range(adim + 1)]
+    # Kesit: orta çizgiden uzaklık, yükseklik, gürültü payı. İlk sıra suyun altındadır
+    kesit = [(16.0, -4.0, 0.0), (16.9, 0.5, 0.5), (19.6, 1.5, 0.8), (20.8, 6.2, 1.5), (22.8, 7.1, 1.6), (23.2, 13.0, 1.9), (25.4, 14.1, 2.0), (25.8, 21.0, 2.2),
+             (28.0, 22.0, 2.4), (28.8, 29.5, 2.8), (42.0, 30.5, 3.5), (56.0, 15.0, 5.0), (66.0, -4.0, 5.0)]
+    ton = [("D5.1", "D5.2"), ("D5.3", "D5.2"), ("D4.6", "D4.7"), ("D4.10", "D8.13"), ("D4.8", "D4.7"), ("D8.13", "D4.10"), ("D8.11", "D8.12"), ("D4.10", "D8.13"),
+           ("D4.9", "D4.8"), ("D4.10", "D4.9"), ("D4.7", "D4.8"), ("D4.6", "D4.7")]
+
+    def kose(k, yan, j):
+        p, f, s = D[k]
+        d, z, pay = kesit[j]
+        q = p + s * yan * d
+        # Yer gürültüsü: büyük girinti ve çıkıntı + küçük kırık; halkanın iki ucu kendiliğinden tutar
+        a = gur.noise(Vector((q.x * 0.021, q.y * 0.021, yan * 7.0)))
+        b = gur.noise(Vector((q.x * 0.11, q.y * 0.11, j * 3.7)))
+        d += pay * (0.9 * a + 0.75 * b) + (max(0.0, a) * 3.0 if j >= 5 else 0.0)
+        if j >= 1:
+            d = max(d, 16.4)
+        if j >= 2:
+            z += pay * 0.45 * b + (5.0 * a if j >= 9 and j < 11 else 0.0)
+        q = p + s * yan * d
+        return (q.x, q.y, z)
+    for yan in (-1, 1):
+        V = [kose(k, yan, j) for k in sira for j in range(len(kesit))]
+        m = len(kesit)
+        F, C = [], []
+        for i in range(adim):
+            for j in range(m - 1):
+                a, b, c, d = i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1
+                F.append((d, c, b, a) if yan > 0 else (a, b, c, d))
+                q = Vector(V[a])
+                C.append(ton[j][1 if gur.noise(Vector((q.x * 0.03, q.y * 0.03, j * 1.3))) > 0.12 else 0])
+        n.ag(V, F, lambda i: C[i], kapali=False)
+
+    # Sınır: iki yanda çizgili direkler ve flamalı ip; ip uçuş yüksekliğindedir
+    flama = ["D13.0", "D13.2", "D13.5", "D13.7", "D13.3", "D13.1"]
+    for yan in (-1, 1):
+        uc = []
+        for i in range(0, adim + 1, 2) if adim % 2 == 0 else list(range(0, adim, 2)) + [adim]:
+            p, f, s = D[sira[i]]
+            q = p + s * yan * KORIDOR_YARI
+            uc.append(q)
+            if i < adim:
+                cizgili_direk(n, q.x, q.y, -3.0, 10.6, 0.17, 1.7, 5)
+                n.kure((q.x, q.y, 10.85), 0.27, "D13.2", 1)
+        for a, b in zip(uc, uc[1:]):
+            boy = (b - a).length
+            say = max(3, round(boy / 1.9))
+            P = [a.lerp(b, i / say) + Vector((0, 0, 10.1 - 1.5 * 4 * (i / say) * (1 - i / say))) for i in range(say + 1)]
+            n.boru(P, 0.035, "D13.7", 3)
+            for i in range(say):
+                c, d = P[i].lerp(P[i + 1], 0.14), P[i].lerp(P[i + 1], 0.86)
+                e = (c + d) / 2 + Vector((0, 0, -1.25))
+                n.yaprak([c, d, e], flama[i % 6])
+
+    # Kıyıda iri kayalar, tepede dengede duran taşlar ve kuru çalılar
+    for i in range(1, adim, 3):
+        for yan in (-1, 1):
+            p, f, s = D[sira[i]]
+            q = p + s * yan * g.uniform(19.4, 21.0) + f * g.uniform(-3, 3)
+            b = g.uniform(1.4, 3.0)
+            n.kaya((q.x, q.y, 0.7), (b * 1.3, b, b * g.uniform(0.6, 1.0)), ["D4.6", "D4.8", "D4.9"], tohum=g.randrange(9999), kes=6, bol=2, don=(0, 0, g.uniform(0, 360)))
+            if i % 2:
+                q = p + s * yan * g.uniform(32, 37)
+                h = 28.5 + g.uniform(0, 1.5)
+                b = g.uniform(3.0, 5.0)
+                n.kaya((q.x, q.y, h), (b, b, b * 1.2), ["D4.6", "D8.11", "D4.8"], tohum=g.randrange(9999), kes=6, bol=2)
+                n.kaya((q.x, q.y, h + b * 1.05), (b * 1.6, b * 1.4, b * 0.6), ["D4.9", "D4.10"], tohum=g.randrange(9999), kes=6, bol=2)
+            elif g.random() < 0.7:
+                q = p + s * yan * 18.6
+                cali_kuru(n, (q.x, q.y, 1.0), 1.1, g.randrange(9999))
+    n.bitir_esya(pivot=(0, 0, 0), butce=9000)
+
+
+for _i in range(KORIDOR_PARCA):
+    URET["KanyonParkuru%02d" % (_i + 1)] = (lambda k: lambda: koridor_parcasi(k))(_i)
+
+
+def kaya_blok(n, x0, x1, y, zs, nx, tohum, kenar=(0.0, 0.0), ust_oyna=1.0):
+    """Katmanlı kaya duvarı. kenar: sol ve sağ yüzün içe gürültüsü; 0 ise yüz dümdüz kalır (geçidin kenarı)."""
+    g = random.Random(tohum)
+    ton = ["D4.6", "D4.8", "D8.13", "D4.9", "D8.12", "D4.7", "D4.10", "D8.11"]
+    xs, nz = [x0 + (x1 - x0) * i / nx for i in range(nx + 1)], len(zs)
+    V, ix = [], {}
+    ust = [g.uniform(-1.0, 1.0) * ust_oyna for _ in xs]
+    # Ön ve arka yüzde ayaklar ve yarıklar: sütun sütun girinti, kat kat çıkıntı (geçidin kenarında yok)
+    kab = {yuz: [0.0 if kenar == (0.0, 0.0) and i in (0, nx) else (0.55 if (i + (yuz < 0)) % 2 else -0.45) + g.uniform(-0.2, 0.2) for i in range(nx + 1)] for yuz in (1, -1)}
     for yuz in (1, -1):
         for j, z in enumerate(zs):
             for i, x in enumerate(xs):
-                px = x + (g.uniform(-0.12, 0.12) if 0 < i < nx - 1 else (g.uniform(-0.35, 0.35) if 0 < j < nz - 1 else 0))
-                pz = z + (g.uniform(-0.18, 0.18) if 0 < j < nz - 1 else 0)
-                if j == nz - 1:
-                    pz -= (0.0, 0.7, 0.2, 0.9, 0.3, 0.0, 0.5, 0.1, 0.8, 0.2, 0.6, 0.35)[i]
-                d = derin(x, z)
+                px = x + (g.uniform(0, kenar[0]) if i == 0 else -g.uniform(0, kenar[1]) if i == nx else g.uniform(-0.4, 0.4))
+                pz = z + (ust[i] if j == nz - 1 else g.uniform(-0.25, 0.25) if j else 0)
+                d = y * (1.0 - 0.10 * (j % 2) - 0.22 * j / nz) + g.uniform(-0.25, 0.05) + kab[yuz][i] * (1.0 - 0.5 * j / nz)
                 ix[(yuz, i, j)] = len(V)
-                V.append((px, yuz * (d + (g.uniform(-0.2, 0.0) if d > 1 else g.uniform(-0.12, 0.12))), pz))
-    ton = ["D4.6", "D4.8", "D4.9", "D8.12", "D6.6", "D4.7", "D4.9", "D8.13"]
+                V.append((px, yuz * d, pz))
     F, C = [], []
     for yuz in (1, -1):
         for j in range(nz - 1):
-            for i in range(nx - 1):
+            for i in range(nx):
                 F.append((ix[(yuz, i, j)], ix[(yuz, i + 1, j)], ix[(yuz, i + 1, j + 1)], ix[(yuz, i, j + 1)]))
-                xm, zm = (xs[i] + xs[i + 1]) / 2, zs[j]
-                oyuk = 1.75 < abs(xm) < 5.15 and derin((-1 if xm < 0 else 1) * 3.4, zs[j + 1]) < 1
-                C.append(("D4.6" if j % 2 else "D8.11") if oyuk else ton[j])
+                C.append(ton[j % 8])
     for j in range(nz - 1):
-        for i in (0, nx - 1):
+        for i in (0, nx):
             F.append((ix[(1, i, j)], ix[(1, i, j + 1)], ix[(-1, i, j + 1)], ix[(-1, i, j)]))
-            C.append(ton[j])
-    for i in range(nx - 1):
+            C.append(ton[j % 8])
+    for i in range(nx):
         for j, h in ((0, "D4.6"), (nz - 1, "D4.10")):
             F.append((ix[(1, i, j)], ix[(1, i + 1, j)], ix[(-1, i + 1, j)], ix[(-1, i, j)]))
             C.append(h)
     n.ag(V, F, lambda i: C[i])
-    n.bitir_esya(pivot="merkez", olcu=(14, 4, 12), butce=500)
+    # Dipte suya oturan kayalar, tepede birkaç taş
+    for i in range(nx):
+        x = xs[i] + (x1 - x0) / nx * g.uniform(0.3, 0.7)
+        s = 1 if i % 2 else -1
+        b = g.uniform(1.6, 2.8)
+        if abs(x) - b * 0.7 > min(abs(x0), abs(x1)):
+            n.kaya((x, s * (y + 0.1), -0.7), (b * 1.4, b, b * g.uniform(0.7, 1.2)), ["D4.6", "D4.7", "D8.11"], tohum=g.randrange(9999), kes=6, bol=2, don=(0, 0, g.uniform(-25, 25)))
+        if i % 3 == 1:
+            n.kaya((x, 0, zs[-1] - 0.9), (b * 1.1, b * 0.8, b * 0.9), ["D4.8", "D4.10"], tohum=g.randrange(9999), kes=6, bol=2, don=(0, 0, g.uniform(0, 90)))
 
 
-# ---------------------------------------------------------------- Sıcak hava balonu
+def koridor_sutunu(ad, prof, tohum, butce, sapka=True):
+    """Peri bacası: yatay katmanlı gövde, tepesinde dengede duran kaya."""
+    n = Esya(ad, tohum)
+    g = random.Random(tohum)
+    K = 10
+    kay = [g.uniform(0.92, 1.08) for _ in range(K)]
+    P, jit = [], []
+    for (z0, r0), (z1, r1) in zip(prof, prof[1:]):
+        u = [g.uniform(0.95, 1.06) for _ in range(K)]
+        P += [(max(r0, r1) * 1.03, z0), ((r0 + r1) / 2 * 0.95, z1 - 0.22)]
+        jit += [u, u]
+    P.append((0, prof[-1][0]))
+    jit.append(None)
+    ton = ["D4.6", "D4.8", "D8.12", "D4.9", "D8.11", "D4.7", "D8.13", "D4.9"]
+    n.don_yuz(P, K, lambda j, i: ton[j // 2 % 8] if j % 2 == 0 else "D4.10",
+              bicim=lambda j, i, a, r, z: (r * kay[i] * (jit[j][i] if jit[j] else 1), z + (0.25 * math.sin(a * 2 + j * 0.6) if jit[j] and j else 0)))
+    z, r = prof[-1]
+    if sapka:
+        n.kaya((0, 0, z - 0.5), (r * 3.3, r * 2.9, r * 1.5), ["D4.6", "D4.7", "D4.8"], tohum=tohum + 3, kes=8, bol=2, don=(0, 0, g.uniform(0, 90)))
+        cali_kuru(n, (r * 0.3, 0.1, z - 0.5 + r * 1.35), 1.2, tohum)
+    else:
+        cali_kuru(n, (0.4, -0.3, z - 0.2), 1.5, tohum)
+        n.kaya((-r * 0.45, r * 0.2, z - 0.3), (r * 0.9, r * 0.8, r * 0.7), ["D4.8", "D4.10"], tohum=tohum + 5, kes=6, bol=2)
+    # Uçuş yüksekliğinde uyarı kuşağı: engelin nerede bittiği uzaktan okunur
+    rr = max(q[1] for q in prof if 5 <= q[0] <= 11) * 1.09
+    n.don_yuz([(rr * 0.72, 7.0), (rr, 7.2), (rr + 0.06, 7.3), (rr + 0.06, 8.7), (rr, 8.8), (rr * 0.72, 9.0)], 20,
+              lambda j, i: ("D13.0" if i // 2 % 2 else "D13.7") if j in (1, 2, 3) else "D3.0")
+    # Dipte suya oturan kayalar
+    r0 = prof[1][1]
+    for i in range(5):
+        a = TAU * i / 5 + g.uniform(-0.3, 0.3)
+        b = r0 * g.uniform(0.55, 0.85)
+        n.kaya((math.cos(a) * r0 * 1.02, math.sin(a) * r0 * 1.02, -0.6), (b * 1.3, b, b * g.uniform(0.7, 1.1)), ["D4.6", "D4.7", "D8.11"],
+               tohum=g.randrange(9999), kes=6, bol=2, don=(0, 0, g.uniform(0, 360)))
+    n.bitir_esya(pivot=(0, 0, 0), butce=butce)
+
+
 @model
-def SicakBalonEngel01():
-    n = Esya("SicakBalonEngel01")
-    prof = [(0, 2.12), (0.55, 1.95), (0.74, 2.15), (1.55, 2.8), (2.3, 3.75), (2.62, 4.6), (2.65, 4.95), (2.45, 5.85), (1.85, 6.55), (0.95, 6.9), (0, 7.0)]
-    dil = ["D13.0", "D13.2", "D13.4", "D13.1"]
-    n.don_yuz(prof, 16, lambda j, i: "D11.1" if j == 0 else ("D13.7" if j == 5 else ("D13.12" if j == 1 else dil[(i // 2) % 4])))
-    n.don_yuz([(0.55, 6.86), (0.45, 7.02), (0, 7.04)], 8, "D13.7")
+def KoridorSutun01():
+    koridor_sutunu("KoridorSutun01", [(-4, 3.0), (0.5, 2.7), (3.5, 2.35), (6.5, 2.2), (9.5, 2.15), (12.5, 1.8), (15.5, 1.5), (17.5, 1.7)], 41, 1000)
+
+
+@model
+def KoridorSutun02():
+    koridor_sutunu("KoridorSutun02", [(-4, 4.9), (0.5, 4.5), (4, 4.1), (7, 3.95), (10, 3.9), (13, 3.5), (15.5, 3.7), (17.0, 3.0)], 57, 1000, sapka=False)
+
+
+@model
+def KoridorDuvar01():
+    """Yana yaslanan kaya perdesi: 24 m, açık ucu x = 0'da, gövdesi +x'e uzanır."""
+    n = Esya("KoridorDuvar01", 61)
+    kaya_blok(n, 0.35, 24, 1.9, [-4, 0.4, 3.4, 6.2, 9.4, 12.0, 15.2, 17.6], 7, 63, kenar=(0.0, 0.0), ust_oyna=1.4)
+    cizgili_direk(n, 0.35, 0, -4, 18.6, 0.36, 1.6, 8)
+    n.kure((0.35, 0, 19.1), 0.55, "D13.2", 1)
+    n.yaprak([(0.35, 0, 18.4), (2.6, 0, 17.7), (0.35, 0, 17.0)], "D13.2")
+    cali_kuru(n, (6, 0.2, 17.2), 1.3, 8)
+    cali_kuru(n, (15, -0.2, 17.0), 1.5, 9)
+    n.bitir_esya(pivot=(0, 0, 0), butce=1400)
+
+
+@model
+def KoridorKemer01():
+    """Kaya kemer: 60 m, ortasında 11 m geçit. Yana kaydırılınca da koridoru kapatır; uçları kanyon duvarına girer."""
+    n = Esya("KoridorKemer01", 71)
+    w = 5.5
+    zs = [-4, 0.4, 3.6, 6.8, 10.0, 13.0]
+    kaya_blok(n, w + 0.35, 30, 2.0, zs + [16.2, 19.0], 7, 72, ust_oyna=1.2)
+    kaya_blok(n, -30, -w - 0.35, 2.0, zs + [16.2, 19.0], 7, 73, ust_oyna=1.2)
+    # Üst taş: altı kemer gibi kalkık
+    g = random.Random(74)
+    X = [-7.5, -5.5, -3.2, -1.1, 1.1, 3.2, 5.5, 7.5]
+    alt = [13.2, 14.2, 15.4, 15.9, 15.9, 15.4, 14.2, 13.2]
+    V, F, C = [], [], []
+    for x, z in zip(X, alt):
+        u = 20.2 + 1.2 * math.cos(x * 0.21) + g.uniform(-0.4, 0.4)
+        V += [(x, 1.85, z), (x, 1.75, (z + u) / 2), (x, 1.45, u), (x, -1.45, u), (x, -1.75, (z + u) / 2), (x, -1.85, z)]
+    for i in range(len(X) - 1):
+        for j in range(6):
+            a, b = i * 6 + j, i * 6 + (j + 1) % 6
+            F.append((a, b, b + 6, a + 6))
+            C.append(("D8.12", "D4.9", "D4.10", "D4.9", "D8.12", "D4.6")[j])
+    F += [tuple(range(6)), tuple(range(len(V) - 6, len(V)))]
+    C += ["D4.7", "D4.7"]
+    n.ag(V, F, lambda i: C[i])
     for s in (-1, 1):
-        for t in (-1, 1):
-            n.boru([(s * 0.50, t * 0.50, 0.86), (s * 0.43, t * 0.43, 2.05)], 0.028, "D3.1", 4)
-    n.kutu((0, 0, 0.42), (1.12, 1.12, 0.78), "D5.8", pah=0.08, konik=(1.1, 1.1))
-    n.kutu((0, 0, 0.83), (1.34, 1.34, 0.13), "D5.6", pah=0.045)
-    n.kutu((0, 0, 0.08), (1.2, 1.2, 0.1), "D5.6", pah=0.03)
-    for i in (-1, 0, 1):
-        for d in (0, 90, 180, 270):
-            with n.yer((0, 0, 0), (0, 0, d)):
-                n.kutu((i * 0.33, 0.590, 0.45), (0.11, 0.05, 0.62), "D5.7")
-    n.kutu((0, 0, 1.55), (0.34, 0.34, 0.16), "D11.2", pah=0.03)
-    n.don_yuz([(0, 1.62), (0.14, 1.72), (0.09, 1.9), (0, 2.08)], 6, ["D14.10", "D14.9", "D14.1"])
+        cizgili_direk(n, s * (w + 0.35), 0, -4, 13.4, 0.36, 1.6, 8)
+        n.kure((s * (w + 0.35), 0, 13.7), 0.5, "D13.2", 1)
+    # Geçidin üstünde aşağı bakan ok flamaları
+    for i, x in enumerate((-2.4, 0, 2.4)):
+        z = 14.9 if x else 15.5
+        n.yaprak([(x - 0.95, 2.0, z), (x + 0.95, 2.0, z), (x, 2.0, z - 1.9)], ("D13.2", "D13.0", "D13.2")[i], kal=0.05)
+        n.yaprak([(x - 0.95, -2.0, z), (x + 0.95, -2.0, z), (x, -2.0, z - 1.9)], ("D13.2", "D13.0", "D13.2")[i], kal=0.05)
+    cali_kuru(n, (-12, 0, 18.7), 1.6, 5)
+    cali_kuru(n, (14, 0, 18.7), 1.4, 6)
+    n.bitir_esya(pivot=(0, 0, 0), butce=2400)
+
+
+@model
+def KoridorSal01():
+    """Yana kayan sal: üstünde çizgili tahta perde ve uyarı fenerleri. 8 m geniş."""
+    n = Esya("KoridorSal01", 81)
+    for i in range(6):
+        n.kutu((0, -1.75 + i * 0.7, 0.62), (8.4, 0.62, 0.22), ("D3.2", "D3.3", "D3.1")[i % 3], pah=0.03)
+    for x in (-3.0, 0, 3.0):
+        n.don_yuz([(0, -2.2), (0.55, -2.2), (0.68, -1.1), (0.68, 1.1), (0.55, 2.2), (0, 2.2)], 10, ["D11.1", "D13.5", "D13.7", "D13.5", "D11.1"], M=Matrix.Translation((x, 0, 0.0)) @ R(x=90))
+    for x in (-3.8, 0, 3.8):
+        n.kutu((x, 0, 6.8), (0.34, 0.34, 12.6), "D3.1", pah=0.04)
+        for s in (-1, 1):
+            n.boru([(x, s * 1.7, 0.7), (x, s * 0.1, 5.4)], 0.11, "D3.2", 5)
+    # Çizgili tahtalar: uçuş yüksekliğini ortalar
+    for i in range(6):
+        z = 3.5 + i * 1.75
+        for s in (-1, 1):
+            for k in range(8):
+                x0, x1 = -4.1 + k * 1.025, -4.1 + (k + 1) * 1.025
+                e = 0.42 * s
+                n.ag([(x0 + e, s * 0.24, z - 0.42), (x1 + e, s * 0.24, z - 0.42), (x1 - e, s * 0.24, z + 0.42), (x0 - e, s * 0.24, z + 0.42)],
+                     [(0, 1, 2, 3) if s < 0 else (3, 2, 1, 0)], ("D13.0", "D13.7")[(k + i) % 2], kapali=False)
+        n.kutu((0, 0, z), (8.1, 0.40, 0.80), "D3.4", pah=0.02)
+    for x in (-3.8, 3.8):
+        n.don_yuz([(0.16, 13.1), (0.36, 13.25), (0.36, 13.8), (0.12, 14.05), (0, 14.1)], 8, ["D11.1", "D14.6", "D11.1", "D11.1"], M=Matrix.Translation((x, 0, 0)))
+    n.boru([(0, 0, 13.1), (0, 0, 15.6)], 0.07, "D13.7", 5)
+    n.yaprak([(0, 0, 15.5), (1.9, 0, 14.9), (0, 0, 14.3)], "D13.2", kal=0.03)
+    n.bitir_esya(pivot=(0, 0, 0), butce=1400)
+
+
+@model
+def KoridorKapi01():
+    """Başlangıç ve tur kapısı: iki çizgili kule ve damalı pankart."""
+    n = Esya("KoridorKapi01", 91)
     for s in (-1, 1):
-        n.boru([(s * 0.47, 0.47, 1.55), (s * 0.47, -0.47, 1.55)], 0.022, "D11.2", 3)
-        n.boru([(-0.47, s * 0.47, 1.55), (0.47, s * 0.47, 1.55)], 0.022, "D11.2", 3)
-    for d in (0, 90, 180):                                                   # sepette kum torbaları
-        with n.yer((0, 0, 0), (0, 0, d + 45)):
-            n.don_yuz([(0, 0.2), (0.13, 0.3), (0.1, 0.48), (0.03, 0.55), (0.03, 0.8)], 6, "D5.2", M=Matrix.Translation((0.86, 0, 0)))
-    n.bitir_esya(pivot="merkez", olcu=(None, None, 7.0), butce=900)
+        x = s * 14.5
+        cizgili_direk(n, x, 0, -4, 19.5, 0.62, 2.0, 8)
+        n.don_yuz([(1.5, 0.2), (1.35, 1.6), (0.7, 2.1)], 8, ["D8.8", "D8.9"], M=Matrix.Translation((x, 0, 0)))
+        n.kure((x, 0, 20.4), 0.95, "D13.2", 2)
+    n.boru([(-14.5, 0, 18.6), (14.5, 0, 18.6)], 0.10, "D13.7", 6)
+    n.boru([(-14.5, 0, 14.6), (14.5, 0, 14.6)], 0.10, "D13.7", 6)
+    nx, nz = 28, 4
+    for i in range(nx):
+        for j in range(nz):
+            x0, x1 = -14 + i, -13 + i
+            sarkma = lambda x: -0.45 * (1 - (x / 14) ** 2)
+            zz = lambda x, k: 14.6 + k + sarkma(x) * (1 - k / nz)
+            P = [(x0, 0, zz(x0, j)), (x1, 0, zz(x1, j)), (x1, 0, zz(x1, j + 1)), (x0, 0, zz(x0, j + 1))]
+            n.yaprak(P, "D13.8" if (i + j) % 2 else "D13.7")
+    for i in range(15):
+        x = -14 + i * 2
+        z = 14.5 - 0.45 * (1 - (x / 14) ** 2)
+        n.yaprak([(x - 0.7, 0, z), (x + 0.7, 0, z), (x, 0, z - 1.3)], ["D13.0", "D13.2", "D13.5", "D13.3"][i % 4])
+    n.bitir_esya(pivot=(0, 0, 0), butce=1500)
 
 
 # ---------------------------------------------------------------- Patron şapkası (yerel: taban z = 0, +Y ön)
@@ -630,6 +893,48 @@ def PatronSapkasi01():
             for dx in (-0.015, 0.015):
                 n.kutu((dx, 0, 0), (0.007, 0.008, 0.037), "K4.5")
     n.bitir_esya(pivot=SAPKA_TABAN, karakter=True, yumusak=38, butce=700)
+
+
+# Asistan şapkası (Canberk ve Safa, Oturum 51: Storky sonlarda patron değil asistan olur): alçak kubbeli melon şapka, kırmızı bant,
+# önde küçük altın rozet, solda banda sıkıştırılmış kurşun kalem. Siperi ve bandı patron şapkasıyla aynı ölçüdedir; son süsleri ona da oturur.
+@model
+def AsistanSapkasi01():
+    n = Esya("AsistanSapkasi01")
+    K = 18
+    G, A = "K9.6", "K9.6"                                                    # gövde ve ışık alan tepe
+    with sapka_yeri(n):
+        prof = [(0, -0.004), (0.0735, 0.002), (0.0735, 0.008), (0.0782, 0.008), (0.0790, 0.012), (0.0772, 0.036), (0.0735, 0.038),
+                (0.0768, 0.052), (0.0775, 0.072), (0.0735, 0.092), (0.0640, 0.109), (0.0470, 0.122), (0.0250, 0.129), (0, 0.131)]
+        h = ["K1.1", "K4.0", "K4.2", "K4.2", "K4.2", "K4.2", G, G, G, G, G, A, A]
+        n.don_yuz(prof, K, h, olcek=(1, ORAN))
+        V, F, C = [], [], []                                                 # kıvrık siper
+        kesit = [(0.070, 0.0, 0.0085), (0.098, 0.35, 0.0065), (0.114, 0.95, 0.0085), (0.1205, 1.15, 0.0050), (0.1165, 1.05, -0.0005),
+                 (0.070, 0.0, -0.001)]
+        renk = [G, G, A, A, "K4.0", "K4.0"]
+        m = len(kesit)
+        for i in range(K):
+            a = TAU * i / K
+            for r, kz, dz in kesit:
+                V.append((math.cos(a) * r, math.sin(a) * r * ORAN, siper_z(a) * kz + dz))
+        for i in range(K):
+            j = (i + 1) % K
+            for s in range(m):
+                t = (s + 1) % m
+                F.append((i * m + s, j * m + s, j * m + t, i * m + t))
+                C.append(renk[s])
+        n.ag(V, F, lambda i: C[i])
+        n.silindir(bant_nokta(90, 0.024, -0.002), bant_nokta(90, 0.024, 0.006), 0.0125, "K4.4", 8)          # rozet
+        n.silindir(bant_nokta(90, 0.024, 0.004), bant_nokta(90, 0.024, 0.0078), 0.0072, "K4.5", 8)
+        # kalem: banda sıkışık, arkaya yatık
+        kok, yon = bant_nokta(172, 0.004, 0.0075), Vector((-0.10, -0.52, 1.0)).normalized()
+        def p(t):
+            return tuple(kok + yon * t)
+        n.silindir(p(0.000), p(0.010), 0.0052, "K9.9", 6)                      # silgi
+        n.silindir(p(0.010), p(0.017), 0.0056, "K11.14", 6)                    # bilezik
+        n.silindir(p(0.017), p(0.088), 0.0052, "K9.2", 6)                      # gövde
+        n.boru([p(0.088), p(0.101)], [0.0052, 0.0020], "K12.0", 6)             # yontulmuş uç
+        n.boru([p(0.101), p(0.107)], [0.0020, 0.0004], "K9.14", 6)             # kurşun
+    n.bitir_esya(pivot=SAPKA_TABAN, karakter=True, yumusak=38, butce=900)
 
 
 def tuy(n, kok, yon, boy, en, ic, dis, uc, yan_yon=(0.85, 0.65, 0), dilim=5):
@@ -966,6 +1271,38 @@ def OrdekYavrusu01():
                  0.014, "K14.1", c=(0, 0, 0.007))
     n.boru([(0, 0.05, 0.245), (0.004, 0.038, 0.272), (0.008, 0.052, 0.283)], [0.011, 0.007, 0.002], A, 4)
     n.bitir_esya(pivot="taban", karakter=True, boy_z=0.28, yumusak=50, butce=350)
+
+
+# Yavrunun açık kanadı: kökü omuzda, +X'e uzanır; Unity'de iki yana takılıp çırpılır (YanYavruHareket.cs)
+@model
+def OrdekKanadi01():
+    n = Esya("OrdekKanadi01")
+    A, B = "K12.9", "K12.10"
+    n.prizma([(0, 0.044), (0.055, 0.054), (0.112, 0.034), (0.150, -0.004), (0.128, -0.036), (0.108, -0.030), (0.092, -0.060), (0.070, -0.048),
+              (0.050, -0.068), (0.030, -0.050), (0, -0.052)][::-1], 0.010, B, c=(0, 0, 0))
+    n.prizma([(-0.004, 0.036), (0.052, 0.046), (0.098, 0.027), (0.112, 0.004), (0.080, -0.018), (0.040, -0.026), (-0.004, -0.030)][::-1], 0.020, A, c=(0, 0, 0))
+    n.bitir_esya(pivot=(0, 0, 0), karakter=True, yumusak=40, butce=120)
+
+
+# ---------------------------------------------------------------- Meşale (Rookstone konserinin kalıcı hâli)
+@model
+def Mesale01():
+    n = Esya("Mesale01", 3)
+    n.don_yuz([(0, 0), (0.17, 0), (0.17, 0.05), (0.075, 0.12), (0.062, 0.14)], 8, ["D11.1", "D11.1", "D11.0", "D11.0"])            # demir ayak
+    n.don_yuz([(0.052, 0.10), (0.044, 0.75), (0.050, 1.46)], 7, "D3.1", faz=0.3)                                                # direk
+    for z in (0.52, 1.02):
+        n.don_yuz([(0.050, z), (0.062, z + 0.008), (0.062, z + 0.042), (0.050, z + 0.05)], 7, "D11.1", faz=0.3)                     # bilezik
+    n.don_yuz([(0, 1.40), (0.060, 1.42), (0.135, 1.56), (0.150, 1.66), (0.128, 1.66), (0.095, 1.60), (0, 1.60)], 8,
+              ["D11.1", "D11.1", "D11.0", "D11.0", "D3.0", "D3.0"])                                                                # sepet
+    for i in range(4):                                                                                                            # sepetin çubukları
+        a = TAU * (i + 0.5) / 4
+        n.boru([(math.cos(a) * 0.140, math.sin(a) * 0.140, 1.62), (math.cos(a) * 0.165, math.sin(a) * 0.165, 1.74), (math.cos(a) * 0.150, math.sin(a) * 0.150, 1.80)],
+               [0.012, 0.012, 0.006], "D11.1", 4)
+    for x, y, r, z, renk in ((0, 0, 0.105, 0.44, "D13.1"), (0.052, 0.030, 0.066, 0.30, "D13.0"), (-0.048, 0.040, 0.062, 0.26, "D13.0"),
+                             (0.004, -0.056, 0.060, 0.27, "D13.2")):                                                              # alev dilleri
+        n.don_yuz([(0, 1.58), (r * 0.72, 1.60), (r, 1.60 + z * 0.30), (r * 0.55, 1.60 + z * 0.66), (0, 1.60 + z)], 6, renk,
+                  M=Matrix.Translation((x, y, 0)))
+    n.bitir_esya(pivot=(0, 0, 0), butce=520)
 
 
 # ---------------------------------------------------------------- Tablo çerçevesi, kemer kapağı, X, harita

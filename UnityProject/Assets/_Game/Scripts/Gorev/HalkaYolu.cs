@@ -119,6 +119,9 @@ public class HalkaYolu : MonoBehaviour
         for (int i = 0; parlama != null && i < parlama.Length; i++) parlama[i] = 0f;
     }
 
+    // Test: bütün halkalar geçilmiş sayılır
+    public void TestBitir() => No = Gecilen = halkalar.Length;
+
     void Update()
     {
         Vector3 yer = leylek.Merkez, eski = onceki;

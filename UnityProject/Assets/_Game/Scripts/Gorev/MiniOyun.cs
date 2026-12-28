@@ -15,6 +15,8 @@ public abstract class MiniOyun : MonoBehaviour
     // Sonuç
     public int Puan { get; protected set; }
     public bool Bitti { get; protected set; }
+    // Test: oyun o anki puanla biter
+    public void TestBitir() => Bitti = true;
     // Oyuncu alandan çok uzaklaştı: oyun iptal olur, Storky olduğu yerde kalır (Safa, Oturum 50)
     public virtual bool Uzakta => false;
 

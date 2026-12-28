@@ -22,7 +22,7 @@ public partial class GorevYonetici
     [SerializeField] float yanYavruYuksekligi = 6f, yanYavruHizi = 13f, yanKopmaHizi = 17f, yanKopmaSuresi = 1f;
     [SerializeField] Vector3 yanLimanYeri = new Vector3(-2415f, 0f, -380f);
     [Tooltip("Güvercin hızı (m/s): sakin, kaçarken, yorgunken.")]
-    [SerializeField] Vector3 yanGuvercinHizlari = new Vector3(10f, 17f, 8f);
+    [SerializeField] Vector3 yanGuvercinHizlari = new Vector3(9f, 15f, 7f);
     [SerializeField] float yanYakalamaUzakligi = 4.5f, yanYakalamaSuresi = 1f, yanBelirmeUzakligi = 130f;
     [SerializeField] float yanOmarHizi = 15.5f;
 
@@ -43,10 +43,10 @@ public partial class GorevYonetici
         var omar = new Is { no = 6, tur = IsTuru.Acik, kisi = "Omar01", yer = o.position + o.right * 2.5f, yon = o.eulerAngles.y, acilis = 3, tanis = YanOmarTanis, oyun = YanOmar };
         l.Add(omar);
 
-        // Ana görevlerde avluda zaten bir Omar var: bekleyen o sırada ortada durmaz
+        // Bekleyen Omar ortada durmaz: ana görevde avluda zaten bir Omar varken, biten görevden kalan Omar gidene kadar ve yarış bittikten sonra
         var ikiz = gameObject.AddComponent<YanKisiYeri>();
         ikiz.bul = () => omar.nesne != null ? omar.nesne.transform : null;
-        ikiz.etkin = () => !serbestGun && (yanYarista || suren != omar);
+        ikiz.etkin = () => yanYarista && !serbestGun || suren != omar && (omar.Bitti || !serbestGun || KalanVar("Omar01"));
         ikiz.hedef = asil => asil + Vector3.down * 300f;
     }
 
@@ -115,6 +115,7 @@ public partial class GorevYonetici
                     sure = 0f;
                 }
                 HedefGoster(hedefler[i], tunekler[i], 1.5f, yaricaplar[i], i + 1);
+                if (Gec()) { TestYerde(tunekler[i]); break; }
                 ekran.GostergeVer(sure > 0f ? sure / yanTunemeSuresi : (float?)null, "yan.1.h.dur");
                 yield return null;
             }
@@ -290,6 +291,7 @@ public partial class GorevYonetici
         while (uyanan < adet)
         {
             if (!Serbest) { yield return null; continue; }
+            if (Gec()) break;
             if (!Yaniyor) kalan -= Time.deltaTime;
             if (kalan <= 0f)
             {
@@ -375,6 +377,7 @@ public partial class GorevYonetici
         while (true)
         {
             if (!Serbest) { yield return null; continue; }
+            if (Gec()) { TestYerde(Zemin(kapi + Vector3.forward * 3f)); break; }
             Vector3 p = leylek.transform.position;
             LeylekHareket.Durum d = leylek.AnlikDurum;
             giris.ziplamaKapali = giris.itmeKapali = havada;
@@ -465,6 +468,7 @@ public partial class GorevYonetici
         YanIskele(ev, out Vector3 iskele, out _);
 
         var yavrular = new Transform[adet];
+        var hareketler = new YanYavruHareket[adet];
         float[] acilar = { 20f, 95f, 170f, 245f, 320f }, uzakliklar = { 35f, 55f, 75f, 95f, 60f };
         for (int i = 0; i < adet; i++)
         {
@@ -473,9 +477,11 @@ public partial class GorevYonetici
             {
                 p = ev + YanAci(acilar[i] + deneme * 17f) * uzakliklar[i];
                 p.y = YanYuzey(p.x, p.z, 200f);
-                if (Mathf.Abs(p.y - ev.y) < 5f) break;
+                if (p.y > 0.3f && Mathf.Abs(p.y - ev.y) < 5f) break;        // suda beklemez
             }
             yavrular[i] = YanYavru(p, acilar[i] + 180f);
+            hareketler[i] = yavrular[i].gameObject.AddComponent<YanYavruHareket>();
+            hareketler[i].Kur(() => Koy("OrdekKanadi01", Vector3.zero, 0f).transform, i * 0.37f);
         }
 
         var durum = new int[adet];          // 0 bekliyor, 1 peşinde, 2 iskelede
@@ -488,6 +494,7 @@ public partial class GorevYonetici
         while (evde < adet)
         {
             if (!Serbest) { yield return null; continue; }
+            if (Gec()) break;
             Vector3 s = leylek.transform.position;
             if (dolu == 0 || Yatay(s - iz[bas]) > 0.5f)
             {
@@ -510,11 +517,12 @@ public partial class GorevYonetici
             {
                 hizli = 0f;
                 durum[sira[sira.Count - 1]] = 0;
+                hareketler[sira[sira.Count - 1]].Git(YanInis(yavrular[sira[sira.Count - 1]].position), false);
                 sira.RemoveAt(sira.Count - 1);
                 ekran.Bildir("yan.4.ad", "yan.4.h.koptu");
             }
 
-            for (int k = 0; k < sira.Count; k++) YanYavruYurut(yavrular[sira[k]], YanIzde(iz, bas, dolu, s, (k + 1) * 1.3f), 15f, sira[k]);
+            for (int k = 0; k < sira.Count; k++) hareketler[sira[k]].Git(YanIzde(iz, bas, dolu, s, (k + 1) * 1.3f), !Yerde);
             for (int k = sira.Count - 1; k >= 0; k--)
             {
                 if (Yatay(yavrular[sira[k]].position - iskele) > 8f) continue;
@@ -528,9 +536,8 @@ public partial class GorevYonetici
             float enYakin = 120f * 120f;
             for (int i = 0; i < adet; i++)
             {
-                if (durum[i] == 2) YanYavruYurut(yavrular[i], YanYuva(iskele, i), 5f, i);
+                if (durum[i] == 2) hareketler[i].Git(YanYuva(iskele, i), false);
                 if (durum[i] != 0) continue;
-                YanYavruYurut(yavrular[i], yavrular[i].position, 0f, i);
                 float u = (yavrular[i].position - s).sqrMagnitude;
                 if (u < enYakin) { enYakin = u; yakin = i; }
             }
@@ -550,8 +557,7 @@ public partial class GorevYonetici
         ekran.PuanVer(null, null);
         for (int i = 0; i < adet; i++)
         {
-            yavrular[i].position = YanYuva(iskele, i);
-            yavrular[i].rotation = Quaternion.LookRotation(Duz(ev - iskele) + Vector3.forward * 0.01f);
+            hareketler[i].Kon(YanYuva(iskele, i), Quaternion.LookRotation(Duz(ev - iskele) + Vector3.forward * 0.01f));
         }
         Vector3 altinci = YanYuva(iskele, adet);
         YanYavru(altinci, YanYon(ev - iskele));
@@ -622,21 +628,8 @@ public partial class GorevYonetici
         return once;
     }
 
-    // Animasyonsuz yavru: yürürken zıplar ve sallanır, dururken hafif oynar
-    static void YanYavruYurut(Transform y, Vector3 hedef, float hiz, int sira)
-    {
-        Vector3 p = y.position, d = Duz(hedef - p);
-        float m = d.magnitude;
-        bool yurur = hiz > 0f && m > 0.15f;
-        if (yurur)
-        {
-            p += d / m * Mathf.Min(m, hiz * Time.deltaTime);
-            y.rotation = Quaternion.LookRotation(d) * Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * 11f + sira) * 9f);
-        }
-        float oynama = yurur ? Mathf.Abs(Mathf.Sin(Time.time * 11f + sira)) * 0.14f : Mathf.Abs(Mathf.Sin(Time.time * 3f + sira)) * 0.04f;
-        p.y = YanYuzey(p.x, p.z, p.y + 2.5f) + oynama;
-        y.position = p;
-    }
+    // Kopan yavru altındaki zemine iner
+    static Vector3 YanInis(Vector3 p) => new Vector3(p.x, YanYuzey(p.x, p.z, p.y + 1f), p.z);
 
     void YanOrdekKalici()
     {
@@ -675,6 +668,7 @@ public partial class GorevYonetici
             while (yakin < yanYakalamaSuresi)
             {
                 if (!Serbest) { yield return null; continue; }
+                if (Gec()) break;
                 float d = Vector3.Distance(leylek.Merkez, g.transform.position);
                 yakin = d < yanYakalamaUzakligi ? yakin + Time.deltaTime : Mathf.Max(0f, yakin - 2f * Time.deltaTime);
                 if (d > yanBelirmeUzakligi) g.Yaklas(leylek.transform.position);
@@ -700,7 +694,7 @@ public partial class GorevYonetici
             var alcak = new Vector3[14];
             for (int i = 0; i < alcak.Length; i++)
             {
-                Vector3 p = yanMeydan + YanAci(i * 360f / alcak.Length) * (i % 2 == 0 ? 40f : 28f);
+                Vector3 p = yanMeydan + YanAci(i * 360f / alcak.Length) * (i % 2 == 0 ? 39f : 32f);
                 alcak[i] = new Vector3(p.x, Mathf.Max(yanMeydan.y + 4f, Ust(p.x, p.z).y + 1.5f), p.z);
             }
             return YanYolYukselt(alcak, 1.2f);
@@ -717,10 +711,10 @@ public partial class GorevYonetici
             return YanYolYukselt(dik, 2f);
         }
         Vector3 orta = YanAcikSu(yanLimanYeri, 45f);
-        var su = new Vector3[10];
+        var su = new Vector3[8];
         for (int i = 0; i < su.Length; i++)
         {
-            Vector3 p = orta + YanAci(i * 36f) * (i % 2 == 0 ? 40f : 13f);
+            Vector3 p = orta + YanAci(i * 45f) * (i % 2 == 0 ? 40f : 21f);
             su[i] = new Vector3(p.x, Mathf.Max(0f, Ust(p.x, p.z).y) + 2.5f, p.z);
         }
         return su;
@@ -827,6 +821,7 @@ public partial class GorevYonetici
                     ekran.Bildir("yan.6.ad", "yan.6.h.dondun");
                 }
                 if (dondu && Yerde && Yatay(p - avlu.position) < 8f) { kazandi = true; break; }
+                if (Gec()) { TestYerde(avlu.position); kazandi = true; break; }
                 if (rakip.Kondu) break;
                 if (dondu) HedefGoster("yan.6.h.avlu", avlu.position, 2f, 8f);
                 else HedefGoster("yan.6.h.fener", yanFener + Vector3.up * 28f, 0f);

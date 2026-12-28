@@ -156,7 +156,7 @@ public partial class GorevYonetici
         var iz = new GameObject("LimanIzi").AddComponent<YanLimanIzi>();
         iz.transform.SetParent(gecici, false);
         iz.yer = yol[0];
-        iz.Kur(halkaMalzemesi);
+        iz.Kur(halkaMalzemesi, golgeMalzemesi);
         gorevYazisi = "yan.7.ipucu";
         yaziBitis = Time.time + 16f;
 
@@ -175,6 +175,14 @@ public partial class GorevYonetici
                 {
                     yield return null;
                     if (!Serbest) continue;
+                    if (Gec())
+                    {
+                        bulundu = true;
+                        u = hedef;
+                        iz.yer = YanIkiYardim.Nokta(yol, u);
+                        TestHavada(iz.yer + new Vector3(-30f, 9f, 0f), iz.yer);
+                        break;
+                    }
                     bool yakin = IzinUstunde(iz.yer);
                     bulundu |= yakin;
                     kayip = yakin ? 0f : kayip + Time.deltaTime;
@@ -199,6 +207,7 @@ public partial class GorevYonetici
                 {
                     yield return null;
                     if (!Serbest) continue;
+                    if (Gec()) { bakma = a.bakmaSuresi; break; }
                     aci += Time.deltaTime * 40f;
                     Vector3 yeni = orta + YanIkiYardim.Yon(aci) * 2.5f;
                     iz.yon = YanIkiYardim.Yon(aci + 90f);
@@ -311,6 +320,7 @@ public partial class GorevYonetici
                 yield return null;
                 Camera k = Camera.main;
                 if (!Serbest || k == null) continue;
+                if (Gec()) { TestHavada(noktalar[no], bakilan[no]); break; }
                 float konum = Mathf.InverseLerp(a.sifirKonum, a.tamKonum, Vector3.Distance(leylek.Merkez, noktalar[no]));
                 float aci = Mathf.InverseLerp(a.sifirAci, a.tamAci, Vector3.Angle(k.transform.forward, bakilan[no] - noktalar[no]));
                 float uyum = konum * aci;
@@ -398,6 +408,7 @@ public partial class GorevYonetici
             {
                 yield return null;
                 if (!Serbest) continue;
+                if (Gec()) break;
                 HedefGoster(hedefYazisi, cerceve.position, olcu.y * 0.5f + 0.6f);
                 Vector3 yerel = cerceve.InverseTransformPoint(leylek.Merkez);
                 bool kadrajda = Mathf.Abs(yerel.x) <= olcu.x * 0.5f + 0.3f && Mathf.Abs(yerel.y) <= olcu.y * 0.5f + 0.3f && Mathf.Abs(yerel.z) <= a.kadrajDerinligi * 0.5f;
@@ -542,6 +553,7 @@ public partial class GorevYonetici
                 continue;
             }
             if (!Serbest) continue;
+            if (Gec()) break;
 
             Vector3 fark = leylek.Merkez - bas;
             float boy = Vector3.Dot(fark, ileri), yanal = Vector3.Dot(fark, sag);
@@ -732,6 +744,7 @@ public partial class GorevYonetici
             float dt = Time.deltaTime;
             Vector3 p = leylek.Merkez;
             if (!Serbest || dt <= 0f) { onceki = p; continue; }
+            if (Gec()) break;
             Vector3 hizi = (p - onceki) / dt;
             float u = p.x - orta.x, v = p.z - orta.z, h = p.y - orta.y;
 
@@ -919,6 +932,7 @@ public partial class GorevYonetici
             float donen = Mathf.DeltaAngle(oncekiYaw, yaw);
             oncekiYaw = yaw;
             if (!Serbest || dt <= 0f) continue;
+            if (Gec()) break;
             Vector3 p = leylek.transform.position;
             float uzak = Yatay(p - meydan);
 

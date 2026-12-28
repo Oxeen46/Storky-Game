@@ -55,7 +55,7 @@ public partial class GorevYonetici
     }
 
     static int BitenAna => Aktif == null ? 0 : Aktif.Simdi >= hikayeBitti ? anaSayisi : Mathf.Max(0, Aktif.Simdi / 10 - 1);
-    bool AcikMi(Is i) => Simdi != yok && Simdi >= 20 && BitenAna >= i.acilis;
+    bool AcikMi(Is i) => i == suren || Simdi != yok && Simdi >= 20 && BitenAna >= i.acilis;
 
     // Kalıcılar
     void KalicilariKur()
@@ -103,7 +103,16 @@ public partial class GorevYonetici
             i.nesne.transform.SetParent(verenler, true);
             if (i.tur == IsTuru.Mini) BayragaPipKoy(i);
         }
-        else i.nesne = SahnedeBul(i.kisi);
+        else
+        {
+            i.nesne = SahnedeBul(i.kisi);
+            // Yerde oturanın kökü zeminin altındadır; konuşmaya kalkınca ayağı gömülmesin diye baştan ayakta bekler
+            if (i.nesne != null && i.nesne.TryGetComponent(out Koylu k) && k.durus == "YerdeOturma")
+            {
+                k.DurusVer("Bekleme");
+                k.transform.position = Zemin(k.transform.position);
+            }
+        }
         if (i.nesne == null) { Debug.LogWarning("GorevYonetici: işi veren bulunamadı: " + i.kisi, this); return null; }
         if (i.ad != null && i.nesne.TryGetComponent(out Canli c)) AdVer(c, i.ad);
         return i.nesne;
@@ -175,7 +184,7 @@ public partial class GorevYonetici
         else
         {
             // Panodan alınan işte kart panoda görülmüştür. Kartta "Not now" denen iş de alınmış sayılır, listede durur
-            bool basla = i.tur == IsTuru.Pano || bastan;
+            bool basla = i.tur == IsTuru.Pano || bastan || testHizli;
             if (!bastan) yield return i.tanis(veren);
             if (!basla) yield return kartlar.YanKart(i.no, v => basla = v);
             OyunKaydi.YanAl(i.no);
@@ -408,7 +417,7 @@ public partial class GorevYonetici
     }
 
     // Takılan şapka: hikâye bitince kazanılanlardan seçilir
-    void SapkaUygula() => model.patronSapkasi = OyunKaydi.Sapka;
+    void SapkaUygula() => model.asistanSapkasi = OyunKaydi.Sapka;
     public static void SapkaTak(int no)
     {
         OyunKaydi.SapkaSec(no);

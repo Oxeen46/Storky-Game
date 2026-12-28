@@ -1,5 +1,6 @@
 // Termiğin duvarı (Termik.cs; Safa, Oturum 51): sınırı belli olsun diye saydam bir hava sütunu çizilir.
-// Siluette (kenarda) parlak, ortada neredeyse saydamdır; üzerinde sarmal çizerek yukarı akan rüzgâr telleri ve tabanında sıcak ışık vardır.
+// Kenara doğru hafifçe belirir ve tam kenarda yumuşakça söner (keskin çizgi yoktur), ortada neredeyse saydamdır; üzerinde sarmal çizerek
+// yukarı akan silik rüzgâr telleri vardır. Canberk, Oturum 51: manzarayı kapatmasın, parlak ve keskin durmasın.
 // Nesnenin ölçeği sütunun ölçüsüdür: x ve z yarıçap, y yükseklik (m). uv.x çevredeki yer (0-1).
 Shader "Storky/Termik"
 {
@@ -7,10 +8,10 @@ Shader "Storky/Termik"
     {
         _TabanRenk ("Taban rengi", Color) = (1, 0.86, 0.55, 1)
         _TepeRenk ("Tepe rengi", Color) = (1, 1, 1, 1)
-        _Duvar ("Duvarın dolgunluğu", Range(0, 0.5)) = 0.07
-        _Kenar ("Siluet gücü", Range(0, 1)) = 0.42
-        _Tel ("Rüzgâr teli gücü", Range(0, 1)) = 0.4
-        _Taban ("Taban ışığı", Range(0, 1)) = 0.4
+        _Duvar ("Duvarın dolgunluğu", Range(0, 0.5)) = 0.02
+        _Kenar ("Siluet gücü", Range(0, 1)) = 0.3
+        _Tel ("Rüzgâr teli gücü", Range(0, 1)) = 0.2
+        _Taban ("Taban ışığı", Range(0, 1)) = 0.1
         _Hiz ("Yükselme hızı (m/s)", Float) = 18
         _Egim ("Sarmal eğimi (tel/m)", Float) = 0.045
     }
@@ -81,10 +82,10 @@ Shader "Storky/Termik"
                 float uzak = length(fark);
                 float3 yon = fark / max(uzak, 0.001);
 
-                // Siluet: yatay bakış duvara teğetse parlak. Kamera içerideyken kenar yoktur, duvar düz görünür
+                // Siluet: yatay bakış duvara teğete yaklaştıkça belirir, tam teğette sıfıra iner. Kamera içerideyken kenar yoktur, duvar düz görünür
                 float2 bakis = normalize(yon.xz + 1e-5);
-                half kenar = 1.0 - abs(dot(bakis, normalize(c.normal.xz)));
-                kenar *= kenar;
+                half dik = abs(dot(bakis, normalize(c.normal.xz)));
+                half kenar = (1.0 - dik) * (1.0 - dik), yumusak = smoothstep(0.04, 0.78, dik);
 
                 // Teller: geniş ve ince iki kat, farklı hızda; sarmal çizer
                 float genis = max(floor(cevre / 5.0), 4.0), ince = max(floor(cevre / 1.9), 8.0);
@@ -96,8 +97,8 @@ Shader "Storky/Termik"
 
                 half taban = exp(-y / 7.0) + 0.35 * exp(-y / 30.0);
                 half guc = _Duvar + _Kenar * kenar + _Tel * tel * (0.5 + 0.5 * kenar) + _Taban * taban;
-                // Tabanda zemine, tepede havaya karışır; kameranın dibinde söner
-                guc *= saturate(y / 1.5 + 0.35) * (1.0 - smoothstep(0.62, 1.0, c.uv.y)) * saturate((uzak - 1.5) / 8.0);
+                // Tabanda zemine, tepede havaya karışır; kenarda ve kameranın dibinde söner
+                guc *= yumusak * saturate(y / 5.0 + 0.1) * (1.0 - smoothstep(0.62, 1.0, c.uv.y)) * saturate((uzak - 1.5) / 8.0);
 
                 half3 renk = lerp(_TabanRenk.rgb, _TepeRenk.rgb, saturate(y / 70.0));
                 renk = lerp(renk, renk * half3(0.42, 0.54, 0.86), _StorkyGece);

@@ -78,7 +78,7 @@ Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat e
 
 **Şapka ve ağız (Oturum 49):** kasketi `LeylekUret.py` içindeki `sapka()` kurar; gaga açılınca ağız içi ve dil görünür. Gövde değişince `Storky.fbx`, 19 kadro ve 58 kalabalık leyleği yeniden dışa aktarılır.
 
-**Görev eşyaları (Oturum 49):** emzik, dart tahtası, dev elma ve top, pankart, klinik tabelası gibi eşyalar `GorevEsya.py`'dedir → `Models/Dekor/GorevEsya/`.
+**Görev eşyaları (Oturum 49):** emzik, dart tahtası, dev elma ve top, pankart, klinik tabelası, asistan şapkası, kale ve maket kaleci gibi eşyalar `GorevEsya.py`'dedir → `Models/Dekor/GorevEsya/`. Şapkaların bandı ve siperi aynı ölçüdedir (`sapka_yeri`, `bant_nokta`); süsler hepsine oturur.
 
 Renk, ölçü ve aksesuar `KADRO` sözlüğündedir. Percy'nin ölçüsü farklıdır: klipleri `Percy_Animasyonlar.fbx`, bağlantısı `Percy.overrideController`. Davranış `LeylekNpc`'dedir (Bekleme, Konusma, Calisma, Sevinc; göz kırpma).
 
@@ -166,7 +166,7 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 | Termik | İtme son ~10 m'de söner. |
 | Stamina halkası | Kalın, ortada küçük delik, ince koyu kenar, ışıltı yok; üst yarı açık, alt yarı ana renk, üstte beyaz parlama. Tepeden saat yönünde dolar, her şeyin önünde çizilir. Yetmeyen harekette ~1 sn kırmızı yanıp söner. |
 
-**Termik görünüşü:** üç parça: sınırı gösteren saydam duvar (`Shaders/Termik.shader`, ayarı `Materials/TermikDuvar.mat`), içinde sarmal şeritler (parçacık izi), Storky içerideyken çevresinde hızla yükselen çizgiler. Termik ileri hız vermez; içeride ileri gidiş süzülmenin kendisidir, frenle yerinde yükselinir. Hız eğrisinin x, y ve z'si aynı türde olmalı; yoksa Unity hızı uygulamaz.
+**Termik görünüşü:** üç parça: sınırı gösteren saydam duvar (`Shaders/Termik.shader`, ayarı `Materials/TermikDuvar.mat`), içinde sarmal şeritler (parçacık izi), Storky içerideyken çevresinde hızla yükselen çizgiler. Kenar altı boşta kalan termik zemine kadar uzar (`AltiOlc`). Termik ileri hız vermez; içeride ileri gidiş süzülmenin kendisidir, frenle yerinde yükselinir. Hız eğrisinin x, y ve z'si aynı türde olmalı; yoksa Unity hızı uygulamaz.
 
 ## 4. Arayüz, etkileşim, iç mekân
 
@@ -183,10 +183,11 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
   - **Kaybetme:** aşama `Basarisiz(neden, yeniden)` ile kaybedilir: "Try Again" aşamayı siyah ekranda yeniden kurar, "Give Up" `Birak()` çağırır (iş alınmamış olur, Storky aldığı yere döner). Duraklatmadaki "Restart Mission" `BastanBaslat()`tır. Çarpma kayıp değildir: `Yaniyor` iken süre işlemez, gösterge dolmaz.
   - **Dosyalar:** ana görevler `GorevYonetici.Ana1–4.cs`; yan görev ve mini oyun listesi `.Isler.cs`; içerikleri `.Yan1.cs` (1–6), `.Yan2.cs` (7–12), `.Ada.cs` (13–16), `.Mini.cs`, `.Pano.cs`, `.Emzik.cs`. Metinler `Scripts/Arayuz/Metinler*.cs`.
   - **Yeni yan görev:** `Is` kaydı (veren, yer, açılış, `tanis`, `oyun`, `kalici`) eklenir. `kalici`, biten görevin dünyada bıraktığıdır ve kayıt açılınca yeniden çağrılır. Görev sırasında konan her şey `gecici` altına konur; bitince `GeciciSil` siler.
-  - **Mini oyunlar:** `MiniOyun` tabanından `MiniDart`, `MiniKoridor`, `MiniKurdele`, `MiniTop`; madalya sınırları `.Mini.cs`'te.
+  - **Mini oyunlar:** `MiniOyun` tabanından `MiniDart`, `MiniKoridor`, `MiniKurdele`, `MiniTop`; madalya sınırları `.Mini.cs`'te. `MiniKoridor` kapalı halka bir kanyondur: 9 m'de uçulur, hız 16'dan 38 m/s'ye çıkar, 11 engel düzeni karışık dizilir.
+  - **Test paneli:** `TestPaneli` (F6 / D-pad yukarı) her görevi, sonu ve mini oyunu tek tıkla başlatır, çizgi romanları sırayla gösterir. F8 / D-pad sağ basılı tutulunca `GorevYonetici.Test.cs` sıradaki hedefi geçer; görev adımları bunun için `Gec()`'e bakar. `testSurumu` kapalıyken kurulmaz.
   - **Emzik:** 40 yer `.Emzik.cs`'te; ödül 10, 20, 30, 40'ta. Kanat gücü +%5, vuruş maliyetini düşürür. Altın iğne `LeylekModel.IgneTak`.
   - **Gece ve hava:** `GunSaati.Gec(Vakit)`, `Firtina` (yağmur, şimşek, sönen pencereler), `GeceLambasi` Storky'nin çevresini hafifçe aydınlatır.
-  - **Göreve özel:** `TakipKurye` (Görev 3; fener ışığı: `gorusAcisi`, `taramaAcisi`, `gorusDolma`), `DalgaTehlikesi` (2, 5), `IsikKonisi` (7), `ParasutluKundak` (8), `MatematikParkuru` (9), `AvciHatti` (10), `BalonDemeti` (Görev 2'nin sallanan balonları).
+  - **Göreve özel:** `TakipKurye` (Görev 3; fener ışığı: `gorusAcisi`, `taramaAcisi`, `gorusDolma`), `DalgaTehlikesi` (2, 5), `IsikKonisi` (7), `ParasutluKundak` (8), `MatematikParkuru` (9), `AvciHatti` (10; `huzmeAcisi`), `BalonDemeti` (Görev 2'nin sallanan balonları), `YanYavruHareket` (yan 4: yavru yürür, yüzer, uçar), `YanGuvercin` (yan 5), `YanLimanIzi` ve `Shaders/SuGolgesi.shader` (yan 7), `AdaSuru` (yan 13'ün kuşları).
   - **Ağır yük (Görev 4):** `GorevYonetici` → `agirVurus` 0,74 (çırpış) ve `agirItme` 0,72 (hızlanma); 1 normal uçuştur.
   - **Donan ders (Görev 1):** `DonukDers`; aynı anda tek ders görünür, `gorevDersi` o anki derstir.
   - **Çimde boşluk:** yere konan küçük eşyanın üstünü ot kapatmasın diye `CimCizici.BoslukVer(yer, yarıçap)`; `GeciciSil` kapatır.

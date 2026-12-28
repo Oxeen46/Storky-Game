@@ -129,7 +129,8 @@ public class LeylekNpc : Canli
         bool yurur = hiz > 0.05f;
         karisim = yurur ? yurumeKarisimi : 0f;
         adimHizi = yurur ? hiz / (yurumeDogalHiz * boy) : 1f;
-        if (yurur && tekSeferlik) TavirDegistir(Tavir.Bekleme);
+        // Adım klibi yalnızca bekleme duruşundadır: çalışırken ya da konuşurken yürüyen kaymasın
+        if (yurur && (tekSeferlik || tavir == Tavir.Calisma || tavir == Tavir.Konusma)) TavirDegistir(Tavir.Bekleme);
     }
 
     protected override void HareketiTazele()

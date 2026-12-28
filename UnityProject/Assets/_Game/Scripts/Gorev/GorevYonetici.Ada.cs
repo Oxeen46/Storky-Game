@@ -81,6 +81,16 @@ public partial class GorevYonetici
         return g.AddComponent<T>();
     }
 
+    static readonly string[] suruKuslari = { "Serce01", "Kizilgerdan01", "Calikusu01" };
+
+    AdaSuru AdaSurusu(string ad, float olcu = 1.15f, Transform ust = null)
+    {
+        AdaSuru s = AdaBileseni<AdaSuru>(ad, ust);
+        s.olcu = olcu;
+        s.kalip = i => Koy(suruKuslari[i % suruKuslari.Length], s.transform.position, 0f);
+        return s;
+    }
+
     // Görev bitince ya da bırakılınca çalışır
     void AdaGeri(System.Action geriAl) => AdaBileseni<AdaGeriAl>("GeriAl").geriAl = geriAl;
 
@@ -130,6 +140,7 @@ public partial class GorevYonetici
             while (true)
             {
                 if (!Serbest) { yield return null; continue; }
+                if (Gec()) { TestYerde(Zemin(duraklar[i] + Vector3.forward * 3f)); break; }
                 Vector3 d = leylek.transform.position - duraklar[i];
                 ekran.HedefVer("yan.13.h.ara", null, i + 1);
                 ekran.GostergeVer(1f - Mathf.Clamp01(d.magnitude / nota.menzil), "yan.13.h.tuba");
@@ -235,6 +246,7 @@ public partial class GorevYonetici
         {
             if (!Serbest) { yield return null; continue; }
             HedefGoster("yan.13.h.kemer", yol.Siradaki, 3f, 0f, yol.No, halkalar.Length);
+            if (Gec()) yol.TestBitir();
             ekran.GostergeVer(kemer.Acik ? 1f - kemer.Evre / kemerAcikSuresi : 0f, "yan.13.h.kapak");
             ekran.DunyaYazisi(0, kemer.Evre < 1f ? yol.Siradaki + Vector3.up * 6f : (Vector3?)null, vurus);
             yield return null;
@@ -272,8 +284,7 @@ public partial class GorevYonetici
         yol.kacanGecer = true;
         yol.gorunen = 0;
 
-        AdaSuru seyirci = AdaBileseni<AdaSuru>("Seyirciler");
-        seyirci.malzeme = halkaMalzemesi;
+        AdaSuru seyirci = AdaSurusu("Seyirciler");
         int gelen = 0;
         yol.gecildi = (no, oldu) =>
         {
@@ -285,7 +296,7 @@ public partial class GorevYonetici
             // Her nota bir kuş çağırır
             float k = gelen++ * 0.9f;
             float x = kuleYeri.x + Mathf.Cos(k) * (11f + gelen % 3 * 2f), z = kuleYeri.z + Mathf.Sin(k) * (11f + gelen % 3 * 2f);
-            seyirci.Gonder(halkalar[no].yer + Vector3.up * 25f, Ust(x, z) + Vector3.up * 0.2f);
+            seyirci.Gonder(halkalar[no].yer + Vector3.up * 25f, Ust(x, z));
         };
 
         int gerekli = Mathf.CeilToInt(halkalar.Length * konserGecme), yazilan = -1;
@@ -303,6 +314,7 @@ public partial class GorevYonetici
                     if (yol.gorunen < 3) yol.gorunen++;
                 }
                 HedefGoster("yan.13.h.konser", yol.Siradaki, 4f);
+                if (Gec()) yol.TestBitir();
                 if (yol.Gecilen != yazilan)
                 {
                     yazilan = yol.Gecilen;
@@ -340,13 +352,11 @@ public partial class GorevYonetici
     // Meşaleler yanar; avluda her gün küçük konser, martı pamukla en önde
     void KaleKalici()
     {
-        Color odun = new Color(0.35f, 0.22f, 0.12f), alev = new Color(1.6f, 0.75f, 0.2f);
         for (int i = 0; i < 6; i++)
         {
             float a = i * Mathf.PI / 3f;
             Vector3 p = Zemin(new Vector3(sahneTubacisi.x + 3f + Mathf.Cos(a) * 9f, sahneTubacisi.y, sahneTubacisi.z + Mathf.Sin(a) * 9f));
-            AdaParca(kalicilar, AdaSekil.Kutu, p + Vector3.up * 0.8f, new Vector3(0.18f, 1.6f, 0.18f), odun);
-            AdaParca(kalicilar, AdaSekil.Elmas, p + Vector3.up * 1.85f, new Vector3(0.34f, 0.6f, 0.34f), alev);
+            KaliciKoy("Mesale01", p, i * 60f);
         }
         Vector3 marti = Zemin(sahneTubacisi + new Vector3(3.2f, 0f, -0.5f));
         KalePamuk(KaliciKoy("Marti04", marti, AdaYonu(marti, sahneTubacisi)));
@@ -356,13 +366,13 @@ public partial class GorevYonetici
         nota.malzeme = halkaMalzemesi;
         nota.sabitAralik = 1.2f;
         nota.olcu = 0.7f;
+        nota.halkaGoster = false;       // görevden sonra yerde sarı-beyaz halka kalmasın
 
-        AdaSuru seyirci = AdaBileseni<AdaSuru>("AvluSeyircisi", kalicilar);
-        seyirci.malzeme = halkaMalzemesi;
+        AdaSuru seyirci = AdaSurusu("AvluSeyircisi", 1.1f, kalicilar);
         for (int i = 0; i < 7; i++)
         {
             Vector3 p = Zemin(sahneTubacisi + new Vector3(4.5f + i % 2, 0f, -3f + i));
-            seyirci.Tunet(p + Vector3.up * 0.17f, AdaYonu(p, sahneTubacisi));
+            seyirci.Tunet(p, AdaYonu(p, sahneTubacisi));
         }
     }
 
@@ -456,6 +466,7 @@ public partial class GorevYonetici
                 bool ustunde = Yerde && yakin < 10f && Mathf.Abs(p.y - tepeler[kaya].y) < 8f;
                 nokta.transform.position = p;
                 nokta.konus = ustunde ? seslen : null;
+                if (Gec()) { TestYerde(tepeler[kaya]); seslendi = true; }
                 yield return null;
             }
             nokta.konus = null;
@@ -490,6 +501,7 @@ public partial class GorevYonetici
             while (!YankiHavada)
             {
                 if (Serbest) HedefGoster("yan.14.h.orta", kanyonOrtasi, 0f);
+                if (Gec()) TestHavada(kanyonOrtasi + Vector3.up * 45f, kanyonOrtasi + Vector3.right * 50f);
                 yield return null;
             }
             ekran.HedefVer("yan.14.h.izle", null, yazili);
@@ -503,6 +515,7 @@ public partial class GorevYonetici
             for (int j = 0; j < sira.Length;)
             {
                 if (!Serbest) { yield return null; continue; }
+                if (Gec()) break;
                 if (!YankiHavada)
                 {
                     HedefGoster("yan.14.h.orta", kanyonOrtasi, 0f);
@@ -597,6 +610,7 @@ public partial class GorevYonetici
                 YankiEsle(gus, p);
                 HedefGoster("yan.14.h.kapi", yer, 3f, 0f, ad);
                 ekran.DunyaYazisi(0, yer + Vector3.up * 4f, ad);
+                if (Gec()) oldu = true;
                 if (oldu || s > 15f) break;         // hareket yapılınca viraj geçilmiş sayılır
                 if (!pencere && s > -35f && uzak < 45f)
                 {
@@ -641,8 +655,7 @@ public partial class GorevYonetici
     {
         Vector3 okul = Ust(-3228f, -1192f);
         KaliciKoy("RakipKurye01", okul, 270f);
-        AdaSuru ogrenciler = AdaBileseni<AdaSuru>("UcusOkulu", kalicilar);
-        ogrenciler.malzeme = halkaMalzemesi;
+        AdaSuru ogrenciler = AdaSurusu("UcusOkulu", 1.4f, kalicilar);
         ogrenciler.Dondur(okul + new Vector3(20f, 9f, -5f), 14f, 6);
     }
 
@@ -693,6 +706,7 @@ public partial class GorevYonetici
         while (toplanan < parcalar.Length)
         {
             if (!Serbest) { yield return null; continue; }
+            if (Gec()) { foreach (Transform h in parcalar) h.gameObject.SetActive(false); break; }
             Vector3 p = leylek.Merkez, hedef = haritaSutunu;
             float yakin = float.MaxValue;
             for (int i = 0; i < parcalar.Length; i++)
@@ -750,6 +764,7 @@ public partial class GorevYonetici
             if (!Serbest) { yield return null; continue; }
             Vector3 p = leylek.transform.position;
             HedefGoster("yan.15.h.yol", ara, 3f);
+            if (Gec()) break;
             float a = hat.x * (onceki.z - batiYigini.z) - hat.z * (onceki.x - batiYigini.x);
             float b = hat.x * (p.z - batiYigini.z) - hat.z * (p.x - batiYigini.x);
             if (a > 0f != b > 0f && (p - onceki).sqrMagnitude < 900f)
@@ -784,6 +799,7 @@ public partial class GorevYonetici
         while (true)
         {
             if (!Serbest) { yield return null; continue; }
+            if (Gec()) { if (!hazir) TestHavada(tepe, x); else { TestYerde(x); break; } }
             Vector3 p = leylek.transform.position;
             if (!hazir)
             {
@@ -927,8 +943,7 @@ public partial class GorevYonetici
         if (degirmenKanadi == null) yield return DegirmeniDurdur();
 
         // Bölüm 1: tarladan yola
-        AdaSuru suru = AdaBileseni<AdaSuru>("Kuslar");
-        suru.malzeme = halkaMalzemesi;
+        AdaSuru suru = AdaSurusu("Kuslar", 1.5f);
         suru.leylek = leylek;
         var yol = new Vector3[degirmenYolu.Length];
         for (int i = 0; i < yol.Length; i++) yol[i] = new Vector3(degirmenYolu[i].x, 0f, degirmenYolu[i].y);
@@ -946,6 +961,7 @@ public partial class GorevYonetici
         {
             if (!Serbest) { yield return null; continue; }
             HedefGoster("yan.16.h.sur", suru.TarlaMerkezi, 2f);
+            if (Gec()) break;
             ekran.GostergeVer(suru.Yolda / (float)kusSayisi, "yan.16.h.yol");
             if (suru.Yolda != yazilan)
             {
@@ -986,7 +1002,7 @@ public partial class GorevYonetici
     {
         Vector3 bas = new Vector3(2343f, 0f, 1199f), yon = new Vector3(-0.9f, 0f, -0.44f);
         Vector3 p = bas + yon * (i / 2 * 0.75f) + new Vector3(0.44f, 0f, -0.9f) * (i % 2 * 0.9f);
-        return Ust(p.x, p.z, 42f) + Vector3.up * 0.2f;
+        return Ust(p.x, p.z, 42f);
     }
 
     void DegirmenYolIsaretleri(Vector3[] yol)
@@ -1031,6 +1047,7 @@ public partial class GorevYonetici
             if (!Serbest) { yield return null; continue; }
             Vector3 p = leylek.transform.position;
             HedefGoster("yan.16.h.kol", ust, 2f, 2.5f);
+            if (Gec()) { TestYerde(ust); break; }
             bool ustunde = Yatay(p - ust) < 2.6f && Mathf.Abs(p.y - ust.y) < 2.2f && (Yerde || leylek.Frenliyor);
             durus = ustunde ? durus + Time.deltaTime : 0f;
             yield return null;
@@ -1058,6 +1075,7 @@ public partial class GorevYonetici
             if (!Serbest) { yield return null; continue; }
             Vector3 p = leylek.Merkez, n = degirmenKanadi.Eksen;
             HedefGoster("yan.16.h.gec", gobek, 0f);
+            if (Gec()) break;
             if (suru.Binen != yazilan)
             {
                 yazilan = suru.Binen;
@@ -1122,8 +1140,7 @@ public partial class GorevYonetici
                 break;
             }
         }
-        AdaSuru kuyruk = AdaBileseni<AdaSuru>("EkmekKuyrugu", kalicilar);
-        kuyruk.malzeme = halkaMalzemesi;
+        AdaSuru kuyruk = AdaSurusu("EkmekKuyrugu", 1.15f, kalicilar);
         for (int i = 0; i < 16; i++) kuyruk.Tunet(DegirmenKuyrugu(i), 64f);
     }
 }

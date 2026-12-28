@@ -14,7 +14,7 @@ public partial class GorevYonetici
         (new Vector3(-1752f, 0f, 962f), 330f, typeof(MiniDart), new[] { 150, 250, 350 }),
         (new Vector3(-3228f, 0f, -1178f), 30f, typeof(MiniKoridor), new[] { 500, 1200, 2500 }),
         (new Vector3(632f, 0f, -668f), 205f, typeof(MiniKurdele), new[] { 8, 16, 25 }),
-        (new Vector3(2338f, 0f, 1160f), 180f, typeof(MiniTop), new[] { 5, 9, 13 }),
+        (new Vector3(2338f, 0f, 1160f), 180f, typeof(MiniTop), new[] { 10, 18, 26 }),
     };
     static readonly string[] madalyaKisileri = { null, "kisi.janice", "kisi.omar", "kisi.pip" };
 
@@ -118,7 +118,7 @@ public partial class GorevYonetici
             }
             ekran.Buyuk(Metinler.Al("mini.basla"));
             o.Basla();
-            while (!o.Bitti && !o.Uzakta) yield return null;
+            while (!o.Bitti && !o.Uzakta) { if (Gec()) o.TestBitir(); yield return null; }
             // Çok uzaklaştı: oyun iptal olur, Storky olduğu yerde kalır
             if (!o.Bitti)
             {

@@ -12,6 +12,8 @@ public class AdaNota : MonoBehaviour
     [Tooltip("0: yakınlığa göre sıklaşır.")]
     public float sabitAralik;
     public bool sus;
+    [Tooltip("Kaynaktan yayılan ses halkaları görünsün mü.")]
+    public bool halkaGoster = true;
     public Color renk = new Color(1f, 0.78f, 0.25f);
 
     // Sabitler
@@ -80,7 +82,7 @@ public class AdaNota : MonoBehaviour
         notaBaslari[nota] = Time.time;
         nota = (nota + 1) % notaSayisi;
 
-        if (uzak > halkaMenzili) return;
+        if (!halkaGoster || uzak > halkaMenzili) return;
         halkalar[halka].gameObject.SetActive(true);
         halkaBaslari[halka] = Time.time;
         halka = (halka + 1) % halkaSayisi;

@@ -25,7 +25,7 @@ public class Termik : MonoBehaviour
     [Tooltip("Sınırı gösteren saydam duvarın malzemesi (Materials/TermikDuvar).")]
     public Material duvarMalzemesi;
     [Tooltip("Şeritlerin rengi; alfa genel saydamlıktır.")]
-    public Color cizgiRengi = new Color(1f, 1f, 1f, 0.34f);
+    public Color cizgiRengi = new Color(1f, 1f, 1f, 0.2f);
     [Tooltip("Saniyede doğan şerit sayısı, 60 m çaplı termik için; çapın karesiyle ölçeklenir.")]
     public float cizgiSayisi = 44f;
     [Tooltip("Şeritlerin yukarı süzülme hızı (m/s).")]
@@ -43,6 +43,22 @@ public class Termik : MonoBehaviour
     static readonly List<Termik> hepsi = new List<Termik>();
     public Vector3 Taban => transform.position;
 
+    // Taban yamaçta ya da kuledeyse sütun aşağıya, çevredeki en alçak zemine (ya da suya) kadar iner: altı boş kalmaz
+    const float enCokUzama = 60f;
+    float altUzama;
+
+    void AltiOlc()
+    {
+        float alt = Taban.y;
+        for (int i = 0; i < 24; i++)
+        {
+            float a = i * Mathf.PI / 12f, r = cap * (i % 2 == 0 ? 0.5f : 0.35f);
+            Vector3 p = Taban + new Vector3(Mathf.Cos(a) * r, 2f, Mathf.Sin(a) * r);
+            alt = Mathf.Min(alt, Physics.Raycast(p, Vector3.down, out RaycastHit h, enCokUzama + 2f, ~(1 << 2), QueryTriggerInteraction.Ignore) ? h.point.y : 0f);
+        }
+        altUzama = Mathf.Clamp(Taban.y - Mathf.Max(0f, alt), 0f, enCokUzama);
+    }
+
     // Yaşam döngüsü
     void OnEnable()
     {
@@ -56,6 +72,7 @@ public class Termik : MonoBehaviour
 
     void Start()
     {
+        AltiOlc();
         if (!gorunusGoster) return;
         GorunusuKur();
         DuvariKur();
@@ -68,7 +85,7 @@ public class Termik : MonoBehaviour
     {
         Vector3 taban = Taban;
         float yer = konum.y - taban.y;
-        if (yer < -2f || yer > yukseklik) return 0f;
+        if (yer < -2f - altUzama || yer > yukseklik) return 0f;
         float r = cap * 0.5f;
         float uzaklik = new Vector2(konum.x - taban.x, konum.z - taban.z).magnitude;
         if (uzaklik > r) return 0f;
@@ -216,7 +233,8 @@ public class Termik : MonoBehaviour
         if (silindir == null) silindir = SilindirKur();
         var go = new GameObject("Duvar");
         go.transform.SetParent(transform, false);
-        go.transform.localScale = new Vector3(cap * 0.5f, yukseklik, cap * 0.5f);
+        go.transform.localPosition = Vector3.down * altUzama;
+        go.transform.localScale = new Vector3(cap * 0.5f, yukseklik + altUzama, cap * 0.5f);
         go.AddComponent<MeshFilter>().sharedMesh = silindir;
         var r = go.AddComponent<MeshRenderer>();
         r.sharedMaterial = duvarMalzemesi;

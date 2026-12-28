@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Ucuz kuş sürüsü (animasyonsuz ortak örgüler, kanat kare kare): tarlada Storky'nin önünde kaçar ve yola varınca kalır,
+// Kuş sürüsü (serçe, kızılgerdan, çalıkuşu; uçarken kanat çırpar, tüneyince bekler): tarlada Storky'nin önünde kaçar ve yola varınca kalır,
 // değirmen kanadına biner, iner, seyirci olup tüner ya da daire çizer.
 public class AdaSuru : MonoBehaviour
 {
@@ -10,24 +10,22 @@ public class AdaSuru : MonoBehaviour
     class Kus
     {
         public Transform t;
-        public MeshFilter orgu;
+        public Koylu canli;
         public Hal hal;
         public Vector3 yer, hiz, hedef, yerel;
-        public float faz, zemin, zeminZamani, yaricap;
-        public int kare = -1;
+        public float faz, zemin, zeminZamani, yaricap, bakis, donusHizi, yatis, durus;
+        public bool ucuyor;
     }
 
     // Ayarlar (görev verir)
-    public Material malzeme;
+    public System.Func<int, GameObject> kalip;      // sıradaki kuşu koyar
     public LeylekHareket leylek;
     public Vector3[] yol;                   // yol çizgisi (tarla sürüsü)
     public Vector3 merkez;                  // tarlanın ortası; y zemin aramasının tabanı
-    public float yolYariGenisligi = 7f, sinir = 75f, kacisMesafesi = 22f, kacisHizi = 9f, olcu = 1.4f;
+    public float yolYariGenisligi = 7f, sinir = 75f, kacisMesafesi = 22f, kacisHizi = 9f, olcu = 1.15f;
 
     // Sabitler
-    const float oturmaYuksekligi = 1.05f, kacisYuksekligi = 2.1f, yoldaYukseklik = 0.25f;
-    static readonly int[] kanatSirasi = { 0, 1, 2, 1 };
-    static readonly Color[] renkler = { new Color(0.42f, 0.27f, 0.18f), new Color(0.62f, 0.42f, 0.22f), new Color(0.33f, 0.30f, 0.34f) };
+    const float oturmaYuksekligi = 1.05f, kacisYuksekligi = 2.1f, gorunme = 320f;
 
     // Durum
     readonly List<Kus> kuslar = new List<Kus>();
@@ -40,11 +38,18 @@ public class AdaSuru : MonoBehaviour
     // Kuş ekleme
     Kus Yeni(Vector3 yer, Hal hal)
     {
-        MeshRenderer r = AdaSekil.Ciz(transform, "Kus", AdaSekil.Kus(3), malzeme, renkler[kuslar.Count % renkler.Length]);
-        var k = new Kus { t = r.transform, orgu = r.GetComponent<MeshFilter>(), hal = hal, yer = yer, hedef = yer, zemin = yer.y, faz = Random.Range(0f, 6.28f) };
-        k.t.position = yer;
-        k.t.rotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
-        k.t.localScale = Vector3.one * olcu;
+        GameObject g = kalip(kuslar.Count);
+        foreach (Collider c in g.GetComponentsInChildren<Collider>()) c.enabled = false;
+        var k = new Kus { t = g.transform, canli = g.GetComponent<Koylu>(), hal = hal, yer = yer, hedef = yer, zemin = yer.y, faz = Random.Range(0f, 6.28f), bakis = Random.Range(0f, 360f) };
+        k.t.SetParent(transform, true);
+        k.t.SetPositionAndRotation(yer, Quaternion.Euler(0f, k.bakis, 0f));
+        k.t.localScale *= olcu;
+        k.canli.UcanYap();              // yakınken hep hareketli; Storky'nin yolunu kesmez
+        k.canli.gorunmeMesafesi = gorunme;
+        k.canli.selamVerir = false;
+        k.canli.araHareketler = System.Array.Empty<string>();
+        k.ucuyor = Ucar(hal);
+        k.canli.DurusVer(k.ucuyor ? "KanatCirpma" : "Bekleme");
         kuslar.Add(k);
         return k;
     }
@@ -63,7 +68,7 @@ public class AdaSuru : MonoBehaviour
         k.hedef = hedef;
     }
 
-    public void Tunet(Vector3 yer, float yaw) => Yeni(yer, Hal.Tunemis).t.rotation = Quaternion.Euler(0f, yaw, 0f);
+    public void Tunet(Vector3 yer, float yaw) => Yeni(yer, Hal.Tunemis).bakis = yaw + Random.Range(-14f, 14f);
 
     public void Dondur(Vector3 orta, float yaricap, int sayi)
     {
@@ -133,7 +138,7 @@ public class AdaSuru : MonoBehaviour
                     break;
                 case Hal.Yol:
                     ZeminOlc(k);
-                    Vector3 h = new Vector3(k.hedef.x, k.zemin + yoldaYukseklik + Mathf.Abs(Mathf.Sin(Time.time * 3f + k.faz)) * 0.12f, k.hedef.z);
+                    Vector3 h = new Vector3(k.hedef.x, k.zemin + Mathf.Max(0f, Mathf.Sin(Time.time * 5f + k.faz)) * 0.07f, k.hedef.z);
                     k.yer = Vector3.MoveTowards(k.yer, h, 4f * dt);
                     break;
                 case Hal.Gidiyor:
@@ -228,16 +233,23 @@ public class AdaSuru : MonoBehaviour
         if (Physics.Raycast(new Vector3(k.yer.x, merkez.y + 40f, k.yer.z), Vector3.down, out RaycastHit h, 100f, ~(1 << 2), QueryTriggerInteraction.Ignore)) k.zemin = h.point.y;
     }
 
-    // Yön ve kanat karesi
+    static bool Ucar(Hal h) => h == Hal.Tarla || h == Hal.Gidiyor || h == Hal.Biniyor || h == Hal.Donuyor;
+
+    // Yön, yatış ve duruş: ağır döner, dönüşe yatar; konunca doğrulur
     void Ciz(Kus k, Vector3 adim, float dt)
     {
-        k.t.position = k.yer;
-        Vector3 yatay = new Vector3(adim.x, 0f, adim.z);
-        bool ucuyor = adim.sqrMagnitude > 0.8f * 0.8f * dt * dt && k.hal != Hal.Kanatta;
-        if (ucuyor && yatay.sqrMagnitude > 1e-6f) k.t.rotation = Quaternion.LookRotation(yatay);
-        int kare = ucuyor ? kanatSirasi[(int)((Time.time + k.faz) * 12f) % kanatSirasi.Length] : 3;
-        if (kare == k.kare) return;
-        k.kare = kare;
-        k.orgu.sharedMesh = AdaSekil.Kus(kare);
+        var yatay = new Vector3(adim.x, 0f, adim.z);
+        bool ucar = Ucar(k.hal) || k.hal == Hal.Yol && k.yer.y > k.zemin + 0.35f;
+        float hedefBakis = yatay.sqrMagnitude > 0.36f * dt * dt && k.hal != Hal.Kanatta ? Mathf.Atan2(yatay.x, yatay.z) * Mathf.Rad2Deg : k.bakis;
+        k.bakis = Mathf.SmoothDampAngle(k.bakis, hedefBakis, ref k.donusHizi, 0.16f, 420f, dt);
+        k.yatis = Mathf.Lerp(k.yatis, ucar ? Mathf.Clamp(-k.donusHizi * 0.2f, -38f, 38f) : 0f, 1f - Mathf.Exp(-8f * dt));
+        k.t.SetPositionAndRotation(k.yer, Quaternion.Euler(0f, k.bakis, k.yatis));
+
+        // Duruş hemen değil, az sonra değişir: sınırda titremesin
+        k.durus = ucar == k.ucuyor ? 0f : k.durus + dt;
+        if (k.durus < (ucar ? 0.05f : 0.2f)) return;
+        k.ucuyor = ucar;
+        k.durus = 0f;
+        k.canli.DurusVer(ucar ? "KanatCirpma" : "Bekleme");
     }
 }

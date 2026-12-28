@@ -55,6 +55,14 @@ public partial class GorevYonetici
             {
                 yield return null;
                 if (!Serbest) continue;
+                if (Gec())
+                {
+                    // Kundaklar yerine
+                    model.kundak = false;
+                    foreach (KundakYeri y in degisYerleri) { if (y.nesne != null) Destroy(y.nesne); y.kundak = -1; }
+                    for (int i = 0; i < 2; i++) { degisYerleri[i].kundak = i; degisYerleri[i].nesne = Koy(SeritliKundak(i), degisYerleri[i].yer, degisYerleri[i].yon); }
+                    break;
+                }
                 if (gosterge >= 1f)
                 {
                     // Görüldü: çalıya kaçar, yarım dakika gider
@@ -263,6 +271,12 @@ public partial class GorevYonetici
             {
                 yield return null;
                 if (!Serbest) continue;
+                if (Gec())
+                {
+                    foreach (ParasutluKundak k in hepsi) if (k != null && k.Havada) Destroy(k.gameObject);
+                    kacan = 0;
+                    break;
+                }
                 // Bacadan birer birer, ötekiler birlikte
                 sonraki -= Time.deltaTime;
                 while (kurulan < yerler_.Length && sonraki <= 0f)
@@ -346,6 +360,7 @@ public partial class GorevYonetici
                 {
                     yield return null;
                     if (!Serbest || parkur.Bitti) continue;
+                    if (Gec()) { parkur.TestBitir(); break; }
                     basladi |= !Yerde;
                     if (basladi && !Yaniyor) kalan -= Time.deltaTime;
                     MatematikParkuru.Soru s = parkur.sorular[parkur.No];
