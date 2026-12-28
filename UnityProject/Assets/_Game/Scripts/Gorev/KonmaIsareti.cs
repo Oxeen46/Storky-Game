@@ -19,6 +19,8 @@ public class KonmaIsareti : MonoBehaviour
     MaterialPropertyBlock degerler;
     Mesh orgu;
     const float orguYaricapi = 6f;
+    const int izgara = 17;
+    readonly List<Vector3> koseler = new List<Vector3>();
     float gorunum, parlama;
     bool acik;
     Vector3 istenen;
@@ -45,16 +47,26 @@ public class KonmaIsareti : MonoBehaviour
         transform.position = Zemin(yer);
     }
 
-    // Halka eğimde toprağa gömülmesin: altındaki en yüksek yere oturur
+    // Halka havada kalmasın, eğime de gömülmesin: her köşesi altındaki zemine oturur (geri bildirim, Oturum 49)
     Vector3 Zemin(Vector3 yer)
     {
-        float y = float.NegativeInfinity;
-        for (int i = 0; i < 9; i++)
+        float orta = Alt(yer, yer.y, out float y0) ? y0 : yer.y;
+        orgu.GetVertices(koseler);
+        for (int i = 0; i < izgara * izgara; i++)
         {
-            Vector3 p = yer + (i == 0 ? Vector3.zero : Quaternion.Euler(0f, i * 45f, 0f) * Vector3.forward * yaricap) + Vector3.up * 3f;
-            if (Physics.Raycast(p, Vector3.down, out RaycastHit h, 8f, ~(1 << 2), QueryTriggerInteraction.Ignore)) y = Mathf.Max(y, h.point.y);
+            Vector3 k = koseler[i], p = new Vector3(yer.x + k.x * yaricap / orguYaricapi, orta, yer.z + k.z * yaricap / orguYaricapi);
+            k.y = (Alt(p, orta, out float y) ? Mathf.Clamp(y - orta, -2.5f, 1.4f) : 0f) + 0.14f;
+            koseler[i] = k;
         }
-        return float.IsInfinity(y) ? yer : new Vector3(yer.x, y, yer.z);
+        orgu.SetVertices(koseler);
+        return new Vector3(yer.x, orta, yer.z);
+    }
+
+    static bool Alt(Vector3 p, float orta, out float y)
+    {
+        bool var_ = Physics.Raycast(new Vector3(p.x, orta + 2f, p.z), Vector3.down, out RaycastHit h, 6f, ~(1 << 2), QueryTriggerInteraction.Ignore);
+        y = h.point.y;
+        return var_;
     }
 
     public void Gizle() => acik = false;
@@ -100,7 +112,18 @@ public class KonmaIsareti : MonoBehaviour
             }
             ucgen.AddRange(new[] { n, n + 2, n + 1, n + 1, n + 2, n + 3 });
         }
-        Dortgen(Vector3.up * 0.12f, (u, v) => new Vector3(u, 0f, v) * orguYaricapi * 1.3f, new Vector2(1f, 0f));
+        // Halka: zemine uyan ızgara (ilk köşeler onundur)
+        for (int j = 0; j < izgara; j++)
+            for (int i = 0; i < izgara; i++)
+            {
+                float u = i * 2f / (izgara - 1) - 1f, v = j * 2f / (izgara - 1) - 1f;
+                kose.Add(new Vector3(u * orguYaricapi * 1.3f, 0.14f, v * orguYaricapi * 1.3f));
+                uv.Add(new Vector2(u, v));
+                tur.Add(new Vector2(1f, 0f));
+                if (i == izgara - 1 || j == izgara - 1) continue;
+                int n = j * izgara + i;
+                ucgen.AddRange(new[] { n, n + izgara, n + 1, n + 1, n + izgara, n + izgara + 1 });
+            }
         for (int i = 0; i < tuySayisi; i++) Dortgen(Vector3.zero, (u, v) => Vector3.zero, new Vector2(2f, (i + 0.5f) / tuySayisi));
 
         var m = new Mesh { name = "KonmaIsareti" };

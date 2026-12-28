@@ -1,0 +1,230 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="GorevKart.uss" />
+    <ui:VisualElement name="kok" class="kk-kok kk-gizli">
+        <ui:VisualElement name="isinlar" class="kk-isinlar" picking-mode="Ignore" />
+
+        <!-- İş emri -->
+        <ui:VisualElement name="kartIsEmri" class="kk-yer kk-isemri" picking-mode="Ignore">
+            <ui:VisualElement class="kk-govde kk-egik-sol">
+                <ui:VisualElement class="kk-golge" picking-mode="Ignore" />
+                <ui:VisualElement class="kk-kagit">
+                    <ui:VisualElement class="kk-isemri-ust">
+                        <ui:VisualElement class="kk-isemri-baslik-kutu">
+                            <ui:Label name="isEmriBaslik" class="kk-isemri-baslik" />
+                        </ui:VisualElement>
+                        <ui:Label name="isEmriNo" class="kk-isemri-no" />
+                    </ui:VisualElement>
+                    <ui:Label name="isEmriAd" class="kk-ad" />
+                    <ui:VisualElement name="isEmriBloklar" class="kk-bloklar" />
+                    <ui:VisualElement class="kk-dugmeler">
+                        <ui:Button name="isEmriBasla" class="kk-dugme kk-dugme-ana" />
+                        <ui:Button name="isEmriSonra" class="kk-dugme" />
+                    </ui:VisualElement>
+                    <ui:Label name="isEmriAlt" class="kk-alt-yazi" />
+                </ui:VisualElement>
+                <ui:VisualElement class="kk-kiskac" picking-mode="Ignore">
+                    <ui:VisualElement class="kk-kiskac-halka" />
+                    <ui:VisualElement class="kk-kiskac-govde" />
+                </ui:VisualElement>
+                <ui:Label name="isEmriDamga" class="kk-damga kk-isemri-damga" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Soru -->
+        <ui:VisualElement name="kartSoru" class="kk-yer kk-soru" picking-mode="Ignore">
+            <ui:VisualElement class="kk-govde kk-egik-sag">
+                <ui:VisualElement class="kk-golge" picking-mode="Ignore" />
+                <ui:VisualElement class="kk-kagit kk-orta">
+                    <ui:Label name="soruBaslik" class="kk-soru-baslik" />
+                    <ui:Label name="soruMetin" class="kk-soru-metin" />
+                    <ui:VisualElement class="kk-dugmeler">
+                        <ui:Button name="soruEvet" class="kk-dugme kk-dugme-ana" />
+                        <ui:Button name="soruHayir" class="kk-dugme" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="kk-bant" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Görev tamamlandı -->
+        <ui:VisualElement name="kartTamam" class="kk-yer kk-tamam" picking-mode="Ignore">
+            <ui:VisualElement class="kk-govde">
+                <ui:VisualElement class="kk-golge" picking-mode="Ignore" />
+                <ui:VisualElement class="kk-gece-kart kk-orta">
+                    <ui:VisualElement class="kk-ic-cerceve" picking-mode="Ignore" />
+                    <ui:Label name="tamamDamga" class="kk-damga kk-tamam-damga" />
+                    <ui:Label name="tamamAd" class="kk-ad kk-ad-isikli" />
+                    <ui:Label name="tamamSure" class="kk-sure-cipi" />
+                    <ui:VisualElement name="tamamNoktalar" class="kk-noktalar" />
+                    <ui:Label name="tamamKalan" class="kk-tamam-kalan" />
+                    <ui:VisualElement class="kk-dugmeler">
+                        <ui:Button name="tamamDevam" class="kk-dugme kk-dugme-ana" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Yan görev -->
+        <ui:VisualElement name="kartYan" class="kk-yer kk-yan" picking-mode="Ignore">
+            <ui:VisualElement class="kk-govde kk-egik-sag">
+                <ui:VisualElement class="kk-golge" picking-mode="Ignore" />
+                <ui:VisualElement class="kk-kagit kk-kraft">
+                    <ui:Label name="yanTur" class="kk-etiket" />
+                    <ui:Label name="yanAd" class="kk-ad" />
+                    <ui:VisualElement class="kk-yer-satiri">
+                        <ui:VisualElement class="kk-konum" />
+                        <ui:Label name="yanYer" class="kk-yer-yazi" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="yanBloklar" class="kk-bloklar" />
+                    <ui:VisualElement class="kk-dugmeler">
+                        <ui:Button name="yanGit" class="kk-dugme kk-dugme-ana" />
+                        <ui:Button name="yanSonra" class="kk-dugme" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="kk-igne" picking-mode="Ignore">
+                    <ui:VisualElement class="kk-igne-parlak" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Yan görev bitti -->
+        <ui:VisualElement name="kartYanBitti" class="kk-yer kk-yan-bitti" picking-mode="Ignore">
+            <ui:VisualElement class="kk-govde kk-egik-sol">
+                <ui:VisualElement class="kk-golge" picking-mode="Ignore" />
+                <ui:VisualElement class="kk-kagit kk-orta">
+                    <ui:Label name="yanBittiDamga" class="kk-damga kk-yan-damga" />
+                    <ui:Label name="yanBittiAd" class="kk-ad" />
+                    <ui:Label name="yanBittiSure" class="kk-sure-cipi" />
+                    <ui:Label name="yanBittiSayac" class="kk-sayac" />
+                    <ui:Label name="yanBittiSayacYazi" class="kk-sayac-yazi" />
+                    <ui:VisualElement name="yanBittiNoktalar" class="kk-noktalar" />
+                    <ui:VisualElement class="kk-dugmeler">
+                        <ui:Button name="yanBittiDevam" class="kk-dugme kk-dugme-ana" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="kk-bant" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Mantar pano -->
+        <ui:VisualElement name="kartPano" class="kk-yer kk-pano" picking-mode="Ignore">
+            <ui:VisualElement class="kk-govde">
+                <ui:VisualElement class="kk-golge" picking-mode="Ignore" />
+                <ui:VisualElement class="kk-ahsap">
+                    <ui:VisualElement class="kk-tabela">
+                        <ui:Label name="panoBaslik" class="kk-tabela-yazi" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="panoMantar" class="kk-mantar">
+                        <ui:VisualElement name="panoIlanlar" class="kk-ilanlar" />
+                        <ui:Label name="panoBos" class="kk-pano-bos" />
+                    </ui:VisualElement>
+                    <ui:Button name="panoKapat" class="kk-dugme kk-pano-kapat" />
+                    <ui:VisualElement name="panoDetay" class="kk-detay">
+                        <ui:VisualElement class="kk-govde kk-egik-sol kk-detay-govde">
+                            <ui:VisualElement class="kk-golge" picking-mode="Ignore" />
+                            <ui:VisualElement class="kk-kagit">
+                                <ui:Label name="detayAd" class="kk-ad" />
+                                <ui:VisualElement class="kk-yer-satiri">
+                                    <ui:VisualElement class="kk-konum" />
+                                    <ui:Label name="detayYer" class="kk-yer-yazi" />
+                                </ui:VisualElement>
+                                <ui:Label name="detayNot" class="kk-detay-not" />
+                                <ui:VisualElement name="detayBloklar" class="kk-bloklar" />
+                                <ui:VisualElement class="kk-dugmeler">
+                                    <ui:Button name="detayAl" class="kk-dugme kk-dugme-ana" />
+                                    <ui:Button name="detayGeri" class="kk-dugme" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="kk-igne" picking-mode="Ignore">
+                                <ui:VisualElement class="kk-igne-parlak" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Mini oyun -->
+        <ui:VisualElement name="kartMini" class="kk-yer kk-mini" picking-mode="Ignore">
+            <ui:VisualElement class="kk-govde">
+                <ui:VisualElement class="kk-golge" picking-mode="Ignore" />
+                <ui:VisualElement class="kk-kagit kk-mini-kagit">
+                    <ui:VisualElement name="miniBant" class="kk-mini-bant">
+                        <ui:Label name="miniEtiket" class="kk-mini-etiket" />
+                        <ui:Label name="miniAd" class="kk-mini-ad" />
+                        <ui:Label name="miniYer" class="kk-mini-yer" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kk-mini-icerik">
+                        <ui:Label name="miniNe" class="kk-mini-ne" />
+                        <ui:VisualElement name="miniKurallar" class="kk-bloklar" />
+                        <ui:VisualElement class="kk-madalya-serit">
+                            <ui:Label name="miniMadalyaBaslik" class="kk-blok-baslik" />
+                            <ui:VisualElement class="kk-madalya-satiri">
+                                <ui:VisualElement class="kk-pul kk-pul-bronz" />
+                                <ui:VisualElement class="kk-pul kk-pul-gumus" />
+                                <ui:VisualElement class="kk-pul kk-pul-altin" />
+                                <ui:Label name="miniMadalya" class="kk-madalya-yazi" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Label name="miniRekor" class="kk-rekor" />
+                        <ui:VisualElement class="kk-dugmeler">
+                            <ui:Button name="miniOyna" class="kk-dugme kk-dugme-ana" />
+                            <ui:Button name="miniSonra" class="kk-dugme" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Mini oyun sonucu -->
+        <ui:VisualElement name="kartMiniSonuc" class="kk-yer kk-sonuc" picking-mode="Ignore">
+            <ui:VisualElement class="kk-govde">
+                <ui:VisualElement class="kk-golge" picking-mode="Ignore" />
+                <ui:VisualElement class="kk-kagit kk-orta">
+                    <ui:Label name="sonucAd" class="kk-etiket" />
+                    <ui:Label name="sonucPuan" class="kk-puan" />
+                    <ui:Label name="sonucBirim" class="kk-birim" />
+                    <ui:VisualElement name="sonucMadalya" class="kk-madalya">
+                        <ui:VisualElement class="kk-kurdele kk-kurdele-sol" />
+                        <ui:VisualElement class="kk-kurdele kk-kurdele-sag" />
+                        <ui:VisualElement class="kk-madalya-pul">
+                            <ui:VisualElement name="sonucYildiz" class="kk-madalya-yildiz" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="sonucMadalyaAd" class="kk-madalya-ad" />
+                    <ui:VisualElement name="sonucSozKutu" class="kk-soz">
+                        <ui:Label name="sonucSoz" class="kk-soz-yazi" />
+                        <ui:Label name="sonucKim" class="kk-soz-kim" />
+                    </ui:VisualElement>
+                    <ui:Label name="sonucRekor" class="kk-rekor" />
+                    <ui:VisualElement class="kk-dugmeler">
+                        <ui:Button name="sonucTekrar" class="kk-dugme kk-dugme-ana" />
+                        <ui:Button name="sonucBitti" class="kk-dugme" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="sonucDamga" class="kk-damga kk-rekor-damga" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Son -->
+        <ui:VisualElement name="kartSon" class="kk-yer kk-son" picking-mode="Ignore">
+            <ui:VisualElement class="kk-govde">
+                <ui:VisualElement class="kk-golge" picking-mode="Ignore" />
+                <ui:VisualElement class="kk-gece-kart kk-orta">
+                    <ui:VisualElement class="kk-ic-cerceve" picking-mode="Ignore" />
+                    <ui:Label name="sonEtiket" class="kk-son-etiket" />
+                    <ui:Label name="sonAd" class="kk-ad kk-ad-isikli" />
+                    <ui:Label name="sonYan" class="kk-sure-cipi" />
+                    <ui:VisualElement name="sonSatirlar" class="kk-son-satirlar" />
+                    <ui:Label name="sonSapka" class="kk-son-sapka" />
+                    <ui:Label name="sonNot" class="kk-son-not" />
+                    <ui:VisualElement class="kk-dugmeler">
+                        <ui:Button name="sonDevam" class="kk-dugme kk-dugme-ana" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="konfeti" class="kk-konfeti-katmani" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

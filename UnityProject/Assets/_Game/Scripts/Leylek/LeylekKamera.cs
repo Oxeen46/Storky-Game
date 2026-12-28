@@ -14,6 +14,8 @@ public class LeylekKamera : MonoBehaviour
     // Hedef
     [Header("Hedef")]
     public LeylekHareket leylek;
+    [Tooltip("Ekran titremesi (derece); Fizzberry sırasında görev açar.")]
+    [System.NonSerialized] public float titreme;
 
     // Yerde
     [Header("Yerde")]
@@ -132,7 +134,7 @@ public class LeylekKamera : MonoBehaviour
 
     void Update()
     {
-        if (AyarlarMenusu.Acik || AnaMenu.Acik || HaritaEkrani.Mesgul || HataBildirimi.Mesgul) return;   // menü açıkken imleci menü yönetir
+        if (AyarlarMenusu.Acik || AnaMenu.Acik || HaritaEkrani.Mesgul || HataBildirimi.Mesgul || GorevKartlari.Acik) return;   // menü açıkken imleci menü yönetir
         var fare = Mouse.current;
         if (fare != null && fare.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
         {
@@ -141,19 +143,41 @@ public class LeylekKamera : MonoBehaviour
         }
     }
 
-    // Konuşma kamerası (Diyalog, GorevYonetici): oyun kamerasından yumuşak ayrılır, çekimden çekime keser, sonunda geri döner
-    const float sahneGecisSuresi = 0.6f;
+    // Konuşma kamerası (Diyalog, GorevYonetici): oyun kamerasından yumuşak ayrılır, yakın çekimler arasında yumuşak kayar, uzaktakine keser, sonunda geri döner
+    const float sahneGecisSuresi = 0.6f, cekimGecisSuresi = 0.55f, cekimKaymaSiniri = 7f;
     bool sahnede;
     Vector3 sahneKonum;
     Quaternion sahneRot = Quaternion.identity;
     float sahneFov, sahneAgirlik;
+    Vector3 oncekiKonum;
+    Quaternion oncekiRot = Quaternion.identity;
+    float oncekiFov, cekimGecen = 10f;
 
     public void SahneyeGec(Vector3 konum, Vector3 hedef, float fov, bool hemen = false)
     {
+        // Her karede aynı çekim verilebilir; yalnızca yeni çekimde geçiş başlar
+        bool yeni = sahnede && (konum - sahneKonum).sqrMagnitude > 0.04f;
+        if (yeni && !hemen && sahneAgirlik >= 1f && Vector3.Distance(konum, sahneKonum) < cekimKaymaSiniri)
+        {
+            CekimPozu(out oncekiKonum, out oncekiRot, out oncekiFov);
+            cekimGecen = 0f;
+        }
+        else if (yeni || hemen || !sahnede) cekimGecen = 10f;
         sahnede = true;
         sahneKonum = konum;
         sahneRot = Quaternion.LookRotation(hedef - konum);
         sahneFov = fov;
+        if (hemen) sahneAgirlik = 1f;
+    }
+
+    // Her karede yeni yer verilen çekim (yandan izleme, yukarıdan bakış): kayma eklenmez
+    public void SahneyiTasi(Vector3 konum, Quaternion rot, float fov, bool hemen = false)
+    {
+        sahnede = true;
+        sahneKonum = konum;
+        sahneRot = rot;
+        sahneFov = fov;
+        cekimGecen = 10f;
         if (hemen) sahneAgirlik = 1f;
     }
 
@@ -163,14 +187,24 @@ public class LeylekKamera : MonoBehaviour
         if (hemen) sahneAgirlik = 0f;
     }
 
+    void CekimPozu(out Vector3 konum, out Quaternion rot, out float fov)
+    {
+        float t = Mathf.SmoothStep(0f, 1f, cekimGecen / cekimGecisSuresi);
+        konum = t >= 1f ? sahneKonum : Vector3.Lerp(oncekiKonum, sahneKonum, t);
+        rot = t >= 1f ? sahneRot : Quaternion.Slerp(oncekiRot, sahneRot, t);
+        fov = t >= 1f ? sahneFov : Mathf.Lerp(oncekiFov, sahneFov, t);
+    }
+
     void SahneyeKaristir(float dt)
     {
+        cekimGecen += dt;
         sahneAgirlik = Mathf.MoveTowards(sahneAgirlik, sahnede ? 1f : 0f, dt / sahneGecisSuresi);
         if (sahneAgirlik <= 0f) return;
         LeylekGizle(false);
         float w = Mathf.SmoothStep(0f, 1f, sahneAgirlik);
-        transform.SetPositionAndRotation(Vector3.Lerp(transform.position, sahneKonum, w), Quaternion.Slerp(transform.rotation, sahneRot, w));
-        kamera.fieldOfView = Mathf.Lerp(kamera.fieldOfView, sahneFov, w);
+        CekimPozu(out Vector3 cKonum, out Quaternion cRot, out float cFov);
+        transform.SetPositionAndRotation(Vector3.Lerp(transform.position, cKonum, w), Quaternion.Slerp(transform.rotation, cRot, w));
+        kamera.fieldOfView = Mathf.Lerp(kamera.fieldOfView, cFov, w);
     }
 
     // Işınlanınca kamera leyleğin arkasına geçer
@@ -352,6 +386,7 @@ public class LeylekKamera : MonoBehaviour
 
         Vector3 konum = pivot + geri * mesafe;
         konum.y = Mathf.Max(konum.y, denizUstuEnAz);
+        if (titreme > 0f) rot *= Quaternion.Euler((Mathf.PerlinNoise(Time.time * 17f, 0f) - 0.5f) * 2f * titreme, (Mathf.PerlinNoise(0f, Time.time * 17f) - 0.5f) * 2f * titreme, 0f);
         transform.SetPositionAndRotation(konum, rot);
         kamera.fieldOfView = Mathf.Lerp(fovYavas, Mathf.Lerp(fovYavas, fovHizli, hizOran), w);
         SahneyeKaristir(dt);

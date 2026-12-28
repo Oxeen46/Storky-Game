@@ -136,7 +136,7 @@ public class HataBildirimi : MonoBehaviour
         {
             if (!acilisBekliyor) FpsGuncelle();
             if (acilisBekliyor || AyarlarMenusu.Acik || AnaMenu.Acik || CizgiRoman.Acik || HaritaEkrani.Mesgul || IcMekanGecisi.Mesgul || Mesgul) return;
-            bool ac = (klavye != null && klavye.f4Key.wasPressedThisFrame) || (gamepad != null && gamepad.dpad.down.wasPressedThisFrame);
+            bool ac = (klavye != null && klavye.f4Key.wasPressedThisFrame) || (gamepad != null && !GorevKartlari.Acik && !CizgiRoman.Acik && gamepad.dpad.down.wasPressedThisFrame);
             if (ac) StartCoroutine(AcRutini());
             return;
         }

@@ -1,10 +1,12 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using Cursor = UnityEngine.Cursor;
 
 // Duraklatma ve ayarlar menüsü: Devam, Nasıl Oynanır, Grafik, Tuşlar, Ana Menü, Çıkış (KARARLAR "Arayüz").
+// Duraklatma sayfası üç bölmedir: solda düğmeler, ortada süren iş ve toplananlar, sağda iş listesi (GorevYonetici.Liste).
 // Arayüz AyarlarMenusu.uxml ve .uss dosyalarındadır; stil yalnızca USS sınıflarıyla verilir.
 [RequireComponent(typeof(UIDocument))]
 public class AyarlarMenusu : MonoBehaviour
@@ -50,6 +52,17 @@ public class AyarlarMenusu : MonoBehaviour
 
     // Tuş satırları ([işlem, cihaz])
     Button[,] tusDugmeleri;
+
+    // Duraklatma sayfasının orta ve sağ bölmeleri
+    const int emzikToplami = 40, yanToplami = 16, anaToplami = 10;
+    Label surenUst, surenAd, surenYer, surenAlt, emzikSayisi, yanSayisi, sapkaYazi, islerBaslik;
+    VisualElement emzikDolu, yanDolu, sapkaBolumu, sapkalar;
+    Button isiBirak, takipDugmesi, seciliSatir, ilkSatir;
+    ScrollView isListesi;
+    VisualElement[] solDugmeler;
+    VisualElement sonSol;       // orta ve sağdan sola dönünce gelinen düğme
+    int seciliIs;               // listede altı açık iş (GorevYonetici kimliği; 0 yok)
+    bool birakOnayi;
 
     // FPS kaydırıcısı sürüklenirken diske her adımda yazılmaz
     IVisualElementScheduledItem fpsKayitIslemi;
@@ -103,6 +116,7 @@ public class AyarlarMenusu : MonoBehaviour
         GrafikBagla();
         TusSatirlariniKur();
         NasilKur();
+        AnaBagla();
         DugmeleriBagla();
         GezinmeyiKorumaya();
 
@@ -154,7 +168,7 @@ public class AyarlarMenusu : MonoBehaviour
             if (esc || start) Tuslar.DinlemeyiIptalEt();
             return;
         }
-        if (DinlemeEngeli() || HaritaEkrani.Mesgul || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
+        if (DinlemeEngeli() || GorevKartlari.Acik || HaritaEkrani.Mesgul || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
 
         if (!Acik)
         {
@@ -265,6 +279,8 @@ public class AyarlarMenusu : MonoBehaviour
         Goster(sayfaNasil, yeni == Sayfa.Nasil);
         Goster(geri, yeni != Sayfa.Ana);
         panel.EnableInClassList("genis", yeni == Sayfa.Nasil);
+        panel.EnableInClassList("uc", yeni == Sayfa.Ana);
+        if (yeni == Sayfa.Ana && Acik) AnaYenile();
 
         string anahtar = yeni == Sayfa.Ana ? "menu.baslik" : yeni == Sayfa.Grafik ? "menu.grafik" : yeni == Sayfa.Nasil ? "menu.nasil" : "menu.tuslar";
         baslik.text = Metinler.Al(anahtar);
@@ -356,6 +372,314 @@ public class AyarlarMenusu : MonoBehaviour
 #endif
     }
 
+    // Duraklatma sayfası: süren iş, toplananlar, şapka, işi bırakma ve iş listesi
+    void AnaBagla()
+    {
+        surenUst = kok.Q<Label>("surenUst");
+        surenAd = kok.Q<Label>("surenAd");
+        surenYer = kok.Q<Label>("surenYer");
+        surenAlt = kok.Q<Label>("surenAlt");
+        emzikSayisi = kok.Q<Label>("emzikSayisi");
+        emzikDolu = kok.Q<VisualElement>("emzikDolu");
+        yanSayisi = kok.Q<Label>("yanSayisi");
+        yanDolu = kok.Q<VisualElement>("yanDolu");
+        sapkaBolumu = kok.Q<VisualElement>("sapkaBolumu");
+        sapkaYazi = kok.Q<Label>("sapkaYazi");
+        sapkalar = kok.Q<VisualElement>("sapkalar");
+        isiBirak = kok.Q<Button>("isiBirak");
+        islerBaslik = kok.Q<Label>("islerBaslik");
+        isListesi = kok.Q<ScrollView>("isListesi");
+        solDugmeler = new VisualElement[] { devam, nasilDugme, grafikDugme, tuslarDugme, anaMenuDugme, cikis };
+        sonSol = devam;
+
+        surenUst.text = Metinler.Al("kart.menu.suren");
+        sapkaYazi.text = Metinler.Al("kart.menu.sapka");
+        islerBaslik.text = Metinler.Al("kart.menu.isler");
+
+        Tikla(isiBirak, IsiBirak);
+        isiBirak.RegisterCallback<FocusOutEvent>(_ => BirakOnayiVer(false));
+        kok.RegisterCallback<NavigationMoveEvent>(AnaGezinme, TrickleDown.TrickleDown);
+    }
+
+    void AnaYenile()
+    {
+        List<GorevYonetici.ListeSatiri> liste = GorevYonetici.Liste();
+        SurenYaz(liste);
+
+        int emzik = OyunKaydi.EmzikSayisi, yan = OyunKaydi.YanSayisi;
+        emzikSayisi.text = string.Format(Metinler.Al("kart.menu.emzik"), emzik, emzikToplami);
+        emzikDolu.style.width = Length.Percent(Mathf.Clamp01(emzik / (float)emzikToplami) * 100f);
+        yanSayisi.text = string.Format(Metinler.Al("kart.menu.yan"), yan, yanToplami);
+        yanDolu.style.width = Length.Percent(Mathf.Clamp01(yan / (float)yanToplami) * 100f);
+
+        SapkalariKur();
+        Goster(isiBirak, GorevYonetici.Birakilir);
+        BirakOnayiVer(false);
+
+        seciliIs = 0;
+        ListeKur(liste);
+        isListesi.scrollOffset = Vector2.zero;
+        sonSol = devam;
+    }
+
+    // Oynanan iş; yan iş sürerken ana görev satırı da "sürüyor" görünür, bu yüzden önce yan işe bakılır
+    static int SurenSira(List<GorevYonetici.ListeSatiri> liste, out bool yanIsSuruyor)
+    {
+        string suruyor = Metinler.Al("liste.suruyor");
+        int yan = -1, ana = -1, takip = -1;
+        for (int i = 0; i < liste.Count; i++)
+        {
+            GorevYonetici.ListeSatiri s = liste[i];
+            if (s.takipte) takip = i;
+            if (s.alt != suruyor) continue;
+            if (s.tur == GorevYonetici.IsTuru.Ana) ana = i;
+            else yan = i;
+        }
+        yanIsSuruyor = yan >= 0;
+        return yan >= 0 ? yan : ana >= 0 ? ana : takip;
+    }
+
+    void SurenYaz(List<GorevYonetici.ListeSatiri> liste)
+    {
+        int sira = SurenSira(liste, out _);
+        Goster(surenYer, sira >= 0);
+        if (sira < 0)
+        {
+            surenAd.text = Metinler.Al("kart.menu.bosGun");
+            surenAlt.text = Metinler.Al("kart.menu.bosGunMetin");
+            return;
+        }
+        GorevYonetici.ListeSatiri s = liste[sira];
+        surenAd.text = s.ad;
+        surenYer.text = Metinler.Al("kart.menu.grup." + GorevKartlari.Grup(s.tur)) + " · " + s.yer;
+
+        // Ne yapılacağı metin tablosundan; yoksa listedeki alt yazı
+        string anahtar = s.tur == GorevYonetici.IsTuru.Ana ? "gorev." + Mathf.Clamp(GorevYonetici.Aktif.Simdi / 10, 1, anaToplami) + ".yap"
+            : s.tur == GorevYonetici.IsTuru.Gece ? "pano.yap"
+            : s.tur == GorevYonetici.IsTuru.Mini ? "mini." + (s.kimlik - GorevYonetici.miniTabani) + ".ne"
+            : "yan." + (s.kimlik - GorevYonetici.yanTabani) + ".yap";
+        surenAlt.text = Metinler.Bul(anahtar) ?? s.alt;
+    }
+
+    // Şapka seçimi hikâye bitince açılır: kurye şapkası ve sonlardan kazanılanlar
+    void SapkalariKur()
+    {
+        sapkalar.Clear();
+        bool acik = OyunKaydi.Son > 0;
+        Goster(sapkaBolumu, acik);
+        if (!acik) return;
+        for (int i = 0; i <= 4; i++)
+        {
+            if (!OyunKaydi.SapkaVar(i)) continue;
+            int no = i;
+            var dugme = new Button { text = Metinler.Al("sapka." + i), userData = i };
+            dugme.AddToClassList("sapka");
+            dugme.EnableInClassList("secili", OyunKaydi.Sapka == i);
+            Tikla(dugme, () =>
+            {
+                GorevYonetici.SapkaTak(no);
+                foreach (VisualElement d in sapkalar.Children()) d.EnableInClassList("secili", (int)d.userData == OyunKaydi.Sapka);
+            });
+            sapkalar.Add(dugme);
+        }
+    }
+
+    // İş bırakma iki basışla onaylanır
+    void IsiBirak()
+    {
+        if (!birakOnayi)
+        {
+            BirakOnayiVer(true);
+            return;
+        }
+        GorevYonetici.Birak();
+        // Bırakma girdiyi açar; onay basışı zıplatmasın diye menü kapanışı geri versin
+        if (GirisBul()) giris.etkin = false;
+        saklananGirisEtkin = true;
+        Kapat();
+    }
+
+    void BirakOnayiVer(bool onay)
+    {
+        birakOnayi = onay;
+        isiBirak.text = Metinler.Al(onay ? "kart.menu.birakOnay" : "kart.menu.birak");
+        isiBirak.EnableInClassList("birak-onay", onay);
+    }
+
+    void ListeKur(List<GorevYonetici.ListeSatiri> liste)
+    {
+        isListesi.Clear();
+        takipDugmesi = seciliSatir = ilkSatir = null;
+        if (liste.Count == 0)
+        {
+            ListeyeYaz(Metinler.Al("kart.menu.bosListe"), "takip-yok");
+            return;
+        }
+
+        SurenSira(liste, out bool yanIsSuruyor);
+        for (int grup = 0; grup <= 4; grup++)
+        {
+            bool baslikKondu = false;
+            foreach (GorevYonetici.ListeSatiri s in liste)
+            {
+                if (GorevKartlari.Grup(s.tur) != grup) continue;
+                if (!baslikKondu) ListeyeYaz(Metinler.Al("kart.menu.grup." + grup), "is-grup");
+                baslikKondu = true;
+
+                // Yan iş sürerken ana görev bekliyordur
+                string alt = yanIsSuruyor && s.tur == GorevYonetici.IsTuru.Ana ? Metinler.Al(s.bitti ? "liste.yeniden" : "liste.janice") : s.alt;
+                Button satir = SatirKur(s, alt);
+                if (ilkSatir == null) ilkSatir = satir;
+                if (s.kimlik != seciliIs) continue;
+                seciliSatir = satir;
+                TakipSatiri(s);
+            }
+        }
+    }
+
+    void ListeyeYaz(string metin, string sinif)
+    {
+        var yazi = new Label(metin);
+        yazi.AddToClassList(sinif);
+        isListesi.Add(yazi);
+    }
+
+    Button SatirKur(GorevYonetici.ListeSatiri s, string alt)
+    {
+        var satir = new Button { userData = s.kimlik };
+        satir.AddToClassList("is-satir");
+        satir.EnableInClassList("is-bitti", s.bitti);
+        satir.EnableInClassList("is-takipte", s.takipte);
+        satir.EnableInClassList("is-acik", s.kimlik == seciliIs);
+
+        VisualElement isaret = NasilEkle(satir, new VisualElement(), "is-isaret");
+        if (s.bitti) NasilEkle(isaret, new VisualElement(), "is-tik");
+        VisualElement yazilar = NasilEkle(satir, new VisualElement(), "is-yazilar");
+        NasilEkle(yazilar, new Label(s.ad), "is-ad");
+        NasilEkle(yazilar, new Label(s.yer), "is-yer");
+        NasilEkle(yazilar, new Label(alt), "is-alt");
+
+        satir.RegisterCallback<FocusInEvent>(_ => isListesi.ScrollTo(satir));
+        Tikla(satir, () =>
+        {
+            seciliIs = seciliIs == s.kimlik ? 0 : s.kimlik;
+            ListeyiYenile(s.kimlik);
+        });
+        isListesi.Add(satir);
+        return satir;
+    }
+
+    // Seçili satırın altı: takip düğmesi ya da neden takip edilemediği
+    void TakipSatiri(GorevYonetici.ListeSatiri s)
+    {
+        if (!s.takipEdilir && !s.takipte)
+        {
+            ListeyeYaz(Metinler.Al(s.bitti ? "kart.menu.bitti" : "kart.menu.mesgul"), "takip-yok");
+            return;
+        }
+        var dugme = new Button { text = Metinler.Al(s.takipte ? "kart.menu.birakTakip" : "kart.menu.takip") };
+        dugme.AddToClassList("takip");
+        dugme.RegisterCallback<FocusInEvent>(_ => isListesi.ScrollTo(dugme));
+        Tikla(dugme, () =>
+        {
+            GorevYonetici.TakipEt(s.kimlik);
+            ListeyiYenile(s.kimlik);
+        });
+        isListesi.Add(dugme);
+        takipDugmesi = dugme;
+    }
+
+    // Liste yeniden kurulunca kaydırma yeri ve odak korunur
+    void ListeyiYenile(int kimlik)
+    {
+        Vector2 kaydirma = isListesi.scrollOffset;
+        List<GorevYonetici.ListeSatiri> liste = GorevYonetici.Liste();
+        ListeKur(liste);
+        SurenYaz(liste);
+
+        Button hedef = takipDugmesi ?? seciliSatir ?? SatirBul(kimlik);
+        kok.schedule.Execute(() =>
+        {
+            isListesi.scrollOffset = kaydirma;
+            hedef?.Focus();
+        }).StartingIn(20);
+    }
+
+    // Altı kapatılan satır yeniden bulunur
+    Button SatirBul(int kimlik)
+    {
+        foreach (VisualElement e in isListesi.Children())
+            if (e is Button b && b.userData is int k && k == kimlik) return b;
+        return ilkSatir;
+    }
+
+    // Gamepad ve oklarla bölmeler arasında gezinme: sol sütun, orta (şapkalar ve bırak), sağ liste
+    void AnaGezinme(NavigationMoveEvent e)
+    {
+        if (!Acik || sayfa != Sayfa.Ana || DinlemeEngeli()) return;
+        var yon = e.direction;
+        if (yon != NavigationMoveEvent.Direction.Left && yon != NavigationMoveEvent.Direction.Right
+            && yon != NavigationMoveEvent.Direction.Up && yon != NavigationMoveEvent.Direction.Down) return;
+
+        e.StopPropagation();
+        kok.focusController.IgnoreEvent(e);
+        Komsu(kok.focusController.focusedElement as VisualElement, yon)?.Focus();
+    }
+
+    VisualElement Komsu(VisualElement odakli, NavigationMoveEvent.Direction yon)
+    {
+        bool sol = yon == NavigationMoveEvent.Direction.Left, sag = yon == NavigationMoveEvent.Direction.Right,
+             yukari = yon == NavigationMoveEvent.Direction.Up, asagi = yon == NavigationMoveEvent.Direction.Down;
+        bool birakVar = !isiBirak.ClassListContains("gizli");
+
+        int i = Array.IndexOf(solDugmeler, odakli);
+        if (i >= 0)
+        {
+            sonSol = odakli;
+            if (yukari) return solDugmeler[Mathf.Max(0, i - 1)];
+            if (asagi) return solDugmeler[Mathf.Min(solDugmeler.Length - 1, i + 1)];
+            return sag ? OrtaGiris() ?? SagGiris() : null;
+        }
+
+        int h = odakli != null ? sapkalar.IndexOf(odakli) : -1;
+        if (h >= 0)
+        {
+            if (sol) return h > 0 ? sapkalar[h - 1] : sonSol;
+            if (sag) return h < sapkalar.childCount - 1 ? sapkalar[h + 1] : SagGiris();
+            return asagi && birakVar ? isiBirak : null;
+        }
+
+        if (odakli == isiBirak)
+        {
+            if (yukari) return SeciliSapka();
+            return sol ? sonSol : sag ? SagGiris() : null;
+        }
+
+        VisualElement icerik = isListesi.contentContainer;
+        if (odakli != null && odakli.hierarchy.parent == icerik)
+        {
+            if (sol) return OrtaGiris() ?? sonSol;
+            if (sag) return null;
+            int adim = yukari ? -1 : 1;
+            for (int s = icerik.IndexOf(odakli) + adim; s >= 0 && s < icerik.childCount; s += adim)
+                if (icerik[s] is Button) return icerik[s];
+            return null;
+        }
+        return devam;
+    }
+
+    VisualElement SeciliSapka()
+    {
+        if (sapkaBolumu.ClassListContains("gizli")) return null;
+        foreach (VisualElement d in sapkalar.Children())
+            if (d.ClassListContains("secili")) return d;
+        return sapkalar.childCount > 0 ? sapkalar[0] : null;
+    }
+
+    VisualElement OrtaGiris() => SeciliSapka() ?? (isiBirak.ClassListContains("gizli") ? null : isiBirak);
+
+    VisualElement SagGiris() => seciliSatir ?? ilkSatir;
+
     // How to Play: solda konular, sağda seçili konunun satırları (metin tablosundan). Tuşlar kullanılan cihaza göre simgeyle yazılır
     Tuslar.KolTuru yazilanKol;
     bool yazilanGamepad;
@@ -400,7 +724,7 @@ public class AyarlarMenusu : MonoBehaviour
             {
                 VisualElement tuslar = NasilEkle(oge, new VisualElement(), "nasil-tuslar");
                 if (ayrac > 0) foreach (string ad in satir.Substring(0, ayrac).Split(new[] { '{', '}' }, StringSplitOptions.RemoveEmptyEntries))
-                    foreach (string yazi in Tuslar.Adlari(ad, yazilanGamepad)) TusSimgesi(tuslar, yazi);
+                    foreach (TusSimgesi tus in Tuslar.Simgeler(ad, yazilanGamepad, 42f)) tuslar.Add(tus);
             }
             NasilEkle(oge, new Label(satir.Substring(ayrac + 1)), "nasil-yazi");
         }
@@ -411,15 +735,6 @@ public class AyarlarMenusu : MonoBehaviour
         oge.AddToClassList(sinif);
         ust.Add(oge);
         return oge;
-    }
-
-    void TusSimgesi(VisualElement ust, string yazi)
-    {
-        var simge = NasilEkle(ust, new Label(yazi), "nasil-tus");
-        // Ön tuşlar renkli yuvarlaktır (Nintendo'da harflerin yeri ve rengi farklıdır, düz kalır)
-        if (!yazilanGamepad || yazilanKol != Tuslar.KolTuru.Xbox || yazi != "A" && yazi != "B" && yazi != "X" && yazi != "Y") return;
-        simge.AddToClassList("nasil-tus-yuvarlak");
-        simge.AddToClassList("nasil-tus-" + yazi);
     }
 
     // Grafik

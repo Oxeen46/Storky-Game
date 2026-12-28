@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Dalgalar (KARARLAR "Dalgalar"): açık denizin üstünde alçaktan uçarken arada bir önde deniz kabarır; önce köpüklü bir şişme (uyarı),
-// sonra yüksek bir sırt. Değen yanar. Aralığı ve boyu görev verir (Görev 6'da sık ve yüksek). Yüksekten uçan görmez.
+// sonra yüksek bir sırt. Değen yanar. 25 m'nin (fırtınada 45 m) üstünde uçan görmez. Fırtınada (Görev 5) sık, geniş ve yüksektir.
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class DalgaTehlikesi : MonoBehaviour
 {
@@ -12,6 +12,12 @@ public class DalgaTehlikesi : MonoBehaviour
     [Tooltip("Tepenin denizden yüksekliği (m).")]
     public Vector2 boy = new Vector2(6f, 9f);
     [SerializeField] float en = 52f, kalinlik = 17f;
+    [Tooltip("Bundan alçakta uçana dalga gelir (m).")]
+    [SerializeField] float yukseklikSiniri = 25f;
+    [Header("Fırtınada")]
+    [SerializeField] Vector2 firtinaAraligi = new Vector2(2.2f, 4.5f);
+    [SerializeField] Vector2 firtinaBoyu = new Vector2(22f, 36f);
+    [SerializeField] float firtinaEni = 110f, firtinaKalinligi = 30f, firtinaSiniri = 45f;
     [Tooltip("Uyarı, yükselme, durma ve inme süresi (sn).")]
     [SerializeField] Vector4 sureler = new Vector4(2.0f, 0.7f, 1.1f, 1.3f);
     [Tooltip("Dalganın Storky'ye doğru hızı (m/s).")]
@@ -25,7 +31,8 @@ public class DalgaTehlikesi : MonoBehaviour
     [System.NonSerialized] public bool etkin;
     LeylekHareket leylek;
     MeshRenderer cizici;
-    float sonraki, gecen = -1f, tepe;
+    float sonraki, gecen = -1f, tepe, buEn, buKalinlik;
+    [System.NonSerialized] public bool firtina;
     Vector3 oncekiYer;
     Mesh orgu;
 
@@ -42,7 +49,7 @@ public class DalgaTehlikesi : MonoBehaviour
 
     public void Sifirla()
     {
-        etkin = false;
+        etkin = firtina = false;
         gecen = -1f;
         cizici.enabled = false;
         sonraki = aralik.x;
@@ -55,7 +62,7 @@ public class DalgaTehlikesi : MonoBehaviour
         Vector3 yer = leylek.transform.position, v = (yer - oncekiYer) / dt;
         oncekiYer = yer;
         if (gecen >= 0f) Ilerlet(dt, yer);
-        else if (etkin && leylek.AnlikDurum == LeylekHareket.Durum.Ucus && yer.y < boy.y + 12f && v.sqrMagnitude < 4000f && (sonraki -= dt) <= 0f) Kaldir(yer, v);
+        else if (etkin && leylek.AnlikDurum == LeylekHareket.Durum.Ucus && yer.y < (firtina ? firtinaSiniri : yukseklikSiniri) && v.sqrMagnitude < 4000f && (sonraki -= dt) <= 0f) Kaldir(yer, v);
     }
 
     // Leyleğin birazdan geçeceği yerde kabarır
@@ -63,14 +70,17 @@ public class DalgaTehlikesi : MonoBehaviour
     {
         v.y = 0f;
         if (v.magnitude < 4f) return;
+        buEn = firtina ? firtinaEni : en;
+        buKalinlik = firtina ? firtinaKalinligi : kalinlik;
         Vector3 p = yer + v * varisSuresi;
         p.y = 0f;
         // sığ yerde, kıyıda ve adacıkta çıkmaz
         Vector3 yan = Vector3.Cross(Vector3.up, v.normalized);
         for (int i = -1; i <= 1; i++)
-            if (Physics.Raycast(p + yan * (i * en * 0.55f) + Vector3.up * 60f, Vector3.down, out RaycastHit h, 60f + enAzDerinlik, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore)) { sonraki = 1f; return; }
+            if (Physics.Raycast(p + yan * (i * buEn * 0.55f) + Vector3.up * 60f, Vector3.down, out RaycastHit h, 60f + enAzDerinlik, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore)) { sonraki = 1f; return; }
         transform.SetPositionAndRotation(p, Quaternion.LookRotation(-v.normalized));
-        tepe = Random.Range(boy.x, boy.y);
+        Vector2 b = firtina ? firtinaBoyu : boy;
+        tepe = Random.Range(b.x, b.y);
         gecen = 0f;
         cizici.enabled = true;
     }
@@ -87,17 +97,18 @@ public class DalgaTehlikesi : MonoBehaviour
         {
             gecen = -1f;
             cizici.enabled = false;
-            sonraki = Random.Range(aralik.x, aralik.y);
+            Vector2 a = firtina ? firtinaAraligi : aralik;
+            sonraki = Random.Range(a.x, a.y);
             return;
         }
         transform.position += transform.forward * (hiz * dt);
         float y = tepe * k;
-        transform.localScale = new Vector3(en * 0.5f, Mathf.Max(0.02f, y), kalinlik * 0.5f);
+        transform.localScale = new Vector3(buEn * 0.5f, Mathf.Max(0.02f, y), buKalinlik * 0.5f);
 
         // Temas
         if (leylek.AnlikDurum != LeylekHareket.Durum.Ucus) return;
         Vector3 d = Quaternion.Inverse(transform.rotation) * (yer - transform.position);
-        float x = d.x / (en * 0.5f), z = d.z / (kalinlik * 0.5f);
+        float x = d.x / (buEn * 0.5f), z = d.z / (buKalinlik * 0.5f);
         if (Mathf.Abs(x) < 1f && Mathf.Abs(z) < 1f && d.y < Yukseklik(x, z) * y - 0.2f) leylek.Carpildi(true);
     }
 

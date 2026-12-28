@@ -1,0 +1,557 @@
+using System.Collections;
+using UnityEngine;
+
+// Ana görev 1-3 (docs/HIKAYE.md): açılış, 1 "First Day", 2 "Across the Water", 3 "The Tail"; ayrıca Janice'in görevden önceki konuşmaları
+public partial class GorevYonetici
+{
+    LeylekNpc icOmar, icJanice, icSimone;       // fabrikanın içindekiler
+    bool fabrikayaKondu;
+
+    // Açılış: siyah ekranın arkasında Storky evine konur
+    IEnumerator Acilis()
+    {
+        bool bitti = false;
+        cizgiRoman.Oynat(System.Array.Find(bolumler, b => b != null && b.name == "Acilis"), () => bitti = true);
+        while (AnaMenu.Acik || !IcMekanGecisi.GecisHazir) yield return null;
+        IcMekanGecisi.Aktif.KapidanGec(Kapi(evSahnesi));
+        while (IcMekanGecisi.Mesgul) yield return null;
+        IceKoy(evBaslangic);
+        while (!bitti) yield return null;
+        AdimaGec(fabrikaAdimi);
+        gorevBasi = Time.time;
+        ekran.Bildir("gorev.ust", "gorev.1.ad", 1, anaSayisi);
+    }
+
+    // Açılışta mektup kapının altından gelir; Storky evden çıkınca komodinin üstündedir (Safa, Oturum 48)
+    void MektupKoy()
+    {
+        Renderer mektup = null, komodin = null;
+        foreach (Renderer r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+        {
+            if (r.gameObject.scene.name != evSahnesi) continue;
+            if (r.name.StartsWith("Mektup")) mektup = r;
+            else if (r.name.StartsWith("KusKomodin")) komodin = r;
+        }
+        if (mektup == null || komodin == null) return;
+        if (Simdi == acilisAdimi) { mektup.gameObject.SetActive(false); return; }
+        Bounds b = komodin.bounds;
+        mektup.transform.SetPositionAndRotation(new Vector3(b.center.x + 0.14f, b.max.y, b.center.z + 0.08f), Quaternion.Euler(0f, komodin.transform.eulerAngles.y + 12f, 0f));
+    }
+
+    // İçeri girildi, ekran daha siyah
+    void IceriGirildi(string sahne)
+    {
+        if (sahne == evSahnesi) MektupKoy();
+        if (sahne != fabrikaSahnesi || Simdi == yok) return;
+        icOmar = icJanice = icSimone = null;
+        foreach (LeylekNpc k in FindObjectsByType<LeylekNpc>(FindObjectsSortMode.None))
+        {
+            if (k.gameObject.scene.name != fabrikaSahnesi) continue;
+            if (k.name.StartsWith("Omar")) icOmar = k;
+            else if (k.name.StartsWith("Janice")) icJanice = k;
+            else if (k.name.StartsWith("Simone")) icSimone = k;
+        }
+        if (icOmar == null || icJanice == null || icSimone == null)
+        {
+            Debug.LogError("GorevYonetici: fabrikada Omar, Janice ya da Simone yok.", this);
+            return;
+        }
+        // Görev 1: Janice daha gelmedi, Omar kapıya dönük bekler
+        if (Simdi == fabrikaAdimi)
+        {
+            icJanice.gameObject.SetActive(false);
+            icOmar.sohbetEsi = icJanice.sohbetEsi = null;
+            icOmar.TavirDegistir(LeylekNpc.Tavir.Bekleme);
+            icOmar.transform.rotation = Quaternion.LookRotation(Duz(leylek.transform.position - icOmar.transform.position));
+        }
+        // Dışarıda bir görevde bekleyen, içeride de görünmesin
+        foreach (LeylekNpc k in gecici.GetComponentsInChildren<LeylekNpc>())
+            foreach (LeylekNpc ic in new[] { icOmar, icJanice, icSimone })
+                if (ic.name.StartsWith(k.name.Substring(0, 4))) ic.gameObject.SetActive(false);
+    }
+
+    // Görev 1 · evden çık, fabrikaya uç, önüne kon, içeri gir, Omar'la konuş
+    IEnumerator Gorev1Fabrika()
+    {
+        StartCoroutine(UcusDersi());
+        Transform onu = Yer("FabrikaOnu");
+        KapiGecisi kapi = Kapi(fabrikaSahnesi);
+        while (true)
+        {
+            yield return null;
+            if (!Serbest) continue;
+            if (IcMekanGecisi.Iceride && IcMekanGecisi.SahneAdi == fabrikaSahnesi && icOmar != null) break;
+            // Kapının yanına başka yerden konan da kapıya yönlendirilir; uzaklaşınca konma yeri yeniden belirir
+            float uzak = Vector3.Distance(leylek.transform.position, kapi.transform.position);
+            if (Yerde && uzak < 25f || Yerde && Yatay(leylek.transform.position - onu.position) < 6f)
+            {
+                if (!fabrikayaKondu && !IcMekanGecisi.Iceride) konmaIsareti.Parla();
+                fabrikayaKondu = true;
+            }
+            else if (uzak > 60f) fabrikayaKondu = false;
+            if (fabrikayaKondu) HedefGoster("gorev.fabrikayaGir", kapi.transform.position, kapi.SimgeKonumu.y - kapi.transform.position.y);
+            else HedefGoster("gorev.1.fabrika", onu.position, 2f, 6f);
+        }
+
+        // Konuşmadan dışarı çıkarsa yeniden kapıya yönlendirilir
+        while (true)
+        {
+            yield return FabrikayaGir();
+            yield return KonusmayaGit(icOmar, "gorev.1.omar", () => IcMekanGecisi.Iceride);
+            if (icOmar != null && IcMekanGecisi.Iceride) break;
+        }
+        yield return Konus(true, new[]
+        {
+            new Diyalog.Satir(icOmar, null, "kisi.omar", "m1.omar.1"),
+            new Diyalog.Satir(null, icOmar, "kisi.storky", "m1.storky.1"),
+            new Diyalog.Satir(icOmar, null, "kisi.omar", "m1.omar.2"),
+            new Diyalog.Satir(icOmar, null, "kisi.omar", "m1.omar.3", IcCekim(new Vector3(18.9f, 4.35f, -5.0f), new Vector3(20.75f, 3.75f, -10.4f), 30f)),
+        });
+        yield return Sayfalar("M1_Tur", OfiseKoy);
+        yield return Konus(false, new[]
+        {
+            new Diyalog.Satir(icJanice, icSimone, "kisi.janice", "m1.janice.1", IcCekim(new Vector3(19.75f, 4.2f, -10.95f), new Vector3(18.2f, 3.5f, -9.35f), 42f)),
+            new Diyalog.Satir(icSimone, null, "kisi.simone", "m1.simone.1"),
+            new Diyalog.Satir(null, icSimone, "kisi.storky", "m1.storky.2", IcCekim(new Vector3(19.7f, 4.1f, -10.0f), new Vector3(18.2f, 3.5f, -10.5f), 42f)),
+            new Diyalog.Satir(icSimone, null, "kisi.simone", "m1.simone.2"),
+            new Diyalog.Satir(icSimone, null, "kisi.simone", "m1.simone.3"),
+            new Diyalog.Satir(icSimone, null, "kisi.simone", "m1.simone.4"),
+        });
+        AdimaGec(avluAdimi);
+    }
+
+    // Çizgi romanın son sayfası kurulurken: herkes ofiste, Storky'nin şapkası başında
+    void OfiseKoy()
+    {
+        model.sapka = true;
+        icJanice.gameObject.SetActive(true);
+        icJanice.transform.SetPositionAndRotation(IcMekanGecisi.IcNokta(janiceOfiste), Quaternion.Euler(0f, janiceOfiste.w, 0f));
+        icJanice.TavirDegistir(LeylekNpc.Tavir.Bekleme);
+        IceKoy(storkyOfiste);
+        Vector3 bas = IcMekanGecisi.IcNokta(storkyOfiste);
+        kamera.SahneyeGec(bas + new Vector3(-1.5f, 1.45f, 1.0f), bas + new Vector3(1.6f, 0.75f, 0f), 46f, true);
+    }
+
+    // Ders: tuşlar tek tek gösterilir; hareket yapılmadan sıradaki gelmez. Uçuş dersinde yere inilirse önce kalkış gösterilir
+    IEnumerator Ders(Ipucu i, string yazi, System.Func<bool> oldu, bool havada = false)
+    {
+        if (!Goster(i)) yield break;
+        float yerde = 0f;
+        while (true)
+        {
+            if (Simdi >= 20) { dersYazisi = null; yield break; }      // yarım kalan ders Görev 1'den sonraya taşmaz
+            yerde = Yerde ? yerde + Time.deltaTime : 0f;
+            dersYazisi = IcMekanGecisi.Iceride && i != Ipucu.Yuru ? null : havada && yerde > 1.2f ? "ders.kalk" : yazi;
+            if (Serbest && !(havada && Yerde) && oldu()) break;
+            yield return null;
+        }
+        IpucuBitti(i);
+        dersYazisi = null;
+        yield return new WaitForSeconds(0.7f);
+    }
+
+    IEnumerator UcusDersi()
+    {
+        yield return Ders(Ipucu.Yuru, "ders.yuru", () => yurunenYol > yuruIpucuYolu);
+        while (IcMekanGecisi.Iceride || !Serbest) yield return null;
+        yield return Ders(Ipucu.Kos, "ders.kos", () => Yerde && leylek.Hiz > 7f);
+        yield return Ders(Ipucu.Zipla, "ders.zipla", () => leylek.AnlikDurum == LeylekHareket.Durum.Havada);
+        yield return Ders(Ipucu.Kalk, "ders.kalk", () => leylek.AnlikDurum == LeylekHareket.Durum.Ucus || leylek.AnlikDurum == LeylekHareket.Durum.Kalkis);
+        int vurus = 0;
+        float onceki = -1f, suzulen = 0f, iten = 0f;
+        yield return Ders(Ipucu.Cirp, "ders.cirp", () =>
+        {
+            float v = leylek.KanatVurusIlerleme;
+            if (v >= 0f && onceki < 0f) vurus++;
+            onceki = v;
+            return vurus >= 4;
+        }, true);
+        yield return Ders(Ipucu.Suzul, "ders.suzul", () => (suzulen = leylek.AnlikDurum == LeylekHareket.Durum.Ucus && leylek.KanatVurusIlerleme < 0f && !leylek.Itiyor ? suzulen + Time.deltaTime : 0f) > 2.5f, true);
+        yield return Ders(Ipucu.Hizlan, "ders.hizlan", () => (iten += leylek.Itiyor ? Time.deltaTime : 0f) > 1.5f, true);
+        while (!(hedefYeri.HasValue && Yatay(leylek.transform.position - hedefYeri.Value) < konmaIpucuUzakligi) && !Yerde) yield return null;
+        yield return Ders(Ipucu.Kon, "ders.kon", () => Yerde);
+    }
+
+    // Yerden yüksekliği verilen noktalardan halka yolu kurar; halkaların yönü yolun gidişidir
+    HalkaYolu HalkalarKur(Vector3[] noktalar, int[] yatislar, float yaricap)
+    {
+        var h = new HalkaYolu.Halka[noktalar.Length];
+        var p = new Vector3[noktalar.Length];
+        for (int i = 0; i < p.Length; i++) p[i] = Ust(noktalar[i].x, noktalar[i].z) + Vector3.up * noktalar[i].y;
+        for (int i = 0; i < p.Length; i++)
+        {
+            Vector3 d = Duz(p[Mathf.Min(i + 1, p.Length - 1)] - p[Mathf.Max(i - 1, 0)]);
+            h[i] = new HalkaYolu.Halka(p[i], Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, yaricap, yatislar[i]);
+        }
+        var yol = new GameObject("HalkaYolu").AddComponent<HalkaYolu>();
+        yol.transform.SetParent(gecici, false);
+        yol.halkalar = h;
+        yol.malzeme = halkaMalzemesi;
+        return yol;
+    }
+
+    IEnumerator HalkalardanGec(HalkaYolu yol, string yazi, string ders)
+    {
+        gorevDersi = ders;
+        yol.gecildi = (no, oldu) => { if (!oldu) ekran.Altyazi("kisi.omar", "m1.omar.yat", 3f); };
+        while (!yol.Bitti)
+        {
+            if (Serbest) HedefGoster(yazi, yol.Siradaki, 0f, 0f, yol.No + 1, yol.halkalar.Length);
+            yield return null;
+        }
+        gorevDersi = null;
+        Destroy(yol.gameObject, 1f);
+    }
+
+    // Görev 1 · avlu eğitimi: üç kundak, üç yol. Rüzgâr sütunu; keskin dönüş; yatış ve dar konma, sonunda ilk kayıp emzik
+    static readonly Vector3[] donusYolu = { new Vector3(-2478f, 15f, 205f), new Vector3(-2458f, 17f, 172f), new Vector3(-2492f, 18f, 140f), new Vector3(-2460f, 18f, 108f), new Vector3(-2496f, 20f, 78f) };
+    static readonly Vector3[] yatisYolu = { new Vector3(-2482f, 15f, 200f), new Vector3(-2494f, 18f, 150f), new Vector3(-2506f, 20f, 100f) };
+
+    IEnumerator Gorev1Avlu()
+    {
+        LeylekNpc omar = Kisi("Omar01", "AvluOmar");
+        yield return KonusmayaGit(omar, "gorev.1.avlu");
+        yield return Konus(false, (omar, "m2.omar.1"), (null, "m2.storky.1"), (omar, "m2.omar.3"));
+
+        const int adet = 3;
+        var kundaklar = new Kundak[adet];
+        for (int i = 0; i < adet; i++)
+        {
+            kundaklar[i] = KundakKoy("AvluKundak" + (i + 1));
+            kundaklar[i].enabled = i == 0;
+        }
+        for (int i = 0; i < adet; i++)
+        {
+            kundaklar[i].enabled = true;
+            if (i > 0) ekran.Altyazi("kisi.omar", i == 1 ? "m1.omar.donus" : "m1.omar.yatis", 6f);
+            gorevDersi = Goster(Ipucu.Kundak) ? "ipucu.kundak" : null;
+            yield return KundakAl(kundaklar[i], "gorev.1.al", i + 1, adet);
+            gorevDersi = i == 0 ? "ipucu.termik" : null;
+            if (i == 1) yield return HalkalardanGec(HalkalarKur(donusYolu, new[] { 0, 1, -1, 1, 0 }, 5.5f), "gorev.1.donus", "ders.donus");
+            else if (i == 2) yield return HalkalardanGec(HalkalarKur(yatisYolu, new[] { 2, 2, 2 }, 3.6f), "gorev.1.yatis", "ders.yatis");
+            yield return Konul(Yer("KuleKonma").position, i == 2 ? "gorev.1.dar" : "gorev.1.kule", i == 2 ? 2.4f : 4f, null, i + 1, adet);
+            gorevDersi = null;
+            yield return KundakBirak("KuleKundak" + (i + 1));
+            if (i == 0) ekran.Altyazi("kisi.storky", "m2.storky.2", 4f);
+            else if (i == 1) ekran.Altyazi("kisi.omar", "m2.omar.4", 4f);
+        }
+
+        // Kulede ilk emzik
+        IlkEmzigiAc();
+        ekran.Altyazi("kisi.storky", "m1.storky.emzik", 4f);
+        while (!OyunKaydi.EmzikAlindi(0))
+        {
+            if (Serbest) HedefGoster("gorev.1.emzik", EmzikYeri(0), 1.4f);
+            yield return null;
+        }
+        yield return KonusmayaGit(omar, "gorev.omaraDon");
+        yield return Konus(false, (omar, "m1.omar.bitti"));
+        yield return Tamamlandi(1);
+    }
+
+    // Kundağı önüne bırakır
+    IEnumerator KundakBirak(string yer) => KundakBirak(Yer(yer).position, Yer(yer).eulerAngles.y);
+    IEnumerator KundakBirak(Vector3 yer, float yaw, string kalip = "BantKundagi01", System.Action<GameObject> birakilan = null)
+    {
+        giris.etkin = false;
+        Vector3 yon = Duz(yer - leylek.transform.position);
+        float bak = yon.sqrMagnitude > 0.01f ? Quaternion.LookRotation(yon).eulerAngles.y : leylek.Yaw;
+        for (float s = 0f; s < 0.35f; s += Time.deltaTime) { leylek.Don(bak, 540f * Time.deltaTime); yield return null; }
+        model.Uzan();
+        yield return new WaitForSeconds(0.35f);
+        model.kundak = false;
+        GameObject g = Koy(kalip, yer, yaw);
+        birakilan?.Invoke(g);
+        yield return new WaitForSeconds(0.4f);
+        giris.etkin = true;
+    }
+
+    // İş emrinden önce Janice'in anlattıkları. omar yalnızca yanında olduğu günlerde doludur
+    IEnumerator AnaTanis(int no, LeylekNpc janice, LeylekNpc omar)
+    {
+        switch (no)
+        {
+            case 2:
+                yield return Konus(false, (omar, "m3.omar.1"), (null, "m3.storky.1"), (janice, "m2.janice.1"), (null, "m2.s.1"), (janice, "m2.janice.2"), (null, "m2.s.2"),
+                    (janice, "m2.janice.3"), (null, "m2.s.3"), (janice, "m2.janice.4"), (null, "m2.s.4"), (janice, "m2.janice.5"));
+                break;
+            case 3: yield return Konus(false, (janice, "m3.janice.1")); break;
+            case 4: yield return Konus(false, (janice, "m4.janice.1")); break;
+            case 5: yield return Konus(false, (janice, "m5.janice.1"), (null, "m6.storky.1"), (omar, "m6.omar.2")); break;
+            case 6: yield return Konus(false, (janice, "m6.janice.1"), (null, "m6.s.1"), (janice, "m6.janice.2")); break;
+            case 7: yield return Konus(false, (janice, "m7.janice.0"), (null, "m7.s.0")); break;
+            case 8:
+                yield return Konus(false, (janice, "m8.janice.tut"), (null, "m8.s.1"), (omar, "m8.omar.1"), (janice, "m8.janice.kac"), (omar, "m8.omar.2"), (janice, "m8.janice.ag"));
+                break;
+            case 9:
+                yield return Konus(false, (janice, "m8.janice.1"), (null, "m8.storky.1"), (janice, "m9.janice.1"), (null, "m8.storky.2"), (janice, "m8.janice.3"));
+                break;
+            case 10: yield return Konus(false, (janice, "m10.janice.1")); break;
+        }
+    }
+
+    // Görev 2 · ilk gerçek teslimat. Fişteki üç işaret yalnızca doğru evde birlikte bulunur: mavi balon, limon ağacı, hamak
+    class YalanciEv { public Vector3 kapi; public float yon; public string balon; public bool limon, hamak; public GeceLambasi isik; public bool bagirdi; }
+
+    IEnumerator Gorev2()
+    {
+        Kundak kundak = null;
+        Koylu baba = null;
+        GameObject ilan = null;
+        var evler = new[]
+        {
+            new YalanciEv { kapi = new Vector3(2866.8f, 0f, -196.2f), yon = 17f, balon = "BalonKirmizi01", limon = true },
+            new YalanciEv { kapi = new Vector3(2899.5f, 0f, -174.2f), yon = 176f, balon = "BalonMavi01", hamak = true },
+            new YalanciEv { kapi = new Vector3(2972.2f, 0f, -125.3f), yon = 108f, balon = "BalonSari01", limon = true, hamak = true },
+        };
+        yield return Sayfalar("M3_Gece", () =>
+        {
+            kundak = GeceAvlu();
+            Transform k = Yer("Kapi3");
+            EvIsaretleri(k.position, k.eulerAngles.y, "BalonMavi01", true, false);
+            ilan = Koy("IsIlani01", k.position + k.right * 2.6f + k.forward * 0.4f + Vector3.up * 1.1f, k.eulerAngles.y);
+            foreach (YalanciEv e in evler)
+            {
+                e.kapi = Zemin(new Vector3(e.kapi.x, 19f, e.kapi.z));
+                EvIsaretleri(e.kapi, e.yon, e.balon, e.limon, e.hamak);
+            }
+        });
+        Basladi(2);
+        foreach (Koylu k in FindObjectsByType<Koylu>(FindObjectsSortMode.None)) if (k.name.StartsWith("HamakBaba")) baba = k;
+        yield return KundakAl(kundak, "gorev.kundakAl");
+
+        dalga.etkin = true;
+        StartCoroutine(DenizIpuclari());
+        // Ev haritada ve ekranda gösterilmez; uzaktayken yalnızca mahalle gösterilir
+        GizliHedef(new Vector3(2890f, 20f, -165f), 330f);
+        Coroutine bakan = StartCoroutine(YanlisEvler(evler));
+        yield return Teslim("Kapi3", "gorev.2.bul", "adres.2");
+        StopCoroutine(bakan);
+        GizliHedef(null);
+
+        // Uyuyan baba: Storky tek ayak üstünde donakalır
+        if (baba != null)
+        {
+            model.donakaldi = true;
+            Vector3 b = baba.BasYeri;
+            yield return Cekim(b + Yer("Kapi3").forward * 2.6f + Vector3.up * 0.9f, b, 34f, 0.8f);
+            ekran.Altyazi("kisi.baba", "m3.baba", 2.6f);
+            yield return new WaitForSeconds(2.8f);
+            model.donakaldi = false;
+        }
+        // Kapının yanındaki iş ilanı
+        if (ilan != null)
+        {
+            Vector3 i = ilan.transform.position + Vector3.up * 0.3f;
+            yield return Cekim(i + ilan.transform.forward * 2.6f + Vector3.up * 0.2f, i, 32f, 0.5f, false);
+            ekran.Altyazi("kisi.storky", "m2.s.ilan", 5f);
+            yield return new WaitForSeconds(5f);
+        }
+        yield return Sayfalar("M3_Baba", () =>
+        {
+            GeciciSil();
+            if (baba != null) Sakla(baba.gameObject);
+            StorkyKoy("Cati3");
+        });
+        SahneyiBirak();
+
+        LeylekNpc omar = Kisi("Omar01", "AvluOmar");
+        yield return BildirmeyeDon();
+        yield return KonusmayaGit(omar, "gorev.omar");
+        yield return Konus(false, (omar, "m3.omar.4"), (null, "m2.s.don"), (omar, "m2.omar.don"));
+        yield return Tamamlandi(2);
+    }
+
+    // Kapının çevresindeki işaretler: direkte balon, limon ağacı, hamak
+    void EvIsaretleri(Vector3 kapi, float yon, string balon, bool limon, bool hamak)
+    {
+        Quaternion d = Quaternion.Euler(0f, yon, 0f);
+        Koy(balon, Zemin(kapi + d * new Vector3(-1.5f, 0.5f, 0.6f)) + Vector3.up * 0.9f, yon);
+        if (limon) Koy("Limon01", Zemin(kapi + d * new Vector3(-6.5f, 1f, 5f)), yon + 40f);
+        if (hamak) Koy("Hamak01", Zemin(kapi + d * new Vector3(6f, 1f, 4.5f)), yon + 90f);
+    }
+
+    // Yanlış kapıya konunca evin ışığı yanar, içeriden ses gelir
+    IEnumerator YanlisEvler(YalanciEv[] evler)
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(0.2f);
+            foreach (YalanciEv e in evler)
+            {
+                bool orada = Serbest && Yerde && Yatay(leylek.transform.position - e.kapi) < 8f;
+                if (orada && e.isik == null)
+                {
+                    e.isik = new GameObject("EvIsigi").AddComponent<GeceLambasi>();
+                    e.isik.transform.SetParent(gecici, false);
+                    e.isik.transform.position = e.kapi + Quaternion.Euler(0f, e.yon, 0f) * new Vector3(0f, 2.8f, 0.8f);
+                    e.isik.guc = 3.2f;
+                    e.isik.menzil = 14f;
+                    ekran.Altyazi("kisi.ev", "m2.ev." + Random.Range(1, 4), 3f);
+                    yield return new WaitForSeconds(3f);
+                    if (Yerde) ekran.Altyazi("kisi.storky", "m2.s.yanlis", 3f);
+                }
+                else if (!orada && e.isik != null && Yatay(leylek.transform.position - e.kapi) > 25f) Destroy(e.isik.gameObject);
+            }
+        }
+    }
+
+    // İlk deniz geçişinde: adacık ve dalga ipuçları yeri gelince
+    IEnumerator DenizIpuclari()
+    {
+        Vector3 bas = leylek.transform.position;
+        while (Yatay(leylek.transform.position - bas) < 700f || !Serbest) yield return null;
+        IpucuAnlat(Ipucu.Dalga, "ipucu.dalga", 9f);
+        while (Yatay(leylek.transform.position - bas) < 1050f || !Serbest) yield return null;
+        IpucuAnlat(Ipucu.Adacik, "ipucu.adacik", 9f);
+    }
+
+    // Görev 3 · kuryenin iki yolu: kuleden ikinci adacığa, oradan beşinci adacıktaki depoya. Son noktalar zemine oturur
+    static readonly Vector3[] kuryeYolu1 =
+    {
+        new Vector3(-2445f, 66f, 40f), new Vector3(-2240f, 72f, 10f), new Vector3(-2010f, 58f, 130f), new Vector3(-1820f, 46f, 40f), new Vector3(-1560f, 38f, 190f),
+        new Vector3(-1300f, 36f, 30f), new Vector3(-1010f, 28f, 170f), new Vector3(-800f, 32f, -10f), new Vector3(-690f, 24f, -88f), new Vector3(-645f, 13.2f, -112f),
+    };
+    static readonly Vector3[] kuryeYolu2 =
+    {
+        new Vector3(-645f, 13.2f, -112f), new Vector3(-590f, 24f, -140f), new Vector3(-350f, 24f, -190f), new Vector3(-120f, 36f, -40f), new Vector3(-20f, 44f, 100f), new Vector3(60f, 40f, 260f),
+        new Vector3(330f, 26f, 190f), new Vector3(520f, 34f, 20f), new Vector3(640f, 36f, -80f), new Vector3(780f, 28f, -220f), new Vector3(960f, 22f, -90f), new Vector3(1130f, 28f, 70f), new Vector3(1290f, 20f, 116f), new Vector3(1330f, 9f, 120f),
+    };
+    static readonly Vector3 molaDinleme = new Vector3(-671f, 14f, -92f);
+
+    IEnumerator Gorev3()
+    {
+        LeylekNpc patron = Kisi("Simone01", "KuleSimone");
+        Basladi(3);
+        yield return KonusmayaGit(patron, "gorev.3.patron");
+        yield return Konus(false, (null, "m4.storky.1"), (patron, "m4.simone.1"), (patron, "m3.simone.izle"), (null, "m3.s.1"), (patron, "m3.simone.leylek"));
+
+        TakipKurye kurye = null;
+        yield return Takip(kuryeYolu1, true, () => StorkyKoy("KuleStorky"), v => kurye = v);
+
+        // Mola: arkasına, görünmeden konup dinle
+        kurye.yakin = 13f;
+        Vector3 dinle = Zemin(molaDinleme);
+        bool duyuldu = false;
+        while (!duyuldu)
+        {
+            bool goruldu = false;
+            yield return Konul(dinle, "gorev.3.dinle", 5f, () =>
+            {
+                ekran.GostergeVer(kurye.Gosterge > 0.02f ? kurye.Gosterge : (float?)null, "gorev.3.fark", kurye.Gosterge > 0.6f);
+                return goruldu = kurye.Gosterge >= 1f;
+            });
+            ekran.GostergeVer(null);
+            if (goruldu)
+            {
+                yield return Kararma(() => { StorkyKoy(dinle + new Vector3(-70f, 0f, 50f), 125f, 40f); kurye.Unut(); }, "gorev.3.gordu", "gorev.yeniden");
+                continue;
+            }
+            duyuldu = true;
+        }
+        Vector3 bas = kurye.transform.position + Vector3.up * 0.9f;
+        yield return Cekim(dinle + new Vector3(-2f, 1.7f, 2f), bas, 24f, 0.6f, false);
+        for (int i = 1; i <= 2; i++)
+        {
+            if (kurye.TryGetComponent(out LeylekNpc n)) n.Oynat("Konusma");
+            ekran.Altyazi("kisi.rakip", "m3.kurye." + i, 4.6f);
+            yield return new WaitForSeconds(4.8f);
+        }
+        SahneyiBirak();
+        Destroy(kurye.gameObject);
+
+        // Depo: beşinci adacıkta, damgalı kutuların arasında
+        DepoKur();
+        yield return Takip(kuryeYolu2, true, () => StorkyKoy(dinle, 125f), v => kurye = v);
+        var npc = kurye.GetComponent<LeylekNpc>();
+        kurye.enabled = false;
+        yield return KonusmayaGit(npc, "gorev.3.depo");
+        Kundak kundak = null;
+        yield return Sayfalar("M4_Yuzlesme", () =>
+        {
+            Vector3 yer = Zemin(kurye.transform.position);
+            GeciciSil();
+            GunSaati.Gec(GunSaati.Vakit.Gece);
+            DepoKur();
+            Vector3 d = Duz(leylek.transform.position - yer).normalized;
+            if (d == Vector3.zero) d = Vector3.back;
+            kundak = KundakKoy(yer, 0f);
+            leylek.Yerlestir(Zemin(yer + d * 2.2f), Quaternion.LookRotation(-d).eulerAngles.y);
+            kamera.IsinlanmayaUy(leylek.Yaw);
+        });
+        yield return KundakAl(kundak, "gorev.3.kundak");
+        dalga.etkin = true;
+        yield return Teslim("Kapi4", "gorev.teslimEt", "adres.4");
+        SahneyiBirak();
+
+        patron = Kisi("Simone01", "AvluOmar");
+        yield return BildirmeyeDon();
+        yield return KonusmayaGit(patron, "gorev.patron");
+        yield return Konus(false, (patron, "m4.simone.3"), (null, "m4.storky.2"), (patron, "m4.simone.4"), (null, "m4.storky.3"), (patron, "m4.simone.5"), (null, "m3.s.kapi"));
+        yield return Tamamlandi(3);
+    }
+
+    // Kurye verilen yolun sonuna konana kadar izlenir; yakalanınca ya da iz kaybolunca bölüm baştan alınır
+    IEnumerator Takip(Vector3[] yol, bool bekler, System.Action bas, System.Action<TakipKurye> sonuc)
+    {
+        const float uzakSinir = 150f, sabir = 8f, yakinSinir = 35f;
+        TakipKurye Kur()
+        {
+            var k = Koy("RakipKurye01", yol[0], 90f).AddComponent<TakipKurye>();
+            k.yol = (Vector3[])yol.Clone();
+            k.yol[k.yol.Length - 1] = Ust(yol[yol.Length - 1].x, yol[yol.Length - 1].z);
+            k.huzmeMalzemesi = huzmeMalzemesi;
+            k.bekle = bekler;
+            return k;
+        }
+        TakipKurye kurye = Kur();
+        while (true)
+        {
+            float geride = 0f;
+            string son = null;
+            while (son == null && !kurye.Kondu)
+            {
+                yield return null;
+                if (!Serbest) continue;
+                Vector3 yer = kurye.transform.position;
+                if (kurye.bekle)
+                {
+                    HedefGoster("gorev.3.havalan", yer, 1.6f);
+                    if (!Yerde) kurye.bekle = false;
+                    continue;
+                }
+                bool uzak = kurye.Uzaklik > uzakSinir;
+                geride = uzak ? geride + Time.deltaTime : Mathf.Max(0f, geride - Time.deltaTime * 2f);
+                if (kurye.Gosterge >= 1f) son = "gorev.3.gordu";
+                else if (geride > sabir) son = "gorev.3.kacti";
+                HedefGoster(kurye.Bakiyor ? "gorev.3.bakiyor" : kurye.Isaret ? "gorev.3.bakacak" : uzak ? "gorev.3.uzak" : kurye.Uzaklik < yakinSinir ? "gorev.3.yakin" : "gorev.3.takip", yer, 1.6f);
+                ekran.GostergeVer(kurye.Gosterge > 0.02f ? kurye.Gosterge : (float?)null, "gorev.3.fark", kurye.Gosterge > 0.6f);
+                ekran.SureVer(uzak ? sabir - geride : (float?)null, true);
+                ekran.KenarVer(Mathf.Max(uzak ? 0.2f + 0.5f * geride / sabir : 0f, kurye.Gosterge * 0.7f));
+            }
+            ekran.SureVer(null);
+            ekran.GostergeVer(null);
+            ekran.KenarVer(0f);
+            if (son == null) break;
+            if (son == "gorev.3.gordu") ekran.Altyazi("kisi.rakip", "m3.kurye.gordu", 2.5f);
+            yield return Kararma(() => { Destroy(kurye.gameObject); bas(); kurye = Kur(); }, son, "gorev.yeniden");
+        }
+        sonuc(kurye);
+    }
+
+    // Baby Basket'ın deposu: damgalı kutular ve çalınan kundaklar
+    void DepoKur()
+    {
+        void Esya(string kalip, float x, float z, float yon, float ek = 0f) => Koy(kalip, Ust(1335f + x, 122f + z) + Vector3.up * ek, yon);
+        Esya("Palet01", 4f, 3f, 12f);
+        Esya("Koli01", 6.5f, 1f, 20f);
+        Esya("Koli01", 7.6f, 2.2f, 65f);
+        Esya("Koli01", 6.2f, 5.2f, -15f);
+        Esya("PaketYigini01", 3.2f, 7f, 80f);
+        Esya("PaketYigini01", 8.4f, 5f, 200f);
+        Esya("BantKundagi01", 1.6f, 4.8f, 30f);
+        Esya("BantKundagi02", 2.8f, 5.0f, -10f);
+        Esya("BantKundagi01", 0.4f, 5.6f, 75f);
+        Esya("ElArabasi01", -3.5f, 5.5f, 130f);
+    }
+}

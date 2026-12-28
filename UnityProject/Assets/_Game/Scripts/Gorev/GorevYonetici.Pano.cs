@@ -3,8 +3,8 @@ using System.Collections;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-// Teslimat panosu (HIKAYE bölüm 17): M3'ten sonra avludaki panodan isteğe bağlı gece teslimatı. Görev beklerken ve hikâye bitince açıktır.
-// Süre bitince teslimat iptal olmaz, geç sayılır. Kayıt sabaha kadar değişmez: yarıda çıkan oyuncu gündüz avludan sürer.
+// İş panosu (avluda): beş pano görevi ve isteğe bağlı gece teslimatı. Görev 2'den sonra, serbest günde açıktır.
+// Gece teslimatında süre bitince teslimat iptal olmaz, geç sayılır; sona da sayılmaz. Kayıt sabaha kadar değişmez.
 public partial class GorevYonetici
 {
     // Kapılar "Gorev/Yerler" altında (Kaynak/Gorev/GorevKur.cs); adres anahtarı "adres." + ek
@@ -14,36 +14,41 @@ public partial class GorevYonetici
         ("Pano01", "adres.p01"), ("Pano02", "adres.p02"), ("Pano03", "adres.p03"), ("Pano04", "adres.p04"), ("Pano05", "adres.p05"), ("Pano06", "adres.p06"), ("Pano07", "adres.p07"),
         ("Pano08", "adres.p08"), ("Pano09", "adres.p09"), ("Pano10", "adres.p10"), ("Pano11", "adres.p11"), ("Pano12", "adres.p12"), ("Pano13", "adres.p13"),
     };
-    const int panoAcilisi = 40;
+    const int panoAcilisi = 2;
     const float panoHazirlik = 90f, panoHiz = 18f;      // süre = hazırlık + yol / hız
 
     KonusmaNoktasi pano;
     bool panoda;
     int sonEv = -1;
 
-    // Panonun önündeki etkileşim: yalnızca görev beklerken
+    // Panonun önündeki etkileşim: yalnızca serbest günde
     void PanoGuncelle()
     {
         if (pano == null)
         {
             Transform t = Yer("AvluPano");
-            if (t == null) return;
             var g = new GameObject("PanoNoktasi");
             g.transform.SetParent(transform, false);
             g.transform.SetPositionAndRotation(t.position, t.rotation);
             pano = g.AddComponent<KonusmaNoktasi>();
             pano.yazi = "etkilesim.pano";
         }
-        bool acik = Simdi >= panoAcilisi && Simdi % 10 == 0 && !panoda && Serbest && !IcMekanGecisi.Iceride && GunSaati.Simdi == GunSaati.Vakit.Gunduz;
-        if (acik != (pano.konus != null)) pano.konus = acik ? PanoBaslat : (Action)null;
+        bool acik = BitenAna >= panoAcilisi && serbestGun && suren == null && !panoda && Serbest && !IcMekanGecisi.Iceride;
+        if (acik != (pano.konus != null)) pano.konus = acik ? () => StartCoroutine(PanoAc()) : (Action)null;
     }
 
-    void PanoBaslat()
+    IEnumerator PanoAc()
     {
-        StopAllCoroutines();
-        Temizle();
-        panoda = true;
-        StartCoroutine(PanoTeslimati());
+        int secilen = 0;
+        yield return kartlar.Pano(PanoListesi(), v => secilen = v);
+        if (secilen == geceKimlik)
+        {
+            StopAllCoroutines();
+            Temizle();
+            panoda = true;
+            StartCoroutine(PanoTeslimati());
+        }
+        else if (Array.Find(Isler, i => i.Kimlik == secilen) is Is i) IsBaslat(i);
     }
 
     IEnumerator PanoTeslimati()
@@ -60,17 +65,19 @@ public partial class GorevYonetici
         yield return KundakAl(kundak, "gorev.kundakAl");
 
         dalga.etkin = true;
+        sureDurur = false;
         float kalan = panoHazirlik + Yatay(Yer(kapi).position - leylek.transform.position) / panoHiz;
         Coroutine sayac = StartCoroutine(GeriSay(() => kalan, v => kalan = v, 45f));
         yield return Teslim(kapi, "gorev.teslimEt", adres, () => { StopCoroutine(sayac); ekran.SureVer(null); }, damgaSec: () => kalan > 0f ? "gorev.zamaninda" : "pano.gec");
         bool zamaninda = kalan > 0f;
         SahneyiBirak();
 
-        yield return Donus("gorev.donus");
-        LeylekNpc omar = Kisi("Omar01", "AvluOmar");
+        LeylekNpc omar = null;
+        yield return BildirmeyeDon(() => omar = Kisi("Omar01", "AvluOmar"));
         yield return KonusmayaGit(omar, "gorev.omar");
         yield return Konus(false, (omar, !zamaninda ? "pano.omar.gec" : "pano.omar." + Random.Range(1, 4)));
         OyunKaydi.TeslimatVer(zamaninda);
+        teslimKalibi = "BantKundagi01";
         yield return Sabah();
         ekran.Bildir("pano.sonuc", "pano.ad", OyunKaydi.Teslimat, OyunKaydi.ZamanindaTeslimat);
         panoda = false;

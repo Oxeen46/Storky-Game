@@ -1,16 +1,51 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="AyarlarMenusu.uss" />
+    <ui:Style src="Tus.uss" />
     <ui:VisualElement name="kok" class="perde">
         <ui:VisualElement name="panel" class="panel">
             <ui:Label name="baslik" class="baslik" />
 
-            <ui:VisualElement name="sayfaAna" class="sayfa">
-                <ui:Button name="devam" class="dugme" />
-                <ui:Button name="nasil" class="dugme" />
-                <ui:Button name="grafik" class="dugme" />
-                <ui:Button name="tuslar" class="dugme" />
-                <ui:Button name="anaMenu" class="dugme" />
-                <ui:Button name="cikis" class="dugme" />
+            <ui:VisualElement name="sayfaAna" class="sayfa ana-sayfa">
+                <ui:VisualElement name="bolmeSol" class="bolme bolme-sol">
+                    <ui:Button name="devam" class="dugme" />
+                    <ui:Button name="nasil" class="dugme" />
+                    <ui:Button name="grafik" class="dugme" />
+                    <ui:Button name="tuslar" class="dugme" />
+                    <ui:Button name="anaMenu" class="dugme" />
+                    <ui:Button name="cikis" class="dugme" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="bolmeOrta" class="bolme bolme-orta">
+                    <ui:VisualElement class="is-karti">
+                        <ui:Label name="surenUst" class="is-karti-ust" />
+                        <ui:Label name="surenAd" class="is-karti-ad" />
+                        <ui:Label name="surenYer" class="is-karti-yer" />
+                        <ui:Label name="surenAlt" class="is-karti-alt" />
+                        <ui:VisualElement class="is-karti-igne" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="sayac">
+                        <ui:Label name="emzikSayisi" class="sayac-yazi" />
+                        <ui:VisualElement class="cubuk">
+                            <ui:VisualElement name="emzikDolu" class="cubuk-dolu cubuk-emzik" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="sayac">
+                        <ui:Label name="yanSayisi" class="sayac-yazi" />
+                        <ui:VisualElement class="cubuk">
+                            <ui:VisualElement name="yanDolu" class="cubuk-dolu" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="sapkaBolumu" class="sapka-bolumu">
+                        <ui:Label name="sapkaYazi" class="sapka-baslik" />
+                        <ui:VisualElement name="sapkalar" class="sapkalar" />
+                    </ui:VisualElement>
+                    <ui:Button name="isiBirak" class="birak" />
+                </ui:VisualElement>
+
+                <ui:VisualElement name="bolmeSag" class="bolme bolme-sag">
+                    <ui:Label name="islerBaslik" class="isler-baslik" />
+                    <ui:ScrollView name="isListesi" class="is-listesi" horizontal-scroller-visibility="Hidden" />
+                </ui:VisualElement>
             </ui:VisualElement>
 
             <ui:VisualElement name="sayfaGrafik" class="sayfa">

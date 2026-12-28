@@ -2,18 +2,22 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Görev 9'un tehlikesi (KARARLAR "Avcı tasarımı"): denizde sabit duran tekneler, göğü tarayan projektörler.
-// Işıkta kalan Storky beyaz parlar ve ekranın kenarı kızarır; süre dolarsa vurulur ve mevcut kaza kuralıyla son checkpoint'ten sürer.
-// Işıktan çıkınca sayaç sıfırlanır. Işık gerçek ışık değildir, ucuz bir konidir.
+// Işık Storky'yi yakalayınca birkaç saniye ondan yavaş dönerek peşinden gelir; ışıkta kaldıkça gösterge dolar, çıkınca yavaşça boşalır.
+// Dolarsa vurulur ve mevcut kaza kuralıyla son adacıktan sürer. Işık gerçek ışık değildir, ucuz bir konidir.
 public class AvciHatti : MonoBehaviour
 {
     // Ayarlar
     [Tooltip("Işıkta kalınabilen süre (sn).")]
-    [SerializeField] float sabir = 1.5f;
+    [SerializeField] float sabir = 2.4f;
     [Tooltip("Hüzmenin boyu (m) ve yarı açısı (derece).")]
     [SerializeField] float huzmeBoyu = 300f;
-    [SerializeField, Range(1f, 15f)] float huzmeAcisi = 5f;
+    [SerializeField, Range(1f, 15f)] float huzmeAcisi = 8f;
     [Tooltip("Projektörün teknedeki yeri (m).")]
     [SerializeField] Vector3 lamba = new Vector3(0f, 4.2f, -0.4f);
+    [Tooltip("Yakalayınca takip süresi (sn) ve ışığın Storky'nin yanındaki hızı (m/s); oyuncudan yavaştır.")]
+    [SerializeField] float takipSuresi = 2.6f, takipHizi = 12f;
+    [Tooltip("Işıktan çıkınca göstergenin saniyede boşalma payı.")]
+    [SerializeField] float bosalma = 0.5f;
     [Tooltip("Vurulduktan sonra korunulan süre (sn).")]
     [SerializeField] float korunma = 4f;
 
@@ -24,7 +28,7 @@ public class AvciHatti : MonoBehaviour
         public Transform govde, huzme;
         public MeshRenderer cizici;
         public int desen;
-        public float faz, uyari, yon;
+        public float faz, uyari, yon, takip, dinlenme;
     }
     readonly List<Tekne> tekneler = new List<Tekne>();
     LeylekHareket leylek;
@@ -87,18 +91,28 @@ public class AvciHatti : MonoBehaviour
             if (t.desen == 0) { yon = 75f * Mathf.Sin(a); dik = 38f + 12f * Mathf.Sin(a * 0.6f); }             // sağa sola
             else if (t.desen == 1) { yon = 25f * Mathf.Sin(a * 0.5f); dik = 46f + 34f * Mathf.Sin(a * 1.1f); }  // aşağı yukarı
             else { yon = 60f * Mathf.Sin(a); dik = 48f + 26f * Mathf.Cos(a); }                                    // daire
-            t.huzme.rotation = Quaternion.Euler(-dik, t.yon + yon, 0f);
-
+            Quaternion tarama = Quaternion.Euler(-dik, t.yon + yon, 0f);
             Vector3 d = kus - t.huzme.position;
+            t.dinlenme -= dt;
+            if (t.takip > 0f)
+            {
+                // Peşinden: açısal hız, Storky'nin uzaklığında takipHizi kadar yol alır
+                t.takip -= dt;
+                t.huzme.rotation = Quaternion.RotateTowards(t.huzme.rotation, Quaternion.LookRotation(d), takipHizi / Mathf.Max(20f, d.magnitude) * Mathf.Rad2Deg * dt);
+                if (t.takip <= 0f) t.dinlenme = 3f;
+            }
+            else t.huzme.rotation = Quaternion.RotateTowards(t.huzme.rotation, tarama, 26f * dt);
+
             bool icinde = ucuyor && zaman > korunmaBitis && d.sqrMagnitude < huzmeBoyu * huzmeBoyu && Vector3.Angle(t.huzme.forward, d) < huzmeAcisi * 1.12f
                           && !Physics.Raycast(kus, -d.normalized, d.magnitude - 8f, leylek.carpismaKatmanlari, QueryTriggerInteraction.Ignore);
             goruldu |= icinde;
+            if (icinde && t.takip <= 0f && t.dinlenme <= 0f) t.takip = takipSuresi;
             t.uyari = Mathf.MoveTowards(t.uyari, icinde ? 1f : 0f, dt * 6f);
             degerler.Clear();
             degerler.SetFloat(idUyari, t.uyari);
             t.cizici.SetPropertyBlock(degerler);
         }
-        isikta = goruldu ? isikta + dt : 0f;
+        isikta = goruldu ? isikta + dt : Mathf.Max(0f, isikta - dt * sabir * bosalma);
         beyaz = Mathf.MoveTowards(beyaz, goruldu ? 0.55f + 0.25f * Mathf.Sin(zaman * 26f) : 0f, dt * 8f);
         Parlat(beyaz);
         if (isikta < sabir) return;
@@ -122,7 +136,7 @@ public class AvciHatti : MonoBehaviour
     }
 
     // Birim koni: ucu başlangıçta, ağzı z = 1'de
-    static Mesh KoniKur()
+    public static Mesh KoniKur()
     {
         const int dilim = 28;
         var kose = new List<Vector3>();

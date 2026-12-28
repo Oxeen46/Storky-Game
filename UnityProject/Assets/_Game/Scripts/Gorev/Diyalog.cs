@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Oyunun içindeki konuşma (docs/HIKAYE.md bölüm 7): iki taraf birbirine döner, kamera yaklaşır, altta isim ve altyazı çıkar.
-// Yazı harf harf gelir; ilk basış yazıyı tamamlar, sonraki basış sıradaki satıra geçer. Uçarken konuşulmaz.
+// Yazı harf harf gelir; ilk basış yazıyı tamamlar, sonraki basış sıradaki satıra geçer. Daha önce izlenmiş konuşma atlanabilir. Uçarken konuşulmaz.
 // Konuşma başlarken Storky karşısındakinden belli bir uzaklığa çekilir; gagalar iç içe geçmez (Safa, Oturum 48).
 // Kamera, dinleyenin omzunun arkasından konuşana bakar; konuşan değişince karşı omza keser, hep aynı yanda kalır.
 [RequireComponent(typeof(GorevEkrani))]
@@ -108,8 +108,12 @@ public class Diyalog : MonoBehaviour
         yield return null;      // etkileşim basışı ilk satırı geçmesin
         yield return AralikAc(satirlar[0]);
         YanSec(satirlar[0]);
+        // İzlenmiş konuşma atlanabilir: ilk sözü ve satır sayısı onu tanıtır
+        string kimlik = satirlar[0].metin + "_" + satirlar.Length;
+        bool atlanir = AtlamaIpucu.Izlendi(kimlik), atlandi = false;
         foreach (Satir s in satirlar)
         {
+            if (atlandi) break;
             KamerayiKoy(s);
             Konustur(s.kim, true);
             string metin = Metinler.Al(s.metin), ad = Metinler.Al(s.ad);
@@ -126,6 +130,7 @@ public class Diyalog : MonoBehaviour
                     sonrakiKonusma = Time.time + konusmaTekrari;
                     model.Konus();
                 }
+                if (atlanir && ekran.DiyalogAtla()) { atlandi = true; break; }
                 bool basildi = IleriBasildi();
                 if (basildi && !bitmedi) break;
                 harf = basildi ? metin.Length : harf + yaziHizi * Time.deltaTime;
@@ -135,6 +140,7 @@ public class Diyalog : MonoBehaviour
             Konustur(s.kim, false);
         }
 
+        AtlamaIpucu.Isaretle(kimlik);
         ekran.DiyalogKapat();
         if (!sahnedeKal)
         {

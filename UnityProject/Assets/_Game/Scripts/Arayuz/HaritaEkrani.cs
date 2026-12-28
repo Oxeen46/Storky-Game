@@ -30,6 +30,16 @@ public class HaritaEkrani : MonoBehaviour
     [Tooltip("Test sürümü: harita ve ışınlanma her build'de açık. Son sürümde kapatılır (Safa, Oturum 29).")]
     public bool testSurumu = true;
 
+    // Görev işaretleri
+    [Header("Görev işaretleri")]
+    [Tooltip("Fare ya da seçili nokta bu kadar yaklaşınca işaretin adı görünür (ekran pikseli).")]
+    [SerializeField] float isAdiUzakligi = 46f;
+    [Tooltip("Bu yakınlıktan sonra bütün iş adları görünür.")]
+    [SerializeField] float isAdiOlcegi = 2f;
+    [SerializeField] float takipBoyu = 1.35f;
+    [SerializeField] float takipNabzi = 0.16f;
+    [SerializeField] float takipNabizHizi = 5f;
+
     // Yakınlaştırma (ekran pikseli / metre, 1920x1080 panel ölçüsünde)
     const float acilisOlcegi = 0.6f;
     const float enBuyukOlcek = 6f;
@@ -69,6 +79,9 @@ public class HaritaEkrani : MonoBehaviour
     readonly List<(Label yazi, Vector2 yer)> adaYazilari = new List<(Label, Vector2)>();
     readonly List<(VisualElement isaret, Transform t)> termikler = new List<(VisualElement, Transform)>();
     readonly Dictionary<string, Vector2> adaMerkezleri = new Dictionary<string, Vector2>();
+    readonly List<GorevYonetici.HaritaIsareti> isler = new List<GorevYonetici.HaritaIsareti>();
+    readonly List<(VisualElement isaret, Label ad)> isIsaretleri = new List<(VisualElement, Label)>();    // isler ile aynı sıra
+    Vector2 fareYeri = new Vector2(-10000f, -10000f);
     Veri veri;
     Vector2 merkez, hedefMerkez;
     float olcek = acilisOlcegi;
@@ -137,6 +150,7 @@ public class HaritaEkrani : MonoBehaviour
         noktalar.Clear();
         adaYazilari.Clear();
         termikler.Clear();
+        isIsaretleri.Clear();
 
         float dx0 = veri.dunya[0], dz1 = veri.dunya[3];
         resimKatmani.style.width = veri.dunya[2] - dx0;
@@ -210,6 +224,105 @@ public class HaritaEkrani : MonoBehaviour
         }
     }
 
+    // Görev işaretleri: her açılışta yeniden kurulur; hedefin ve Storky'nin altında durur
+    void IsIsaretleriniKur()
+    {
+        foreach (var (isaret, ad) in isIsaretleri)
+        {
+            isaret.RemoveFromHierarchy();
+            ad.RemoveFromHierarchy();
+        }
+        isIsaretleri.Clear();
+        GorevYonetici.HaritaIsaretleri(isler);
+
+        foreach (GorevYonetici.HaritaIsareti i in isler)
+        {
+            var e = new VisualElement { pickingMode = PickingMode.Ignore };
+            e.AddToClassList("harita-is");
+            if (i.emzik) IsParcasi(e, "harita-is-emzik");
+            else if (i.tur == GorevYonetici.IsTuru.Ana) IsParcasi(e, "harita-is-ana").generateVisualContent += AnaYildizi;
+            else if (i.tur == GorevYonetici.IsTuru.Mini)
+            {
+                IsParcasi(e, "harita-is-direk");
+                IsParcasi(e, "harita-is-bayrak").generateVisualContent += Bayrak;
+            }
+            else if (i.tur == GorevYonetici.IsTuru.Pano || i.tur == GorevYonetici.IsTuru.Gece)
+                IsParcasi(IsParcasi(e, "harita-is-pano"), "harita-is-ilan");
+            else
+            {
+                var unlem = new Label("!") { pickingMode = PickingMode.Ignore };
+                unlem.AddToClassList("harita-is-yan");
+                e.Add(unlem);
+            }
+
+            var ad = new Label(i.ad) { pickingMode = PickingMode.Ignore };
+            ad.AddToClassList("harita-ad");
+            ad.AddToClassList("harita-ad--is");
+            if (i.takipte) ad.AddToClassList("harita-ad--takip");
+            isaretKatmani.Insert(isaretKatmani.IndexOf(hedef), e);
+            isaretKatmani.Insert(isaretKatmani.IndexOf(hedef), ad);
+            isIsaretleri.Add((e, ad));
+        }
+    }
+
+    static VisualElement IsParcasi(VisualElement ust, string sinif)
+    {
+        var e = new VisualElement { pickingMode = PickingMode.Ignore };
+        e.AddToClassList(sinif);
+        ust.Add(e);
+        return e;
+    }
+
+    static void AnaYildizi(MeshGenerationContext c)
+    {
+        Rect r = c.visualElement.contentRect;
+        Painter2D p = c.painter2D;
+        p.fillColor = new Color32(255, 214, 72, 255);
+        p.strokeColor = new Color32(18, 21, 33, 255);
+        p.lineWidth = 3.5f;
+        p.lineJoin = LineJoin.Round;
+        GorevKartlari.Yildiz(p, r.center, r.width * 0.5f - 2f);
+        p.Fill();
+        p.Stroke();
+    }
+
+    static void Bayrak(MeshGenerationContext c)
+    {
+        Rect r = c.visualElement.contentRect;
+        Painter2D p = c.painter2D;
+        p.fillColor = new Color32(70, 176, 76, 255);
+        p.strokeColor = new Color32(18, 21, 33, 255);
+        p.lineWidth = 2.5f;
+        p.lineJoin = LineJoin.Round;
+        p.BeginPath();
+        p.MoveTo(new Vector2(r.xMin + 1f, r.yMin + 1f));
+        p.LineTo(new Vector2(r.xMax - 1f, r.center.y));
+        p.LineTo(new Vector2(r.xMin + 1f, r.yMax - 1f));
+        p.ClosePath();
+        p.Fill();
+        p.Stroke();
+    }
+
+    // İşaretler yerine konur; takip edilen büyük ve nabız atar, ötekilerin adı yaklaşınca görünür
+    void IsleriCiz()
+    {
+        // Gamepad'de yaklaşma seçili noktayla (yoksa ekranın ortasıyla), farede imleçle ölçülür
+        Vector2 bakis = !LeylekGiris.GamepadKullaniliyor ? fareYeri : secili != null ? EkranKonumu(secili.Yer) : PencereMerkezi();
+        float nabiz = takipBoyu + takipNabzi * Mathf.Sin(Time.unscaledTime * takipNabizHizi);
+        for (int n = 0; n < isIsaretleri.Count; n++)
+        {
+            (VisualElement isaret, Label ad) = isIsaretleri[n];
+            GorevYonetici.HaritaIsareti i = isler[n];
+            Vector2 e = EkranKonumu(new Vector2(i.yer.x, i.yer.z));
+            Konumla(isaret, e);
+            float boy = i.takipte ? nabiz : 1f;
+            isaret.style.scale = new Scale(new Vector2(boy, boy));
+            bool adAcik = !string.IsNullOrEmpty(i.ad) && (i.takipte || (e - bakis).sqrMagnitude < isAdiUzakligi * isAdiUzakligi || !i.emzik && olcek >= isAdiOlcegi);
+            ad.style.display = adAcik ? DisplayStyle.Flex : DisplayStyle.None;
+            if (adAcik) Yazi(ad, e + new Vector2(0f, -54f));
+        }
+    }
+
     // Açma ve kapama
     void Update()
     {
@@ -218,7 +331,7 @@ public class HaritaEkrani : MonoBehaviour
             giristeBekleyenVar = false;
             giris.etkin = saklananGirisEtkin;
         }
-        if (AyarlarMenusu.Acik || AnaMenu.Acik || CizgiRoman.Acik || Diyalog.Acik || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
+        if (AyarlarMenusu.Acik || AnaMenu.Acik || CizgiRoman.Acik || Diyalog.Acik || GorevKartlari.Acik || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
 
         var klavye = Keyboard.current;
         var gamepad = Gamepad.current;
@@ -244,6 +357,8 @@ public class HaritaEkrani : MonoBehaviour
         Cursor.visible = true;
         kok.RemoveFromClassList("gizli");
         TermikleriKur();
+        IsIsaretleriniKur();
+        fareYeri = new Vector2(-10000f, -10000f);
         kok.Q<Label>("bilgi").text = Tuslar.Doldur(Metinler.Al("harita.bilgi"));
 
         Vector3 p = IcMekanGecisi.HaritaKonumu(leylek.transform.position);
@@ -406,6 +521,7 @@ public class HaritaEkrani : MonoBehaviour
 
     void KaydiFare(PointerMoveEvent e)
     {
+        fareYeri = e.localPosition;
         if (!surukleniyor) return;
         Vector2 fark = (Vector2)e.localPosition - surukleBas;
         if (fark.magnitude > 6f) surukleOldu = true;
@@ -507,6 +623,8 @@ public class HaritaEkrani : MonoBehaviour
             yazi.style.display = buyukAd ? DisplayStyle.Flex : DisplayStyle.None;
             Yazi(yazi, EkranKonumu(yer));
         }
+
+        IsleriCiz();
 
         // Aktif görevin hedefi
         bool hedefVar = GorevYonetici.HaritaHedefi(out Vector3 h);

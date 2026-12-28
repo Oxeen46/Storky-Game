@@ -55,8 +55,10 @@ public class RakipUcus : MonoBehaviour
         transform.SetPositionAndRotation(p, Quaternion.LookRotation(ileri) * Quaternion.AngleAxis(yatma, Vector3.forward));
     }
 
+    Vector3 Nokta(float t) => YolNoktasi(yol, t);
+
     // Catmull-Rom
-    Vector3 Nokta(float t)
+    public static Vector3 YolNoktasi(Vector3[] yol, float t)
     {
         int n = yol.Length, i = Mathf.Clamp((int)t, 0, n - 2);
         float f = Mathf.Clamp01(t - i);

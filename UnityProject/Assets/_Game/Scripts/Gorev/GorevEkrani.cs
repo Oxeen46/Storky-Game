@@ -15,7 +15,9 @@ public class GorevEkrani : MonoBehaviour
 
     // Öğeler
     VisualElement kok, hedef, isaret, isaretOk, bildirim, ipucu, diyalog, fis, kenar, altyazi, perde;
-    Label hedefYazi, isaretYazi, bildirimUst, bildirimAd, diyalogMetin, diyalogAd, diyalogTus, sureYazi, fisYazi, damga, altyaziAd, altyaziMetin, perdeUst, perdeAlt;
+    Label hedefYazi, isaretYazi, bildirimUst, bildirimAd, diyalogMetin, diyalogAd, sureYazi, fisYazi, damga, altyaziAd, altyaziMetin, perdeUst, perdeAlt;
+    VisualElement gosterge, gostergeDolu, puan, emzik, cerceve, cerceveResim, soru;
+    Label gostergeYazi, puanUst, puanSayi, emzikYazi, soruSure, soruYazi, buyuk;
     readonly Label[] dunyaYazilari = new Label[4];
     readonly Vector3?[] dunyaYerleri = new Vector3?[4];
 
@@ -27,7 +29,9 @@ public class GorevEkrani : MonoBehaviour
     bool cizilenGamepad;
     int yazilanMetre = -1, yazilanSure = -1;
     float damgaZamani = float.NegativeInfinity, altyaziBitis, kenarGucu, perdeGucu;
-    bool sureVar;
+    bool sureVar, gostergeVar, puanVar, cerceveVar, soruVar;
+    float emzikZamani = float.NegativeInfinity, buyukZamani = float.NegativeInfinity, buyukSuresi;
+    string yazilanPuan;
     Texture2D kenarDoku;
 
     void OnEnable()
@@ -45,7 +49,9 @@ public class GorevEkrani : MonoBehaviour
         diyalog = kok.Q<VisualElement>("diyalog");
         diyalogMetin = kok.Q<Label>("diyalogMetin");
         diyalogAd = kok.Q<Label>("diyalogAd");
-        diyalogTus = kok.Q<Label>("diyalogTus");
+        diyalogTus = kok.Q<VisualElement>("diyalogTus");
+        diyalog.parent.Add(diyalogAtla = new AtlamaIpucu());
+        cizilenDiyalogKol = null;
         fis = kok.Q<VisualElement>("fis");
         fisYazi = kok.Q<Label>("fisYazi");
         kok.Q<Label>("fisUst").text = Metinler.Al("gorev.adres");
@@ -58,6 +64,20 @@ public class GorevEkrani : MonoBehaviour
         perde = kok.parent.Q<VisualElement>("perde");
         perdeUst = perde.Q<Label>("perdeUst");
         perdeAlt = perde.Q<Label>("perdeAlt");
+        gosterge = kok.Q<VisualElement>("gosterge");
+        gostergeDolu = kok.Q<VisualElement>("gostergeDolu");
+        gostergeYazi = kok.Q<Label>("gostergeYazi");
+        puan = kok.Q<VisualElement>("puan");
+        puanUst = kok.Q<Label>("puanUst");
+        puanSayi = kok.Q<Label>("puanSayi");
+        emzik = kok.Q<VisualElement>("emzik");
+        emzikYazi = kok.Q<Label>("emzikYazi");
+        cerceve = kok.Q<VisualElement>("cerceve");
+        cerceveResim = kok.Q<VisualElement>("cerceveResim");
+        soru = kok.Q<VisualElement>("soru");
+        soruSure = kok.Q<Label>("soruSure");
+        soruYazi = kok.Q<Label>("soruYazi");
+        buyuk = kok.Q<Label>("buyuk");
         for (int i = 0; i < dunyaYazilari.Length; i++)
         {
             dunyaYazilari[i] = new Label { pickingMode = PickingMode.Ignore };
@@ -67,7 +87,7 @@ public class GorevEkrani : MonoBehaviour
         }
         if (kenarDoku == null) kenarDoku = KenarDokusu();
         kenar.style.backgroundImage = new StyleBackground(kenarDoku);
-        foreach (VisualElement v in new[] { fis, sureYazi, damga, kenar, altyazi, perde }) Goster(v, false);
+        foreach (VisualElement v in new[] { fis, sureYazi, damga, kenar, altyazi, perde, gosterge, puan, emzik, cerceve, soru, buyuk }) Goster(v, false);
         Goster(diyalog, false);
         Goster(bildirim, false);
         Goster(ipucu, false);
@@ -89,6 +109,8 @@ public class GorevEkrani : MonoBehaviour
     {
         bildirimUst.text = string.Format(Metinler.Al(ustAnahtar), degerler);
         bildirimAd.text = Metinler.Al(adAnahtar);
+        // Cümle uzunluğundaki başlık ekranı kaplamasın
+        bildirimAd.style.fontSize = Mathf.Clamp(2300f / Mathf.Max(1, bildirimAd.text.Length), 64f, 120f);
         bildirimZamani = Time.time;
     }
 
@@ -138,6 +160,61 @@ public class GorevEkrani : MonoBehaviour
         if (metin != null) dunyaYazilari[no].text = metin;
     }
 
+    // Dolum göstergesi (0-1): mesafe, güç, yakınlık. oran null ise kapanır
+    public void GostergeVer(float? oran, string anahtar = null, bool tehlike = false)
+    {
+        gostergeVar = oran.HasValue;
+        if (!gostergeVar) return;
+        gostergeDolu.style.width = Length.Percent(Mathf.Clamp01(oran.Value) * 100f);
+        gostergeDolu.EnableInClassList("gv-gosterge-dolu--tehlike", tehlike);
+        gostergeYazi.text = anahtar != null ? Metinler.Al(anahtar) : "";
+    }
+
+    // Sağ üstte puan ya da sayaç ("7", "3 / 5"); metin null ise kapanır
+    public void PuanVer(string ustAnahtar, string metin)
+    {
+        puanVar = metin != null;
+        if (!puanVar || metin + ustAnahtar == yazilanPuan) return;
+        yazilanPuan = metin + ustAnahtar;
+        puanUst.text = ustAnahtar != null ? Metinler.Al(ustAnahtar) : "";
+        puanSayi.text = metin;
+    }
+
+    // Emzik alınınca köşede kısa görünür
+    public void EmzikVer(int sayi, int toplam)
+    {
+        emzikYazi.text = sayi + " / " + toplam;
+        emzikZamani = Time.time;
+    }
+
+    // Köşedeki tablo; uyum 0 gri, 1 altın çerçeve. resim null ise kapanır
+    public void CerceveVer(Texture resim, float uyum)
+    {
+        cerceveVar = resim != null;
+        if (!cerceveVar) return;
+        cerceveResim.style.backgroundImage = resim is RenderTexture r ? new StyleBackground(Background.FromRenderTexture(r)) : new StyleBackground((Texture2D)resim);
+        cerceve.style.backgroundColor = Color.Lerp(new Color(0.55f, 0.55f, 0.57f), new Color(1f, 0.78f, 0.2f), uyum);
+    }
+
+    // Alt ortada soru, hemen üstünde süresi; metin null ise kapanır
+    public void SoruVer(string metin, float saniye, bool acil = false)
+    {
+        soruVar = metin != null;
+        if (!soruVar) return;
+        soruYazi.text = metin;
+        int s = Mathf.Max(0, Mathf.CeilToInt(saniye));
+        soruSure.text = s / 60 + ":" + (s % 60).ToString("00");
+        soruSure.EnableInClassList("gv-acil", acil);
+    }
+
+    // Ortada bir an büyük yazı (3, 2, 1, +50)
+    public void Buyuk(string metin, float saniye = 0.9f)
+    {
+        buyuk.text = metin;
+        buyukZamani = Time.time;
+        buyukSuresi = saniye;
+    }
+
     // Siyah perde: hemen ya da yumuşak; üstünde iki satır yazı olabilir. Menü dışında her şeyi örter
     public bool PerdeKapali => perdeGucu >= 1f;
     public void PerdeHemen(bool kapali) => PerdeVer(kapali ? 1f : 0f);
@@ -175,7 +252,11 @@ public class GorevEkrani : MonoBehaviour
         KenarVer(0f);
         PerdeHemen(false);
         PerdeYazisi(null, null);
-        damgaZamani = bildirimZamani = float.NegativeInfinity;
+        GostergeVer(null);
+        PuanVer(null, null);
+        CerceveVer(null, 0f);
+        SoruVer(null, 0f);
+        damgaZamani = bildirimZamani = buyukZamani = float.NegativeInfinity;
         for (int i = 0; i < dunyaYerleri.Length; i++) dunyaYerleri[i] = null;
     }
 
@@ -193,19 +274,33 @@ public class GorevEkrani : MonoBehaviour
         return t;
     }
 
+    VisualElement diyalogTus;
+    AtlamaIpucu diyalogAtla;
+    bool? cizilenDiyalogKol;
+
     // Konuşma altyazısı: gelmemiş harfler saydamdır, satırlar yazılırken kaymaz
     public void DiyalogGoster(string ad, string metin, int harf)
     {
         Goster(diyalog, true);
         diyalogAd.text = ad;
         diyalogMetin.text = harf >= metin.Length ? metin : metin.Substring(0, harf) + "<alpha=#00>" + metin.Substring(harf);
-        diyalogTus.text = Tuslar.Doldur(Metinler.Al(LeylekGiris.GamepadKullaniliyor ? "cr.ipucuGamepad" : "cr.ipucuKlavye"));
+        bool kol = LeylekGiris.GamepadKullaniliyor;
+        if (kol != cizilenDiyalogKol)
+        {
+            cizilenDiyalogKol = kol;
+            diyalogTus.Clear();
+            foreach (TusSimgesi tus in Tuslar.Simgeler("ileri", kol, diyalogTusBoyu)) diyalogTus.Add(tus);
+        }
         diyalogTus.style.visibility = harf >= metin.Length ? Visibility.Visible : Visibility.Hidden;
     }
+
+    // Daha önce izlenmiş konuşmada her karede çağrılır; tuş basılı tutulup atlanınca doğru döner
+    public bool DiyalogAtla() => diyalogAtla.Guncelle(true);
 
     public void DiyalogKapat()
     {
         if (diyalog != null) Goster(diyalog, false);
+        diyalogAtla?.Guncelle(false);
     }
 
     static void Goster(VisualElement oge, bool acik) => oge.style.display = acik ? DisplayStyle.Flex : DisplayStyle.None;
@@ -213,9 +308,13 @@ public class GorevEkrani : MonoBehaviour
     // Çizim
     void LateUpdate()
     {
-        bool gizli = AnaMenu.Acik || AyarlarMenusu.Acik || HaritaEkrani.Acik || CizgiRoman.Acik || HataBildirimi.Acik;
+        bool gizli = AnaMenu.Acik || AyarlarMenusu.Acik || HaritaEkrani.Acik || CizgiRoman.Acik || HataBildirimi.Acik || GorevKartlari.Acik && perdeGucu <= 0f;
         Goster(kok, !gizli);
         if (gizli) return;
+
+        // FPS yazısı açıkken sağ üstteki sayaçlar onun altında durur
+        ust = OyunAyarlari.FpsGoster ? 150f : 34f;
+        if (puan.style.top != ust) puan.style.top = ust;
 
         bool serbest = !Diyalog.Acik && !IcMekanGecisi.Mesgul;
         Goster(hedef, hedefVar && serbest);
@@ -225,9 +324,27 @@ public class GorevEkrani : MonoBehaviour
         DigerleriniCiz(serbest);
     }
 
+    float ust;
     void DigerleriniCiz(bool serbest)
     {
         Goster(sureYazi, sureVar && serbest);
+        Goster(gosterge, gostergeVar && serbest);
+        Goster(puan, puanVar && serbest);
+        Goster(cerceve, cerceveVar && serbest);
+        Goster(soru, soruVar && serbest);
+        float te = Time.time - emzikZamani;
+        Goster(emzik, te < 2f);
+        if (te < 2f) emzik.style.opacity = Mathf.Clamp01(Mathf.Min(te / 0.15f, (2f - te) / 0.4f));
+        emzik.style.top = ust + (puanVar ? 136f : 6f);
+        float tb = Time.time - buyukZamani;
+        bool buyukAcik = serbest && tb < buyukSuresi;
+        Goster(buyuk, buyukAcik);
+        if (buyukAcik)
+        {
+            float bb = 1f + 0.5f * Mathf.Pow(1f - Mathf.Clamp01(tb / 0.18f), 2f);
+            buyuk.style.scale = new Scale(new Vector2(bb, bb));
+            buyuk.style.opacity = Mathf.Clamp01((buyukSuresi - tb) / 0.25f);
+        }
         fis.style.visibility = serbest ? Visibility.Visible : Visibility.Hidden;
         Goster(altyazi, serbest && Time.time < altyaziBitis);
         Goster(kenar, kenarGucu > 0.01f);
@@ -298,6 +415,8 @@ public class GorevEkrani : MonoBehaviour
         ipucu.style.opacity = ipucuGorunum;
     }
 
+    const float ipucuTusBoyu = 50f, diyalogTusBoyu = 36f;
+
     void IpucuKur(bool gamepad)
     {
         cizilenIpucu = ipucuAnahtar;
@@ -308,7 +427,7 @@ public class GorevEkrani : MonoBehaviour
         {
             int ayrac = parca.IndexOf('|');
             foreach (string ad in parca.Substring(0, ayrac).Split(new[] { '{', '}' }, System.StringSplitOptions.RemoveEmptyEntries))
-                foreach (string tus in Tuslar.Adlari(ad, gamepad)) Yazi(tus, "gv-tus");
+                foreach (TusSimgesi tus in Tuslar.Simgeler(ad, gamepad, ipucuTusBoyu)) ipucu.Add(tus);
             son = Yazi(parca.Substring(ayrac + 1), "gv-ipucu-yazi");
         }
         son?.AddToClassList("gv-son");

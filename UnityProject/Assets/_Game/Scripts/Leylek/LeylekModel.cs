@@ -18,6 +18,13 @@ public class LeylekModel : MonoBehaviour
     public bool sapka;
     public bool altinTuy;
     public bool kundak;
+    [Tooltip("Timmy'nin iki kat büyük kundağı (Görev 4); kundak yerine görünür.")]
+    public bool buyukKundak;
+    [Tooltip("0: kurye şapkası. 1-4: sonların patron şapkası (Görev 10).")]
+    public int patronSapkasi;
+    [Tooltip("Patron şapkası, sonların şapka süsleri (1-4) ve büyük kundak. Kaynak/Gorev/GorevKur.cs bağlar.")]
+    public GameObject patronKalibi, buyukKundakKalibi;
+    public GameObject[] patronSusleri = { };
 
     // Gövde açıları
     [Header("Görünüş")]
@@ -78,6 +85,8 @@ public class LeylekModel : MonoBehaviour
     Transform pivot;
     Animator anim;
     Renderer rSapka, rAltinTuy, rKundak;
+    GameObject patron, buyuk;
+    readonly GameObject[] susler = new GameObject[4];
     int katmanVurus, katmanTasima, katmanGoz;
 
     // Durum
@@ -121,6 +130,18 @@ public class LeylekModel : MonoBehaviour
         rAltinTuy = Bul(m.transform, "AltinTuy")?.GetComponent<Renderer>();
         rKundak = Bul(m.transform, "Kundak")?.GetComponent<Renderer>();
         foreach (var r in m.GetComponentsInChildren<SkinnedMeshRenderer>()) r.updateWhenOffscreen = true;
+        // Ek eşyalar modelin ayağına göre yapılır (kök uzayı), dinlenme pozunda kemiğe bağlanır
+        Transform bas = Bul(m.transform, "Bas"), kundakKemigi = rKundak != null ? rKundak.transform : bas;
+        if (rKundak is SkinnedMeshRenderer s && s.rootBone != null) kundakKemigi = s.rootBone;
+        patron = EkEsya(patronKalibi, m.transform, bas, sapkaYeri, sapkaEgimi);
+        for (int i = 0; i < susler.Length && i < patronSusleri.Length; i++) susler[i] = EkEsya(patronSusleri[i], m.transform, bas, sapkaYeri, sapkaEgimi);
+        buyuk = EkEsya(buyukKundakKalibi, m.transform, kundakKemigi, rKundak != null ? m.transform.InverseTransformPoint(rKundak.bounds.center) + buyukKundakPayi : Vector3.zero, Vector3.zero);
+
+        igneKoku = new GameObject("IgneYeri").transform;
+        igneKoku.SetParent(m.transform, false);
+        igneKoku.localPosition = igneYeri;
+        igneKoku.localRotation = Quaternion.Euler(igneEgimi);
+        igneKoku.SetParent(bas, true);
 
         // Su ölçümü: gövde, baş ve bacaklara bağlı görünmez kutular (kanatlar hariç)
         hareket.suKaplamasi = new Renderer[]
@@ -204,6 +225,51 @@ public class LeylekModel : MonoBehaviour
 
         // basamakta gövde yeni yüksekliğe yumuşak oturur
         if (!yigilma.Acik) pivot.localPosition = new Vector3(0f, hareket.merkezYuksekligi + hareket.GorselOfset, 0f);
+    }
+
+    [Header("Ek eşyaların yeri (modelin ayağına göre)")]
+    public Vector3 sapkaYeri = new Vector3(0f, 1.05f, 0.05f);
+    public Vector3 sapkaEgimi;
+    public Vector3 buyukKundakPayi = new Vector3(0f, -0.25f, 0f);
+    [Tooltip("Altın emzik iğnesi (40 emzik ödülü): şapka bandının sol önünde durur.")]
+    public Vector3 igneYeri = new Vector3(-0.105f, 1.085f, 0.115f), igneEgimi = new Vector3(0f, -45f, 0f);
+    public float igneBoyu = 0.085f;
+
+    // Emzik nesnesini iğneye çevirip şapkaya takar; görev sistemi verir
+    GameObject igne;
+    Transform igneKoku;
+    [System.NonSerialized] public bool igneAcik;
+    public bool IgneVar => igne != null;
+    public void IgneTak(GameObject emzik)
+    {
+        igne = emzik;
+        foreach (Collider c in igne.GetComponentsInChildren<Collider>()) Destroy(c);
+        var altin = new Material(rSapka.sharedMaterial) { mainTexture = null, color = new Color(1f, 0.72f, 0.10f) };
+        Bounds b = default;
+        foreach (Renderer r in igne.GetComponentsInChildren<Renderer>())
+        {
+            var m = new Material[r.sharedMaterials.Length];
+            for (int i = 0; i < m.Length; i++) m[i] = altin;
+            r.sharedMaterials = m;
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            if (b.size == Vector3.zero) b = r.bounds; else b.Encapsulate(r.bounds);
+        }
+        igne.transform.localScale *= igneBoyu / Mathf.Max(0.01f, Mathf.Max(b.size.x, b.size.y, b.size.z));
+        igne.transform.SetParent(igneKoku, true);
+        igne.transform.localPosition = Vector3.zero;
+        igne.transform.localRotation = Quaternion.identity;
+    }
+
+    static GameObject EkEsya(GameObject kalip, Transform model, Transform kemik, Vector3 yer, Vector3 egim)
+    {
+        if (kalip == null || kemik == null) return null;
+        GameObject g = Instantiate(kalip, model);
+        g.transform.localPosition = yer;
+        g.transform.localRotation = Quaternion.Euler(egim);
+        foreach (Collider c in g.GetComponentsInChildren<Collider>()) Destroy(c);
+        g.transform.SetParent(kemik, true);
+        g.SetActive(false);
+        return g;
     }
 
     // Gagasını öne uzatır (kapı, pano, eşya)
@@ -373,9 +439,19 @@ public class LeylekModel : MonoBehaviour
 
     void Esyalar()
     {
-        if (rSapka) rSapka.enabled = sapka;
-        if (rAltinTuy) rAltinTuy.enabled = altinTuy && sapka;
-        if (rKundak) rKundak.enabled = kundak;
+        bool patronda = sapka && patronSapkasi > 0 && patron != null;
+        if (rSapka) rSapka.enabled = sapka && !patronda;
+        if (rAltinTuy) rAltinTuy.enabled = altinTuy && sapka && !patronda;
+        if (rKundak) rKundak.enabled = kundak && !(buyukKundak && buyuk != null);
+        Ac(patron, patronda);
+        for (int i = 0; i < susler.Length; i++) Ac(susler[i], patronda && patronSapkasi == i + 1);
+        Ac(buyuk, kundak && buyukKundak);
+        Ac(igne, igneAcik && sapka);
+    }
+
+    static void Ac(GameObject g, bool acik)
+    {
+        if (g != null && g.activeSelf != acik) g.SetActive(acik);
     }
 
     // Yardımcılar

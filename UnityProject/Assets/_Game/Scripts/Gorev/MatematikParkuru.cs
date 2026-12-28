@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Görev 8: havada yan yana iki halka; doğru cevabın halkasından geçilir. Yanlış halka süreye ceza ekler, parkur sürer.
-// Soru üstteki hedef yazısında, cevaplar halkaların üstünde görünür (GorevEkrani). Sıradaki halkalar önceden soluk görünür.
+// Görev 9: havada yan yana iki halka; doğru cevabın halkasından geçilir. Yanlış halkanın cezası yoktur, yalnızca doğru sayılmaz.
+// Soru ekranın alt ortasında, cevaplar halkaların üstünde görünür (GorevEkrani). Sıradaki halkalar önceden soluk görünür.
 public class MatematikParkuru : MonoBehaviour
 {
     [Serializable]
@@ -18,7 +18,7 @@ public class MatematikParkuru : MonoBehaviour
 
     // Ayarlar (GorevYonetici verir)
     public Soru[] sorular;
-    public float yaricap = 7f, aralik = 19f, ceza = 5f;
+    public float yaricap = 7f, aralik = 19f;
     public Material malzeme;
 
     // Durum
@@ -26,7 +26,6 @@ public class MatematikParkuru : MonoBehaviour
     static readonly Color simdiki = new Color(1f, 0.70f, 0.16f), sonrakiRenk = new Color(0.45f, 0.62f, 0.80f), dogruRenk = new Color(0.30f, 0.95f, 0.42f), yanlisRenk = new Color(1f, 0.25f, 0.20f);
     public int No { get; private set; }
     public bool Bitti => No >= sorular.Length;
-    public float Ceza { get; private set; }
     public int Dogru { get; private set; }
     public Action<bool> gecildi;
 
@@ -73,7 +72,7 @@ public class MatematikParkuru : MonoBehaviour
         bool sol = k.x < 0f;
         if (new Vector2(k.x - (sol ? -0.5f : 0.5f) * aralik, k.y).magnitude > yaricap) return;
         bool dogru = sol == sorular[No].dogruSolda;
-        if (dogru) Dogru++; else Ceza += ceza;
+        if (dogru) Dogru++;
         Renk(halkalar[No * 2 + (sol ? 0 : 1)], dogru ? dogruRenk : yanlisRenk);
         halkalar[No * 2 + (sol ? 1 : 0)].enabled = false;
         No++;
@@ -98,7 +97,7 @@ public class MatematikParkuru : MonoBehaviour
         r.SetPropertyBlock(degerler);
     }
 
-    static Mesh HalkaKur(float r, float et)
+    public static Mesh HalkaKur(float r, float et)
     {
         const int n = 36, m = 6;
         var kose = new Vector3[(n + 1) * (m + 1)];

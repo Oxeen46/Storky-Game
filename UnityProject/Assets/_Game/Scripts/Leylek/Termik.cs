@@ -84,6 +84,17 @@ public class Termik : MonoBehaviour
         return enIyi;
     }
 
+    // Nokta bir termiğin silindirinde mi (yüksekliğe bakmaz; pay kenardan uzaklıktır)
+    public static bool Icinde(float x, float z, float pay)
+    {
+        foreach (Termik t in hepsi)
+        {
+            float dx = x - t.Taban.x, dz = z - t.Taban.z, r = t.cap * 0.5f + pay;
+            if (dx * dx + dz * dz < r * r) return true;
+        }
+        return false;
+    }
+
     // Şerit yoğunluğu: çapın karesiyle büyür
     ParticleSystem seritler;
 

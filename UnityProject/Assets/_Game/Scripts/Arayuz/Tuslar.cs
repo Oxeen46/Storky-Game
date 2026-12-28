@@ -97,10 +97,11 @@ public static class Tuslar
     }
 
     // PlayStation'da ön tuş şekliyle çizilir; diğer kollarda ve tuşlarda Yok
-    public static TusSekli Sekil(Islem islem)
+    public static TusSekli Sekil(Islem islem) => Sekil(Yol(islem, Cihaz.Gamepad));
+
+    public static TusSekli Sekil(string yol)
     {
         if (Kol != KolTuru.PlayStation) return TusSekli.Yok;
-        string yol = Yol(islem, Cihaz.Gamepad);
         if (yol.EndsWith("/buttonSouth")) return TusSekli.Carpi;
         if (yol.EndsWith("/buttonEast")) return TusSekli.Daire;
         if (yol.EndsWith("/buttonWest")) return TusSekli.Kare;
@@ -112,20 +113,22 @@ public static class Tuslar
     public static string Doldur(string metin) =>
         Regex.Replace(metin, @"\{([a-zA-Z]+)\}", e => KolTusu("<Gamepad>/" + e.Groups[1].Value) ?? e.Value);
 
-    // Metindeki tuş adının kullanılan cihazdaki karşılığı; oyuncunun değiştirdiği tuş yazılır
-    public static string[] Adlari(string ad, bool pad)
+    // Metindeki tuş adının kullanılan cihazdaki simgeleri; oyuncunun değiştirdiği tuş çizilir
+    public static TusSimgesi[] Simgeler(string ad, bool pad, float boy)
     {
         Cihaz cihaz = pad ? Cihaz.Gamepad : Cihaz.KlavyeFare;
+        TusSimgesi Tek(Islem i) => new TusSimgesi(Yol(i, cihaz), Ad(i, cihaz), boy);
         switch (ad)
         {
             case "yon":
-                if (pad) return new[] { Metinler.Al("tus.solCubuk") };
-                return new[] { Ad(Islem.Ileri, cihaz), Ad(Islem.Sol, cihaz), Ad(Islem.Geri, cihaz), Ad(Islem.Sag, cihaz) };
-            case "bakis": return new[] { Metinler.Al(pad ? "tus.sagCubuk" : "tus.fare") };
-            case "harita": return new[] { pad ? Doldur("{select}") : "F3" };
-            case "hata": return new[] { pad ? Metinler.Al("tus.asagi") : "F4" };
+                if (pad) return new[] { new TusSimgesi("<Gamepad>/leftStick", "", boy) };
+                return new[] { Tek(Islem.Ileri), Tek(Islem.Sol), Tek(Islem.Geri), Tek(Islem.Sag) };
+            case "bakis": return new[] { new TusSimgesi(pad ? "<Gamepad>/rightStick" : "<Mouse>/delta", "", boy) };
+            case "harita": return new[] { new TusSimgesi(pad ? "<Gamepad>/select" : "<Keyboard>/f3", pad ? Doldur("{select}") : "F3", boy) };
+            case "hata": return new[] { new TusSimgesi(pad ? "<Gamepad>/dpad/down" : "<Keyboard>/f4", pad ? Metinler.Al("tus.asagi") : "F4", boy) };
+            case "ileri": return new[] { new TusSimgesi(pad ? "<Gamepad>/buttonSouth" : "<Keyboard>/space", pad ? Doldur("{buttonSouth}") : "Space", boy) };
         }
-        return new[] { Enum.TryParse(ad, out Islem islem) ? Ad(islem, cihaz) : ad };
+        return Enum.TryParse(ad, out Islem islem) ? new[] { Tek(islem) } : new TusSimgesi[0];
     }
 
     static string KolTusu(string yol) => Metinler.Bul($"tus.{Kol}.{yol}") ?? Metinler.Bul("tus." + yol);

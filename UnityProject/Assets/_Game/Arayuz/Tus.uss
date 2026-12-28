@@ -1,0 +1,43 @@
+/* Tuş simgesi (TusSimgesi) ve atlama ipucu (AtlamaIpucu) */
+.tus-simge {
+    flex-shrink: 0;
+    margin-right: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.tus-simge .tus-yazi {
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
+    white-space: nowrap;
+}
+
+.atla {
+    position: absolute;
+    left: 44px;
+    bottom: 26px;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 20px 8px 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: rgba(18, 21, 33, 0.78);
+}
+
+.atla-dolu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(255, 196, 40, 0.55);
+}
+
+.atla .atla-yazi {
+    margin: 0;
+    padding: 0;
+    font-size: 26px;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
+    color: rgb(255, 250, 236);
+}

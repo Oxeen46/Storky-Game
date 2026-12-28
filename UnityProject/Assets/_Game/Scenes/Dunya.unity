@@ -1966,18 +1966,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2414cc5e6516a45459c124e6bd25093e, type: 2}
   - {fileID: 11400000, guid: 07b51563745f35446a803dc13f957209, type: 2}
   - {fileID: 11400000, guid: de27ed123ba6fde4ab3f1b7647a2b6f1, type: 2}
-  - {fileID: 11400000, guid: 2d7b7a6e605947b4088b47097d488dc0, type: 2}
   - {fileID: 11400000, guid: 0a61ec4f8e2652946a646f9a69253741, type: 2}
   - {fileID: 11400000, guid: e8ce9d63d42d2d34fafe8df68d8392b9, type: 2}
   - {fileID: 11400000, guid: a76828ef7975cd54baeacb8a18a7638e, type: 2}
   - {fileID: 11400000, guid: ad69d8043ef08ec4fa01bbc341a727b8, type: 2}
   - {fileID: 11400000, guid: a57162cc3bcd75c46b86370615e46a9f, type: 2}
   - {fileID: 11400000, guid: 805c86dfaaa4c744fbd12f1bad92a3c9, type: 2}
+  - {fileID: 11400000, guid: 285e71b6ee84fe54da259ff48c114ead, type: 2}
   - {fileID: 11400000, guid: 1861af919343a274f8b69bbb1a5336cc, type: 2}
   - {fileID: 11400000, guid: 2e293dfcf55023f47a6a24c5add2f302, type: 2}
   - {fileID: 11400000, guid: 35308298d6d97b44d80010db9f0d6cb9, type: 2}
   - {fileID: 11400000, guid: 010c5d90d52f82244bceb05e0796410d, type: 2}
   - {fileID: 11400000, guid: bdf9e5e7f6a07df4bafa968da448bf56, type: 2}
+  - {fileID: 11400000, guid: 2bd924fe7450b2046a7260534324f54a, type: 2}
+  - {fileID: 11400000, guid: 419351c802630674cac762d2523cb1b4, type: 2}
   testSurumu: 1
   kuculmeSuresi: 1.1
   solmaSuresi: 0.45
@@ -1986,7 +1988,8 @@ MonoBehaviour:
   yaziSuresi: 0.2
   cevirmeSuresi: 0.55
   buyumeSuresi: 1.1
-  kaymaSuresi: 9
+  kaymaSuresi: 1.6
+  eskiSolma: {x: 0.5, y: 0.22}
   perdeSureleri: {x: 1, y: 2.2, z: 0.9, w: 0.7}
   perdeAcilmasi: 1.2
 --- !u!114 &307628028
@@ -2057,6 +2060,39 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 221312871}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &321079453
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 321079454}
+  m_Layer: 0
+  m_Name: Klinik
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &321079454
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 321079453}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.77162457, z: -0, w: -0.6360783}
+  m_LocalPosition: {x: 2493.8, y: 18.5, z: 31.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1747689033}
+  - {fileID: 1756045605}
+  m_Father: {fileID: 443108802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &335903789
 GameObject:
@@ -3116,6 +3152,7 @@ GameObject:
   - component: {fileID: 443108800}
   - component: {fileID: 443108799}
   - component: {fileID: 443108798}
+  - component: {fileID: 443108803}
   m_Layer: 0
   m_Name: Gorev
   m_TagString: Untagged
@@ -3135,25 +3172,150 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa355da2e3b0e4c4aac9088e75ec8d9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GorevYonetici
+  kemerPeriyodu: 4
+  kemerAcikSuresi: 2.2
+  konserHalkaSayisi: 24
+  konserVurusu: 0.9
+  konserGecme: 0.6
+  gusYolHizi: 14
+  gusBeklemeSuresi: 12
+  haritaToplamaYaricapi: 4.5
+  xKonmaYaricapi: 4.5
+  kusSayisi: 40
+  kanatCarpmaPayi: 1.1
+  gecisteInenKus: 9
+  yanPercyEvi: {x: -3396, y: 56, z: 182}
+  yanTunemeSuresi: 3
+  yanMeydan: {x: -2807, y: 13, z: -76}
+  yanHorozYeri: {x: -2803, y: 13.5, z: -82}
+  yanUyandirmaHizi: 16
+  yanUyandirmaUzakligi: 6
+  yanUyandirmaSuresi: 120
+  yanAlderYeri: {x: -2514, y: 32.6, z: 26}
+  yanFener: {x: -1924, y: 2, z: 72}
+  yanSutunCapi: 40
+  yanSutunBoyu: 120
+  yanAnneYeri: {x: -2274, y: 0.35, z: 317.5}
+  yanYavruYuksekligi: 6
+  yanYavruHizi: 13
+  yanKopmaHizi: 17
+  yanKopmaSuresi: 1
+  yanLimanYeri: {x: -2415, y: 0, z: -380}
+  yanGuvercinHizlari: {x: 10, y: 17, z: 8}
+  yanYakalamaUzakligi: 4.5
+  yanYakalamaSuresi: 1
+  yanBelirmeUzakligi: 130
+  yanOmarHizi: 15.5
+  yanIki:
+    limanMerkezi: {x: -2415, y: 0, z: -380}
+    canavarHizi: 8
+    canavarParcaBoyu: 32
+    canavarAlani: 220
+    canavarYakinligi: 22
+    canavarYuksekligi: 12
+    bakmaSuresi: 2
+    bakmaPenceresi: 16
+    izKayipSuresi: 4
+    luciaYeri: {x: 2590, y: 0, z: 10}
+    canKulesi: {x: 2995, y: 0, z: 262}
+    manzaraYerleri:
+    - {x: 1990, y: 35, z: -150}
+    - {x: 2650, y: 70, z: 60}
+    - {x: 0, y: 0, z: 0}
+    manzaraHedefleri:
+    - {x: 2250, y: 14, z: 10}
+    - {x: 0, y: 0, z: 0}
+    - {x: 2600, y: 20, z: 20}
+    manzaraGorusleri:
+    - 45
+    - 32
+    - 48
+    tamKonum: 25
+    sifirKonum: 120
+    tamAci: 18
+    sifirAci: 60
+    uyumEsigi: 0.85
+    uyumSuresi: 0.4
+    yerIpucuSuresi: 45
+    kazYeri: {x: 2254, y: 0, z: 132}
+    kadrajlar:
+    - {x: 7, y: 4, z: 5}
+    - {x: 6, y: 3.5, z: 4.2}
+    - {x: 6, y: 2.6, z: 1.9}
+    kadrajDerinligi: 3.5
+    klikPayi: 0.35
+    yenidenPoz: 4
+    kadrajYaklasma: 45
+    kadrajYatisi: 25
+    fotoSergisi: {x: 2602, y: 0, z: 13}
+    slalomBasiX: 2910
+    slalomKaradanZ: -484
+    slalomAcikta: 20
+    samandiraAraligi: 32
+    samandiraYanali: 5
+    samandiraSayisi: 12
+    slalomSuresi: 60
+    slalomCezasi: 2
+    sicramaPayi: 1
+    cocukOyunuX: 2782
+    timmyYeri: {x: 2864, y: 0, z: -504}
+    pazarMerkezi: {x: 2597, y: 19.5, z: 33.5}
+    rossiYeri: {x: 2595, y: 19.5, z: 32}
+    bianchiYeri: {x: 2600, y: 19.5, z: 35}
+    bianchiBarisYeri: {x: 2597, y: 19.5, z: 32}
+    domatesKasasi: {x: 2596.5, y: 19.5, z: 30.8}
+    pazarYariBoyu: 12
+    pazarYariEni: 4.5
+    pazarYuksekligi: 7
+    domatesUcusu: 1.1
+    domatesCekimi: 8
+    savurmaUzakligi: 2.2
+    isabetUzakligi: 0.8
+    savurmaYatisi: 60
+    pazarGecisi: 5
+    ilkDomates: 3
+    izinliIsabet: 3
+    gorevliYeri: {x: 2582, y: 0, z: 4}
+    gosteriSuresi: 90
+    komboSuresi: 5
+    gosteriAlani: 220
+    gosteriHedefi: 5000
+    seyirciSayisi: 7
+    hareketPuanlari: 90010000900100005e0100002c010000fa0000009001000058020000f4010000
+    dalisAcisi: -35
+    dalisHizi: 28
+    alcakYukseklik: 5
+    alcakHiz: 20
+    gosteriYatisi: 35
+    yanUcusSuresi: 1
+    kemerler:
+    - {x: 2560, y: 19, z: 3}
+    - {x: 2567, y: 18, z: -32}
+    - {x: 2595, y: 18, z: -105}
+    cesmeler:
+    - {x: 2574, y: 18, z: -102}
+    - {x: 2630, y: 20, z: 4}
   cizgiRoman: {fileID: 307628027}
   bolumler:
   - {fileID: 11400000, guid: 3f5c13e434f45bd40ae5900fed704db0, type: 2}
+  - {fileID: 11400000, guid: 419351c802630674cac762d2523cb1b4, type: 2}
   - {fileID: 11400000, guid: bdf9e5e7f6a07df4bafa968da448bf56, type: 2}
   - {fileID: 11400000, guid: 2414cc5e6516a45459c124e6bd25093e, type: 2}
   - {fileID: 11400000, guid: 4e912321a65f8a541b68c51f9f6c19ac, type: 2}
   - {fileID: 11400000, guid: de27ed123ba6fde4ab3f1b7647a2b6f1, type: 2}
   - {fileID: 11400000, guid: 07b51563745f35446a803dc13f957209, type: 2}
-  - {fileID: 11400000, guid: 2d7b7a6e605947b4088b47097d488dc0, type: 2}
   - {fileID: 11400000, guid: 0a61ec4f8e2652946a646f9a69253741, type: 2}
   - {fileID: 11400000, guid: a76828ef7975cd54baeacb8a18a7638e, type: 2}
   - {fileID: 11400000, guid: e8ce9d63d42d2d34fafe8df68d8392b9, type: 2}
   - {fileID: 11400000, guid: ad69d8043ef08ec4fa01bbc341a727b8, type: 2}
   - {fileID: 11400000, guid: a57162cc3bcd75c46b86370615e46a9f, type: 2}
   - {fileID: 11400000, guid: 805c86dfaaa4c744fbd12f1bad92a3c9, type: 2}
+  - {fileID: 11400000, guid: 285e71b6ee84fe54da259ff48c114ead, type: 2}
   - {fileID: 11400000, guid: 1861af919343a274f8b69bbb1a5336cc, type: 2}
   - {fileID: 11400000, guid: 2e293dfcf55023f47a6a24c5add2f302, type: 2}
   - {fileID: 11400000, guid: 35308298d6d97b44d80010db9f0d6cb9, type: 2}
   - {fileID: 11400000, guid: 010c5d90d52f82244bceb05e0796410d, type: 2}
+  - {fileID: 11400000, guid: 2bd924fe7450b2046a7260534324f54a, type: 2}
   konmaIsareti: {fileID: 1043373324}
   dalga: {fileID: 1920300016}
   kaliplar:
@@ -3162,11 +3324,104 @@ MonoBehaviour:
   - {fileID: 3895679332870123587, guid: f8bd4c5c107d63641be0a1d0371a7e4d, type: 3}
   - {fileID: 7316218832818952862, guid: fd6fd377f6797854b8d64e44ce6450d4, type: 3}
   - {fileID: 6736910133999262613, guid: c25d421d6450c854aa6ea5849b65903e, type: 3}
+  - {fileID: 6421349955786879997, guid: 9ca0a9bedd3efca49943001ff010f42c, type: 3}
+  - {fileID: 6617052067115682884, guid: 983f64bf11afd944b8dbbc92ef12605c, type: 3}
+  - {fileID: 1976256575746993514, guid: 7b7ef3730089b514b9691951266678a0, type: 3}
+  - {fileID: 3014932730502871022, guid: 386b7a4e720b1c44bb6398a46b8c26d6, type: 3}
+  - {fileID: 3102406837218616665, guid: 6aec25ef97d106a4e80a7f02e664c95b, type: 3}
+  - {fileID: 4725700338995607563, guid: 7cb4283badc42bc46a8929e78979b435, type: 3}
+  - {fileID: 8506557845997527178, guid: b7ab7f1afc8baf74eabc7a4e655208ff, type: 3}
+  - {fileID: 7138224548063629146, guid: 55165d7b45d6cf3489d02e34355388a9, type: 3}
+  - {fileID: 2348745361494678623, guid: 7284c2a9ac9b9864cb8ddd1b9407e94d, type: 3}
+  - {fileID: 322584932139442052, guid: 29b8f5f8ddd638940b9ec91e0c19ec1a, type: 3}
+  - {fileID: 6825241446222037919, guid: 9dc5e3c84043f874a9251c28a10d7bb2, type: 3}
+  - {fileID: 8844578765840767784, guid: 6f565e6be843dce498c2d6d6eb004178, type: 3}
+  - {fileID: 7667931216891095325, guid: 5dcdd67029b144c4d9e12edb32290afb, type: 3}
+  - {fileID: 7863264081645668441, guid: dfdf56960b6bef248a4222b5d821b37a, type: 3}
+  - {fileID: 6319933825579046414, guid: 87abdf8d6edc9c64eb69d041325fad86, type: 3}
+  - {fileID: 8523077925879326397, guid: 792f38152dd15024f84028aabac0a526, type: 3}
+  - {fileID: 4706424263250447061, guid: a6e2ee1a76d77e444a8d7c58c596c06e, type: 3}
+  - {fileID: 5420917915293857502, guid: ee16f3abe91a4f64eae6f5946e3eb7ca, type: 3}
+  - {fileID: 1429889810378088361, guid: fcd267f7822b495438118fba89e5cf80, type: 3}
+  - {fileID: 7633043661999718016, guid: f79c261ba44219542b37f86bd612627b, type: 3}
+  - {fileID: 4893210986861077602, guid: 314e68c9a9c4aff4b91ee3878ad5aa01, type: 3}
+  - {fileID: 5095594251907500527, guid: ededda2e09153964fb51340c311d8399, type: 3}
+  - {fileID: 3764019206882445023, guid: d60116024d2c1d24da73c7ff70abd218, type: 3}
+  - {fileID: 5300288058812883433, guid: 33578bab2450c044084d71eaa051d123, type: 3}
+  - {fileID: 1144545003019057600, guid: f88636afd2d71cf449df81a6290db462, type: 3}
+  - {fileID: 6954629530763135313, guid: e21d4151e21a1274aa488932fdd81edd, type: 3}
+  - {fileID: 1559538399848606242, guid: 3b2d8cda0263e554a817078e503f9695, type: 3}
+  - {fileID: 965652966518080027, guid: 150e30bb89b87854b8514492066a3a92, type: 3}
+  - {fileID: 8661870137825348606, guid: 4b8dc3dda960ea94faad6af739151155, type: 3}
+  - {fileID: 7028196262471840067, guid: a6cb0236d336e004c9254d5fe3a209ab, type: 3}
+  - {fileID: 562723499374862401, guid: 9a6aa8d1c5604ab4eb8d2cd4db9a9cd8, type: 3}
+  - {fileID: 1065850152707976992, guid: 9d0495a66e53c184598ffe34fe7ef131, type: 3}
+  - {fileID: 3739025555279328865, guid: a06b9fc03ff2e2e4eb3dcac3e64be2c9, type: 3}
+  - {fileID: 7344994232172597067, guid: b19a6d5ffb5ead24492d6a2fd5fa4f5c, type: 3}
+  - {fileID: 5477338630313199364, guid: dd40963f31ae3744a86ab6153806b9cc, type: 3}
+  - {fileID: 8530514178863011079, guid: 26dcb17f55e69f043a4109e4f89dbb57, type: 3}
+  - {fileID: 4918811804827195659, guid: df48ddc87f44d074a9fc3409df88365e, type: 3}
+  - {fileID: 8225149873717015966, guid: 2d49f80040a0843409dcf761f99689f6, type: 3}
+  - {fileID: 7770969720347863088, guid: 62fad137308e66740bc27f08e2de8210, type: 3}
+  - {fileID: 8111133969279001211, guid: 095a7339f12168c428afc14df83e7062, type: 3}
+  - {fileID: 4820752419817519342, guid: df4700981e8a15d42916015102051d92, type: 3}
+  - {fileID: 3967532844474227406, guid: ce0cb7371006cae4a9643805de7e32d5, type: 3}
   - {fileID: 639910766434666166, guid: c472d9d0ae897e64eac69dbbdbacd7ca, type: 3}
+  - {fileID: 4657312410037578484, guid: be253c780a257fe48b3ccd6f6954efbb, type: 3}
+  - {fileID: 5603545879611967784, guid: 3ed5c679fab975c4b8c34f6c7a3aeabd, type: 3}
+  - {fileID: 5772458076744400408, guid: d068ff942adb24e4b872d4e78f060342, type: 3}
+  - {fileID: 8749991856286879925, guid: a2e24486ae37c5144b66297366a0b34c, type: 3}
+  - {fileID: 1754516271090646534, guid: 294e962e78992024198282ed1f295ff8, type: 3}
+  - {fileID: 983347108995464641, guid: f636fe9715bb2034cb3645365353ea4e, type: 3}
+  - {fileID: 8191749429124362096, guid: 9da657da43b9f9a45899ecc82b3814fb, type: 3}
+  - {fileID: 1201414560132186241, guid: 2bb46820d518a264fbb0ff291cd11c0c, type: 3}
+  - {fileID: 3262585096022045386, guid: c0b7fff67036e8e48be59539083860dc, type: 3}
+  - {fileID: 16247272538688094, guid: 1868f7af3bc38d54ea865be09a4b20fb, type: 3}
+  - {fileID: 1122631786518292016, guid: d9bdfc1f3ed9622458fda225c31630d9, type: 3}
+  - {fileID: 6072252211435948866, guid: 0fb3e5ba0a49e7844b8f857701b26231, type: 3}
+  - {fileID: 8197469499949049284, guid: cd295bb6d99b9ce47a4be2e3ca985fd9, type: 3}
+  - {fileID: 928689667979532608, guid: 72c723664b473514783ed686bdc6c8b5, type: 3}
+  - {fileID: 4511622825654013860, guid: b646defe2d2d4114280ae1a91ca1c3a4, type: 3}
+  - {fileID: 9219562238795675944, guid: 262212fe3ea59354f81a9440341ebf4f, type: 3}
+  - {fileID: 6362547769818256434, guid: 1731a8469ffbc774192c784f607648dd, type: 3}
+  - {fileID: 4262536842503971747, guid: 47ceb61cf47346a4886a3ce00511cf42, type: 3}
+  - {fileID: 1836894268913353378, guid: 55f3391550ab96f438e2d07f65956fab, type: 3}
+  - {fileID: 3846865108551558669, guid: f27eb3efce4b9f54eb5297432c5685ac, type: 3}
+  - {fileID: 8899351338426246655, guid: 6cbf3465465857748a7a6e47b1422efc, type: 3}
+  - {fileID: 3643069140493724411, guid: dfe8753f981fe8f488993862a92fb841, type: 3}
+  - {fileID: 8940042445733274334, guid: ee840f8fefc75ad43bb714d376a782f6, type: 3}
+  - {fileID: 5466892812384184257, guid: e7872b4db33d18c42a813275146ddb0d, type: 3}
+  - {fileID: 8539947675627050876, guid: af30e118d91ffd148bf9680dd1a55d27, type: 3}
+  - {fileID: 7732094329534390280, guid: 963388a1c40fc1a44bdf7dd161713dd7, type: 3}
+  - {fileID: 3867951820169413170, guid: 6caae53904ff9144d9ece16caa601d82, type: 3}
+  - {fileID: 2556875216247247720, guid: aa93fd7216cac8b439ae447b37d06f21, type: 3}
+  - {fileID: 8367695445718957762, guid: fd7763c500f21cd4581f4eadc3fbe8fb, type: 3}
+  - {fileID: 4156527019614836406, guid: 350eb42396cf93244b237e25d63259e9, type: 3}
+  - {fileID: 4824265187020593012, guid: d4148e87fd4ae34479c62cfeca0f12ba, type: 3}
+  - {fileID: 2007266408015553798, guid: c0ee222f7c0d7d64c8d31cdf15213128, type: 3}
+  - {fileID: 5116499571717419607, guid: 7b1f7ff01bf5d914fad0b6446b7d586d, type: 3}
+  - {fileID: 484590485225192363, guid: 09f20236bc3f2e34eab11a5618d479f9, type: 3}
+  - {fileID: 5535360402293952485, guid: 3613ba392104cd142bbca32f7a762521, type: 3}
+  - {fileID: 9062979158337716154, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
+  - {fileID: 1229600649194580600, guid: 74c14b525f6ed51488453b8a3ef73ced, type: 3}
+  - {fileID: 7269119510738204017, guid: 751e50f0018429246b8c9c26c83e5a18, type: 3}
+  - {fileID: 7766462760547430065, guid: d09525104a83cd54d8130f4027d7b291, type: 3}
+  - {fileID: 1347077956110293447, guid: 16634e583e565904da015e4a9923afc4, type: 3}
+  - {fileID: 7970264308354350252, guid: 34102a155a16355438973c76da6e1ab4, type: 3}
+  - {fileID: 3704484974216234499, guid: eb957dc157474e54581df9c9cccb9d0f, type: 3}
+  - {fileID: 6909888804302669427, guid: 603600ed60d082b4aae30568262b6e36, type: 3}
+  - {fileID: 3078812013038246927, guid: 834dc38285457b7469aeb9f9af7c1f1e, type: 3}
+  - {fileID: 67790727321032625, guid: 744c077b8cf4980498ccde5763d91425, type: 3}
+  - {fileID: 8359167530225065574, guid: da9c2f5d2467c464bbd3c5af23561d9e, type: 3}
+  - {fileID: 8212600596793033315, guid: 68b9b111875cbc540b3090951143b430, type: 3}
+  - {fileID: 2061660516920088572, guid: e820f75aa9752474c8b3b970dbaa8448, type: 3}
+  - {fileID: 5403407372804352245, guid: b605f8578ee031047bf2d7d45a8271a9, type: 3}
+  - {fileID: 6596933502934400111, guid: c3dd31aec0d4ae44b980b2f826280036, type: 3}
   - {fileID: 919132149155446097, guid: 8036913811fd39945bc6e6037ae0a100, type: 3}
   - {fileID: 919132149155446097, guid: 1d557b1d515a8e54e9600d660e4da965, type: 3}
   huzmeMalzemesi: {fileID: 2100000, guid: d2cf16a2b5047774d8cc16d60d38f3fb, type: 2}
   halkaMalzemesi: {fileID: 2100000, guid: fd410c97efd5d9b4ab46f4cf3bab00dc, type: 2}
+  yagmurMalzemesi: {fileID: 2100000, guid: 239830c956f419b40ae09c59a8cb147b, type: 2}
   yerler: {fileID: 221312871}
   evBaslangic: {x: -0.3, y: 0, z: -0.2, w: 4}
   storkyOfiste: {x: 18.2, y: 2.8, z: -10.5, w: 90}
@@ -3242,8 +3497,30 @@ Transform:
   - {fileID: 1043373327}
   - {fileID: 1920300019}
   - {fileID: 221312871}
+  - {fileID: 321079454}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &443108803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 443108797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f272888626e5845bf7ce2f47dbfbfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GorevKartlari
+  kartAgaci: {fileID: 9197481963319205126, guid: d7c2fa190a1faaf4d9863a8e14e604cf, type: 3}
+  panel: {fileID: 11400000, guid: 85ff128b24487a443807ea5cfbaf5776, type: 2}
+  siralama: 6
+  gecisSuresi: 0.2
+  girdiBeklemesi: 0.3
+  kutlamaBeklemesi: 0.9
+  konfetiSayisi: 80
+  isinDonusHizi: 14
+  puanSayimSuresi: 0.8
 --- !u!1001 &447231623
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13294,6 +13571,11 @@ MonoBehaviour:
   - {fileID: 2800000, guid: ee16d855cbc70e744accf755adbbda61, type: 3}
   - {fileID: 2800000, guid: 7c41505ec46ae044099779b72a26f345, type: 3}
   testSurumu: 1
+  isAdiUzakligi: 46
+  isAdiOlcegi: 2
+  takipBoyu: 1.35
+  takipNabzi: 0.16
+  takipNabizHizi: 5
 --- !u!1 &1745571746
 GameObject:
   m_ObjectHideFlags: 0
@@ -13325,6 +13607,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2045624784}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1747689032
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 321079454}
+    m_Modifications:
+    - target: {fileID: 3736989017258844752, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_Name
+      value: KlinikTabelasi01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+--- !u!4 &1747689033 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+  m_PrefabInstance: {fileID: 1747689032}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1754596836
 GameObject:
   m_ObjectHideFlags: 0
@@ -13356,6 +13700,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 221312871}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1756045604
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 321079454}
+    m_Modifications:
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1832972092734626703, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_Name
+      value: KlinikPostaKutusu01
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+--- !u!4 &1756045605 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+  m_PrefabInstance: {fileID: 1756045604}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1756464747
 GameObject:
   m_ObjectHideFlags: 0
@@ -14812,6 +15218,12 @@ MonoBehaviour:
   boy: {x: 6, y: 9}
   en: 52
   kalinlik: 17
+  yukseklikSiniri: 25
+  firtinaAraligi: {x: 2.2, y: 4.5}
+  firtinaBoyu: {x: 22, y: 36}
+  firtinaEni: 110
+  firtinaKalinligi: 30
+  firtinaSiniri: 45
   sureler: {x: 1.3, y: 0.55, z: 1.1, w: 1.2}
   hiz: 5
   enAzDerinlik: 5
@@ -17305,6 +17717,10 @@ MonoBehaviour:
   fareHassasiyeti: 0.08
   gamepadKameraHizi: 160
   etkin: 1
+  yalnizBakis: 0
+  ziplamaKapali: 0
+  itmeKapali: 0
+  dikeyKapali: 0
 --- !u!4 &2125955767
 Transform:
   m_ObjectHideFlags: 0
@@ -17357,6 +17773,15 @@ MonoBehaviour:
   sapka: 0
   altinTuy: 0
   kundak: 0
+  buyukKundak: 0
+  patronSapkasi: 0
+  patronKalibi: {fileID: 5092688961716958450, guid: 2db76259ea73368438e6c487fb9de69f, type: 3}
+  buyukKundakKalibi: {fileID: 8191749429124362096, guid: 9da657da43b9f9a45899ecc82b3814fb, type: 3}
+  patronSusleri:
+  - {fileID: 4268370287818571949, guid: 8e2c0d4378430fd4abbdddcfe06df9d4, type: 3}
+  - {fileID: 5249356948263233155, guid: 826505202597ae64d9894aebfbfdc82c, type: 3}
+  - {fileID: 1002530515105001067, guid: bf1b03fc9374f2844b11b3a8b8e080f9, type: 3}
+  - {fileID: 4346741191815702565, guid: c2edd629429ecdc4abea74b35e3a73d4, type: 3}
   donusEgilmesi: 20
   frenDiklesmesi: 50
   yumusaklik: 12
@@ -17376,6 +17801,12 @@ MonoBehaviour:
   yigilmaDonmeOrani: 0.6
   kirpmaAraligi: {x: 2, y: 6}
   donakaldi: 0
+  sapkaYeri: {x: 0, y: 1.045, z: 0.063}
+  sapkaEgimi: {x: 0, y: 0, z: 0}
+  buyukKundakPayi: {x: 0, y: -0.25, z: 0}
+  igneYeri: {x: -0.105, y: 1.085, z: 0.115}
+  igneEgimi: {x: 0, y: -45, z: 0}
+  igneBoyu: 0.085
 --- !u!114 &2125955770
 MonoBehaviour:
   m_ObjectHideFlags: 0

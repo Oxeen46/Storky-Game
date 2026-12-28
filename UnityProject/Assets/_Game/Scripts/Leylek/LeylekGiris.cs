@@ -21,6 +21,10 @@ public class LeylekGiris : MonoBehaviour
 
     // Anlık değerler
     [HideInInspector] public bool etkin = true;
+    // Kısa hareketlerde (kundak alma) yürüyüş ve uçuş durur, kamera serbest kalır
+    [HideInInspector] public bool yalnizBakis;
+    // Görev bazı girişleri kapatır (süzülme sınavı, sabit yükseklikli mini oyun)
+    [HideInInspector] public bool ziplamaKapali, itmeKapali, dikeyKapali;
     public Vector2 Hareket { get; private set; }
     public Vector2 KameraDelta { get; private set; }
     public bool KameraGirisiVar { get; private set; }
@@ -83,6 +87,14 @@ public class LeylekGiris : MonoBehaviour
             }
         }
 
+        if (yalnizBakis)
+        {
+            hareket = Vector2.zero;
+            itme = fren = rollSol = rollSag = ziplamaBasili = ziplamaBekliyor = etkilesimBekliyor = false;
+        }
+        if (ziplamaKapali) ziplamaBasili = ziplamaBekliyor = false;
+        if (itmeKapali) itme = false;
+        if (dikeyKapali) hareket.y = 0f;
         if (hareket.sqrMagnitude > 1f) hareket.Normalize();
         if (kameraYTers) kamera.y = -kamera.y;
 

@@ -94,6 +94,13 @@ public class GunSaati : MonoBehaviour
         Aktif.Uyut(yeni != Vakit.Gunduz);
     }
 
+    // Fırtına gibi geçici ışık oyunlarından sonra vaktin kendi ışığını geri verir
+    public static void Yenile()
+    {
+        if (Aktif != null) Aktif.Uygula(Simdi == Vakit.Gece ? Aktif.gece : Simdi == Vakit.Safak ? Aktif.safak : Aktif.gunduz);
+    }
+    public static Atmosfer Gok => Aktif != null ? Aktif.atmosfer : null;
+
     void Uygula(Isik i)
     {
         atmosfer.gokTepe = i.gokTepe;

@@ -282,6 +282,12 @@ public class LeylekHareket : MonoBehaviour
     public bool Isinlandi => durum == Durum.Kapaklanma && isinlandi;
     public Vector3 KapaklanmaHizi => kapaklanmaHizi + Vector3.up * kapaklanmaDikey;
     public float Karartma { get; private set; }
+    // Görev ve mini oyunlar: konma ve yanma haberi, çarpınca yanmama, dışarıdan sürme (sabit yükseklikli mini oyunlar)
+    public interface ISurucu { void Sur(float dt, ref Vector3 konum, ref float yaw, ref float pitch, ref float yatis, ref float hiz); }
+    [System.NonSerialized] public ISurucu surucu;
+    [System.NonSerialized] public bool yanmaz;
+    public event System.Action Kondu, Yandi;
+
     // İç mekân kuralları (KARARLAR "İç mekânda"): uçma yok, evde koşma yok; IcMekanGecisi ayarlar
     public bool IcMekan { get; set; }
     public bool KosmaKapali { get; set; }
@@ -392,6 +398,17 @@ public class LeylekHareket : MonoBehaviour
         CubukDonus = 0f;
         TermikOrani = 0f;
         GorselOfset *= Mathf.Exp(-basamakYumusatma * dt);
+
+        if (surucu != null)
+        {
+            if (durum != Durum.Ucus) Gec(Durum.Ucus);
+            durumT += dt;
+            Vector3 surulen = transform.position;
+            surucu.Sur(dt, ref surulen, ref yaw, ref pitch, ref yatis, ref hiz);
+            transform.SetPositionAndRotation(surulen, Quaternion.Euler(0f, yaw, 0f));
+            DikeyHiz = 0f;
+            return;
+        }
 
         Vector3 kareBasi = transform.position;
         switch (durum)
@@ -1111,6 +1128,7 @@ public class LeylekHareket : MonoBehaviour
         dikeyHiz = 0f;
         durmaSayaci = 0f;
         Gec(Durum.Yerde);
+        Kondu?.Invoke();
     }
 
     // Kapaklanma → kararma → checkpoint
@@ -1118,6 +1136,18 @@ public class LeylekHareket : MonoBehaviour
     // Suda: leylek hızla yavaşlayıp çırpınarak suya gömülür (görünüş SudaBatiyor'u okur)
     void Kapaklan(bool su, Vector3 duvarNormali = default)
     {
+        if (yanmaz)
+        {
+            // Yanmaz: yüzeyden seker, uçuş sürer
+            Vector3 s = Yon(yaw, 0f), dn = new Vector3(duvarNormali.x, 0f, duvarNormali.z);
+            if (dn.sqrMagnitude > 1e-4f && Vector3.Dot(s, dn) < 0f) { s = Vector3.Reflect(s, dn.normalized); yaw = Mathf.Atan2(s.x, s.z) * Mathf.Rad2Deg; }
+            hiz = Mathf.Max(8f, hiz * 0.6f);
+            pitch = Mathf.Max(pitch, 12f);
+            transform.position += Vector3.up * 0.4f;
+            if (durum != Durum.Ucus) Gec(Durum.Ucus);
+            return;
+        }
+        Yandi?.Invoke();
         bool ucarken = durum == Durum.Ucus || durum == Durum.Kalkis;
         Vector3 v = ucarken ? Yon(yaw, 0f) * hiz : new Vector3(yerHizi.x, 0f, yerHizi.z);
         Vector3 n = new Vector3(duvarNormali.x, 0f, duvarNormali.z);
@@ -1314,6 +1344,15 @@ public class LeylekHareket : MonoBehaviour
         durmaSayaci = 0f;
         Gec(Durum.Yerde);
         CheckpointKaydet();
+    }
+
+    // Havada, verilen hızla uçarak başlar (mini oyun, yarış, takip)
+    public void HavayaKoy(Vector3 konum, float yeniYaw, float yeniHiz)
+    {
+        Yerlestir(konum, yeniYaw);
+        transform.position = konum;
+        hiz = yeniHiz;
+        Gec(Durum.Ucus);
     }
 
     // Konuşurken karşısındakine döner (yalnızca yerde)

@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="Gorev.uss" />
+    <ui:Style src="Tus.uss" />
     <ui:VisualElement name="kok" class="gv-tam" picking-mode="Ignore">
         <ui:VisualElement name="kenar" class="gv-tam" picking-mode="Ignore" />
         <ui:VisualElement name="isaret" class="gv-isaret" picking-mode="Ignore">
@@ -14,6 +15,28 @@
             <ui:Label name="hedefYazi" class="gv-hedef-yazi" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:Label name="sure" class="gv-sure" picking-mode="Ignore" />
+        <ui:VisualElement name="gosterge" class="gv-gosterge" picking-mode="Ignore">
+            <ui:Label name="gostergeYazi" class="gv-gosterge-yazi" picking-mode="Ignore" />
+            <ui:VisualElement class="gv-gosterge-kap" picking-mode="Ignore">
+                <ui:VisualElement name="gostergeDolu" class="gv-gosterge-dolu" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="puan" class="gv-puan" picking-mode="Ignore">
+            <ui:Label name="puanUst" class="gv-puan-ust" picking-mode="Ignore" />
+            <ui:Label name="puanSayi" class="gv-puan-sayi" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="emzik" class="gv-emzik" picking-mode="Ignore">
+            <ui:VisualElement class="gv-emzik-halka" picking-mode="Ignore" />
+            <ui:Label name="emzikYazi" class="gv-emzik-yazi" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="cerceve" class="gv-cerceve" picking-mode="Ignore">
+            <ui:VisualElement name="cerceveResim" class="gv-cerceve-resim" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="soru" class="gv-soru" picking-mode="Ignore">
+            <ui:Label name="soruSure" class="gv-soru-sure" picking-mode="Ignore" />
+            <ui:Label name="soruYazi" class="gv-soru-yazi" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="buyuk" class="gv-buyuk" picking-mode="Ignore" />
         <ui:VisualElement name="fis" class="gv-fis" picking-mode="Ignore">
             <ui:Label name="fisUst" class="gv-fis-ust" picking-mode="Ignore" />
             <ui:Label name="fisYazi" class="gv-fis-yazi" picking-mode="Ignore" />
@@ -33,7 +56,7 @@
         <ui:VisualElement name="diyalog" class="gv-diyalog" picking-mode="Ignore">
             <ui:VisualElement class="gv-kutu" picking-mode="Ignore">
                 <ui:Label name="diyalogMetin" class="gv-metin" picking-mode="Ignore" />
-                <ui:Label name="diyalogTus" class="gv-tus-yazi" picking-mode="Ignore" />
+                <ui:VisualElement name="diyalogTus" class="gv-tus-yazi" picking-mode="Ignore" />
                 <ui:Label name="diyalogAd" class="gv-ad" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>

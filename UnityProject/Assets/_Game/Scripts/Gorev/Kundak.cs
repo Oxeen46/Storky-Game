@@ -33,7 +33,7 @@ public class Kundak : EtkilesimNoktasi
         var leylek = FindAnyObjectByType<LeylekHareket>();
         var giris = leylek.GetComponent<LeylekGiris>();
         var model = leylek.GetComponent<LeylekModel>();
-        giris.etkin = false;
+        giris.yalnizBakis = true;       // alırken kamera serbest (geri bildirim, Oturum 49)
 
         Vector3 yon = transform.position - leylek.transform.position;
         yon.y = 0f;
@@ -53,7 +53,7 @@ public class Kundak : EtkilesimNoktasi
             foreach (Renderer r in GetComponentsInChildren<Renderer>()) r.enabled = false;
         });
         yield return new WaitForSeconds(alisSuresi);
-        giris.etkin = true;
+        giris.yalnizBakis = false;
         Alindi = true;
     }
 }
