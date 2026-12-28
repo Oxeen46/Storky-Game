@@ -185,7 +185,10 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
   - **Mini oyunlar:** `MiniOyun` tabanından `MiniDart`, `MiniKoridor`, `MiniKurdele`, `MiniTop`; madalya sınırları `.Mini.cs`'te.
   - **Emzik:** 40 yer `.Emzik.cs`'te; ödül 10, 20, 30, 40'ta. Kanat gücü +%5, vuruş maliyetini düşürür. Altın iğne `LeylekModel.IgneTak`.
   - **Gece ve hava:** `GunSaati.Gec(Vakit)`, `Firtina` (yağmur, şimşek, sönen pencereler), `GeceLambasi` Storky'nin çevresini hafifçe aydınlatır.
-  - **Göreve özel:** `TakipKurye` (Görev 3), `DalgaTehlikesi` (2, 5), `IsikKonisi` (7), `ParasutluKundak` (8), `MatematikParkuru` (9), `AvciHatti` (10).
+  - **Göreve özel:** `TakipKurye` (Görev 3; fener ışığı: `gorusAcisi`, `taramaAcisi`, `gorusDolma`), `DalgaTehlikesi` (2, 5), `IsikKonisi` (7), `ParasutluKundak` (8), `MatematikParkuru` (9), `AvciHatti` (10), `BalonDemeti` (Görev 2'nin sallanan balonları).
+  - **Ağır yük (Görev 4):** `GorevYonetici` → `agirVurus` 0,74 (çırpış) ve `agirItme` 0,72 (hızlanma); 1 normal uçuştur.
+  - **Donan ders (Görev 1):** `DonukDers`; aynı anda tek ders görünür, `gorevDersi` o anki derstir.
+  - **Çimde boşluk:** yere konan küçük eşyanın üstünü ot kapatmasın diye `CimCizici.BoslukVer(yer, yarıçap)`; `GeciciSil` kapatır.
   - **Süreler:** gerçek oyuncu uçuşuyla ayarlanmadı.
 - **Tuş simgesi:** `TusSimgesi` (görünüm `Tus.uss`) kola ve klavyeye göre tuşu çizer; metinde yazı yerine kullanılır.
 - **Atlama:** `AtlamaIpucu`; izlenen sahne `PlayerPrefs` "Izlendi_<sahne>" ile tutulur, izlenmemişte görünmez.
@@ -198,7 +201,8 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 - **Kademeler kurulurken kullanılacak GPU kazançları:** MSAA 4x → 2x %10, SSAO kapalı %7, gölge 2048 %6, çim kapalı %10.
 - **Uçuşu ajan nasıl dener:** Play'de `script eval` ile sanal gamepad eklenir (`InputSystem.AddDevice<Gamepad>`), tetikler `leftTrigger` / `rightTrigger` değeriyle verilir. Komutlar arası gecikme ~0,5 sn'dir; kısa basış böyle denenemez, kalkış yansımayla `KalkisBaslat` çağrılarak başlatılır. Tekrarlanabilir ölçüm için bileşenler kapatılıp `UcusGuncelle` sabit adımla çağrılır. Bitince sanal gamepad silinir, Run In Background kapatılır.
 - **Oyunu açıp deneme:** `Kaynak/Oyna.sh` (`ac`, `dene`, `kapat`; `ac acilis` açılış ve görevle başlatır); denemeler tek açılışta toplanır.
-- **Görev botu:** `Kaynak/Gorev/GorevBotu.sh` görevleri kendi oynar (oyun `Oyna.sh ac` ile açıkken): `ana "12;2.5;110"` = adım 12'den 110'a 2,5 kat hızla; `yan "14;2"` = yan görev 4 (kimlik 10 + no, mini oyun 31 + sıra). Günlük ve görüntüler çıktı klasörüne yazılır. Görevin bitebildiğini gösterir; zorluk ve his için ölçü değildir.
+- **Görev botu:** `Kaynak/Gorev/GorevBotu.sh` görevleri kendi oynar (oyun `Oyna.sh ac` ile açıkken): `ana "12;2.5;110"` = adım 12'den 110'a 2,5 kat hızla; `yan "14;2"` = yan görev 4 (kimlik 10 + no, mini oyun 31 + sıra). Günlük ve görüntüler çıktı klasörüne yazılır. Görevin bitebildiğini gösterir; zorluk ve his için ölçü değildir. Önceki bot bitmeden yenisi başlatılmaz: eskisinin durdurma işareti yeniyi de durdurur.
+- **Çizgi roman sayfasını oyundaki gibi görme:** `Oyna.sh dene Kaynak/CizgiRoman/SayfaGoster.cs SayfaGoster.Yap 60 '["M1_Tur,M5_Yatak","<klasör>"]'` her sayfanın tam görüntüsünü yazar. Canlı paneller o anki oyunu gösterir.
 - **Neon'a kontrol ettirme:** `neon-kontrol` tarifi (`.claude/skills/neon-kontrol/`); kayıt betiği `Kaynak/PlayKaydi.cs`, sessizdir, oyuna ses gelince ses eklenir.
 - **Takılmaya karşı kurulanlar (Oturum 45; derlemede ölçülmedi):**
   - `CimCizici`: çim yerleri arka plan iş parçacığında, hücre görünmeden ~110 m önce hesaplanır; karede en çok 8 hücre (bütün araziler toplamı) ekran kartına gider, tamponlar havuzdan alınır. İç mekâna girip çıkınca hücreler yeniden ayrılmaz.

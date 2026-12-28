@@ -36,11 +36,11 @@ Bütün sayfalar oyundadır. Düzenin kaynağı `Kaynak/CizgiRoman/BolumKur.cs`'
 | Bölüm | Ne zaman | İçerik |
 | --- | --- | --- |
 | `Acilis` | Yeni oyun: siyah ekran + sayfalar | İki ada; soru ve şaşıran anne, "It isn't."; StorkWorks ve STORKY adı; Featherby'de sabah; mektup, telaş |
-| `M1_Tur` | Görev 1, Omar'la konuşunca | Janice, Cradle Line, pencereden kule, şapka ve ofis |
-| `Gece` | Görev 6 ve Night Delivery | Ortak "That night…" |
+| `M1_Tur` | Görev 1, Omar'la konuşunca | Janice, Cradle Line, avlu ve kule, şapka ve ofis |
+| `Gece` | Görev 6 | Ortak "That night…" |
 | `M3_Gece`, `M3_Baba` | Görev 2 gecesi; teslimattan sonra | Avlu ve deniz; kapıdaki kundak |
 | `M4_Yuzlesme` | Görev 3, depoda | Damgalı kutular ve yüzleşme |
-| `M5_Timmy`, `M5_Sabah` | Görev 4 başı ve sonu | Timmy; rüya sandığı sabah |
+| `M5_Timmy`, `M5_Yatak`, `M5_Sabah` | Görev 4 başı, teslimattan sonra ve sabah | Timmy; pencereden girip yatağına koyma; rüya sandığı sabah |
 | `M6_Firtina`, `M6_Sabah` | Görev 5 başı ve sonu | Fırtına; ıslak dönüş |
 | `M7_Fizzberry` | Görev 6, VIP'ten önce | Fizzberry |
 | `M7_Sabah` | Görev 7 sonu | İki aile |
@@ -55,11 +55,11 @@ Birinci ve üçüncü son, dördüncünün gecesi sahnede konuşmayla oynanır; 
 ## Açılış ve Görev 1'in akışı (oyunda)
 
 1. Yeni oyun: siyah ekranda iki yazı, sonra açılış sayfaları. Müzik yeri hazır, dosyası yok (`Acilis.asset` → `muzik`).
-2. Storky evinde; "Leave the house". Mektup komodinin üstünde durur.
-3. Fabrikaya uçuş sırasında hareketler tuş simgesiyle tek tek istenir; yapılmadan sıradaki gelmez.
+2. Storky evinde; "Leave the house". Mektup kapının altından gelir, sayfada gerçek kâğıdın üstünde okunur.
+3. Fabrikaya giderken hareketler oyun donarak öğretilir: altta tek tuş büyükçe görünür, oyuncu yapınca sürer.
 4. İçeride Omar, tur, Simoné.
 5. Avluda üç kundak: rüzgâr sütunu, keskin dönüş (Q/E), dar kemerden yatış. Üçüncünün platformunda ilk emzik.
-6. Rapor, "Mission complete", siyah ekran, sabah ve serbest gün.
+6. Rapor, Omar'ın panoyu tanıtması, üstte "Mission complete" yazısı ve serbest gün (gece olmaz).
 
 Bütün görevler aynı akıştadır (HIKAYE bölüm 14). Konuşmada Storky karşısındakinden uygun uzaklığa kayar, sonra kamera yaklaşır. Yarıda çıkan aşamanın başından sürdürür; açılışı bitirmeyen açılışı yeniden görür.
 

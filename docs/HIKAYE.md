@@ -198,13 +198,14 @@ Villamar'da bir çocuk annesine nereden geldiğini sorar; annesi "Seni leylekler
 
 Storky iki yıl sonra iş buldu ve daha ilk günden geç kaldı.
 
-- **Ev ve yol:** Yürü, koş, zıpla, kalk, çırp, süzül, hızlan, frenle, kon. Her adımda ekranda tek bir tuş simgesi durur; yapmadan sonraki gelmez.
-- **Tur:** Janice fabrikayı gezdirir, şapkanı takar. Kule, fabrika penceresinden bakınca görünür; araya alakasız bir kesme girmez.
+- **Ev:** Storky evinde uyanır; kapının altından bir mektup atılır: işe kabul.
+- **Yol:** Yürü, bak, zıpla, kalk, çırp, hızlan, frenle, kon. Yeri gelince oyun donar, altta tek bir tuş büyükçe görünür; oyuncu yapınca oyun oradan sürer.
+- **Tur:** Janice fabrikayı gezdirir, avluya çıkıp kuleyi gösterir ve ne yapılacağını anlatır; sonra şapkanı takar.
 - **Birinci kundak:** Rüzgâr sütunuyla kulenin tepesine çık.
 - **İkinci kundak:** Keskin dönüş (Q/E) parkuru: direklerin arasından geç.
 - **Üçüncü kundak:** Yatış (Air Roll) ile dar kemerden geç, kulenin küçük platformuna kon. İlk kayıp emzik burada durur.
 - **Kaybetme:** Kaybedilmez. Düşersen aynı adımdan devam edersin.
-- **Sonra:** Eve dönersin, sabah olur. Oyunun geri kalanı açılır.
+- **Sonra:** Omar iş panosunu tanıtır. Gün sürer; serbest gün ve oyunun geri kalanı açılır.
 
 #### Görev 2 · *Across the Water* · Gece
 
@@ -214,21 +215,22 @@ Storky iki yıl sonra iş buldu ve daha ilk günden geç kaldı.
 - **Doğru ev:** Birbirine benzeyen dört ev var. Fişte üç işaret yazar; üçü birden yalnızca birinde bulunur.
 - **Yanlış ev:** Yanlış kapıya konarsan evin ışığı yanar, hemen kalkman gerekir.
 - **Teslimat:** Hamaktaki baba uykusunda döner, Storky tek ayak üstünde donar.
-- **İlan:** Kapının yanındaki direkte leylekler için bir iş ilanı asılı: Baby Basket kurye arıyor.
+- **El ilanı:** Çimlerin üstünde Baby Basket'ın müşteri ilanı durur: *"Faster than storks!"* Storky adı ilk kez burada görür.
 - **Kaybetme:** Kundakla denize düşersen son adacıktan devam edersin.
-- **Sonra:** Gece teslimatları panoda açılır.
-- Oyunda üç işaret: mavi balon, limon ağacı, hamak.
+- **Sonra:** Storky eve döner, sabah olur.
+- Oyunda üç işaret: mavi balon (posta kutusuna bağlı, sallanır), limon ağacı, hamak. Yanlış evlerde işaretlerin yalnızca bir kısmı vardır.
 
 #### Görev 3 · *The Tail* · Gündüz takip, gece teslimat
 
 Baby Basket adlı bir şirket bizim bölgede bebek dağıtıyor. Kimse nereden çıktığını bilmiyor.
 
-- **Takip:** Uygun mesafe 35–130 m. Kurye arada durup arkasına bakar; önce başını çevirir, sen de kayanın arkasına geçersin.
+- **Akşam:** Simoné kuryenin izini bulmuştur; gün batımında yola çıkacaktır. *"That evening"* yazılı siyah ekrandan sonra ikisi kulenin tepesindedir; kamera feneriyle arkasını tarayan kuryeyi gösterir.
+- **Takip:** Uygun mesafe 25–160 m. Kurye arada feneriyle arkasını tarar; önce feneri titrer, sonra dar bir ışık bir yandan öbür yana gider. Yalnızca ışığın içinde görünürsün.
 - **Mola:** Kurye bir adacığa konar. Görünmeden yakına kon, kendi kendine konuşmasını dinle.
 - **İkinci takip:** Daha kıvrımlı bir yol, iki bakış noktası.
 - **Depo:** Kutuların üstünde StorkWorks damgası var: kendi bebekleri yok, bizimkileri çalıyorlar.
 - **Yüzleşme ve gece:** Storky kuryeyi kovar. O gece adresi geciken son kundağı götürürsün.
-- **Kaybetme:** Çok yaklaşırsan ya da görüş açısında kalırsan gösterge dolar ve kaçar. Çok geride kalırsan izini kaybedersin.
+- **Kaybetme:** Çok yaklaşırsan ya da ışıkta kalırsan gösterge dolar ve kaçar. Çok geride kalırsan izini kaybedersin.
 - **Sonra:** Baby Basket kapanır. Kurye kasabadan kaçar; onu Twisty Canyon'daki yan görevde yeniden bulursun.
 
 #### Görev 4 · *Timmy* · Gündüz fabrika, gece uçuş
@@ -238,7 +240,7 @@ Bir insan çocuğu fabrikaya girdi. Omar panikledi, çocuk şimdi baygın.
 - **Olay:** Öğle arası çizgi romanla anlatılır.
 - **Ağır kalkış:** Kundak iki kat büyük. Hızlanma yavaş, çırpış az yükseltir; düşüş hızı değişmez. Kalkmak için uzun koşu ya da rüzgâr sütunu gerekir.
 - **Adacık adacık:** Kanat gücü tek seferde yetmez, molanı planlarsın.
-- **Bahçe:** Annesi elinde fenerle Timmy'yi arıyor. O ön bahçeye geçince arka kapıya kon.
+- **Ev:** Yaklaşınca evin içinden annesinin sesi gelir: *"Timmy, where are you?"* Kapının önüne konunca görev biter; sayfada Storky açık pencereden girip Timmy'yi yatağına koyar, geride bir tüy kalır.
 - **Kaybetme:** Ağır yük: yere ya da denize çarparsan son konduğun adacıktan devam edersin.
 - **Sonra:** Timmy gündüzleri sahilde görünür. Seni bir yerden tanıyordur.
 
@@ -343,13 +345,13 @@ Görev 10'un dönüşünde biten yan görev sayısına göre biri oynar. Storky 
 
 ### 14. Görev akışı
 
-1. Janice'le (Görev 1'de Omar'la) konuşulur, **iş emri kartı** açılır: n/10, ne oldu, ne yapılacak, nasıl kaybedilir. Geri çevrilebilir.
-2. Aşamalar oynanır. Yeni hedef üstte 5 saniye yazar. Kaybedilen aşama kendi başından sürer.
+1. Janice'le (Görev 1'de Omar'la) konuşulur; görev konuşma bitince başlar, ayrı onay kartı yoktur.
+2. Aşamalar oynanır. Yeni hedef üstte 5 saniye yazar. Kaybedilen aşamada iki seçenek çıkar: **Try Again** aşamayı yeniden kurar, **Give Up** görevi bırakır ve Storky'yi işi aldığı yere döndürür.
 3. İş bitince "Bildirmeye dön?" kartı: evet kararmayla avluya götürür, hayır oyuncuyu bırakır.
-4. Rapor, **MISSION COMPLETE** kartı, siyah ekran; Storky evinde horozla uyanır.
-5. **Serbest gün:** hedef yazısı yoktur. Janice'in, yan görev verenlerin, panonun ve mini oyunların noktaları açıktır.
+4. Rapor; oyun durmadan üstte **MISSION COMPLETE** yazar. Yalnızca gece biten görevlerden sonra siyah ekranla sabah olur, Storky evinde horozla uyanır.
+5. **Serbest gün:** takip edilen işin yönü gösterilir. Janice'in, yan görev verenlerin, panonun ve mini oyunların noktaları açıktır.
 
-Yan görevde veren karakterle konuşulur, küçük kart açılır, bitince verene dönülür ve sayaç (n/16) çıkar. İş duraklatma ekranından bırakılabilir; aynı anda tek iş yürür.
+Yan görevde veren karakterle konuşulur, iş konuşma bitince başlar; bitince verene dönülür ve sayaç (n/16) çıkar. İş duraklatma ekranından bırakılabilir ya da baştan başlatılabilir; aynı anda tek iş yürür.
 
 ### 15. Teslimat
 
@@ -357,11 +359,11 @@ Adres fişi bölge ve işaretlerle verilir. Hedefe konunca kısa yakın çekim, 
 
 ### 16. Duraklatma ekranı ve harita
 
-Oyun durur, arkada görünür. Solda menü; ortada süren iş, yan görev ve emzik sayacı, açılan şapkalar; sağda iş listesi. Listeden seçilen iş takip edilir ve işareti oyunda görünür. Haritada konum, bölgeler, termikler, sıradaki ana görev, açık yan görevler ve mini oyunlar görünür; emzikler görünmez.
+Oyun durur, arkada görünür. Solda menü; ortada süren görevin kartı (ne oldu, ne yapılacak) ve sayaçlar; sağda yalnızca alınmış ve bitmemiş yan görevler. Listeden seçilen iş takip edilir ve işareti oyunda görünür. Haritada konum, bölgeler, termikler, sıradaki ana görev, alınan yan görevler ve mini oyunlar görünür; emziklerden yalnızca Edna'nın gösterdikleri görünür.
 
 ### 17. İş panosu
 
-Cargo Yard'da durur; Görev 2'den sonra açılır. Beş pano görevi ve **Night Delivery** kâğıtları asılıdır. Night Delivery: "That night…" → avludan kundak → rastgele Villamar evine süreli teslimat → rapor → sabah. Süre biterse teslimat yine sayılır ama geç olur. Sona sayılmaz.
+Cargo Yard'da durur; Görev 1'in sonunda Omar tanıtır. Beş pano görevinin kâğıtları asılıdır: kâğıda bakılır, "Take the job" ile iş alınır, sonra işi verenle konuşulur. İstenildiği kadar iş alınabilir.
 
 ---
 

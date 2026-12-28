@@ -1,26 +1,26 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 49](oturumlar/Oturum-46-50/Oturum-49.md) · Yeni görev planı oyunda: 10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun
+**Son oturum:** [Oturum 50](oturumlar/Oturum-46-50/Oturum-50.md) · Görevler, eğitim, ekranlar ve mini oyunlar Safa'nın notlarıyla elden geçti
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
 ## Aşama
 
-**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano); Safa henüz oynamadı. Ses, mini harita ve optimizasyon yok.**
+**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa ilk dört görevi oynadı; notları işlendi, yeniden deneyecek. Ses, mini harita ve optimizasyon yok.**
 
 | Alan | Durum |
 | --- | --- |
 | Dünya | İki ana ada ve 4 keşif adası dizili. 5 adacığın içeriği dizilmedi; Görev 10'un avcı tekneleri yalnızca o görevde görünür. |
 | Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, suya yürüyerek girme, 12 termik, checkpoint, 4 kayıt yuvası çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
-| Arayüz | Ana menü, duraklatma menüsü (iş listesi, sayaçlar, şapkalar), ayarlar, tuş değiştirme, How to Play, görev kartları, pano, harita (ışınlanmalı test sürümü). |
+| Arayüz | Ana menü, saydam duraklatma ekranı (süren görev, alınan yan görevler, şapkalar), tek "Settings" sayfası, tuş değiştirme, How to Play, pano, konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
-| Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Bot baştan sona oynadı; süre, zorluk ve his gerçek uçuşla ayarlanmadı. |
+| Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Oturum 50'de Safa'nın notlarıyla elden geçti; bot on ana görevi yeniden baştan sona oynadı. Süre, zorluk ve his gerçek uçuşla ayarlanmadı. |
 | Ses | Başlanmadı. |
 
 ## Sıradaki işler
 
-1. Safa ve arkadaşı görevleri oynayıp not alır; süre, zorluk ve sayfa düzeltmeleri.
+1. Safa Oturum 50 düzeltmelerini dener; sonra Görev 5–10 ve yan görevleri oynayıp not alır.
 2. **Mini harita ve büyük haritanın yenilenmesi** (Safa, Oturum 49: görevlerden sonra). Fikirler `Others/Storky-Others/GorevTasarimi/Kaynak/istekler.md`'de.
 3. **Uçuş dengesi** (Safa, Oturum 49: görevlerden sonra): düz süzülme, burun kaldırınca hız kaybı, Canberk'in notları.
 4. **Optimizasyon:** build'den önce. Önce ölçüm, sonra düzeltme; başlangıç noktası [OPTIMIZASYON](OPTIMIZASYON.md). Yeni eklenenler de ölçülür: gece ve fırtına, çizgi roman görselleri (bellek), görev kişileri, mini oyunlar.
@@ -36,7 +36,9 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 **Görevler (Oturum 49'da plandan ayrılanlar; Safa oynayınca karar verir)**
-- Air Roll 45° ile sınırlı olduğu için *Say Cheese*'te yan yatış, *Air Show*'da kanat sallama var. Öneri: böyle kalsın.
+- **Oturum 50 değişiklikleri** Safa'nın notlarından geldi, KARARLAR'daki eski maddelerle çelişiyor; yazılması için onay bekliyor (liste [Oturum 50](oturumlar/Oturum-46-50/Oturum-50.md) notunda).
+- **Ağır yük (Görev 4):** çırpış normalin %74'ü, hızlanma %72'si (önce %58 ve %55'ti). Safa deneyip karar verecek.
+- Air Roll 45° ile sınırlı olduğu için *Air Show*'da kanat sallama var. Öneri: böyle kalsın.
 - *Fort Ghost* konserinde halkaların %60'ı gerekiyor (plan: yarısı); ada görevlerindeki küçük oyuncaklar (top atışı gibi) yapılmadı. Öneri: şimdilik gerek yok.
 - *Message in a Bottle*'da X, sütundan ~400 m uzakta. *Ribbon Snake*'te Storky yukarıdan görünsün diye 2,4 kat büyük.
 - 40 emziğin son sayfasını (`Emzik_Son`) ve dördüncü tabloyu ajan kurdu. Öneri: Safa görünce söylesin.
@@ -56,7 +58,7 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 
 **Hikâye ve karakterler**
 - Yan görevlerden önce adalara geçiş kapalı değil; oyuncu isterse erken gider. Öneri: böyle kalsın.
-- Timmy'nin kendi modeli yok, `ParkCocuk01` kullanılıyor. Öneri: Safa sayfada görsün, isterse yapılsın.
+- Timmy'nin kendi modeli yok, `ParkCocuk01` kullanılıyor (sayfalar Oturum 50'de yeniden çekildi). Öneri: böyle kalsın.
 - Dolaşan canlılar Storky'ye daha çok tepki verecek mi? Şimdi yalnızca yakındakine bakıyorlar, yürüyen önü kesilince duruyor. Leylekler kanatlarını jest için kullanacak mı?
 
 ## Safa'nın onayını bekleyen modeller
@@ -74,7 +76,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 ## Bekleyen testler (Safa)
 
 **Safa ve arkadaşı**
-0. Bütün görevler: ayrıntılı liste [Oturum 49](oturumlar/Oturum-46-50/Oturum-49.md) notunda.
+0. Oturum 50 düzeltmeleri: Görev 1–4, mini oyunlar, pano, duraklatma ekranı, harita. Görev 5–10 ve yan görevler hâlâ oynanmadı; eski liste [Oturum 49](oturumlar/Oturum-46-50/Oturum-49.md) notunda.
 1. Sallanan tekneler (6 tane, F3 haritasından ışınlanılabilir). Uçarak konmaya çalış: Storky yana kaymalı. İskeleden zıplayınca üstünde durabilir.
    - Villamar limanı, iskelelerin yanı: 3 balıkçı teknesi (x 2097, z −134 ve −148; x 2166, z −79).
    - Featherby Harbor, iskelelerin yanı: 2 yelkenli (x −2363, z −438; x −2359, z −338).
