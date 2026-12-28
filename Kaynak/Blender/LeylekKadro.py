@@ -38,6 +38,9 @@ RENK_ESYA.update({
     "beyaz": (9, 15), "beyazGolge": (10, 15),
     "mavi": (9, 6), "lacivert": (9, 7), "acikMavi": (10, 6), "kirmizi": (9, 0), "sari": (9, 2), "yesil": (9, 3), "yesilKoyu": (13, 7),
     "hasir": (11, 7), "hasirKoyu": (12, 2), "kahve": (9, 11), "deri": (11, 5), "deriKoyu": (11, 4),
+    # Edna ve Alder (kreş görevlisi ve emekli kurye)
+    "sal": (10, 9), "salKoyu": (9, 9), "onlukBeyaz": (9, 15), "onlukGolge": (13, 1), "onlukMavi": (10, 6), "goz": (10, 8),
+    "solukMavi": (13, 10), "solukKoyu": (11, 1), "solukKum": (12, 14), "solukKahve": (11, 8), "solukHaki": (10, 4), "ak": (8, 13), "akGolge": (8, 12),
 })
 
 # ---------------------------------------------------------------- Yüzey ve biçim yardımcıları
@@ -421,6 +424,119 @@ def tepe_tuyleri(y, O, yz):
         orta = kok + d * boy * 0.6
         tup(y, [kok, orta, orta + (d + Vector((d.x, d.y, 0)) * 0.9).normalized() * boy * 0.5], [0.003, 0.0026, 0.0012], "tepe", "beyaz", n=4, uc=1.0)
 
+# ---------------------------------------------------------------- Edna (kreş görevlisi) ve Alder (emekli kurye)
+def levha(y, D, I, ad, renk, kenar=None):
+    """İki yüzü ve kenarları kapalı levha; D ve I aynı boyda nokta ızgarası [satır][sütun]."""
+    a = [[y.bm.verts.new(p) for p in r] for r in D]
+    b = [[y.bm.verts.new(p) for p in r] for r in I]
+    m, n = len(a) - 1, len(a[0]) - 1
+    k = kenar or renk
+    for i in range(m):
+        for j in range(n):
+            y.yuz((a[i][j], a[i][j + 1], a[i + 1][j + 1], a[i + 1][j]), ad, k if i == m - 1 else renk)
+            y.yuz((b[i][j], b[i + 1][j], b[i + 1][j + 1], b[i][j + 1]), ad, renk)
+        for j in (0, n):
+            y.yuz((a[i][j], a[i + 1][j], b[i + 1][j], b[i][j]), ad, k)
+    for j in range(n):
+        for i in (0, m):
+            y.yuz((a[i][j], a[i][j + 1], b[i][j + 1], b[i][j]), ad, k)
+
+
+def onluk_leylek(y, O, yz):
+    """Göğse bağlı küçük beyaz önlük: fırfırlı etek ucu, mavi cep, altın çengelli iğne."""
+    zs, yari = (0.690, 0.660, 0.625, 0.590, 0.555, 0.528), (19, 24, 30, 35, 38, 39)
+
+    def izgara(of, dal=True):
+        G = []
+        for i, (z, w) in enumerate(zip(zs, yari)):
+            son = i == len(zs) - 1
+            G.append([yz.nokta(z - (0.010 if son and dal and j % 2 else 0), -w + 2 * w * j / 10, of + (0.004 if son and j % 2 == 0 else 0)) for j in range(11)])
+        return G
+    levha(y, izgara(0.012), izgara(0.001), "atki", "onlukBeyaz", "onlukMavi")
+    cep = [(0.622, 6, 26), (0.592, 6, 27), (0.566, 7, 26)]
+    levha(y, [[yz.nokta(z, a + (b - a) * j / 3, 0.017) for j in range(4)] for z, a, b in cep],
+          [[yz.nokta(z, a + (b - a) * j / 3, 0.010) for j in range(4)] for z, a, b in cep], "atki", "onlukMavi")
+    boyun_bandi(y, yz, 0.695, 0.030, 0.007, 0.006, "atki", "onlukMavi")
+    # cebinden görünen küçük biberon
+    a, b = yz.nokta(0.610, 15, 0.022), yz.nokta(0.655, 13, 0.028)
+    tup(y, [a, a.lerp(b, 0.62)], 0.011, "atki", "solukKum", n=7)
+    tup(y, [a.lerp(b, 0.62), a.lerp(b, 0.74)], 0.0122, "atki", "salKoyu", n=7)
+    tup(y, [a.lerp(b, 0.74), b], [0.006, 0.0045], "atki", "solukKahve", n=6)
+
+
+def sal_leylek(y, O, yz):
+    """Omuzlara atılmış gül kurusu şal: boyun dibinde kalın kat, sırtta sivri iner, önde düğümlü."""
+    boyun_bandi(y, yz, 0.742, 0.014, 0.020, 0.015, "atki", "sal")
+    boyun_bandi(y, yz, 0.718, 0.022, 0.013, 0.017, "atki", "salKoyu")
+    satir = [(0.735, 62), (0.690, 46), (0.645, 30), (0.600, 15), (0.565, 3)]
+
+    def izgara(of):
+        return [[yz.nokta(z, 180 - w + 2 * w * j / 8, of, 0.020) for j in range(9)] for z, w in satir]
+    levha(y, izgara(0.020), izgara(0.004), "atki", "sal", "salKoyu")
+    y.kure(yz.nokta(0.712, 0, 0.022), 0.018, "atki", "salKoyu", basik=0.85, u=8, v=5)
+    for s in (1, -1):
+        yol = [yz.nokta(z, s * a, of, 0.014) for z, a, of in ((0.718, 4, 0.024), (0.690, 14, 0.022), (0.662, 26, 0.022))]
+        tup(y, yol, [0.010, 0.013, 0.006], "atki", "sal", n=6)
+
+
+def yorgun_goz(y, O, yz):
+    """Göz altı torbaları ve dışa düşen ak kaşlar (yarı inik kapak gövdede verilir)."""
+    for s in (1, -1):
+        gc, d = goz_konumu(O, s)
+        up = (Vector((0, 0, 1)) - d * d.z).normalized()
+        lat = up.cross(d).normalized()
+        if lat.x * s < 0:
+            lat = -lat
+        r = O["gozYaricap"] * 1.1
+
+        def nokta(a, b, pay):
+            a, b = math.radians(a), math.radians(b)
+            return gc + (d * (math.cos(a) * math.cos(b)) + lat * (math.sin(a) * math.cos(b)) + up * math.sin(b)) * (r + pay)
+        tup(y, [nokta(a, b, 0.002) for a, b in ((-48, -40), (-18, -58), (18, -58), (48, -38))], [0.0022, 0.0042, 0.0042, 0.0022], "tepe", "goz", n=5)
+        tup(y, [nokta(a, b, p) for a, b, p in ((-38, 58, 0.006), (-6, 62, 0.008), (26, 52, 0.009), (54, 26, 0.008))], [0.003, 0.0058, 0.0052, 0.0022], "tepe", "ak", n=6)
+
+
+def ak_kaslar(y, O, yz):
+    """Emekli kuryenin gür ak kaşları ve gaga dibindeki sarkık ak bıyığı."""
+    for s in (1, -1):
+        gc, d = goz_konumu(O, s)
+        up = (Vector((0, 0, 1)) - d * d.z).normalized()
+        lat = up.cross(d).normalized()
+        if lat.x * s < 0:
+            lat = -lat
+        r = O["gozYaricap"] * 1.1
+
+        def nokta(a, b, pay):
+            a, b = math.radians(a), math.radians(b)
+            return gc + (d * (math.cos(a) * math.cos(b)) + lat * (math.sin(a) * math.cos(b)) + up * math.sin(b)) * (r + pay)
+        kas = [nokta(-42, 50, 0.006), nokta(-8, 58, 0.010), nokta(30, 52, 0.011), nokta(58, 34, 0.012)]
+        tup(y, kas, [0.004, 0.0095, 0.0085, 0.003], "tepe", "ak", n=6)
+        tup(y, [kas[2], kas[2].lerp(kas[3], 0.6) + up * 0.010, kas[3] + lat * 0.016 + up * 0.006], [0.0065, 0.004, 0.001], "tepe", "akGolge", n=5)
+    ks = O["gaga"][0]
+    for s in (1, -1):
+        k = Vector((s * 0.030, O["gagaKok"] - 0.006, ks[4] - 0.012))
+        tup(y, [k, k + Vector((s * 0.030, 0.004, -0.014)), k + Vector((s * 0.044, -0.014, -0.040)), k + Vector((s * 0.040, -0.028, -0.062))],
+            [0.008, 0.010, 0.0065, 0.0012], "tepe", "ak", n=6)
+
+
+def kurye_sapkasi(y, O, yz):
+    """Solmuş kurye kasketi: yıpranmış yama, eski altın leylek rozeti ve sargı bezi bant."""
+    kasket(y, O, yz, "solukMavi", "solukKoyu")
+    s = SapkaYeri(O, egim=2)
+    y.loft([s.halka(0.007, 0.0945, 0.0995), s.halka(0.016, 0.0960, 0.1015)], "sapka", "solukKum", s.p(0, 0, 0.008), s.p(0, 0, 0.015))
+    n = s.m @ Vector((0, 1, 0.18)).normalized()
+    c = s.p(0, 0.102, 0.027)
+    tup(y, [c, c + n * 0.006], 0.014, "sapka", "altinK", n=10, uc=0.15)
+    tup(y, [c + n * 0.007 + s.m @ Vector((-0.010, 0, -0.003)), c + n * 0.008, c + n * 0.007 + s.m @ Vector((0.010, 0, 0.004))], 0.0032, "sapka", "onlukBeyaz", n=4)
+    # yama ve dikişleri
+    def p(a, z, of=0.0):
+        a = math.radians(a)
+        return s.p((0.0985 + of) * math.cos(a), (0.105 + of) * math.sin(a), z)
+    levha(y, [[p(a, z, 0.002) for a in (20, 30, 40)] for z in (0.042, 0.022)], [[p(a, z, -0.004) for a in (20, 30, 40)] for z in (0.042, 0.022)], "sapka", "solukKahve")
+    for a, z in ((24, 0.042), (36, 0.042), (24, 0.022), (36, 0.022)):
+        tup(y, [p(a - 2, z - 0.004, 0.004), p(a + 2, z + 0.004, 0.004)], 0.0016, "sapka", "siyah", n=3)
+
+
 # ---------------------------------------------------------------- Boya: parçaya ve yere göre palet hücresi
 def boya(ob, kural):
     """kural(parça adı, yüz merkezi, yüz normali, eski renk adı) → (satır, sütun) ya da None."""
@@ -529,6 +645,11 @@ KADRO = {
     "UcanLeylek01": dict(tuy=((0, 9), (0, 8), (0, 6), (12, 4), (12, 13)), esya=[renkli(atki, "yesil", "yesilKoyu")]),
     "UcanLeylek02": dict(tuy=((0, 13), (0, 14), (0, 11), (1, 2), (1, 3)), esya=[canta]),
     "Percy01": dict(olcu=OLCU_PERCY, esya=[tuy_yaka, tepe_tuyleri]),
+    # Görev leylekleri. kapak: göz kapağının dinlenme duruşunda inik açısı (derece); hazir: hazır eşya modeli, başa takılır
+    "Edna01": dict(tuy=((0, 2), (0, 1), (0, 1), (1, 3), (1, 4)), kapak=30, esya=[sal_leylek, onluk_leylek, yorgun_goz, kirpik],
+                   hazir=["GeceBasligi01"]),
+    "Alder01": dict(tuy=((0, 7), (0, 6), (12, 1), (12, 3), (12, 2)), kapak=14, esya=[kurye_sapkasi, ak_kaslar,
+                    renkli(atki, "solukHaki", "solukKahve")]),
 }
 
 
@@ -560,6 +681,8 @@ def karakter_uret(ad):
     ob = _m["uret"](ad, O, PALET_YOLU)
     ia = bpy.data.objects[ISKELET_ADI]
     boya(ob, tuy_rengi(*k["tuy"]) if "tuy" in k else percy_rengi(O))
+    if k.get("kapak"):
+        kapak_indir(ob, O, k["kapak"])
     yz = Yuzey(ob, O)
 
     # aksesuarlar
@@ -607,6 +730,8 @@ def karakter_uret(ad):
     ob.select_set(True)
     bpy.context.view_layer.objects.active = ob
     bpy.ops.object.join()
+    for esya in k.get("hazir", []):
+        hazir_tak(ob, esya)
     me = ob.data
     say = {}
     for p in me.polygons:
@@ -620,6 +745,45 @@ def karakter_uret(ad):
 
 
 OLCU_STORKY = _m["OLCU"]
+
+ESYA_KLASORU = os.path.normpath(os.path.join(KLASOR, "../../UnityProject/Assets/_Game/Models/Dekor/GorevEsya"))
+
+
+def kapak_indir(ob, O, derece):
+    """Göz kapaklarını dinlenme duruşunda biraz kapatır (yorgun bakış)."""
+    me = ob.data
+    adlar = list(me["parcaAdlari"])
+    pa = me.attributes["parca"].data
+    for s, ad in ((1, "R"), (-1, "L")):
+        gc, d = goz_konumu(O, s)
+        up = (Vector((0, 0, 1)) - d * d.z).normalized()
+        rot = Matrix.Rotation(math.radians(derece), 3, up.cross(d).normalized())
+        for vi in {vi for p in me.polygons if adlar[pa[p.index].value] == "gozKapak" + ad for vi in p.vertices}:
+            me.vertices[vi].co = gc + rot @ (me.vertices[vi].co - gc)
+
+
+def hazir_tak(ob, esya):
+    """Storky'ye göre modellenmiş şapka eşyasını (pivotu SAPKA_TABAN) gövde mesh'ine katar; bütünü Bas kemiğine bağlanır."""
+    once = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=os.path.join(ESYA_KLASORU, esya + ".fbx"))
+    yeni = [o for o in bpy.data.objects if o not in once]
+    e = next(o for o in yeni if o.type == 'MESH')
+    e.data.transform(Matrix.Translation(Vector((0.0, 0.063, 1.045))) @ e.matrix_world.to_3x3().to_4x4())
+    e.matrix_world = Matrix.Identity(4)
+    eski = list(e.data.materials)
+    e.data.materials.clear()
+    e.data.materials.append(bpy.data.materials["Karakter"])
+    for m in eski:
+        if m and not m.users:
+            bpy.data.materials.remove(m)
+    e.data.uv_layers[0].name = "UVMap"
+    e.vertex_groups.new(name="Bas").add(list(range(len(e.data.vertices))), 1.0, 'REPLACE')
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    e.select_set(True)
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.join()
 
 # ---------------------------------------------------------------- Percy: duruş
 _katli_ortak = katli

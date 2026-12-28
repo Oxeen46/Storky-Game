@@ -5,11 +5,13 @@
 # Kişi = siluet + ten + saç ya da şapka + giysi + renk + boy. Birebir aynı görünen iki kişi olmaz (denetle()).
 # Renkler Palet_Karakter hücresidir: (satır, sütun).
 
-import os, sys
+import math, os, sys
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 if KLASOR not in sys.path: sys.path.insert(0, KLASOR)
 import InsanUret as U
 import InsanParca as P
+from mathutils import Vector, Matrix
+O_ = U.O
 
 # ---------------------------------------------------------------- Renk adları
 BEYAZ, KREM, SIYAH, GRI, LACIVERT = (9, 15), (10, 15), (9, 14), (9, 13), (9, 7)
@@ -32,6 +34,175 @@ def kisi(temel=None, **k):
     r = dict(temel or dict(siluet="erkek")); r.update(k)
     r["kulaksiz"] = any((p[0] if isinstance(p, tuple) else p).__name__ in KULAK_ORTEN for p in r.get("parca", []))
     return r
+
+
+# ---------------------------------------------------------------- Görev kişilerine özel parçalar (Lucia, Rossi, Timmy, görevli)
+def _leke(y, nokta, ic, r, parca, renk, kose=9, tohum=0):
+    """Yüzeye yapışık düzensiz leke ya da arma: nokta yüzeyde, ic yüzeyin altındaki nokta."""
+    N = (nokta - ic).normalized(); W = N.cross(U.EZ).normalized(); V = W.cross(N)
+    def halka(d, k):
+        h = []
+        for j in range(kose):
+            a = 2 * math.pi * j / kose
+            q = r * k * (1 + .38 * math.sin(3 * a + tohum) * math.cos(2 * a + tohum * 2.3)) if tohum else r * k
+            h.append(nokta + W * (q * math.sin(a)) + V * (q * math.cos(a)) + N * d)
+        return h
+    y.loft([halka(0, 1.0), halka(.0028, .82)], parca, renk, nokta - N * .004, nokta + N * .004)
+
+
+def beden_lekesi(y, K, z, a, r, renk, pay=.020, tohum=0, parca="kabuk"):
+    yuzey = P.dis_yuzey(K)[0]
+    _leke(y, yuzey(z, a, pay), yuzey(z, a, pay - .02), r, parca, renk, 10 if tohum else 9, tohum)
+
+
+def cubuk(y, a, b, r, parca, renk, uc=.0, n=6, kopuk=None):
+    T = (b - a).normalized(); W = T.cross(U.EY if abs(T.y) < .9 else U.EX).normalized(); N = W.cross(T)
+    y.loft([U.cember(a, W, N, r, r, n), U.cember(b, W, N, r, r, n)], parca, renk, a - T * .002, b + T * max(uc, .002))
+
+
+def ressam_beresi(y, K, renk=KIRMIZI, yana=14):
+    """Yana yatık, geniş ve yassı bere; tepesinde sap."""
+    once = len(y.bm.verts)
+    k = [(1.00, 1.00, -.010), (1.07, 1.07, .010), (1.38, 1.36, .028), (1.36, 1.34, .050), (1.05, 1.05, .072), (.52, .52, .082)]
+    M = P.donel_sapka(y, k, renk, (0, 0, .084), 1.696, 8, n=18, bas_z=.04)
+    cubuk(y, M @ Vector((0, 0, .080)), M @ Vector((.006, -.006, .112)), .007, "sapka", renk)
+    y.bm.verts.ensure_lookup_table()
+    mer = Vector((0, .014, 1.70)); D = Matrix.Rotation(math.radians(yana), 3, 'Y')
+    for v in list(y.bm.verts)[once:]: v.co = mer + D @ (v.co - mer)
+
+
+def kalemli_topuz(y, K):
+    """Ensede toplanmış saç, içinden geçen sarı kalem ve bir boya fırçası; yüzün iki yanında serbest tutam."""
+    P.toplu_sac(y, K, on=1.702, hacim=1.1)
+    y.kure(U.olcekle(U.tasi(0, -.132, 1.552), .072, .056, .064), "sac", "sac", 10, 7)
+    for a, b, sap, uc in ((Vector((-.140, -.158, 1.470)), Vector((.165, -.140, 1.638)), (11, 10), (10, 9)), (Vector((.120, -.170, 1.480)), Vector((-.150, -.152, 1.625)), DERI_ACIK, (13, 11))):
+        T = (b - a).normalized()
+        cubuk(y, a, b, .0085, "sapka", sap)
+        cubuk(y, a - T * .036, a, .0055, "sapka", (10, 15), n=5)
+        cubuk(y, a - T * .050, a - T * .036, .0018, "sapka", SIYAH, n=4)
+        cubuk(y, b, b + T * .012, .0095, "sapka", (13, 2))
+        cubuk(y, b + T * .012, b + T * .040, .0100, "sapka", uc, uc=.006)
+    P.tutamlar(y, [(d, 1.650, .140, .030, (.18, .05 if d > 0 else -.05, -1)) for d in (64, -66)], lambda a: .022)
+
+
+def boya_lekeleri(y, K):
+    """Önlükte, yanakta ve elde boya; önlük cebinde fırçalar."""
+    for z, a, r, renk, t in ((1.115, -.30, .024, KIRMIZI, 1.3), (1.050, .34, .018, MAVI, 2.1), (.960, -.55, .027, SARI, .7), (.700, .28, .034, TURKUAZ, 2.9),
+                             (.640, -.45, .026, MOR, 1.9), (.720, -.12, .016, KIRMIZI, .4), (.610, .62, .020, TURUNCU, 3.6), (1.000, .10, .010, YESIL, 4.4),
+                             (.750, .70, .013, PEMBE, 5.1), (1.150, .22, .009, MOR, 2.4)):
+        beden_lekesi(y, K, z, a, r, renk, pay=.0195, tohum=t)
+    p = U.bas_noktasi(1.505, .60, .002)
+    _leke(y, p, Vector((0, 0, 1.52)), .014, "sapka", MAVI, 9, 1.7)
+    yuzey = P.dis_yuzey(K)[0]
+    for a, boy, sap, kil in ((-.20, .085, (11, 10), KIRMIZI), (-.06, .110, DERI_ACIK, MAVI), (.10, .070, (10, 0), YESIL)):
+        p0, p1 = yuzey(.880, a, .030), yuzey(.880 + boy, a * 1.35, .033)
+        cubuk(y, p0, p1, .0055, "kabuk", sap, n=5)
+        T = (p1 - p0).normalized()
+        cubuk(y, p1, p1 + T * .014, .0070, "kabuk", (13, 2), n=5)
+        cubuk(y, p1 + T * .014, p1 + T * .030, .0085, "kabuk", kil, uc=.012, n=5)
+
+
+def pala_biyik(y, K, renk="sac"):
+    """İki yana taşan, uçları yukarı kalkan iri bıyık."""
+    yol = [(.002, 1.460), (.026, 1.458), (.052, 1.444), (.078, 1.437), (.098, 1.452), (.108, 1.478)]
+    kal = (.018, .026, .024, .018, .011, .003)
+    for s in (1, -1):
+        N_ = []
+        for i, ((x, z), r) in enumerate(zip(yol, kal)):
+            a = math.asin(min(.96, x / .118))
+            p = U.bas_noktasi(z, a, r * .55 + .004 * i)
+            N_.append((Vector((s * p.x, p.y, p.z)), Vector((s * math.sin(a), math.cos(a), 0)), r))
+        hs = []
+        for i, (p, N, r) in enumerate(N_):
+            T = (N_[min(i + 1, len(N_) - 1)][0] - N_[max(i - 1, 0)][0]).normalized(); V = T.cross(N).normalized()
+            hs.append(U.cember(p, N, V, r * .75, r, 7))
+        y.loft(hs, "biyik", renk, U.uc_disi(hs[0], hs[1], .002), U.uc_disi(hs[-1], hs[-2], .008))
+
+
+def domates_arma(y, K, z=1.085, a=0.0):
+    """Önlük göğsünde domates arması (yazı yerine sembol)."""
+    beden_lekesi(y, K, z, a, .040, (14, 7), pay=.0175)
+    yuzey = P.dis_yuzey(K)[0]
+    for i in range(5):
+        t = 2 * math.pi * i / 5
+        p = yuzey(z + .032 + .012 * math.cos(t), a + .11 * math.sin(t), .024)
+        _leke(y, p, yuzey(z + .032, a, 0), .0095, "kabuk", YESIL, 5)
+    beden_lekesi(y, K, z + .032, a, .011, YESIL, pay=.026)
+    beden_lekesi(y, K, z + .006, a - .09, .008, (10, 0), pay=.022)
+
+
+def dagilmis_tutam(y, K):
+    """Tepede dikilen haylaz tutamlar."""
+    P.tutamlar(y, [(d, z, b, e, v) for d, z, b, e, v in ((-20, 1.772, .085, .040, (.15, -.35, 1)), (25, 1.776, .100, .042, (.35, .35, .9)),
+                                                         (170, 1.770, .080, .040, (.5, 0, .9)), (-100, 1.720, .070, .036, (.8, -.2, .4)))], lambda a: .022)
+
+
+def cil(y, K):
+    for s in (1, -1):
+        for x, z in ((.058, 1.512), (.074, 1.522), (.072, 1.500), (.090, 1.510)):
+            a = s * math.asin(x / .124)
+            _leke(y, U.bas_noktasi(z, a, .0006), Vector((0, 0, z)), .0042, "sapka", (6, 5), 6)
+
+
+def yara_bandi(y, K, s=1):
+    """Dizde çapraz yapıştırılmış yara bandı."""
+    c = Vector((s * O_["bacakX"], .002, O_["dizZ"] - .012))
+    for aci in (.6, -.6):
+        d = Vector((math.cos(aci), 0, math.sin(aci))) * .030
+        y.serit([c - d + U.EY * .032, c + U.EY * .0365, c + d + U.EY * .032], [U.EY] * 3, .017, .006 + .001 * (aci > 0), "bacak", (10, 1))
+
+
+def boyun_karti(y, K, ip=MAVI, z=.985):
+    """Boyundan askıyla sarkan görevli kartı."""
+    yuzey = P.dis_yuzey(K)[0]
+    for s in (1, -1):
+        yol = [Vector((0, -.052, 1.296)), Vector((s * .066, .006, 1.298)), yuzey(1.240, s * .55, .019), yuzey(1.150, s * .34, .019), yuzey(z + .062, s * .04, .022)]
+        y.serit(yol, [Vector((0, -.5, 1)), Vector((s * .5, 0, 1)), Vector((s * .3, 1, .6)), U.EY, U.EY], .016, .005, "kabuk", ip)
+    c = yuzey(z, 0, .026)
+    def levha(cx, cz, en, boy, d0, d1, renk):
+        hs = [[c + Vector((cx + en * sx, d, cz + boy * sz)) for sx, sz in ((1, 1), (1, -1), (-1, -1), (-1, 1))] for d in (d0, d1)]
+        y.loft(hs, "kabuk", renk, c + Vector((cx, d0 - .001, cz)), c + Vector((cx, d1 + .001, cz)))
+    levha(0, 0, .046, .060, -.006, .006, (9, 15))
+    levha(0, .042, .046, .016, .005, .009, KIRMIZI)
+    levha(-.012, -.002, .020, .024, .005, .009, (10, 6))
+    levha(-.012, .004, .009, .009, .008, .011, DERI)
+    levha(.024, .006, .014, .004, .005, .009, GRI)
+    levha(.024, -.012, .014, .004, .005, .009, GRI)
+    levha(0, -.042, .034, .005, .005, .009, SIYAH)
+    levha(0, .064, .012, .008, -.002, .010, (13, 2))
+
+
+def telsiz(y, K, z=.905, a=-.95):
+    yuzey = P.dis_yuzey(K)[0]
+    p = yuzey(z, a, .030); N = (p - yuzey(z, a, 0)).normalized()
+    W = N.cross(U.EZ).normalized()
+    def kes(dz, k): return [p + U.EZ * dz + W * (.028 * sx * k) + N * (.018 * sy * k) for sx, sy in ((1, 1), (1, -1), (-1, -1), (-1, 1))]
+    y.loft([kes(-.055, .85), kes(-.045, 1), kes(.045, 1), kes(.055, .85)], "kabuk", SIYAH, p - U.EZ * .058, p + U.EZ * .058)
+    cubuk(y, p + U.EZ * .055 + W * .012, p + U.EZ * .120 + W * .014, .005, "kabuk", SIYAH)
+    _leke(y, p + N * .019 + U.EZ * .022, p, .010, "kabuk", (13, 2))
+    _leke(y, p + N * .019 - U.EZ * .012 + W * .010, p, .005, "kabuk", KIRMIZI)
+
+
+def pano(y, K):
+    """Sol elde kâğıtlı pano: T durusunda el yana uzanır, kol inince pano aşağı bakar."""
+    s, ad = -1, "esya_L"
+    x0, z0 = O_["bilekX"] + .075, O_["kolZ"] - .030
+    def levha(xa, xb, en, da, db, renk):
+        hs = [[Vector((s * x, sy * en, z0 + d)) for sy, d in ((1, db), (1, da), (-1, da), (-1, db))] for x in (xa, xb)]
+        y.loft(hs, ad, renk, (s * (xa - .002), 0, z0 + (da + db) / 2), (s * (xb + .002), 0, z0 + (da + db) / 2))
+    levha(x0, x0 + .250, .095, -.008, .008, DERI_ACIK)
+    levha(x0 + .030, x0 + .232, .078, -.012, -.007, (9, 15))
+    levha(x0 + .006, x0 + .036, .036, -.018, -.006, (13, 2))
+    for i, x in enumerate((.068, .100, .132, .164, .196)):
+        levha(x0 + x, x0 + x + .008, .058 - .012 * (i % 2), -.014, -.011, GRI)
+
+
+def ter_damlasi(y, K):
+    """Alnın kenarında ter damlası (telaş)."""
+    a = .72
+    p = U.bas_noktasi(1.668, a, .030)
+    hs = [U.cember(p + U.EZ * dz, U.EX, U.EY, r, r * .8, 7) for dz, r in ((-.016, .007), (-.008, .012), (.002, .010), (.014, .004))]
+    y.loft(hs, "sapka", (10, 5), p - U.EZ * .021, p + U.EZ * .026)
 
 
 KADRO = {
@@ -111,6 +282,17 @@ KADRO = {
         parca=[(P.bob_sac, dict(boy=1.445, hacim=.6)), (P.kova_sapka, dict(renk=(9, 3), kenar=(13, 8))), (P.tulum, {})]),
     "MayorRosa01": kisi(kadin, ten=2, boy=1.02, renk=dict(sac=(8, 12), ust=BEYAZ, dudak=DUDAK_KIRMIZI, kas=(8, 11)), burun=(.90, .95), ust=dict(kol="uzun", kolRenk=LACIVERT), alt=dict(tur="yok"), corap=((12, 14), 0), ayak=dict(tur="ayakkabi", renk=SIYAH, taban=SIYAH), bukum=dict(kilo=1.14),
         parca=[(P.etek, dict(renk=LACIVERT, tur="diz")), (P.kisa_sac, dict(percem="kabarik", hacim=1.7, ense=1.470, sakak=1.560, keskin=False)), (P.acik_kabuk, dict(renk=LACIVERT, alt=.74, acik=((.74, .16), (1.0, .06), (1.29, .62)), klapa=(13, 6), dugme=(ALTIN, (.90, .97)))), P.baskan_zinciri, P.kupe]),
+    # ------------------------------------------------ Görev ve yan görev kişileri
+    "Lucia01": kisi(kadin, ten=1, boy=1.0, renk=dict(sac=SAC_KOYU, ust=(13, 12), alt=(11, 0), dudak=DUDAK_KIRMIZI), goz=1.05, ust=dict(kol="siyrik"), alt=pantolon("alt", ustte=True, kemer=DERI, kivrik=(11, 2)), ayak=dict(tur="bot", renk=DERI, taban=DERI_KOYU), bukum=dict(kilo=.94),
+        parca=[kalemli_topuz, ressam_beresi, (P.gomlek_yaka, dict(renk="ust")), (P.onluk, dict(renk=KREM, cep=DERI_ACIK, bag=DERI)), boya_lekeleri, (P.kupe, dict(renk=(9, 2), sarkik=True))]),
+    "Rossi01": kisi(siluet="iri", ten=2, boy=.875, renk=dict(sac=SAC_SIYAH, ust=KIRMIZI, alt=(12, 4), dudak=DUDAK_GUL), burun=(1.18, 1.38), kas=(1.7, -.006, .002), agiz=(1.1, 1.1, .008), goz=.95,
+        ust=dict(kol="siyrik"), alt=pantolon("alt"), ayak=dict(tur="ayakkabi", renk=DERI_KOYU, taban=SIYAH), bukum=dict(kilo=1.10, uzuv=1.30, boyun=.70, yuz=(1.10, 1.20, .93)),
+        parca=[(P.yan_sac, dict(ust=1.668, hacim=1.3)), pala_biyik, (P.gomlek_yaka, dict(renk="ust")), (P.onluk, dict(renk=(10, 15), bag=(9, 3), alt=.55)), domates_arma]),
+    "ErkekCocuk01": kisi(cocuk, ten=0, boy=1.03, renk=dict(sac=SAC_KAHVE, ust=KREM, alt=KOT, dudak=DUDAK_GUL), goz=1.12, ust=dict(cizgili=(9, 3)), alt=dict(paca=.50, kemer=DERI, toka=None, ustte=True), corap=(BEYAZ, 3), ayak=dict(tur="spor", renk=TURUNCU, taban=BEYAZ),
+        parca=[(P.dagink_sac, dict(on=1.688)), dagilmis_tutam, cil, yara_bandi]),
+    "Gorevli01": kisi(ten=2, boy=.985, renk=dict(sac=SAC_ACIK, ust=(10, 5), alt=(13, 4)), kas=(.95, -.008, .016), agiz=(.62, 2.7, -.004), goz=1.10, ust=dict(kol="siyrik"), alt=pantolon("alt", ustte=True, kemer=SIYAH), ayak=dict(tur="spor", renk=(13, 11), taban=BEYAZ), bukum=dict(kilo=.90),
+        parca=[(P.dagink_sac, dict(cevir=True, on=1.695)), (P.gozluk, dict(renk=LACIVERT)), P.gomlek_yaka, (P.acik_kabuk, dict(renk=(11, 11), alt=.80, acik=((.80, .09), (1.05, .09), (1.29, .66)), pay=.014)),
+               (P.reflektor, dict(renk=(11, 15), zler=(.985, .880), acik=.16)), boyun_karti, telsiz, pano, ter_damlasi]),
 }
 
 

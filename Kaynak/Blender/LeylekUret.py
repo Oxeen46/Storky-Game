@@ -30,6 +30,7 @@ RENK = {
     "tuy": (0, 4), "tuyGolge": (0, 3), "siyah": (1, 1),
     "gaga": (2, 3), "bacak": (2, 2),
     "gozaki": (3, 2), "bebek": (3, 0),
+    "agiz": (9, 10), "dil": (4, 3),
 }
 
 def hucre_uv(satir, sutun):
@@ -253,6 +254,29 @@ def gaga(y, O):
     uu, au = O["gagaUstUc"], O["gagaAltUc"]
     y.loft(ust, "gagaUst", "gaga", Vector((0, kok, g0[4] + g0[2] * 0.4)), Vector((0, uu[0], uu[1])))
     y.loft(alt, "gagaAlt", "gaga", Vector((0, kok, g0[4] - g0[3] * 0.4)), Vector((0, au[0], au[1])))
+    # Ağız içi: üst yarısı üst gagaya, alt yarısı alt gagaya bağlıdır; gaga açılınca gerilip arkadaki boşluğu kapatır
+    ic = []
+    for (gy, w, hu, hd, mz) in (g0, gaga_kesit(O, g0[0] + 0.044)):
+        x = 0.92 * w
+        ic.append([Vector((-x, gy, mz + 0.35 * hu)), Vector((x, gy, mz + 0.35 * hu)), Vector((x * 0.8, gy, mz - 0.45 * hd)), Vector((-x * 0.8, gy, mz - 0.45 * hd))])
+    y.loft(ic, "agiz", "agiz", (ic[0][0] + ic[0][2]) / 2, (ic[1][0] + ic[1][2]) / 2)
+    # Dil: alt gaganın üstünde yatar, kapalıyken üst gaganın içinde kalır
+    dil = []
+    for t, k in ((0.0, 0.62), (0.3, 0.60), (0.62, 0.50), (0.86, 0.30)):
+        gy, w, hu, hd, mz = gaga_kesit(O, g0[0] + 0.012 + t * (O["gaga"][-2][0] - g0[0]))
+        dil.append([Vector((k * w * math.cos(2 * math.pi * i / 8), gy, mz + 0.001 + 0.16 * hu * math.sin(2 * math.pi * i / 8))) for i in range(8)])
+    ort = lambda h: sum(h, Vector()) / len(h)
+    y.loft(dil, "dil", "dil", ort(dil[0]), ort(dil[-1]) + Vector((0, 0.006, 0)))
+
+
+def gaga_kesit(O, gy):
+    """Gaganın verilen y'deki kesiti (ara değer)."""
+    g = O["gaga"]
+    for a, b in zip(g, g[1:]):
+        if gy <= b[0]:
+            t = (gy - a[0]) / (b[0] - a[0])
+            return tuple(p + (q - p) * t for p, q in zip(a, b))
+    return g[-1]
 
 
 def gozler(y, O):
@@ -595,6 +619,10 @@ def agirlik_ver(ob, ia, O):
             ws = yumusak(p, omurga)
         elif pr in ("gagaUst", "gagaAlt"):
             ws = [("GagaUst" if pr == "gagaUst" else "GagaAlt", 1.0)]
+        elif pr == "agiz":
+            ws = [("GagaUst" if p.z > gaga_kesit(O, p.y)[4] else "GagaAlt", 1.0)]
+        elif pr == "dil":
+            ws = [("GagaAlt", 1.0)]
         elif pr.startswith("gozKapak"):
             ws = [("GozKapagi_" + yan, 1.0)]
         elif pr.startswith("goz"):
@@ -655,7 +683,7 @@ def _esya_bitir(y, ad, kemik, ia):
     return ob
 
 
-RENK_ESYA = {"lacivert": (4, 0), "lacivertAcik": (4, 1), "kirmizi": (4, 2), "altin": (4, 4), "altinAcik": (4, 5),
+RENK_ESYA = {"vizor": (1, 1), "vizorKenar": (1, 3), "lacivert": (4, 0), "lacivertAcik": (4, 1), "kirmizi": (4, 2), "altin": (4, 4), "altinAcik": (4, 5),
              "kundak": (5, 1), "kundakKoyu": (5, 0), "kurdele": (5, 3)}
 
 
@@ -665,43 +693,101 @@ def _yapici_esya():
     return y
 
 
+def ince_boru(y, noktalar, r, parca, renk, n=6):
+    """Noktalar boyunca ince boru (şerit, ip, biye)."""
+    halkalar = []
+    for i, p in enumerate(noktalar):
+        t = (noktalar[min(i + 1, len(noktalar) - 1)] - noktalar[max(i - 1, 0)]).normalized()
+        a = t.cross(Vector((0, 0, 1)))
+        a = a.normalized() if a.length > 0.05 else Vector((1, 0, 0))
+        b = t.cross(a)
+        halkalar.append([p + a * (r * math.cos(2 * math.pi * k / n)) + b * (r * math.sin(2 * math.pi * k / n)) for k in range(n)])
+    y.loft(halkalar, parca, renk, noktalar[0], noktalar[-1])
+
+
 def sapka(O, ia):
-    """Şirket şapkası: lacivert, kırmızı bantlı kurye kasketi; başın tepesine hafif geriye yatık oturur."""
+    """Şirket kasketi: kırmızı bant, kabarık ve önü kalkık tepe, parlak siper, altın kordon ve kanatlı leylek rozeti."""
     ks = O["govdeKutupSon"]
-    taban = Vector((0, ks[0] - 0.004, ks[1] - 0.030))
-    egim = Matrix.Rotation(math.radians(-10), 3, 'X')
+    taban = Vector((0, ks[0] - 0.004, ks[1] - 0.027))
+    egim = Matrix.Rotation(math.radians(4), 3, 'X')
     y = _yapici_esya()
-    n = 16
-    def halka(z, r, ry=None):
-        ry = ry or r
-        return [taban + egim @ Vector((r * math.cos(2 * math.pi * i / n), ry * math.sin(2 * math.pi * i / n), z)) for i in range(n)]
-    govde_h = [halka(0.0, 0.070, 0.074), halka(0.016, 0.071, 0.075), halka(0.018, 0.069, 0.073), halka(0.050, 0.072, 0.077)]
-    y.loft(govde_h, "sapka", ["kirmizi", "lacivert", "lacivertAcik"], taban + egim @ Vector((0, 0, -0.005)),
-           taban + egim @ Vector((0, 0.004, 0.056)))
-    # siper: önde yarım ay, aşağı eğik
-    siper = []
-    for t in (0.0, 1.0):
+    n = 28
+    def p(x, yy, z):
+        return taban + egim @ Vector((x, yy, z))
+    # tepe öne doğru yükselir; dikiş yerlerinde kumaş hafif çöker
+    def halka(z, r, kalk=0.0, dikis=0.0):
         h = []
-        for i in range(9):
-            a = math.pi * (0.1 + 0.8 * i / 8)
-            r = 0.072 + 0.045 * t * math.sin(a)
-            z = 0.004 - 0.018 * t * math.sin(a)
-            h.append(taban + egim @ Vector((r * math.cos(a) * (1 - 0.0 * t), r * math.sin(a), z)))
-        siper.append(h)
-    ust = [p + egim @ Vector((0, 0, 0.004)) for p in siper[0]] + [p + egim @ Vector((0, 0, 0.004)) for p in reversed(siper[1])]
-    alt = [p for p in siper[0]] + [p for p in reversed(siper[1])]
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            k = r * (1 - dikis * (i % 7 == 0))
+            h.append(p(k * math.cos(a), k * 1.07 * math.sin(a), z + kalk * max(math.sin(a), -0.35)))
+        return h
+    # bant ve biyeleri
+    y.loft([halka(-0.002, 0.0705), halka(0.000, 0.0730), halka(0.019, 0.0735), halka(0.021, 0.0715)], "sapka", ["kirmizi", "kirmizi", "kirmizi"],
+           p(0, 0, -0.004), p(0, 0, 0.021))
+    for z, r, renk in ((0.0015, 0.0735, "altin"), (0.0205, 0.0738, "altin")):
+        h = halka(z, r)
+        ince_boru(y, h + h[:1], 0.0016, "sapka", renk, 5)
+    # tepe: banttan taşar, kenarında biye, üstü ortaya doğru çöker
+    y.loft([halka(0.018, 0.0700), halka(0.027, 0.0780, 0.003), halka(0.040, 0.0900, 0.008, 0.012), halka(0.050, 0.0945, 0.013, 0.018),
+            halka(0.057, 0.0915, 0.016, 0.015), halka(0.060, 0.0760, 0.015, 0.02), halka(0.0585, 0.0480, 0.010, 0.02)], "sapka",
+           ["lacivert", "lacivert", "lacivert", "lacivertAcik", "lacivertAcik", "lacivertAcik"], p(0, 0, 0.018), p(0, 0.002, 0.058))
+    h = halka(0.0535, 0.0945, 0.0145)
+    ince_boru(y, h + h[:1], 0.0018, "sapka", "kirmizi", 5)
+    y.kure(p(0, 0.002, 0.060), 0.0075, "sapka", "lacivert", basik=0.6, u=10, v=6)
+    # siper: öne doğru kıvrılan kalın yay, kenarı açık renkli
+    m = 14
+    def siper(t, ust):
+        h = []
+        for i in range(m + 1):
+            a = math.pi * (0.07 + 0.86 * i / m)
+            o = math.sin(a) ** 0.8
+            r = 0.0715 + 0.052 * t * o
+            yan = abs(math.cos(a))
+            h.append(p(r * math.cos(a), r * 1.07 * math.sin(a), 0.004 - (0.010 * t + 0.016 * t * t) * o - 0.012 * t * yan * yan + (0.0045 if ust else 0.0)))
+        return h
+    ts = (0.0, 0.35, 0.7, 1.0)
     bm = y.bm
-    vu = [bm.verts.new(p) for p in ust]
-    va = [bm.verts.new(p) for p in alt]
-    m = len(vu)
+    us, al = [[bm.verts.new(v) for v in siper(t, True)] for t in ts], [[bm.verts.new(v) for v in siper(t, False)] for t in ts]
+    for k in range(len(ts) - 1):
+        for i in range(m):
+            y.yuz((us[k][i], us[k + 1][i], us[k + 1][i + 1], us[k][i + 1]), "sapka", "vizor")
+            y.yuz((al[k][i], al[k][i + 1], al[k + 1][i + 1], al[k + 1][i]), "sapka", "vizorKenar")
+        for i, ters in ((0, False), (m, True)):
+            d = (us[k][i], al[k][i], al[k + 1][i], us[k + 1][i])
+            y.yuz(d[::-1] if ters else d, "sapka", "vizor")
     for i in range(m):
-        j = (i + 1) % m
-        y.yuz((va[i], va[j], vu[j], vu[i]), "sapka", "lacivert")
-    # üst ve alt yüzey: şeritler
-    for i in range(8):
-        a, b, c, d = 0 + i, 1 + i, m - 2 - i, m - 1 - i
-        y.yuz((vu[a], vu[b], vu[c], vu[d]), "sapka", "lacivert")
-        y.yuz((va[d], va[c], va[b], va[a]), "sapka", "lacivert")
+        y.yuz((us[-1][i], al[-1][i], al[-1][i + 1], us[-1][i + 1]), "sapka", "vizor")
+        y.yuz((us[0][i], us[0][i + 1], al[0][i + 1], al[0][i]), "sapka", "vizor")
+    kenar = [(a + b) / 2 for a, b in zip(siper(1.0, True), siper(1.0, False))]
+    ince_boru(y, kenar, 0.0030, "sapka", "vizorKenar", 6)
+    # altın kordon ve yan düğmeler
+    kordon = []
+    for i in range(17):
+        a = math.pi * (0.03 + 0.94 * i / 16)
+        kordon.append(p(0.0775 * math.cos(a), 0.0775 * 1.07 * math.sin(a), 0.0085 - 0.003 * math.sin(a)))
+    ince_boru(y, kordon, 0.0030, "sapka", "altin", 6)
+    for s in (1, -1):
+        y.kure(p(s * 0.0775, 0.006, 0.0095), 0.0062, "sapka", "altinAcik", eksen=egim @ Vector((s, 0, 0)), basik=0.55, u=10, v=6)
+    # rozet: madalyon, iki kanat, ortasında kundak taşıyan leyleğin gagası
+    on = egim @ Vector((0, 0.93, 0.36)).normalized()
+    yukari = (egim @ Vector((0, 0, 1)) - on * on.dot(egim @ Vector((0, 0, 1)))).normalized()
+    c = p(0, 0.0945, 0.0385)
+    X = Vector((1, 0, 0))
+    def levha(kose, kalin, renk, geri=0.004):
+        on_h = [c + X * a + yukari * b + on * kalin for a, b in kose]
+        ar_h = [c + X * a + yukari * b - on * geri for a, b in kose]
+        o = sum((Vector(k).to_3d() for k in kose), Vector()) / len(kose)
+        y.loft([ar_h, on_h], "sapka", renk, c + X * o.x + yukari * o.y - on * geri, c + X * o.x + yukari * o.y + on * (kalin + 0.0012))
+    daire = lambda r: [(r * math.cos(2 * math.pi * i / 14), r * math.sin(2 * math.pi * i / 14)) for i in range(14)]
+    for s in (1, -1):
+        for k, (boy, kalk) in enumerate(((0.036, 0.011), (0.031, 0.003), (0.024, -0.004))):
+            kose = [(s * 0.008, 0.006 - 0.005 * k), (s * boy * 0.7, 0.005 + kalk - 0.001 * k), (s * boy, kalk + 0.001), (s * boy * 0.72, kalk - 0.004), (s * 0.008, -0.001 - 0.005 * k)]
+            levha(kose, 0.0032 - 0.0007 * k, "altinAcik" if k == 0 else "altin", geri=0.010)
+    levha(daire(0.0140), 0.0050, "altin")
+    levha(daire(0.0108), 0.0066, "lacivert")
+    levha([(-0.0045, 0.0065), (0.0010, 0.0075), (0.0035, 0.0045), (0.0030, 0.0010), (-0.0010, -0.0060), (-0.0050, -0.0040)], 0.0082, "kundak")
+    levha([(0.0030, 0.0050), (0.0095, 0.0010), (0.0030, 0.0022)], 0.0086, "kirmizi")
     return _esya_bitir(y, "Sapka", "Bas", ia)
 
 
