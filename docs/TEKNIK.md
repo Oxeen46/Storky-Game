@@ -76,6 +76,10 @@ Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat e
 - Klipler: `blender -b Storky.blend --python LeylekKadro.py -- klipler [suzulme ...]` (adı verilen oynanış klibi de yenilenir); oturma klibi: `blender -b --factory-startup --python LeylekKadro.py -- ekklip`
 - Sonra Unity'de `Storky > Leylek Animator kur`, ardından `Storky > Leylek kadrosunu kur`.
 
+**Şapka ve ağız (Oturum 49):** kasketi `LeylekUret.py` içindeki `sapka()` kurar; gaga açılınca ağız içi ve dil görünür. Gövde değişince `Storky.fbx`, 19 kadro ve 58 kalabalık leyleği yeniden dışa aktarılır.
+
+**Görev eşyaları (Oturum 49):** emzik, dart tahtası, dev elma ve top, pankart, klinik tabelası gibi eşyalar `GorevEsya.py`'dedir → `Models/Dekor/GorevEsya/`.
+
 Renk, ölçü ve aksesuar `KADRO` sözlüğündedir. Percy'nin ölçüsü farklıdır: klipleri `Percy_Animasyonlar.fbx`, bağlantısı `Percy.overrideController`. Davranış `LeylekNpc`'dedir (Bekleme, Konusma, Calisma, Sevinc; göz kırpma).
 
 **Adım klipleri:** `Yurume` ve `Kosma` IK ile üretilir (`ADIM`, `adim_klibi`). Klibin doğal hızı yürümede 1,94, koşmada 4,38 m/s'dir; `ADIM` değişirse `LeylekModel`'deki `yurumeDogalHiz` ve `kosmaDogalHiz` de güncellenir.
@@ -172,11 +176,17 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 - **Kayıt yuvası yazısı:** yer adı, oyun süresi, son tarih. **How to Play konuları:** kontroller, uçuş, stamina, alçak uçuş, termik, konma, kaza, kayıt, harita.
 - **Etkileşim noktası uzaklığı:** evde 12,5 m, fabrikada 22,5 m.
 - **Etkileşim:** temel sınıf `EtkilesimNoktasi`; mektup ve karakter konuşması da bundan türetilir. Seçimi `LeylekEtkilesim` yapar.
-- **Görev:** `Scripts/Gorev/`. `GorevYonetici` adımları yürütür (adım numarası kayıttaki `gorev`; 0 görevsiz eski kayıttır), `Diyalog` yerde konuşma ve kamerası (önü kapalı yerde satıra `Cekim` verilir), `GorevEkrani` hedef, ipucu ve bildirim, `KonmaIsareti` konma halkası, `KonusmaNoktasi` konuşulacak kişi ve pano. Sahnedeki "Gorev" nesnesini, görev karakterlerini ve kapı, avlu, halka yerlerini `Kaynak/Gorev/GorevKur.cs` kurar; elle değil oradan değiştirilir.
-  - **Adımlar:** görev başı 10'un katıdır (20 = M2 … 90 = M9, 100 = hikâye bitti), ara adımlar +1. Yarıda çıkan ya da başaramayan o ara adımdan başlar. Dosyalar: `GorevYonetici.Gorevler1/2/3.cs` ve `GorevYonetici.Pano.cs`; ortak parçalar (`Sayfalar`, `KundakAl`, `Teslim`, `Donus`, `Konus`, `Sabah`) `GorevYonetici.cs`'te.
-  - **Gece:** `GunSaati.Gec(Vakit)`; değerler sahnedeki bileşende. Evlerin yanan pencereleri gölgelendiricide seçilir; `GeceLambasi` Storky'nin çevresini hafifçe aydınlatır.
-  - **Göreve özel:** `RakipUcus` (M4), `DalgaTehlikesi` (gece denizinde alçaktan uçanı devirir), `MatematikParkuru` (M8), `AvciHatti` (M9 ışıkları).
-  - **Süreler:** M7 ve pano süresi koddadır; pano = 90 sn + uzaklık / 18 m/s. Oyuncunun gerçek uçuşuyla ayarlanmadı.
+- **Görev:** `Scripts/Gorev/`. `GorevYonetici` adımları yürütür (adım numarası kayıttaki `gorev`; 0 görevsiz eski kayıttır), `Diyalog` yerde konuşma ve kamerası (önü kapalı yerde satıra `Cekim` verilir), `GorevEkrani` hedef, sayaç ve damga, `GorevKartlari` iş emri, bildirme, tamamlandı ve pano kartları, `KonmaIsareti` konma halkası, `KonusmaNoktasi` konuşulacak kişi. Sahnedeki "Gorev" nesnesini, görev karakterlerini ve bütün görev yerlerini `Kaynak/Gorev/GorevKur.cs` kurar; elle değil oradan değiştirilir.
+  - **Adımlar:** ana görevin başı 10'un katıdır (20 = Görev 1 … 110 = hikâye bitti), ara adımlar +1. Yarıda çıkan ya da kaybeden o ara adımdan başlar.
+  - **Dosyalar:** ana görevler `GorevYonetici.Ana1–4.cs`; yan görev ve mini oyun listesi `.Isler.cs`; içerikleri `.Yan1.cs` (1–6), `.Yan2.cs` (7–12), `.Ada.cs` (13–16), `.Mini.cs`, `.Pano.cs`, `.Emzik.cs`. Metinler `Scripts/Arayuz/Metinler*.cs`.
+  - **Yeni yan görev:** `Is` kaydı (veren, yer, açılış, `tanis`, `oyun`, `kalici`) eklenir. `kalici`, biten görevin dünyada bıraktığıdır ve kayıt açılınca yeniden çağrılır. Görev sırasında konan her şey `gecici` altına konur; bitince `GeciciSil` siler.
+  - **Mini oyunlar:** `MiniOyun` tabanından `MiniDart`, `MiniKoridor`, `MiniKurdele`, `MiniTop`; madalya sınırları `.Mini.cs`'te.
+  - **Emzik:** 40 yer `.Emzik.cs`'te; ödül 10, 20, 30, 40'ta. Kanat gücü +%5, vuruş maliyetini düşürür. Altın iğne `LeylekModel.IgneTak`.
+  - **Gece ve hava:** `GunSaati.Gec(Vakit)`, `Firtina` (yağmur, şimşek, sönen pencereler), `GeceLambasi` Storky'nin çevresini hafifçe aydınlatır.
+  - **Göreve özel:** `TakipKurye` (Görev 3), `DalgaTehlikesi` (2, 5), `IsikKonisi` (7), `ParasutluKundak` (8), `MatematikParkuru` (9), `AvciHatti` (10).
+  - **Süreler:** gerçek oyuncu uçuşuyla ayarlanmadı; Night Delivery = 90 sn + uzaklık / 18 m/s.
+- **Tuş simgesi:** `TusSimgesi` (görünüm `Tus.uss`) kola ve klavyeye göre tuşu çizer; metinde yazı yerine kullanılır.
+- **Atlama:** `AtlamaIpucu`; izlenen sahne `PlayerPrefs` "Izlendi_<sahne>" ile tutulur, izlenmemişte görünmez.
 - **İç mekân:** `Scripts/IcMekan/` (`KapiGecisi`, `IcMekanSahnesi`, `IcMekanGecisi`). Sahneler `Scenes/IcMekan/`; `Storky/Ic mekan/Sahneleri kur` yerleşimi `Kaynak/Dunya/IcMekanYerlesim.json`'dan baştan kurar, elle değişikliği siler. Lambalar yalnızca `IcMekan.mat` ile görünür. İç sahne oyunda 200 m yukarı taşınır (0 m ve altı su sayılır). Çocuk odasında `Kiz` açık, `Timmy` kapalı gruptur. Plan ve eşya listesi `Others/Storky-Others/IcMekanPlani.md`'de; iç mekân işinden önce okunur.
 
 ## 5. Test ve ölçüm
@@ -186,6 +196,7 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 - **Kademeler kurulurken kullanılacak GPU kazançları:** MSAA 4x → 2x %10, SSAO kapalı %7, gölge 2048 %6, çim kapalı %10.
 - **Uçuşu ajan nasıl dener:** Play'de `script eval` ile sanal gamepad eklenir (`InputSystem.AddDevice<Gamepad>`), tetikler `leftTrigger` / `rightTrigger` değeriyle verilir. Komutlar arası gecikme ~0,5 sn'dir; kısa basış böyle denenemez, kalkış yansımayla `KalkisBaslat` çağrılarak başlatılır. Tekrarlanabilir ölçüm için bileşenler kapatılıp `UcusGuncelle` sabit adımla çağrılır. Bitince sanal gamepad silinir, Run In Background kapatılır.
 - **Oyunu açıp deneme:** `Kaynak/Oyna.sh` (`ac`, `dene`, `kapat`; `ac acilis` açılış ve görevle başlatır); denemeler tek açılışta toplanır.
+- **Görev botu:** `Kaynak/Gorev/GorevBotu.sh` görevleri kendi oynar (oyun `Oyna.sh ac` ile açıkken): `ana "12;2.5;110"` = adım 12'den 110'a 2,5 kat hızla; `yan "14;2"` = yan görev 4 (kimlik 10 + no, mini oyun 31 + sıra). Günlük ve görüntüler çıktı klasörüne yazılır. Görevin bitebildiğini gösterir; zorluk ve his için ölçü değildir.
 - **Neon'a kontrol ettirme:** `neon-kontrol` tarifi (`.claude/skills/neon-kontrol/`); kayıt betiği `Kaynak/PlayKaydi.cs`, sessizdir, oyuna ses gelince ses eklenir.
 - **Takılmaya karşı kurulanlar (Oturum 45; derlemede ölçülmedi):**
   - `CimCizici`: çim yerleri arka plan iş parçacığında, hücre görünmeden ~110 m önce hesaplanır; karede en çok 8 hücre (bütün araziler toplamı) ekran kartına gider, tamponlar havuzdan alınır. İç mekâna girip çıkınca hücreler yeniden ayrılmaz.

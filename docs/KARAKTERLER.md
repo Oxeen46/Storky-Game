@@ -4,13 +4,15 @@ Oturum 25'te hazırlandı, Oturum 32'de Safa'nın onayıyla kesinleşti. Storky 
 
 Kapsam: iskeleti ve animasyonu olan bütün canlılar. Bitkiler ve eşyalar bölüm 3'te.
 
-**Oyunda yalnızca kuş ve insan var.** Keçi, kedi ve yengeç yapılmaz (Safa, Oturum 32). HIKAYE'de bunların geçtiği iki yan görev (*Bella the Goat*, *Sleepy Biscotti*) DURUM "Alınacak kararlar"dadır; o zamana kadar bu görevlerin karakterleri de yapılmaz (bölüm 1e).
+**Oyunda yalnızca kuş ve insan var.** Keçi, kedi ve yengeç yapılmaz (Safa, Oturum 32).
 
 ## 1. Canlı listesi
 
-**Durum (Oturum 45):** adı olan 35 insan, 22 kuş ve 19 leylek modeline 730 kalabalık modeli eklendi (496 insan, 176 kuş, 58 leylek). Açık dünyada 835 canlı var: 678'i yerde, 157'si gökte; fabrikada 5 kişi. Omar, Janice ve Simoné yalnızca fabrikadadır. Dünyada olmayanlar: Mayor Rosa (final), Müfettiş ve Baby Basket kuryesi (görevleriyle).
+**Durum (Oturum 45):** adı olan 35 insan, 22 kuş ve 19 leylek modeline 730 kalabalık modeli eklendi (496 insan, 176 kuş, 58 leylek). Açık dünyada 835 canlı var: 678'i yerde, 157'si gökte; fabrikada 5 kişi. Omar, Janice ve Simoné yalnızca fabrikadadır. Dünyada olmayanlar: Mayor Rosa, Müfettiş ve Baby Basket kuryesi (görevleriyle).
 
-Aşağıdaki 1a–1c ilk plandır ve hikâyedeki rolleri anlatır; dünyadaki kişilerin tam listesi 1d'dedir. Öncelik: **1** ana hikâye, **2** kalabalık ve satıcılar, **3** yan görevler.
+**Oturum 49'da eklenenler:** `Alder01` (emekli kurye), `Edna01` (kreş bakıcısı), `Lucia01`, `Rossi01`, `Gorevli01` (şenlik görevlisi), `ErkekCocuk01`. Villamar'daki Timmy ve arkadaşı da oyundaki çocuk modellerindendir (Timmy `ParkCocuk01`). Yan görevlerin son hâli [HIKAYE](HIKAYE.md) bölüm 18'dedir.
+
+Aşağıdaki 1a–1c ilk plandır; "Nerede" sütunundaki eski görev adları geçerli değildir; dünyadaki kişilerin tam listesi 1d'dedir. Öncelik: **1** ana hikâye, **2** kalabalık ve satıcılar, **3** yan görevler.
 
 ### 1a. Leylek gövdesi (7) · Storky'nin betiği, iskeleti ve animasyonları
 
@@ -63,7 +65,7 @@ Ayrı model olmayan türevler: ördek yavrusu (`Ordek01`'in kısa boyunlu, iri b
 | `Rossi01` | Rossi | Kısa ve tombul, iri bıyık, domates kırmızısı gömlek, önlük | *Tomato Truce* | 3 |
 | `Bianchi01` | Bianchi | Uzun ve zayıf, yatık saç, ince bıyık, yelek, papyon | *Tomato Truce* | 3 |
 | `Nonna01` | Nonna | Ufak tefek yaşlı, gri topuz, koyu elbise, çiçekli önlük, şal | *Nonna's Secret* | 3 |
-| `SenlikGorevlisi01` | Şenlik görevlisi | Genç, neşeli, renkli gömlek, omuz kuşağı | *Bunting Check* | 3 |
+| `Gorevli01` | Şenlik görevlisi | Genç, neşeli, renkli gömlek, omuz kuşağı | *Bunting Check* | 3 |
 
 ### 1d. Dünyadaki kişiler
 
@@ -104,7 +106,7 @@ Aşağıdaki tablo Oturum 44'ün 68 kişisidir. Safa az bulduğu için Oturum 45
 
 ### 1e. Bekleyenler
 
-Çiftçi ve Biscotti'nin sahibi: görevleri hikâyede yeniden ele alınınca karar verilir. Şimdilik yapılmaz.
+Yok. Timmy'ye kendi modeli istenirse yapılır.
 
 Kundaktaki bebeğin yüzü görünmez, iskeleti yoktur.
 
@@ -185,7 +187,7 @@ Göstermeden önce elenir: göz görünmüyor veya yanlış yerde · boya taşm�
 
 ### 2h. Sıra
 
-Dünyadaki bütün kişiler bitti (Oturum 44). Kalanlar görevleri yapılırken üretilir: Lucia, Rossi, Erkek çocuk (Timmy), açılıştaki anne, şenlik görevlisi, yavru kuşlar, ördek yavruları, dede baykuş.
+Bütün kişiler bitti (Oturum 44 ve 49).
 
 ## 3. Diğer modellerde animasyon ve efekt
 

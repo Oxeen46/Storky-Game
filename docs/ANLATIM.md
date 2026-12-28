@@ -8,56 +8,60 @@ Oyuncunun hikâyeyi neyle ve ne zaman gördüğü. Hikâyenin kendisi ve replikl
 
 | Yol | Ne zaman | Oyuncu ne görür |
 | --- | --- | --- |
-| **Çizgi roman sayfası** | Yalnızca oynanamayan anlar: açılış, tur, bayılma, vardiyanın uzaması, final. Görevin başı veya sonu; tek istisna M4'te rakibin kaçtığı an. | Oyun çizgi romana dönüp ilk panele küçülür, paneller basarak açılır, sonunda oyuna geri büyür. |
+| **Çizgi roman sayfası** | Yalnızca oynanamayan anlar: açılış, tur, bayılma, vardiyanın uzaması, final. Görevin başı veya sonu; tek istisna Görev 3'teki yüzleşme. | Oyun çizgi romana dönüp ilk panele küçülür, paneller basarak açılır, sonunda oyuna geri büyür. |
 | **Yerde konuşma** | Görev verme, rapor, günlük sohbet. | Yakın kamera, isim ve altyazı (HIKAYE bölüm 7). |
 | **Görev içi küçük an** | Görev sürerken olan şey. Sayfa açılmaz, oyun bölünmez. | Kısa kamera anı, klip ve altyazı. |
-| **Kısa hedef yazısı** | Oyuncudan bir şey isteniyorsa. | Tek satır hedef; uygun yerde Storky'nin kendi kendine söylediği tek satır altyazı. |
+| **Kısa hedef yazısı** | Oyuncudan bir şey isteniyorsa. | Tek satır hedef, 5 saniye durur; uygun yerde Storky'nin kendi kendine söylediği tek satır altyazı. |
 
-Örnek, M3'teki uyuyan baba: Storky konar, baba hamakta mırıldanıp döner (altyazı "Mmm… five more minutes…"), Storky tek ayak üstünde donakalır (`Donakalma`), sonra kontrol geri gelir. Her görevin küçük anı kendi durumuna göre çözülür.
+Örnek, Görev 2'deki uyuyan baba: Storky konar, baba hamakta mırıldanıp döner (altyazı "Mmm… five more minutes…"), Storky tek ayak üstünde donakalır (`Donakalma`), sonra kontrol geri gelir. Her görevin küçük anı kendi durumuna göre çözülür.
 
 ## Sayfanın kuralları
 
 - **Başlangıç:** Oyun donar, çizgi roman görünüşüne geçer ve küçülerek ilk panelin yerine oturur. Oyun içinden girilen sahnelerde ilk panel o donmuş görüntü olarak kalır, üstüne resim gelmez; açılışta ilk panel resimdir. Siyah ekran yalnızca oyunun en başındadır.
 - **Her basış tek şey açar:** sıradaki balon, o yoksa sıradaki panel. Panel ilk yazısıyla birlikte gelir. Ses yazısı ("ZZZ…") basış beklemez, öncekiyle gelir. Bir şey açılırken basılırsa hemen tamamlanır. Sayfa bitince sola kayar.
-- A / Space / Enter / sol tık ilerletir. Atlama yoktur (Safa, Oturum 48); isteyen art arda basar.
+- A / Space / Enter / sol tık ilerletir. Atlama yalnızca daha önce izlenmiş sayfada vardır: sol altta "Hold to skip" çıkar, basılı tutulur (Safa, Oturum 49).
 - Bölümün son paneli **canlıdır:** kayıtlı resim ya da ekran görüntüsü değil, kâğıtta açılan pencereden görünen oyunun kendisidir. Son basışta sayfa o panele yaklaşır, çizgi ve nokta görünüşü silinir, kontrol oyuncuya geçer. Bu yüzden bölüm bitince Storky'nin duracağı yer sayfa açılmadan hazır olmalıdır. İlk ve son panel aynı yeri göstermesin diye Storky, sayfa açıkken yeni yerine taşınır.
+- **Yüzlü balon:** Konuşma balonunda konuşanın yüzü ve adı görünür; konuşan her karede belli olsun (Safa, Oturum 49).
+- Kareler arası geçiş yumuşaktır; resim ağır ağır kayar, kontur titremez.
 - Balon ve anlatıcı kutusu Comic Neue, ses yazısı ve yer levhası Bangers (`Yazitipleri/`, OFL).
 - Yazılar metin tablosundadır (`cr.<bölüm>.<sıra>`), görüntüye yazı konmaz.
 - Panel dört yandan yaklaşık %6 kırpılır (içinde ağır ağır kaydığı için); önemli şey kenara konmaz.
 
 ## Bölümler
 
-Ana hikâyenin bütün sayfaları oyundadır (Oturum 48). Açılış ve M1 turunun düzeni Safa'nın kararıdır; M3–M9 ve finalin sayfalarını Safa'nın verdiği inisiyatifle ajan aynı tempoda düzenledi, Safa'nın bakışını bekler. Düzenin kaynağı `Kaynak/CizgiRoman/BolumKur.cs`'tir; `Others/Storky-Others/CizgiRomanPlani/` içindeki karar sayfası eski hâli gösterir.
+Bütün sayfalar oyundadır. Düzenin kaynağı `Kaynak/CizgiRoman/BolumKur.cs`'tir. Açılış ve M1 turunun düzeni Safa'nın kararıdır; ötekileri ajan aynı tempoda düzenledi, Safa'nın bakışını bekler. Bölüm adlarındaki M numaraları eski görev sırasındandır (HIKAYE bölüm 9).
 
 **Tempo (açılıştan):** Her sayfa tek bir olayı anlatır. Önce yer, sonra kişi, sonra olay gösterilir. Biri şaşırıyorsa yüzü ayrı paneldir. Yeni kişi, işi görülmeden önce adıyla tanıtılır. Panel başına en çok iki kısa yazı.
 
 | Bölüm | Ne zaman | İçerik |
 | --- | --- | --- |
-| `Acilis` | Yeni oyun: siyah ekran + 9 sayfa | İki ada; çocuk yatakta, soru ve şaşıran anne, "It isn't."; StorkWorks ve STORKY adı; Featherby'de sabah ve horoz; Storky sırt üstü uyuyor; mektup, sevinç, telaş |
-| `M1_Tur` | Omar'la konuşunca | Janice, Cradle Line, kule, şapka ve ofis |
-| `Gece` | M2, M7 ve pano geceleri | Ortak "That night…" |
-| `M3_Gece`, `M3_Baba` | İlk gece; teslimattan sonra | Avlu ve deniz; kapıdaki kundak |
-| `M4_Cagri`, `M4_Yuzlesme` | Kovalamadan önce ve sonra | Yabancı kurye; yüzleşme |
-| `M5_Timmy`, `M5_Sabah` | Fabrikaya girince; teslimattan sonra | Timmy; rüya sandığı sabah |
-| `M6_Firtina`, `M6_Sabah` | Gecenin başı; dönüşten sonra | Fırtına; ıslak dönüş |
-| `M7_Fizzberry` | Omar'la konuşunca | Fazla mesai ve Fizzberry |
-| `M8_Mufettis`, `M8_Zarf` | Sınavdan önce ve sonra | Müfettiş; acil belge |
-| `M9_Ofis`, `M9_Rosa` | Ofiste; teslimattan sonra | Avcılar; başkanın kapısı |
-| `Final` | Şafakta dönünce | Altın tüy |
+| `Acilis` | Yeni oyun: siyah ekran + sayfalar | İki ada; soru ve şaşıran anne, "It isn't."; StorkWorks ve STORKY adı; Featherby'de sabah; mektup, telaş |
+| `M1_Tur` | Görev 1, Omar'la konuşunca | Janice, Cradle Line, pencereden kule, şapka ve ofis |
+| `Gece` | Görev 6 ve Night Delivery | Ortak "That night…" |
+| `M3_Gece`, `M3_Baba` | Görev 2 gecesi; teslimattan sonra | Avlu ve deniz; kapıdaki kundak |
+| `M4_Yuzlesme` | Görev 3, depoda | Damgalı kutular ve yüzleşme |
+| `M5_Timmy`, `M5_Sabah` | Görev 4 başı ve sonu | Timmy; rüya sandığı sabah |
+| `M6_Firtina`, `M6_Sabah` | Görev 5 başı ve sonu | Fırtına; ıslak dönüş |
+| `M7_Fizzberry` | Görev 6, VIP'ten önce | Fizzberry |
+| `M7_Sabah` | Görev 7 sonu | İki aile |
+| `M8_Mufettis`, `M8_Zarf` | Görev 9 başı ve sonu | Müfettiş; acil belge |
+| `M9_Ofis`, `M9_Rosa` | Görev 10 başı; teslimattan sonra | Avcılar; başkanın kapısı |
+| `Final` | İkinci ve sonraki sonlar | Terfi, patron şapkası |
+| `Son4_Sabah` | Dördüncü son | Açılıştaki kız ve kardeşi |
+| `Emzik_Son` | 40 emzikle, sondan sonra | Kreş susar |
 
-M2'nin kendi sayfası yoktur; gecesi ortak sayfayla başlar.
+Birinci ve üçüncü son, dördüncünün gecesi sahnede konuşmayla oynanır; sayfası yoktur. Görev 8'in de sayfası yoktur.
 
 ## Açılış ve Görev 1'in akışı (oyunda)
 
-1. Yeni oyun: siyah ekranda iki yazı (kendiliğinden geçer, basınca hızlanır), sonra 9 sayfa. Müzik yeri hazır, dosyası yok (`Acilis.asset` → `muzik`).
-2. Storky evinde. "Mission 1 / Day One" yazısı, hedef "Leave the house". Mektup ortada yoktur; Storky evden çıkınca komodinin üstünde durur.
-3. Fabrikaya uçuş; kapının önünde konma halkası. İpuçları yeri gelince bir kez çıkar: yürü, kalk, süzül, hızlan, kon.
-4. İçeride Omar; konuşma M1 turuna, turun canlı son paneli ofise bağlanır. Simoné ile konuşma.
-5. "Fly to the Cargo Yard"; konunca "Mission complete" ve Görev 2.
+1. Yeni oyun: siyah ekranda iki yazı, sonra açılış sayfaları. Müzik yeri hazır, dosyası yok (`Acilis.asset` → `muzik`).
+2. Storky evinde; "Leave the house". Mektup komodinin üstünde durur.
+3. Fabrikaya uçuş sırasında hareketler tuş simgesiyle tek tek istenir; yapılmadan sıradaki gelmez.
+4. İçeride Omar, tur, Simoné.
+5. Avluda üç kundak: rüzgâr sütunu, keskin dönüş (Q/E), dar kemerden yatış. Üçüncünün platformunda ilk emzik.
+6. Rapor, "Mission complete", siyah ekran, sabah ve serbest gün.
 
-Bütün görevler aynı kalıptadır: gündüz konuşma → gece sayfası → avluda kundak → teslimat (yakın çekim ve damga) → dönüş → rapor → Storky sabah evinde uyanır. Konuşmada Storky karşısındakinden uygun uzaklığa kayar, sonra kamera yaklaşır. Dönüş F basılı tutularak geçilir; finaldeki geçilmez.
-
-Yarıda çıkan son adımdan sürdürür; açılışı bitirmeyen açılışı, konuşmayı bitirmeyen Omar'ı yeniden görür.
+Bütün görevler aynı akıştadır (HIKAYE bölüm 14). Konuşmada Storky karşısındakinden uygun uzaklığa kayar, sonra kamera yaklaşır. Yarıda çıkan aşamanın başından sürdürür; açılışı bitirmeyen açılışı yeniden görür.
 
 ## Nasıl yapılır
 
