@@ -70,7 +70,7 @@ Hikâye, karakterler, görev akışları (Görev 1–10), teslimat, konuşma, ya
 | Teslimat | Bebek hedef evin kapı önündeki konma halkasına bırakılır; sepet ve bırakma animasyonu yok, kararmayla geçilir. |
 | Görev takibi | Kendiliğinden hiçbir görev takip edilmez; oyuncu duraklatma ekranından elle seçer. Ana görev bitince sağ üstte 7 sn sıradaki görevin adı durur, o sırada takip tuşuna (Y / T) basılırsa takip edilir (O51). |
 | Kaybetme ve bırakma | Aşama kaybedilince **Try Again** ya da **Give Up**. Vazgeçince görev alınmamış hâline, Storky aldığı yere döner. Duraklatma ekranında **Restart Mission** ve bırakma vardır (O50). |
-| Eğitim | Bütün kontroller baştan açık. Görev 1'de oyun donar, tek hareket tuş simgesiyle gösterilir, yapılınca sürer. "Havada bir daha bas, uç" dersi zıplayış görüldükten sonra, inerken gelir. Air Roll zorunlu değildir (O51). |
+| Eğitim | Bütün kontroller baştan açık. Görev 1'de oyun donar, tek hareket tuş simgesiyle gösterilir, yapılınca sürer. "Havada bir daha bas, uç" dersi zıplayışın tepesinde gelir; bu derste kısa basış da tam zıplatır. Air Roll zorunlu değildir (O51). |
 | Görev 10 avcı tehlikesi | Yalnızca denizde; projektör Storky'yi bulunca yavaşça izler. Gizlenme sistemi ve avcı yapay zekâsı yok. |
 | Timmy | "Kuş Adası'nda insan yok" kuralının tek istisnası. Orada yalnızca çizgi romanda ve ağır kundak olarak görünür; ağır yük çırpışı ve hızlanmayı azaltır. Villamar'da yan görev verir. |
 | Dolaşan canlılar | Birebir aynı görünen iki kişi olmaz. Oturan hep oturur, yürüyen hep yürür; yürüyenler sokak ağında kapıdan kapıya gezer, kapıda solar. Bütün kuşlar ve insanlar gibberish konuşur ve birbirini anlar. |

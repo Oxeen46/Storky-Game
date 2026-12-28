@@ -692,7 +692,7 @@ public class LeylekHareket : MonoBehaviour
         if (istek.sqrMagnitude > 0.01f)
             yaw = Mathf.MoveTowardsAngle(yaw, Mathf.Atan2(istek.x, istek.z) * Mathf.Rad2Deg, donmeHizi * dt);
 
-        if (giris.ZiplamaTuket())
+        if (giris.ZiplamaTuket() && !giris.tamZiplama)
         {
             // Zıplama tamponu (Safa, Oturum 15): inerken yere çok yakınsa A uçuşa geçirmez, konunca yeniden zıplatır.
             // Pay küçüktür; havadaki sürenin büyük kısmında A kalkış yapar.

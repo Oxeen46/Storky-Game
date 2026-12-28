@@ -25,6 +25,8 @@ public class LeylekGiris : MonoBehaviour
     [HideInInspector] public bool yalnizBakis;
     // Görev bazı girişleri kapatır (süzülme sınavı, sabit yükseklikli mini oyun)
     [HideInInspector] public bool ziplamaKapali, itmeKapali, dikeyKapali;
+    // Uçma dersi: kısa basış da tam zıplatır, tepeye varana kadar yeni basış sayılmaz (Safa, Oturum 51)
+    [HideInInspector] public bool tamZiplama;
     public Vector2 Hareket { get; private set; }
     public Vector2 KameraDelta { get; private set; }
     public bool KameraGirisiVar { get; private set; }
@@ -105,7 +107,7 @@ public class LeylekGiris : MonoBehaviour
         KameraDelta = kamera;
         KameraGirisiVar = kamera.sqrMagnitude > 1e-4f;
         Itme = itme;
-        ZiplamaBasili = ziplamaBasili;
+        ZiplamaBasili = ziplamaBasili || tamZiplama;
         Fren = fren;
         RollSol = rollSol;
         RollSag = rollSag;

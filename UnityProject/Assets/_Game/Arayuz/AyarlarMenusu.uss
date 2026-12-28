@@ -705,7 +705,27 @@
     background-color: rgba(14, 19, 34, 0.72);
 }
 
-/* How to Play */
+/* How to Play: solda aynı anda 10 konu görünür (10 x 72), gerisi kayar; Back listenin altında yerinde durur (Safa, Oturum 51) */
+#solNasil {
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.nasil-konular {
+    flex-grow: 0;
+    flex-shrink: 1;
+    height: 720px;
+    min-height: 0;
+}
+
+.nasil-konular .oge {
+    margin-right: 8px;
+}
+
+#nasilGeri {
+    margin-top: 16px;
+}
+
 .nasil-levha {
     flex-shrink: 1;
     max-width: 1240px;

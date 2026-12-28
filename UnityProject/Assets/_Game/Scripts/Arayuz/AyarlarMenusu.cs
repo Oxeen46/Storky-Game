@@ -417,7 +417,7 @@ public partial class AyarlarMenusu : MonoBehaviour
 
     void NasilKur()
     {
-        VisualElement konular = kok.Q<VisualElement>("nasilKonular");
+        var konular = kok.Q<ScrollView>("nasilKonular");
         nasilIcerik = kok.Q<ScrollView>("nasilIcerik");
         int.TryParse(Metinler.Al("nasil.sayi"), out int sayi);
         konuDugmeleri = new Button[sayi];
@@ -427,7 +427,7 @@ public partial class AyarlarMenusu : MonoBehaviour
             int sira = i;
             var dugme = new Button { text = Metinler.Al($"nasil.{i}.baslik") };
             dugme.AddToClassList("oge");
-            dugme.RegisterCallback<FocusInEvent>(_ => KonuGoster(sira));
+            dugme.RegisterCallback<FocusInEvent>(_ => { KonuGoster(sira); konular.ScrollTo(dugme); });
             UzerineGelince(dugme);
             konular.Add(dugme);
             konuDugmeleri[i] = dugme;

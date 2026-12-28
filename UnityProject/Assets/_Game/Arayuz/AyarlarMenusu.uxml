@@ -22,7 +22,7 @@
                     <ui:Button name="ayarGeri" class="oge oge-geri" />
                 </ui:VisualElement>
                 <ui:VisualElement name="solNasil" class="sol-liste">
-                    <ui:VisualElement name="nasilKonular" />
+                    <ui:ScrollView name="nasilKonular" class="nasil-konular" horizontal-scroller-visibility="Hidden" />
                     <ui:Button name="nasilGeri" class="oge oge-geri" />
                 </ui:VisualElement>
             </ui:VisualElement>

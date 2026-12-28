@@ -70,7 +70,7 @@ public static class MetinlerAna
         ["gorev.1.kule"] = "Take it to the top of the Launch Tower ({0}/{1})",
         ["gorev.1.donus"] = "Follow the turns ({0}/{1})",
         ["gorev.1.dar"] = "Land inside the small ring ({0}/{1})",
-        ["gorev.1.emzik"] = "Take a look at that shiny thing",
+        ["gorev.1.emzik"] = "Pick up the pacifier",
         ["m1.omar.3"] = "See that guy? That's our boss, regional manager Simoné. A man of few words. Ambitious, very ambitious...",
         ["m1.omar.donus"] = "Next one, zigzag. Tilt and steer together, brozingo. Sharp turns save lives. Mostly yours.",
         ["m1.omar.dar"] = "Last one. Same tower, smaller spot. Brake early, brozingo. The tower won't move for you.",

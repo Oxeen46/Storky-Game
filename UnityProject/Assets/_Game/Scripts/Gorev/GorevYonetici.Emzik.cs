@@ -9,11 +9,11 @@ public partial class GorevYonetici
     const int emzikToplam = 40;
     const float emzikYaricapi = 2.6f, emzikGorunme = 700f, emzikGucu = 0.05f;
 
-    // Yerler: x, yerden yükseklik, z. Çatı ya da ağaç varsa onun üstünden ölçülür. İlki kulenin platformundadır (kesin konum)
+    // Yerler: x, yerden yükseklik, z. Çatı ya da ağaç varsa onun üstünden ölçülür. İlki kulenin kalkış rampasının üstündedir (kesin konum)
     static readonly Vector3[] emzikYerleri =
     {
         // Featherby Isle
-        new Vector3(-2527.5f, 49.4f, 35.5f), new Vector3(-3060f, 3f, 400f), new Vector3(-3080f, 6f, -120f), new Vector3(-2830f, 4f, 120f), new Vector3(-2740f, 3f, -430f),
+        new Vector3(-2525f, 49.4f, 38f), new Vector3(-3060f, 3f, 400f), new Vector3(-3080f, 6f, -120f), new Vector3(-2830f, 4f, 120f), new Vector3(-2740f, 3f, -430f),
         new Vector3(-2560f, 5f, 430f), new Vector3(-2420f, 12f, -60f), new Vector3(-2260f, 3f, 300f), new Vector3(-2290f, 9f, -330f), new Vector3(-1990f, 7f, 20f),
         // Villamar
         new Vector3(2150f, 4f, 330f), new Vector3(2480f, 3f, 480f), new Vector3(2850f, 5f, 470f), new Vector3(3200f, 3f, 300f), new Vector3(2480f, 6f, 60f),

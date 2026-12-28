@@ -142,7 +142,7 @@ public partial class GorevYonetici : MonoBehaviour
         suren = null;
         serbestGun = ilkEmzikAcik = gorevde = false;
         kartlar.Kapat();
-        giris.yalnizBakis = giris.ziplamaKapali = giris.itmeKapali = giris.dikeyKapali = false;
+        giris.yalnizBakis = giris.ziplamaKapali = giris.itmeKapali = giris.dikeyKapali = giris.tamZiplama = false;
         model.kundak = model.donakaldi = false;
         model.buyukKundak = false;
         Fizzberry(false);

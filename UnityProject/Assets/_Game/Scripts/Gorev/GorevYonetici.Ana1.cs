@@ -91,6 +91,7 @@ public partial class GorevYonetici
         }
 
         StopCoroutine(ders);
+        giris.tamZiplama = false;
         Coz();
         gorevDersi = null;
 
@@ -154,12 +155,17 @@ public partial class GorevYonetici
             if (Yerde && Serbest)
             {
                 IpucuGeriAl(Ipucu.Zipla);
+                giris.tamZiplama = true;
                 yield return DonukDers(Ipucu.Zipla, "ders.zipla", Zipladi);
             }
-            // Zıplayış görülür, inerken yeniden donar (Safa, Oturum 51): yere çok yaklaşınca basış uçurmaz, pay bırakılır. Yere indiyse baştan
+            // Tam zıplamanın tepesinde, düşüş başlamadan yeniden donar (Safa, Oturum 51). Zıpladığı karede DikeyHiz henüz eski değerdir,
+            // o yüzden önce yükselmeye başlaması beklenir. Yere indiyse baştan
             float t = 0f;
             while (Yerde && (t += Time.deltaTime) < 0.3f) yield return null;
-            while (leylek.AnlikDurum == LeylekHareket.Durum.Havada && (leylek.DikeyHiz > 0f || leylek.DikeyHiz > -3.6f && leylek.YerUstu > 1f)) yield return null;
+            t = 0f;
+            while (leylek.AnlikDurum == LeylekHareket.Durum.Havada && leylek.DikeyHiz < 1f && (t += Time.deltaTime) < 0.2f) yield return null;
+            while (leylek.AnlikDurum == LeylekHareket.Durum.Havada && leylek.DikeyHiz > 0.35f) yield return null;
+            giris.tamZiplama = false;
             if (leylek.AnlikDurum == LeylekHareket.Durum.Havada) yield return DonukDers(Ipucu.Kalk, "ders.kalk", Zipladi);
             else if (!Yerde) { IpucuBitti(Ipucu.Zipla); IpucuBitti(Ipucu.Kalk); }
             yield return null;
@@ -254,9 +260,9 @@ public partial class GorevYonetici
             else if (i == 1) ekran.Altyazi("kisi.omar", "m2.omar.4", 4f);
         }
 
-        // Kulede ilk emzik
+        // Kulede ilk emzik: kontrol kilitlenir, kamera emziğe yaklaşır, söz okunur; geri dönünce toplama hedefi çıkar (Safa, Oturum 51)
         IlkEmzigiAc();
-        ekran.Altyazi("kisi.storky", "m1.storky.emzik", 4f);
+        if (!OyunKaydi.EmzikAlindi(0)) yield return EmzigeBak(EmzikYeri(0));
         while (!OyunKaydi.EmzikAlindi(0))
         {
             if (Serbest) HedefGoster("gorev.1.emzik", EmzikYeri(0), 1.4f);
@@ -265,6 +271,20 @@ public partial class GorevYonetici
         yield return KonusmayaGit(omar, "gorev.omaraDon");
         yield return PanoTanit(omar);
         yield return Tamamlandi(1, false);
+    }
+
+    IEnumerator EmzigeBak(Vector3 emzik)
+    {
+        HedefKapat();
+        float yon = Quaternion.LookRotation(Duz(emzik - leylek.transform.position)).eulerAngles.y;
+        yield return Cekim(emzik + new Vector3(1.4f, 0.9f, -5.1f), emzik + Vector3.down * 0.3f, 40f, 0.9f, false);
+        ekran.Altyazi("kisi.storky", "m1.storky.emzik", 3.6f);
+        // Storky kadrajın dışında emziğe döner; kamera dönünce emzik önündedir
+        for (float t = 0f; t < 3.6f; t += Time.deltaTime) { leylek.Don(yon, 360f * Time.deltaTime); yield return null; }
+        kamera.IsinlanmayaUy(yon);
+        kamera.SahnedenCik();
+        yield return new WaitForSeconds(0.7f);
+        SahneyiBirak();
     }
 
     // Kundağı önüne bırakır
