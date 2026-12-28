@@ -45,6 +45,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
       - tur: 3
         metin: cr.m6.1ses
@@ -53,6 +54,7 @@ MonoBehaviour:
         genislik: 800
         boyut: 120
         egim: -7
+        yuz: {fileID: 0}
         birlikte: 1
     - ad: M6a_02
       yer:
@@ -83,6 +85,7 @@ MonoBehaviour:
         genislik: 380
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
         birlikte: 0
   - paneller:
     - ad: M6a_04
@@ -103,6 +106,7 @@ MonoBehaviour:
         genislik: 760
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Oyun
       yer:

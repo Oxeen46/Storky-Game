@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UIElements;
 
-// Çizgi roman ekranı (docs/ANLATIM.md). Her basış ya sıradaki balonu ya da sıradaki paneli açar; geçme yoktur.
+// Çizgi roman ekranı (docs/ANLATIM.md). Her basış ya sıradaki balonu ya da sıradaki paneli açar. Daha önce izlenmiş bölüm atlanabilir.
+// Yalnızca yeni açılan panel oynar; öncekiler renksizleşip soluklaşır.
 // Başta oyun donar, çizgi romana döner ve küçülüp ilk panelin yerine oturur. İlk panel "canli" ise oyunun o anki görüntüsü
 // orada donmuş kalır (tek kare kopyalanır, oyun ikinci kez çizilmez); resimliyse resim onun üstünde belirir.
 // Sonda tersi olur: son "canli" panel kâğıtta açılan pencereden görünen oyunun kendisidir, büyüyüp ekranı kaplar.
@@ -36,8 +37,10 @@ public class CizgiRoman : MonoBehaviour
     [SerializeField, Min(0.01f)] float yaziSuresi = 0.2f;
     [SerializeField, Min(0.01f)] float cevirmeSuresi = 0.55f;
     [SerializeField, Min(0.01f)] float buyumeSuresi = 1.1f;
-    [Tooltip("Paneldeki ağır kaymanın süresi.")]
-    [SerializeField, Min(1f)] float kaymaSuresi = 9f;
+    [Tooltip("Yeni panelin görüntüsü bu sürede yerine kayar, sonra durur.")]
+    [SerializeField, Min(0.1f)] float kaymaSuresi = 1.6f;
+    [Tooltip("Yeni panel açılınca öncekilerin solma süresi ve kâğıt renginin örtme payı.")]
+    [SerializeField] Vector2 eskiSolma = new Vector2(0.5f, 0.22f);
     [Tooltip("Siyah ekranda bir yazının belirme, durma ve sönme süresi; w: yazılardan önceki ve aralarındaki boşluk.")]
     [SerializeField] Vector4 perdeSureleri = new Vector4(1f, 2.2f, 0.9f, 0.7f);
     [Tooltip("Siyah ekranın kâğıda açılması.")]
@@ -51,7 +54,8 @@ public class CizgiRoman : MonoBehaviour
     class PanelOgesi
     {
         public CizgiRomanVerisi.Panel veri;
-        public VisualElement kutu, golge, resim, kapak;
+        public VisualElement kutu, golge, resim, kapak, solma;
+        public float eski;              // 0: yeni panel, 1: solmuş
         public bool oyundan;            // oyun bu panele küçüldü
         public float sure;              // açılma süresi
         public float acilis = -1f;      // açılışından beri geçen süre; eksi ise kapalı
@@ -78,7 +82,12 @@ public class CizgiRoman : MonoBehaviour
 
     // Arayüz öğeleri
     VisualElement ekran, kok, kagit, sayfa, perde;
-    Label ipucu, perdeYazi;
+    VisualElement ipucu, ipucuTus;
+    AtlamaIpucu atlama;
+    bool? cizilenKol;
+    bool atlanir, sonSayfaKuruldu;
+    float bekleme;      // sıradaki basış beklenirken geçen süre
+    Label perdeYazi;
     readonly VisualElement[] kagitlar = new VisualElement[4];
 
     // Kurulum
@@ -92,9 +101,13 @@ public class CizgiRoman : MonoBehaviour
         kagit = kok.Q<VisualElement>("kagit");
         for (int i = 0; i < kagitlar.Length; i++) kagitlar[i] = Ekle(kagit, new VisualElement(), "cr-kagit");
         sayfa = kok.Q<VisualElement>("sayfa");
-        ipucu = kok.Q<Label>("ipucu");
+        ipucu = kok.Q<VisualElement>("ipucu");
+        ipucuTus = ipucu.Q<VisualElement>("ipucuTus");
+        ipucu.Q<Label>("ipucuYazi").text = Metinler.Al("cr.ipucu");
+        cizilenKol = null;
         perde = kok.Q<VisualElement>("perde");
         perdeYazi = kok.Q<Label>("perdeYazi");
+        kok.Add(atlama = new AtlamaIpucu());
         kok.style.display = DisplayStyle.None;
     }
 
@@ -124,7 +137,8 @@ public class CizgiRoman : MonoBehaviour
         asama = perdeli ? Asama.Perde : Asama.Kuculme;
         perdeNo = 0;
         sure = 0f;
-        cevrildi = false;
+        cevrildi = sonSayfaKuruldu = false;
+        atlanir = AtlamaIpucu.Izlendi(veri.name);
 
         kamera = Camera.main;
         gorunus ??= new CizgiRomanMurekkep(murekkep, kamera);
@@ -169,6 +183,12 @@ public class CizgiRoman : MonoBehaviour
         }
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
         sure += dt;
+        bool atlanabilir = atlanir && asama != Asama.Buyume && !AnaMenu.Acik && !IcMekanGecisi.Mesgul;
+        if (atlama.Guncelle(atlanabilir))
+        {
+            Atla();
+            return;
+        }
         switch (asama)
         {
             case Asama.Perde: PerdeGuncelle(); break;
@@ -177,6 +197,20 @@ public class CizgiRoman : MonoBehaviour
             case Asama.Cevirme: CevirmeGuncelle(); break;
         }
         if (Acik) PanelleriOynat(dt);
+    }
+
+    // Sayfanın yapacağı iş (Storky'yi yerine koymak) atlanınca da yapılır
+    void Atla()
+    {
+        SonSayfayiBildir();
+        Bitir();
+    }
+
+    void SonSayfayiBildir()
+    {
+        if (sonSayfaKuruldu) return;
+        sonSayfaKuruldu = true;
+        sonSayfada?.Invoke();
     }
 
     void DenemeTuslari()
@@ -213,7 +247,6 @@ public class CizgiRoman : MonoBehaviour
         perde.style.opacity = 1f - Mathf.SmoothStep(0f, 1f, sure / perdeAcilmasi);
         if (sure < perdeAcilmasi) return;
         perde.style.display = DisplayStyle.None;
-        ipucu.style.display = DisplayStyle.Flex;
         OkumayaGec();
         PanelAc();
     }
@@ -221,7 +254,6 @@ public class CizgiRoman : MonoBehaviour
     void KuculmeGuncelle()
     {
         if (sure < kuculmeSuresi) return;
-        ipucu.style.display = DisplayStyle.Flex;
         OkumayaGec();
         if (paneller[0].veri.canli) dondur = true;
         PanelAc();
@@ -235,18 +267,34 @@ public class CizgiRoman : MonoBehaviour
 
     void OkumaGuncelle()
     {
-        ipucu.text = Tuslar.Doldur(Metinler.Al(LeylekGiris.GamepadKullaniliyor ? "cr.ipucuGamepad" : "cr.ipucuKlavye"));
-
+        PanelOgesi son = paneller[acilan - 1];
+        IpucuCiz(Bitti(son));
         if (!IleriBasildi() || sure < 0.1f) return;
 
         // Açılmakta olan şey varsa önce o tamamlanır; sonra sıradaki balon, o da yoksa sıradaki panel gelir
-        PanelOgesi son = paneller[acilan - 1];
         if (!Bitti(son)) Tamamla(son);
         else if (son.acilanYazi < son.yazilar.Count) YaziAc(son, 0f);
         else if (acilan < paneller.Count) PanelAc();
         else if (OyunPenceresi(son)) BuyumeyeGec();
         else if (sayfaNo + 1 < bolum.sayfalar.Length) { asama = Asama.Cevirme; sure = 0f; }
         else Bitir();
+    }
+
+    // Tuş, sıradaki basış beklenirken belirir ve hafifçe atar
+    void IpucuCiz(bool bekliyor)
+    {
+        bool kol = LeylekGiris.GamepadKullaniliyor;
+        if (kol != cizilenKol)
+        {
+            cizilenKol = kol;
+            ipucuTus.Clear();
+            foreach (TusSimgesi tus in Tuslar.Simgeler("ileri", kol, 62f)) ipucuTus.Add(tus);
+        }
+        bekleme = bekliyor ? bekleme + Time.unscaledDeltaTime : 0f;
+        ipucu.style.display = DisplayStyle.Flex;
+        ipucu.style.opacity = Mathf.Clamp01(bekleme / 0.25f);
+        float b = 1f + 0.05f * Mathf.Max(0f, Mathf.Sin(bekleme * 4.2f));
+        ipucuTus.style.scale = new Scale(new Vector2(b, b));
     }
 
     void PanelAc()
@@ -313,7 +361,7 @@ public class CizgiRoman : MonoBehaviour
     void SayfayiKur(int no)
     {
         sayfaNo = no;
-        if (no > 0 && no == bolum.sayfalar.Length - 1) sonSayfada?.Invoke();
+        if (no > 0 && no == bolum.sayfalar.Length - 1) SonSayfayiBildir();
         acilan = 0;
         paneller.Clear();
         sayfa.Clear();
@@ -332,6 +380,7 @@ public class CizgiRoman : MonoBehaviour
                 if (v.resim != null) p.resim.style.backgroundImage = new StyleBackground(v.resim);
                 else Ekle(p.resim, new Label((paneller.Count + 1).ToString()), "cr-ornek-no");
             }
+            if (!v.canli || donuk) p.solma = Ekle(p.kutu, new VisualElement(), "cr-solma");
             paneller.Add(p);
             Goster(p, false);
         }
@@ -363,9 +412,11 @@ public class CizgiRoman : MonoBehaviour
 
     void PanelleriOynat(float dt)
     {
-        foreach (PanelOgesi p in paneller)
+        for (int no = 0; no < paneller.Count; no++)
         {
+            PanelOgesi p = paneller[no];
             if (p.acilis < 0f) continue;
+            if (p.solma != null && no < acilan - 1 && p.eski < 1f) Soldur(p, dt);
             bool ilk = p.acilis == 0f;
             p.acilis += dt;
             if (ilk) Goster(p, true);
@@ -382,7 +433,7 @@ public class CizgiRoman : MonoBehaviour
                     p.kutu.style.scale = p.golge.style.scale = new Scale(new Vector2(b, b));
                     p.kutu.style.opacity = p.golge.style.opacity = Mathf.Clamp01(t * 2.5f);
                 }
-                float k = Mathf.SmoothStep(0f, 1f, p.acilis / kaymaSuresi) - 0.5f;
+                float k = Mathf.SmoothStep(0f, 1f, Mathf.Sqrt(Mathf.Clamp01(p.acilis / kaymaSuresi))) - 0.5f;
                 p.resim.style.translate = new Translate(Length.Percent(k * 100f * Sinirla(p.veri.kayma.x)), Length.Percent(k * 100f * Sinirla(p.veri.kayma.y)));
             }
 
@@ -394,9 +445,18 @@ public class CizgiRoman : MonoBehaviour
                 p.yazilar[i].style.visibility = Visibility.Visible;
                 float o = Mathf.LerpUnclamped(0.6f, 1f, GeriSekme(Mathf.Clamp01(y)));
                 p.yazilar[i].style.scale = new Scale(new Vector2(o, o));
-                p.yazilar[i].style.opacity = Mathf.Clamp01(y * 2f);
+                p.yazilar[i].style.opacity = Mathf.Clamp01(y * 2f) * Mathf.Lerp(1f, 0.72f, p.eski);
             }
         }
+    }
+
+    // Eski panel: renkleri kısılır, üstüne ince kâğıt rengi gelir
+    void Soldur(PanelOgesi p, float dt)
+    {
+        p.eski = Mathf.Min(1f, p.eski + dt / Mathf.Max(0.01f, eskiSolma.x));
+        p.solma.BringToFront();
+        p.solma.style.opacity = eskiSolma.y * p.eski;
+        if (p.eski >= 0.3f) p.kutu.AddToClassList("cr-eski");
     }
 
     // Görüntü çerçeveden bu payla taşar; kayma payı geçemez, yoksa kenarda boşluk görünür
@@ -498,7 +558,7 @@ public class CizgiRoman : MonoBehaviour
         VisualElement resim = new VisualElement();
         Ekle(paneller[0].kutu, resim, "cr-donmus");
         resim.style.backgroundImage = Background.FromRenderTexture(donmus);
-        if (bolum.sayfalar.Length == 1) sonSayfada?.Invoke();
+        if (bolum.sayfalar.Length == 1) SonSayfayiBildir();
     }
 
     void DonmusuSil()
@@ -541,6 +601,8 @@ public class CizgiRoman : MonoBehaviour
 
     void Bitir()
     {
+        AtlamaIpucu.Isaretle(bolum.name);
+        atlama.Guncelle(false);
         Acik = false;
         asama = Asama.Kapali;
         PencereyiKapat();

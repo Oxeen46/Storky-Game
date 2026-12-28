@@ -21,26 +21,38 @@ MonoBehaviour:
         serializedVersion: 2
         x: 44
         y: 40
-        width: 796
+        width: 535
         height: 485
       resim: {fileID: 0}
       canli: 1
       kayma: {x: 0, y: -0.02}
+      yazilar: []
+    - ad: M9a_00
+      yer:
+        serializedVersion: 2
+        x: 603
+        y: 40
+        width: 642
+        height: 485
+      resim: {fileID: 2800000, guid: 092e2ff63321269489956a3aa5f29c4a, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 1
         metin: cr.m9.1
-        yer: {x: 0.5, y: 0.13}
-        kuyruk: {x: 0.4, y: 0.4}
-        genislik: 520
+        yer: {x: 0.5, y: 0.15}
+        kuyruk: {x: 0.5, y: 0.4}
+        genislik: 460
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
         birlikte: 0
     - ad: M9a_01
       yer:
         serializedVersion: 2
-        x: 864
+        x: 1269
         y: 40
-        width: 1012
+        width: 607
         height: 485
       resim: {fileID: 2800000, guid: 61dc235bc477abf47abdd9eae2fd5fae, type: 3}
       canli: 0
@@ -48,11 +60,12 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.m9.2
-        yer: {x: 0.26, y: 0.17}
-        kuyruk: {x: 0.45, y: 0.38}
-        genislik: 380
+        yer: {x: 0.36, y: 0.14}
+        kuyruk: {x: 0.5, y: 0.36}
+        genislik: 300
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
         birlikte: 0
     - ad: M9a_02
       yer:
@@ -72,6 +85,7 @@ MonoBehaviour:
         genislik: 460
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
         birlikte: 0
   - paneller:
     - ad: M9a_03
@@ -92,6 +106,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 110
         egim: -6
+        yuz: {fileID: 0}
         birlikte: 1
     - ad: M9a_04
       yer:
@@ -104,13 +119,14 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
-      - tur: 0
+      - tur: 1
         metin: cr.m9.5
-        yer: {x: 0.5, y: 0.12}
-        kuyruk: {x: 0.5, y: 0.5}
-        genislik: 760
+        yer: {x: 0.36, y: 0.14}
+        kuyruk: {x: 0.3, y: 1.1}
+        genislik: 480
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
         birlikte: 0
     - ad: M9a_05
       yer:
@@ -130,6 +146,7 @@ MonoBehaviour:
         genislik: 360
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
         birlikte: 0
   - paneller:
     - ad: M9a_06
@@ -150,6 +167,7 @@ MonoBehaviour:
         genislik: 460
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
         birlikte: 0
     - ad: M9a_07
       yer:
@@ -169,6 +187,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
         birlikte: 0
     - ad: M9a_08
       yer:
@@ -182,12 +201,22 @@ MonoBehaviour:
       kayma: {x: 0.03, y: -0.02}
       yazilar:
       - tur: 1
-        metin: cr.m9.9
-        yer: {x: 0.27, y: 0.17}
-        kuyruk: {x: 0.52, y: 0.5}
-        genislik: 400
+        metin: cr.m9.9a
+        yer: {x: 0.26, y: 0.24}
+        kuyruk: {x: 0.52, y: 0.48}
+        genislik: 380
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
+        birlikte: 0
+      - tur: 1
+        metin: cr.m9.9
+        yer: {x: 0.26, y: 0.8}
+        kuyruk: {x: 0.52, y: 0.52}
+        genislik: 340
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
         birlikte: 0
   - paneller:
     - ad: M9a_09
@@ -219,6 +248,7 @@ MonoBehaviour:
         genislik: 400
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
         birlikte: 0
       - tur: 1
         metin: cr.m9.11
@@ -227,6 +257,7 @@ MonoBehaviour:
         genislik: 220
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
         birlikte: 0
     - ad: Oyun
       yer:

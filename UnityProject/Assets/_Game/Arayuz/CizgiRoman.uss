@@ -165,17 +165,60 @@
     color: rgb(255, 250, 236);
 }
 
-/* Alt köşedeki tuş yazısı */
+/* Alt köşedeki büyük tuş */
 .cr-ipucu {
     position: absolute;
-    right: 44px;
-    bottom: 5px;
-    margin: 0;
-    padding: 0 6px;
-    font-size: 23px;
-    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
+    right: 26px;
+    bottom: 20px;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 26px 10px 16px;
+    border-width: 5px;
+    border-radius: 20px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(255, 214, 72);
+}
+
+.cr-ipucu .cr-ipucu-yazi {
+    margin: 0 0 0 6px;
+    padding: 0;
+    font-size: 44px;
+    letter-spacing: 2px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
     white-space: nowrap;
-    color: rgb(92, 82, 66);
+    color: rgb(18, 21, 33);
+}
+
+/* Eski panel: yeni panel açılınca solar */
+.cr-solma {
+    position: absolute;
+    left: -7px;
+    top: -7px;
+    right: -7px;
+    bottom: -7px;
+    opacity: 0;
+    background-color: rgb(248, 239, 219);
+}
+
+.cr-eski {
+    filter: grayscale(55%);
+}
+
+/* Konuşanın yüzü */
+.cr-yuzlu {
+    flex-direction: row;
+}
+
+.cr-yuz {
+    flex-shrink: 0;
+    width: 78px;
+    height: 78px;
+    margin: -8px 14px -8px -58px;
+    border-width: 5px;
+    border-radius: 39px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(255, 214, 72);
+    -unity-background-scale-mode: scale-and-crop;
 }
 
 /* Mektup: kâğıt */

@@ -45,6 +45,7 @@ MonoBehaviour:
         genislik: 420
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
         birlikte: 0
     - ad: M7_02
       yer:
@@ -64,6 +65,7 @@ MonoBehaviour:
         genislik: 460
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
         birlikte: 0
   - paneller:
     - ad: M7_03
@@ -84,6 +86,7 @@ MonoBehaviour:
         genislik: 440
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
         birlikte: 0
       - tur: 1
         metin: cr.m7.4
@@ -92,6 +95,7 @@ MonoBehaviour:
         genislik: 300
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
         birlikte: 0
     - ad: M7_04
       yer:
@@ -111,6 +115,7 @@ MonoBehaviour:
         genislik: 240
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
         birlikte: 0
     - ad: M7_05
       yer:
@@ -141,6 +146,7 @@ MonoBehaviour:
         genislik: 460
         boyut: 60
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
       - tur: 3
         metin: cr.m7.6ses
@@ -149,6 +155,7 @@ MonoBehaviour:
         genislik: 600
         boyut: 110
         egim: 8
+        yuz: {fileID: 0}
         birlikte: 1
   - paneller:
     - ad: M7_07
@@ -169,6 +176,7 @@ MonoBehaviour:
         genislik: 460
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 51a3f9d7799c64a47ab87fea44228577, type: 3}
         birlikte: 0
     - ad: M7_08
       yer:
@@ -188,6 +196,7 @@ MonoBehaviour:
         genislik: 400
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 51a3f9d7799c64a47ab87fea44228577, type: 3}
         birlikte: 0
       - tur: 1
         metin: cr.m7.9
@@ -196,6 +205,7 @@ MonoBehaviour:
         genislik: 420
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
         birlikte: 0
     - ad: M7_09
       yer:
@@ -215,6 +225,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 130
         egim: -10
+        yuz: {fileID: 0}
         birlikte: 1
     - ad: Oyun
       yer:

@@ -45,6 +45,7 @@ MonoBehaviour:
         genislik: 420
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 64eb095bb1f594e49bf731fd452c3dcb, type: 3}
         birlikte: 0
     - ad: M8a_02
       yer:
@@ -64,6 +65,7 @@ MonoBehaviour:
         genislik: 500
         boyut: 60
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
       - tur: 5
         metin: cr.m8.2a
@@ -72,6 +74,7 @@ MonoBehaviour:
         genislik: 200
         boyut: 56
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 1
       - tur: 5
         metin: cr.m8.2b
@@ -80,6 +83,7 @@ MonoBehaviour:
         genislik: 200
         boyut: 56
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 1
       - tur: 1
         metin: cr.m8.3
@@ -88,6 +92,7 @@ MonoBehaviour:
         genislik: 330
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 64eb095bb1f594e49bf731fd452c3dcb, type: 3}
         birlikte: 0
     - ad: Oyun
       yer:
@@ -99,12 +104,4 @@ MonoBehaviour:
       resim: {fileID: 0}
       canli: 1
       kayma: {x: 0, y: -0.02}
-      yazilar:
-      - tur: 1
-        metin: cr.m8.4
-        yer: {x: 0.5, y: 0.14}
-        kuyruk: {x: 0.5, y: 0.42}
-        genislik: 420
-        boyut: 0
-        egim: 0
-        birlikte: 0
+      yazilar: []

@@ -26,6 +26,8 @@ public class CizgiRomanVerisi : ScriptableObject
         public float boyut;
         [Tooltip("Eğim (derece).")]
         public float egim;
+        [Tooltip("Konuşanın küçük yüzü; balonun köşesinde durur. Boş olabilir.")]
+        public Texture2D yuz;
         [Tooltip("Açıksa öncekiyle aynı basışta gelir; kapalıysa kendi basışını bekler. Panelin ilk yazısı hep panelle gelir.")]
         public bool birlikte;
     }

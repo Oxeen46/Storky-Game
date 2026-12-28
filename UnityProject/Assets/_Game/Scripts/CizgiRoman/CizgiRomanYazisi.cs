@@ -27,7 +27,27 @@ public class CizgiRomanYazisi : VisualElement
         yazi.style.maxWidth = veri.genislik;
         if (veri.boyut > 0f) yazi.style.fontSize = veri.boyut;
         Add(yazi);
-        if (tur == CizgiRomanVerisi.YaziTuru.Konusma || tur == CizgiRomanVerisi.YaziTuru.Bagirma) generateVisualContent += BalonCiz;
+        RegisterCallback<GeometryChangedEvent>(_ => SayfadaTut());
+        if (tur != CizgiRomanVerisi.YaziTuru.Konusma && tur != CizgiRomanVerisi.YaziTuru.Bagirma) return;
+        generateVisualContent += BalonCiz;
+        if (veri.yuz == null) return;
+        // Konuşanın yüzü yazının solunda durur, balonun kenarına yarım biner
+        AddToClassList("cr-yuzlu");
+        var yuz = new VisualElement { pickingMode = PickingMode.Ignore };
+        yuz.AddToClassList("cr-yuz");
+        yuz.style.backgroundImage = new StyleBackground(veri.yuz);
+        Insert(0, yuz);
+    }
+
+    // Uzun yazı sayfanın kenarından taşarsa içeri çekilir
+    void SayfadaTut()
+    {
+        const float pay = 16f, en = 1920f, boy = 1080f;
+        float w = resolvedStyle.width * 0.5f + pay, h = resolvedStyle.height * 0.5f + pay;
+        if (float.IsNaN(w) || w * 2f > en || h * 2f > boy) return;
+        float x = Mathf.Clamp(style.left.value.value, w, en - w), y = Mathf.Clamp(style.top.value.value, h, boy - h);
+        if (Mathf.Abs(x - style.left.value.value) > 0.5f) style.left = x;
+        if (Mathf.Abs(y - style.top.value.value) > 0.5f) style.top = y;
     }
 
     void BalonCiz(MeshGenerationContext baglam)

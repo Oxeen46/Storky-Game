@@ -45,6 +45,7 @@ MonoBehaviour:
         genislik: 700
         boyut: 0
         egim: -7
+        yuz: {fileID: 0}
         birlikte: 1
     - ad: M9b_02
       yer:
@@ -56,7 +57,16 @@ MonoBehaviour:
       resim: {fileID: 2800000, guid: 795ed20b94a0be942ac15a0142dea5b7, type: 3}
       canli: 0
       kayma: {x: 0.03, y: -0.02}
-      yazilar: []
+      yazilar:
+      - tur: 1
+        metin: cr.m9b.0
+        yer: {x: 0.24, y: 0.17}
+        kuyruk: {x: 0.46, y: 0.34}
+        genislik: 300
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: 16541d060e0c65d4991718a1fe411791, type: 3}
+        birlikte: 0
     - ad: M9b_03
       yer:
         serializedVersion: 2
@@ -87,6 +97,7 @@ MonoBehaviour:
         genislik: 440
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 16541d060e0c65d4991718a1fe411791, type: 3}
         birlikte: 0
     - ad: M9b_05
       yer:

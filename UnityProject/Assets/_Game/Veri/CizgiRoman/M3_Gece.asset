@@ -45,6 +45,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: M3a_02
       yer:
@@ -75,6 +76,7 @@ MonoBehaviour:
         genislik: 700
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
   - paneller:
     - ad: M3a_05
@@ -95,6 +97,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: -8
+        yuz: {fileID: 0}
         birlikte: 1
     - ad: M3a_04
       yer:
@@ -114,6 +117,7 @@ MonoBehaviour:
         genislik: 600
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Oyun
       yer:

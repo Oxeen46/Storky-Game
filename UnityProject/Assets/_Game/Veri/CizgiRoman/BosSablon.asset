@@ -34,6 +34,7 @@ MonoBehaviour:
         genislik: 420
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: 
       yer:
@@ -53,6 +54,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
       - tur: 1
         metin: cr.sablon.cevap
@@ -61,6 +63,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: 
       yer:
@@ -80,6 +83,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: 
       yer:
@@ -99,6 +103,7 @@ MonoBehaviour:
         genislik: 900
         boyut: 210
         egim: -9
+        yuz: {fileID: 0}
         birlikte: 1
   - paneller:
     - ad: 
@@ -119,6 +124,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Oyun
       yer:
@@ -138,4 +144,5 @@ MonoBehaviour:
         genislik: 620
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0

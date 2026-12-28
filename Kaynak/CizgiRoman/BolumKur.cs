@@ -12,7 +12,7 @@ public static class BolumKur
     // Sayfa satırlardan, satır panellerden oluşur; boy ve en yüzdedir (satırlar ve bir satırın panelleri 100'e tamamlanır).
     // Ses yazısı öncekiyle aynı basışta gelir, balon kendi basışını bekler. Kısaltmalar: Y = yazı (panele göre yeri, kuyruğun ucu), P = panel, R = satır, S = sayfa
     static V.Yazi Y(T tur, string metin, float x, float y, float kx = 0.5f, float ky = 0.5f, float en = 340, float egim = 0, float boyut = 0, bool birlikte = false) =>
-        new V.Yazi { tur = tur, metin = metin, yer = new Vector2(x, y), kuyruk = new Vector2(kx, ky), genislik = en, egim = egim, boyut = boyut, birlikte = birlikte || tur == T.Ses };
+        new V.Yazi { tur = tur, metin = metin, yer = new Vector2(x, y), kuyruk = new Vector2(kx, ky), yuz = yuzler.TryGetValue(metin, out var kim) ? Resim("Yuz_" + kim) : null, genislik = en, egim = egim, boyut = boyut, birlikte = birlikte || tur == T.Ses };
     static V.Panel P(string ad, float en, params V.Yazi[] yazilar) =>
         new V.Panel { ad = ad, yer = new Rect(0, 0, en, 0), resim = Resim(ad), yazilar = yazilar, kayma = new Vector2(0.03f, -0.02f) };
     static V.Panel Canli(float en, params V.Yazi[] yazilar) => new V.Panel { ad = "Oyun", canli = true, yer = new Rect(0, 0, en, 0), yazilar = yazilar };
@@ -35,8 +35,20 @@ public static class BolumKur
         return new V.Sayfa { paneller = satirlar.SelectMany(s => s.p).ToArray() };
     }
 
-    // Açılıştaki siyah ekran yazıları
-    static readonly Dictionary<string, string[]> perdeler = new Dictionary<string, string[]> { ["Acilis"] = new[] { "cr.acilis.perde1", "cr.acilis.perde2" } };
+    // Siyah ekranda başlayan bölümler ve oradaki yazılar
+    static readonly Dictionary<string, string[]> perdeler = new Dictionary<string, string[]> { ["Acilis"] = new[] { "cr.acilis.perde1", "cr.acilis.perde2" }, ["Emzik_Son"] = new[] { "cr.gece" } };
+
+    // Balonda yüzü çizilen konuşanlar (Yuz_<ad>.png). Açılışta kimin konuştuğu kareden bellidir, yüz konmaz
+    static readonly Dictionary<string, string> konusanlar = new Dictionary<string, string>
+    {
+        ["Storky"] = "m4.0a m4.1 m4.4 m5.3 m5.5 m5.10 m5.14 m5.16 m5.19 m6b.1 m6b.4 m7.1 m7.3 m7.5 m7.9 m9.1 m9.6 m9.8 m9.10",
+        ["Janice"] = "m1.1 m1.2 m1.4 m1.5 m1.7 m1.9 m1.10 m1.12 m5.2 m5.4 m5.11 m5.17 m5.18 m8b.2 final.3 final.4",
+        ["Omar"] = "m5.1 m5.13 m5.15 m6b.3 m7.7 m7.8 final.1",
+        ["Simone"] = "m6.2 m7.2 m7.4 m8b.1 m8b.4 m9.2 m9.3 m9.5 m9.7 m9.9a m9.9 m9.11 final.5 final.6",
+        ["Rakip"] = "m4.0b", ["Mufettis"] = "m8.1 m8.3", ["Timmy"] = "m5.8 m5.9 m5b.1 m5b.2 m5b.4", ["TimmyAnne"] = "m5b.3", ["Baba"] = "m3b.2",
+        ["Baba1"] = "m7s.2 m7s.4", ["Baba2"] = "m7s.3", ["Rosa"] = "m9b.0 m9b.2", ["Anne"] = "son4.1", ["Kiz"] = "son4.2",
+    };
+    static readonly Dictionary<string, string> yuzler = konusanlar.SelectMany(k => k.Value.Split(' ').Select(m => ("cr." + m, k.Key))).ToDictionary(x => x.Item1, x => x.Key);
 
     // Bölümler
     static readonly Dictionary<string, System.Func<V.Sayfa[]>> bolumler = new Dictionary<string, System.Func<V.Sayfa[]>>
@@ -101,21 +113,16 @@ public static class BolumKur
             S(R(48, Canli(40), P("M3b_01", 60, Y(T.Ses, "cr.m3b.1ses", 0.74f, 0.2f, egim: 8, boyut: 130))),
               R(52, P("M3b_02", 56, Y(T.Konusma, "cr.m3b.2", 0.24f, 0.18f, 0.44f, 0.36f, 380)), Canli(44))),
         },
-        ["M4_Cagri"] = () => new[]
-        {
-            S(R(48, Canli(42), P("M4a_01", 58, Y(T.Anlatici, "cr.gece", 0.16f, 0.11f), Y(T.Konusma, "cr.m4a.2", 0.66f, 0.15f, 0.40f, 0.38f, 420))),
-              R(52, P("M4a_02", 56, Y(T.Tabela, "cr.m4a.3", 0.20f, 0.86f, en: 460, boyut: 56)), Canli(44, Y(T.Bagirma, "cr.m4a.4", 0.5f, 0.86f, 0.1f, 1.1f, 640)))),
-        },
         ["M4_Yuzlesme"] = () => new[]
         {
             S(R(50, Canli(44), P("M4_01", 56)),
-              R(50, P("M4_02", 100, Y(T.Konusma, "cr.m4.1", 0.24f, 0.18f, 0.42f, 0.38f, 460)))),
-            S(R(48, P("M4_03", 36, Y(T.Ses, "cr.m4.2ses", 0.3f, 0.2f, egim: -8)), P("M4_04", 64, Y(T.Konusma, "cr.m4.3", 0.2f, 0.16f, 0.40f, 0.46f, 360), Y(T.Bagirma, "cr.m4.4", 0.68f, 0.18f, 0.44f, 0.46f, 440))),
+              R(50, P("M4_02", 100, Y(T.Bagirma, "cr.m4.0a", 0.20f, 0.30f, 0.42f, 0.38f, 420), Y(T.Bagirma, "cr.m4.0b", 0.81f, 0.30f, 0.58f, 0.38f, 420)))),
+            S(R(48, P("M4_04", 64, Y(T.Konusma, "cr.m4.1", 0.2f, 0.16f, 0.40f, 0.46f, 360), Y(T.Bagirma, "cr.m4.4", 0.70f, 0.18f, 0.44f, 0.46f, 440)), P("M4_03", 36, Y(T.Ses, "cr.m4.2ses", 0.3f, 0.2f, egim: -8))),
               R(52, P("M4_05", 56, Y(T.Ses, "cr.m4.5ses", 0.28f, 0.15f, en: 900, egim: -6, boyut: 80)), Canli(44))),
         },
         ["M5_Timmy"] = () => new[]
         {
-            S(R(48, Canli(46, Y(T.Konusma, "cr.m5.1", 0.5f, 0.12f, 0.5f, 0.35f, 520)), P("M5_01", 54, Y(T.Konusma, "cr.m5.2", 0.24f, 0.16f, 0.60f, 0.30f, 400))),
+            S(R(48, Canli(36), P("M5_01", 64, Y(T.Konusma, "cr.m5.1", 0.20f, 0.16f, 0.36f, 0.42f, 380), Y(T.Konusma, "cr.m5.2", 0.82f, 0.84f, 0.68f, 0.46f, 340))),
               R(52, P("M5_02", 50, Y(T.Konusma, "cr.m5.3", 0.28f, 0.17f, 0.52f, 0.54f, 420)), P("M5_03", 50, Y(T.Konusma, "cr.m5.4", 0.74f, 0.17f, 0.46f, 0.54f, 420)))),
             S(R(50, P("M5_04", 58, Y(T.Konusma, "cr.m5.5", 0.5f, 0.11f, 0.50f, 0.36f, 520)), P("M5_05", 42, Y(T.Ses, "cr.m5.6ses", 0.4f, 0.18f, egim: -7, boyut: 100))),
               R(50, P("M5_06", 100, Y(T.Ses, "cr.m5.7ses", 0.5f, 0.16f, boyut: 150)))),
@@ -142,7 +149,7 @@ public static class BolumKur
         ["M6_Sabah"] = () => new[]
         {
             S(R(50, Canli(38), P("M6b_01", 62, Y(T.Bagirma, "cr.m6b.1", 0.27f, 0.23f, 0.62f, 0.42f, 480))),
-              R(50, P("M6b_02", 50, Y(T.Ses, "cr.m6b.2ses", 0.3f, 0.2f, en: 700, egim: -8, boyut: 120)), P("M6b_03", 50, Y(T.Konusma, "cr.m6b.3", 0.27f, 0.17f, 0.05f, 0.5f, 400)))),
+              R(50, P("M6b_02", 50, Y(T.Ses, "cr.m6b.2ses", 0.3f, 0.2f, en: 700, egim: -8, boyut: 120)), P("M6b_03", 50, Y(T.Konusma, "cr.m6b.3", 0.25f, 0.17f, 0.48f, 0.42f, 320), Y(T.Konusma, "cr.m6b.4", 0.24f, 0.82f, -0.05f, 0.6f, 340)))),
         },
         ["M7_Fizzberry"] = () => new[]
         {
@@ -153,31 +160,39 @@ public static class BolumKur
             S(R(50, P("M7_07", 50, Y(T.Konusma, "cr.m7.7", 0.7f, 0.17f, 0.62f, 0.42f, 460)), P("M7_08", 50, Y(T.Konusma, "cr.m7.8", 0.74f, 0.15f, 0.68f, 0.33f, 400), Y(T.Konusma, "cr.m7.9", 0.27f, 0.85f, 0.36f, 0.5f, 420))),
               R(50, P("M7_09", 40, Y(T.Ses, "cr.m7.10ses", 0.3f, 0.2f, egim: -10, boyut: 130)), Canli(60))),
         },
+        ["M7_Sabah"] = () => new[]
+        {
+            S(R(48, Canli(38), P("M7s_01", 62, Y(T.Anlatici, "cr.m7s.1", 0.17f, 0.11f))),
+              R(52, P("M7s_02", 100, Y(T.Konusma, "cr.m7s.2", 0.20f, 0.22f, 0.40f, 0.42f, 300), Y(T.Konusma, "cr.m7s.3", 0.80f, 0.22f, 0.60f, 0.42f, 300)))),
+            S(R(100, P("M7s_03", 46, Y(T.Konusma, "cr.m7s.4", 0.5f, 0.12f, 0.5f, 0.34f, 520)), Canli(54))),
+        },
         ["M8_Mufettis"] = () => new[]
         {
             S(R(50, Canli(40), P("M8a_01", 60, Y(T.Konusma, "cr.m8.1", 0.25f, 0.18f, 0.45f, 0.40f, 420))),
-              R(50, P("M8a_02", 60, Y(T.Tabela, "cr.m8.2", 0.575f, 0.10f, en: 500, boyut: 60), Y(T.Tabela, "cr.m8.2a", 0.465f, 0.35f, en: 200, boyut: 56, birlikte: true), Y(T.Tabela, "cr.m8.2b", 0.685f, 0.35f, en: 200, boyut: 56, birlikte: true), Y(T.Konusma, "cr.m8.3", 0.18f, 0.19f, 0.24f, 0.5f, 330)), Canli(40, Y(T.Konusma, "cr.m8.4", 0.5f, 0.14f, 0.5f, 0.42f, 420)))),
+              R(50, P("M8a_02", 60, Y(T.Tabela, "cr.m8.2", 0.575f, 0.10f, en: 500, boyut: 60), Y(T.Tabela, "cr.m8.2a", 0.465f, 0.35f, en: 200, boyut: 56, birlikte: true), Y(T.Tabela, "cr.m8.2b", 0.685f, 0.35f, en: 200, boyut: 56, birlikte: true), Y(T.Konusma, "cr.m8.3", 0.18f, 0.19f, 0.24f, 0.5f, 330)), Canli(40))),
         },
         ["M8_Zarf"] = () => new[]
         {
-            S(R(50, Canli(42, Y(T.Konusma, "cr.m8b.1", 0.5f, 0.13f, 0.5f, 0.35f, 460)), P("M8b_01", 58, Y(T.Bagirma, "cr.m8b.2", 0.27f, 0.22f, 0.40f, 0.42f, 640))),
-              R(50, P("M8b_02", 50, Y(T.Ses, "cr.m8b.3ses", 0.76f, 0.2f, boyut: 140)), Canli(50, Y(T.Konusma, "cr.m8b.4", 0.5f, 0.87f, 1.1f, 0.8f, 420)))),
+            S(R(48, Canli(38), P("M8b_00", 62, Y(T.Konusma, "cr.m8b.1", 0.24f, 0.17f, 0.42f, 0.38f, 420))),
+              R(52, P("M8b_01", 100, Y(T.Bagirma, "cr.m8b.2", 0.19f, 0.28f, 0.42f, 0.38f, 560)))),
+            S(R(50, P("M8b_02", 44, Y(T.Ses, "cr.m8b.3ses", 0.76f, 0.2f, boyut: 140)), P("M8b_03", 56, Y(T.Konusma, "cr.m8b.4", 0.27f, 0.17f, 0.46f, 0.42f, 400))),
+              R(50, Canli(100))),
         },
         ["M9_Ofis"] = () => new[]
         {
-            S(R(50, Canli(44, Y(T.Konusma, "cr.m9.1", 0.5f, 0.13f, 0.4f, 0.4f, 520)), P("M9a_01", 56, Y(T.Konusma, "cr.m9.2", 0.26f, 0.17f, 0.45f, 0.38f, 380))),
+            S(R(50, Canli(30), P("M9a_00", 36, Y(T.Konusma, "cr.m9.1", 0.5f, 0.15f, 0.5f, 0.40f, 460)), P("M9a_01", 34, Y(T.Konusma, "cr.m9.2", 0.36f, 0.14f, 0.5f, 0.36f, 300))),
               R(50, P("M9a_02", 100, Y(T.Konusma, "cr.m9.3", 0.50f, 0.87f, 0.31f, 0.68f, 460)))),
             S(R(60, P("M9a_03", 100, Y(T.Ses, "cr.m9.4ses", 0.86f, 0.86f, egim: -6, boyut: 110))),
-              R(40, P("M9a_04", 50, Y(T.Anlatici, "cr.m9.5", 0.5f, 0.12f, en: 760)), P("M9a_05", 50, Y(T.Konusma, "cr.m9.6", 0.25f, 0.2f, 0.45f, 0.42f, 360)))),
+              R(40, P("M9a_04", 50, Y(T.Konusma, "cr.m9.5", 0.36f, 0.14f, 0.30f, 1.1f, 480)), P("M9a_05", 50, Y(T.Konusma, "cr.m9.6", 0.25f, 0.2f, 0.45f, 0.42f, 360)))),
             S(R(50, P("M9a_06", 100, Y(T.Konusma, "cr.m9.7", 0.18f, 0.15f, 0.235f, 0.36f, 460))),
-              R(50, P("M9a_07", 50, Y(T.Konusma, "cr.m9.8", 0.21f, 0.15f, 0.44f, 0.34f, 340)), P("M9a_08", 50, Y(T.Konusma, "cr.m9.9", 0.27f, 0.17f, 0.52f, 0.50f, 400)))),
+              R(50, P("M9a_07", 50, Y(T.Konusma, "cr.m9.8", 0.21f, 0.15f, 0.44f, 0.34f, 340)), P("M9a_08", 50, Y(T.Konusma, "cr.m9.9a", 0.26f, 0.24f, 0.52f, 0.48f, 380), Y(T.Konusma, "cr.m9.9", 0.26f, 0.80f, 0.52f, 0.52f, 340)))),
             S(R(50, P("M9a_09", 100)),
               R(50, P("M9a_10", 46, Y(T.Konusma, "cr.m9.10", 0.29f, 0.17f, 0.52f, 0.52f, 400), Y(T.Konusma, "cr.m9.11", 0.84f, 0.84f, 1.05f, 0.7f, 220)), Canli(54))),
         },
         ["M9_Rosa"] = () => new[]
         {
             S(R(50, Canli(46), P("M9b_01", 54, Y(T.Ses, "cr.m9b.1ses", 0.26f, 0.2f, en: 700, egim: -7))),
-              R(50, P("M9b_02", 50), P("M9b_03", 50))),
+              R(50, P("M9b_02", 50, Y(T.Konusma, "cr.m9b.0", 0.24f, 0.17f, 0.46f, 0.34f, 300)), P("M9b_03", 50))),
             S(R(58, P("M9b_04", 100, Y(T.Konusma, "cr.m9b.2", 0.24f, 0.2f, 0.43f, 0.36f, 440))),
               R(42, P("M9b_05", 40), Canli(60))),
         },
@@ -187,10 +202,20 @@ public static class BolumKur
               R(52, P("Final_02", 100, Y(T.Ses, "cr.final.2ses", 0.5f, 0.15f, en: 900, egim: -4, boyut: 170)))),
             S(R(50, P("Final_03", 50, Y(T.Konusma, "cr.final.3", 0.27f, 0.17f, 0.60f, 0.43f, 360)), P("Final_04", 50, Y(T.Konusma, "cr.final.4", 0.30f, 0.16f, 0.15f, 0.47f, 300))),
               R(50, P("Final_05", 100, Y(T.Konusma, "cr.final.5", 0.28f, 0.24f, 0.45f, 0.48f, 300)))),
-            S(R(48, P("Final_06", 50, Y(T.Konusma, "cr.final.6", 0.33f, 0.15f, 0.62f, 0.44f, 540)), P("Final_07", 50, Y(T.Konusma, "cr.final.7", 0.33f, 0.15f, 0.57f, 0.44f, 540))),
-              R(52, P("Final_08", 60, Y(T.Ses, "cr.final.8ses", 0.26f, 0.24f, egim: -8, boyut: 150)), P("Final_09", 40, Y(T.Konusma, "cr.final.9", 0.27f, 0.16f, 0.40f, 0.40f, 320)))),
-            S(R(46, P("Final_10", 58), P("Final_11", 42, Y(T.Konusma, "cr.final.10", 0.28f, 0.16f, 0.45f, 0.45f, 260))),
-              R(54, P("Final_12", 40, Y(T.Logo, "cr.final.11", 0.5f, 0.83f, en: 700, boyut: 130)), Canli(60))),
+            S(R(50, P("Final_06", 56, Y(T.Konusma, "cr.final.6", 0.27f, 0.17f, 0.62f, 0.44f, 420)), P("Final_07", 44, Y(T.Ses, "cr.final.7ses", 0.25f, 0.2f, egim: -8, boyut: 120))),
+              R(50, P("Final_08", 44, Y(T.Ses, "cr.final.8ses", 0.24f, 0.2f, egim: -8, boyut: 130)), Canli(56))),
+        },
+        // Son 4'ün ardından sabah
+        ["Son4_Sabah"] = () => new[]
+        {
+            S(R(50, P("Son4_01", 56, Y(T.Konusma, "cr.son4.1", 0.27f, 0.17f, 0.56f, 0.36f, 400)), P("Son4_02", 44, Y(T.Konusma, "cr.son4.2", 0.5f, 0.13f, 0.5f, 0.42f, 420))),
+              R(50, P("Son4_03", 100, Y(T.Anlatici, "cr.acilis.9", 0.24f, 0.86f, en: 700)))),
+        },
+        // Kırk emzik toplandıysa bütün sonların arkasına eklenen sayfa
+        ["Emzik_Son"] = () => new[]
+        {
+            S(R(52, P("Emzik_01", 100, Y(T.Anlatici, "cr.emzik.1", 0.25f, 0.13f, en: 720))),
+              R(48, P("Emzik_02", 56, Y(T.Anlatici, "cr.emzik.2", 0.22f, 0.11f, en: 420), Y(T.Ses, "cr.emzik.2ses", 0.74f, 0.24f, egim: -8, boyut: 110)), P("Emzik_03", 44, Y(T.Ses, "cr.emzik.3ses", 0.26f, 0.2f, egim: -8, boyut: 110), Y(T.Anlatici, "cr.emzik.3", 0.76f, 0.88f, en: 300)))),
         },
     };
 
@@ -204,8 +229,9 @@ public static class BolumKur
         foreach (string yol in Directory.GetFiles(resimYolu, "*.png"))
         {
             var a = (TextureImporter)AssetImporter.GetAtPath(yol.Replace('\\', '/'));
-            if (a.mipmapEnabled == false && a.maxTextureSize == 2048 && a.npotScale == TextureImporterNPOTScale.None) continue;
-            a.mipmapEnabled = false; a.npotScale = TextureImporterNPOTScale.None; a.maxTextureSize = 2048; a.wrapMode = TextureWrapMode.Clamp;
+            bool yuz = Path.GetFileName(yol).StartsWith("Yuz_"); int boy = yuz ? 256 : 2048;     // yüz küçük çizilir: mip gerekir
+            if (a.mipmapEnabled == yuz && a.maxTextureSize == boy && a.npotScale == TextureImporterNPOTScale.None) continue;
+            a.mipmapEnabled = yuz; a.npotScale = TextureImporterNPOTScale.None; a.maxTextureSize = boy; a.wrapMode = TextureWrapMode.Clamp;
             a.textureCompression = TextureImporterCompression.CompressedHQ; a.SaveAndReimport();
         }
         var veriler = new List<V>();

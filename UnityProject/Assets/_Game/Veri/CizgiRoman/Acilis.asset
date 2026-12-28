@@ -36,6 +36,7 @@ MonoBehaviour:
         genislik: 760
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
       - tur: 0
         metin: cr.acilis.dunya2
@@ -44,6 +45,7 @@ MonoBehaviour:
         genislik: 520
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
       - tur: 5
         metin: cr.acilis.featherby
@@ -52,6 +54,7 @@ MonoBehaviour:
         genislik: 600
         boyut: 74
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 1
       - tur: 0
         metin: cr.acilis.dunya3
@@ -60,6 +63,7 @@ MonoBehaviour:
         genislik: 520
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
       - tur: 5
         metin: cr.acilis.villamar
@@ -68,6 +72,7 @@ MonoBehaviour:
         genislik: 600
         boyut: 74
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 1
   - paneller:
     - ad: Acilis_01
@@ -88,6 +93,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Acilis_02
       yer:
@@ -129,6 +135,7 @@ MonoBehaviour:
         genislik: 220
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
   - paneller:
     - ad: Acilis_05
@@ -149,6 +156,7 @@ MonoBehaviour:
         genislik: 300
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Acilis_06
       yer:
@@ -168,6 +176,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 130
         egim: 8
+        yuz: {fileID: 0}
         birlikte: 1
     - ad: Acilis_07
       yer:
@@ -187,6 +196,7 @@ MonoBehaviour:
         genislik: 200
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
       - tur: 1
         metin: cr.acilis.6
@@ -195,6 +205,7 @@ MonoBehaviour:
         genislik: 400
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Acilis_08
       yer:
@@ -214,6 +225,7 @@ MonoBehaviour:
         genislik: 300
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
   - paneller:
     - ad: Acilis_09
@@ -234,6 +246,7 @@ MonoBehaviour:
         genislik: 280
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Acilis_10
       yer:
@@ -253,6 +266,7 @@ MonoBehaviour:
         genislik: 620
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Acilis_11
       yer:
@@ -272,6 +286,7 @@ MonoBehaviour:
         genislik: 900
         boyut: 0
         egim: -5
+        yuz: {fileID: 0}
         birlikte: 0
   - paneller:
     - ad: Acilis_12
@@ -303,6 +318,7 @@ MonoBehaviour:
         genislik: 420
         boyut: 44
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Acilis_14
       yer:
@@ -333,6 +349,7 @@ MonoBehaviour:
         genislik: 1000
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
   - paneller:
     - ad: Acilis_Sabah
@@ -353,6 +370,7 @@ MonoBehaviour:
         genislik: 700
         boyut: 84
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
       - tur: 0
         metin: cr.acilis.sabah2
@@ -361,6 +379,7 @@ MonoBehaviour:
         genislik: 460
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
   - paneller:
     - ad: Acilis_16
@@ -381,6 +400,7 @@ MonoBehaviour:
         genislik: 900
         boyut: 92
         egim: -5
+        yuz: {fileID: 0}
         birlikte: 1
     - ad: Acilis_17
       yer:
@@ -411,6 +431,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Acilis_19
       yer:
@@ -430,6 +451,7 @@ MonoBehaviour:
         genislik: 420
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
       - tur: 0
         metin: cr.acilis.16
@@ -438,6 +460,7 @@ MonoBehaviour:
         genislik: 460
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
   - paneller:
     - ad: Acilis_20
@@ -458,6 +481,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 100
         egim: -10
+        yuz: {fileID: 0}
         birlikte: 1
     - ad: Acilis_21
       yer:
@@ -477,6 +501,7 @@ MonoBehaviour:
         genislik: 620
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Acilis_22
       yer:
@@ -496,6 +521,7 @@ MonoBehaviour:
         genislik: 560
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
   - paneller:
     - ad: Acilis_23
@@ -516,6 +542,7 @@ MonoBehaviour:
         genislik: 380
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Acilis_24
       yer:
@@ -535,6 +562,7 @@ MonoBehaviour:
         genislik: 560
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Oyun
       yer:

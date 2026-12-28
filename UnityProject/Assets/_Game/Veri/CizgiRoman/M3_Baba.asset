@@ -45,6 +45,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 130
         egim: 8
+        yuz: {fileID: 0}
         birlikte: 1
     - ad: M3b_02
       yer:
@@ -64,6 +65,7 @@ MonoBehaviour:
         genislik: 380
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 7031408d75300214eafcb5ad123984a7, type: 3}
         birlikte: 0
     - ad: Oyun
       yer:

@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: Son4_Sabah
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Son4_01
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1012
+        height: 485
+      resim: {fileID: 2800000, guid: 18f787317271b344f9abe43b5740a989, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.son4.1
+        yer: {x: 0.27, y: 0.17}
+        kuyruk: {x: 0.56, y: 0.36}
+        genislik: 400
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: 96863a3f2c830e346b85cab95025e0a7, type: 3}
+        birlikte: 0
+    - ad: Son4_02
+      yer:
+        serializedVersion: 2
+        x: 1080
+        y: 40
+        width: 796
+        height: 485
+      resim: {fileID: 2800000, guid: b1e9d176d73c7f946acf83703c7ade87, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.son4.2
+        yer: {x: 0.5, y: 0.13}
+        kuyruk: {x: 0.5, y: 0.42}
+        genislik: 420
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: 7f2be153a2362bd48a30f6306c5a4416, type: 3}
+        birlikte: 0
+    - ad: Son4_03
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 551
+        width: 1832
+        height: 485
+      resim: {fileID: 2800000, guid: cec9e324d2246754f9307d8c0541bf9c, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.acilis.9
+        yer: {x: 0.24, y: 0.86}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 700
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 0}
+        birlikte: 0

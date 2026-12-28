@@ -1,9 +1,13 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Style src="CizgiRoman.uss" />
+    <ui:Style src="Tus.uss" />
     <ui:VisualElement name="kok" class="cr-kok" picking-mode="Ignore">
         <ui:VisualElement name="kagit" class="cr-tam" picking-mode="Ignore" />
         <ui:VisualElement name="sayfa" class="cr-sayfa" picking-mode="Ignore" />
-        <ui:Label name="ipucu" class="cr-ipucu" picking-mode="Ignore" />
+        <ui:VisualElement name="ipucu" class="cr-ipucu" picking-mode="Ignore">
+            <ui:VisualElement name="ipucuTus" picking-mode="Ignore" />
+            <ui:Label name="ipucuYazi" class="cr-ipucu-yazi" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="perde" class="cr-tam cr-perde" picking-mode="Ignore">
             <ui:Label name="perdeYazi" class="cr-perde-yazi" picking-mode="Ignore" />
         </ui:VisualElement>

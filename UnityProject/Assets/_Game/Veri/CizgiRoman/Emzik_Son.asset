@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: Emzik_Son
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde:
+  - cr.gece
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Emzik_01
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1832
+        height: 504
+      resim: {fileID: 2800000, guid: 07f64178180cffb42993033b10b54048, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.emzik.1
+        yer: {x: 0.25, y: 0.13}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 720
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 0}
+        birlikte: 0
+    - ad: Emzik_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 570
+        width: 1012
+        height: 466
+      resim: {fileID: 2800000, guid: ad65056f96f0d8d418853457a72731d0, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.emzik.2
+        yer: {x: 0.22, y: 0.11}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 420
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 0}
+        birlikte: 0
+      - tur: 3
+        metin: cr.emzik.2ses
+        yer: {x: 0.74, y: 0.24}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 110
+        egim: -8
+        yuz: {fileID: 0}
+        birlikte: 1
+    - ad: Emzik_03
+      yer:
+        serializedVersion: 2
+        x: 1080
+        y: 570
+        width: 796
+        height: 466
+      resim: {fileID: 2800000, guid: e37ab89e9ad6e7a48bc723c7197491be, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.emzik.3ses
+        yer: {x: 0.26, y: 0.2}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 340
+        boyut: 110
+        egim: -8
+        yuz: {fileID: 0}
+        birlikte: 1
+      - tur: 0
+        metin: cr.emzik.3
+        yer: {x: 0.76, y: 0.88}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 300
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 0}
+        birlikte: 0

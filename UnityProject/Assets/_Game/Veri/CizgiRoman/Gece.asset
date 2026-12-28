@@ -45,6 +45,7 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: 0
+        yuz: {fileID: 0}
         birlikte: 0
     - ad: Gece_02
       yer:

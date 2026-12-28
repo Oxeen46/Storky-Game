@@ -49,19 +49,58 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
-      - tur: 1
-        metin: cr.m4.1
-        yer: {x: 0.24, y: 0.18}
+      - tur: 2
+        metin: cr.m4.0a
+        yer: {x: 0.2, y: 0.3}
         kuyruk: {x: 0.42, y: 0.38}
-        genislik: 460
+        genislik: 420
         boyut: 0
         egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
+        birlikte: 0
+      - tur: 2
+        metin: cr.m4.0b
+        yer: {x: 0.81, y: 0.3}
+        kuyruk: {x: 0.58, y: 0.38}
+        genislik: 420
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: c0c5e652d20ae4a4f937da28a3b910f8, type: 3}
         birlikte: 0
   - paneller:
-    - ad: M4_03
+    - ad: M4_04
       yer:
         serializedVersion: 2
         x: 44
+        y: 40
+        width: 1157
+        height: 466
+      resim: {fileID: 2800000, guid: aeec623be2293b04e9bd6c38233105a9, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m4.1
+        yer: {x: 0.2, y: 0.16}
+        kuyruk: {x: 0.4, y: 0.46}
+        genislik: 360
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
+        birlikte: 0
+      - tur: 2
+        metin: cr.m4.4
+        yer: {x: 0.7, y: 0.18}
+        kuyruk: {x: 0.44, y: 0.46}
+        genislik: 440
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
+        birlikte: 0
+    - ad: M4_03
+      yer:
+        serializedVersion: 2
+        x: 1225
         y: 40
         width: 651
         height: 466
@@ -76,34 +115,8 @@ MonoBehaviour:
         genislik: 340
         boyut: 0
         egim: -8
+        yuz: {fileID: 0}
         birlikte: 1
-    - ad: M4_04
-      yer:
-        serializedVersion: 2
-        x: 719
-        y: 40
-        width: 1157
-        height: 466
-      resim: {fileID: 2800000, guid: aeec623be2293b04e9bd6c38233105a9, type: 3}
-      canli: 0
-      kayma: {x: 0.03, y: -0.02}
-      yazilar:
-      - tur: 1
-        metin: cr.m4.3
-        yer: {x: 0.2, y: 0.16}
-        kuyruk: {x: 0.4, y: 0.46}
-        genislik: 360
-        boyut: 0
-        egim: 0
-        birlikte: 0
-      - tur: 2
-        metin: cr.m4.4
-        yer: {x: 0.68, y: 0.18}
-        kuyruk: {x: 0.44, y: 0.46}
-        genislik: 440
-        boyut: 0
-        egim: 0
-        birlikte: 0
     - ad: M4_05
       yer:
         serializedVersion: 2
@@ -122,6 +135,7 @@ MonoBehaviour:
         genislik: 900
         boyut: 80
         egim: -6
+        yuz: {fileID: 0}
         birlikte: 1
     - ad: Oyun
       yer:
