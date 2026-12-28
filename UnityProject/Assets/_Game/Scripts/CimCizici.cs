@@ -82,7 +82,7 @@ public class CimCizici : MonoBehaviour
     static readonly Plane[] gorusAlani = new Plane[6];
     static int hazirKare = -1;
     static readonly int yerlerId = Shader.PropertyToID("_Yerler"), sayiId = Shader.PropertyToID("_YerSayisi"),
-        mesafeId = Shader.PropertyToID("_CimMesafe"), leylekId = Shader.PropertyToID("_LeylekYeri");
+        mesafeId = Shader.PropertyToID("_CimMesafe"), leylekId = Shader.PropertyToID("_LeylekYeri"), boslukId = Shader.PropertyToID("_CimBosluk");
 
     // Arka plan hesabı ve tampon havuzu (ortak)
     const int bos = 0, sirada = 1, hazir = 2;
@@ -98,6 +98,9 @@ public class CimCizici : MonoBehaviour
     Dictionary<Vector2Int, ulong[]> engelHaritasi;
     static readonly ulong[] tamKapali = MakeTamKapali();
     bool engelUyarisiVerildi;
+
+    // Yerdeki bir eşyanın çevresinde çim çıkmasın; yarıçap 0 kapatır
+    public static void BoslukVer(Vector3 yer, float yaricap) => Shader.SetGlobalVector(boslukId, new Vector4(yer.x, yer.y, yer.z, yaricap));
 
     public int CizilenUcgen { get; private set; }
 

@@ -13,7 +13,6 @@ public class Kundak : EtkilesimNoktasi
     public bool Alindi { get; private set; }
     bool aliniyor;
 
-    public override string YaziAnahtari => "etkilesim.kundak";
     public override bool Kullanilabilir => !aliniyor && !Diyalog.Acik && !CizgiRoman.Acik;
     public override bool GagaUzatir => false;
     public override void Etkiles() => StartCoroutine(Al());

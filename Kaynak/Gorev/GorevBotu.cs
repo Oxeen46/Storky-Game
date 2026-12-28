@@ -59,6 +59,7 @@ public class Bot : MonoBehaviour
         if (y.Simdi >= dur || File.Exists(klasor + "dur")) { Log("BITTI dur"); Bitir(); return; }
         if (yan > 0 && t - bas > 3f && Al<object>(y, "suren") == null) { Log("YAN BITTI"); Bitir(); return; }
         if (Time.timeScale > 0f && Time.timeScale != hiz && !GorevKartlari.Acik && !CizgiRoman.Acik) Time.timeScale = hiz;
+        if (Al<bool>(y, "donuk")) { DonukDers(t); return; }
         string d = Durum();
         if (d != onceki) { Log(d); onceki = d; fotoZamani = t + 0.9f; sonDegisim = t; }
         if (t - sonDegisim > 45f && takildi < 3) { takildi++; sonDegisim = t; Log("TAKILDI " + d + " storky " + l.transform.position + " " + l.AnlikDurum + " hedef " + Al<Vector3?>(y, "hedefYeri")); fotoZamani = t; if (takildi == 3) { Bitir(); return; } }
@@ -72,8 +73,15 @@ public class Bot : MonoBehaviour
         if (yan > 0 && Time.timeScale > 0f && d.StartsWith("OYUN") && t - sonDegisim > 0.1f && l.GetComponent<LeylekGiris>().etkin && Ozel()) return;
         if (basili && t - sonBas > 0.06f) Bas(null);
         if (d == "GECIS" || Time.timeScale <= 0f || t - sonEylem < 0.35f || t - sonDegisim < 0.3f || !l.GetComponent<LeylekGiris>().etkin) return;
-        string ders = (string)typeof(GorevYonetici).GetField("dersYazisi", F).GetValue(y);
+        string ders = (string)typeof(GorevYonetici).GetField("gorevDersi", F).GetValue(y);
         if (ders != null && ders != sonDers) { Log("  ders " + ders); sonDers = ders; }
+        // Fren ve konma dersleri: hedefe havadan, kendi hızıyla yaklaşır
+        if (y.Simdi == 11 && !IcMekanGecisi.Iceride && (Al<int>(y, "ipuclari") & 1 << 3) != 0 && (Al<int>(y, "ipuclari") & 1 << 4) == 0)
+        {
+            var he = Al<Vector3?>(y, "hedefYeri"); if (he == null) return; Vector3 fark = he.Value - l.transform.position; fark.y = 0;
+            if (!yaklasti || l.AnlikDurum != LeylekHareket.Durum.Ucus) { yaklasti = true; Vector3 dk = new Vector3(0.3f, 0, -1).normalized; l.HavayaKoy(he.Value + dk * 150f + Vector3.up * 34f, Aci(-dk), 16f); FindAnyObjectByType<LeylekKamera>().IsinlanmayaUy(Aci(-dk)); }
+            InputSystem.QueueStateEvent(kol, new GamepadState { leftStick = new Vector2(Mathf.Clamp(Mathf.DeltaAngle(l.Yaw, Aci(fark)) / 20f, -1, 1), 0f) }); return;
+        }
         if (ders == null && y.Simdi == 11 && !IcMekanGecisi.Iceride && (Al<int>(y, "ipuclari") & 1 << 4) == 0)
         {
             var hh2 = Al<Vector3?>(y, "hedefYeri"); if (t - sonDegisim > 12f && hh2 != null && Vector3.Distance(l.transform.position, hh2.Value) > 200f) { l.HavayaKoy(hh2.Value + new Vector3(0, 45f, -150f), 0f, 16f); sonDegisim = t; }
@@ -90,6 +98,18 @@ public class Bot : MonoBehaviour
         sonEylem = t;
         try { Eylem(); } catch (Exception e) { Log("BOT HATA " + e.GetBaseException().Message + e.GetBaseException().StackTrace?.Split('\n')[0]); }
     }
+    // Donan eğitim: istenen tuşa basar
+    bool yaklasti; string donukAnahtar; float donukBasi;
+    void DonukDers(float t)
+    {
+        string k = (string)typeof(GorevEkrani).GetField("dersAnahtar", F).GetValue(y.GetComponent<GorevEkrani>()); if (k == null) return;
+        if (k != donukAnahtar) { donukAnahtar = k; donukBasi = t; Log("DONUK " + k + " " + l.AnlikDurum + " y " + l.transform.position.y.ToString("0.0") + " hiz " + l.Hiz.ToString("0")); fotoZamani = t + 0.35f; Bas(null); }
+        float g = t - donukBasi; if (g > 12f) { Log("DONUK KALDI " + k); donukBasi = t; }
+        if (g < 0.7f || (int)(g * 5f) % 2 == 0) { InputSystem.QueueStateEvent(kol, new GamepadState()); return; }
+        var s = new GamepadState();
+        if (k == "ders.yuru") s.leftStick = new Vector2(0, 1); else if (k == "ders.bak") s.rightStick = new Vector2(1, 0); else if (k == "ders.hizlan") s.rightTrigger = 1f; else if (k == "ders.fren") s.leftTrigger = 1f; else if (k == "ders.kon") { s.leftTrigger = 1f; s.leftStick = new Vector2(0, -1); } else s = s.WithButton(GamepadButton.South);
+        InputSystem.QueueStateEvent(kol, s); sonDegisim = t;
+    }
     // OZEL-BAS
     // Yan görevlere özel hareketler: her karede çalışır; true dönerse genel robot durur
     float oz, ozT; int ozN, yonIsareti = -1; string ozMetin = "";
@@ -101,7 +121,7 @@ public class Bot : MonoBehaviour
     string Sayi() { var pl = y.GetComponent<GorevEkrani>(); var f = typeof(GorevEkrani).GetField("puanSayi", F) ?? typeof(GorevEkrani).GetFields(F).FirstOrDefault(q => q.FieldType == typeof(Label) && q.Name.ToLower().Contains("puan") && q.Name.ToLower().Contains("say")); return f == null ? "" : ((Label)f.GetValue(pl)).text; }
     int No() { var m = System.Text.RegularExpressions.Regex.Match(Sayi(), @"\d+"); return m.Success ? int.Parse(m.Value) : 0; }
     static Vector3 Yer(Vector3 p, float ust = 200f) => Physics.Raycast(new Vector3(p.x, ust, p.z), Vector3.down, out var h, 400f, ~(1 << 2), QueryTriggerInteraction.Ignore) ? h.point : p;
-    int oynanan; float sonFoto; MiniOyun sonMini; bool oncekiBasili;
+    int oynanan; float sonFoto; MiniOyun sonMini;
     static T Ic<T>(object o, string ad) { var t = o.GetType(); while (t != null) { var q = t.GetField(ad, F); if (q != null) return (T)q.GetValue(o); t = t.BaseType; } return default; }
     bool MiniRobot(MiniOyun o)
     {
@@ -110,14 +130,23 @@ public class Bot : MonoBehaviour
         if (o.Bitti) { Bas(null); return true; } Vector3 s = l.transform.position;
         if (o is MiniKoridor)
         {
-            int serit = Ic<int>(o, "serit"); float yol = Ic<float>(o, "yol"); var si = (System.Collections.IList)Ic<object>(o, "siralar"); int hedefSerit = serit; float ar = Ic<float>(o, "seritAraligi");
-            foreach (var r in si) { float ry = Ic<float>(r, "yol"); if (ry < yol - 2f) continue; bool[] dolu = new bool[3]; int n = Ic<int>(r, "sayi"); var en = (Array)Ic<object>(r, "engeller"); for (int i = 0; i < n; i++) { float x = Ic<float>(en.GetValue(i), "sonX"); int k = Mathf.Clamp(Mathf.RoundToInt(x / ar) + 1, 0, 2); dolu[k] = true; } if (dolu[serit + 1]) { for (int u = 1; u < 3; u++) { if (serit + 1 + u < 3 && !dolu[serit + 1 + u]) { hedefSerit = serit + 1; break; } if (serit + 1 - u >= 0 && !dolu[serit + 1 - u]) { hedefSerit = serit - 1; break; } } } break; }
-            if (oncekiBasili) { Bas(null); oncekiBasili = false; } else if (hedefSerit != serit && Time.time > ozT) { ozT = Time.time + 0.12f; Gir(Vector2.zero, 0, 0, hedefSerit > serit ? GamepadButton.RightShoulder : GamepadButton.LeftShoulder); oncekiBasili = true; }
+            // Sıradaki sırada önü kapalıysa en yakın boş göze döner
+            float yanX = Ic<float>(o, "yanX"), yol = Ic<float>(o, "yol"), goz = Ic<float>(o, "gozEni"), sapma = Ic<float>(o, "sapma"), istenen = yanX; const int gs = 5;
+            foreach (var r in (System.Collections.IList)Ic<object>(o, "siralar"))
+            {
+                if (Ic<float>(r, "yol") < yol + 1f) continue;
+                var dolu = new bool[gs]; int n = Ic<int>(r, "sayi"); var en = (Array)Ic<object>(r, "engeller");
+                for (int i = 0; i < n; i++) dolu[Mathf.Clamp(Mathf.RoundToInt(Ic<float>(en.GetValue(i), "sonX") / goz) + gs / 2, 0, gs - 1)] = true;
+                float enAz = 1e9f; for (int k = 0; k < gs; k++) { float x = (k - gs / 2) * goz; if (!dolu[k] && Mathf.Abs(x - yanX) < enAz) { enAz = Mathf.Abs(x - yanX); istenen = x; } }
+                break;
+            }
+            float fark = istenen - yanX, hedefSapma = Mathf.Clamp(fark * 9f, -55f, 55f), kd = Mathf.DeltaAngle(sapma, hedefSapma);
+            if (Mathf.Abs(kd) > 25f) Gir(new Vector2(Mathf.Sign(kd), 0), 0, 0, kd > 0 ? GamepadButton.RightShoulder : GamepadButton.LeftShoulder); else Gir(new Vector2(Mathf.Clamp(kd / 10f, -1, 1), 0));
             return true;
         }
-        if (o is MiniKurdele) { Vector3 d = Ic<Vector3>(o, "elmaYeri") - s; float a = Mathf.DeltaAngle(l.Yaw, Aci(d)); if (Mathf.Abs(a) > 40f) Gir(Vector2.zero, 0, 0, a > 0 ? GamepadButton.RightShoulder : GamepadButton.LeftShoulder); else Gir(new Vector2(Mathf.Clamp(a / 15f, -1, 1), 0)); return true; }
+        if (o is MiniKurdele) { Vector3 d = Ic<Vector3>(o, "elmaYeri") - s; float a = Mathf.DeltaAngle(l.Yaw, Aci(d)); if (Mathf.Abs(a) > 40f) Gir(new Vector2(Mathf.Sign(a), 0), 0, 0, a > 0 ? GamepadButton.RightShoulder : GamepadButton.LeftShoulder); else Gir(new Vector2(Mathf.Clamp(a / 15f, -1, 1), 0)); return true; }
         if (o is MiniDart) { Vector3 m = Ic<Vector3>(o, "tahtaMerkezi"); if (Time.time > ozT) { ozT = Time.time + 5f; l.HavayaKoy(m + new Vector3(0, 7f, -9f), 0f, 11f); } else Gir(Vector2.zero, 1f); return true; }
-        if (o is MiniTop) { var top = Ic<Transform>(o, "top"); if (Ic<float>(o, "golBekleme") > 0f || !Ic<bool>(o, "oynaniyor")) return true; Vector3 kale = Ic<Vector3>(o, "merkez") + new Vector3(oynanan % 2 == 0 ? 5f : -5f, 5f, 34f); Vector3 y0 = (kale - top.position); y0.y = 0; y0.Normalize(); if (Time.time > ozT && top.position.y < kale.y + 1f) { ozT = Time.time + 1.4f; l.HavayaKoy(top.position - y0 * 9f + Vector3.down * 0.5f, Aci(y0), 22f); } return true; }
+        if (o is MiniTop) { var top = Ic<Transform>(o, "top"); if (Ic<bool>(o, "vuruldu") || Ic<float>(o, "sonucBekleme") > 0f || !Ic<bool>(o, "oynaniyor")) return true; Vector3 kale = Ic<Vector3>(o, "merkez") + new Vector3(oynanan % 2 == 0 ? 5f : -5f, 5f, 34f); Vector3 y0 = (kale - top.position); y0.y = 0; y0.Normalize(); if (Time.time > ozT && top.position.y < kale.y + 1f) { ozT = Time.time + 1.4f; l.HavayaKoy(top.position - y0 * 9f + Vector3.down * 0.5f, Aci(y0), 22f); } return true; }
         return false;
     }
     bool Ozel()
@@ -191,7 +220,7 @@ public class Bot : MonoBehaviour
         if (m.Contains("Dive steeply") && hy.HasValue) { if (ozN == 0) { ozN = 1; l.HavayaKoy(hy.Value - Yon(0) * 55f + Vector3.up * 90f, 0f, 22f); } else if (t < 1.6f) Hareket("Dive", t); else if (ozN == 1) { ozN = 2; Kon(Yer(hy.Value, hy.Value.y + 4f), 0f); } else if (t > 6f) oz = Time.time + (ozN = 0); return true; }
         if (m.Contains("Herd the birds"))
         {
-            var su = FindAnyObjectByType<AdaSuru>(); if (su == null) return true; Vector3 o = su.TarlaMerkezi; Vector3 en = su.yol[0]; float eb = 1e9f; for (int i = 0; i + 1 < su.yol.Length; i++) for (float f = 0; f <= 1; f += 0.1f) { Vector3 q = Vector3.Lerp(su.yol[i], su.yol[i + 1], f); float u = Vector2.Distance(new Vector2(q.x, q.z), new Vector2(o.x, o.z)); if (u < eb) { eb = u; en = q; } }
+            var su = FindObjectsByType<AdaSuru>(FindObjectsSortMode.None).FirstOrDefault(q => q.yol != null); if (su == null) return true; Vector3 o = su.TarlaMerkezi; Vector3 en = su.yol[0]; float eb = 1e9f; for (int i = 0; i + 1 < su.yol.Length; i++) for (float f = 0; f <= 1; f += 0.1f) { Vector3 q = Vector3.Lerp(su.yol[i], su.yol[i + 1], f); float u = Vector2.Distance(new Vector2(q.x, q.z), new Vector2(o.x, o.z)); if (u < eb) { eb = u; en = q; } }
             float a = Aci(new Vector3(en.x - o.x, 0, en.z - o.z)); if (Time.time > ozT) { ozT = Time.time + 1.5f; l.HavayaKoy(new Vector3(o.x, Yer(o, 80f).y + 3f, o.z) - Yon(a) * 14f, a, 12f); } return true;
         }
         if (m.Contains("between the sails") && hy.HasValue)
@@ -213,7 +242,7 @@ public class Bot : MonoBehaviour
     {
         Vector3 s = l.transform.position;
         var yol = FindObjectsByType<HalkaYolu>(FindObjectsSortMode.None).FirstOrDefault(q => !q.Bitti);
-        if (yol != null) { var h = yol.halkalar[yol.No]; if (yan == 23) { Termik.Bul(h.yer, out float to); Log("  halka " + yol.No + " iyi " + yol.Gecilen + " termik " + to.ToString("0.0") + " yer " + h.yer + " s " + s + " " + l.AnlikDurum); } Vector3 on = Quaternion.Euler(0, h.yon, 0) * Vector3.forward; l.HavayaKoy(h.yer - on * (yan == 23 ? 5f : 9f) - Vector3.up * 0.5f, h.yon, 16f); if (h.yatis != 0) InputSystem.QueueStateEvent(kol, new GamepadState().WithButton(h.yatis > 0 ? GamepadButton.RightShoulder : GamepadButton.LeftShoulder)); if (yan != 23) sonEylem += 0.6f; return; }
+        if (yol != null) { var h = yol.halkalar[yol.No]; if (yan == 23) { Termik.Bul(h.yer, out float to); Log("  halka " + yol.No + " iyi " + yol.Gecilen + " termik " + to.ToString("0.0") + " yer " + h.yer + " s " + s + " " + l.AnlikDurum); } Vector3 on = Quaternion.Euler(0, h.yon, 0) * Vector3.forward; l.HavayaKoy(h.yer - on * (yan == 23 ? 5f : 9f) - Vector3.up * 0.5f, h.yon, 16f); if (yan != 23) sonEylem += 0.6f; return; }
         var pk = FindAnyObjectByType<MatematikParkuru>();
         if (pk != null && !pk.Bitti) { var q = pk.sorular[pk.No]; Vector3 on = Quaternion.Euler(0, q.yon, 0) * Vector3.forward; l.HavayaKoy(pk.Merkez(pk.No, q.dogruSolda) - on * 8f - Vector3.up * 0.6f, q.yon, 18f); sonEylem += 0.5f; return; }
         var tk = FindAnyObjectByType<TakipKurye>();

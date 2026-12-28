@@ -403,6 +403,7 @@ public class LeylekHareket : MonoBehaviour
         {
             if (durum != Durum.Ucus) Gec(Durum.Ucus);
             durumT += dt;
+            CubukDonus = giris.Hareket.x;
             Vector3 surulen = transform.position;
             surucu.Sur(dt, ref surulen, ref yaw, ref pitch, ref yatis, ref hiz);
             transform.SetPositionAndRotation(surulen, Quaternion.Euler(0f, yaw, 0f));
@@ -1230,14 +1231,17 @@ public class LeylekHareket : MonoBehaviour
         if (transform.position.y < denizSeviyesi) SudaBatiyor = true;
     }
 
+    // Mini oyunda açık: geçici sahanın üstü kalıcı kayda yazılmaz (oyun orada kapanırsa kayıt denizin ortasında kalırdı)
+    [System.NonSerialized] public bool kayitKapali;
+
     // Checkpoint (tek konum); dışarıdaki her checkpoint kalıcı kayda da geçer
     void CheckpointKaydet() => CheckpointVer(transform.position);
 
-    void CheckpointVer(Vector3 konum)
+    public void CheckpointVer(Vector3 konum)
     {
         checkpointKonum = konum;
         checkpointYaw = yaw;
-        if (!IcMekan) OyunKaydi.KonumVer(konum, yaw);
+        if (!IcMekan && !kayitKapali) OyunKaydi.KonumVer(konum, yaw);
     }
 
     // Uçarken: aralık dolunca altındaki yer uygunsa kaydedilir; değilse (su, ağaç, dik yer) eski nokta kalır, az sonra yeniden bakılır

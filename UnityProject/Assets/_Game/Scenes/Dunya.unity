@@ -1959,28 +1959,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CizgiRoman
   murekkep: {fileID: 2100000, guid: 4ebae0faaefce5749a18b1ec5074672a, type: 2}
-  denemeler:
-  - {fileID: 11400000, guid: 065b75368ff6cd94aacc7d77740ddf92, type: 2}
-  - {fileID: 11400000, guid: 3f5c13e434f45bd40ae5900fed704db0, type: 2}
-  - {fileID: 11400000, guid: 4e912321a65f8a541b68c51f9f6c19ac, type: 2}
-  - {fileID: 11400000, guid: 2414cc5e6516a45459c124e6bd25093e, type: 2}
-  - {fileID: 11400000, guid: 07b51563745f35446a803dc13f957209, type: 2}
-  - {fileID: 11400000, guid: de27ed123ba6fde4ab3f1b7647a2b6f1, type: 2}
-  - {fileID: 11400000, guid: 0a61ec4f8e2652946a646f9a69253741, type: 2}
-  - {fileID: 11400000, guid: e8ce9d63d42d2d34fafe8df68d8392b9, type: 2}
-  - {fileID: 11400000, guid: a76828ef7975cd54baeacb8a18a7638e, type: 2}
-  - {fileID: 11400000, guid: ad69d8043ef08ec4fa01bbc341a727b8, type: 2}
-  - {fileID: 11400000, guid: a57162cc3bcd75c46b86370615e46a9f, type: 2}
-  - {fileID: 11400000, guid: 805c86dfaaa4c744fbd12f1bad92a3c9, type: 2}
-  - {fileID: 11400000, guid: 285e71b6ee84fe54da259ff48c114ead, type: 2}
-  - {fileID: 11400000, guid: 1861af919343a274f8b69bbb1a5336cc, type: 2}
-  - {fileID: 11400000, guid: 2e293dfcf55023f47a6a24c5add2f302, type: 2}
-  - {fileID: 11400000, guid: 35308298d6d97b44d80010db9f0d6cb9, type: 2}
-  - {fileID: 11400000, guid: 010c5d90d52f82244bceb05e0796410d, type: 2}
-  - {fileID: 11400000, guid: bdf9e5e7f6a07df4bafa968da448bf56, type: 2}
-  - {fileID: 11400000, guid: 2bd924fe7450b2046a7260534324f54a, type: 2}
-  - {fileID: 11400000, guid: 419351c802630674cac762d2523cb1b4, type: 2}
-  testSurumu: 1
   kuculmeSuresi: 1.1
   solmaSuresi: 0.45
   panelSuresi: 0.28
@@ -2060,39 +2038,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 221312871}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &321079453
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 321079454}
-  m_Layer: 0
-  m_Name: Klinik
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &321079454
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 321079453}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.77162457, z: -0, w: -0.6360783}
-  m_LocalPosition: {x: 2493.8, y: 18.5, z: 31.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1747689033}
-  - {fileID: 1756045605}
-  m_Father: {fileID: 443108802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &335903789
 GameObject:
@@ -3246,7 +3191,6 @@ MonoBehaviour:
     klikPayi: 0.35
     yenidenPoz: 4
     kadrajYaklasma: 45
-    kadrajYatisi: 25
     fotoSergisi: {x: 2602, y: 0, z: 13}
     slalomBasiX: 2910
     slalomKaradanZ: -484
@@ -3307,6 +3251,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0a61ec4f8e2652946a646f9a69253741, type: 2}
   - {fileID: 11400000, guid: a76828ef7975cd54baeacb8a18a7638e, type: 2}
   - {fileID: 11400000, guid: e8ce9d63d42d2d34fafe8df68d8392b9, type: 2}
+  - {fileID: 11400000, guid: 1d5c647f081774c4f8febf741c3f528c, type: 2}
   - {fileID: 11400000, guid: ad69d8043ef08ec4fa01bbc341a727b8, type: 2}
   - {fileID: 11400000, guid: a57162cc3bcd75c46b86370615e46a9f, type: 2}
   - {fileID: 11400000, guid: 805c86dfaaa4c744fbd12f1bad92a3c9, type: 2}
@@ -3321,6 +3266,7 @@ MonoBehaviour:
   kaliplar:
   - {fileID: 8082229811397341048, guid: 044cd25a1fe81f144bee421f5fad9e8d, type: 3}
   - {fileID: 2710536285426645702, guid: 6a144bdf28a12e741a3204ded4eb81d8, type: 3}
+  - {fileID: 1866481955564983035, guid: e28f9681d426d814386181f75712cf21, type: 3}
   - {fileID: 3895679332870123587, guid: f8bd4c5c107d63641be0a1d0371a7e4d, type: 3}
   - {fileID: 7316218832818952862, guid: fd6fd377f6797854b8d64e44ce6450d4, type: 3}
   - {fileID: 6736910133999262613, guid: c25d421d6450c854aa6ea5849b65903e, type: 3}
@@ -3373,7 +3319,6 @@ MonoBehaviour:
   - {fileID: 8749991856286879925, guid: a2e24486ae37c5144b66297366a0b34c, type: 3}
   - {fileID: 1754516271090646534, guid: 294e962e78992024198282ed1f295ff8, type: 3}
   - {fileID: 983347108995464641, guid: f636fe9715bb2034cb3645365353ea4e, type: 3}
-  - {fileID: 8191749429124362096, guid: 9da657da43b9f9a45899ecc82b3814fb, type: 3}
   - {fileID: 1201414560132186241, guid: 2bb46820d518a264fbb0ff291cd11c0c, type: 3}
   - {fileID: 3262585096022045386, guid: c0b7fff67036e8e48be59539083860dc, type: 3}
   - {fileID: 16247272538688094, guid: 1868f7af3bc38d54ea865be09a4b20fb, type: 3}
@@ -3386,7 +3331,6 @@ MonoBehaviour:
   - {fileID: 6362547769818256434, guid: 1731a8469ffbc774192c784f607648dd, type: 3}
   - {fileID: 4262536842503971747, guid: 47ceb61cf47346a4886a3ce00511cf42, type: 3}
   - {fileID: 1836894268913353378, guid: 55f3391550ab96f438e2d07f65956fab, type: 3}
-  - {fileID: 3846865108551558669, guid: f27eb3efce4b9f54eb5297432c5685ac, type: 3}
   - {fileID: 8899351338426246655, guid: 6cbf3465465857748a7a6e47b1422efc, type: 3}
   - {fileID: 3643069140493724411, guid: dfe8753f981fe8f488993862a92fb841, type: 3}
   - {fileID: 8940042445733274334, guid: ee840f8fefc75ad43bb714d376a782f6, type: 3}
@@ -3400,6 +3344,8 @@ MonoBehaviour:
   - {fileID: 4824265187020593012, guid: d4148e87fd4ae34479c62cfeca0f12ba, type: 3}
   - {fileID: 2007266408015553798, guid: c0ee222f7c0d7d64c8d31cdf15213128, type: 3}
   - {fileID: 5116499571717419607, guid: 7b1f7ff01bf5d914fad0b6446b7d586d, type: 3}
+  - {fileID: 7594202331721246201, guid: 19f2acb6dbd4b1c49b3bf96e14543eb3, type: 3}
+  - {fileID: 5523304873356708428, guid: e2ca473d7254e4d489923fcd1e6d1ff0, type: 3}
   - {fileID: 484590485225192363, guid: 09f20236bc3f2e34eab11a5618d479f9, type: 3}
   - {fileID: 5535360402293952485, guid: 3613ba392104cd142bbca32f7a762521, type: 3}
   - {fileID: 9062979158337716154, guid: 4618a8791bf29e745bfc5c9ea941d01b, type: 3}
@@ -3458,6 +3404,49 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GorevEkrani
   kenarPayi: 90
   bildirimSuresi: 3.6
+  yuzler:
+  - {fileID: 2800000, guid: 37be4e559fa749541a42de8b6f00f9c0, type: 3}
+  - {fileID: 2800000, guid: 96863a3f2c830e346b85cab95025e0a7, type: 3}
+  - {fileID: 2800000, guid: 2b24ff804cd2e7a49bd7c1ce30df2963, type: 3}
+  - {fileID: 2800000, guid: c7116f81443909e448f8ba7ae0af5f41, type: 3}
+  - {fileID: 2800000, guid: 7031408d75300214eafcb5ad123984a7, type: 3}
+  - {fileID: 2800000, guid: 7ed71f2b19c225f4d88ff26a453a70f6, type: 3}
+  - {fileID: 2800000, guid: 1e0c41b85222d5c479a2e65086e59e8a, type: 3}
+  - {fileID: 2800000, guid: 0f34330f57b01cb45880bb70b562a790, type: 3}
+  - {fileID: 2800000, guid: 6aa0bc2f94c744b4ba11066bf00baca8, type: 3}
+  - {fileID: 2800000, guid: 9aa0ce3bf7c35fa478822a7db1c41f3c, type: 3}
+  - {fileID: 2800000, guid: b310a9430775c4240afd0673c13f327f, type: 3}
+  - {fileID: 2800000, guid: 328382474db9c214d86dc01a788bf811, type: 3}
+  - {fileID: 2800000, guid: 3d326e404a7acbb4297df9e505b41e58, type: 3}
+  - {fileID: 2800000, guid: 92f4ecff6e90e0e47abd19ff50727af3, type: 3}
+  - {fileID: 2800000, guid: 4f73be8b455bb254bb0d45388c2ed5f8, type: 3}
+  - {fileID: 2800000, guid: 8a9a8eea44df7d54cb08d4d079e5fe94, type: 3}
+  - {fileID: 2800000, guid: 951e92b12a56c744d8a6d2f2d90d1147, type: 3}
+  - {fileID: 2800000, guid: b6b8c916238e9b54d97fbc267f7ed1a2, type: 3}
+  - {fileID: 2800000, guid: 2e4fd8ac7bba0e34aaf1f61846299772, type: 3}
+  - {fileID: 2800000, guid: 7b64849a87d73fd479b37d1840c4f011, type: 3}
+  - {fileID: 2800000, guid: 7f2be153a2362bd48a30f6306c5a4416, type: 3}
+  - {fileID: 2800000, guid: 2b9811e9e3e429343b78fecfd66c7273, type: 3}
+  - {fileID: 2800000, guid: e7c9d6c459a26114abc8cf9e4275d907, type: 3}
+  - {fileID: 2800000, guid: eeccbcd4d4bc2594c978b1b48ac11ac7, type: 3}
+  - {fileID: 2800000, guid: 3b2e38b9badb5b74e9cb00db01144886, type: 3}
+  - {fileID: 2800000, guid: edae90f91b0a6a346a3ed99a89ab8c80, type: 3}
+  - {fileID: 2800000, guid: 64eb095bb1f594e49bf731fd452c3dcb, type: 3}
+  - {fileID: 2800000, guid: 51a3f9d7799c64a47ab87fea44228577, type: 3}
+  - {fileID: 2800000, guid: c42a85444691a6e49a964a5119000263, type: 3}
+  - {fileID: 2800000, guid: 00978a4d1d7c1ce4198f892432983c6d, type: 3}
+  - {fileID: 2800000, guid: 59c89a862f65b704bb965fcfd3b98dd6, type: 3}
+  - {fileID: 2800000, guid: a6453a591e005cd47b2e40b08da0093a, type: 3}
+  - {fileID: 2800000, guid: c0c5e652d20ae4a4f937da28a3b910f8, type: 3}
+  - {fileID: 2800000, guid: 16541d060e0c65d4991718a1fe411791, type: 3}
+  - {fileID: 2800000, guid: 7b35e1e4a55b0874aa7415b131ed8bea, type: 3}
+  - {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
+  - {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
+  - {fileID: 2800000, guid: b5678690d4bcd8849adadaad52a74092, type: 3}
+  - {fileID: 2800000, guid: 0753e7cfc144efd4799c7a62d2f29e45, type: 3}
+  - {fileID: 2800000, guid: 82711a117c0c2934c8286088ed8001f5, type: 3}
+  - {fileID: 2800000, guid: b62295d3bc340284e8e66940f666bf5d, type: 3}
+  - {fileID: 2800000, guid: 83aef82556d0bfe478256974182ea568, type: 3}
 --- !u!114 &443108801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3497,7 +3486,7 @@ Transform:
   - {fileID: 1043373327}
   - {fileID: 1920300019}
   - {fileID: 221312871}
-  - {fileID: 321079454}
+  - {fileID: 1171728902}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &443108803
@@ -5475,6 +5464,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d83e4a1d08783834ebe1fd53f5848d9f, type: 3}
   m_PrefabInstance: {fileID: 684887761}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &684920678
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1171728902}
+    m_Modifications:
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1832972092734626703, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+      propertyPath: m_Name
+      value: KlinikPostaKutusu01
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+--- !u!4 &684920679 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
+  m_PrefabInstance: {fileID: 684920678}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &686844157
 GameObject:
@@ -7834,9 +7885,9 @@ MonoBehaviour:
   ayarlar: {fileID: 1772883328}
   yukleyici: {fileID: 105865328}
   arkaPlan: {fileID: 2800000, guid: 23f68fc9918d7c743b9a9f7f87c339d5, type: 3}
-  gamepadSimgesi: {fileID: 2800000, guid: 2a7ef3cf724aa7240a27235e64c6d9d8, type: 3}
   isinmaKaresi: 20
   cikisSolmasi: 0.8
+  ipucuTusBoyu: 32
 --- !u!114 &1017517530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9798,6 +9849,39 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 786145850}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1171728901
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1171728902}
+  m_Layer: 0
+  m_Name: Klinik
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1171728902
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171728901}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.77162457, z: -0, w: -0.6360783}
+  m_LocalPosition: {x: 2493.8, y: 18.5, z: 31.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1772463531}
+  - {fileID: 684920679}
+  m_Father: {fileID: 443108802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1183353089
 PrefabInstance:
@@ -12720,6 +12804,19 @@ MonoBehaviour:
     ortamOrta: {r: 0.82, g: 0.66, b: 0.62, a: 1}
     ortamAlt: {r: 0.44, g: 0.38, b: 0.42, a: 1}
     gece: 0.22
+  aksam:
+    gokTepe: {r: 0.2, g: 0.27, b: 0.62, a: 1}
+    gokUfuk: {r: 1, g: 0.58, b: 0.4, a: 1}
+    gokAlt: {r: 0.74, g: 0.5, b: 0.56, a: 1}
+    parilti: {r: 1, g: 0.42, b: 0.16, a: 1}
+    pariltiGucu: 1.2
+    renk: {r: 1, g: 0.62, b: 0.38, a: 1}
+    siddet: 1.1
+    yer: {x: 11, y: 262}
+    ortamUst: {r: 0.46, g: 0.48, b: 0.76, a: 1}
+    ortamOrta: {r: 0.78, g: 0.58, b: 0.6, a: 1}
+    ortamAlt: {r: 0.4, g: 0.34, b: 0.42, a: 1}
+    gece: 0.45
   geceKalanlar:
   - StorkWorks
   - Avlu
@@ -13576,6 +13673,10 @@ MonoBehaviour:
   takipBoyu: 1.35
   takipNabzi: 0.16
   takipNabizHizi: 5
+  isBoyu: 40
+  emzikBoyu: 30
+  aciklamaSimgeBoyu: 30
+  tusBoyu: 28
 --- !u!1 &1745571746
 GameObject:
   m_ObjectHideFlags: 0
@@ -13607,68 +13708,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2045624784}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1747689032
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 321079454}
-    m_Modifications:
-    - target: {fileID: 3736989017258844752, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_Name
-      value: KlinikTabelasi01
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.78
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 5.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
---- !u!4 &1747689033 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
-  m_PrefabInstance: {fileID: 1747689032}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1754596836
 GameObject:
   m_ObjectHideFlags: 0
@@ -13700,68 +13739,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 221312871}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1756045604
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 321079454}
-    m_Modifications:
-    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 6.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1832972092734626703, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-      propertyPath: m_Name
-      value: KlinikPostaKutusu01
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
---- !u!4 &1756045605 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1313879856766157109, guid: 5dc747d83c05a03438e6d59a5128b1e0, type: 3}
-  m_PrefabInstance: {fileID: 1756045604}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1756464747
 GameObject:
   m_ObjectHideFlags: 0
@@ -14034,6 +14011,68 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4721220288206410958, guid: f9747ae462973aa458cdac79d20e5ddb, type: 3}
   m_PrefabInstance: {fileID: 1769690073}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1772463530
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1171728902}
+    m_Modifications:
+    - target: {fileID: 3736989017258844752, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_Name
+      value: KlinikTabelasi01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+--- !u!4 &1772463531 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4077907322583628010, guid: 40581c249d048314c87548e8eeff24a8, type: 3}
+  m_PrefabInstance: {fileID: 1772463530}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1772883327
 GameObject:
   m_ObjectHideFlags: 0
@@ -14067,6 +14106,11 @@ MonoBehaviour:
   giris: {fileID: 0}
   anaMenu: {fileID: 1017517529}
   fpsKayitGecikmesiMs: 400
+  ipucuTusBoyu: 30
+  tusSatiriBoyu: 32
+  nasilTusBoyu: 42
+  kartSimgeBoyu: 40
+  listeSimgeBoyu: 28
 --- !u!114 &1772883329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17776,7 +17820,6 @@ MonoBehaviour:
   buyukKundak: 0
   patronSapkasi: 0
   patronKalibi: {fileID: 5092688961716958450, guid: 2db76259ea73368438e6c487fb9de69f, type: 3}
-  buyukKundakKalibi: {fileID: 8191749429124362096, guid: 9da657da43b9f9a45899ecc82b3814fb, type: 3}
   patronSusleri:
   - {fileID: 4268370287818571949, guid: 8e2c0d4378430fd4abbdddcfe06df9d4, type: 3}
   - {fileID: 5249356948263233155, guid: 826505202597ae64d9894aebfbfdc82c, type: 3}
@@ -17803,7 +17846,6 @@ MonoBehaviour:
   donakaldi: 0
   sapkaYeri: {x: 0, y: 1.045, z: 0.063}
   sapkaEgimi: {x: 0, y: 0, z: 0}
-  buyukKundakPayi: {x: 0, y: -0.25, z: 0}
   igneYeri: {x: -0.105, y: 1.085, z: 0.115}
   igneEgimi: {x: 0, y: -45, z: 0}
   igneBoyu: 0.085

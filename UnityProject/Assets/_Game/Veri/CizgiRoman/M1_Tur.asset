@@ -102,7 +102,7 @@ MonoBehaviour:
       - tur: 1
         metin: cr.m1.4
         yer: {x: 0.34, y: 0.16}
-        kuyruk: {x: 0.56, y: 0.45}
+        kuyruk: {x: 0.595, y: 0.54}
         genislik: 460
         boyut: 0
         egim: 0
@@ -111,7 +111,7 @@ MonoBehaviour:
       - tur: 1
         metin: cr.m1.5
         yer: {x: 0.8, y: 0.16}
-        kuyruk: {x: 0.625, y: 0.45}
+        kuyruk: {x: 0.63, y: 0.52}
         genislik: 480
         boyut: 0
         egim: 0
@@ -172,7 +172,7 @@ MonoBehaviour:
       - tur: 1
         metin: cr.m1.7
         yer: {x: 0.72, y: 0.17}
-        kuyruk: {x: 0.6, y: 0.45}
+        kuyruk: {x: 0.54, y: 0.42}
         genislik: 460
         boyut: 0
         egim: 0
@@ -187,6 +187,15 @@ MonoBehaviour:
         egim: -10
         yuz: {fileID: 0}
         birlikte: 1
+      - tur: 1
+        metin: cr.m1.9
+        yer: {x: 0.24, y: 0.84}
+        kuyruk: {x: 0.5, y: 0.58}
+        genislik: 400
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: b6b8c916238e9b54d97fbc267f7ed1a2, type: 3}
+        birlikte: 0
     - ad: M1_08
       yer:
         serializedVersion: 2
@@ -198,15 +207,15 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
-      - tur: 3
-        metin: cr.m1.8ses
-        yer: {x: 0.3, y: 0.2}
-        kuyruk: {x: 0.5, y: 0.5}
-        genislik: 340
-        boyut: 100
-        egim: -8
-        yuz: {fileID: 0}
-        birlikte: 1
+      - tur: 1
+        metin: cr.m1.8a
+        yer: {x: 0.3, y: 0.16}
+        kuyruk: {x: 0.64, y: 0.52}
+        genislik: 300
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: b6b8c916238e9b54d97fbc267f7ed1a2, type: 3}
+        birlikte: 0
     - ad: M1_09
       yer:
         serializedVersion: 2
@@ -218,22 +227,51 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar:
+      - tur: 5
+        metin: cr.m1.9kule
+        yer: {x: 0.72, y: 0.1}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 460
+        boyut: 46
+        egim: 0
+        yuz: {fileID: 0}
+        birlikte: 0
       - tur: 1
-        metin: cr.m1.9
-        yer: {x: 0.76, y: 0.2}
-        kuyruk: {x: 0.585, y: 0.48}
+        metin: cr.m1.9a
+        yer: {x: 0.17, y: 0.24}
+        kuyruk: {x: 0.225, y: 0.6}
         genislik: 480
         boyut: 0
         egim: 0
         yuz: {fileID: 2800000, guid: b6b8c916238e9b54d97fbc267f7ed1a2, type: 3}
         birlikte: 0
   - paneller:
-    - ad: M1_10
+    - ad: M1_13
       yer:
         serializedVersion: 2
         x: 44
         y: 40
-        width: 1012
+        width: 832
+        height: 485
+      resim: {fileID: 2800000, guid: bb0268fded89fef468a965382b9c2d7a, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 1
+        metin: cr.m1.13
+        yer: {x: 0.32, y: 0.17}
+        kuyruk: {x: 0.39, y: 0.4}
+        genislik: 420
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: b6b8c916238e9b54d97fbc267f7ed1a2, type: 3}
+        birlikte: 0
+    - ad: M1_10
+      yer:
+        serializedVersion: 2
+        x: 900
+        y: 40
+        width: 976
         height: 485
       resim: {fileID: 2800000, guid: 5ac40de57614aca4f80cf770e1cd76ee, type: 3}
       canli: 0
@@ -242,7 +280,7 @@ MonoBehaviour:
       - tur: 1
         metin: cr.m1.10
         yer: {x: 0.27, y: 0.17}
-        kuyruk: {x: 0.4, y: 0.42}
+        kuyruk: {x: 0.33, y: 0.38}
         genislik: 400
         boyut: 0
         egim: 0
@@ -251,9 +289,9 @@ MonoBehaviour:
     - ad: M1_11
       yer:
         serializedVersion: 2
-        x: 1080
-        y: 40
-        width: 796
+        x: 44
+        y: 551
+        width: 571
         height: 485
       resim: {fileID: 2800000, guid: 701bc6c78f19c534a87787173d121500, type: 3}
       canli: 0
@@ -261,19 +299,19 @@ MonoBehaviour:
       yazilar:
       - tur: 3
         metin: cr.m1.11ses
-        yer: {x: 0.74, y: 0.18}
+        yer: {x: 0.7, y: 0.18}
         kuyruk: {x: 0.5, y: 0.5}
         genislik: 340
-        boyut: 110
+        boyut: 100
         egim: 7
         yuz: {fileID: 0}
         birlikte: 1
     - ad: M1_12
       yer:
         serializedVersion: 2
-        x: 44
+        x: 639
         y: 551
-        width: 759
+        width: 571
         height: 485
       resim: {fileID: 2800000, guid: 2f254721a39ad1f4aa48192a616b1e42, type: 3}
       canli: 0
@@ -281,7 +319,7 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.m1.12
-        yer: {x: 0.21, y: 0.15}
+        yer: {x: 0.25, y: 0.15}
         kuyruk: {x: 0.36, y: 0.42}
         genislik: 220
         boyut: 0
@@ -291,9 +329,9 @@ MonoBehaviour:
     - ad: Oyun
       yer:
         serializedVersion: 2
-        x: 827
+        x: 1234
         y: 551
-        width: 1049
+        width: 642
         height: 485
       resim: {fileID: 0}
       canli: 1

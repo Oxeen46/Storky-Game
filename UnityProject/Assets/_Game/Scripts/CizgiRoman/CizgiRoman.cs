@@ -258,6 +258,7 @@ public class CizgiRoman : MonoBehaviour
     }
 
     // Tuş, sıradaki basış beklenirken belirir ve hafifçe atar
+    const float ipucuGecikmesi = 3f;
     void IpucuCiz(bool bekliyor)
     {
         bool kol = LeylekGiris.GamepadKullaniliyor;
@@ -269,8 +270,10 @@ public class CizgiRoman : MonoBehaviour
         }
         bekleme = bekliyor ? bekleme + Time.unscaledDeltaTime : 0f;
         ipucu.style.display = DisplayStyle.Flex;
-        ipucu.style.opacity = Mathf.Clamp01(bekleme / 0.25f);
-        float b = 1f + 0.05f * Mathf.Max(0f, Mathf.Sin(bekleme * 4.2f));
+        // Simge okumaya zaman bıraktıktan sonra belirir (Safa, Oturum 50)
+        float gorunen = bekleme - ipucuGecikmesi;
+        ipucu.style.opacity = Mathf.Clamp01(gorunen / 0.35f);
+        float b = 1f + 0.05f * Mathf.Max(0f, Mathf.Sin(gorunen * 4.2f));
         ipucuTus.style.scale = new Scale(new Vector2(b, b));
     }
 
@@ -325,14 +328,7 @@ public class CizgiRoman : MonoBehaviour
     // Bölümün son paneli olan canlı panel; ilk sayfanın başındaki canlı panel donmuş görüntüdür
     bool OyunPenceresi(PanelOgesi p) => p.veri.canli && sayfaNo == bolum.sayfalar.Length - 1 && p == paneller[paneller.Count - 1];
 
-    static bool IleriBasildi()
-    {
-        var k = Keyboard.current;
-        var f = Mouse.current;
-        var p = Gamepad.current;
-        return k != null && (k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame) || f != null && f.leftButton.wasPressedThisFrame
-               || p != null && p.buttonSouth.wasPressedThisFrame;
-    }
+    static bool IleriBasildi() => Diyalog.IleriBasildi();
 
     // Sayfa ve paneller
     void SayfayiKur(int no)

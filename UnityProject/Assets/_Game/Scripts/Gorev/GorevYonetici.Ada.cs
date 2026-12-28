@@ -102,7 +102,7 @@ public partial class GorevYonetici
 
     IEnumerator KaleTanis(Canli veren)
     {
-        yield return Konus(false, (veren, "yan.13.s1"));
+        yield return Konus(false, (null, "yan.13.a1"), (veren, "yan.13.s1"));
     }
 
     IEnumerator KaleOyunu(Canli veren)
@@ -214,15 +214,14 @@ public partial class GorevYonetici
                 foreach (Collider c in kapak.GetComponentsInChildren<Collider>()) c.enabled = false;
                 kemer.Ekle(mentese, s);
             }
-            halkalar[i] = new HalkaYolu.Halka(taban + Vector3.up * 3.5f, 90f, 2.6f, 2);
+            halkalar[i] = new HalkaYolu.Halka(taban + Vector3.up * 3.7f, 90f, 2.9f);
         }
         HalkaYolu yol = AdaBileseni<HalkaYolu>("KemerHalkalari");
         yol.halkalar = halkalar;
         yol.malzeme = halkaMalzemesi;
         yol.gecildi = (no, oldu) =>
         {
-            if (!oldu) ekran.Altyazi("kisi.storky", "yan.13.h.yat", 3f);
-            else if (!kemer.Acik)
+            if (!kemer.Acik)
             {
                 yol.Sifirla(no);
                 ekran.Altyazi("kisi.storky", "yan.13.h.kapali", 3f);
@@ -231,7 +230,6 @@ public partial class GorevYonetici
         nota.sus = true;
         kemer.caldi = nota.Cal;
 
-        AdaIpucu("yan.13.h.roll");
         string vurus = Metinler.Al("yan.13.h.vurus");
         while (!yol.Bitti)
         {
@@ -241,7 +239,6 @@ public partial class GorevYonetici
             ekran.DunyaYazisi(0, kemer.Evre < 1f ? yol.Siradaki + Vector3.up * 6f : (Vector3?)null, vurus);
             yield return null;
         }
-        AdaIpucu(null);
         ekran.DunyaYazisi(0, null);
         ekran.GostergeVer(null);
         HedefKapat();
@@ -373,7 +370,7 @@ public partial class GorevYonetici
 
     IEnumerator YankiTanis(Canli veren)
     {
-        yield return Konus(false, (veren, "yan.14.s1"));
+        yield return Konus(false, (null, "yan.14.a1"), (veren, "yan.14.s1"));
     }
 
     static readonly AdaHareket[][] gusTurlari =
@@ -440,7 +437,6 @@ public partial class GorevYonetici
         bool seslendi = false;
         System.Action seslen = () => seslendi = true;
         KonusmaNoktasi nokta = AdaBileseni<KonusmaNoktasi>("SeslenNoktasi");
-        nokta.yazi = "yan.14.h.seslen";
 
         for (int sayi = 0; sayi < tepeler.Length; sayi++)
         {
@@ -888,7 +884,7 @@ public partial class GorevYonetici
     {
         AdVer(veren, "kisi.degirmenci");
         yield return DegirmeniDurdur();
-        yield return Konus(false, (veren, "yan.16.s1"), (null, "yan.16.s2"), (veren, "yan.16.s3"), (null, "yan.16.s4"), (veren, "yan.16.s5"), (veren, "yan.16.s6"));
+        yield return Konus(false, (null, "yan.16.a1"), (veren, "yan.16.s1"), (null, "yan.16.s2"), (veren, "yan.16.s3"), (null, "yan.16.s4"), (veren, "yan.16.s5"), (veren, "yan.16.s6"));
     }
 
     static EsyaHareketi DegirmenParcasi()

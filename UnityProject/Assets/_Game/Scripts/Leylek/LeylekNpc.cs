@@ -11,6 +11,8 @@ public class LeylekNpc : Canli
     // Ayarlar
     [Header("Hareket")]
     public Tavir tavir = Tavir.Bekleme;
+    [Tooltip("Hep oturur: konuşurken de kalkmaz, yalnızca gagası oynar (banktaki Edna).")]
+    public bool oturur;
     [Tooltip("Hareketler arası geçiş süresi (sn).")]
     public float gecisSuresi = 0.2f;
     [Tooltip("Arada bir oynayan tek seferlik hareketler (TuyDuzeltme, GagaTakirdatma, Selam).")]
@@ -24,14 +26,20 @@ public class LeylekNpc : Canli
     // Sabitler: "Yer" karışımında Yurume klibinin tam oynadığı hız ve o klibin 1 hızda aldığı yol (LeylekModel.yurumeDogalHiz)
     const float yurumeKarisimi = 3.5f, yurumeDogalHiz = 1.94f;
 
+    const float gagaAcisi = 16f;
+
     // Parçalar
     int katmanGoz;
+    Transform altGaga;
+    Quaternion gagaKapali;
+    Vector3 gagaEkseni;
     float kirpmaSuresi;
 
     // Durum
     float sonrakiKirpma, kirpmaBitis, sonrakiAra, tekSeferlikBitis;
     float karisim, adimHizi = 1f, boy;
-    bool tekSeferlik;
+    bool tekSeferlik, otururkenKonusur;
+    float gagaAcik;
 
     static readonly int pAdimHizi = Animator.StringToHash("AdimHizi"), pYerHiz = Animator.StringToHash("YerHiz");
 
@@ -44,6 +52,13 @@ public class LeylekNpc : Canli
         boy = transform.lossyScale.y;
         katmanGoz = anim.GetLayerIndex("Goz");
         kirpmaSuresi = KlipSuresi("GozKirpma");
+        foreach (var t in GetComponentsInChildren<Transform>(true))
+        {
+            if (t.name != "AltGaga") continue;
+            altGaga = t;
+            gagaKapali = t.localRotation;
+            gagaEkseni = Quaternion.Inverse(t.rotation) * transform.right;
+        }
     }
 
     protected override void OnEnable()
@@ -54,7 +69,7 @@ public class LeylekNpc : Canli
         adimHizi = Random.Range(0.9f, 1.1f);
         anim.SetFloat(pAdimHizi, adimHizi);
         anim.Play(DurumAdi(tavir), 0, Random.value);
-        tekSeferlik = false;
+        tekSeferlik = otururkenKonusur = false;
         sonrakiKirpma = Time.time + Random.Range(0f, kirpmaAraligi.y);
         sonrakiAra = Time.time + Random.Range(araAraligi.x, araAraligi.y);
     }
@@ -83,9 +98,24 @@ public class LeylekNpc : Canli
         }
     }
 
+    // Oturan leyleğin gagası konuşurken elle oynatılır (konuşma klibi ayakta durur)
+    protected override void LateUpdate()
+    {
+        base.LateUpdate();
+        if (!oturur || altGaga == null || !PozTaze) return;
+        float t = Time.time * 7.5f;
+        gagaAcik = Mathf.MoveTowards(gagaAcik, otururkenKonusur ? Mathf.Clamp01(0.25f + 0.55f * Mathf.Sin(t) + 0.35f * Mathf.Sin(t * 1.7f)) : 0f, 9f * Time.deltaTime);
+        altGaga.localRotation = gagaKapali * Quaternion.AngleAxis(gagaAcisi * gagaAcik, gagaEkseni);
+    }
+
     // Dışarıdan yönetim
     public void TavirDegistir(Tavir yeni)
     {
+        if (oturur)
+        {
+            otururkenKonusur = yeni == Tavir.Konusma;
+            yeni = Tavir.Oturma;
+        }
         if (tavir == yeni && !tekSeferlik) return;
         tavir = yeni;
         tekSeferlik = false;

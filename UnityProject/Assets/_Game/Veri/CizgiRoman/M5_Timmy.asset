@@ -41,7 +41,7 @@ MonoBehaviour:
       - tur: 1
         metin: cr.m5.1
         yer: {x: 0.2, y: 0.16}
-        kuyruk: {x: 0.36, y: 0.42}
+        kuyruk: {x: 0.3, y: 0.42}
         genislik: 380
         boyut: 0
         egim: 0
@@ -50,7 +50,7 @@ MonoBehaviour:
       - tur: 1
         metin: cr.m5.2
         yer: {x: 0.82, y: 0.84}
-        kuyruk: {x: 0.68, y: 0.46}
+        kuyruk: {x: 0.74, y: 0.5}
         genislik: 340
         boyut: 0
         egim: 0
@@ -272,8 +272,8 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.m5.13
-        yer: {x: 0.4, y: 0.88}
-        kuyruk: {x: 0.27, y: 0.62}
+        yer: {x: 0.59, y: 0.88}
+        kuyruk: {x: 0.31, y: 0.58}
         genislik: 560
         boyut: 0
         egim: 0
@@ -292,18 +292,18 @@ MonoBehaviour:
       yazilar:
       - tur: 2
         metin: cr.m5.14
-        yer: {x: 0.25, y: 0.16}
-        kuyruk: {x: 0.35, y: 0.42}
-        genislik: 420
+        yer: {x: 0.21, y: 0.07}
+        kuyruk: {x: 0.35, y: 0.4}
+        genislik: 400
         boyut: 0
         egim: 0
         yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
         birlikte: 0
       - tur: 1
         metin: cr.m5.15
-        yer: {x: 0.77, y: 0.15}
-        kuyruk: {x: 0.69, y: 0.46}
-        genislik: 380
+        yer: {x: 0.79, y: 0.17}
+        kuyruk: {x: 0.7, y: 0.48}
+        genislik: 350
         boyut: 0
         egim: 0
         yuz: {fileID: 2800000, guid: 51a3f9d7799c64a47ab87fea44228577, type: 3}

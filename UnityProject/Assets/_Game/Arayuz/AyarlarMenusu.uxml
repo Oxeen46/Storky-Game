@@ -6,90 +6,103 @@
             <ui:Label name="baslik" class="baslik" />
 
             <ui:VisualElement name="sayfaAna" class="sayfa ana-sayfa">
-                <ui:VisualElement name="bolmeSol" class="bolme bolme-sol">
-                    <ui:Button name="devam" class="dugme" />
-                    <ui:Button name="bastanBasla" class="dugme" />
-                    <ui:Button name="nasil" class="dugme" />
-                    <ui:Button name="grafik" class="dugme" />
-                    <ui:Button name="tuslar" class="dugme" />
-                    <ui:Button name="anaMenu" class="dugme" />
-                    <ui:Button name="cikis" class="dugme" />
+                <ui:VisualElement class="bolme bolme-sol">
+                    <ui:VisualElement class="levha sol-levha">
+                        <ui:Label name="solBaslik" class="sol-baslik" />
+                        <ui:Button name="devam" class="dugme" />
+                        <ui:Button name="isiBirak" class="dugme birak" />
+                        <ui:Button name="bastanBasla" class="dugme" />
+                        <ui:Button name="nasil" class="dugme" />
+                        <ui:Button name="ayarlar" class="dugme" />
+                        <ui:Button name="anaMenu" class="dugme" />
+                        <ui:Button name="cikis" class="dugme" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
 
-                <ui:VisualElement name="bolmeOrta" class="bolme bolme-orta">
-                    <ui:VisualElement class="is-karti">
-                        <ui:Label name="surenUst" class="is-karti-ust" />
+                <ui:VisualElement class="bolme bolme-orta">
+                    <ui:VisualElement class="levha is-karti">
+                        <ui:VisualElement name="turSatiri" class="is-karti-tur">
+                            <ui:VisualElement name="surenSimge" />
+                            <ui:Label name="surenUst" class="is-karti-ust" />
+                        </ui:VisualElement>
                         <ui:Label name="surenAd" class="is-karti-ad" />
                         <ui:Label name="surenYer" class="is-karti-yer" />
-                        <ui:Label name="surenAlt" class="is-karti-alt" />
+                        <ui:VisualElement name="neBlogu" class="is-blok">
+                            <ui:Label name="neBaslik" class="is-blok-baslik" />
+                            <ui:Label name="surenNe" class="is-blok-metin" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="yapBlogu" class="is-blok">
+                            <ui:Label name="yapBaslik" class="is-blok-baslik" />
+                            <ui:VisualElement name="surenYap" />
+                        </ui:VisualElement>
+                        <ui:Button name="takipAna" class="takip-dugme" />
                         <ui:VisualElement class="is-karti-igne" />
                     </ui:VisualElement>
-                    <ui:VisualElement class="sayac">
-                        <ui:Label name="emzikSayisi" class="sayac-yazi" />
-                        <ui:VisualElement class="cubuk">
-                            <ui:VisualElement name="emzikDolu" class="cubuk-dolu cubuk-emzik" />
-                        </ui:VisualElement>
-                    </ui:VisualElement>
-                    <ui:VisualElement class="sayac">
-                        <ui:Label name="yanSayisi" class="sayac-yazi" />
-                        <ui:VisualElement class="cubuk">
-                            <ui:VisualElement name="yanDolu" class="cubuk-dolu" />
-                        </ui:VisualElement>
-                    </ui:VisualElement>
-                    <ui:VisualElement name="sapkaBolumu" class="sapka-bolumu">
+                    <ui:VisualElement name="sapkaBolumu" class="levha sapka-bolumu">
                         <ui:Label name="sapkaYazi" class="sapka-baslik" />
                         <ui:VisualElement name="sapkalar" class="sapkalar" />
                     </ui:VisualElement>
-                    <ui:Button name="isiBirak" class="birak" />
                 </ui:VisualElement>
 
-                <ui:VisualElement name="bolmeSag" class="bolme bolme-sag">
-                    <ui:Label name="islerBaslik" class="isler-baslik" />
-                    <ui:ScrollView name="isListesi" class="is-listesi" horizontal-scroller-visibility="Hidden" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-
-            <ui:VisualElement name="sayfaGrafik" class="sayfa">
-                <ui:VisualElement class="satir">
-                    <ui:Label name="vsyncYazi" class="satir-yazi" />
-                    <ui:VisualElement class="secenekler">
-                        <ui:Button name="vsyncAcik" class="secenek" />
-                        <ui:Button name="vsyncKapali" class="secenek" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="fpsSatiri" class="satir">
-                    <ui:Label name="fpsYazi" class="satir-yazi" />
-                    <ui:VisualElement class="secenekler">
-                        <ui:SliderInt name="fpsKaydirici" class="kaydirici" />
-                        <ui:TextField name="fpsKutu" class="kutu" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:Label name="fpsBilgi" class="bilgi" />
-                <ui:VisualElement class="satir">
-                    <ui:Label name="fpsSayacYazi" class="satir-yazi" />
-                    <ui:VisualElement class="secenekler">
-                        <ui:Button name="fpsSayacAcik" class="secenek" />
-                        <ui:Button name="fpsSayacKapali" class="secenek" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="fpsAyrintiSatiri" class="satir">
-                    <ui:Label name="fpsAyrintiYazi" class="satir-yazi" />
-                    <ui:VisualElement class="secenekler">
-                        <ui:Button name="fpsAyrintiAcik" class="secenek" />
-                        <ui:Button name="fpsAyrintiKapali" class="secenek" />
+                <ui:VisualElement class="bolme bolme-sag">
+                    <ui:VisualElement class="levha sag-levha">
+                        <ui:Label name="yanBaslik" class="yan-baslik" />
+                        <ui:ScrollView name="yanListesi" class="yan-listesi" horizontal-scroller-visibility="Hidden" />
+                        <ui:VisualElement name="yanIpucu" class="ipucu" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
 
-            <ui:VisualElement name="sayfaTuslar" class="sayfa">
-                <ui:VisualElement class="satir-baslik">
-                    <ui:Label class="satir-yazi" />
-                    <ui:Label name="klavyeYazi" class="sutun-yazi" />
-                    <ui:Label name="gamepadYazi" class="sutun-yazi" />
+            <ui:VisualElement name="sayfaAyarlar" class="sayfa ayar-sayfa">
+                <ui:ScrollView name="ayarListesi" class="ayar-listesi" horizontal-scroller-visibility="Hidden">
+                    <ui:Label name="grafikBaslik" class="ayar-grup" />
+                    <ui:VisualElement name="vsyncSatiri" class="satir ayar-satiri">
+                        <ui:Label name="vsyncYazi" class="satir-yazi" />
+                        <ui:VisualElement class="secenekler">
+                            <ui:Button name="vsyncAcik" class="secenek" />
+                            <ui:Button name="vsyncKapali" class="secenek" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="fpsSatiri" class="satir ayar-satiri">
+                        <ui:Label name="fpsYazi" class="satir-yazi" />
+                        <ui:VisualElement class="secenekler">
+                            <ui:SliderInt name="fpsKaydirici" class="kaydirici" />
+                            <ui:TextField name="fpsKutu" class="kutu" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="fpsBilgi" class="bilgi" />
+                    <ui:VisualElement name="fpsSayacSatiri" class="satir ayar-satiri">
+                        <ui:Label name="fpsSayacYazi" class="satir-yazi" />
+                        <ui:VisualElement class="secenekler">
+                            <ui:Button name="fpsSayacAcik" class="secenek" />
+                            <ui:Button name="fpsSayacKapali" class="secenek" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="fpsAyrintiSatiri" class="satir ayar-satiri">
+                        <ui:Label name="fpsAyrintiYazi" class="satir-yazi" />
+                        <ui:VisualElement class="secenekler">
+                            <ui:Button name="fpsAyrintiAcik" class="secenek" />
+                            <ui:Button name="fpsAyrintiKapali" class="secenek" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="tusBaslikSatiri">
+                        <ui:Label name="tusBaslik" class="ayar-grup" />
+                        <ui:VisualElement class="satir-baslik">
+                            <ui:Label class="satir-yazi" />
+                            <ui:Label name="klavyeYazi" class="sutun-yazi" />
+                            <ui:Label name="gamepadYazi" class="sutun-yazi" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="tusSatirlari" />
+                    <ui:Label name="tusBilgi" class="bilgi" />
+                    <ui:Button name="sifirla" class="dugme" />
+                </ui:ScrollView>
+                <ui:VisualElement class="aciklama">
+                    <ui:Label name="aciklamaAd" class="aciklama-ad" />
+                    <ui:Label name="aciklamaMetin" class="aciklama-metin" />
+                    <ui:Label name="aciklamaOneri" class="aciklama-oneri" />
                 </ui:VisualElement>
-                <ui:ScrollView name="tusListesi" class="liste" />
-                <ui:Label name="tusBilgi" class="bilgi" />
-                <ui:Button name="sifirla" class="dugme" />
             </ui:VisualElement>
 
             <ui:VisualElement name="sayfaNasil" class="sayfa">
@@ -100,6 +113,7 @@
             </ui:VisualElement>
 
             <ui:Button name="geri" class="dugme" />
+            <ui:VisualElement name="altIpucu" class="ipucu" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

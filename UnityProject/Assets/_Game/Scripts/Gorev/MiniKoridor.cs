@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Roll With It: üç koridorda Air Roll ile kaçma (Twisty Canyon). Akan parkur: Storky denizin üstünde sabit bir yerde durur,
-// yalnızca koridor değiştirir (surucu); engeller, duvarlar ve zemin havuzdan gelip güneyden kuzeye geçer.
+// Roll With It: kanyonda engellerden kaçma (Twisty Canyon). Yükseklik sabittir; sağa sola oyunun kendi dönüşüyle (Air Roll dahil) serbestçe uçulur.
+// Akan parkur: Storky denizin üstünde sabit bir yerde durur, yalnızca yana kayar (surucu); engeller, duvarlar ve zemin havuzdan gelip güneyden kuzeye geçer.
 // "Sağ / sol" hep oyuncunun gördüğü yöndür; Storky güneye baktığı için dünyada x ters işlenir.
 public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
 {
@@ -10,35 +10,40 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     [Header("Parkur")]
     [Tooltip("Storky'nin durduğu yer; yükseklik altındaki yere göre gerekirse artar.")]
     [SerializeField] Vector3 parkur = new Vector3(-3600f, 60f, -1000f);
-    [SerializeField] float seritAraligi = 14f, gecisSuresi = 0.28f;
+    [Tooltip("Kanyon beş göze bölünür: engeller gözlere konur, Storky aralarında serbesttir (m).")]
+    [SerializeField] float gozEni = 11f;
+    [Tooltip("Burnun ileriden en çok sapması ve çubuk bırakılınca ileriye dönüş hızı (derece, derece/sn).")]
+    [SerializeField] float enCokSapma = 62f, duzelmeHizi = 65f;
     [SerializeField] float ufuk = 240f, ilkEngel = 75f;
 
     [Header("Hız")]
-    [SerializeField] float hizBasi = 18f, hizSonu = 42f, hizArtisi = 0.4f;
+    [SerializeField] float hizBasi = 20f, hizSonu = 38f, hizArtisi = 0.3f;
 
     // Ayarlar: adalet
     [Header("Engeller")]
-    [Tooltip("Bir sıra geçilince sıradakine en az süre (sn); iki koridor geçmek gerekiyorsa ikincisi.")]
-    [SerializeField] float tepkiSuresi = 0.75f, ikiSeritSuresi = 1.1f;
+    [Tooltip("Bir sıra geçilince sıradakine en az süre (sn) ve yana gidilecek her metre için eklenen yol (m).")]
+    [SerializeField] float tepkiSuresi = 0.95f, yanaYolPayi = 1.4f;
     [SerializeField] float suruBaslangici = 20f;
     [Range(0f, 1f)] [SerializeField] float suruOlasiligi = 0.3f;
-    [Tooltip("Sürü yan koridora, Storky'ye bu kadar süre kala geçmeye başlar ve bitirir (sn).")]
+    [Tooltip("Sürü yan göze, Storky'ye bu kadar süre kala geçmeye başlar ve bitirir (sn).")]
     [SerializeField] Vector2 suruGecisi = new Vector2(2.2f, 1.4f);
     [SerializeField] float kusOlcegi = 3f;
 
     // Ayarlar: kamera
     [Header("Kamera")]
-    [SerializeField] float kameraGeride = 11f, kameraYukarida = 5.5f, kameraEgimi = 14f, kameraGorusu = 68f;
-    [Range(0f, 1f)] [SerializeField] float kameraTakibi = 0.7f;
+    [SerializeField] float kameraGeride = 10.5f, kameraYukarida = 4.6f, kameraEgimi = 12f, kameraGorusu = 62f, hizGorusu = 12f, kameraYumusakligi = 7f;
+    [Tooltip("Kameranın yana kaymayı ve burnun dönüşünü ne kadar izlediği.")]
+    [Range(0f, 1f)] [SerializeField] float kameraTakibi = 0.92f, kameraDonusu = 0.45f;
 
     // Engel türleri: kaya, kemer, sıcak balon, sürü. Yarı ölçüler çarpışma içindir (Storky dahil, biraz hoşgörülü)
+    const int gozSayisi = 5, tumGozler = (1 << gozSayisi) - 1;
     const int kaya = 0, kemer = 1, balon = 2, suru = 3, turSayisi = 4;
     static readonly string[] engelKaliplari = { "KanyonKayaEngel01", "KanyonKemerEngel01", "SicakBalonEngel01" };
-    static readonly Vector3[] engelBoyu = { new Vector3(12.5f, 22f, 7f), new Vector3(13.6f, 22f, 4f), new Vector3(9f, 12f, 9f) };
+    static readonly Vector3[] engelBoyu = { new Vector3(10.6f, 22f, 7f), new Vector3(11.4f, 22f, 4f), new Vector3(8.6f, 11.4f, 8.6f) };
     static readonly float[] engelAlcak = { -4f, -4f, -1.9f, 0f };
-    static readonly float[] yariEn = { 6.4f, 6.8f, 4.6f, 5f };
+    static readonly float[] yariEn = { 5.1f, 5.5f, 4.3f, 4.6f };
     static readonly float[] yariBoy = { 3.4f, 2.2f, 3.4f, 2.6f };
-    static readonly int[] onHazirlik = { 10, 10, 10, 3 };
+    static readonly int[] onHazirlik = { 14, 14, 14, 3 };
     static readonly Vector3[] kusYerleri = { new Vector3(0f, 0f, 1.6f), new Vector3(-3.4f, 1.8f, 0f), new Vector3(3.4f, 1.4f, -0.4f), new Vector3(-2f, -2.2f, -1.4f), new Vector3(2.2f, -1.9f, -1f) };
 
     class Engel
@@ -52,7 +57,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     {
         public float yol;               // parkur boyunca yeri (m)
         public int sayi;
-        public readonly Engel[] engeller = new Engel[3];
+        public readonly Engel[] engeller = new Engel[gozSayisi];
     }
 
     struct Parca
@@ -70,9 +75,10 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     int duvarSayisi;
 
     // Durum
-    bool kuruldu, basladi, carpti, oncekiSol, oncekiSag;
-    int serit, acik = 2;                // serit: -1 sol, 0 orta, 1 sağ; acik: son sıranın boş koridorları (bit 0 sol)
-    float seritX, yol, tempo, gecen, sonYol, sonYari, yukseklik, geri, dusme, dusmeHizi, kizarma, puanZamani;
+    bool kuruldu, basladi, carpti;
+    int acik = 1 << gozSayisi / 2;      // son sıranın boş gözleri (bit 0 en sol)
+    float yanX, sapma, kameraX, kameraSapma;     // oyuncunun gördüğü yana yer (m) ve burnun ileriden sapması (derece, sağ artı)
+    float yol, tempo, gecen, sonYol, sonYari, yukseklik, geri, dusme, dusmeHizi, kizarma, puanZamani;
     float donusYaw;
     Vector3 donusYeri;
 
@@ -84,8 +90,8 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         tempo = hizBasi;
         yukseklik = parkur.y;
         for (float z = -ufuk; z <= 40f; z += 20f)
-            for (int i = -1; i <= 1; i++)
-                yukseklik = Mathf.Max(yukseklik, Zemin(parkur.x + i * seritAraligi, parkur.z - z).y + 30f);
+            for (int i = 0; i < gozSayisi; i++)
+                yukseklik = Mathf.Max(yukseklik, Zemin(parkur.x + GozX(i), parkur.z - z).y + 30f);
 
         ManzaraKur();
         for (int tur = 0; tur < turSayisi; tur++)
@@ -102,7 +108,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         giris.ziplamaKapali = true;
         kuruldu = true;
         Diz();
-        KameraVer();
+        KameraVer(1f);
         ekran.HedefVer("mini.1.hedef", null);
         PuanYaz();
     }
@@ -126,31 +132,36 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     // Her karede (LeylekHareket çağırır): girdi, akış, çarpışma, Storky ve kamera
     public void Sur(float dt, ref Vector3 konum, ref float yaw, ref float pitch, ref float yatis, ref float hiz)
     {
-        bool sol = giris.RollSol, sag = giris.RollSag;
         if (basladi && !carpti)
         {
-            if (sol && !oncekiSol) serit = Mathf.Max(-1, serit - 1);
-            if (sag && !oncekiSag) serit = Mathf.Min(1, serit + 1);
             gecen += dt;
             tempo = Mathf.Min(hizSonu, tempo + hizArtisi * dt);
-            float onceki = yol;
-            yol += tempo * dt;
-            seritX = Mathf.MoveTowards(seritX, serit * seritAraligi, seritAraligi / gecisSuresi * dt);
-            yatis = Mathf.MoveTowards(yatis, serit * 360f, 360f / gecisSuresi * dt);    // her koridor tam bir varil dönüşü
+            KendiDonusu(dt, ref sapma, ref yatis);
+            // çubuk bırakılınca burun kendiliğinden ileriye döner; kanyonun dışına bakılamaz
+            if (Mathf.Abs(giris.Hareket.x) < 0.1f) sapma = Mathf.MoveTowards(sapma, 0f, duzelmeHizi * dt);
+            sapma = Mathf.Clamp(sapma, -enCokSapma, enCokSapma);
+            float onceki = yol, kenar = gozEni * gozSayisi * 0.5f - 2f;
+            yol += tempo * Mathf.Cos(sapma * Mathf.Deg2Rad) * dt;
+            yanX += tempo * Mathf.Sin(sapma * Mathf.Deg2Rad) * dt;
+            // duvar yakmaz: Storky boyunca kayar, burnu ileriye döner
+            if (Mathf.Abs(yanX) > kenar)
+            {
+                yanX = Mathf.Clamp(yanX, -kenar, kenar);
+                if (sapma * yanX > 0f) sapma = Mathf.MoveTowards(sapma, 0f, 260f * dt);
+            }
             SiralariDoldur();
             Diz();
             Puan = (int)yol;
             if (Time.time >= puanZamani) PuanYaz();
             Denetle(onceki);
         }
-        oncekiSol = sol;
-        oncekiSag = sag;
 
         pitch = 0f;
         if (carpti)
         {
             // sersem dönüş: yatış düze gelir, Storky geri sekip düşer
-            yatis = Mathf.MoveTowards(yatis, 0f, 900f * dt);
+            yatis = Mathf.MoveTowards(yatis, 0f, 300f * dt);
+            sapma = Mathf.MoveTowards(sapma, 0f, 120f * dt);
             geri = Mathf.MoveTowards(geri, 3f, 14f * dt);
             dusmeHizi += 11f * dt;
             dusme += dusmeHizi * dt;
@@ -158,20 +169,27 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
             kizarma = Mathf.MoveTowards(kizarma, 0f, dt);
             ekran.KenarVer(kizarma);
         }
-        yaw = 180f;
+        yaw = 180f + sapma;
         hiz = tempo;
-        konum = new Vector3(parkur.x - seritX, yukseklik - dusme, parkur.z + geri);
-        KameraVer();
+        konum = new Vector3(parkur.x - yanX, yukseklik - dusme, parkur.z + geri);
+        KameraVer(1f - Mathf.Exp(-kameraYumusakligi * dt));
     }
 
     // Tuş ipucu ilk saniyelerde; öteki uçuş ipuçları oyun sırasında susar (ekrandan önce, her karede)
     void LateUpdate() => ekran.IpucuVer(!Bitti && gecen < 7f ? "mini.1.ipucu" : null);
 
-    void KameraVer()
+    // Kamera arkadan izler, dönüşe biraz katılır, hızlandıkça görüş açılır
+    void KameraVer(float oran)
     {
-        var yer = new Vector3(parkur.x - seritX * kameraTakibi, yukseklik + kameraYukarida, parkur.z + kameraGeride);
-        kamera.SahneyiTasi(yer, Quaternion.Euler(kameraEgimi, 180f, 0f), kameraGorusu, true);
+        kameraX = Mathf.Lerp(kameraX, yanX * kameraTakibi, oran);
+        kameraSapma = Mathf.Lerp(kameraSapma, sapma * kameraDonusu, oran);
+        Quaternion yon = Quaternion.Euler(0f, 180f + kameraSapma, 0f);
+        Vector3 yer = new Vector3(parkur.x - kameraX, yukseklik + kameraYukarida, parkur.z) - yon * Vector3.forward * kameraGeride;
+        kamera.SahneyiTasi(yer, yon * Quaternion.Euler(kameraEgimi, 0f, 0f), kameraGorusu + hizGorusu * Mathf.InverseLerp(hizBasi, hizSonu, tempo), true);
     }
+
+    // Gözün ortası: oyuncunun gördüğü yana yer
+    float GozX(int goz) => (goz - (gozSayisi - 1) * 0.5f) * gozEni;
 
     void PuanYaz()
     {
@@ -179,7 +197,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         ekran.PuanVer("mini.1.mesafe", string.Format(Metinler.Al("mini.1.metre"), Puan));
     }
 
-    // Çarpışma: bu karede Storky'nin hizasından geçen engellerden biri onun koridorunda mı
+    // Çarpışma: bu karede Storky'nin hizasından geçen engellerden biri onun önünde mi
     void Denetle(float onceki)
     {
         foreach (Sira s in siralar)
@@ -188,7 +206,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
             for (int i = 0; i < s.sayi; i++)
             {
                 Engel e = s.engeller[i];
-                if (simdi < yariBoy[e.tur] && once > -yariBoy[e.tur] && Mathf.Abs(seritX - e.x) < yariEn[e.tur]) { Carp(); return; }
+                if (simdi < yariBoy[e.tur] && once > -yariBoy[e.tur] && Mathf.Abs(yanX - e.x) < yariEn[e.tur]) { Carp(); return; }
             }
         }
     }
@@ -197,6 +215,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     {
         carpti = Bitti = true;
         kizarma = 0.8f;
+        dusmeHizi = 0f;
         ekran.HedefVer(null, null);
         ekran.Buyuk(string.Format(Metinler.Al("mini.1.carpti"), Puan), 1.5f);
         PuanYaz();
@@ -216,55 +235,62 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         while (siralar.Count == 0 || sonYol - yol < ufuk) SiraEkle();
     }
 
-    // Yeni sıra: en az bir koridor boş; önceki sıranın her boş koridorundan yetişilecek kadar ara bırakılır
+    // Yeni sıra: en az bir göz boş; önceki sıranın her boş gözünden yetişilecek kadar ara bırakılır
     void SiraEkle()
     {
         float zorluk = Mathf.InverseLerp(hizBasi, hizSonu, tempo);
         int kapali = 0;
-        for (int deneme = 0; deneme < 4; deneme++)
+        for (int deneme = 0; deneme < 5; deneme++)
         {
-            int a = Random.Range(0, 3);
-            kapali = 1 << a;
-            if (Random.value < Mathf.Lerp(0.3f, 0.75f, zorluk)) kapali |= 1 << (a + Random.Range(1, 3)) % 3;
-            if ((kapali & acik) != 0 || Random.value < 0.25f) break;    // çoğunlukla oyuncuyu kıpırdatır
+            // 2-3 kapalı gözle başlar, sonunda 3-4
+            int sayi = 2 + (Random.value < Mathf.Lerp(0.35f, 1f, zorluk) ? 1 : 0) + (Random.value < Mathf.Lerp(0f, 0.55f, zorluk) ? 1 : 0);
+            kapali = 0;
+            while (sayi > 0)
+            {
+                int b = 1 << Random.Range(0, gozSayisi);
+                if ((kapali & b) != 0) continue;
+                kapali |= b;
+                sayi--;
+            }
+            if ((kapali & acik) == acik || Random.value < 0.3f) break;    // çoğunlukla oyuncuyu kıpırdatır
         }
-        int yeniAcik = 7 & ~kapali;
+        int yeniAcik = tumGozler & ~kapali;
 
-        // en kötü durumda kaç koridor geçmek gerekir
+        // en kötü durumda kaç göz yana gitmek gerekir
         int gerek = 0;
-        for (int a = 0; a < 3; a++)
+        for (int a = 0; a < gozSayisi; a++)
         {
             if ((acik & 1 << a) == 0) continue;
-            int enYakin = 2;
-            for (int b = 0; b < 3; b++)
+            int enYakin = gozSayisi;
+            for (int b = 0; b < gozSayisi; b++)
                 if ((yeniAcik & 1 << b) != 0) enYakin = Mathf.Min(enYakin, Mathf.Abs(a - b));
             gerek = Mathf.Max(gerek, enYakin);
         }
-        float sureAraligi = (gerek >= 2 ? ikiSeritSuresi : tepkiSuresi) + Random.Range(0.1f, 0.9f) * Mathf.Lerp(1f, 0.3f, zorluk);
+        float sureAraligi = tepkiSuresi + Random.Range(0.1f, 0.9f) * Mathf.Lerp(1f, 0.25f, zorluk);
 
-        // sürü: boş bir komşu koridorda görünür, sonra kapatacağı koridora geçer
-        int suruSeridi = -1, suruBasi = -1;
+        // sürü: boş bir komşu gözde görünür, sonra kapatacağı göze geçer
+        int suruGozu = -1, suruBasi = -1;
         if (gecen >= suruBaslangici && havuz[suru].Count > 0 && Random.value < suruOlasiligi)
         {
-            int ilk = Random.Range(0, 3);
-            for (int i = 0; i < 3 && suruSeridi < 0; i++)
+            int ilk = Random.Range(0, gozSayisi);
+            for (int i = 0; i < gozSayisi && suruGozu < 0; i++)
             {
-                int a = (ilk + i) % 3;
+                int a = (ilk + i) % gozSayisi;
                 if ((kapali & 1 << a) == 0) continue;
-                if (a > 0 && (yeniAcik & 1 << (a - 1)) != 0) { suruSeridi = a; suruBasi = a - 1; }
-                else if (a < 2 && (yeniAcik & 1 << (a + 1)) != 0) { suruSeridi = a; suruBasi = a + 1; }
+                if (a > 0 && (yeniAcik & 1 << (a - 1)) != 0) { suruGozu = a; suruBasi = a - 1; }
+                else if (a < gozSayisi - 1 && (yeniAcik & 1 << (a + 1)) != 0) { suruGozu = a; suruBasi = a + 1; }
             }
         }
 
         Sira s = bosSiralar.Count > 0 ? bosSiralar.Pop() : new Sira();
         float yari = 0f;
-        for (int a = 0; a < 3; a++)
+        for (int a = 0; a < gozSayisi; a++)
         {
             if ((kapali & 1 << a) == 0) continue;
-            int tur = a == suruSeridi ? suru : Random.Range(kaya, suru);
+            int tur = a == suruGozu ? suru : Random.Range(kaya, suru);
             Engel e = havuz[tur].Count > 0 ? havuz[tur].Pop() : EngelKur(tur);
-            e.sonX = (a - 1) * seritAraligi;
-            e.basX = a == suruSeridi ? (suruBasi - 1) * seritAraligi : e.sonX;
+            e.sonX = GozX(a);
+            e.basX = a == suruGozu ? GozX(suruBasi) : e.sonX;
             e.x = e.basX;
             e.t.gameObject.SetActive(true);
             s.engeller[s.sayi++] = e;
@@ -273,7 +299,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
 
         // ara, sıra Storky'ye vardığı andaki hıza göre
         float varisHizi = Mathf.Min(hizSonu, tempo + hizArtisi * (Mathf.Max(0f, sonYol - yol) + 40f) / tempo);
-        s.yol = siralar.Count == 0 && sonYol <= 0f ? ilkEngel : sonYol + sonYari + yari + varisHizi * sureAraligi;
+        s.yol = siralar.Count == 0 && sonYol <= 0f ? ilkEngel : sonYol + sonYari + yari + varisHizi * sureAraligi + gerek * gozEni * yanaYolPayi;
         sonYol = s.yol;
         sonYari = yari;
         acik = yeniAcik;
@@ -305,7 +331,8 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     // İki yanda kanyon duvarı, altta parça parça zemin
     void ManzaraKur()
     {
-        const float duvarAraligi = 22f, zeminAraligi = 28f, duvarUzakligi = 35f;
+        const float duvarAraligi = 22f, zeminAraligi = 28f;
+        float duvarUzakligi = gozEni * gozSayisi * 0.5f + 11f;
         int duvar = Mathf.CeilToInt((ufuk + 70f) / duvarAraligi), zemin = Mathf.CeilToInt((ufuk + 70f) / zeminAraligi);
         duvarSayisi = duvar * 2;
         duvarDevri = duvar * duvarAraligi;
@@ -319,7 +346,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         }
         for (int i = 0; i < zemin; i++)
         {
-            Transform t = Sigdir("KanyonKayasi0" + (1 + i % 4), new Vector3(66f, 6f, 36f), Random.Range(0, 4) * 90f);
+            Transform t = Sigdir("KanyonKayasi0" + (1 + i % 4), new Vector3(gozEni * gozSayisi + 26f, 6f, 36f), Random.Range(0, 4) * 90f);
             parcalar[duvarSayisi + i] = new Parca { t = t, yol = -40f + i * zeminAraligi, x = Random.Range(-3f, 3f), y = yukseklik - 18f - (i % 2) * 0.4f };
         }
     }

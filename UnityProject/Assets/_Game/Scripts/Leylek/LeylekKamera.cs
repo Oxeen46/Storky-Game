@@ -153,6 +153,7 @@ public class LeylekKamera : MonoBehaviour
     Quaternion oncekiRot = Quaternion.identity;
     float oncekiFov, cekimGecen = 10f;
 
+    public bool Sahnede => sahnede;
     public void SahneyeGec(Vector3 konum, Vector3 hedef, float fov, bool hemen = false)
     {
         // Her karede aynı çekim verilebilir; yalnızca yeni çekimde geçiş başlar

@@ -122,7 +122,10 @@ public class AvciHatti : MonoBehaviour
         vuruldu?.Invoke();
     }
 
-    void Parlat(float guc)
+    void Parlat(float guc) => Parlat(govde, degerler, guc);
+
+    // Işıkta kalan Storky beyaz parlar (Görev 3'ün kuryesi de kullanır)
+    public static void Parlat(Renderer[] govde, MaterialPropertyBlock degerler, float guc)
     {
         if (govde == null) return;
         foreach (Renderer r in govde)

@@ -20,6 +20,7 @@ public static class OyunKaydi
         public int gorev;       // GorevYonetici.Adim; görevlerden önceki kayıtlarda 0
         public int ipuclari;    // bir kez gösterilen ipuçları (bit)
         public int yan;         // biten yan görevler (bit: no - 1)
+        public int alinan;      // oyuncunun aldığı, daha bitirmediği yan görevler (bit: no - 1)
         public long emzik;      // toplanan emzikler (bit: sıra)
         public int emzikOdul;   // 0: Edna'yla tanışılmadı; 1: tanışıldı; 2-5: 10, 20, 30, 40 emziğin ödülü alındı
         public long emzikIpucu; // Edna'nın haritada gösterdiği emzikler
@@ -197,7 +198,11 @@ public static class OyunKaydi
 
     public static bool YanBitti(int no) => Su != null && (Su.yan >> (no - 1) & 1) == 1;
     public static int YanSayisi { get { int n = 0; for (int i = 1; i <= 16; i++) if (YanBitti(i)) n++; return n; } }
-    public static void YanVer(int no) => Degistir(v => v.yan |= 1 << (no - 1));
+    public static void YanVer(int no) => Degistir(v => { v.yan |= 1 << (no - 1); v.alinan &= ~(1 << (no - 1)); });
+    // Alınan yan görev oyuncunun listesinde durur; birden çok alınabilir (Safa, Oturum 50)
+    public static bool YanAlindi(int no) => Su != null && (Su.alinan >> (no - 1) & 1) == 1;
+    public static void YanAl(int no) { if (!YanAlindi(no) && !YanBitti(no)) Degistir(v => v.alinan |= 1 << (no - 1)); }
+    public static void YanBirak(int no) { if (YanAlindi(no)) Degistir(v => v.alinan &= ~(1 << (no - 1))); }
 
     public static bool EmzikAlindi(int sira) => Su != null && (Su.emzik >> sira & 1L) == 1L;
     public static int EmzikSayisi { get { int n = 0; for (int i = 0; i < 64; i++) if (EmzikAlindi(i)) n++; return n; } }

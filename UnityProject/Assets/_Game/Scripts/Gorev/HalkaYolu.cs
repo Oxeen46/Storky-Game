@@ -1,8 +1,9 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
-// Sırayla geçilen havadaki halkalar: eğitim parkuru, konser, yarış. Görev kurar; geçilen halka yeşil parlar ve söner, sıradaki sarı, sonrakiler soluktur.
-// yatis doluysa halkadan o yana yatmış (Air Roll) geçmek gerekir; halka o yana eğik durur ve basıktır.
+// Sırayla geçilen havadaki halkalar: eğitim parkuru, konser, yarış. Görev kurar. Hepsi diktir ve yolun gidişine bakar (Safa, Oturum 50):
+// sıradaki parlak altın, sonrakiler soluk; aralarındaki oklar yolu gösterir. Geçilen halka yeşil parlar ve söner.
 public class HalkaYolu : MonoBehaviour
 {
     [Serializable]
@@ -12,9 +13,7 @@ public class HalkaYolu : MonoBehaviour
         [Tooltip("Geçiş yönü (0 kuzey, 90 doğu).")]
         public float yon;
         public float yaricap;
-        [Tooltip("0: serbest. +1 sağa, -1 sola yatarak geçilir. 2: hangi yana olursa.")]
-        public int yatis;
-        public Halka(Vector3 yer, float yon, float yaricap = 5f, int yatis = 0) { this.yer = yer; this.yon = yon; this.yaricap = yaricap; this.yatis = yatis; }
+        public Halka(Vector3 yer, float yon, float yaricap = 5f) { this.yer = yer; this.yon = yon; this.yaricap = yaricap; }
     }
 
     // Ayarlar (görev verir)
@@ -24,21 +23,23 @@ public class HalkaYolu : MonoBehaviour
     public int gorunen = 3;
     [Tooltip("Kaçırılan halka geçilmiş sayılır mı (konser); değilse aynı halka beklenir.")]
     public bool kacanGecer;
-    [Tooltip("Yatış gereken halkada en az yatış (derece).")]
-    public float enAzYatis = 25f;
+    [Tooltip("Halkalar arasında yol gösteren oklar.")]
+    public bool oklar = true;
 
     // Durum
-    static readonly int idRenk = Shader.PropertyToID("_Renk");
-    static readonly Color simdiki = new Color(1f, 0.70f, 0.16f), sonraki = new Color(0.45f, 0.62f, 0.80f), dogru = new Color(0.30f, 0.95f, 0.42f), yanlis = new Color(1f, 0.25f, 0.20f);
+    static readonly int idRenk = Shader.PropertyToID("_Renk"), idSolma = Shader.PropertyToID("_Solma");
+    static readonly Color simdiki = new Color(1.25f, 0.74f, 0.10f), sonraki = new Color(0.62f, 0.72f, 0.84f), dogru = new Color(0.30f, 0.95f, 0.42f), yanlis = new Color(1f, 0.25f, 0.20f);
     public int No { get; private set; }
     public int Gecilen { get; private set; }
     public bool Bitti => No >= halkalar.Length;
     public Vector3 Siradaki => halkalar[Mathf.Min(No, halkalar.Length - 1)].yer;
-    // sıra, geçildi mi (kaçırılınca ya da yatmadan geçince false)
+    // sıra, geçildi mi (kaçırılınca false)
     public Action<int, bool> gecildi;
 
     LeylekHareket leylek;
     MeshRenderer[] ciziciler;
+    readonly List<(MeshRenderer cizici, int bolum, float sira)> okCizicileri = new List<(MeshRenderer, int, float)>();
+    Mesh okOrgusu;
     float[] parlama;
     bool[] iyi;
     MaterialPropertyBlock degerler;
@@ -56,19 +57,56 @@ public class HalkaYolu : MonoBehaviour
             Halka h = halkalar[i];
             var g = new GameObject("Halka" + i, typeof(MeshFilter), typeof(MeshRenderer));
             g.transform.SetParent(transform, false);
-            float yatik = h.yatis == 0 ? 0f : h.yatis == 2 ? -45f : -45f * h.yatis;
-            g.transform.SetPositionAndRotation(h.yer, Quaternion.Euler(0f, h.yon, yatik));
-            if (h.yatis != 0) g.transform.localScale = new Vector3(1f, 0.42f, 1f);
-            g.GetComponent<MeshFilter>().sharedMesh = MatematikParkuru.HalkaKur(h.yaricap, Mathf.Clamp(h.yaricap * 0.075f, 0.25f, 0.6f));
+            g.transform.SetPositionAndRotation(h.yer, Quaternion.Euler(0f, h.yon, 0f));
+            g.GetComponent<MeshFilter>().sharedMesh = MatematikParkuru.HalkaKur(h.yaricap, Mathf.Clamp(h.yaricap * 0.11f, 0.3f, 0.95f));
             ciziciler[i] = g.GetComponent<MeshRenderer>();
             ciziciler[i].sharedMaterial = malzeme;
             ciziciler[i].shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
         onceki = leylek.Merkez;
+        if (oklar) OklariKur();
+    }
+
+    // Oklar: önceki halkadan sıradakine, yolun biraz altında; yüzleri arkadan gelen Storky'ye dönüktür
+    void OklariKur()
+    {
+        const float ara = 11f;
+        okOrgusu = OkKur();
+        for (int i = 0; i < halkalar.Length; i++)
+        {
+            Vector3 a = i == 0 ? halkalar[0].yer - Quaternion.Euler(0f, halkalar[0].yon, 0f) * Vector3.forward * 45f : halkalar[i - 1].yer, d = halkalar[i].yer - a;
+            float r = halkalar[i].yaricap;
+            int adet = Mathf.FloorToInt((d.magnitude - ara) / ara);
+            for (int j = 1; j <= adet; j++)
+            {
+                var g = new GameObject("Ok", typeof(MeshFilter), typeof(MeshRenderer));
+                g.transform.SetParent(transform, false);
+                g.transform.SetPositionAndRotation(a + d * (j / (adet + 1f)) + Vector3.down * (r * 0.42f), Quaternion.LookRotation(d) * Quaternion.Euler(-38f, 0f, 0f));
+                g.transform.localScale = Vector3.one * Mathf.Clamp(r * 0.3f, 0.9f, 2.4f);
+                g.GetComponent<MeshFilter>().sharedMesh = okOrgusu;
+                var c = g.GetComponent<MeshRenderer>();
+                c.sharedMaterial = malzeme;
+                c.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                c.enabled = false;
+                okCizicileri.Add((c, i, j / (float)adet));
+            }
+        }
+    }
+
+    // İleriyi (+z) gösteren kalın açılı ok, iki yüzlü
+    static Mesh OkKur()
+    {
+        var m = new Mesh { name = "YolOku" };
+        m.vertices = new[] { new Vector3(-1f, 0f, -0.75f), new Vector3(0f, 0f, 0.45f), new Vector3(1f, 0f, -0.75f), new Vector3(-1f, 0f, -0.1f), new Vector3(0f, 0f, 1.1f), new Vector3(1f, 0f, -0.1f) };
+        m.uv = new Vector2[6];
+        m.triangles = new[] { 0, 3, 4, 0, 4, 1, 1, 4, 5, 1, 5, 2, 0, 4, 3, 0, 1, 4, 1, 5, 4, 1, 2, 5 };
+        m.RecalculateBounds();
+        return m;
     }
 
     void OnDestroy()
     {
+        if (okOrgusu != null) Destroy(okOrgusu);
         if (ciziciler == null) return;
         foreach (MeshRenderer r in ciziciler) if (r != null) Destroy(r.GetComponent<MeshFilter>().sharedMesh);
     }
@@ -98,11 +136,7 @@ public class HalkaYolu : MonoBehaviour
         Vector3 p = Vector3.Lerp(eski, yer, a / (a - b));
         float uzak = Vector3.Distance(p, h.yer);
         bool icinden = uzak < h.yaricap + 0.6f;
-        if (icinden)
-        {
-            bool yatik = h.yatis == 0 || (h.yatis == 2 ? Mathf.Abs(leylek.Yatis) : leylek.Yatis * h.yatis) > enAzYatis;
-            Gec(yatik);
-        }
+        if (icinden) Gec(true);
         else if (kacanGecer && a < 0f && uzak < 60f) Gec(false);
     }
 
@@ -127,7 +161,19 @@ public class HalkaYolu : MonoBehaviour
             Color c = i == No ? simdiki * (1f + 0.25f * Mathf.Sin(Time.time * 5f)) : sonraki;
             if (parlama[i] > 0f) c = Color.Lerp(c, (iyi[i] ? dogru : yanlis) * 1.4f, parlama[i]);
             degerler.SetColor(idRenk, c);
+            degerler.SetFloat(idSolma, i <= No ? 1f : 0.45f);
             ciziciler[i].SetPropertyBlock(degerler);
+        }
+        // Sıradakine giden oklar altın ve akar, ondan sonraki bölüm soluktur
+        foreach (var (cizici, bolum, sira) in okCizicileri)
+        {
+            bool acik = bolum == No || bolum == No + 1;
+            if (cizici.enabled != acik) cizici.enabled = acik;
+            if (!acik) continue;
+            float dalga = Mathf.Repeat(Time.time * 1.1f - sira, 1f);
+            degerler.SetColor(idRenk, bolum == No ? simdiki * (0.75f + 0.75f * (1f - dalga) * (1f - dalga)) : sonraki);
+            degerler.SetFloat(idSolma, bolum == No ? 1f : 0.3f);
+            cizici.SetPropertyBlock(degerler);
         }
     }
 }

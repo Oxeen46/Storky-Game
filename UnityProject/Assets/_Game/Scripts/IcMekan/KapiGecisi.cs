@@ -15,7 +15,6 @@ public class KapiGecisi : EtkilesimNoktasi
     public float VarisYaw => transform.eulerAngles.y;
 
     // Etkileşim
-    public override string YaziAnahtari => Cikis ? "etkilesim.cik" : "etkilesim.gir";
     public override bool Kullanilabilir => Cikis == IcMekanGecisi.Iceride && IcMekanGecisi.GecisHazir;
     public override void Etkiles() => IcMekanGecisi.Aktif.KapidanGec(this);
 

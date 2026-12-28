@@ -3,6 +3,7 @@ using UnityEngine;
 
 // Bullseye: yerdeki dev dart tahtalarına konma (Rookstone Fort). Tahtanın yeri oyun kurulurken ışınla bulunur (açık ve düz zemin);
 // uygun yer yoksa tahta balonlarla havada durur. İki tahta dönüşümlü kullanılır: üstüne konulan, Storky uzaklaşana kadar yerinde kalır.
+// Uçarak gelip tahtanın dışına konmak yanmadır.
 public class MiniDart : MiniOyun
 {
     // Ayarlar: alan
@@ -19,13 +20,16 @@ public class MiniDart : MiniOyun
     [SerializeField] float enFazlaEngebe = 1.3f, enDikZemin = 14f, enAlcakZemin = 3f;
     [Tooltip("Havada asılı tahtanın altındaki en yüksek yüzeyden yüksekliği (m).")]
     [SerializeField] float havaPayi = 8f;
+    [Tooltip("Alanın yarıçapından bu kadar daha uzaklaşılınca oyun iptal olur (m).")]
+    [SerializeField] float uzaklikPayi = 120f;
 
     // Ayarlar: oyun
     [Header("Oyun")]
     [SerializeField] float sure = 90f, yanmaCezasi = 3f, yanmaBeklemesi = 0.9f;
-    [Tooltip("Tahta yarıçapları (m), küçülme sırasıyla.")]
-    [SerializeField] float[] boylar = { 10f, 8f, 6.5f, 5.5f, 4.5f };
-    [SerializeField] int kuculmeAdimi = 3, hareketBaslar = 6;
+    [Tooltip("Sırayla tahtaların yarıçapı (m): her başarılı konuşta bir sonraki; sonuncuda kalır.")]
+    [SerializeField] float[] boylar = { 10f, 10f, 10f, 8.5f, 7.2f, 6.2f, 5.4f, 4.8f, 4.5f };
+    [Tooltip("Bu kadar başarılı konuştan sonraki tahtalar gezer.")]
+    [SerializeField] int hareketBaslar = 7;
     [Tooltip("10 m'lik tahtada bölgelerin yarıçapı: tam orta, orta halka, dış.")]
     [SerializeField] Vector3 bolgeler = new Vector3(2f, 5f, 10f);
     [SerializeField] int ortaPuani = 50, halkaPuani = 25, disPuani = 10;
@@ -61,6 +65,9 @@ public class MiniDart : MiniOyun
     float kalan, donusKalan, salinimT, salinimGenligi, sonUyari;
     bool basladi, uctu, yanmaBekliyor, hareketli;
     Vector3 tahtaMerkezi, salinimEkseni, baslangicYeri;
+
+    // Alandan çok uzaklaşıldı mı (kabuk oyunu iptal eder)
+    public override bool Uzakta => leylek != null && Yatay(leylek.transform.position - new Vector3(merkez.x, 0f, merkez.y)) > alanYaricapi + uzaklikPayi;
 
     // Kurulum
     public override void Kur()
@@ -154,7 +161,8 @@ public class MiniDart : MiniOyun
     // İlk inişe kadar fren ipucu; öteki uçuş ipuçları oyun sırasında susar (ekrandan önce, her karede)
     void LateUpdate() => ekran.IpucuVer(!Bitti && konma == 0 && uctu ? "mini.0.ipucu" : null);
 
-    // Konma: ayağın ilk değdiği halka sayılır. Yürüyüp üstünde zıplamak sayılmaz
+    // Konma: ayağın ilk değdiği halka sayılır. Uçarak gelip tahtanın dışına konmak yanmadır; son tahtaya dönmek ne puan ne ceza.
+    // Yürüyerek inmek, yerden zıplamak ve kalkıştan önceki yer sayılmaz
     void Konuldu()
     {
         if (!basladi || Bitti || yanmaBekliyor) return;
@@ -164,21 +172,25 @@ public class MiniDart : MiniOyun
 
         Tahta t = tahtalar[simdiki];
         Vector3 p = leylek.transform.position;
-        float d = Yatay(p - t.kok.position), olcek = t.yaricap / modelYaricapi;
-        if (Mathf.Abs(p.y - (t.kok.position.y + tablaKalinligi)) > 1.2f) return;
-        int kazanc = d <= bolgeler.x * olcek ? ortaPuani : d <= bolgeler.y * olcek ? halkaPuani : d <= bolgeler.z * olcek + 0.2f ? disPuani : 0;
-        if (kazanc == 0)
+        if (Tahtada(t, p))
         {
-            if (d < t.yaricap + 6f) ekran.Buyuk(Metinler.Al("mini.0.iska"));
+            float d = Yatay(p - t.kok.position), olcek = t.yaricap / modelYaricapi;
+            int kazanc = d <= bolgeler.x * olcek ? ortaPuani : d <= bolgeler.y * olcek ? halkaPuani : disPuani;
+            Puan += kazanc;
+            konma++;
+            ekran.Buyuk("+" + kazanc);
+            PuanYaz();
+            sonTahta = simdiki;
+            YeniTahta(p, uzaklik.y);
             return;
         }
-        Puan += kazanc;
-        konma++;
-        ekran.Buyuk("+" + kazanc);
-        PuanYaz();
-        sonTahta = simdiki;
-        YeniTahta(p, uzaklik.y);
+        if (sonTahta >= 0 && tahtalar[sonTahta].kok.gameObject.activeSelf && Tahtada(tahtalar[sonTahta], p)) return;
+        leylek.Carpildi(false);     // takla atar; Yandi olayı Yandim'i çağırır
+        Yandim();                   // olay gelmese de ceza işler, iki kez işlemez
     }
+
+    bool Tahtada(Tahta t, Vector3 p) => Yatay(p - t.kok.position) <= bolgeler.z * t.yaricap / modelYaricapi + 0.2f
+        && Mathf.Abs(p.y - (t.kok.position.y + tablaKalinligi)) <= 1.2f;
 
     // Yanma: puan yok, süre düşer; kısa süre sonra son tahtadan devam
     void Yandim()
@@ -187,7 +199,7 @@ public class MiniDart : MiniOyun
         yanmaBekliyor = true;
         donusKalan = yanmaBeklemesi;
         kalan -= yanmaCezasi;
-        ekran.Buyuk(Metinler.Al("mini.0.yandi"));
+        ekran.Buyuk(string.Format(Metinler.Al("mini.0.yandi"), yanmaCezasi));
     }
 
     void GeriKoy()
@@ -218,7 +230,7 @@ public class MiniDart : MiniOyun
     {
         simdiki = simdiki == 0 ? 1 : 0;
         Tahta t = tahtalar[simdiki];
-        t.yaricap = boylar[Mathf.Min(konma / Mathf.Max(1, kuculmeAdimi), boylar.Length - 1)];
+        t.yaricap = boylar[Mathf.Min(konma, boylar.Length - 1)];
         bool havada = !NoktaSec(nereden, enUzak, out Vector3 yer);
         if (havada) yer = HavaNoktasi(nereden, enUzak);
 

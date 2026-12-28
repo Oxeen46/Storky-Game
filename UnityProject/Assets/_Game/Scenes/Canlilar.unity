@@ -53337,7 +53337,6 @@ Transform:
   - {fileID: 83235100}
   - {fileID: 2116492448}
   - {fileID: 1191751679}
-  - {fileID: 2033927489}
   - {fileID: 788714144}
   - {fileID: 1285682064}
   - {fileID: 875980200}
@@ -70979,15 +70978,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1266702106614174053, guid: 4bd4ba59e03a0fb46860e24266c6926c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2893.6704
+      value: 2893.64
       objectReference: {fileID: 0}
     - target: {fileID: 1266702106614174053, guid: 4bd4ba59e03a0fb46860e24266c6926c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 16.298456
+      value: 16.257
       objectReference: {fileID: 0}
     - target: {fileID: 1266702106614174053, guid: 4bd4ba59e03a0fb46860e24266c6926c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -200.40895
+      value: -200.33
       objectReference: {fileID: 0}
     - target: {fileID: 1266702106614174053, guid: 4bd4ba59e03a0fb46860e24266c6926c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -71070,11 +71069,11 @@ MonoBehaviour:
   agizaEgim: 0
   vurus: {x: 0, y: 0, z: 0}
   vurusSuresi: 0.5
-  ayakIndir: 0
+  ayakIndir: -0.05
   ayakIleri: 0
   bacakUzat: 0
   bacakYer: 0
-  belKalkisi: 8
+  belKalkisi: -10
 --- !u!1001 &1868321279
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -78822,108 +78821,6 @@ MonoBehaviour:
   cirpmaSuzulme: {x: 3, y: 5}
   cirpma: KanatCirpma
   suzulme: Suzulme
---- !u!1001 &2033927488
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1344185952}
-    m_Modifications:
-    - target: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2927.5198
-      objectReference: {fileID: 0}
-    - target: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 5.719309
-      objectReference: {fileID: 0}
-    - target: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 476.43097
-      objectReference: {fileID: 0}
-    - target: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.9848078
-      objectReference: {fileID: 0}
-    - target: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.17364821
-      objectReference: {fileID: 0}
-    - target: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6458391973381494975, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: m_Name
-      value: Kus122
-      objectReference: {fileID: 0}
-    - target: {fileID: 8703239952456828518, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      propertyPath: durus
-      value: Oturma
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6458391973381494975, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2033927491}
-  m_SourcePrefab: {fileID: 100100000, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
---- !u!4 &2033927489 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5974871412539851269, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-  m_PrefabInstance: {fileID: 2033927488}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2033927490 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6458391973381494975, guid: 1b10506dfc8a54f4bbb3f04ee099c214, type: 3}
-  m_PrefabInstance: {fileID: 2033927488}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2033927491
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2033927490}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77a24b23cdfe4c34eba175814ad1f41e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ElAyak
-  esya: {fileID: 0}
-  yer: 0
-  sagTutma: {fileID: 0}
-  solTutma: {fileID: 0}
-  tamYon: 0
-  durus: {x: 0, y: 0, z: 0}
-  salinim: {x: 0, y: 0, z: 0}
-  salinimSuresi: 3
-  agizaEgim: 0
-  vurus: {x: 0, y: 0, z: 0}
-  vurusSuresi: 0.5
-  ayakIndir: 0
-  ayakIleri: 0
-  bacakUzat: 1
-  bacakYer: 0.22970343
-  belKalkisi: 0
 --- !u!1001 &2034039161
 PrefabInstance:
   m_ObjectHideFlags: 0

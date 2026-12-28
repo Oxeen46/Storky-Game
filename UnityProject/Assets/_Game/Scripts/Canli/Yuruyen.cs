@@ -269,7 +269,7 @@ public class Yuruyen : MonoBehaviour
                 float en = gorusBoyu;
                 Vector3 engel = default;
                 foreach (Canli c in CanliYonetici.Yakindakiler)
-                    if (c != canli && c.Gorunum > 0f) Bak(c.transform.position);
+                    if (c != null && c != canli && c.Gorunum > 0f) Bak(c.transform.position);      // görev kuşu bu arada silinmiş olabilir
                 if (storkyOnde && storkyBekledi >= storkyBeklemesi) Bak(Canli.Storky.position);
                 if (en < gorusBoyu)
                 {
@@ -336,7 +336,7 @@ public class Yuruyen : MonoBehaviour
     {
         if (canli.oncelik > bakinmaUzakligi) return false;
         foreach (Canli c in CanliYonetici.Yakindakiler)
-            if (c != canli && (c.transform.position - transform.position).sqrMagnitude < 0.9f * 0.9f) return true;
+            if (c != null && c != canli && (c.transform.position - transform.position).sqrMagnitude < 0.9f * 0.9f) return true;
         return false;
     }
 

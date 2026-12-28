@@ -148,7 +148,7 @@ public partial class GorevYonetici
             if (i < 2)
             {
                 // Kapının rengini balon söyler
-                Koy(i == 0 ? "BalonKirmizi01" : "BalonMavi01", y.yer + d * new Vector3(1.3f, 1.1f, 0.3f), y.yon);
+                BalonBagla(i == 0 ? "BalonKirmizi01" : "BalonMavi01", Zemin(y.yer + d * new Vector3(1.9f, 0.5f, 0.9f)), y.yon);
                 y.isik = IsikKonisi.Kur(gecici, y.yer + d * new Vector3(-0.6f, 5.2f, 0.4f), Zemin(y.yer + d * new Vector3(0f, 1f, 2.4f)), 3.6f, huzmeMalzemesi);
                 y.sayac = 5f + i * 4f;
             }

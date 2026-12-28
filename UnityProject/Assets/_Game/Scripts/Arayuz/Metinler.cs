@@ -106,7 +106,10 @@ public static class Metinler
         ["cr.m1.6ses"] = "Pop! Pop! Pop!",
         ["cr.m1.7"] = "If you do your job well, we won't have to see much of each other.",
         ["cr.m1.7ses"] = "Zzz...",
-        ["cr.m1.8ses"] = "Flap!",
+        ["cr.m1.8a"] = "And your day starts out here, in the yard.",
+        ["cr.m1.9kule"] = "Launch Tower",
+        ["cr.m1.9a"] = "See that tower? You pick up your bundle, you climb up there, and the wind does the rest.",
+        ["cr.m1.13"] = "Got it? Good. Back inside, I have something for you.",
         ["cr.m1.9"] = "Although you look like a sweetheart, so I don't know.",
         ["cr.m1.10"] = "And this is yours. Everybody wears one.",
         ["cr.m1.11ses"] = "Plop!",
@@ -144,6 +147,8 @@ public static class Metinler
         ["cr.m5.17"] = "We'll wrap him in a blanket. If you don't take him back, everyone here gets fired.",
         ["cr.m5.18"] = "You've got this, darling.",
         ["cr.m5.19"] = "Oh, for fuck's sake.",
+        ["cr.m5c.1"] = "Shh... You saw nothing, kid.",
+        ["cr.m5c.2ses"] = "Zzz...",
         ["cr.m5b.1"] = "Whoa...",
         ["cr.m5b.2"] = "Mom! The storks are real! They have a factory!",
         ["cr.m5b.3"] = "Of course they do, honey.",
@@ -253,11 +258,6 @@ public static class Metinler
         ["adres.9"] = "The mayor's house\nBell Tower Hill, Villamar",
 
         // İpuçları: "{Zipla}|yazı" parçaları \n ile ayrılır (Tuslar.Adlari)
-        ["ipucu.yuru"] = "{yon}|Walk\n{bakis}|Look around",
-        ["ipucu.kalk"] = "{Zipla}|Jump\n{Zipla}|Press again in the air to take off",
-        ["ipucu.suzul"] = "{Zipla}|Flap to climb\n{yon}|Steer. Do nothing to glide",
-        ["ipucu.hizlan"] = "{Kos}|Fly faster. The wheel shows your wing power",
-        ["ipucu.kon"] = "{Fren}|Slow down before you touch the ground",
         ["ipucu.kundak"] = "{Etkilesim}|Stand by the bundle and pick it up",
         ["ipucu.termik"] = "|The rising wind next to the tower lifts you for free. Circle inside it",
         ["ipucu.dalga"] = "|When the sea swells and foams ahead, climb. A wave is coming",
@@ -297,7 +297,7 @@ public static class Metinler
         ["m3.omar.4"] = "You're back! Anybody see you?",
 
         ["m4.storky.1"] = "Hello, boss. I didn't know you ever left your office.",
-        ["m4.simone.1"] = "Not the time for sarcasm, Storky. We've got a big problem. Another company's delivering babies in our neighborhood, son.",
+        ["m4.simone.1"] = "Not the time for sarcasm, Storky. We've got a big problem. Another company's delivering babies in our neighborhood, son. Our babies.",
         ["m4.simone.3"] = "Son, you've saved the company! Bloody good work!",
         ["m4.storky.2"] = "Thanks, boss. So, don't I deserve a bonus?",
         ["m4.simone.4"] = "Ha ha ha! I like you, son. You're ambitious. You remind me of myself when I was young.",
@@ -321,15 +321,27 @@ public static class Metinler
         ["m8.storky.4"] = "Thanks, boss.",
         ["m9.simone.1"] = "Storky, I need to ask you for something very important...",
 
-        // Etkileşim yazıları
-        ["etkilesim.gir"] = "Enter",
-        ["etkilesim.cik"] = "Exit",
-        ["etkilesim.konus"] = "Talk",
-        ["etkilesim.pano"] = "Take a night delivery",
-        ["etkilesim.kundak"] = "Pick up",
-
         // Harita (şimdilik ışınlanma aracı)
-        ["harita.bilgi"] = "Left Stick / D-Pad: Select    {buttonSouth}: Teleport    {rightTrigger} / {leftTrigger}: Zoom    Right Stick: Move    {buttonEast}: Close",
+        ["harita.ipucu.kol"] = "{leftStick}{dpad} Select    {buttonSouth} Teleport    {rightTrigger}{leftTrigger} Zoom    {rightStick} Move    {buttonEast} Close",
+        ["harita.ipucu.klavye"] = "{key:arrows}{mouse:leftButton} Select    {key:enter}{key:space} Teleport    {mouse:scroll}{key:e}{key:q} Zoom    {key:w}{key:a}{key:s}{key:d} Move    {key:escape} Close",
+        ["harita.aciklama.baslik"] = "Legend",
+        ["harita.aciklama.ana"] = "Main mission",
+        ["harita.aciklama.acik"] = "Side quest",
+        ["harita.aciklama.ada"] = "Island quest",
+        ["harita.aciklama.mini"] = "Mini game",
+        ["harita.aciklama.pano"] = "Job board",
+        ["harita.aciklama.emzik"] = "Lost pacifier",
+        ["harita.aciklama.takip"] = "Tracked job",
+        ["harita.aciklama.hedef"] = "Current objective",
+        ["harita.aciklama.storky"] = "Storky",
+        ["harita.aciklama.termik"] = "Wind column",
+        ["harita.aciklama.nokta"] = "Teleport spot",
+        ["harita.aciklama.park"] = "Park",
+        ["harita.aciklama.kesif"] = "Island spot",
+        ["tus.kisa.arrows"] = "Arrows",
+        ["tus.kisa.enter"] = "Enter",
+        ["tus.kisa.space"] = "Space",
+        ["tus.kisa.escape"] = "Esc",
 
         // Hata bildirimi (test sürümü)
         ["hata.baslik"] = "Report a Problem",
@@ -442,7 +454,7 @@ public static class Metinler
 
     public static string Al(string anahtar) => Bul(anahtar) ?? anahtar;
     // Görev metinleri ayrı dosyalardadır; önce onlara bakılır
-    static readonly Dictionary<string, string>[] ekler = { MetinlerAna.Tablo, MetinlerYan1.Tablo, MetinlerYan2.Tablo, MetinlerAda.Tablo, MetinlerMini.Tablo, MetinlerMini2.Tablo, MetinlerKart.Tablo };
+    static readonly Dictionary<string, string>[] ekler = { MetinlerAna.Tablo, MetinlerYan1.Tablo, MetinlerYan2.Tablo, MetinlerAda.Tablo, MetinlerMini.Tablo, MetinlerMini2.Tablo, MetinlerKart.Tablo, MetinlerMenu.Tablo };
 
     public static string Bul(string anahtar)
     {

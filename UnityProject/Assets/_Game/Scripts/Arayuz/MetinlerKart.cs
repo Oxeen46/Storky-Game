@@ -29,7 +29,8 @@ public static class MetinlerKart
         ["kart.yan.git"] = "Let's go",
         ["kart.yan.sonra"] = "Not now",
         ["yan.ust"] = "Side Quest",
-        ["yan.git"] = "Go meet your client",
+        ["yan.alindi"] = "Job taken",
+        ["yan.alindi.ne"] = "Go and talk to whoever asked",
 
         // Görev bildirimi ve takip edilen işin hedef yazısı
         ["gorev.ust"] = "Mission",
@@ -105,6 +106,7 @@ public static class MetinlerKart
         // Görev listesinin alt yazıları
         ["liste.yeniden"] = "Story done. Janice can send you again.",
         ["liste.janice"] = "Talk to Janice to start",
+        ["liste.konus"] = "Go and talk to them to start",
         ["liste.suruyor"] = "In progress",
         ["liste.rekor"] = "Best: {0}",
 

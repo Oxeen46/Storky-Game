@@ -90,6 +90,19 @@ public class ElAyak : MonoBehaviour
         }
     }
 
+    // Kemiği gövdenin yan ekseninde eğer. Animator bu kare yazmadıysa kemik geçen kareki eğilmiş hâlindedir:
+    // önce klipteki poza dönülür, yoksa eğim her karede üst üste biner
+    struct Poz { public Quaternion klip, egik; public bool var; }
+    Poz omurgaPozu;
+    void Egil(Transform kemik, float derece, ref Poz poz)
+    {
+        if (poz.var && kemik.localRotation == poz.egik) kemik.localRotation = poz.klip;
+        poz.klip = kemik.localRotation;
+        kemik.rotation = Quaternion.AngleAxis(derece, transform.right) * kemik.rotation;
+        poz.egik = kemik.localRotation;
+        poz.var = true;
+    }
+
     // Uzaktan da her karede uygulanır: yoksa bacak uzaktayken koltuğa girer, yaklaşınca yerine atlar
     public bool HepGerek => esya != null || ayakIndir != 0f || ayakIleri != 0f || bacakUzat || belKalkisi != 0f;
 
@@ -99,7 +112,7 @@ public class ElAyak : MonoBehaviour
     {
         if (!hazir) Hazirla();
         zaman += faz;
-        if (belKalkisi != 0f) omurga.rotation = Quaternion.AngleAxis(belKalkisi, transform.right) * omurga.rotation;
+        if (belKalkisi != 0f) Egil(omurga, belKalkisi, ref omurgaPozu);
         if (bacakUzat)
         {
             KusBacagi(kusSag, 1f);

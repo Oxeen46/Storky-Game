@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 // Stili Arayuz/Tus.uss'tir; boy verilen sayıdır, enini yazı belirler.
 public class TusSimgesi : VisualElement
 {
-    enum Tur { Klavye, Fare, Cubuk, Dugme, Omuz }
+    enum Tur { Klavye, Fare, Cubuk, Dugme, Omuz, Yon }
 
     static readonly Color koyu = new Color32(18, 21, 33, 255), acik = new Color32(255, 247, 230, 255), golge = new Color32(196, 184, 158, 255), vurgu = new Color32(255, 196, 40, 255);
 
@@ -24,6 +24,7 @@ public class TusSimgesi : VisualElement
         tur = yol.StartsWith("<Mouse>") ? Tur.Fare
             : pad && (yol.EndsWith("Stick") || yol.EndsWith("StickPress")) ? Tur.Cubuk
             : pad && yol.Contains("/button") ? Tur.Dugme
+            : pad && yol.Contains("/dpad") ? Tur.Yon
             : pad ? Tur.Omuz : Tur.Klavye;
         sekil = tur == Tur.Dugme ? Tuslar.Sekil(yol) : Tuslar.TusSekli.Yok;
 
@@ -80,9 +81,31 @@ public class TusSimgesi : VisualElement
                 }
                 Daire(c, orta, h * 0.27f, new Color32(62, 68, 92, 255));
                 break;
+            case Tur.Yon:
+                YonCiz(c, orta, h);
+                break;
             case Tur.Fare:
                 FareCiz(c, en, h);
                 break;
+        }
+    }
+
+    // Yön tuşları: artı biçimi; yol tek bir yönü söylüyorsa o kol renklidir
+    void YonCiz(Painter2D c, Vector2 o, float h)
+    {
+        float r = h * 0.48f, e = h * 0.17f;
+        foreach (var (pay, renk) in new[] { (0f, koyu), (3f, acik) })
+        {
+            Kutu(c, new Rect(o.x - r + pay, o.y - e + pay * 0.6f, 2f * (r - pay), 2f * (e - pay * 0.6f)), h * 0.07f, renk);
+            Kutu(c, new Rect(o.x - e + pay * 0.6f, o.y - r + pay, 2f * (e - pay * 0.6f), 2f * (r - pay)), h * 0.07f, renk);
+        }
+        for (int i = 0; i < 4; i++)
+        {
+            string ad = i == 0 ? "/down" : i == 1 ? "/left" : i == 2 ? "/up" : "/right";
+            bool secili = yol.EndsWith("dpad") || yol.EndsWith(ad);
+            if (!secili) continue;
+            Vector2 d = Don(Vector2.up, i * 90f), y = new Vector2(-d.y, d.x);
+            Ucgen(c, o + d * h * 0.41f, o + d * h * 0.27f + y * h * 0.09f, o + d * h * 0.27f - y * h * 0.09f, yol.EndsWith("dpad") ? koyu : new Color32(226, 62, 52, 255));
         }
     }
 

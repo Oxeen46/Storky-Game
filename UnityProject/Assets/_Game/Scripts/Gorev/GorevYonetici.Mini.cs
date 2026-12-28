@@ -3,7 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Dört mini oyun: keşif adalarındaki Pip bayraklarından başlar; baştan açıktır, sona etkisi yoktur, istenildiği kadar oynanır.
+// Dört mini oyun: keşif adalarındaki Pip bayraklarından başlar; Görev 1'den sonra açıktır, sona etkisi yoktur, istenildiği kadar oynanır.
+// Pip evin önünde oyunları tanıtır, bayraklarda ilk oyundan önce kuralı kendisi anlatır (Safa, Oturum 50: bilgi kartı yok).
 // Kabuk burada, oyunlar MiniOyun'dan türeyen ayrı sınıflardadır.
 public partial class GorevYonetici
 {
@@ -13,7 +14,7 @@ public partial class GorevYonetici
         (new Vector3(-1752f, 0f, 962f), 330f, typeof(MiniDart), new[] { 150, 250, 350 }),
         (new Vector3(-3228f, 0f, -1178f), 30f, typeof(MiniKoridor), new[] { 500, 1200, 2500 }),
         (new Vector3(632f, 0f, -668f), 205f, typeof(MiniKurdele), new[] { 8, 16, 25 }),
-        (new Vector3(2338f, 0f, 1160f), 180f, typeof(MiniTop), new[] { 3, 6, 9 }),
+        (new Vector3(2338f, 0f, 1160f), 180f, typeof(MiniTop), new[] { 5, 9, 13 }),
     };
     static readonly string[] madalyaKisileri = { null, "kisi.janice", "kisi.omar", "kisi.pip" };
 
@@ -24,7 +25,7 @@ public partial class GorevYonetici
         for (int i = 0; i < miniler.Length; i++)
         {
             int no = i;
-            l.Add(new Is { no = no, tur = IsTuru.Mini, kisi = "PipBayragi01", yer = miniler[no].bayrak, yon = miniler[no].yon, acilis = 1, oyun = _ => MiniOyna(no) });
+            l.Add(new Is { no = no, tur = IsTuru.Mini, kisi = "PipBayragi01", yer = miniler[no].bayrak, yon = miniler[no].yon, acilis = 1, oyun = v => MiniOyna(no, v) });
         }
     }
 
@@ -35,15 +36,68 @@ public partial class GorevYonetici
         return m;
     }
 
-    IEnumerator MiniOyna(int no)
+    // Pip evin önünde: ilk serbest günde el sallar, oyunları anlatır
+    Koylu pip;
+    KonusmaNoktasi pipNoktasi;
+    bool pipSeslendi;
+
+    void PipGuncelle()
     {
-        bool oyna = false;
-        yield return kartlar.MiniKart(no, OyunKaydi.Rekor(no), v => oyna = v);
-        if (!oyna) yield break;
+        if (pip == null)
+        {
+            GameObject g = SahnedeBul("Pip01");
+            if (g == null) return;
+            pip = g.GetComponent<Koylu>();
+            AdVer(pip, "kisi.pip");
+            pipNoktasi = g.AddComponent<KonusmaNoktasi>();
+            pipNoktasi.simgeYeri = new Vector2(0f, 0.95f);
+        }
+        bool konusur = Simdi >= 20 && serbestGun && suren == null && Serbest && !IcMekanGecisi.Iceride && GunSaati.Simdi == GunSaati.Vakit.Gunduz, tanismadi = Goster(Ipucu.PipTanisma);
+        pipNoktasi.isaret = konusur && tanismadi ? GorevSimgesi.Tur.Mini : (GorevSimgesi.Tur?)null;
+        if (konusur != (pipNoktasi.konus != null)) pipNoktasi.konus = konusur ? PipKonus : (Action)null;
+        if (!konusur || !tanismadi || pipSeslendi || Vector3.Distance(leylek.transform.position, pip.transform.position) > 24f) return;
+        pipSeslendi = true;
+        pip.Oynat("Selam");
+        ekran.Altyazi("kisi.pip", "pip.seslen", 3f);
+    }
+
+    void PipKonus()
+    {
+        if (!Goster(Ipucu.PipTanisma)) { diyalog.Baslat(new[] { new Diyalog.Satir(pip, null, "kisi.pip", "pip.sonra") }, null); return; }
+        diyalog.Baslat(new[]
+        {
+            new Diyalog.Satir(pip, null, "kisi.pip", "pip.1"), new Diyalog.Satir(null, pip, "kisi.storky", "pip.2"), new Diyalog.Satir(pip, null, "kisi.pip", "pip.3"),
+            new Diyalog.Satir(null, pip, "kisi.storky", "pip.4"), new Diyalog.Satir(pip, null, "kisi.pip", "pip.5"),
+        }, () => IpucuBitti(Ipucu.PipTanisma));
+    }
+
+    // Her bayrağın yanında Pip durur
+    void BayragaPipKoy(Is i)
+    {
+        Transform t = i.nesne.transform;
+        GameObject g = Koy("Pip01", Zemin(t.position + t.right * 1.5f + Vector3.up), t.eulerAngles.y);
+        g.transform.SetParent(t, true);
+        AdVer(g.GetComponent<Koylu>(), "kisi.pip");
+    }
+
+    bool miniIptal;
+
+    IEnumerator MiniOyna(int no, Canli anlatan)
+    {
+        bool oyna = true;
+        if (Goster(Ipucu.Mini0 + no) && anlatan != null)
+        {
+            string s = "mini." + no + ".p";
+            yield return Konus(false, (anlatan, s + 1), (anlatan, s + 2), (null, s + 3), (anlatan, s + 4));
+            IpucuBitti(Ipucu.Mini0 + no);
+        }
         Vector3 donus = leylek.transform.position;
         while (oyna)
         {
             MiniOyun o = null;
+            // Oyun sırasında kayıt bayrağın yanında durur: geçici sahalar denizin üstündedir
+            leylek.CheckpointVer(Zemin(donus));
+            leylek.kayitKapali = true;
             yield return Kararma(() =>
             {
                 if (mini != null) Destroy(mini.gameObject);
@@ -56,14 +110,27 @@ public partial class GorevYonetici
                 stamina.Doldur();
                 o.Kur();
             });
+            yield return new WaitForSeconds(1f);
             for (int s = 3; s > 0; s--)
             {
                 ekran.Buyuk(s.ToString());
-                yield return new WaitForSeconds(0.8f);
+                yield return new WaitForSeconds(1f);
             }
             ekran.Buyuk(Metinler.Al("mini.basla"));
             o.Basla();
-            while (!o.Bitti) yield return null;
+            while (!o.Bitti && !o.Uzakta) yield return null;
+            // Çok uzaklaştı: oyun iptal olur, Storky olduğu yerde kalır
+            if (!o.Bitti)
+            {
+                o.Topla();
+                Destroy(o.gameObject);
+                mini = null;
+                EmzikOduluUygula();
+                leylek.kayitKapali = false;
+                leylek.CheckpointVer(Zemin(donus));
+                miniIptal = true;
+                yield break;
+            }
             int puan = o.Puan, eski = OyunKaydi.Rekor(no);
             yield return new WaitForSeconds(1.2f);
             yield return Kararma(() =>
@@ -75,6 +142,7 @@ public partial class GorevYonetici
                 ekran.Temizle();
                 ekran.PerdeHemen(true);
                 EmzikOduluUygula();
+                leylek.kayitKapali = false;
                 leylek.Yerlestir(Zemin(donus), miniler[no].yon + 180f);
                 kamera.SahnedenCik(true);
                 kamera.IsinlanmayaUy(miniler[no].yon + 180f);

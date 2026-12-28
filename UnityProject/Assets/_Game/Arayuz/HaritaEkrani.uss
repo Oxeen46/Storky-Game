@@ -116,84 +116,22 @@
     background-color: rgb(255, 214, 72);
 }
 
-/* Görev işaretleri: 40x40'lık kök, ortası noktanın kendisidir */
+/* Görev işaretleri: boyu C# verir (GorevSimgesi), ortası noktanın kendisidir */
 .harita-is {
     position: absolute;
-    width: 40px;
-    height: 40px;
-    margin-left: -20px;
-    margin-top: -20px;
-    align-items: center;
-    justify-content: center;
 }
 
-/* Ana görev: sarı yıldız (C# çizer) */
-.harita-is-ana {
-    width: 42px;
-    height: 42px;
-}
-
-/* Yan görev: turuncu yuvarlak "!" */
-.harita-is-yan {
-    width: 30px;
-    height: 30px;
-    margin: 0;
-    padding: 0;
-    border-width: 3px;
-    border-radius: 15px;
-    border-color: rgb(255, 255, 255);
-    background-color: rgb(240, 134, 34);
-    font-size: 23px;
-    -unity-font-style: bold;
-    -unity-text-align: middle-center;
-    color: rgb(255, 255, 255);
-}
-
-/* İş panosu: kahverengi tahta, üstünde kâğıt */
-.harita-is-pano {
-    width: 32px;
-    height: 28px;
-    align-items: center;
-    justify-content: center;
-    border-width: 3px;
-    border-radius: 6px;
-    border-color: rgb(255, 255, 255);
-    background-color: rgb(128, 82, 46);
-}
-
-.harita-is-ilan {
-    width: 14px;
-    height: 16px;
-    rotate: -6deg;
-    background-color: rgb(255, 244, 214);
-}
-
-/* Mini oyun: yeşil bayrak; direğin dibi noktadadır */
-.harita-is-direk {
+/* Takip edilen işin altın halkası */
+.harita-halka {
     position: absolute;
-    left: 14px;
-    top: -6px;
-    width: 4px;
-    height: 30px;
-    border-radius: 2px;
-    background-color: rgb(18, 21, 33);
-}
-
-.harita-is-bayrak {
-    position: absolute;
-    left: 18px;
-    top: -6px;
-    width: 24px;
-    height: 18px;
-}
-
-/* Kayıp emzik: küçük pembe halka */
-.harita-is-emzik {
-    width: 18px;
-    height: 18px;
+    left: -8px;
+    top: -8px;
+    right: -8px;
+    bottom: -8px;
     border-width: 5px;
-    border-radius: 9px;
-    border-color: rgb(244, 112, 172);
+    border-radius: 100px;
+    border-color: rgb(255, 196, 40);
+    background-color: rgba(255, 196, 40, 0.3);
 }
 
 .harita-ad--is {
@@ -208,7 +146,7 @@
 
 .harita-ad--takip {
     font-size: 24px;
-    background-color: rgb(255, 214, 72);
+    background-color: rgb(255, 196, 40);
 }
 
 /* Storky */
@@ -251,13 +189,78 @@
     text-shadow: 0 2px 8px rgba(10, 30, 45, 0.95);
 }
 
-.harita-bilgi {
+/* Harita üstündeki kutular: açıklama (sol üst) ve tuş ipuçları (sağ alt) */
+.harita-kutu {
     position: absolute;
+    border-radius: 14px;
+    background-color: rgba(18, 21, 33, 0.82);
+    color: rgb(255, 247, 230);
+}
+
+.harita-aciklama {
+    left: 24px;
+    top: 24px;
+    padding: 6px;
+}
+
+.harita-aciklama-baslik {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 12px 4px 6px;
+    border-radius: 10px;
+}
+
+.harita-aciklama-baslik:hover {
+    background-color: rgba(255, 196, 40, 0.2);
+}
+
+.harita-aciklama-ad {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: rgb(255, 196, 40);
+}
+
+.harita-satir {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 6px;
+    padding: 0 12px 0 6px;
+}
+
+.harita-satir-ad {
+    margin: 0 0 0 10px;
+    padding: 0;
+    font-size: 20px;
+    color: rgb(255, 247, 230);
+}
+
+/* Açıklamadaki harita işareti örnekleri */
+.harita-hucre {
+    flex-shrink: 0;
+}
+
+.harita-halka-ornek {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    margin-top: -14px;
+    border-width: 5px;
+    border-radius: 14px;
+    border-color: rgb(255, 196, 40);
+    background-color: rgba(255, 196, 40, 0.3);
+}
+
+.harita-ipucu {
+    right: 24px;
     bottom: 24px;
-    left: 0;
-    right: 0;
+    max-width: 96%;
+    padding: 8px 14px;
+}
+
+.harita-ipucu .tuslu-yazi {
     font-size: 22px;
-    -unity-text-align: middle-center;
-    color: rgb(255, 255, 255);
-    text-shadow: 0 1px 5px rgba(10, 30, 45, 0.95);
+    color: rgb(255, 247, 230);
 }

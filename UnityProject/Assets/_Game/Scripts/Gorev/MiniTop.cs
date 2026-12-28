@@ -2,140 +2,173 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Big Kick (Windmill Knoll): denizin üstünde kenarları kıvrık bir saha, dev plaj topu ve kalede Omar. Storky gövdesiyle vurur.
-// Topun zemin, kale ve duvarla teması fiziktir (katman 2: Storky'nin taraması ve kamera onu görmez); Storky'nin ve Omar'ın vuruşu burada hesaplanır.
-// Arena ölçüleri merkeze göredir: y = 0 çim, kale +z ucunda.
-public class MiniTop : MiniOyun, LeylekHareket.ISurucu
+// Big Kick (Windmill Knoll): denizin üstünde kapalı bir sahada beş penaltı. Storky kendi uçuşuyla topa bir kez değer;
+// golün kaç sayılacağı değme hızına bağlıdır. Kalede büyütülmüş bir insan vardır, Omar kenardan konuşur.
+// Topun zemin, kale ve duvarla teması fiziktir (kale katman 2: Storky içinden geçer); Storky'nin ve kalecinin teması burada hesaplanır.
+// Görünmez duvar ve tavan Storky'yi de topu da içeride tutar. Ölçüler merkeze göredir: y = 0 çim, kale +z ucunda.
+public class MiniTop : MiniOyun
 {
-    // Saha
+    // Ayarlar: saha
     [Header("Saha")]
     [SerializeField] Vector3 merkezYeri = new Vector3(2350f, 12f, 1480f);
-    [SerializeField] float yariEn = 30f;
-    [SerializeField] float yariBoy = 45f;
-    [Tooltip("Kenarda kıvrılan bölümün genişliği ve yüksekliği (m).")]
-    [SerializeField] float egimGenisligi = 9f;
-    [SerializeField] float egimYuksekligi = 8f;
-    [Tooltip("Düz bölümün köşe yarıçapı (m).")]
-    [SerializeField] float koseYaricapi = 6f;
+    [SerializeField] float yariEn = 30f, yariBoy = 45f, tavanYuksekligi = 35f;
+    [SerializeField] float citYuksekligi = 1.2f, citAraligi = 6f;
+    [Tooltip("Duvara ve tavana bu kadar yakınken Storky yanmaz, seker (m).")]
+    [SerializeField] float duvarPayi = 3f;
 
-    // Kale (Kale01: 14 × 7 × 3)
+    // Ayarlar: kale (Kale01: 14 × 7 × 3)
     [Header("Kale")]
     [SerializeField] float kaleCizgisi = 32f;
-    [SerializeField] float kaleYariEn = 7.22f;
-    [SerializeField] float kaleYuksekligi = 7.22f;
-    [SerializeField] float kaleDerinligi = 3f;
+    [SerializeField] float kaleYariEn = 7.22f, kaleYuksekligi = 7.22f, kaleDerinligi = 3f;
 
-    // Top ve vuruş
+    // Ayarlar: atışlar
+    [Header("Penaltı")]
+    [SerializeField] int atisSayisi = 5;
+    [Tooltip("Penaltı noktasının kale çizgisine uzaklığı (m).")]
+    [SerializeField] float penaltiMesafesi = 22f;
+    [Tooltip("Storky'nin topun ne kadar gerisinde başladığı (m).")]
+    [SerializeField] float kosuMesafesi = 20f;
+    [Tooltip("Topa değmek için süre (sn).")]
+    [SerializeField] float atisSuresi = 12f;
+    [SerializeField] float sonucSuresi = 1.6f;
+    [Tooltip("Vuruştan sonra topun sonucu en çok bu kadar beklenir (sn).")]
+    [SerializeField] float vurusSonrasiSure = 6f;
+    [Tooltip("Top bu hızın altına inince durmuş sayılır (m/s).")]
+    [SerializeField] float durmaHizi = 1f;
+
+    // Ayarlar: top ve vuruş
     [Header("Top ve vuruş")]
     [SerializeField] float topYaricapi = 1.7f;
-    [SerializeField] float topYercekimi = 6.5f;
-    [SerializeField] float topSurtunmesi = 0.3f;
-    [SerializeField] float sekme = 0.65f;
-    [SerializeField] float vurusUzakligi = 3.4f;
-    [SerializeField] float vurusBekleme = 0.35f;
-    [SerializeField] float vurusCarpani = 1.2f;
-    [SerializeField] float enSertVurus = 36f;
-    [SerializeField, Range(0f, 1f)] float kaleYardimi = 0.22f;
-    [SerializeField] float sikismaSuresi = 6f;
+    [SerializeField] float topYercekimi = 9f, topSurtunmesi = 0.3f, sekme = 0.65f;
+    [Tooltip("Storky'nin merkezi topun merkezine bu kadar yaklaşınca değmiş sayılır (m).")]
+    [SerializeField] float vurusUzakligi = 2.7f;
+    [SerializeField] float hizCarpani = 1.25f, enSertVurus = 50f;
+    [Tooltip("Bunun altındaki hızda top havalanmaz, zayıf yuvarlanır (m/s).")]
+    [SerializeField] float zayifHizi = 12f;
+    [Tooltip("2 ve 3 gol sayılan en düşük değme hızları (m/s).")]
+    [SerializeField] Vector2 golEsikleri = new Vector2(22f, 30f);
+    [Tooltip("Topun yanından değince en büyük yana sapma (derece).")]
+    [SerializeField] float yanSapma = 40f;
+    [Tooltip("Topun altından ya da üstünden değince en büyük dikey sapma (derece).")]
+    [SerializeField] float dikSapma = 30f;
+    [SerializeField] float temelYukselme = 6f;
+    [SerializeField] Vector2 yukselmeSiniri = new Vector2(-5f, 30f);
+    [Tooltip("Uçuşun dalış ya da tırmanış açısının topa geçen oranı.")]
+    [SerializeField, Range(0f, 1f)] float ucusAcisiPayi = 0.4f;
+    [Tooltip("Vuruş kaleye bu açıdan yakınsa (derece) kaleye doğru düzeltilir.")]
+    [SerializeField] float yardimAcisi = 12f;
+    [SerializeField, Range(0f, 1f)] float yardimOrani = 0.35f;
+    [Tooltip("Topa bu kadar yakınken Storky yanmaz (m).")]
+    [SerializeField] float korumaUzakligi = 8f;
 
-    // Omar
+    // Ayarlar: kaleci
+    [Header("Kaleci")]
+    [SerializeField] string kaleciKalibi = "Halk012";
+    [SerializeField] float kaleciOlcegi = 1.7f;
+    [Tooltip("Kalıbın büyütülmeden önceki boyu (m).")]
+    [SerializeField] float kaleciBoyu = 1.7f;
+    [Tooltip("Kale çizgisinin ne kadar önünde durur (m).")]
+    [SerializeField] float kaleciOnu = 1f;
+    [SerializeField] float tepkiSuresi = 0.25f, dalisSuresi = 0.35f;
+    [Tooltip("Yana atlayışta gövde ortasının gittiği uzaklık (m).")]
+    [SerializeField] float dalisYani = 4.2f;
+    [Tooltip("Alçak ve yüksek atlayışta gövde ortasının yüksekliği (m).")]
+    [SerializeField] float alcakDalis = 1f, yuksekDalis = 4.2f;
+    [SerializeField] float alcakYatis = 80f, yuksekYatis = 50f;
+    [Tooltip("Gövde çizgisinin çevresinde topa uzanabildiği pay ve başının üstüne uzanan el boyu (m).")]
+    [SerializeField] float kolErisimi = 0.6f, elUzantisi = 0.5f;
+    [Tooltip("Vuruş anında Storky bu hızdaysa top kalecinin elinden kayar (m/s).")]
+    [SerializeField] float kurtarmaHizSiniri = 30f;
+    [Tooltip("Vuruştan önce kalecinin sağa sola salınımı (m).")]
+    [SerializeField] float kaleciSalinimi = 0.7f;
+
+    // Ayarlar: Omar
     [Header("Omar")]
-    [SerializeField] float omarHizi = 4.5f;
-    [SerializeField] float omarHizArtisi = 1f;
-    [SerializeField] float omarEnCokHiz = 9f;
-    [Tooltip("Omar kaç golde bir hızlanır.")]
-    [SerializeField] int hizlanmaGolu = 2;
-    [Tooltip("Topu izlemekteki gecikme (sn).")]
-    [SerializeField] float omarGecikmesi = 0.35f;
-    [SerializeField] float omarErisimi = 1f;
-    [SerializeField] float omarEnYuksek = 0.8f;
-
-    // Oyun
-    [Header("Oyun")]
-    [SerializeField] float sure = 90f;
-    [SerializeField] float baslamaHizi = 13f;
-    [Tooltip("Sahadan bu kadar uzaklaşan Storky ortaya döndürülür (m).")]
-    [SerializeField] float donusUzakligi = 60f;
+    [Tooltip("Omar'ın durduğu yer (x, z), merkeze göre.")]
+    [SerializeField] Vector2 omarYeri = new Vector2(-13f, 8f);
 
     // Sabitler
-    const float omarOnu = 1f, golBeklemesi = 1.8f, ipucuSuresi = 10f;
+    const float cimPayi = 1.5f, duvarKalinligi = 2f;
     static readonly int idRenk = Shader.PropertyToID("_Renk");
-    static readonly Color cim = new Color(0.27f, 0.55f, 0.17f), acikCim = new Color(0.34f, 0.64f, 0.21f), koyuCim = new Color(0.20f, 0.45f, 0.15f);
+    static readonly Color cim = new Color(0.27f, 0.55f, 0.17f), acikCim = new Color(0.34f, 0.64f, 0.21f), golgeRengi = new Color(0.07f, 0.20f, 0.06f);
     static readonly Color cizgiRengi = new Color(0.95f, 0.95f, 0.90f), kenarRengi = new Color(0.90f, 0.25f, 0.18f), toprak = new Color(0.45f, 0.31f, 0.20f);
-    static readonly Color golgeRengi = new Color(0.07f, 0.20f, 0.06f);
+    static readonly string[] hedefAnahtarlari = { "mini.3.hedef", "mini.3.hiz1", "mini.3.hiz2", "mini.3.hiz3" };
+
+    enum Sonuc { Gol, Kurtaris, Iska }
 
     // Parçalar
     readonly List<Mesh> meshler = new List<Mesh>();
     PhysicsMaterial topFizigi;
     Rigidbody rb;
-    Transform top, topGorseli, topGolgesi, storkyGolgesi, omarYeri;
+    Transform top, topGorseli, topGolgesi, storkyGolgesi, kaleci;
+    Koylu kaleciKisi;
     LeylekNpc omar;
     LeylekStamina stamina;
     MaterialPropertyBlock boya;
     Vector3 gorselOlcegi;
 
-    // Durum
-    Vector3 merkez, baslangic, donusYeri, oncekiStorky;
-    float donusYonu, kalan, oynananSure, sonVurus = -10f, sonDokunus, sonKurtaris = -10f, golBekleme, vurusNabzi;
-    float omarX, omarY, izlenenX, izlenenY;
-    int golSozu, kurtarisSozu;
-    bool kuruldu, oynaniyor, donuyor, eskiSinirsiz;
-    string puanYazisi = "0";
+    // Durum: oyun ve atış
+    Vector3 merkez, donusYeri, oncekiStorky;
+    float donusYonu, atisKalan, sonucBekleme, vurusGecen, vurusHizi, vurusNabzi;
+    int atis, gosterilenHiz, golSozu, kurtarisSozu, iskaSozu;
+    bool kuruldu, oynaniyor, vuruldu, kaleciDegdi, eskiSinirsiz;
+
+    // Durum: kaleci
+    Vector3 kaleciOrta, dalisCikisi, dalisHedefi;
+    float kaleciYatis, dalisHedefYatisi, dalisBasi;
 
     // Kurulum
     public override void Kur()
     {
         donusYeri = leylek.transform.position;
         donusYonu = leylek.Yaw;
+        stamina = leylek.GetComponent<LeylekStamina>();
+        eskiSinirsiz = stamina.sinirsiz;
+        kuruldu = true;
         boya = new MaterialPropertyBlock();
-        kalan = sure;
 
         merkez = merkezYeri;
         for (int i = 0; i < 10 && !AlanBos(merkez); i++) merkez.z += 40f;
 
         SahaKur();
         CizgileriCiz();
-        KaleKur();
+        CitKur();
         DuvarKur();
+        KaleKur();
         TopKur();
+        KaleciKur();
         OmarKur();
         topGolgesi = GolgeKur("TopGolgesi");
         storkyGolgesi = GolgeKur("StorkyGolgesi");
         Physics.SyncTransforms();
 
-        stamina = leylek.GetComponent<LeylekStamina>();
-        eskiSinirsiz = stamina.sinirsiz;
         stamina.sinirsiz = true;
-        leylek.yanmaz = true;
-        baslangic = merkez + new Vector3(0f, 4.5f, -24f);
-        leylek.HavayaKoy(baslangic, 0f, baslamaHizi);
-        leylek.surucu = this;
-        kamera.IsinlanmayaUy(0f);
-        oncekiStorky = leylek.Merkez;
-        kuruldu = true;
-
+        leylek.Yandi += Yandim;
+        atis = 0;
+        YeniAtis();
+        giris.yalnizBakis = true;       // geri sayımda yerinde bekler
         GolgeleriGuncelle();
-        ekran.PuanVer("mini.3.sayac", "");
-        ekran.PuanVer("mini.3.sayac", puanYazisi);
-        ekran.SureVer(kalan);
+        ekran.PuanVer("mini.3.sayac", Puan.ToString());
     }
 
     public override void Basla()
     {
         oynaniyor = true;
-        sonDokunus = Time.time;
-        if (ReferenceEquals(leylek.surucu, this)) leylek.surucu = null;
+        giris.yalnizBakis = false;
+        oncekiStorky = leylek.Merkez;
+        OmarSoyle("mini.3.omar.basla");
     }
 
     public override void Topla()
     {
         if (!kuruldu) return;
-        kuruldu = oynaniyor = donuyor = false;
+        kuruldu = oynaniyor = false;
         if (leylek != null)
         {
-            if (ReferenceEquals(leylek.surucu, this)) leylek.surucu = null;
+            leylek.Yandi -= Yandim;
             leylek.yanmaz = false;
         }
+        if (giris != null) giris.yalnizBakis = false;
         if (stamina != null) stamina.sinirsiz = eskiSinirsiz;
         if (ekran != null)
         {
@@ -145,7 +178,7 @@ public class MiniTop : MiniOyun, LeylekHareket.ISurucu
             ekran.SureVer(null);
         }
         // yarıda bırakıldıysa saha kaybolur: Storky geldiği yere döner
-        if (leylek != null && gameObject.scene.isLoaded && new Vector2(leylek.transform.position.x - merkez.x, leylek.transform.position.z - merkez.z).magnitude < 200f)
+        if (leylek != null && gameObject.scene.isLoaded && !SahaDisinda(leylek.transform.position - merkez))
         {
             leylek.Yerlestir(donusYeri, donusYonu);
             if (kamera != null) kamera.IsinlanmayaUy(donusYonu);
@@ -168,86 +201,28 @@ public class MiniTop : MiniOyun, LeylekHareket.ISurucu
         return true;
     }
 
-    // Saha: düz orta, yukarı kıvrılan kenar, dudak, altı yüzen ada gibi. Çarpışma tek mesh'tir
+    bool SahaDisinda(Vector3 p) => Mathf.Abs(p.x) > yariEn + 1f || Mathf.Abs(p.z) > yariBoy + 1f || p.y > tavanYuksekligi + 2f || p.y < -3f;
+
+    // Saha: düz çim, altı yüzen ada gibi
     void SahaKur()
     {
-        const int basamak = 6;
-        const float dudak = 1.2f;
         var kose = new List<Vector3>();
         var ucgen = new List<int>();
-        var carpismaKose = new List<Vector3>();
-        var carpismaUcgen = new List<int>();
-
-        var ic = Halka(0f, 0f);
-        for (int i = 0; i < ic.Count; i++) Ucgen(kose, ucgen, Vector3.zero, ic[i], ic[(i + 1) % ic.Count], Vector3.up);
-        Ekle(carpismaKose, carpismaUcgen, kose, ucgen);
+        float x = yariEn + cimPayi, z = yariBoy + cimPayi;
+        Serit(kose, ucgen, -x, x, -z, z, 0f);
         Parca("Cim", kose, ucgen, cim);
 
         kose.Clear();
         ucgen.Clear();
-        var once = ic;
-        for (int b = 1; b <= basamak; b++)
+        Vector3[] kenar = { new Vector3(-x, 0f, -z), new Vector3(x, 0f, -z), new Vector3(x, 0f, z), new Vector3(-x, 0f, z) };
+        Vector3 etek = Vector3.down * 1.5f, dip = Vector3.down * 12f;
+        for (int i = 0; i < kenar.Length; i++)
         {
-            float t = (float)b / basamak;
-            var simdi = Halka(egimGenisligi * t, egimYuksekligi * t * t);
-            Bagla(kose, ucgen, once, simdi, Vector3.up);
-            once = simdi;
-        }
-        Ekle(carpismaKose, carpismaUcgen, kose, ucgen);
-        Parca("Kenar", kose, ucgen, koyuCim);
-
-        kose.Clear();
-        ucgen.Clear();
-        var dis = Halka(egimGenisligi + dudak, egimYuksekligi);
-        Bagla(kose, ucgen, once, dis, Vector3.up);
-        Ekle(carpismaKose, carpismaUcgen, kose, ucgen);
-        Parca("Dudak", kose, ucgen, kenarRengi);
-
-        kose.Clear();
-        ucgen.Clear();
-        var alt = Halka(egimGenisligi + dudak, -1.5f);
-        var dip = new Vector3(0f, -12f, 0f);
-        for (int i = 0; i < dis.Count; i++)
-        {
-            int j = (i + 1) % dis.Count;
-            var disari = new Vector3(dis[i].x + dis[j].x, 0f, dis[i].z + dis[j].z);
-            Ucgen(kose, ucgen, dis[i], dis[j], alt[j], disari);
-            Ucgen(kose, ucgen, dis[i], alt[j], alt[i], disari);
-            Ucgen(kose, ucgen, alt[i], alt[j], dip, disari + Vector3.down * 40f);
+            Vector3 a = kenar[i], b = kenar[(i + 1) % kenar.Length], disari = a + b;
+            Yuz(kose, ucgen, a, b, b + etek, a + etek, disari);
+            Ucgen(kose, ucgen, a + etek, b + etek, dip, disari + Vector3.down * 40f);
         }
         Parca("AltGovde", kose, ucgen, toprak);
-
-        var g = new GameObject("SahaCarpismasi");
-        g.transform.SetParent(transform, false);
-        g.transform.SetPositionAndRotation(merkez, Quaternion.identity);
-        g.AddComponent<MeshCollider>().sharedMesh = MeshYap("SahaCarpismasi", carpismaKose, carpismaUcgen);
-    }
-
-    // Düz bölümden d kadar dışarıdaki yuvarlak köşeli dikdörtgen (hepsinde aynı sayıda nokta)
-    List<Vector3> Halka(float d, float y)
-    {
-        const int yayParcasi = 8, duzParca = 6;
-        float cx = yariEn - egimGenisligi - koseYaricapi, cz = yariBoy - egimGenisligi - koseYaricapi, r = koseYaricapi + d;
-        var l = new List<Vector3>();
-        for (int k = 0; k < 4; k++)
-        {
-            Vector3 orta = KoseOrtasi(k, cx, cz);
-            for (int i = 0; i <= yayParcasi; i++) l.Add(YayNoktasi(orta, k * 90f + 90f * i / yayParcasi, r, y));
-            Vector3 bas = l[l.Count - 1], son = YayNoktasi(KoseOrtasi((k + 1) % 4, cx, cz), k * 90f + 90f, r, y);
-            for (int i = 1; i < duzParca; i++) l.Add(Vector3.Lerp(bas, son, (float)i / duzParca));
-        }
-        return l;
-    }
-
-    static Vector3 KoseOrtasi(int k, float cx, float cz) => new Vector3(k < 2 ? cx : -cx, 0f, k == 0 || k == 3 ? cz : -cz);
-    static Vector3 YayNoktasi(Vector3 orta, float derece, float r, float y) =>
-        orta + new Vector3(Mathf.Sin(derece * Mathf.Deg2Rad) * r, y, Mathf.Cos(derece * Mathf.Deg2Rad) * r);
-
-    // Düz bölümün dışına uzaklık (içeride eksi)
-    float KenaraUzaklik(Vector3 p)
-    {
-        float qx = Mathf.Abs(p.x) - (yariEn - egimGenisligi - koseYaricapi), qz = Mathf.Abs(p.z) - (yariBoy - egimGenisligi - koseYaricapi);
-        return new Vector2(Mathf.Max(qx, 0f), Mathf.Max(qz, 0f)).magnitude + Mathf.Min(Mathf.Max(qx, qz), 0f) - koseYaricapi;
     }
 
     void CizgileriCiz()
@@ -255,47 +230,89 @@ public class MiniTop : MiniOyun, LeylekHareket.ISurucu
         const float y = 0.06f, kalinlik = 0.4f, seritEni = 8f;
         var kose = new List<Vector3>();
         var ucgen = new List<int>();
+        float hx = yariEn - cimPayi, hz = yariBoy - cimPayi;
 
         // biçilmiş çim şeritleri
-        float hx = yariEn - egimGenisligi, hz = yariBoy - egimGenisligi;
-        for (float z0 = -hz; z0 < hz; z0 += seritEni * 2f)
-            for (float z = z0; z < Mathf.Min(z0 + seritEni, hz); z += 1f)
-            {
-                float z1 = Mathf.Min(z + 1f, Mathf.Min(z0 + seritEni, hz)), a = SahaYariEni(z, hx, hz), b = SahaYariEni(z1, hx, hz);
-                Dortgen(kose, ucgen, new Vector3(-a, 0.03f, z), new Vector3(a, 0.03f, z), new Vector3(b, 0.03f, z1), new Vector3(-b, 0.03f, z1));
-            }
+        for (float z = -hz; z < hz; z += seritEni * 2f)
+            Serit(kose, ucgen, -hx, hx, z, Mathf.Min(z + seritEni, hz), 0.03f);
         Parca("CimSeritleri", kose, ucgen, acikCim);
 
         kose.Clear();
         ucgen.Clear();
-        Bagla(kose, ucgen, Halka(-kalinlik, y), Halka(0f, y), Vector3.up);
-        Serit(kose, ucgen, -hx, hx, -kalinlik * 0.5f, kalinlik * 0.5f, y);                        // orta çizgi
-        Serit(kose, ucgen, -kaleYariEn, kaleYariEn, kaleCizgisi - kalinlik * 0.5f, kaleCizgisi + kalinlik * 0.5f, y);
-        const float cezaEni = 12f, cezaBoyu = 11f;
-        Serit(kose, ucgen, -cezaEni, cezaEni, kaleCizgisi - cezaBoyu, kaleCizgisi - cezaBoyu + kalinlik, y);
-        Serit(kose, ucgen, -cezaEni, -cezaEni + kalinlik, kaleCizgisi - cezaBoyu, kaleCizgisi, y);
-        Serit(kose, ucgen, cezaEni - kalinlik, cezaEni, kaleCizgisi - cezaBoyu, kaleCizgisi, y);
-        const int n = 48;
-        const float daire = 8f;
+        Cerceve(kose, ucgen, hx, -hz, hz, kalinlik, y);
+        Serit(kose, ucgen, -hx, hx, kaleCizgisi - kalinlik * 0.5f, kaleCizgisi + kalinlik * 0.5f, y);   // kale çizgisi
+        Cerceve(kose, ucgen, 13f, kaleCizgisi - penaltiMesafesi - 5f, kaleCizgisi, kalinlik, y);         // ceza alanı
+        Cerceve(kose, ucgen, 9f, kaleCizgisi - 6f, kaleCizgisi, kalinlik, y);                            // kale alanı
+
+        // penaltı noktasının çevresi
+        const int n = 32;
+        const float daire = 2.4f;
+        var nokta = new Vector3(0f, y, kaleCizgisi - penaltiMesafesi);
         for (int i = 0; i < n; i++)
         {
-            Quaternion a = Quaternion.Euler(0f, i * 360f / n, 0f), b = Quaternion.Euler(0f, (i + 1) * 360f / n, 0f);
-            Vector3 ust = Vector3.up * y, ileri = Vector3.forward;
-            Dortgen(kose, ucgen, a * ileri * daire + ust, a * ileri * (daire + kalinlik) + ust, b * ileri * (daire + kalinlik) + ust, b * ileri * daire + ust);
+            Vector3 a = Quaternion.Euler(0f, i * 360f / n, 0f) * Vector3.forward, b = Quaternion.Euler(0f, (i + 1) * 360f / n, 0f) * Vector3.forward;
+            Yuz(kose, ucgen, nokta + a * daire, nokta + a * (daire + kalinlik), nokta + b * (daire + kalinlik), nokta + b * daire, Vector3.up);
         }
         Parca("Cizgiler", kose, ucgen, cizgiRengi);
     }
 
-    float SahaYariEni(float z, float hx, float hz)
+    static void Cerceve(List<Vector3> kose, List<int> ucgen, float x, float z0, float z1, float kalinlik, float y)
     {
-        float tasma = Mathf.Clamp(Mathf.Abs(z) - (hz - koseYaricapi), 0f, koseYaricapi);
-        return hx - koseYaricapi + Mathf.Sqrt(koseYaricapi * koseYaricapi - tasma * tasma);
+        Serit(kose, ucgen, -x, x, z0, z0 + kalinlik, y);
+        Serit(kose, ucgen, -x, x, z1 - kalinlik, z1, y);
+        Serit(kose, ucgen, -x, -x + kalinlik, z0, z1, y);
+        Serit(kose, ucgen, x - kalinlik, x, z0, z1, y);
+    }
+
+    // Sınır: görünmez duvarın yerini gösteren alçak çit ve bayraklar
+    void CitKur()
+    {
+        var direkler = new List<Vector3>();
+        var direkUcgen = new List<int>();
+        var tirabzan = new List<Vector3>();
+        var tirabzanUcgen = new List<int>();
+        var direk = new Vector3(0.3f, citYuksekligi, 0.3f);
+        float aralik = Mathf.Max(1f, citAraligi);
+
+        for (int s = -1; s <= 1; s += 2)
+        {
+            for (float x = -yariEn; x <= yariEn + 0.1f; x += aralik) KutuEkle(direkler, direkUcgen, new Vector3(x, citYuksekligi * 0.5f, s * yariBoy), direk);
+            for (float z = -yariBoy; z <= yariBoy + 0.1f; z += aralik) KutuEkle(direkler, direkUcgen, new Vector3(s * yariEn, citYuksekligi * 0.5f, z), direk);
+            for (int kat = 1; kat <= 2; kat++)
+            {
+                float y = citYuksekligi * (kat * 0.45f);
+                KutuEkle(tirabzan, tirabzanUcgen, new Vector3(0f, y, s * yariBoy), new Vector3(yariEn * 2f, 0.12f, 0.12f));
+                KutuEkle(tirabzan, tirabzanUcgen, new Vector3(s * yariEn, y, 0f), new Vector3(0.12f, 0.12f, yariBoy * 2f));
+            }
+        }
+        Parca("CitDirekleri", direkler, direkUcgen, kenarRengi);
+        Parca("CitTirabzani", tirabzan, tirabzanUcgen, cizgiRengi);
+
+        for (int sx = -1; sx <= 1; sx += 2)
+            for (int sz = -1; sz <= 1; sz++)
+                MiniDart.CarpismaKapat(koy("BayrakDirek01", merkez + new Vector3(sx * (yariEn + 0.8f), 0f, sz * (yariBoy + 0.8f)), 0f));
+    }
+
+    // Zemin, görünmez duvarlar ve tavan: Storky de top da çarpar
+    void DuvarKur()
+    {
+        var g = new GameObject("SahaCarpismasi");
+        g.transform.SetParent(transform, false);
+        g.transform.SetPositionAndRotation(merkez, Quaternion.identity);
+        float d = duvarKalinligi, en = (yariEn + d) * 2f, boy = (yariBoy + d) * 2f, h = tavanYuksekligi;
+        Kutu(g, new Vector3(0f, -d * 0.5f, 0f), new Vector3(en, d, boy));
+        Kutu(g, new Vector3(0f, h + d * 0.5f, 0f), new Vector3(en, d, boy));
+        for (int s = -1; s <= 1; s += 2)
+        {
+            Kutu(g, new Vector3(s * (yariEn + d * 0.5f), h * 0.5f, 0f), new Vector3(d, h, boy));
+            Kutu(g, new Vector3(0f, h * 0.5f, s * (yariBoy + d * 0.5f)), new Vector3(en, h, d));
+        }
     }
 
     // Kale: model görünür; direk, üst direk ve file çarpışması yalnızca top içindir
     void KaleKur()
     {
-        CarpismaKapat(koy("Kale01", merkez + new Vector3(0f, 0f, kaleCizgisi), 180f));
+        MiniDart.CarpismaKapat(koy("Kale01", merkez + new Vector3(0f, 0f, kaleCizgisi), 180f));
 
         var g = new GameObject("KaleCarpismasi") { layer = 2 };
         g.transform.SetParent(transform, false);
@@ -326,33 +343,11 @@ public class MiniTop : MiniOyun, LeylekHareket.ISurucu
         c.size = boyut;
     }
 
-    // Top sahadan çıkmasın: görünmez duvar ve tavan (katman 2, Storky geçer)
-    void DuvarKur()
-    {
-        const float tavan = 30f;
-        var kose = new List<Vector3>();
-        var ucgen = new List<int>();
-        var alt = Halka(egimGenisligi, egimYuksekligi);
-        var ust = Halka(egimGenisligi, tavan);
-        for (int i = 0; i < alt.Count; i++)
-        {
-            int j = (i + 1) % alt.Count;
-            var iceri = new Vector3(-alt[i].x - alt[j].x, 0f, -alt[i].z - alt[j].z);
-            Ucgen(kose, ucgen, alt[i], alt[j], ust[j], iceri);
-            Ucgen(kose, ucgen, alt[i], ust[j], ust[i], iceri);
-        }
-        var g = new GameObject("TopDuvari") { layer = 2 };
-        g.transform.SetParent(transform, false);
-        g.transform.SetPositionAndRotation(merkez, Quaternion.identity);
-        g.AddComponent<MeshCollider>().sharedMesh = MeshYap("TopDuvari", kose, ucgen);
-        Kutu(g, new Vector3(0f, tavan + 0.5f, 0f), new Vector3(yariEn * 2f + 4f, 1f, yariBoy * 2f + 4f));
-    }
-
     void TopKur()
     {
         var g = new GameObject("TopGovdesi") { layer = 2 };
         g.transform.SetParent(transform, false);
-        g.transform.SetPositionAndRotation(merkez + Vector3.up * topYaricapi, Quaternion.identity);
+        g.transform.SetPositionAndRotation(PenaltiNoktasi(), Quaternion.identity);
         top = g.transform;
 
         topFizigi = new PhysicsMaterial("DevTop") { bounciness = sekme, dynamicFriction = 0.4f, staticFriction = 0.4f, bounceCombine = PhysicsMaterialCombine.Maximum };
@@ -370,28 +365,42 @@ public class MiniTop : MiniOyun, LeylekHareket.ISurucu
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
 
         GameObject gorsel = koy("DevTop01", top.position, 0f);
-        CarpismaKapat(gorsel);
+        MiniDart.CarpismaKapat(gorsel);
         topGorseli = gorsel.transform;
         topGorseli.SetParent(top, true);
         topGorseli.localPosition = Vector3.zero;
         gorselOlcegi = topGorseli.localScale;
     }
 
+    Vector3 PenaltiNoktasi() => merkez + new Vector3(0f, topYaricapi, kaleCizgisi - penaltiMesafesi);
+
+    // Kaleci: büyütülmüş insan; atlayışı kodla canlandırılır, Storky'ye katı değildir
+    void KaleciKur()
+    {
+        GameObject g = koy(kaleciKalibi, merkez + new Vector3(0f, 0f, kaleCizgisi - kaleciOnu), 180f);
+        MiniDart.CarpismaKapat(g);
+        kaleci = g.transform;
+        kaleci.localScale *= kaleciOlcegi;
+        kaleciKisi = g.GetComponent<Koylu>();
+        if (kaleciKisi == null) return;
+        kaleciKisi.gorunmeMesafesi = 900f;
+        kaleciKisi.sohbetEsi = null;
+        kaleciKisi.selamVerir = false;
+        kaleciKisi.araHareketler = new string[0];
+        kaleciKisi.DurusVer("Bekleme");
+        kaleciKisi.UcanYap();
+    }
+
     void OmarKur()
     {
-        GameObject g = koy("Omar01", merkez + new Vector3(0f, 0f, kaleCizgisi - omarOnu), 180f);
-        CarpismaKapat(g);
-        omarYeri = g.transform;
+        var yer = new Vector3(omarYeri.x, 0f, omarYeri.y);
+        Vector3 bak = PenaltiNoktasi() - merkez - yer;
+        GameObject g = koy("Omar01", merkez + yer, Mathf.Atan2(bak.x, bak.z) * Mathf.Rad2Deg);
+        MiniDart.CarpismaKapat(g);
         omar = g.GetComponent<LeylekNpc>();
         if (omar == null) return;
         omar.gorunmeMesafesi = 900f;
         omar.sohbetEsi = null;
-        omar.UcanYap();
-    }
-
-    void Start()
-    {
-        if (omar != null) omar.TavirDegistir(LeylekNpc.Tavir.Ucus);
     }
 
     // Çim düz renk olduğundan topun ve Storky'nin yüksekliği gölgeden okunur
@@ -418,48 +427,43 @@ public class MiniTop : MiniOyun, LeylekHareket.ISurucu
         ucgen.Add(n + 2);
     }
 
-    static void Dortgen(List<Vector3> kose, List<int> ucgen, Vector3 a, Vector3 b, Vector3 c, Vector3 d)
+    static void Yuz(List<Vector3> kose, List<int> ucgen, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 yon)
     {
-        Ucgen(kose, ucgen, a, b, c, Vector3.up);
-        Ucgen(kose, ucgen, a, c, d, Vector3.up);
+        Ucgen(kose, ucgen, a, b, c, yon);
+        Ucgen(kose, ucgen, a, c, d, yon);
     }
 
     static void Serit(List<Vector3> kose, List<int> ucgen, float x0, float x1, float z0, float z1, float y) =>
-        Dortgen(kose, ucgen, new Vector3(x0, y, z0), new Vector3(x1, y, z0), new Vector3(x1, y, z1), new Vector3(x0, y, z1));
+        Yuz(kose, ucgen, new Vector3(x0, y, z0), new Vector3(x1, y, z0), new Vector3(x1, y, z1), new Vector3(x0, y, z1), Vector3.up);
 
-    static void Bagla(List<Vector3> kose, List<int> ucgen, List<Vector3> a, List<Vector3> b, Vector3 yuz)
+    static void KutuEkle(List<Vector3> kose, List<int> ucgen, Vector3 orta, Vector3 boyut)
     {
-        for (int i = 0; i < a.Count; i++)
-        {
-            int j = (i + 1) % a.Count;
-            Ucgen(kose, ucgen, a[i], a[j], b[j], yuz);
-            Ucgen(kose, ucgen, a[i], b[j], b[i], yuz);
-        }
+        Vector3 yari = boyut * 0.5f;
+        for (int eksen = 0; eksen < 3; eksen++)
+            for (int s = -1; s <= 1; s += 2)
+            {
+                Vector3 n = Vector3.zero, a = Vector3.zero, b = Vector3.zero;
+                int u = (eksen + 1) % 3, v = (eksen + 2) % 3;
+                n[eksen] = s;
+                a[u] = yari[u];
+                b[v] = yari[v];
+                Vector3 c = orta + n * yari[eksen];
+                Yuz(kose, ucgen, c - a - b, c + a - b, c + a + b, c - a + b, n);
+            }
     }
 
-    static void Ekle(List<Vector3> kose, List<int> ucgen, List<Vector3> ekKose, List<int> ekUcgen)
-    {
-        int n = kose.Count;
-        kose.AddRange(ekKose);
-        foreach (int i in ekUcgen) ucgen.Add(n + i);
-    }
-
-    Mesh MeshYap(string ad, List<Vector3> kose, List<int> ucgen)
+    GameObject Parca(string ad, List<Vector3> kose, List<int> ucgen, Color renk)
     {
         var m = new Mesh { name = ad };
         m.SetVertices(kose);
         m.SetTriangles(ucgen, 0);
         m.RecalculateBounds();
         meshler.Add(m);
-        return m;
-    }
 
-    GameObject Parca(string ad, List<Vector3> kose, List<int> ucgen, Color renk)
-    {
         var g = new GameObject(ad, typeof(MeshFilter), typeof(MeshRenderer));
         g.transform.SetParent(transform, false);
         g.transform.SetPositionAndRotation(merkez, Quaternion.identity);
-        g.GetComponent<MeshFilter>().sharedMesh = MeshYap(ad, kose, ucgen);
+        g.GetComponent<MeshFilter>().sharedMesh = m;
         var r = g.GetComponent<MeshRenderer>();
         r.sharedMaterial = halkaMalzemesi;
         r.shadowCastingMode = ShadowCastingMode.Off;
@@ -468,219 +472,281 @@ public class MiniTop : MiniOyun, LeylekHareket.ISurucu
         return g;
     }
 
-    static void CarpismaKapat(GameObject g)
+    // Atış: top noktaya, kaleci ortaya, Storky koşu yerine
+    void YeniAtis()
     {
-        foreach (Collider c in g.GetComponentsInChildren<Collider>()) c.enabled = false;
+        atis++;
+        vuruldu = kaleciDegdi = false;
+        sonucBekleme = 0f;
+        atisKalan = atisSuresi;
+
+        Vector3 nokta = PenaltiNoktasi();
+        rb.linearVelocity = rb.angularVelocity = Vector3.zero;
+        rb.position = nokta;
+        top.SetPositionAndRotation(nokta, Quaternion.identity);
+
+        kaleciOrta = new Vector3(0f, KaleciYariBoy, kaleCizgisi - kaleciOnu);
+        kaleciYatis = 0f;
+        KaleciYerlestir();
+
+        leylek.Yerlestir(merkez + new Vector3(0f, 0f, kaleCizgisi - penaltiMesafesi - kosuMesafesi), 0f);
+        kamera.SahnedenCik(true);
+        kamera.IsinlanmayaUy(0f);
+        giris.ZiplamaTuket();           // önceki atıştan kalan basış hemen zıplatmasın
+        oncekiStorky = leylek.Merkez;
+
+        HedefYaz(0);
+        ekran.SureVer(atisKalan);
     }
 
-    // Sürüş: geri sayımda yerinde tutar; sahadan çok uzaklaşınca ortaya çevirir
-    public void Sur(float dt, ref Vector3 konum, ref float yaw, ref float pitch, ref float yatis, ref float hiz)
+    void HedefYaz(int hizKademesi)
     {
-        pitch = 0f;
-        if (!donuyor)
-        {
-            konum = baslangic;
-            yaw = 0f;
-            yatis = 0f;
-            hiz = baslamaHizi;
-            return;
-        }
-        Vector3 d = merkez - konum;
-        float hedefYon = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, fark = Mathf.DeltaAngle(yaw, hedefYon);
-        yaw = Mathf.MoveTowardsAngle(yaw, hedefYon, 110f * dt);
-        yatis = Mathf.MoveTowards(yatis, Mathf.Clamp(fark, -35f, 35f), 120f * dt);
-        hiz = Mathf.MoveTowards(hiz, 18f, 14f * dt);
-        konum += Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * (hiz * dt);
-        konum.y = Mathf.MoveTowards(konum.y, merkez.y + 8f, 12f * dt);
-    }
-
-    // Top fiziği: yer çekimi, yuvarlanma sürtünmesi, Omar ve gol
-    void FixedUpdate()
-    {
-        if (!kuruldu) return;
-        Vector3 p = rb.position - merkez, v = rb.linearVelocity;
-        rb.AddForce(Vector3.down * topYercekimi, ForceMode.Acceleration);
-        if (p.y < topYaricapi + 0.2f) rb.AddForce(new Vector3(-v.x, 0f, -v.z) * topSurtunmesi, ForceMode.Acceleration);
-        if (!oynaniyor || golBekleme > 0f) return;
-
-        if (p.z > kaleCizgisi + 0.3f && p.z < kaleCizgisi + kaleDerinligi + 0.5f && Mathf.Abs(p.x) < kaleYariEn && p.y < kaleYuksekligi) Gol();
-        else OmarCarpmasi(p, v);
-    }
-
-    void OmarCarpmasi(Vector3 p, Vector3 v)
-    {
-        var govde = new Vector3(omarX, omarY + 0.7f, kaleCizgisi - omarOnu);
-        Vector3 fark = p - govde;
-        float uzak = fark.magnitude;
-        if (uzak > topYaricapi + omarErisimi || uzak < 0.01f || p.z >= kaleCizgisi) return;
-        Vector3 n = fark / uzak;
-        float yaklasma = Vector3.Dot(v, n);
-        if (yaklasma >= 0f) return;
-
-        bool sut = v.z > 4f;
-        v -= n * (1.7f * yaklasma);
-        v.z = Mathf.Min(v.z, -5f);      // topu kaleden uzaklaştırır
-        rb.linearVelocity = v;
-        sonDokunus = Time.time;
-        if (sut && Time.time - sonKurtaris > 1.5f) Kurtaris();
+        gosterilenHiz = hizKademesi;
+        ekran.HedefVer(hedefAnahtarlari[hizKademesi], rb.position + Vector3.up * (topYaricapi + 1f), atis, atisSayisi);
     }
 
     // Akış (LeylekHareket'ten sonra, kameradan önce)
     void LateUpdate()
     {
         if (!kuruldu) return;
-        float dt = Mathf.Min(Time.deltaTime, 0.05f);
+        float dt = Time.deltaTime;
         if (dt > 0f)
         {
-            OmarGuncelle(dt);
+            KaleciGuncelle();
             if (oynaniyor) Oyna(dt);
+            YanmazAyarla();
             oncekiStorky = leylek.Merkez;
             vurusNabzi = Mathf.MoveTowards(vurusNabzi, 0f, 5f * dt);
             topGorseli.localScale = gorselOlcegi * (1f + 0.14f * vurusNabzi);
             GolgeleriGuncelle();
         }
-        EkranGuncelle();
+        // uçuş ipuçları (GorevYonetici) oyun sırasında görünmesin
+        ekran.IpucuVer(!Bitti && atis == 1 && !vuruldu ? "mini.3.ipucu" : null);
     }
 
     void Oyna(float dt)
     {
-        oynananSure += dt;
-        kalan = Mathf.Max(0f, kalan - Time.deltaTime);
-        if (kalan <= 0f) { Bit(); return; }
-
-        SahaDisiDenetle();
-        if (golBekleme > 0f)
+        if (sonucBekleme > 0f)
         {
-            golBekleme -= dt;
-            if (golBekleme <= 0f) TopOrtaya();
+            sonucBekleme -= dt;
+            if (sonucBekleme > 0f) return;
+            if (atis < atisSayisi) YeniAtis();
+            else Bit();
             return;
         }
-        VurusDenetle(dt);
-        SikismaDenetle();
+        if (SahaDisinda(leylek.transform.position - merkez)) { Sonuclandir(Sonuc.Iska); return; }
+
+        if (!vuruldu)
+        {
+            atisKalan -= dt;
+            ekran.SureVer(Mathf.Max(0f, atisKalan), atisKalan <= 4f);
+            if (atisKalan <= 0f) { Sonuclandir(Sonuc.Iska); return; }
+            VurusDenetle();
+            if (!vuruldu) HizGoster();
+            return;
+        }
+
+        vurusGecen += dt;
+        Vector3 p = rb.position - merkez;
+        bool disarida = p.y < -3f || p.z > kaleCizgisi + kaleDerinligi + 1f
+            || p.z > kaleCizgisi + topYaricapi && (Mathf.Abs(p.x) >= kaleYariEn || p.y >= kaleYuksekligi);
+        bool durdu = vurusGecen > 0.6f && rb.linearVelocity.sqrMagnitude < durmaHizi * durmaHizi;
+        if (disarida || durdu || vurusGecen >= vurusSonrasiSure) Sonuclandir(kaleciDegdi ? Sonuc.Kurtaris : Sonuc.Iska);
     }
 
     void Bit()
     {
         oynaniyor = false;
-        if (donuyor && ReferenceEquals(leylek.surucu, this)) leylek.surucu = null;
-        donuyor = false;
         Bitti = true;
-        ekran.SureVer(0f, true);
         ekran.HedefVer(null, null);
-        ekran.Buyuk(Metinler.Al("mini.3.sure"), 1.1f);
+        ekran.SureVer(null);
     }
 
-    // Vuruş: Storky'nin bu karede aldığı yol topa yaklaştıysa, hızına ve topa göre yerine göre itilir
-    void VurusDenetle(float dt)
+    // Duvar, tavan ve top yakınında ya da top vurulduktan sonra çarpınca seker; onun dışında kapaklanabilir
+    void YanmazAyarla()
     {
-        if (Time.time - sonVurus < vurusBekleme) return;
-        Vector3 simdi = leylek.Merkez, yol = simdi - oncekiStorky;
-        if (yol.sqrMagnitude > 25f) return;     // ışınlanma
-        Vector3 topYeri = rb.position;
-        float t = Mathf.Clamp01(Vector3.Dot(topYeri - oncekiStorky, yol) / Mathf.Max(0.0001f, yol.sqrMagnitude));
-        Vector3 fark = topYeri - (oncekiStorky + yol * t);
-        float uzak = fark.magnitude;
-        if (uzak > vurusUzakligi) return;
-
-        Vector3 storkyHizi = yol / dt, n = uzak > 0.05f ? fark / uzak : Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.forward;
-        if (Vector3.Dot(storkyHizi - rb.linearVelocity, n) < 0.3f) return;     // birbirinden uzaklaşıyorlar
-        Vur(n, storkyHizi, topYeri - merkez);
+        Vector3 p = leylek.Merkez - merkez;
+        bool duvarda = Mathf.Abs(p.x) > yariEn - duvarPayi || Mathf.Abs(p.z) > yariBoy - duvarPayi || p.y > tavanYuksekligi - duvarPayi;
+        bool topta = (leylek.Merkez - rb.position).sqrMagnitude < korumaUzakligi * korumaUzakligi;
+        leylek.yanmaz = duvarda || topta || vuruldu || sonucBekleme > 0f || Bitti;
     }
 
-    void Vur(Vector3 n, Vector3 storkyHizi, Vector3 topYeri)
+    void Yandim()
     {
-        float s = storkyHizi.magnitude;
-        Vector3 yon = s > 0.5f ? n * 0.6f + storkyHizi / s * 0.4f : n;
-        Vector3 duz = new Vector3(yon.x, 0f, yon.z).normalized;
-        Vector3 kaleye = new Vector3(-topYeri.x, 0f, kaleCizgisi + kaleDerinligi * 0.5f - topYeri.z).normalized;
-        duz = Vector3.Lerp(duz, kaleye, kaleYardimi).normalized;
-
-        float guc = Mathf.Clamp(s * vurusCarpani + 2.5f, 5f, enSertVurus);
-        // yavaş yürüyerek dokunuş yuvarlar; burun yukarıdayken vurmak aşırtır
-        float yukari = leylek.AnlikDurum == LeylekHareket.Durum.Yerde ? 0.04f
-            : Mathf.Lerp(0.05f, 0.2f, Mathf.InverseLerp(6f, 30f, s)) + Mathf.Clamp(yon.y, 0f, 0.5f) * 0.5f + Mathf.Clamp01(leylek.Pitch / 50f) * 0.4f;
-
-        rb.linearVelocity = duz * guc + Vector3.up * (guc * Mathf.Min(yukari, 0.55f));
-        rb.angularVelocity = Vector3.Cross(Vector3.up, duz) * (guc / topYaricapi);
-        sonVurus = sonDokunus = Time.time;
-        vurusNabzi = Mathf.InverseLerp(4f, 24f, guc);
-        if (s > 16f) ekran.Buyuk(Metinler.Al("mini.3.vurus"), 0.55f);
+        if (oynaniyor && !vuruldu) Sonuclandir(Sonuc.Iska);
     }
 
-    void Gol()
+    // Vuruştan önce: topa doğru uçarken o anki hız kaç gol eder
+    void HizGoster()
     {
-        Puan++;
-        puanYazisi = Puan.ToString();
-        golBekleme = golBeklemesi;
-        rb.linearVelocity *= 0.25f;
-        ekran.Buyuk(Metinler.Al("mini.3.gol"), 1.4f);
-        if (omar != null) omar.Oynat("Donakalma");
-        bool hizlandi = hizlanmaGolu > 0 && Puan % hizlanmaGolu == 0 && omarHizi + (Puan / hizlanmaGolu - 1) * omarHizArtisi < omarEnCokHiz;
-        ekran.Altyazi("kisi.omar", hizlandi ? "mini.3.omar.hizli" : golSozu++ % 2 == 0 ? "mini.3.omar.gol1" : "mini.3.omar.gol2", 3f);
-    }
-
-    void Kurtaris()
-    {
-        sonKurtaris = Time.time;
-        ekran.Buyuk(Metinler.Al("mini.3.kurtaris"), 0.9f);
-        if (omar != null) omar.Oynat("GagaTakirdatma");
-        ekran.Altyazi("kisi.omar", kurtarisSozu++ % 2 == 0 ? "mini.3.omar.kurtaris1" : "mini.3.omar.kurtaris2", 2.5f);
-    }
-
-    void TopOrtaya()
-    {
-        golBekleme = 0f;
-        Vector3 yer = merkez + Vector3.up * (topYaricapi + 4f);
-        rb.linearVelocity = rb.angularVelocity = Vector3.zero;
-        rb.position = yer;
-        top.position = yer;
-        sonDokunus = Time.time;
-    }
-
-    // Kenarda ya da kalenin yanında dokunulmadan kalan, sahadan taşan top ortaya döner
-    void SikismaDenetle()
-    {
-        Vector3 p = rb.position - merkez;
-        if (p.y < -3f || KenaraUzaklik(p) > egimGenisligi + 1f) { TopOrtaya(); return; }
-        bool kenarda = KenaraUzaklik(p) > -3f || p.z > kaleCizgisi - 1f && Mathf.Abs(p.x) > kaleYariEn;
-        if (kenarda && Time.time - sonDokunus > sikismaSuresi && rb.linearVelocity.sqrMagnitude < 16f) TopOrtaya();
-    }
-
-    void SahaDisiDenetle()
-    {
-        Vector3 p = leylek.transform.position - merkez;
-        if (!donuyor)
+        int kademe = 0;
+        LeylekHareket.Durum d = leylek.AnlikDurum;
+        if (d == LeylekHareket.Durum.Ucus || d == LeylekHareket.Durum.Kalkis)
         {
-            float disarida = new Vector2(Mathf.Max(0f, Mathf.Abs(p.x) - yariEn), Mathf.Max(0f, Mathf.Abs(p.z) - yariBoy)).magnitude;
-            if (disarida <= donusUzakligi) return;
-            donuyor = true;
-            leylek.surucu = this;
-            ekran.Buyuk(Metinler.Al("mini.3.geri"), 1.2f);
+            Vector3 topa = rb.position - leylek.Merkez;
+            topa.y = 0f;
+            if (Vector3.Dot(Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.forward, topa) > 0f) kademe = GolDegeri(Mathf.Abs(leylek.Hiz));
         }
-        else if (Mathf.Abs(p.x) < yariEn - egimGenisligi && Mathf.Abs(p.z) < yariBoy - egimGenisligi)
-        {
-            donuyor = false;
-            if (ReferenceEquals(leylek.surucu, this)) leylek.surucu = null;
-        }
+        if (kademe != gosterilenHiz) HedefYaz(kademe);
     }
 
-    // Kaleci: topu gecikmeyle izler, gol sayısıyla hızlanır
-    void OmarGuncelle(float dt)
+    int GolDegeri(float hiz) => hiz >= golEsikleri.y ? 3 : hiz >= golEsikleri.x ? 2 : 1;
+
+    // Vuruş: Storky'nin bu karede aldığı yol topa değdi mi
+    void VurusDenetle()
     {
-        Vector3 p = rb.position - merkez;
-        float k = 1f - Mathf.Exp(-dt / Mathf.Max(0.01f, omarGecikmesi));
-        float sinir = kaleYariEn - 1f;
-        izlenenX = Mathf.Lerp(izlenenX, Mathf.Clamp(p.x, -sinir, sinir), k);
-        izlenenY = Mathf.Lerp(izlenenY, Mathf.Clamp(p.y - topYaricapi, 0f, omarEnYuksek), k);
+        if (leylek.AnlikDurum == LeylekHareket.Durum.Kapaklanma) return;
+        Vector3 simdi = leylek.Merkez, yol = simdi - oncekiStorky, topYeri = rb.position;
+        float yolKare = yol.sqrMagnitude;
+        if (yolKare < 1e-6f || yolKare > 25f) return;        // duruyor ya da ışınlandı
+        if (Vector3.Dot(yol, topYeri - oncekiStorky) <= 0f) return;     // uzaklaşıyor
+        float t = Mathf.Clamp01(Vector3.Dot(topYeri - oncekiStorky, yol) / yolKare);
+        if ((topYeri - (oncekiStorky + yol * t)).sqrMagnitude > vurusUzakligi * vurusUzakligi) return;
 
-        float hiz = Mathf.Min(omarEnCokHiz, omarHizi + omarHizArtisi * (hizlanmaGolu > 0 ? Puan / hizlanmaGolu : 0));
-        if (!oynaniyor || golBekleme > 0f) hiz = 0f;
-        float x = Mathf.MoveTowards(omarX, izlenenX, hiz * dt), yanHiz = (x - omarX) / dt;
-        omarX = x;
-        omarY = Mathf.MoveTowards(omarY, izlenenY, hiz * 0.5f * dt);
-        omarYeri.SetPositionAndRotation(merkez + new Vector3(omarX, omarY + 0.1f + Mathf.Sin(Time.time * 4f) * 0.08f, kaleCizgisi - omarOnu), Quaternion.Euler(0f, 180f, yanHiz * 3f));
+        float hiz = Mathf.Abs(leylek.Hiz);
+        if (hiz < 1f) return;
+        Vector3 yon = yol.normalized;
+        // uçuş çizgisinin topun merkezine göre kaçığı: kare hızından bağımsız
+        Vur(yon, Vector3.ProjectOnPlane(topYeri - simdi, yon), hiz);
     }
 
+    // Topun yönü: uçuş yönü ve topun neresinden değildiği; kaleye yakınsa hafif yardım
+    void Vur(Vector3 ucusYonu, Vector3 kacik, float hiz)
+    {
+        Vector3 duz = new Vector3(ucusYonu.x, 0f, ucusYonu.z);
+        duz = duz.sqrMagnitude > 1e-4f ? duz.normalized : Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.forward;
+        var sag = new Vector3(duz.z, 0f, -duz.x);
+        float yan = Mathf.Clamp(Vector3.Dot(kacik, sag) / vurusUzakligi, -1f, 1f);
+        float alt = Mathf.Clamp(kacik.y / vurusUzakligi, -1f, 1f);
+
+        Vector3 p = rb.position - merkez;
+        float aci = Mathf.Atan2(duz.x, duz.z) * Mathf.Rad2Deg + yan * yanSapma;
+        float fark = Mathf.DeltaAngle(aci, Mathf.Atan2(-p.x, kaleCizgisi - p.z) * Mathf.Rad2Deg);
+        if (Mathf.Abs(fark) <= yardimAcisi) aci += fark * yardimOrani;
+
+        float yukselme = 0f;
+        if (hiz >= zayifHizi)
+        {
+            float ucusAcisi = Mathf.Asin(Mathf.Clamp(ucusYonu.y, -1f, 1f)) * Mathf.Rad2Deg;
+            yukselme = Mathf.Clamp(temelYukselme + alt * dikSapma + ucusAcisi * ucusAcisiPayi, yukselmeSiniri.x, yukselmeSiniri.y);
+        }
+
+        float guc = Mathf.Min(hiz * hizCarpani, enSertVurus);
+        rb.linearVelocity = Quaternion.Euler(-yukselme, aci, 0f) * Vector3.forward * guc;
+        rb.angularVelocity = Vector3.Cross(Vector3.up, Quaternion.Euler(0f, aci, 0f) * Vector3.forward) * (guc / topYaricapi);
+
+        vuruldu = true;
+        vurusHizi = hiz;
+        vurusGecen = 0f;
+        vurusNabzi = Mathf.InverseLerp(4f, 30f, guc);
+        KaleciAtla();
+        ekran.HedefVer(hedefAnahtarlari[0], null, atis, atisSayisi);
+        ekran.SureVer(null);
+    }
+
+    void Sonuclandir(Sonuc sonuc)
+    {
+        if (!oynaniyor || sonucBekleme > 0f) return;
+        sonucBekleme = sonucSuresi;
+        ekran.SureVer(null);
+
+        if (sonuc == Sonuc.Gol)
+        {
+            int gol = GolDegeri(vurusHizi);
+            Puan += gol;
+            ekran.PuanVer("mini.3.sayac", Puan.ToString());
+            ekran.Buyuk(string.Format(Metinler.Al("mini.3.gol"), gol), sonucSuresi);
+            if (omar != null) omar.Oynat("Sevinc");
+            if (kaleciKisi != null) kaleciKisi.Oynat("EtrafaBakma");
+            OmarSoyle(gol == 3 ? "mini.3.omar.gol3" : golSozu++ % 2 == 0 ? "mini.3.omar.gol1" : "mini.3.omar.gol2");
+        }
+        else if (sonuc == Sonuc.Kurtaris)
+        {
+            ekran.Buyuk(Metinler.Al("mini.3.kurtaris"), sonucSuresi);
+            if (omar != null) omar.Oynat("GagaTakirdatma");
+            if (kaleciKisi != null) kaleciKisi.Oynat("Selam");
+            OmarSoyle(kurtarisSozu++ % 2 == 0 ? "mini.3.omar.kurtaris1" : "mini.3.omar.kurtaris2");
+        }
+        else
+        {
+            ekran.Buyuk(Metinler.Al("mini.3.iska"), sonucSuresi);
+            if (omar != null) omar.Oynat("Donakalma");
+            OmarSoyle(iskaSozu++ % 2 == 0 ? "mini.3.omar.iska1" : "mini.3.omar.iska2");
+        }
+    }
+
+    void OmarSoyle(string anahtar) => ekran.Altyazi("kisi.omar", anahtar, 3f);
+
+    // Kaleci: vuruşta rastgele bir yana (sol, orta, sağ) alçak ya da yüksek atlar
+    float KaleciYariBoy => kaleciBoyu * kaleciOlcegi * 0.5f;
+
+    void KaleciAtla()
+    {
+        int yon = Random.Range(-1, 2);
+        bool yuksek = Random.value < 0.5f;
+        // ortada: alçakta çömelir, yüksekte zıplar
+        float y = yuksek ? yuksekDalis : yon == 0 ? KaleciYariBoy - 0.4f : alcakDalis;
+        dalisCikisi = kaleciOrta;
+        dalisHedefi = new Vector3(yon * dalisYani, y, kaleciOrta.z);
+        dalisHedefYatisi = yon * (yuksek ? yuksekYatis : alcakYatis);
+        dalisBasi = Time.time + tepkiSuresi;
+    }
+
+    void KaleciGuncelle()
+    {
+        if (vuruldu)
+        {
+            float k = Mathf.Clamp01((Time.time - dalisBasi) / Mathf.Max(0.01f, dalisSuresi));
+            k *= 2f - k;
+            kaleciOrta = Vector3.Lerp(dalisCikisi, dalisHedefi, k);
+            kaleciYatis = dalisHedefYatisi * k;
+        }
+        else if (oynaniyor && sonucBekleme <= 0f)
+            kaleciOrta = new Vector3(Mathf.Sin(Time.time * 1.7f) * kaleciSalinimi, KaleciYariBoy + Mathf.Abs(Mathf.Sin(Time.time * 5f)) * 0.12f, kaleCizgisi - kaleciOnu);
+        KaleciYerlestir();
+    }
+
+    // Kalıbın kökü ayaklarındadır; gövde ortası çevresinde yana yatırılır (+: +x yanına)
+    void KaleciYerlestir()
+    {
+        Quaternion egim = Quaternion.AngleAxis(-kaleciYatis, Vector3.forward);
+        kaleci.SetPositionAndRotation(merkez + kaleciOrta - egim * Vector3.up * KaleciYariBoy, egim * Quaternion.Euler(0f, 180f, 0f));
+    }
+
+    // Ayaktan ele uzanan çizgiye yeterince yaklaşan top: yavaşsa kurtarılır, çok hızlıysa elinden kayar
+    void KaleciTemasi(Vector3 p)
+    {
+        Vector3 eksen = Quaternion.AngleAxis(-kaleciYatis, Vector3.forward) * Vector3.up;
+        Vector3 a = kaleciOrta - eksen * KaleciYariBoy, ab = eksen * (KaleciYariBoy * 2f + elUzantisi);
+        float t = Mathf.Clamp01(Vector3.Dot(p - a, ab) / ab.sqrMagnitude), erisim = topYaricapi + kolErisimi;
+        if ((p - a - ab * t).sqrMagnitude > erisim * erisim) return;
+
+        kaleciDegdi = true;
+        Vector3 v = rb.linearVelocity;
+        if (vurusHizi >= kurtarmaHizSiniri)
+        {
+            rb.linearVelocity = v * 0.85f;
+            return;
+        }
+        float yana = p.x >= kaleciOrta.x ? 4f : -4f;
+        rb.linearVelocity = new Vector3(v.x * 0.3f + yana, Mathf.Abs(v.y) * 0.3f + 3f, -Mathf.Max(4f, Mathf.Abs(v.z) * 0.3f));
+        Sonuclandir(Sonuc.Kurtaris);
+    }
+
+    // Top fiziği: yer çekimi, yuvarlanma sürtünmesi, gol ve kaleci
+    void FixedUpdate()
+    {
+        if (!kuruldu || rb == null) return;
+        Vector3 p = rb.position - merkez, v = rb.linearVelocity;
+        rb.AddForce(Vector3.down * topYercekimi, ForceMode.Acceleration);
+        if (p.y < topYaricapi + 0.2f) rb.AddForce(new Vector3(-v.x, 0f, -v.z) * topSurtunmesi, ForceMode.Acceleration);
+        if (!oynaniyor || !vuruldu || sonucBekleme > 0f) return;
+
+        if (p.z > kaleCizgisi + 0.2f && p.z < kaleCizgisi + kaleDerinligi + 0.5f && Mathf.Abs(p.x) < kaleYariEn && p.y < kaleYuksekligi) Sonuclandir(Sonuc.Gol);
+        else if (!kaleciDegdi) KaleciTemasi(p);
+    }
+
+    // Gölgeler
     void GolgeleriGuncelle()
     {
         Golge(topGolgesi, top.position, topYaricapi);
@@ -689,7 +755,7 @@ public class MiniTop : MiniOyun, LeylekHareket.ISurucu
 
     static void Golge(Transform golge, Vector3 yer, float r)
     {
-        // ~(1 << 2): top ve duvarlar gölge almaz
+        // ~(1 << 2): top ve kale gölge almaz
         if (!Physics.Raycast(yer, Vector3.down, out RaycastHit h, 40f, ~(1 << 2), QueryTriggerInteraction.Ignore))
         {
             golge.localScale = Vector3.zero;
@@ -697,15 +763,5 @@ public class MiniTop : MiniOyun, LeylekHareket.ISurucu
         }
         golge.SetPositionAndRotation(h.point + h.normal * 0.1f, Quaternion.FromToRotation(Vector3.up, h.normal));
         golge.localScale = Vector3.one * (r * Mathf.Lerp(1f, 0.55f, h.distance / 20f));
-    }
-
-    void EkranGuncelle()
-    {
-        // uçuş ipuçları (GorevYonetici) oyun sırasında görünmesin
-        ekran.IpucuVer(!Bitti && oynananSure < ipucuSuresi ? "mini.3.ipucu" : null);
-        if (Bitti) return;
-        ekran.PuanVer("mini.3.sayac", puanYazisi);
-        ekran.SureVer(kalan, oynaniyor && kalan <= 10f);
-        ekran.HedefVer("mini.3.hedef", top.position + Vector3.up * (topYaricapi + 1f));
     }
 }

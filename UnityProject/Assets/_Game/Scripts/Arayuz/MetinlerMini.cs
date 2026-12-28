@@ -7,7 +7,31 @@ public static class MetinlerMini
     {
         // Ortak
         ["mini.basla"] = "GO!",
-        ["etkilesim.mini"] = "Play",
+        ["mini.iptal.ust"] = "Mini game",
+        ["mini.iptal"] = "Cancelled. You flew too far away",
+        ["pip.seslen"] = "Hey! Tall guy! Over here!",
+        ["pip.1"] = "You're the new courier, right? I'm Pip. I run the games.",
+        ["pip.2"] = "What games?",
+        ["pip.3"] = "Four of them, one on each little island. Look for my flags on the map: darts, a canyon, a snake and a ball. Beat my scores and you get a medal.",
+        ["pip.4"] = "Who holds the records now?",
+        ["pip.5"] = "...Mine. All of them. I'm very good when nobody's watching.",
+        ["pip.sonra"] = "Four flags, four islands! Go on, I'll meet you there.",
+        ["mini.0.p1"] = "Bullseye! See the giant dart boards? You're the dart.",
+        ["mini.0.p2"] = "Fly to the glowing board and land on it. The closer to the middle, the more points. The boards get smaller as you go.",
+        ["mini.0.p3"] = "And if I miss?",
+        ["mini.0.p4"] = "You lose three seconds. You've got ninety. Off you go, dart!",
+        ["mini.1.p1"] = "Roll With It! The canyon flies at you, faster and faster.",
+        ["mini.1.p2"] = "Steer left and right to get past the rocks. Tilt too, if you need to turn harder. You can't go up or down.",
+        ["mini.1.p3"] = "How does it end?",
+        ["mini.1.p4"] = "With a rock, usually. The farther you get, the better.",
+        ["mini.2.p1"] = "Ribbon Snake! Grab the apples. Every apple makes your ribbon longer.",
+        ["mini.2.p2"] = "Don't touch the ribbon and stay inside the square. A golden apple is worth three, but it's gone in four seconds.",
+        ["mini.2.p3"] = "Can I go faster?",
+        ["mini.2.p4"] = "Sure! Everybody does. Right before they crash.",
+        ["mini.3.p1"] = "Big Kick! Five penalties. That beach ball, that goal, that very big keeper.",
+        ["mini.3.p2"] = "Run, take off and hit the ball with your whole body. One touch per kick. The faster you hit it, the more goals it's worth.",
+        ["mini.3.p3"] = "With my whole body?",
+        ["mini.3.p4"] = "Well, you don't have a foot for it. Look at those legs.",
 
         // Bullseye
         ["mini.0.ad"] = "Bullseye",
@@ -15,8 +39,8 @@ public static class MetinlerMini
         ["mini.0.ne"] = "Land dead center on giant dart boards. You have 90 seconds.",
         ["mini.0.kural"] = "Fly to the glowing board and land on it. Walking in doesn't count.\n"
             + "Your first touch scores: 10, 25, or 50 in the middle.\n"
-            + "A new board lights up right away. Boards shrink, then start to drift.\n"
-            + "Crash: no points, 3 seconds lost. Brake too early and the clock eats you.",
+            + "Three hits in, the boards start shrinking. Seven in, they drift too.\n"
+            + "Miss the board or crash: 3 seconds gone. Roofs are not boards.",
         ["mini.0.madalya"] = "Bronze 150 · Silver 250 · Gold 350",
         ["mini.0.soz.0"] = "Aim for the middle! It's the tiny part. The really tiny part.",
         ["mini.0.soz.0.kim"] = "kisi.pip",
@@ -29,18 +53,16 @@ public static class MetinlerMini
         ["mini.0.hedef"] = "Land on the glowing board",
         ["mini.0.puan"] = "Score",
         ["mini.0.bitti"] = "TIME!",
-        ["mini.0.yandi"] = "-3 s",
-        ["mini.0.iska"] = "MISS",
+        ["mini.0.yandi"] = "MISS -{0} s",
         ["mini.0.yuru"] = "No walking in! Fly up and land on it.",
         ["mini.0.ipucu"] = "{Fren}|Brake just before you touch down",
 
         // Roll With It
         ["mini.1.ad"] = "Roll With It",
         ["mini.1.yer"] = "Twisty Canyon",
-        ["mini.1.ne"] = "Three lanes. Air Roll left or right to dodge whatever is coming.",
-        ["mini.1.kural"] = "Storky flies by himself, always at the same height.\n"
-            + "Air Roll left or right to slide one lane over.\n"
-            + "You keep getting faster. One lane is always open.\n"
+        ["mini.1.ne"] = "Fly down the canyon and dodge whatever is coming.",
+        ["mini.1.kural"] = "Your height stays the same. Steer left and right as usual.\n"
+            + "You keep getting faster. There is always a gap.\n"
             + "One crash ends the run. Your distance is your score.",
         ["mini.1.madalya"] = "Bronze 500 m · Silver 1,200 m · Gold 2,500 m",
         ["mini.1.soz.0"] = "Rocks don't move. You do. That's the whole trick!",
@@ -51,10 +73,10 @@ public static class MetinlerMini
         ["mini.1.soz.2.kim"] = "kisi.omar",
         ["mini.1.soz.3"] = "You ran out of canyon! Where did you even go?",
         ["mini.1.soz.3.kim"] = "kisi.pip",
-        ["mini.1.hedef"] = "Dodge! One lane is always open",
+        ["mini.1.hedef"] = "Dodge! There is always a gap",
         ["mini.1.mesafe"] = "Distance",
         ["mini.1.metre"] = "{0} m",
         ["mini.1.carpti"] = "{0} m!",
-        ["mini.1.ipucu"] = "{RollSol}{RollSag}|Roll to change lanes",
+        ["mini.1.ipucu"] = "{yon}|Steer\n{RollSol}{RollSag}|Tilt and steer for a sharp turn",
     };
 }

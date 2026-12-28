@@ -50,6 +50,7 @@ Shader "Storky/Cim"
             float _YerSayisi;
             float4 _CimMesafe;    // x tam sıklık mesafesi, y bitiş mesafesi
             float4 _LeylekYeri;   // xyz konum, w etki yarıçapı
+            float4 _CimBosluk;    // xyz konum, w yarıçap: burada çim çıkmaz (yerdeki el ilanı); 0 ise boşluk yok
 
             struct Girdi
             {
@@ -84,6 +85,7 @@ Shader "Storky/Cim"
                 float uzak = distance(y.konum, _WorldSpaceCameraPos);
                 float siklik = saturate((_CimMesafe.y - uzak) / (_CimMesafe.y - _CimMesafe.x));
                 float boy = saturate((siklik - (g.id + 0.5) / _YerSayisi) * 6.0 + step(0.999, siklik));
+                boy *= saturate((distance(y.konum.xz, _CimBosluk.xz) - _CimBosluk.w) * 8.0 + 1.0);
 
                 float3 p = g.positionOS.xyz * lerp(0.75, 1.3, r2) * boy;
                 float s, k;

@@ -18,10 +18,9 @@ public partial class GorevYonetici
         IceKoy(evBaslangic);
         while (!bitti) yield return null;
         AdimaGec(fabrikaAdimi);
-        ekran.Bildir("gorev.ust", "gorev.1.ad", 1, anaSayisi);
     }
 
-    // Açılışta mektup kapının altından gelir; Storky evden çıkınca komodinin üstündedir (Safa, Oturum 48)
+    // Açılışta mektup kapının altından gelir; Storky okuyunca komodinin üstünde kalır (Safa, Oturum 48 ve 50)
     void MektupKoy()
     {
         Renderer mektup = null, komodin = null;
@@ -32,7 +31,6 @@ public partial class GorevYonetici
             else if (r.name.StartsWith("KusKomodin")) komodin = r;
         }
         if (mektup == null || komodin == null) return;
-        if (Simdi == acilisAdimi) { mektup.gameObject.SetActive(false); return; }
         Bounds b = komodin.bounds;
         mektup.transform.SetPositionAndRotation(new Vector3(b.center.x + 0.14f, b.max.y, b.center.z + 0.08f), Quaternion.Euler(0f, komodin.transform.eulerAngles.y + 12f, 0f));
     }
@@ -69,10 +67,10 @@ public partial class GorevYonetici
                 if (ic.name.StartsWith(k.name.Substring(0, 4))) ic.gameObject.SetActive(false);
     }
 
-    // Görev 1 · evden çık, fabrikaya uç, önüne kon, içeri gir, Omar'la konuş
+    // Görev 1 · dersler, evden çık, fabrikaya uç, önüne kon, içeri gir, Omar'la konuş
     IEnumerator Gorev1Fabrika()
     {
-        StartCoroutine(UcusDersi());
+        Coroutine ders = StartCoroutine(UcusDersi());
         Transform onu = Yer("FabrikaOnu");
         KapiGecisi kapi = Kapi(fabrikaSahnesi);
         while (true)
@@ -91,6 +89,10 @@ public partial class GorevYonetici
             if (fabrikayaKondu) HedefGoster("gorev.fabrikayaGir", kapi.transform.position, kapi.SimgeKonumu.y - kapi.transform.position.y);
             else HedefGoster("gorev.1.fabrika", onu.position, 2f, 6f);
         }
+
+        StopCoroutine(ders);
+        Coz();
+        gorevDersi = null;
 
         // Konuşmadan dışarı çıkarsa yeniden kapıya yönlendirilir
         while (true)
@@ -131,48 +133,65 @@ public partial class GorevYonetici
         kamera.SahneyeGec(bas + new Vector3(-1.5f, 1.45f, 1.0f), bas + new Vector3(1.6f, 0.75f, 0f), 46f, true);
     }
 
-    // Ders: tuşlar tek tek gösterilir; hareket yapılmadan sıradaki gelmez. Uçuş dersinde yere inilirse önce kalkış gösterilir
-    IEnumerator Ders(Ipucu i, string yazi, System.Func<bool> oldu, bool havada = false)
-    {
-        if (!Goster(i)) yield break;
-        float yerde = 0f;
-        while (true)
-        {
-            if (Simdi >= 20) { dersYazisi = null; yield break; }      // yarım kalan ders Görev 1'den sonraya taşmaz
-            yerde = Yerde ? yerde + Time.deltaTime : 0f;
-            dersYazisi = IcMekanGecisi.Iceride && i != Ipucu.Yuru ? null : havada && yerde > 1.2f ? "ders.kalk" : yazi;
-            if (Serbest && !(havada && Yerde) && oldu()) break;
-            yield return null;
-        }
-        IpucuBitti(i);
-        dersYazisi = null;
-        yield return new WaitForSeconds(0.7f);
-    }
-
+    // Eğitim (Safa, Oturum 50): sırayla tek bir hareket. Evde yürü ve bak; dışarıda zıpla, havada bir daha bas ve uç; hemen ardından çırp ve hızlan;
+    // ilk konma yerine yaklaşınca frenle ve frenlerken yönlendir. Her biri oyunu dondurur, yapılınca sürer.
     IEnumerator UcusDersi()
     {
-        yield return Ders(Ipucu.Yuru, "ders.yuru", () => yurunenYol > yuruIpucuYolu);
-        while (IcMekanGecisi.Iceride || !Serbest) yield return null;
-        yield return Ders(Ipucu.Kos, "ders.kos", () => Yerde && leylek.Hiz > 7f);
-        yield return Ders(Ipucu.Zipla, "ders.zipla", () => leylek.AnlikDurum == LeylekHareket.Durum.Havada);
-        yield return Ders(Ipucu.Kalk, "ders.kalk", () => leylek.AnlikDurum == LeylekHareket.Durum.Ucus || leylek.AnlikDurum == LeylekHareket.Durum.Kalkis);
-        int vurus = 0;
-        float onceki = -1f, suzulen = 0f, iten = 0f;
-        yield return Ders(Ipucu.Cirp, "ders.cirp", () =>
+        bool Ucuyor() => leylek.AnlikDurum == LeylekHareket.Durum.Ucus;
+        yield return new WaitForSeconds(0.5f);
+        yield return DonukDers(Ipucu.Yuru, "ders.yuru", () => giris.Hareket.sqrMagnitude > 0.1f);
+        if (IcMekanGecisi.Iceride) yield return new WaitForSeconds(1.4f);
+        float bakilan = 0f;
+        yield return DonukDers(Ipucu.Bak, "ders.bak", () => (bakilan += giris.KameraDelta.magnitude) > 4f);
+        ekran.Bildir("gorev.ust", "gorev.1.ad", 1, anaSayisi);
+
+        while (IcMekanGecisi.Iceride || !Serbest || !Yerde) yield return null;
+        yield return new WaitForSeconds(0.6f);
+        bool Zipladi() => Tuslar.Basildi(Tuslar.Islem.Zipla);
+        while (Goster(Ipucu.Zipla) || Goster(Ipucu.Kalk))
         {
-            float v = leylek.KanatVurusIlerleme;
-            if (v >= 0f && onceki < 0f) vurus++;
-            onceki = v;
-            return vurus >= 4;
-        }, true);
-        yield return Ders(Ipucu.Suzul, "ders.suzul", () => (suzulen = leylek.AnlikDurum == LeylekHareket.Durum.Ucus && leylek.KanatVurusIlerleme < 0f && !leylek.Itiyor ? suzulen + Time.deltaTime : 0f) > 2.5f, true);
-        yield return Ders(Ipucu.Hizlan, "ders.hizlan", () => (iten += leylek.Itiyor ? Time.deltaTime : 0f) > 1.5f, true);
-        while (!(hedefYeri.HasValue && Yatay(leylek.transform.position - hedefYeri.Value) < konmaIpucuUzakligi) && !Yerde) yield return null;
-        yield return Ders(Ipucu.Kon, "ders.kon", () => Yerde);
+            while (IcMekanGecisi.Iceride) yield return null;      // eve geri girdiyse dışarı çıkması beklenir
+            if (Yerde && Serbest)
+            {
+                IpucuGeriAl(Ipucu.Zipla);
+                yield return DonukDers(Ipucu.Zipla, "ders.zipla", Zipladi);
+            }
+            // Zıplamanın tepesine yakın yeniden donar; yere indiyse baştan
+            float t = 0f;
+            while (Yerde && (t += Time.deltaTime) < 0.3f) yield return null;
+            while (leylek.AnlikDurum == LeylekHareket.Durum.Havada && leylek.DikeyHiz > 0.8f) yield return null;
+            if (leylek.AnlikDurum == LeylekHareket.Durum.Havada) yield return DonukDers(Ipucu.Kalk, "ders.kalk", Zipladi);
+            else if (!Yerde) { IpucuBitti(Ipucu.Zipla); IpucuBitti(Ipucu.Kalk); }
+            yield return null;
+        }
+        while (!Ucuyor()) yield return null;
+        yield return Bekle(0.5f, Ucuyor);
+        yield return DonukDers(Ipucu.Cirp, "ders.cirp", Zipladi);
+        yield return Bekle(2.2f, Ucuyor);
+        yield return DonukDers(Ipucu.Hizlan, "ders.hizlan", () => Tuslar.Basili(Tuslar.Islem.Kos));
+
+        // İlk konma yeri: hızlı gelinebilir, o yüzden uzaklık hıza göredir
+        Vector3 onu = Yer("FabrikaOnu").position;
+        while (!(Ucuyor() && Yatay(leylek.transform.position - onu) < Mathf.Clamp(leylek.Hiz * 3.2f, 55f, 95f))) yield return null;
+        yield return DonukDers(Ipucu.Fren, "ders.fren", () => Tuslar.Basili(Tuslar.Islem.Fren));
+        yield return Bekle(0.8f, Ucuyor);
+        yield return DonukDers(Ipucu.Kon, "ders.kon", () => Tuslar.Basili(Tuslar.Islem.Fren) && giris.Hareket.sqrMagnitude > 0.1f);
+        while (!Yerde && !IcMekanGecisi.Iceride)
+        {
+            gorevDersi = "ders.konSur";
+            yield return null;
+        }
+        gorevDersi = null;
+    }
+
+    // Verilen durum bu kadar süre sürünce geçer
+    IEnumerator Bekle(float saniye, System.Func<bool> durum)
+    {
+        for (float t = 0f; t < saniye; t = Serbest && durum() ? t + Time.deltaTime : 0f) yield return null;
     }
 
     // Yerden yüksekliği verilen noktalardan halka yolu kurar; halkaların yönü yolun gidişidir
-    HalkaYolu HalkalarKur(Vector3[] noktalar, int[] yatislar, float yaricap)
+    HalkaYolu HalkalarKur(Vector3[] noktalar, float yaricap)
     {
         var h = new HalkaYolu.Halka[noktalar.Length];
         var p = new Vector3[noktalar.Length];
@@ -180,7 +199,7 @@ public partial class GorevYonetici
         for (int i = 0; i < p.Length; i++)
         {
             Vector3 d = Duz(p[Mathf.Min(i + 1, p.Length - 1)] - p[Mathf.Max(i - 1, 0)]);
-            h[i] = new HalkaYolu.Halka(p[i], Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, yaricap, yatislar[i]);
+            h[i] = new HalkaYolu.Halka(p[i], Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, yaricap);
         }
         var yol = new GameObject("HalkaYolu").AddComponent<HalkaYolu>();
         yol.transform.SetParent(gecici, false);
@@ -189,22 +208,18 @@ public partial class GorevYonetici
         return yol;
     }
 
-    IEnumerator HalkalardanGec(HalkaYolu yol, string yazi, string ders)
+    IEnumerator HalkalardanGec(HalkaYolu yol, string yazi)
     {
-        gorevDersi = ders;
-        yol.gecildi = (no, oldu) => { if (!oldu) ekran.Altyazi("kisi.omar", "m1.omar.yat", 3f); };
         while (!yol.Bitti)
         {
             if (Serbest) HedefGoster(yazi, yol.Siradaki, 0f, 0f, yol.No + 1, yol.halkalar.Length);
             yield return null;
         }
-        gorevDersi = null;
         Destroy(yol.gameObject, 1f);
     }
 
-    // Görev 1 · avlu eğitimi: üç kundak, üç yol. Rüzgâr sütunu; keskin dönüş; yatış ve dar konma, sonunda ilk kayıp emzik
-    static readonly Vector3[] donusYolu = { new Vector3(-2478f, 15f, 205f), new Vector3(-2458f, 17f, 172f), new Vector3(-2492f, 18f, 140f), new Vector3(-2460f, 18f, 108f), new Vector3(-2496f, 20f, 78f) };
-    static readonly Vector3[] yatisYolu = { new Vector3(-2482f, 15f, 200f), new Vector3(-2494f, 18f, 150f), new Vector3(-2506f, 20f, 100f) };
+    // Görev 1 · avlu eğitimi: üç kundak. Rüzgâr sütunu; halkalarla keskin dönüş (Air Roll yalnızca öneridir); frenle dar yere konma, sonunda ilk kayıp emzik
+    static readonly Vector3[] donusYolu = { new Vector3(-2478f, 17f, 205f), new Vector3(-2452f, 19f, 170f), new Vector3(-2494f, 21f, 136f), new Vector3(-2454f, 22f, 102f), new Vector3(-2496f, 24f, 72f) };
 
     IEnumerator Gorev1Avlu()
     {
@@ -222,12 +237,16 @@ public partial class GorevYonetici
         for (int i = 0; i < adet; i++)
         {
             kundaklar[i].enabled = true;
-            if (i > 0) ekran.Altyazi("kisi.omar", i == 1 ? "m1.omar.donus" : "m1.omar.yatis", 6f);
+            if (i > 0) ekran.Altyazi("kisi.omar", i == 1 ? "m1.omar.donus" : "m1.omar.dar", 6f);
             gorevDersi = Goster(Ipucu.Kundak) ? "ipucu.kundak" : null;
             yield return KundakAl(kundaklar[i], "gorev.1.al", i + 1, adet);
             gorevDersi = i == 0 ? "ipucu.termik" : null;
-            if (i == 1) yield return HalkalardanGec(HalkalarKur(donusYolu, new[] { 0, 1, -1, 1, 0 }, 5.5f), "gorev.1.donus", "ders.donus");
-            else if (i == 2) yield return HalkalardanGec(HalkalarKur(yatisYolu, new[] { 2, 2, 2 }, 3.6f), "gorev.1.yatis", "ders.yatis");
+            if (i == 1)
+            {
+                IpucuAnlat(Ipucu.Roll, "ders.donus", 16f);
+                yield return HalkalardanGec(HalkalarKur(donusYolu, 8f), "gorev.1.donus");
+            }
+            else if (i == 2) gorevDersi = "ders.dar";
             yield return Konul(Yer("KuleKonma").position, i == 2 ? "gorev.1.dar" : "gorev.1.kule", i == 2 ? 2.4f : 4f, null, i + 1, adet);
             gorevDersi = null;
             yield return KundakBirak("KuleKundak" + (i + 1));
@@ -244,7 +263,7 @@ public partial class GorevYonetici
             yield return null;
         }
         yield return KonusmayaGit(omar, "gorev.omaraDon");
-        yield return Konus(false, (omar, "m1.omar.bitti"));
+        yield return PanoTanit(omar);
         yield return Tamamlandi(1, false);
     }
 
@@ -296,22 +315,25 @@ public partial class GorevYonetici
     {
         Kundak kundak = null;
         Koylu baba = null;
-        GameObject ilan = null;
+        GameObject brosur = null;
+        // y: kapının önündeki zeminin yüksekliği (saçağın üstü değil)
         var evler = new[]
         {
-            new YalanciEv { kapi = new Vector3(2866.8f, 0f, -196.2f), yon = 17f, balon = "BalonKirmizi01", limon = true },
-            new YalanciEv { kapi = new Vector3(2899.5f, 0f, -174.2f), yon = 176f, balon = "BalonMavi01", hamak = true },
-            new YalanciEv { kapi = new Vector3(2972.2f, 0f, -125.3f), yon = 108f, balon = "BalonSari01", limon = true, hamak = true },
+            new YalanciEv { kapi = new Vector3(2866.8f, 15.5f, -196.2f), yon = 17f, balon = "BalonKirmizi01", limon = true },
+            new YalanciEv { kapi = new Vector3(2899.5f, 15.5f, -174.2f), yon = 176f, balon = "BalonMavi01", hamak = true },
+            new YalanciEv { kapi = new Vector3(2972.2f, 14.1f, -125.3f), yon = 108f, balon = "BalonSari01", limon = true, hamak = true },
         };
         yield return Sayfalar("M3_Gece", () =>
         {
             kundak = GeceAvlu();
             Transform k = Yer("Kapi3");
             EvIsaretleri(k.position, k.eulerAngles.y, "BalonMavi01", true, false);
-            ilan = Koy("IsIlani01", k.position + k.right * 2.6f + k.forward * 0.4f + Vector3.up * 1.1f, k.eulerAngles.y);
+            // Rakip şirketin kapı önüne bıraktığı el ilanı
+            brosur = Koy("ElIlani01", Zemin(k.position + k.right * 1.25f + k.forward * 1.1f) + Vector3.up * 0.03f, k.eulerAngles.y + 170f);
+            CimCizici.BoslukVer(brosur.transform.position, 0.62f);
             foreach (YalanciEv e in evler)
             {
-                e.kapi = Zemin(new Vector3(e.kapi.x, 19f, e.kapi.z));
+                e.kapi = Zemin(e.kapi);
                 EvIsaretleri(e.kapi, e.yon, e.balon, e.limon, e.hamak);
             }
         });
@@ -338,11 +360,13 @@ public partial class GorevYonetici
             yield return new WaitForSeconds(2.8f);
             model.donakaldi = false;
         }
-        // Kapının yanındaki iş ilanı
-        if (ilan != null)
+        // Kapının önündeki el ilanı
+        if (brosur != null)
         {
-            Vector3 i = ilan.transform.position + Vector3.up * 0.3f;
-            yield return Cekim(i + ilan.transform.forward * 2.6f + Vector3.up * 0.2f, i, 32f, 0.5f, false);
+            // Storky ilanın yanında durur; üstüne basıp yazıyı kapatmasın
+            Vector3 i = brosur.transform.position, yan = -brosur.transform.right * 0.80f + brosur.transform.forward * 0.12f;
+            leylek.Yerlestir(Zemin(i + yan) + Vector3.up * 0.02f, Quaternion.LookRotation(-yan).eulerAngles.y);
+            yield return Cekim(i - brosur.transform.forward * 0.75f + Vector3.up * 1.5f, i, 36f, 0.5f, false);
             ekran.Altyazi("kisi.storky", "m2.s.ilan", 5f);
             yield return new WaitForSeconds(5f);
         }
@@ -361,14 +385,17 @@ public partial class GorevYonetici
         yield return Tamamlandi(2, true);
     }
 
-    // Kapının çevresindeki işaretler: direkte balon, limon ağacı, hamak
+    // Kapının çevresindeki işaretler: posta kutusuna bağlı balonlar, limon ağacı, hamak
     void EvIsaretleri(Vector3 kapi, float yon, string balon, bool limon, bool hamak)
     {
         Quaternion d = Quaternion.Euler(0f, yon, 0f);
-        Koy(balon, Zemin(kapi + d * new Vector3(-1.5f, 0.5f, 0.6f)) + Vector3.up * 0.9f, yon);
+        BalonBagla(balon, Zemin(kapi + d * new Vector3(-2.4f, 0.5f, 2.2f)), yon);
         if (limon) Koy("Limon01", Zemin(kapi + d * new Vector3(-6.5f, 1f, 5f)), yon + 40f);
         if (hamak) Koy("Hamak01", Zemin(kapi + d * new Vector3(6f, 1f, 4.5f)), yon + 90f);
     }
+
+    void BalonBagla(string balon, Vector3 yer, float yon) =>
+        BalonDemeti.Kur(Koy("PostaKutusu03", yer + Vector3.up * 0.08f, yon), () => Koy(balon, yer, yon), halkaMalzemesi);
 
     // Yanlış kapıya konunca evin ışığı yanar, içeriden ses gelir
     IEnumerator YanlisEvler(YalanciEv[] evler)
@@ -423,13 +450,19 @@ public partial class GorevYonetici
         LeylekNpc patron = Kisi("Simone01", "KuleSimone");
         Basladi(3);
         yield return KonusmayaGit(patron, "gorev.3.patron");
-        yield return Konus(false, (null, "m4.storky.1"), (patron, "m4.simone.1"), (patron, "m3.simone.izle"), (null, "m3.s.1"), (patron, "m3.simone.leylek"));
+        yield return Konus(false, (null, "m4.storky.1"), (patron, "m4.simone.1"), (patron, "m3.simone.izle"), (null, "m3.s.0"), (patron, "m3.simone.takip"), (null, "m3.s.1"), (patron, "m3.simone.leylek"), (patron, "m3.simone.aksam"));
 
+        // Akşama kadar beklenir: siyah ekran, gün batımı, kurye kulenin önünden geçer
+        yield return Kararma(() =>
+        {
+            GunSaati.Gec(GunSaati.Vakit.Aksam);
+            StorkyKoy("KuleStorky");
+        }, "gorev.3.aksam", "gorev.3.kule", 2f);
         TakipKurye kurye = null;
-        yield return Takip(kuryeYolu1, true, () => StorkyKoy("KuleStorky"), v => kurye = v);
+        yield return Takip(kuryeYolu1, true, () => StorkyKoy("KuleStorky"), v => kurye = v, k => KuryeGoster(k, patron));
 
         // Mola: arkasına, görünmeden konup dinle
-        kurye.yakin = 13f;
+        kurye.yakin = 10f;
         Vector3 dinle = Zemin(molaDinleme);
         bool duyuldu = false;
         while (!duyuldu)
@@ -490,10 +523,35 @@ public partial class GorevYonetici
         yield return Tamamlandi(3, true);
     }
 
-    // Kurye verilen yolun sonuna konana kadar izlenir; yakalanınca ya da iz kaybolunca bölüm baştan alınır
-    IEnumerator Takip(Vector3[] yol, bool bekler, System.Action bas, System.Action<TakipKurye> sonuc)
+    // Gün batımında kurye görünür: kamera Storky'nin omzundan ona bakar, sonra yanına geçip fenerini gösterir; Simoné işi söyler
+    IEnumerator KuryeGoster(TakipKurye kurye, LeylekNpc patron)
     {
-        const float uzakSinir = 150f, sabir = 8f, yakinSinir = 35f, toparlanmaSuresi = 25f;
+        giris.etkin = false;
+        yield return null;
+        ekran.Altyazi("kisi.simone", "m3.simone.iste", 5f);
+        Vector3 yer = leylek.transform.position + Vector3.up * 1.9f - Duz(kurye.transform.position - leylek.transform.position).normalized * 2.6f;
+        for (float t = 0f; t < 1.7f; t += Time.deltaTime)
+        {
+            kamera.SahneyeGec(yer, kurye.transform.position, Mathf.Lerp(46f, 20f, Mathf.SmoothStep(0f, 1f, t / 1.6f)), t == 0f);
+            yield return null;
+        }
+        kurye.fenerGoster = true;
+        for (float t = 0f; t < 3.4f; t += Time.deltaTime)
+        {
+            Transform k = kurye.transform;
+            Vector3 ileri = Duz(k.forward).normalized, sag = Vector3.Cross(Vector3.up, ileri), bak = k.position + Vector3.up * 0.5f - ileri * 2.6f, goz = k.position + sag * 6.5f + ileri * 2.2f + Vector3.up * 2.2f;
+            kamera.SahneyiTasi(goz, Quaternion.LookRotation(bak - goz), 48f, true);
+            yield return null;
+        }
+        kurye.fenerGoster = false;
+        SahneyiBirak();
+        kamera.IsinlanmayaUy(YonBul(Duz(kurye.transform.position - leylek.transform.position)));
+    }
+
+    // Kurye verilen yolun sonuna konana kadar izlenir; yakalanınca ya da iz kaybolunca bölüm baştan alınır
+    IEnumerator Takip(Vector3[] yol, bool bekler, System.Action bas, System.Action<TakipKurye> sonuc, System.Func<TakipKurye, IEnumerator> tanit = null)
+    {
+        const float uzakSinir = 160f, sabir = 8f, yakinSinir = 24f, toparlanmaSuresi = 25f;
         TakipKurye Kur()
         {
             var k = Koy("RakipKurye01", yol[0], 90f).AddComponent<TakipKurye>();
@@ -504,6 +562,7 @@ public partial class GorevYonetici
             return k;
         }
         TakipKurye kurye = Kur();
+        if (tanit != null) yield return tanit(kurye);
         while (true)
         {
             float geride = 0f, toparlan = 0f;
@@ -527,13 +586,16 @@ public partial class GorevYonetici
                 geride = uzak ? geride + Time.deltaTime : Mathf.Max(0f, geride - Time.deltaTime * 2f);
                 if (kurye.Gosterge >= 1f) son = "gorev.3.gordu";
                 else if (geride > sabir) son = "gorev.3.kacti";
-                HedefGoster(kurye.Bakiyor ? "gorev.3.bakiyor" : kurye.Isaret ? "gorev.3.bakacak" : uzak ? "gorev.3.uzak" : kurye.Uzaklik < yakinSinir ? "gorev.3.yakin" : "gorev.3.takip", yer, 1.6f);
+                HedefGoster("gorev.3.takip", yer, 1.6f);
+                // Bakış uyarısı ekranın üst ortasındadır: sağdaki hedef yazısı kaçırılabilir
+                ekran.UyariVer(kurye.Goruyor ? "gorev.3.goruyor" : kurye.Bakiyor ? "gorev.3.bakiyor" : kurye.Isaret ? "gorev.3.bakacak" : uzak ? "gorev.3.uzak" : kurye.Uzaklik < yakinSinir ? "gorev.3.yakin" : null, kurye.Bakiyor);
                 ekran.GostergeVer(kurye.Gosterge > 0.02f ? kurye.Gosterge : (float?)null, "gorev.3.fark", kurye.Gosterge > 0.6f);
                 ekran.SureVer(uzak ? sabir - geride : (float?)null, true);
                 ekran.KenarVer(Mathf.Max(uzak ? 0.2f + 0.5f * geride / sabir : 0f, kurye.Gosterge * 0.7f));
             }
             ekran.SureVer(null);
             ekran.GostergeVer(null);
+            ekran.UyariVer(null);
             ekran.KenarVer(0f);
             if (son == null) break;
             if (son == "gorev.3.gordu") ekran.Altyazi("kisi.rakip", "m3.kurye.gordu", 2.5f);

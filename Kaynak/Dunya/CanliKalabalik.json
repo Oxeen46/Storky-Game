@@ -435,7 +435,6 @@
       {"ad":"Kus040","capa":"KusBank01","yakin":[-2505.19,69.01],"yer":[-0.3,0],"oturma":0.36,"durus":"Oturma"},
       {"ad":"Kus029","capa":"KusBank01","yakin":[-2956.95,-135.24],"yer":[-0.3,0],"oturma":0.36,"durus":"Oturma","sohbet":"Kus059","konusma":"OturmaKonusma"},
       {"ad":"Kus059","capa":"KusBank01","yakin":[-2956.95,-135.24],"yer":[0.3,0],"oturma":0.36,"durus":"Oturma","sohbet":"Kus029","konusma":"OturmaKonusma"},
-      {"ad":"Kus122","capa":"KusBank01","yakin":[-2927.27,476.24],"yer":[-0.3,0],"oturma":0.36,"durus":"Oturma"},
       {"ad":"Kus007","capa":"KusBank01","yakin":[-2414.6,-477],"yer":[-0.3,0],"oturma":0.36,"durus":"Oturma","sohbet":"Kus086","konusma":"OturmaKonusma"},
       {"ad":"Kus086","capa":"KusBank01","yakin":[-2414.6,-477],"yer":[0.3,0],"oturma":0.36,"durus":"Oturma","sohbet":"Kus007","konusma":"OturmaKonusma"},
       {"ad":"Kus050","capa":"KusBank01","yakin":[-2518.45,27.41],"yer":[0.27,0],"oturma":0.36,"durus":"Oturma"},

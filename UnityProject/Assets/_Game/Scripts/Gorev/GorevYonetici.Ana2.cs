@@ -12,11 +12,11 @@ public partial class GorevYonetici
     bool sureDurur;                     // teslim sahnesinde süre işlemez
     List<string> haritaKapilari;        // Görev 6'nın bekleyen kapıları; haritada hepsi görünür
 
-    // Görev 4 · Timmy'yi evine götür: ağır yük, sonunda bahçede gizlenme
+    // Görev 4 · Timmy'yi evine götür: ağır yük. Annesi evin içindedir, sesi içeriden gelir (Safa, Oturum 50)
     IEnumerator Gorev4()
     {
         Kundak kundak = null;
-        yield return Sayfalar("M5_Timmy", () => { kundak = GeceAvlu("BuyukKundak01"); model.buyukKundak = true; });
+        yield return Sayfalar("M5_Timmy", () => { kundak = GeceAvlu(); TimmyBoyu(kundak.gameObject); model.buyukKundak = true; });
         Basladi(4);
         yield return KundakAl(kundak, "gorev.4.al");
         AgirYuk(true);
@@ -25,29 +25,18 @@ public partial class GorevYonetici
         yaziBitis = Time.time + 16f;
         ekran.Altyazi("kisi.storky", "m5.storky.1", 4f);
 
-        // Annesi elinde fenerle arka kapı ile ön bahçe arasında dolanır
-        Transform kapi = Yer("Kapi5");
-        var anne = Koy("ParkAnne01", Zemin(kapi.position + kapi.forward * 6f), kapi.eulerAngles.y).GetComponent<Koylu>();
-        IsikKonisi fener = IsikKonisi.Kur(gecici, anne.transform.position + Vector3.up * 1.2f, anne.transform.position, 4.2f, huzmeMalzemesi);
-        StartCoroutine(AnneDolas(anne, fener, kapi));
-        teslimKalibi = "BuyukKundak01";
-        while (true)
-        {
-            float gosterge = 0f;
-            Coroutine bakan = StartCoroutine(Gizlen(() => fener.Goruyor || Yerde && Vector3.Distance(leylek.transform.position, anne.transform.position) < 4f, 1.6f, v => gosterge = v));
-            yield return Teslim("Kapi5", "gorev.4.teslim", "adres.5", () => { StopCoroutine(bakan); ekran.GostergeVer(null); fener.acik = false; anne.gameObject.SetActive(false); }, "gorev.teslim", () => gosterge >= 1f);
-            if (gosterge < 1f) break;
-            StopCoroutine(bakan);
-            ekran.GostergeVer(null);
-            yield return Basarisiz("gorev.4.gordu", () => StorkyKoy(Ust(2236f, -352f), 300f));
-        }
-        teslimKalibi = "BantKundagi01";
+        teslimOlcegi = LeylekModel.buyukKundakOlcegi;
+        Coroutine ses = StartCoroutine(AnneSesi(Yer("Kapi5")));
+        yield return Teslim("Kapi5", "gorev.4.teslim", "adres.5", () => StopCoroutine(ses));
+        teslimOlcegi = 1f;
         AgirYuk(false);
-        model.buyukKundak = false;
-        ekran.Altyazi("kisi.anne", "m4.anne.1", 2.4f);
-        yield return new WaitForSeconds(2.5f);
+        ekran.Altyazi("kisi.timmyAnne", "m4.anne.1", 2.4f);
+        yield return new WaitForSeconds(2.6f);
+        ekran.Altyazi("kisi.storky", "m5.s.pencere", 3f);
+        yield return new WaitForSeconds(2.6f);
+        // Açık pencereden girip Timmy'yi yatağına koyar
+        yield return Sayfalar("M5_Yatak", () => { GeciciSil(); model.kundak = model.buyukKundak = false; });
         ekran.Altyazi("kisi.storky", "m5.storky.2", 3.5f);
-        yield return new WaitForSeconds(3f);
         SahneyiBirak();
 
         LeylekNpc omar = Kisi("Omar01", "FabrikaSimone");
@@ -56,6 +45,25 @@ public partial class GorevYonetici
         yield return Konus(true, (omar, "m5.omar.2"), (null, "m5.storky.3"));
         yield return Sayfalar("M5_Sabah", null, true);
         yield return Tamamlandi(4, true, true);
+    }
+
+    // Timmy'nin kundağı: normal kundağın iki katı (Safa, Oturum 50)
+    static void TimmyBoyu(GameObject kundak) => kundak.transform.localScale *= LeylekModel.buyukKundakOlcegi;
+
+    // Yaklaşınca içeriden annesinin sesi duyulur, pencerede ışık yanar
+    IEnumerator AnneSesi(Transform kapi)
+    {
+        var isik = new GameObject("EvIsigi").AddComponent<GeceLambasi>();
+        isik.transform.SetParent(gecici, false);
+        isik.transform.position = kapi.position + kapi.forward * 0.8f + kapi.right * 2.4f + Vector3.up * 2.4f;
+        isik.guc = 1.3f;
+        isik.menzil = 12f;
+        for (int i = 1; ; i = i % 3 + 1)
+        {
+            while (!Serbest || Yatay(leylek.transform.position - kapi.position) > 75f) yield return null;
+            ekran.Altyazi("kisi.timmyAnne", "m4.anne." + i, 2.6f);
+            yield return new WaitForSeconds(12f);
+        }
     }
 
     // Işıkta kalınca dolan gösterge
@@ -70,44 +78,6 @@ public partial class GorevYonetici
                 yaz(g);
                 ekran.GostergeVer(g > 0.02f ? g : (float?)null, yazi, g > 0.6f);
             }
-            yield return null;
-        }
-    }
-
-    // Arka kapının önünden evin öbür yanına gider, bekler, döner. Gittiğinde kapı boştur
-    IEnumerator AnneDolas(Koylu anne, IsikKonisi fener, Transform kapi)
-    {
-        Vector3 f = kapi.forward, r = kapi.right, k = kapi.position;
-        Vector3[] yol = { k + f * 6f, k + f * 6f + r * 13f, k - f * 8f + r * 14f, k - f * 18f + r * 11f, k - f * 20f + r * 2f };
-        int i = 0, yon = 1;
-        float bekle = 4f, sonSes = 0f, dt;
-        fener.acik = true;
-        while (anne != null && anne.gameObject.activeSelf)
-        {
-            dt = Time.deltaTime;
-            Vector3 hedef = Zemin(yol[i] + Vector3.up), d = Duz(hedef - anne.transform.position);
-            if (d.magnitude > 0.4f)
-            {
-                anne.YuruyusVer(1.7f);
-                anne.transform.rotation = Quaternion.RotateTowards(anne.transform.rotation, Quaternion.LookRotation(d), 160f * dt);
-                Vector3 p = anne.transform.position + d.normalized * (1.7f * dt);
-                anne.transform.position = Zemin(p + Vector3.up * 0.6f);
-            }
-            else
-            {
-                bool uc = i == 0 && yon < 0 || i == yol.Length - 1 && yon > 0;
-                if (uc)
-                {
-                    anne.YuruyusVer(0f);
-                    if ((bekle -= dt) <= 0f) { yon = -yon; bekle = i == 0 ? 11f : 5f; i += yon; }
-                }
-                else i += yon;
-            }
-            // Fener önünü tarar
-            Vector3 bak = Quaternion.Euler(0f, 32f * Mathf.Sin(Time.time * 1.1f), 0f) * anne.transform.forward;
-            fener.transform.position = anne.transform.position + Vector3.up * 1.2f + anne.transform.forward * 0.45f;
-            fener.hedef = Zemin(anne.transform.position + bak * 6.5f + Vector3.up);
-            if (Time.time > sonSes && Vector3.Distance(anne.transform.position, leylek.transform.position) < 70f) { sonSes = Time.time + 13f; ekran.Altyazi("kisi.anne", "m4.anne." + Random.Range(1, 4), 2.6f); }
             yield return null;
         }
     }

@@ -7,7 +7,8 @@ using Cursor = UnityEngine.Cursor;
 
 // Harita (Safa, Oturum 29): Select / F3 ile açılır. Şimdilik ışınlanma aracıdır; "testSurumu" kapalıysa build'de kendini kapatır.
 // Resimler ve noktalar Kaynak/Dunya/HaritaCiz.mjs ile güncel dizimden üretilir (Textures/Harita, Arayuz/HaritaVeri.json).
-// Gamepad: sol çubuk ve D-pad nokta seçer, sağ çubuk kaydırır, R2 yakınlaştırır, L2 uzaklaştırır, A ışınlar, B kapatır.
+// Gamepad: sol çubuk ve D-pad nokta seçer, sağ çubuk kaydırır, R2 yakınlaştırır, L2 uzaklaştırır, A ışınlar, B kapatır, Y açıklamayı açıp kapatır.
+// Klavye: oklar seçer, WASD kaydırır, E/Q yakınlaştırır, Enter/Space ışınlar, Esc/F3 kapatır, L açıklamayı açıp kapatır.
 [RequireComponent(typeof(UIDocument))]
 public class HaritaEkrani : MonoBehaviour
 {
@@ -39,6 +40,14 @@ public class HaritaEkrani : MonoBehaviour
     [SerializeField] float takipBoyu = 1.35f;
     [SerializeField] float takipNabzi = 0.16f;
     [SerializeField] float takipNabizHizi = 5f;
+    [SerializeField] float isBoyu = 40f;
+    [SerializeField] float emzikBoyu = 30f;
+
+    // Açıklama kutusu ve tuş ipuçları
+    [Header("Açıklama ve ipuçları")]
+    [SerializeField] float aciklamaSimgeBoyu = 30f;
+    [SerializeField] float tusBoyu = 28f;
+    const string aciklamaTercihi = "HaritaAciklama";
 
     // Yakınlaştırma (ekran pikseli / metre, 1920x1080 panel ölçüsünde)
     const float acilisOlcegi = 0.6f;
@@ -73,6 +82,9 @@ public class HaritaEkrani : MonoBehaviour
     LeylekGiris giris;
     LeylekKamera kamera;
     VisualElement kok, pencere, resimKatmani, isaretKatmani, storky, hedef;
+    VisualElement aciklamaSatirlari;
+    TusluYazi aciklamaTusu, ipucu;
+    bool aciklamaAcik;
     Label seciliYazi;
     readonly List<VisualElement> adaResimleri = new List<VisualElement>();
     readonly List<Nokta> noktalar = new List<Nokta>();
@@ -127,6 +139,7 @@ public class HaritaEkrani : MonoBehaviour
         isaretKatmani = kok.Q<VisualElement>("isaretler");
         seciliYazi = kok.Q<Label>("secili");
         Kur();
+        KutulariKur();
 
         pencere.RegisterCallback<PointerDownEvent>(BasildiFare);
         pencere.RegisterCallback<PointerMoveEvent>(KaydiFare);
@@ -197,16 +210,107 @@ public class HaritaEkrani : MonoBehaviour
             adaYazilari.Add((y, new Vector2(a.x, a.z)));
         }
 
-        hedef = new VisualElement { pickingMode = PickingMode.Ignore };
-        hedef.AddToClassList("harita-hedef");
+        hedef = Oge("harita-hedef");
         isaretKatmani.Add(hedef);
 
-        storky = new VisualElement { pickingMode = PickingMode.Ignore };
-        storky.AddToClassList("harita-storky");
-        var ok = new VisualElement { pickingMode = PickingMode.Ignore };
-        ok.AddToClassList("harita-storky-ok");
-        storky.Add(ok);
+        storky = StorkyIsareti();
         isaretKatmani.Add(storky);
+    }
+
+    static VisualElement Oge(string sinif)
+    {
+        var e = new VisualElement { pickingMode = PickingMode.Ignore };
+        e.AddToClassList(sinif);
+        return e;
+    }
+
+    static VisualElement StorkyIsareti()
+    {
+        VisualElement e = Oge("harita-storky");
+        e.Add(Oge("harita-storky-ok"));
+        return e;
+    }
+
+    // Açıklama kutusu (sol üst) ve tuş ipuçları (sağ alt); yalnızca başlık fareye tepki verir
+    void KutulariKur()
+    {
+        VisualElement baslik = kok.Q<VisualElement>("aciklama-baslik");
+        baslik.Clear();
+        aciklamaTusu = new TusluYazi();
+        baslik.Add(aciklamaTusu);
+        var ad = new Label(Metinler.Al("harita.aciklama.baslik")) { pickingMode = PickingMode.Ignore };
+        ad.AddToClassList("harita-aciklama-ad");
+        baslik.Add(ad);
+        baslik.RegisterCallback<ClickEvent>(_ => AciklamaDegistir());
+
+        aciklamaSatirlari = kok.Q<VisualElement>("aciklama-satirlar");
+        aciklamaSatirlari.Clear();
+        IsSatiri(GorevSimgesi.Tur.Ana, "ana");
+        IsSatiri(GorevSimgesi.Tur.Acik, "acik");
+        IsSatiri(GorevSimgesi.Tur.Ada, "ada");
+        IsSatiri(GorevSimgesi.Tur.Mini, "mini");
+        IsSatiri(GorevSimgesi.Tur.Pano, "pano");
+        IsSatiri(GorevSimgesi.Tur.Emzik, "emzik");
+        IsaretSatiri(Oge("harita-halka-ornek"), "takip", 1f, 0f);
+        IsaretSatiri(Oge("harita-hedef"), "hedef", 0.7f, 0f);
+        IsaretSatiri(StorkyIsareti(), "storky", 0.55f, 6f);
+        IsaretSatiri(Oge("harita-termik"), "termik", 1f, 0f);
+        IsaretSatiri(Oge("harita-nokta"), "nokta", 1f, 0f);
+        VisualElement park = Oge("harita-nokta");
+        park.AddToClassList("harita-nokta--park");
+        IsaretSatiri(park, "park", 1f, 0f);
+        VisualElement kesif = Oge("harita-nokta");
+        kesif.AddToClassList("harita-nokta--ada");
+        IsaretSatiri(kesif, "kesif", 1f, 0f);
+
+        VisualElement ipucuKutusu = kok.Q<VisualElement>("ipucu");
+        ipucuKutusu.Clear();
+        ipucu = new TusluYazi();
+        ipucuKutusu.Add(ipucu);
+
+        aciklamaAcik = PlayerPrefs.GetInt(aciklamaTercihi, 1) != 0;
+        AciklamayiGoster();
+    }
+
+    void IsSatiri(GorevSimgesi.Tur tur, string anahtar) => Satir(new GorevSimgesi(tur, aciklamaSimgeBoyu), anahtar);
+
+    // Haritadaki işaretin aynısı, hücrenin ortasında; kayma, ortası yukarıda kalan şekiller içindir
+    void IsaretSatiri(VisualElement isaret, string anahtar, float boy, float kayma)
+    {
+        VisualElement hucre = Oge("harita-hucre");
+        hucre.style.width = hucre.style.height = aciklamaSimgeBoyu;
+        Konumla(isaret, new Vector2(aciklamaSimgeBoyu * 0.5f, aciklamaSimgeBoyu * 0.5f + kayma));
+        isaret.style.scale = new Scale(new Vector2(boy, boy));
+        hucre.Add(isaret);
+        Satir(hucre, anahtar);
+    }
+
+    void Satir(VisualElement simge, string anahtar)
+    {
+        VisualElement satir = Oge("harita-satir");
+        satir.Add(simge);
+        var ad = new Label(Metinler.Al("harita.aciklama." + anahtar)) { pickingMode = PickingMode.Ignore };
+        ad.AddToClassList("harita-satir-ad");
+        satir.Add(ad);
+        aciklamaSatirlari.Add(satir);
+    }
+
+    void AciklamaDegistir()
+    {
+        aciklamaAcik = !aciklamaAcik;
+        PlayerPrefs.SetInt(aciklamaTercihi, aciklamaAcik ? 1 : 0);
+        PlayerPrefs.Save();
+        AciklamayiGoster();
+    }
+
+    void AciklamayiGoster() => aciklamaSatirlari.style.display = aciklamaAcik ? DisplayStyle.Flex : DisplayStyle.None;
+
+    // Kol ya da klavye değişince yazılar yenilenir; aynı değerde TusluYazi bir şey yapmaz
+    void IpuclariniYaz()
+    {
+        bool kol = LeylekGiris.GamepadKullaniliyor;
+        aciklamaTusu.Yaz(kol ? "{buttonNorth}" : "{key:l}", tusBoyu, kol);
+        ipucu.Yaz(Metinler.Al(kol ? "harita.ipucu.kol" : "harita.ipucu.klavye"), tusBoyu, kol);
     }
 
     // Termikler bölge sahneleriyle gelebilir; harita her açılışta eksikse yeniden arar
@@ -237,23 +341,13 @@ public class HaritaEkrani : MonoBehaviour
 
         foreach (GorevYonetici.HaritaIsareti i in isler)
         {
-            var e = new VisualElement { pickingMode = PickingMode.Ignore };
-            e.AddToClassList("harita-is");
-            if (i.emzik) IsParcasi(e, "harita-is-emzik");
-            else if (i.tur == GorevYonetici.IsTuru.Ana) IsParcasi(e, "harita-is-ana").generateVisualContent += AnaYildizi;
-            else if (i.tur == GorevYonetici.IsTuru.Mini)
-            {
-                IsParcasi(e, "harita-is-direk");
-                IsParcasi(e, "harita-is-bayrak").generateVisualContent += Bayrak;
-            }
-            else if (i.tur == GorevYonetici.IsTuru.Pano)
-                IsParcasi(IsParcasi(e, "harita-is-pano"), "harita-is-ilan");
-            else
-            {
-                var unlem = new Label("!") { pickingMode = PickingMode.Ignore };
-                unlem.AddToClassList("harita-is-yan");
-                e.Add(unlem);
-            }
+            VisualElement e = Oge("harita-is");
+            float boy = IsBoyu(i);
+            e.style.width = e.style.height = boy;
+            e.style.marginLeft = e.style.marginTop = -boy * 0.5f;
+            if (i.takipte) e.Add(Oge("harita-halka"));
+            GorevSimgesi.Tur tur = i.emzik ? GorevSimgesi.Tur.Emzik : GorevSimgesi.Turu(i.tur);
+            e.Add(new GorevSimgesi(tur, boy));
 
             var ad = new Label(i.ad) { pickingMode = PickingMode.Ignore };
             ad.AddToClassList("harita-ad");
@@ -265,45 +359,9 @@ public class HaritaEkrani : MonoBehaviour
         }
     }
 
-    static VisualElement IsParcasi(VisualElement ust, string sinif)
-    {
-        var e = new VisualElement { pickingMode = PickingMode.Ignore };
-        e.AddToClassList(sinif);
-        ust.Add(e);
-        return e;
-    }
+    float IsBoyu(GorevYonetici.HaritaIsareti i) => i.emzik ? emzikBoyu : isBoyu;
 
-    static void AnaYildizi(MeshGenerationContext c)
-    {
-        Rect r = c.visualElement.contentRect;
-        Painter2D p = c.painter2D;
-        p.fillColor = new Color32(255, 214, 72, 255);
-        p.strokeColor = new Color32(18, 21, 33, 255);
-        p.lineWidth = 3.5f;
-        p.lineJoin = LineJoin.Round;
-        GorevKartlari.Yildiz(p, r.center, r.width * 0.5f - 2f);
-        p.Fill();
-        p.Stroke();
-    }
-
-    static void Bayrak(MeshGenerationContext c)
-    {
-        Rect r = c.visualElement.contentRect;
-        Painter2D p = c.painter2D;
-        p.fillColor = new Color32(70, 176, 76, 255);
-        p.strokeColor = new Color32(18, 21, 33, 255);
-        p.lineWidth = 2.5f;
-        p.lineJoin = LineJoin.Round;
-        p.BeginPath();
-        p.MoveTo(new Vector2(r.xMin + 1f, r.yMin + 1f));
-        p.LineTo(new Vector2(r.xMax - 1f, r.center.y));
-        p.LineTo(new Vector2(r.xMin + 1f, r.yMax - 1f));
-        p.ClosePath();
-        p.Fill();
-        p.Stroke();
-    }
-
-    // İşaretler yerine konur; takip edilen büyük ve nabız atar, ötekilerin adı yaklaşınca görünür
+    // İşaretler yerine konur; takip edilen halkalı, büyük ve nabız atar, ötekilerin adı yaklaşınca görünür
     void IsleriCiz()
     {
         // Gamepad'de yaklaşma seçili noktayla (yoksa ekranın ortasıyla), farede imleçle ölçülür
@@ -319,7 +377,9 @@ public class HaritaEkrani : MonoBehaviour
             isaret.style.scale = new Scale(new Vector2(boy, boy));
             bool adAcik = !string.IsNullOrEmpty(i.ad) && (i.takipte || (e - bakis).sqrMagnitude < isAdiUzakligi * isAdiUzakligi || !i.emzik && olcek >= isAdiOlcegi);
             ad.style.display = adAcik ? DisplayStyle.Flex : DisplayStyle.None;
-            if (adAcik) Yazi(ad, e + new Vector2(0f, -54f));
+            // Ad simgenin üstünde durur; takip edilende halka ve büyüme payı eklenir
+            float yukari = i.takipte ? (IsBoyu(i) * 0.5f + 8f) * takipBoyu + 34f : IsBoyu(i) * 0.5f + 34f;
+            if (adAcik) Yazi(ad, e + new Vector2(0f, -yukari));
         }
     }
 
@@ -359,8 +419,6 @@ public class HaritaEkrani : MonoBehaviour
         TermikleriKur();
         IsIsaretleriniKur();
         fareYeri = new Vector2(-10000f, -10000f);
-        kok.Q<Label>("bilgi").text = Tuslar.Doldur(Metinler.Al("harita.bilgi"));
-
         Vector3 p = IcMekanGecisi.HaritaKonumu(leylek.transform.position);
         merkez = hedefMerkez = new Vector2(p.x, p.z);
         olcek = Mathf.Max(acilisOlcegi, EnKucukOlcek());
@@ -385,6 +443,9 @@ public class HaritaEkrani : MonoBehaviour
     // Girdi
     void Girdi(Keyboard klavye, Gamepad gamepad, float dt)
     {
+        // Açıklama kutusu
+        if ((gamepad != null && gamepad.buttonNorth.wasPressedThisFrame) || (klavye != null && klavye.lKey.wasPressedThisFrame)) AciklamaDegistir();
+
         // Yakınlaştırma
         float tetik = 0f;
         if (gamepad != null) tetik += gamepad.rightTrigger.ReadValue() - gamepad.leftTrigger.ReadValue();
@@ -625,6 +686,7 @@ public class HaritaEkrani : MonoBehaviour
         }
 
         IsleriCiz();
+        IpuclariniYaz();
 
         // Aktif görevin hedefi
         bool hedefVar = GorevYonetici.HaritaHedefi(out Vector3 h);

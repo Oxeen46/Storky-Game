@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Etkileşime geçilebilen her şeyin temeli (kapı, mektup, konuşulacak karakter...).
-// Yaklaşınca üstünde küçük bir nokta belirir (LeylekHud çizer); etkileşim alanına girince ekranın altında
-// kullanılan cihazın tuşu ve yapılacak iş yazar. Seçimi ve basışı LeylekEtkilesim yönetir.
-// Yeni bir etkileşim: bu sınıftan türetilir, YaziAnahtari ve Etkiles yazılır.
+// Yaklaşınca üstünde küçük bir nokta belirir (LeylekHud çizer); etkileşim alanına girince noktanın yerini
+// kullanılan cihazın tuşu alır. Seçimi ve basışı LeylekEtkilesim yönetir.
+// Yeni bir etkileşim: bu sınıftan türetilir, Etkiles yazılır.
 public abstract class EtkilesimNoktasi : MonoBehaviour
 {
     // Ayarlar
@@ -19,11 +19,14 @@ public abstract class EtkilesimNoktasi : MonoBehaviour
     public Vector3 SimgeKonumu => transform.position + transform.forward * simgeYeri.x + Vector3.up * simgeYeri.y;
     [System.NonSerialized] public float simgeGorunurluk;
 
+    // Baş üstü işareti (iş verenlerde); null ise yoktur
+    [System.NonSerialized] public GorevSimgesi.Tur? isaret;
+    [System.NonSerialized] public float isaretGorunurluk;
+
     // Sahnelerde açık olan etkileşimler
     public static readonly List<EtkilesimNoktasi> Acik = new List<EtkilesimNoktasi>();
 
     // Türeyen sınıfın yazdıkları
-    public abstract string YaziAnahtari { get; }
     public virtual bool Kullanilabilir => true;
     public abstract void Etkiles();
     // Basınca Storky gagasını uzatır; kendi hareketi olan etkileşim kapatır

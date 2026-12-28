@@ -51,7 +51,7 @@
 
 .dugme.bastan-onay, .dugme.bastan-onay:hover {
     background-color: rgb(196, 62, 46);
-    font-size: 24px;
+    font-size: 22px;
     color: rgb(255, 255, 255);
 }
 
@@ -64,9 +64,13 @@
 }
 
 .tus {
-    width: 230px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 242px;
     height: 44px;
     margin: 0 4px;
+    padding: 0;
     font-size: 20px;
 }
 
@@ -89,6 +93,15 @@
 
 .tus:disabled {
     opacity: 0.55;
+}
+
+.tus .tus-simge {
+    margin-right: 0;
+}
+
+/* Farenin yan tuşlarının adı */
+.tus-ek {
+    margin-left: 8px;
 }
 
 .bekliyor {
@@ -115,7 +128,7 @@
 }
 
 .sutun-yazi {
-    width: 230px;
+    width: 242px;
     margin: 0 4px;
     font-size: 20px;
     -unity-font-style: bold;
@@ -171,73 +184,145 @@
     color: rgb(96, 110, 116);
 }
 
-.liste .satir {
-    min-height: 44px;
-    margin: 3px 0;
+/* Tuş simgeli ipucu satırı */
+.ipucu {
+    flex-shrink: 0;
+    margin-top: 8px;
+    font-size: 22px;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
+    color: rgb(18, 21, 33);
 }
 
-.liste {
-    flex-shrink: 1;
+.ipucu > .tuslu {
+    justify-content: center;
 }
 
-/* Duraklatma ekranı: solda menü, ortada süren iş, sağda iş listesi (Oturum 49) */
+/* Duraklatma ekranı: oyun arkada görünür; solda menü, ortada süren iş, sağda yan görevler */
+.perde.duraklatma {
+    background-color: rgba(12, 28, 40, 0.45);
+}
+
 .uc {
-    width: 1660px;
-    max-width: 96%;
-    padding: 30px 36px;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    padding: 40px;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
 }
 
 .ana-sayfa {
     flex-direction: row;
-    height: 790px;
+    flex-grow: 1;
+    min-height: 0;
 }
 
 .bolme {
     min-height: 0;
+    justify-content: center;
 }
 
 .bolme-sol {
     flex-shrink: 0;
-    width: 300px;
-    justify-content: center;
+    width: 18%;
+    min-width: 280px;
 }
 
 .bolme-orta {
     flex-grow: 1;
     flex-shrink: 1;
     flex-basis: 0;
-    margin: 0 26px;
-    padding: 0 26px;
-    border-left-width: 3px;
-    border-right-width: 3px;
-    border-color: rgb(233, 220, 194);
+    align-items: center;
+    margin: 0 24px;
 }
 
 .bolme-sag {
     flex-shrink: 0;
-    width: 36%;
+    width: 24%;
+    min-width: 360px;
 }
 
+.levha {
+    padding: 18px 20px;
+    border-width: 3px 3px 7px 3px;
+    border-radius: 18px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgba(255, 247, 230, 0.9);
+}
+
+.sol-baslik, .yan-baslik {
+    flex-shrink: 0;
+    margin-bottom: 8px;
+    letter-spacing: 3px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(18, 21, 33);
+}
+
+.sol-baslik {
+    font-size: 52px;
+}
+
+.yan-baslik {
+    font-size: 40px;
+}
+
+.sol-levha .dugme {
+    font-size: 26px;
+    white-space: normal;
+}
+
+.sol-levha .dugme.bastan-onay {
+    font-size: 21px;
+}
+
+.dugme.birak {
+    border-color: rgb(196, 62, 46);
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(170, 44, 30);
+}
+
+.dugme.birak:hover {
+    background-color: rgb(248, 214, 200);
+}
+
+.dugme.birak:focus {
+    border-width: 5px;
+    border-color: rgb(30, 122, 140);
+}
+
+.dugme.birak-onay, .dugme.birak-onay:hover {
+    background-color: rgb(196, 62, 46);
+    font-size: 21px;
+    color: rgb(255, 255, 255);
+}
+
+/* Süren iş kartı */
 .is-karti {
     flex-shrink: 1;
     overflow: hidden;
-    margin-top: 10px;
-    padding: 24px 28px 20px 28px;
-    border-width: 3px 3px 7px 3px;
-    border-radius: 16px;
-    border-color: rgb(18, 21, 33);
-    background-color: rgb(255, 250, 236);
+    width: 100%;
+    max-width: 1080px;
+    padding: 28px 36px;
+}
+
+.is-karti-tur {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .is-karti-ust {
-    font-size: 24px;
+    margin-left: 8px;
+    font-size: 26px;
     letter-spacing: 3px;
     -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
     color: rgb(204, 48, 34);
 }
 
 .is-karti-ad {
-    font-size: 54px;
+    flex-shrink: 0;
+    font-size: 64px;
     letter-spacing: 2px;
     white-space: normal;
     -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
@@ -245,18 +330,53 @@
 }
 
 .is-karti-yer {
-    font-size: 22px;
+    flex-shrink: 0;
+    font-size: 24px;
     -unity-font-style: bold;
     white-space: normal;
     color: rgb(30, 122, 140);
 }
 
-.is-karti-alt {
-    flex-shrink: 1;
-    overflow: hidden;
-    margin-top: 8px;
-    font-size: 23px;
+.is-blok {
+    margin-top: 18px;
+}
+
+.is-blok-baslik {
+    font-size: 28px;
+    letter-spacing: 2px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(217, 98, 52);
+}
+
+.is-blok-metin {
+    font-size: 25px;
     white-space: normal;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
+    color: rgb(18, 21, 33);
+}
+
+.madde {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-top: 4px;
+}
+
+.madde-nokta {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    margin: 12px 10px 0 4px;
+    border-radius: 5px;
+    background-color: rgb(217, 98, 52);
+}
+
+.madde-yazi {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    font-size: 25px;
+    white-space: normal;
+    -unity-text-align: upper-left;
     -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
     color: rgb(18, 21, 33);
 }
@@ -273,40 +393,45 @@
     background-color: rgb(218, 56, 40);
 }
 
-.sayac {
+.takip-dugme {
     flex-shrink: 0;
-    margin-top: 16px;
-}
-
-.sayac-yazi {
-    font-size: 24px;
-    -unity-font-style: bold;
-    color: rgb(38, 62, 78);
-}
-
-.cubuk {
-    height: 18px;
-    margin: 4px 4px 0 4px;
-    padding: 2px;
-    border-width: 2px;
-    border-radius: 9px;
-    border-color: rgb(38, 62, 78);
+    align-self: flex-start;
+    height: 56px;
+    min-width: 240px;
+    margin: 22px 0 0 0;
+    padding: 0 20px;
+    border-width: 4px;
+    border-radius: 14px;
+    border-color: rgb(18, 21, 33);
     background-color: rgb(233, 220, 194);
+    font-size: 25px;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
+    color: rgb(18, 21, 33);
+    justify-content: center;
 }
 
-.cubuk-dolu {
-    width: 0;
-    height: 100%;
-    border-radius: 5px;
-    background-color: rgb(217, 98, 52);
+.takip-dugme > .tuslu {
+    flex-wrap: nowrap;
+    justify-content: center;
 }
 
-.cubuk-emzik {
-    background-color: rgb(232, 112, 160);
+.takip-dugme:hover {
+    background-color: rgb(244, 205, 150);
 }
 
+.takip-dugme.takipte {
+    background-color: rgb(255, 196, 40);
+}
+
+.takip-dugme:focus {
+    border-color: rgb(30, 122, 140);
+}
+
+/* Şapka seçimi */
 .sapka-bolumu {
     flex-shrink: 0;
+    width: 100%;
+    max-width: 1080px;
     margin-top: 18px;
 }
 
@@ -347,184 +472,208 @@
     border-color: rgb(30, 122, 140);
 }
 
-.birak {
-    flex-shrink: 0;
-    height: 54px;
-    margin: auto 4px 4px 4px;
-    border-width: 3px;
-    border-radius: 12px;
-    border-color: rgb(196, 62, 46);
-    background-color: rgba(0, 0, 0, 0);
-    font-size: 23px;
-    color: rgb(170, 44, 30);
-    -unity-text-align: middle-center;
+/* Yan görev listesi */
+.sag-levha {
+    flex-grow: 1;
+    min-height: 0;
+    padding: 18px 14px;
 }
 
-.birak:hover {
-    background-color: rgb(248, 214, 200);
-}
-
-.birak:focus {
-    border-width: 5px;
-    border-color: rgb(30, 122, 140);
-}
-
-.birak.birak-onay, .birak.birak-onay:hover {
-    background-color: rgb(196, 62, 46);
-    color: rgb(255, 255, 255);
-}
-
-.isler-baslik {
-    flex-shrink: 0;
-    font-size: 36px;
-    letter-spacing: 3px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
-    color: rgb(38, 62, 78);
-}
-
-.is-listesi {
+.yan-listesi {
     flex-grow: 1;
     flex-shrink: 1;
     flex-basis: 0;
 }
 
-.is-grup {
-    margin: 12px 4px 2px 4px;
-    padding-bottom: 2px;
-    border-bottom-width: 3px;
-    border-color: rgb(217, 98, 52);
+.yan-bos {
+    margin: 30px 16px;
     font-size: 24px;
-    letter-spacing: 2px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
-    color: rgb(217, 98, 52);
+    white-space: normal;
+    -unity-text-align: upper-center;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
+    color: rgb(96, 110, 116);
 }
 
-.is-satir {
-    flex-direction: row;
-    align-items: flex-start;
+.yan-satir {
+    flex-direction: column;
+    align-items: stretch;
     flex-shrink: 0;
-    margin: 4px 8px 0 4px;
-    padding: 8px 12px;
-    border-width: 3px 3px 3px 9px;
-    border-radius: 12px;
-    border-color: rgba(0, 0, 0, 0);
-    border-left-color: rgb(233, 220, 194);
+    margin: 0 6px 8px 0;
+    padding: 8px 10px;
+    border-width: 4px;
+    border-radius: 14px;
+    border-color: rgba(18, 21, 33, 0.2);
     background-color: rgb(255, 250, 236);
-    color: rgb(38, 62, 78);
+    color: rgb(18, 21, 33);
 }
 
-.is-satir:hover {
+.yan-satir:hover {
     background-color: rgb(244, 218, 176);
 }
 
-.is-satir:focus {
-    border-color: rgb(30, 122, 140);
+.yan-satir.acik {
+    border-color: rgb(18, 21, 33);
 }
 
-.is-satir.is-acik {
-    background-color: rgb(244, 205, 150);
-}
-
-.is-satir.is-takipte {
-    border-left-color: rgb(255, 196, 30);
+.yan-satir.takipte {
     background-color: rgb(255, 232, 140);
 }
 
-.is-isaret {
-    flex-shrink: 0;
-    width: 26px;
-    height: 26px;
-    margin: 4px 12px 0 0;
+.yan-satir:focus {
+    border-color: rgb(30, 122, 140);
+}
+
+.yan-ust {
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    border-width: 3px;
-    border-radius: 13px;
-    border-color: rgb(38, 62, 78);
 }
 
-.is-takipte > .is-isaret {
-    border-width: 7px;
-    border-color: rgb(38, 62, 78);
-    background-color: rgb(255, 214, 72);
-}
-
-.is-bitti > .is-isaret {
-    border-color: rgb(74, 138, 58);
-    background-color: rgb(74, 138, 58);
-}
-
-/* Onay işareti: iki kenarı çizili, döndürülmüş kutu (yazı tipine bağlı değil) */
-.is-tik {
-    width: 7px;
-    height: 13px;
-    margin-top: -3px;
-    rotate: 45deg;
-    border-right-width: 3px;
-    border-bottom-width: 3px;
-    border-color: rgb(255, 255, 255);
-}
-
-.is-yazilar {
+.yan-ad {
     flex-grow: 1;
     flex-shrink: 1;
-}
-
-.is-ad {
-    font-size: 24px;
+    flex-basis: 0;
+    margin-left: 10px;
+    font-size: 23px;
     -unity-font-style: bold;
     white-space: normal;
-    -unity-text-align: upper-left;
+    -unity-text-align: middle-left;
 }
 
-.is-yer {
-    font-size: 18px;
+/* Takip edilen işin altın işareti */
+.yan-takip {
+    display: none;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0 6px 0 10px;
+    rotate: 45deg;
+    border-width: 3px;
+    border-radius: 3px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(255, 196, 40);
+}
+
+.takipte > .yan-ust > .yan-takip {
+    display: flex;
+}
+
+.yan-detay {
+    margin-top: 6px;
+    padding: 6px 2px 0 2px;
+    border-top-width: 2px;
+    border-color: rgba(18, 21, 33, 0.25);
+}
+
+.yan-yer {
+    font-size: 19px;
     white-space: normal;
     -unity-text-align: upper-left;
     color: rgb(30, 122, 140);
 }
 
-.is-alt {
-    font-size: 19px;
+.yan-alt {
+    margin-bottom: 4px;
+    font-size: 20px;
     white-space: normal;
     -unity-text-align: upper-left;
     color: rgb(96, 110, 116);
 }
 
-.is-bitti {
-    opacity: 0.55;
+.yan-detay .madde-yazi {
+    font-size: 20px;
 }
 
-.is-bitti:focus, .is-bitti.is-acik {
-    opacity: 0.85;
+.yan-detay .madde-nokta {
+    width: 8px;
+    height: 8px;
+    margin-top: 10px;
+    border-radius: 4px;
 }
 
-.takip {
-    flex-shrink: 0;
-    height: 46px;
-    margin: 4px 8px 4px 40px;
-    border-width: 3px;
-    border-radius: 12px;
-    border-color: rgba(0, 0, 0, 0);
-    background-color: rgb(52, 80, 98);
-    font-size: 23px;
-    color: rgb(255, 255, 255);
-    -unity-text-align: middle-center;
-}
-
-.takip:hover {
-    background-color: rgb(30, 122, 140);
-}
-
-.takip:focus {
-    border-color: rgb(255, 196, 30);
-}
-
-.takip-yok {
-    margin: 4px 8px 4px 40px;
-    font-size: 19px;
+.yan-not {
+    margin-top: 6px;
+    font-size: 18px;
     white-space: normal;
     -unity-text-align: middle-center;
     color: rgb(150, 90, 60);
+}
+
+/* Ayarlar: solda ayar listesi, sağda seçili ayarın açıklaması */
+.ayar {
+    width: 1560px;
+    max-width: 96%;
+    padding: 26px 44px;
+}
+
+.ayar-sayfa {
+    flex-direction: row;
+    height: 700px;
+}
+
+.ayar-listesi {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.ayar-grup {
+    margin: 8px 8px 6px 8px;
+    border-bottom-width: 3px;
+    border-color: rgb(217, 98, 52);
+    font-size: 34px;
+    letter-spacing: 2px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(217, 98, 52);
+}
+
+.ayar-satiri, .ayar-listesi .satir-baslik {
+    margin: 2px 8px 2px 0;
+    padding: 0 8px;
+    border-radius: 10px;
+}
+
+.ayar-satiri.ayar-secili {
+    background-color: rgb(246, 224, 188);
+}
+
+.aciklama {
+    flex-shrink: 0;
+    width: 420px;
+    margin-left: 24px;
+    padding: 24px 28px;
+    border-width: 3px 3px 7px 3px;
+    border-radius: 18px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(255, 250, 236);
+}
+
+.aciklama-ad {
+    font-size: 40px;
+    letter-spacing: 2px;
+    white-space: normal;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(18, 21, 33);
+}
+
+.aciklama-metin {
+    margin-top: 12px;
+    font-size: 25px;
+    white-space: normal;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
+    color: rgb(18, 21, 33);
+}
+
+.aciklama-oneri {
+    margin-top: 22px;
+    padding: 12px 14px;
+    border-left-width: 8px;
+    border-radius: 10px;
+    border-color: rgb(255, 196, 40);
+    background-color: rgb(255, 238, 180);
+    font-size: 22px;
+    white-space: normal;
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
+    color: rgb(18, 21, 33);
 }
 
 /* How to Play (Oturum 29; konular solda, tuş simgeli satırlar sağda: Oturum 46) */
@@ -597,7 +746,6 @@
     width: 330px;
     margin-right: 22px;
 }
-
 
 .nasil-yazi {
     flex-grow: 1;

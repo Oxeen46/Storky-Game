@@ -63,7 +63,8 @@ public static class Tuslar
     public static bool Basildi(Islem islem) => eylemler[(int)islem].WasPressedThisFrame();
     public static bool Degistirilebilir(Islem islem, Cihaz cihaz) => varsayilan[(int)islem, (int)cihaz] != "";
 
-    static string Yol(Islem islem, Cihaz cihaz) => eylemler[(int)islem].bindings[(int)cihaz].effectivePath;
+    // Kolda yön hep sol çubuktur, tuşu değişmez
+    static string Yol(Islem islem, Cihaz cihaz) => Degistirilebilir(islem, cihaz) ? eylemler[(int)islem].bindings[(int)cihaz].effectivePath : "<Gamepad>/leftStick";
 
     // Tuşun oyuncuya gösterilen adı
     public static string Ad(Islem islem, Cihaz cihaz)
@@ -127,7 +128,17 @@ public static class Tuslar
             case "harita": return new[] { new TusSimgesi(pad ? "<Gamepad>/select" : "<Keyboard>/f3", pad ? Doldur("{select}") : "F3", boy) };
             case "hata": return new[] { new TusSimgesi(pad ? "<Gamepad>/dpad/down" : "<Keyboard>/f4", pad ? Metinler.Al("tus.asagi") : "F4", boy) };
             case "ileri": return new[] { new TusSimgesi(pad ? "<Gamepad>/buttonSouth" : "<Keyboard>/space", pad ? Doldur("{buttonSouth}") : "Space", boy) };
+            case "dpad": return new[] { new TusSimgesi("<Gamepad>/dpad", "", boy) };
         }
+        // Sabit tuşlar: "key:enter" klavyede, "buttonSouth" gibi adlar koldadır
+        if (ad.StartsWith("key:"))
+        {
+            string k = ad.Substring(4);
+            return new[] { new TusSimgesi("<Keyboard>/" + k, Metinler.Bul("tus.kisa." + k) ?? k.ToUpperInvariant(), boy) };
+        }
+        if (ad.StartsWith("mouse:")) return new[] { new TusSimgesi("<Mouse>/" + ad.Substring(6), "", boy) };
+        if (KolTusu("<Gamepad>/" + ad) is string kolAdi) return new[] { new TusSimgesi("<Gamepad>/" + ad, kolAdi, boy) };
+        if (ad == "leftStick" || ad == "rightStick") return new[] { new TusSimgesi("<Gamepad>/" + ad, "", boy) };
         return Enum.TryParse(ad, out Islem islem) ? new[] { Tek(islem) } : new TusSimgesi[0];
     }
 

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
-// Geçici gösterge: stamina göstergesi, etkileşim noktaları ve yazısı, kapaklanma kararması ve geliştirme bilgisi (F2 açar/kapar).
+// Geçici gösterge: stamina göstergesi, etkileşim noktaları ve tuşu, iş verenlerin baş üstü işareti, kapaklanma kararması ve geliştirme bilgisi (F2 açar/kapar).
 // UI Toolkit ile çizilir (Oturum 33'te IMGUI'den taşındı); görsel ağaç kodla kurulur. Aynı nesnede UIDocument gerekir;
 // panel ayarlarının sıralaması menü panellerinin altında olmalı. Panel 1080p'ye göre ölçeklenir (PanelAyarlari), bu yüzden
 // bütün boyutlar "1080p pikseli"dir; panel başka bir yükseklikteyse oran kendiliğinden uygulanır.
@@ -75,16 +75,19 @@ public class LeylekHud : MonoBehaviour
     readonly List<VisualElement> noktaIcleri = new List<VisualElement>();
     int noktaKullanilan;
 
-    // Etkileşim tuşu kutusu
-    VisualElement etkilesimKap, etkilesimKutu, tusKutu, tusSekilOgesi;
-    Label tusYazisi, etkilesimYazisi;
-    readonly Texture2D[] psSekilleri = new Texture2D[4];   // PlayStation tuş şekilleri; bir kez çizilip saklanır
-    string sonEtkilesimYazi, sonTusAdi;
-    Tuslar.TusSekli sonTusSekli = Tuslar.TusSekli.Yok;
+    // Etkileşim tuşu: alanına girince noktanın yerini tuşun simgesi alır (Safa, Oturum 50)
+    const float noktaCapi = 14f, tusBoyu = 32f;      // tuş, noktanın dış halkasının 1,5 katı
+    VisualElement tusKabi;
+    string sonTusAdi;
     bool sonGamepad;
-    float sonTusKontrol = -10f;
-    float etkilesimOlcek = -1f;
-    bool etkilesimGorunur;
+    float sonTusKontrol = -10f, bilgiOlcek = -1f;
+
+    // Baş üstü işareti: görevi, mini oyunu ya da panosu olan; haritadaki simgenin aynısı (Safa, Oturum 50)
+    const float isaretMesafesi = 25f, isaretBoyu = 50f, isaretYukseklik = 0.55f;
+    VisualElement isaretKabi;
+    readonly Dictionary<EtkilesimNoktasi, GorevSimgesi> isaretler = new Dictionary<EtkilesimNoktasi, GorevSimgesi>();
+    readonly List<EtkilesimNoktasi> silinecekler = new List<EtkilesimNoktasi>();
+    static readonly List<Vector3> gorunenler = new List<Vector3>();
 
     // F2 bilgisi: metin 0,1 sn'de bir yenilenir
     float sonBilgiZamani = -10f;
@@ -92,7 +95,6 @@ public class LeylekHud : MonoBehaviour
 
     // Renk sabitleri
     static readonly Color koyuRenk = new Color(0.08f, 0.1f, 0.14f);
-    static readonly Color kremRenk = new Color(1f, 0.97f, 0.9f);
 
     void Awake()
     {
@@ -144,12 +146,12 @@ public class LeylekHud : MonoBehaviour
         kok.style.display = DisplayStyle.Flex;
         panelOlcek = yukseklik / 1080f;
         float ekranOrani = yukseklik / Screen.height;   // ekran pikseli -> panel birimi
-        if (!Mathf.Approximately(panelOlcek, etkilesimOlcek)) EtkilesimOlcekle(panelOlcek);
+        if (!Mathf.Approximately(panelOlcek, bilgiOlcek)) BilgiOlcekle(panelOlcek);
 
         StaminaGuncelle(panelOlcek, genislik, yukseklik, ekranOrani);
         BilgiGuncelle();
         EtkilesimNoktalariGuncelle(panelOlcek, ekranOrani);
-        EtkilesimGuncelle(panelOlcek);
+        IsaretleriGuncelle(panelOlcek, ekranOrani);
 
         // Kararma (kapaklanma ve kapı geçişi)
         IcMekanGecisi gecis = IcMekanGecisi.Aktif;
@@ -208,45 +210,17 @@ public class LeylekHud : MonoBehaviour
         noktaKullanilan = 0;
         for (int i = 0; i < noktaBaslangicSayisi; i++) NoktaOgesiEkle();
 
-        // Etkileşim tuşu kutusu: kap yatayda ortalar, kutu içeriğine göre genişler
-        etkilesimKap = YeniOge(kok);
-        etkilesimKap.style.left = 0f;
-        etkilesimKap.style.right = 0f;
-        etkilesimKap.style.top = Length.Percent(78f);
-        etkilesimKap.style.flexDirection = FlexDirection.Row;
-        etkilesimKap.style.justifyContent = Justify.Center;
-        etkilesimKap.style.display = DisplayStyle.None;
-
-        etkilesimKutu = new VisualElement { pickingMode = PickingMode.Ignore };
-        etkilesimKutu.style.flexDirection = FlexDirection.Row;
-        etkilesimKutu.style.alignItems = Align.Center;
-        etkilesimKutu.style.backgroundColor = new Color(koyuRenk.r, koyuRenk.g, koyuRenk.b, 0.8f);
-        etkilesimKap.Add(etkilesimKutu);
-
-        tusKutu = new VisualElement { pickingMode = PickingMode.Ignore };
-        tusKutu.style.alignItems = Align.Center;
-        tusKutu.style.justifyContent = Justify.Center;
-        tusKutu.style.flexShrink = 0f;
-        tusKutu.style.backgroundColor = kremRenk;
-        etkilesimKutu.Add(tusKutu);
-
-        tusYazisi = YaziOlustur(koyuRenk);
-        tusKutu.Add(tusYazisi);
-        tusSekilOgesi = new VisualElement { pickingMode = PickingMode.Ignore };
-        tusSekilOgesi.style.width = Length.Percent(100f);
-        tusSekilOgesi.style.height = Length.Percent(100f);
-        tusSekilOgesi.style.backgroundSize = new BackgroundSize(Length.Percent(100f), Length.Percent(100f));
-        tusSekilOgesi.style.display = DisplayStyle.None;
-        tusKutu.Add(tusSekilOgesi);
-
-        etkilesimYazisi = YaziOlustur(kremRenk);
-        etkilesimKutu.Add(etkilesimYazisi);
-
-        etkilesimOlcek = -1f;
-        etkilesimGorunur = false;
-        sonEtkilesimYazi = null;
+        // Etkileşim tuşu ve baş üstü işaretleri
+        tusKabi = YeniOge(kok);
+        tusKabi.style.left = 0f;
+        tusKabi.style.top = 0f;
+        tusKabi.style.flexDirection = FlexDirection.Row;
+        tusKabi.style.display = DisplayStyle.None;
+        isaretKabi = YeniOge(kok);
+        Doldur(isaretKabi);
+        isaretler.Clear();
+        bilgiOlcek = -1f;
         sonTusAdi = null;
-        sonTusSekli = Tuslar.TusSekli.Yok;
         sonTusKontrol = -10f;
 
         // Kararma en üstte
@@ -274,18 +248,6 @@ public class LeylekHud : MonoBehaviour
         o.style.bottom = 0f;
     }
 
-    static Label YaziOlustur(Color renk)
-    {
-        var l = new Label { pickingMode = PickingMode.Ignore };
-        l.style.color = renk;
-        l.style.unityFontStyleAndWeight = FontStyle.Bold;
-        l.style.unityTextAlign = TextAnchor.MiddleCenter;
-        l.style.whiteSpace = WhiteSpace.NoWrap;
-        l.style.marginLeft = l.style.marginRight = l.style.marginTop = l.style.marginBottom = 0f;
-        l.style.paddingLeft = l.style.paddingRight = l.style.paddingTop = l.style.paddingBottom = 0f;
-        return l;
-    }
-
     void NoktaOgesiEkle()
     {
         var dis = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -310,11 +272,12 @@ public class LeylekHud : MonoBehaviour
         o.style.borderBottomRightRadius = yaricap;
     }
 
-    // Etkileşim noktaları (Safa, Oturum 33): yaklaşınca nesnenin üstünde küçük bir nokta belirir, tuş yazmaz.
-    // Arada engel varsa görünmez; etkileşime geçilebilecek yerde biraz büyür.
+    // Etkileşim noktaları: yaklaşınca nesnenin üstünde küçük bir nokta belirir (Safa, Oturum 33); etkileşim alanına girince yerini tuş alır.
+    // Arada engel varsa görünmez.
     void EtkilesimNoktalariGuncelle(float olcek, float ekranOrani)
     {
         int kullanilan = 0;
+        bool tusVar = false;
         Camera kam = Camera.main;
         if (kam != null)
         {
@@ -324,20 +287,109 @@ public class LeylekHud : MonoBehaviour
                 EtkilesimNoktasi n = liste[i];
                 Vector3 p = n.SimgeKonumu;
                 Vector3 e = kam.WorldToScreenPoint(p);
-                bool ekranda = e.z > 0f && e.x > 0f && e.x < Screen.width && e.y > 0f && e.y < Screen.height;
-                bool goster = ekranda && n.Kullanilabilir && Vector3.Distance(leylek.transform.position, p) < n.simgeMesafesi
-                              && !Physics.Linecast(kam.transform.position, p, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                bool ekranda = Ekranda(e), yakin = etkilesim != null && etkilesim.Yakindaki == n;
+                bool goster = (ekranda || yakin) && n.Kullanilabilir && Vector3.Distance(leylek.transform.position, p) < n.simgeMesafesi && (yakin || Acikta(kam, p));
                 n.simgeGorunurluk = Mathf.MoveTowards(n.simgeGorunurluk, goster ? 1f : 0f, Time.unscaledDeltaTime * 5f);
+                if (yakin && !ekranda) e = KenaraCek(e);      // tuşa basılabiliyorsa simgesi hep görünür
                 if (n.simgeGorunurluk <= 0f || e.z <= 0f) continue;
 
-                bool yakin = etkilesim != null && etkilesim.Yakindaki == n;
+                var m = new Vector2(e.x * ekranOrani, (Screen.height - e.y) * ekranOrani);
+                if (yakin)
+                {
+                    tusVar = true;
+                    TusGuncelle(m, olcek, n.simgeGorunurluk);
+                    continue;
+                }
                 if (kullanilan >= noktaDisleri.Count) NoktaOgesiEkle();
-                NoktaGuncelle(kullanilan, new Vector2(e.x * ekranOrani, (Screen.height - e.y) * ekranOrani), (yakin ? 20f : 14f) * olcek, n.simgeGorunurluk);
+                NoktaGuncelle(kullanilan, m, noktaCapi * olcek, n.simgeGorunurluk);
                 kullanilan++;
             }
         }
+        if (!tusVar) tusKabi.style.display = DisplayStyle.None;
         for (int i = kullanilan; i < noktaKullanilan; i++) noktaDisleri[i].style.display = DisplayStyle.None;
         noktaKullanilan = kullanilan;
+    }
+
+    static bool Ekranda(Vector3 e) => e.z > 0f && e.x > 0f && e.x < Screen.width && e.y > 0f && e.y < Screen.height;
+    // Ekranın dışında ya da arkada kalan noktayı en yakın kenara taşır
+    static Vector3 KenaraCek(Vector3 e)
+    {
+        if (e.z <= 0f) e = new Vector3(Screen.width - e.x, 0f, 1f);
+        float pay = Screen.height * 0.09f;
+        return new Vector3(Mathf.Clamp(e.x, pay, Screen.width - pay), Mathf.Clamp(e.y, pay, Screen.height - pay), e.z);
+    }
+
+    static bool Acikta(Camera kam, Vector3 p) => !Physics.Linecast(kam.transform.position, p, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+
+    // Kullanılan cihazın etkileşim tuşu, noktanın yerinde
+    void TusGuncelle(Vector2 m, float olcek, float a)
+    {
+        bool gamepad = LeylekGiris.GamepadKullaniliyor;
+        if (gamepad != sonGamepad || Time.unscaledTime - sonTusKontrol > 0.25f)     // oyuncu tuşu değiştirmiş olabilir
+        {
+            sonTusKontrol = Time.unscaledTime;
+            string ad = Tuslar.Ad(Tuslar.Islem.Etkilesim, gamepad ? Tuslar.Cihaz.Gamepad : Tuslar.Cihaz.KlavyeFare);
+            if (gamepad != sonGamepad || ad != sonTusAdi)
+            {
+                sonGamepad = gamepad;
+                sonTusAdi = ad;
+                tusKabi.Clear();
+                foreach (TusSimgesi t in Tuslar.Simgeler("Etkilesim", gamepad, tusBoyu * olcek)) tusKabi.Add(t);
+            }
+        }
+        tusKabi.style.display = DisplayStyle.Flex;
+        tusKabi.style.opacity = a;
+        float en = tusKabi.resolvedStyle.width, boy = tusKabi.resolvedStyle.height;
+        if (float.IsNaN(en) || en < 1f) en = boy = tusBoyu * olcek;
+        tusKabi.style.translate = new Translate(m.x - en * 0.5f, m.y - boy * 0.5f);
+    }
+
+    // Baş üstü işaretleri: 25 m'den görünür, tuş simgesinin üstüne binmez
+    void IsaretleriGuncelle(float olcek, float ekranOrani)
+    {
+        gorunenler.Clear();
+        Camera kam = Camera.main;
+        if (kam == null) return;
+        foreach (EtkilesimNoktasi n in EtkilesimNoktasi.Acik)
+        {
+            bool var_ = isaretler.TryGetValue(n, out GorevSimgesi s);
+            if (n.isaret == null) { if (var_) s.style.display = DisplayStyle.None; continue; }
+            if (!var_ || s.Turu_ != n.isaret.Value)
+            {
+                if (var_) s.RemoveFromHierarchy();
+                isaretler[n] = s = new GorevSimgesi(n.isaret.Value, isaretBoyu * olcek);
+                s.style.position = Position.Absolute;
+                s.style.left = s.style.top = 0f;
+                isaretKabi.Add(s);
+            }
+            Vector3 p = n.SimgeKonumu + Vector3.up * isaretYukseklik, e = kam.WorldToScreenPoint(p);
+            float uzak = Vector3.Distance(leylek.transform.position, p);
+            bool goster = Ekranda(e) && n.Kullanilabilir && uzak < isaretMesafesi && Acikta(kam, p);
+            n.isaretGorunurluk = Mathf.MoveTowards(n.isaretGorunurluk, goster ? 1f : 0f, Time.unscaledDeltaTime * 4f);
+            bool acik = n.isaretGorunurluk > 0f && e.z > 0f;
+            s.style.display = acik ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!acik) continue;
+            gorunenler.Add(p);
+            // Uzakta küçülür, hafifçe salınır; altındaki tuşa değmez
+            float b = Mathf.Lerp(1f, 0.62f, Mathf.InverseLerp(5f, isaretMesafesi, uzak)), boy = isaretBoyu * olcek;
+            float y = (Screen.height - e.y) * ekranOrani - 4f * olcek * Mathf.Sin(Time.unscaledTime * 3f);
+            float alt = (Screen.height - kam.WorldToScreenPoint(n.SimgeKonumu).y) * ekranOrani;
+            y = Mathf.Min(y, alt - (boy * b + tusBoyu * olcek) * 0.5f - 8f * olcek);
+            s.style.opacity = n.isaretGorunurluk;
+            s.style.scale = new Scale(new Vector2(b, b));
+            s.style.translate = new Translate(e.x * ekranOrani - boy * 0.5f, y - boy * 0.5f);
+        }
+        // Kapanan ya da silinen noktaların işareti kalkar
+        foreach (var c in isaretler) if (c.Key == null || !c.Key.isActiveAndEnabled) silinecekler.Add(c.Key);
+        foreach (EtkilesimNoktasi n in silinecekler) { isaretler[n].RemoveFromHierarchy(); isaretler.Remove(n); }
+        silinecekler.Clear();
+    }
+
+    // Bu yerin üstünde zaten bir işaret ya da tuş duruyor mu (görevin sarı noktası onunla üst üste binmesin)
+    public static bool IsaretliMi(Vector3 yer)
+    {
+        foreach (Vector3 p in gorunenler) if (new Vector2(p.x - yer.x, p.z - yer.z).sqrMagnitude < 4f && Mathf.Abs(p.y - yer.y) < 4f) return true;
+        return false;
     }
 
     // Açık renk nokta, çevresinde ince koyu halka (her zeminde seçilsin)
@@ -357,148 +409,16 @@ public class LeylekHud : MonoBehaviour
         Yuvarlat(ic, cap * 0.5f);
     }
 
-    // Etkileşim yazısı: ekranın alt ortasında koyu şerit; solda tuş, sağda ne yapacağı (ör. "F  Enter").
-    // Tuş kullanılan cihaza göredir: klavye, Xbox, PlayStation (şekliyle) ya da Nintendo.
-    void EtkilesimGuncelle(float olcek)
+    // F2 yazısının ölçeğe bağlı boyutları: ölçek değişince bir kez uygulanır
+    void BilgiOlcekle(float olcek)
     {
-        bool yakinVar = etkilesim != null && etkilesim.Yakindaki != null;
-        if (!yakinVar)
-        {
-            if (etkilesimGorunur) { etkilesimKap.style.display = DisplayStyle.None; etkilesimGorunur = false; }
-            return;
-        }
-        if (!etkilesimGorunur) { etkilesimKap.style.display = DisplayStyle.Flex; etkilesimGorunur = true; sonTusKontrol = -10f; }
-
-        // Yazı: yalnızca değişince
-        string yazi = Metinler.Al(etkilesim.Yakindaki.YaziAnahtari);
-        if (!string.Equals(yazi, sonEtkilesimYazi))
-        {
-            sonEtkilesimYazi = yazi;
-            etkilesimYazisi.text = yazi;
-        }
-
-        // Tuş adı Tuslar.Ad her çağrıda string üretir; bu yüzden aralıklı bakılır (kol/tuş değişimi bir an gecikebilir)
-        bool gamepad = LeylekGiris.GamepadKullaniliyor;
-        if (gamepad != sonGamepad || Time.unscaledTime - sonTusKontrol > 0.25f)
-        {
-            sonTusKontrol = Time.unscaledTime;
-            sonGamepad = gamepad;
-            Tuslar.Cihaz cihaz = gamepad ? Tuslar.Cihaz.Gamepad : Tuslar.Cihaz.KlavyeFare;
-            string tus = Tuslar.Ad(Tuslar.Islem.Etkilesim, cihaz);
-            Tuslar.TusSekli sekil = gamepad ? Tuslar.Sekil(Tuslar.Islem.Etkilesim) : Tuslar.TusSekli.Yok;
-            if (!string.Equals(tus, sonTusAdi) || sekil != sonTusSekli)
-            {
-                sonTusAdi = tus;
-                sonTusSekli = sekil;
-                TusGoster(tus, sekil, olcek);
-            }
-        }
-    }
-
-    // Tuş kutusunun içeriği: PlayStation şekli ya da yazı
-    void TusGoster(string tus, Tuslar.TusSekli sekil, float olcek)
-    {
-        Texture2D doku = PsSekli(sekil);
-        if (doku != null)
-        {
-            tusYazisi.style.display = DisplayStyle.None;
-            tusSekilOgesi.style.display = DisplayStyle.Flex;
-            tusSekilOgesi.style.backgroundImage = new StyleBackground(doku);
-            tusKutu.style.width = 44f * olcek;
-            tusKutu.style.paddingLeft = 0f;
-            tusKutu.style.paddingRight = 0f;
-        }
-        else
-        {
-            tusSekilOgesi.style.display = DisplayStyle.None;
-            tusYazisi.style.display = DisplayStyle.Flex;
-            tusYazisi.text = tus;
-            tusKutu.style.width = StyleKeyword.Auto;
-            tusKutu.style.paddingLeft = 12f * olcek;
-            tusKutu.style.paddingRight = 12f * olcek;
-        }
-    }
-
-    // Ölçeğe bağlı boyutlar: ölçek değişince bir kez uygulanır
-    void EtkilesimOlcekle(float olcek)
-    {
-        etkilesimOlcek = olcek;
-        float pay = 12f * olcek, tusBoy = 44f * olcek;
-        etkilesimKap.style.marginTop = 0f;
-        etkilesimKutu.style.paddingLeft = pay;
-        etkilesimKutu.style.paddingRight = pay * 0.5f;
-        etkilesimKutu.style.paddingTop = pay;
-        etkilesimKutu.style.paddingBottom = pay;
-        Yuvarlat(etkilesimKutu, 16f * olcek);
-
-        tusKutu.style.height = tusBoy;
-        tusKutu.style.minWidth = tusBoy;
-        tusKutu.style.marginRight = pay * 0.5f;
-        Yuvarlat(tusKutu, 9f * olcek);
-        tusYazisi.style.fontSize = 28f * olcek;
-
-        etkilesimYazisi.style.fontSize = 28f * olcek;
-        etkilesimYazisi.style.height = tusBoy;
-        etkilesimYazisi.style.paddingLeft = pay;
-        etkilesimYazisi.style.paddingRight = pay;
-
+        bilgiOlcek = olcek;
+        sonTusAdi = null;
         bilgiYazisi.style.left = 16f * olcek;
         bilgiYazisi.style.top = 16f * olcek;
         bilgiYazisi.style.width = 520f * olcek;
         bilgiYazisi.style.fontSize = Mathf.RoundToInt(18f * olcek);
         bilgiYazisi.style.textShadow = new TextShadow { offset = new Vector2(1.5f, 1.5f) * olcek, blurRadius = 0f, color = new Color(0f, 0f, 0f, 0.6f) };
-
-        sonTusAdi = null;   // tuş kutusunun boyutları yeniden uygulansın
-    }
-
-    Texture2D PsSekli(Tuslar.TusSekli sekil)
-    {
-        if (sekil == Tuslar.TusSekli.Yok) return null;
-        int i = (int)sekil - 1;
-        if (psSekilleri[i] == null) psSekilleri[i] = SekilDokusu(sekil);
-        return psSekilleri[i];
-    }
-
-    static Texture2D SekilDokusu(Tuslar.TusSekli sekil)
-    {
-        const int n = 96;
-        const float kalin = 0.07f;
-        var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-        var p = new Color[n * n];
-        for (int y = 0; y < n; y++)
-        for (int x = 0; x < n; x++)
-        {
-            float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
-            float d;   // çizgiye uzaklık
-            switch (sekil)
-            {
-                case Tuslar.TusSekli.Carpi:
-                    d = Mathf.Min(Parca(u, v, -0.45f, -0.45f, 0.45f, 0.45f), Parca(u, v, -0.45f, 0.45f, 0.45f, -0.45f));
-                    break;
-                case Tuslar.TusSekli.Daire:
-                    d = Mathf.Abs(Mathf.Sqrt(u * u + v * v) - 0.5f);
-                    break;
-                case Tuslar.TusSekli.Kare:
-                    d = Mathf.Min(Mathf.Min(Parca(u, v, -0.45f, -0.45f, 0.45f, -0.45f), Parca(u, v, -0.45f, 0.45f, 0.45f, 0.45f)),
-                                  Mathf.Min(Parca(u, v, -0.45f, -0.45f, -0.45f, 0.45f), Parca(u, v, 0.45f, -0.45f, 0.45f, 0.45f)));
-                    break;
-                default:
-                    d = Mathf.Min(Parca(u, v, -0.52f, -0.35f, 0.52f, -0.35f),
-                                  Mathf.Min(Parca(u, v, -0.52f, -0.35f, 0f, 0.55f), Parca(u, v, 0.52f, -0.35f, 0f, 0.55f)));
-                    break;
-            }
-            p[y * n + x] = new Color(0.08f, 0.1f, 0.14f, Mathf.Clamp01((kalin - d) * n * 0.5f + 0.5f));
-        }
-        t.SetPixels(p);
-        t.Apply();
-        return t;
-    }
-
-    // Noktanın doğru parçasına uzaklığı
-    static float Parca(float x, float y, float ax, float ay, float bx, float by)
-    {
-        Vector2 a = new Vector2(ax, ay), ab = new Vector2(bx, by) - a, ap = new Vector2(x, y) - a;
-        return (ap - ab * Mathf.Clamp01(Vector2.Dot(ap, ab) / ab.sqrMagnitude)).magnitude;
     }
 
     // F2 geliştirme bilgisi: kapalıyken hiç üretilmez, açıkken 0,1 sn'de bir yenilenir

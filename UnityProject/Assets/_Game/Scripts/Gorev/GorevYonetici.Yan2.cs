@@ -27,8 +27,6 @@ public partial class GorevYonetici
         public Vector3 kazYeri = new Vector3(2254f, 0f, 132f);
         public Vector3[] kadrajlar = { new Vector3(7f, 4f, 5f), new Vector3(6f, 3.5f, 4.2f), new Vector3(6f, 2.6f, 1.9f) };
         public float kadrajDerinligi = 3.5f, klikPayi = 0.35f, yenidenPoz = 4f, kadrajYaklasma = 45f;
-        [Tooltip("İkinci fotoğrafta istenen yatış. Air Roll 45° (frende 30°) ile sınırlı olduğu için ters dönüş yerine yan yatış istenir.")]
-        public float kadrajYatisi = 25f;
         public Vector3 fotoSergisi = new Vector3(2602f, 0f, 13f);
 
         [Header("10 · Suyu sıçrat")]
@@ -108,7 +106,7 @@ public partial class GorevYonetici
     // 7 · Liman Canavarı
     IEnumerator CanavarTanis(Canli baskan)
     {
-        yield return Konus(false, (baskan, "yan.7.s1"), (null, "yan.7.s2"), (baskan, "yan.7.s3"));
+        yield return Konus(false, (null, "yan.7.a1"), (baskan, "yan.7.s1"), (null, "yan.7.s2"), (baskan, "yan.7.s3"));
     }
 
     // Deniz tarafında keskin dönüşlü yol; ilk noktası liman girişi (balonun kalacağı yer)
@@ -248,6 +246,9 @@ public partial class GorevYonetici
         var salinim = balon.AddComponent<YanIkiBekci>();
         salinim.herKare = () => balon.transform.position = ust + Vector3.up * (0.25f * Mathf.Sin(Time.time * 1.6f));
         ekran.Buyuk(Metinler.Al("yan.7.h.balon"), 2.2f);
+        yield return new WaitForSeconds(1.8f);
+        // Balonun fabrikanın çatısından uçtuğu burada anlaşılır
+        ekran.Altyazi("kisi.storky", "yan.7.a.balon", 4.5f);
         yield return new WaitForSeconds(2.5f);
         ekran.PuanVer(null, null);
 
@@ -267,7 +268,7 @@ public partial class GorevYonetici
     // 8 · Ressamın Gözü
     IEnumerator ManzaraTanis(Canli lucia)
     {
-        yield return Konus(false, (lucia, "yan.8.s1"), (null, "yan.8.s2"), (lucia, "yan.8.s3"));
+        yield return Konus(false, (null, "yan.8.a1"), (lucia, "yan.8.s1"), (null, "yan.8.s2"), (lucia, "yan.8.s3"));
     }
 
     IEnumerator ManzaraOyunu(Canli lucia)
@@ -349,7 +350,7 @@ public partial class GorevYonetici
     // 9 · Gülümseyin
     IEnumerator KadrajTanis(Canli kaz)
     {
-        yield return Konus(false, (kaz, "yan.9.s1"), (null, "yan.9.s2"), (kaz, "yan.9.s3"));
+        yield return Konus(false, (null, "yan.9.a1"), (kaz, "yan.9.s1"), (null, "yan.9.s2"), (kaz, "yan.9.s3"));
     }
 
     IEnumerator KadrajOyunu(Canli kaz)
@@ -386,7 +387,6 @@ public partial class GorevYonetici
                 kenarlar[8 + i].transform.localScale = new Vector3(0.12f, 0.12f, a.kadrajDerinligi);
             }
             ekran.PuanVer("yan.9.h.sayac", foto + " / 3");
-            if (foto == 1) { gorevYazisi = "yan.9.ipucu"; yaziBitis = Time.time + 20f; }
             string hedefYazisi = "yan.9.h." + (foto + 1);
 
             bool cekildi = false;
@@ -401,7 +401,7 @@ public partial class GorevYonetici
                 HedefGoster(hedefYazisi, cerceve.position, olcu.y * 0.5f + 0.6f);
                 Vector3 yerel = cerceve.InverseTransformPoint(leylek.Merkez);
                 bool kadrajda = Mathf.Abs(yerel.x) <= olcu.x * 0.5f + 0.3f && Mathf.Abs(yerel.y) <= olcu.y * 0.5f + 0.3f && Mathf.Abs(yerel.z) <= a.kadrajDerinligi * 0.5f;
-                bool tamam = kadrajda && Ucuyor && (foto != 1 || Mathf.Abs(leylek.Yatis) >= a.kadrajYatisi);
+                bool tamam = kadrajda && Ucuyor;
                 Color renk = tamam ? icinde : bekler;
                 if (renk != cizilen)
                 {
@@ -482,7 +482,7 @@ public partial class GorevYonetici
         Transform t = timmy != null ? timmy.transform : leylek.transform;
         Vector3 p = Zemin(t.position + t.right * 1.3f);
         timmyArkadasi = InsanKoy("OltaciCocuk01", p, t.eulerAngles.y, "kisi.arkadas");
-        yield return Konus(false, (timmy, "yan.10.s1"), (timmyArkadasi, "yan.10.s2"), (timmy, "yan.10.s3"), (null, "yan.10.s4"));
+        yield return Konus(false, (null, "yan.10.a1"), (timmy, "yan.10.s1"), (timmyArkadasi, "yan.10.s2"), (timmy, "yan.10.s3"), (null, "yan.10.s4"));
     }
 
     IEnumerator SlalomOyunu(Canli timmy)
@@ -647,7 +647,7 @@ public partial class GorevYonetici
         domatesBianchisi = g != null ? g.GetComponent<Canli>() : null;
         if (domatesBianchisi != null) BianchiyiTut(yanIki.bianchiYeri, rossi, gecici);
         else domatesBianchisi = InsanKoy("Bianchi01", Zemin(yanIki.bianchiYeri), 240f, "kisi.bianchi");
-        yield return Konus(false, (rossi, "yan.11.s1"), (domatesBianchisi, "yan.11.s2"), (null, "yan.11.s3"), (rossi, "yan.11.s4"));
+        yield return Konus(false, (null, "yan.11.a1"), (rossi, "yan.11.s1"), (domatesBianchisi, "yan.11.s2"), (null, "yan.11.s3"), (rossi, "yan.11.s4"));
     }
 
     // Sahnedeki Bianchi verilen yerde durur; ata silinince eski yerine döner
@@ -847,7 +847,7 @@ public partial class GorevYonetici
     // 12 · Gösteri Uçuşu
     IEnumerator GosteriTanis(Canli gorevli)
     {
-        yield return Konus(false, (gorevli, "yan.12.s1"), (null, "yan.12.s2"), (gorevli, "yan.12.s3"));
+        yield return Konus(false, (null, "yan.12.a1"), (gorevli, "yan.12.s1"), (null, "yan.12.s2"), (gorevli, "yan.12.s3"));
     }
 
     IEnumerator GosteriOyunu(Canli gorevli)

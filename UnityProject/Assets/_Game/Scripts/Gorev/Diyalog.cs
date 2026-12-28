@@ -6,7 +6,8 @@ using UnityEngine.InputSystem;
 // Oyunun içindeki konuşma (docs/HIKAYE.md bölüm 7): iki taraf birbirine döner, kamera yaklaşır, altta isim ve altyazı çıkar.
 // Yazı harf harf gelir; ilk basış yazıyı tamamlar, sonraki basış sıradaki satıra geçer. Daha önce izlenmiş konuşma atlanabilir. Uçarken konuşulmaz.
 // Konuşma başlarken Storky karşısındakinden belli bir uzaklığa çekilir; gagalar iç içe geçmez (Safa, Oturum 48).
-// Kamera, dinleyenin omzunun arkasından konuşana bakar; konuşan değişince karşı omza keser, hep aynı yanda kalır.
+// Kamera, dinleyenin omzunun arkasından konuşana bakar. Storky konuşurken yerinden oynamaz: hep karşısındakini gösterir (Safa, Oturum 50).
+// Başka biri söze girince ona keser, kaymaz. Adın yanında konuşanın yüzü durur.
 [RequireComponent(typeof(GorevEkrani))]
 public class Diyalog : MonoBehaviour
 {
@@ -111,10 +112,11 @@ public class Diyalog : MonoBehaviour
         // İzlenmiş konuşma atlanabilir: ilk sözü ve satır sayısı onu tanıtır
         string kimlik = satirlar[0].metin + "_" + satirlar.Length;
         bool atlanir = AtlamaIpucu.Izlendi(kimlik), atlandi = false;
-        foreach (Satir s in satirlar)
+        for (int i = 0; i < satirlar.Length; i++)
         {
+            Satir s = satirlar[i];
             if (atlandi) break;
-            KamerayiKoy(s);
+            KamerayiKoy(satirlar, i);
             Konustur(s.kim, true);
             string metin = Metinler.Al(s.metin), ad = Metinler.Al(s.ad);
             float harf = 0f, sonrakiKonusma = 0f;
@@ -135,7 +137,7 @@ public class Diyalog : MonoBehaviour
                 if (basildi && !bitmedi) break;
                 harf = basildi ? metin.Length : harf + yaziHizi * Time.deltaTime;
                 if (harf >= metin.Length) Konustur(s.kim, false);
-                ekran.DiyalogGoster(ad, metin, Mathf.Min(metin.Length, (int)harf));
+                ekran.DiyalogGoster(s.ad, ad, metin, Mathf.Min(metin.Length, (int)harf));
             }
             Konustur(s.kim, false);
         }
@@ -156,14 +158,9 @@ public class Diyalog : MonoBehaviour
 
     static bool Duraklatildi => AyarlarMenusu.Acik || AnaMenu.Acik || HaritaEkrani.Mesgul || HataBildirimi.Mesgul;
 
-    static bool IleriBasildi()
-    {
-        var k = Keyboard.current;
-        var f = Mouse.current;
-        var p = Gamepad.current;
-        return k != null && (k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame) || f != null && f.leftButton.wasPressedThisFrame
-               || p != null && p.buttonSouth.wasPressedThisFrame;
-    }
+    // Yalnızca ekranda gösterilen tuş ("ileri", Tuslar.Simgeler) ilerletir; çizgi roman da bunu kullanır (Safa, Oturum 50)
+    public static bool IleriBasildi() =>
+        Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame || Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame;
 
     // Leylek ve köylü aynı sözle konuşur ve susar
     static void Konustur(Canli kim, bool konusuyor)
@@ -214,10 +211,17 @@ public class Diyalog : MonoBehaviour
     Vector3 Bas(Canli kim) => kim == null ? leylek.transform.position + Vector3.up * storkyBasYuksekligi : kim is LeylekNpc ? kim.transform.position + Vector3.up * (storkyBasYuksekligi * kim.transform.lossyScale.y) : kim.BasYeri + Vector3.up * 0.1f;
 
     // Kamera
-    void KamerayiKoy(Satir s)
+    Canli bakilan;
+    void KamerayiKoy(Satir[] satirlar, int no)
     {
-        if (s.cekim is Cekim c) kamera.SahneyeGec(c.yer, c.hedef, c.gorus);
-        else kamera.SahneyeGec(KameraYeri(s, yan), Bas(s.kim) + Vector3.down * 0.17f, gorusAcisi);
+        Satir s = satirlar[no];
+        if (s.cekim is Cekim c) { kamera.SahneyeGec(c.yer, c.hedef, c.gorus, no > 0); bakilan = null; return; }
+        // Storky'nin sözünde kamera karşısındakinde kalır; konuşan baştan Storky'yse dinleyeni gösterir
+        Canli gosterilen = s.kim != null ? s.kim : s.kime;
+        if (no == 0) bakilan = null;
+        if (gosterilen == null || gosterilen == bakilan) return;
+        kamera.SahneyeGec(KameraYeri(new Satir(gosterilen, null, "", ""), yan), Bas(gosterilen) + Vector3.down * 0.17f, gorusAcisi, bakilan != null);
+        bakilan = gosterilen;
     }
 
     Vector3 KameraYeri(Satir s, float y)

@@ -1,7 +1,7 @@
-// Görev 8'in cevap halkaları (MatematikParkuru.cs): kendi renginde parlayan, köşeli gölgeli halka
+// Havadaki halkalar ve yol okları (MatematikParkuru.cs, HalkaYolu.cs): kendi renginde parlayan, köşeli gölgeli; _Solma noktalı saydamlıktır
 Shader "Storky/ParkurHalkasi"
 {
-    Properties { [HDR] _Renk ("Renk", Color) = (1, 0.78, 0.2, 1) }
+    Properties { [HDR] _Renk ("Renk", Color) = (1, 0.78, 0.2, 1) _Solma ("Solma (1 dolu)", Range(0, 1)) = 1 }
 
     SubShader
     {
@@ -19,6 +19,7 @@ Shader "Storky/ParkurHalkasi"
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Renk;
+                half _Solma;
             CBUFFER_END
 
             struct Girdi { float4 yer : POSITION; float2 uv : TEXCOORD0; };
@@ -35,6 +36,10 @@ Shader "Storky/ParkurHalkasi"
 
             half4 Parca(Cikti c) : SV_Target
             {
+                // Dizilimli eleme: soluk halka arkasını gösterir, saydam çizim gerekmez
+                const float dizi[16] = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
+                uint2 e = uint2(c.ekran.xy) % 4;
+                clip(_Solma - (dizi[e.y * 4 + e.x] + 0.5) / 16.0);
                 float3 n = normalize(cross(ddy(c.dunya), ddx(c.dunya)));
                 half isik = saturate(dot(n, GetMainLight().direction) * 0.5 + 0.5);
                 half serit = step(0.5, frac(c.uv.x * 12.0));

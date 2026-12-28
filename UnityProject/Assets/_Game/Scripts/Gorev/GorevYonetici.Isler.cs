@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 // Oyundaki bütün işlerin listesi: 16 yan görev ve 4 mini oyun. Kim verir, nerede durur, ne zaman açılır, bitince ne kalır.
 // Yan görev: verenle konuşulur (tanis) → kart çıkar → oynanır (oyun) → üstte bitti yazısı → serbest güne dönülür. Yan görevler gündüzdür ve yalnızca serbest günde başlar.
+// Birden çok yan görev alınabilir (kayıtta "alinan"), biri takip edilir, biri oynanır. Pano işinde kart panodadır; veren ancak iş alınınca konuşur.
 // Duraklatma ekranındaki görev listesi, "Takip et" ve haritadaki işaretler buradan okunur.
 public partial class GorevYonetici
 {
@@ -100,6 +101,7 @@ public partial class GorevYonetici
             if (verenler == null) { verenler = new GameObject("Verenler").transform; verenler.SetParent(transform, false); }
             i.nesne = Koy(i.kisi, i.yer.Value.y > 0f ? Zemin(i.yer.Value) : Ust(i.yer.Value.x, i.yer.Value.z), i.yon);
             i.nesne.transform.SetParent(verenler, true);
+            if (i.tur == IsTuru.Mini) BayragaPipKoy(i);
         }
         else i.nesne = SahnedeBul(i.kisi);
         if (i.nesne == null) { Debug.LogWarning("GorevYonetici: işi veren bulunamadı: " + i.kisi, this); return null; }
@@ -113,6 +115,7 @@ public partial class GorevYonetici
     {
         if (Simdi == yok || AnaMenu.Acik) return;
         PanoGuncelle();
+        PipGuncelle();
         EmzikGuncelle();
         bool bosta = serbestGun && suren == null && Serbest, uygun = bosta && !IcMekanGecisi.Iceride && GunSaati.Simdi == GunSaati.Vakit.Gunduz;
         if (bosta) TakipGoster();       // içerideyken önce kapı gösterilir
@@ -122,26 +125,26 @@ public partial class GorevYonetici
             foreach (Is i in Isler)
             {
                 if (!AcikMi(i)) { if (i.nesne != null && i.yer.HasValue && i.nesne.activeSelf) i.nesne.SetActive(false); continue; }
-                if (i.tur == IsTuru.Pano && !i.yer.HasValue && i.nokta == null && !i.Bitti) continue;     // işi panodan verir
+                if (i.tur == IsTuru.Pano && !i.yer.HasValue && i.nokta == null && !i.Bitti && !OyunKaydi.YanAlindi(i.no)) continue;     // işi panodan verir
                 GameObject g = VerenBul(i);
                 if (g == null) continue;
                 if (i.yer.HasValue && !g.activeSelf) g.SetActive(true);
-                if (i.nokta == null)
-                {
-                    i.nokta = g.AddComponent<KonusmaNoktasi>();
-                    if (i.tur == IsTuru.Mini) i.nokta.yazi = "etkilesim.mini";
-                }
+                if (i.nokta == null) i.nokta = g.AddComponent<KonusmaNoktasi>();
             }
         }
         foreach (Is i in Isler)
         {
             if (i.nokta == null) continue;
-            bool konusur = uygun && AcikMi(i) && (i.Bitti ? Metinler.Bul(i.Metin("sonra")) != null : i.tur != IsTuru.Pano);
+            bool konusur = uygun && AcikMi(i) && (i.Bitti ? Metinler.Bul(i.Metin("sonra")) != null : i.tur != IsTuru.Pano || OyunKaydi.YanAlindi(i.no));
+            i.nokta.isaret = konusur && !i.Bitti ? IsaretTuru(i) : (GorevSimgesi.Tur?)null;
             if (konusur == (i.nokta.konus != null)) continue;
             Is bu = i;
             i.nokta.konus = konusur ? () => IsleKonus(bu) : (Action)null;
         }
     }
+
+    // Haritadaki ve başın üstündeki işaret: panodan alınan işin sahibi öteki yan görevler gibi görünür
+    static GorevSimgesi.Tur IsaretTuru(Is i) => i.tur == IsTuru.Pano ? GorevSimgesi.Tur.Acik : GorevSimgesi.Turu(i.tur);
 
     void IsleKonus(Is i)
     {
@@ -164,16 +167,17 @@ public partial class GorevYonetici
     IEnumerator IsAkisi(Is i, bool bastan = false)
     {
         GameObject g = VerenBul(i);
-        Canli veren = g != null ? g.GetComponent<Canli>() : null;
+        Canli veren = g != null ? g.GetComponentInChildren<Canli>() : null;
         bool bitti = false;
+        miniIptal = false;
         if (i.tur == IsTuru.Mini) yield return i.oyun(veren);
         else
         {
-            // Panodan alınan işte önce verene gidilir; kart panoda görülmüştür
+            // Panodan alınan işte kart panoda görülmüştür. Kartta "Not now" denen iş de alınmış sayılır, listede durur
             bool basla = i.tur == IsTuru.Pano || bastan;
-            if (basla && !bastan) yield return KonusmayaGit(veren, "yan.git");
             if (!bastan) yield return i.tanis(veren);
             if (!basla) yield return kartlar.YanKart(i.no, v => basla = v);
+            OyunKaydi.YanAl(i.no);
             if (basla)
             {
                 OyunKaydi.TakipVer(0);
@@ -189,6 +193,7 @@ public partial class GorevYonetici
         }
         Temizle();
         if (bitti) ekran.TamamVer("tamam.yan", i.Metin("ad"));
+        if (miniIptal) ekran.Bildir("mini.iptal.ust", "mini.iptal");
         StartCoroutine(Hikaye());
     }
 
@@ -228,9 +233,11 @@ public partial class GorevYonetici
         if (!Birakilir) return;
         GorevYonetici y = Aktif;
         int adim = y.Simdi >= hikayeBitti ? hikayeBitti : y.Simdi / 10 * 10;
+        Is birakilan = y.suren;
         y.PerdeArkasinda(() =>
         {
             if (adim != y.Simdi) OyunKaydi.GorevVer(adim);
+            if (birakilan != null && birakilan.tur != IsTuru.Mini) OyunKaydi.YanBirak(birakilan.no);
             y.Baslat(adim, false);
             y.DonusYerineKoy(y.alinanYer);
         });
@@ -301,7 +308,7 @@ public partial class GorevYonetici
 
     Vector3 IsYeri(Is i)
     {
-        if (i.tur == IsTuru.Pano) return Yer("AvluPano").position;
+        if (i.tur == IsTuru.Pano && !OyunKaydi.YanAlindi(i.no)) return Yer("AvluPano").position;
         GameObject g = VerenBul(i);
         return g != null ? g.transform.position : default;
     }
@@ -313,6 +320,8 @@ public partial class GorevYonetici
         public IsTuru tur;
         public string ad, yer, alt;         // metin (anahtar değil)
         public bool bitti, takipte, takipEdilir;
+        public bool alindi;                 // yan görev alındı (oyuncunun listesinde durur)
+        public string yap;                  // ne yapılacağı (satırlar "\n" ile ayrılır)
     }
 
     public static List<ListeSatiri> Liste()
@@ -321,12 +330,12 @@ public partial class GorevYonetici
         GorevYonetici y = Aktif;
         if (y == null || y.Simdi == yok) return l;
         int takip = OyunKaydi.Takip, no = Mathf.Clamp(y.Simdi / 10, 1, anaSayisi);
-        bool hepsi = y.Simdi >= hikayeBitti;
+        bool hepsi = y.Simdi >= hikayeBitti, oynuyor = hepsi && y.gorevde && y.suren == null;     // son görev yeniden oynanıyor
         l.Add(new ListeSatiri
         {
-            kimlik = anaKimlik, tur = IsTuru.Ana, bitti = hepsi, takipte = takip == anaKimlik, takipEdilir = y.serbestGun,
+            kimlik = anaKimlik, tur = IsTuru.Ana, bitti = hepsi && !oynuyor, takipte = takip == anaKimlik, takipEdilir = y.serbestGun,
             ad = Metinler.Al("gorev." + no + ".ad"), yer = "",
-            alt = Metinler.Al(hepsi ? "liste.yeniden" : y.serbestGun ? "liste.janice" : "liste.suruyor"),
+            alt = Metinler.Al(oynuyor ? "liste.suruyor" : hepsi ? "liste.yeniden" : y.serbestGun ? "liste.janice" : "liste.suruyor"),
         });
         foreach (Is i in y.Isler)
         {
@@ -334,8 +343,8 @@ public partial class GorevYonetici
             l.Add(new ListeSatiri
             {
                 kimlik = i.Kimlik, tur = i.tur, bitti = i.Bitti, takipte = takip == i.Kimlik, takipEdilir = y.serbestGun && !i.Bitti,
-                ad = Metinler.Al(i.Metin("ad")), yer = Metinler.Al(i.Metin("yer")),
-                alt = y.suren == i ? Metinler.Al("liste.suruyor") : i.tur == IsTuru.Mini ? string.Format(Metinler.Al("liste.rekor"), OyunKaydi.Rekor(i.no)) : Metinler.Al(i.Metin("ne")),
+                ad = Metinler.Al(i.Metin("ad")), yer = Metinler.Al(i.Metin("yer")), alindi = y.suren == i || i.tur != IsTuru.Mini && OyunKaydi.YanAlindi(i.no), yap = Metinler.Bul(i.Metin("yap")) ?? "",
+                alt = y.suren == i ? Metinler.Al("liste.suruyor") : i.tur == IsTuru.Mini ? string.Format(Metinler.Al("liste.rekor"), OyunKaydi.Rekor(i.no)) : Metinler.Al(OyunKaydi.YanAlindi(i.no) && !i.Bitti ? "liste.konus" : i.Metin("ne")),
             });
         }
         return l;
@@ -349,7 +358,7 @@ public partial class GorevYonetici
     }
 
     // Panodaki işler
-    List<ListeSatiri> PanoListesi() => Liste().FindAll(s => s.tur == IsTuru.Pano && !s.bitti);
+    List<ListeSatiri> PanoListesi() => Liste().FindAll(s => s.tur == IsTuru.Pano && !s.bitti && !s.alindi);
 
     // Harita: süren işin hedefi ayrı gösterilir (HaritaHedefi); bunlar başlanabilecek işlerdir
     public struct HaritaIsareti
@@ -377,7 +386,7 @@ public partial class GorevYonetici
         l.Add(new HaritaIsareti { yer = y.anaYeri, tur = IsTuru.Ana, ad = Metinler.Al("gorev." + Mathf.Clamp(y.Simdi / 10, 1, anaSayisi) + ".ad"), takipte = takip == anaKimlik });
         if (BitenAna >= panoAcilisi) l.Add(new HaritaIsareti { yer = y.Yer("AvluPano").position, tur = IsTuru.Pano, ad = Metinler.Al("pano.panosu") });
         foreach (Is i in y.Isler)
-            if (i.tur != IsTuru.Pano && y.AcikMi(i) && !i.Bitti) l.Add(new HaritaIsareti { yer = y.IsYeri(i), tur = i.tur, ad = Metinler.Al(i.Metin("ad")), takipte = takip == i.Kimlik });
+            if (y.AcikMi(i) && !i.Bitti && (i.tur != IsTuru.Pano || OyunKaydi.YanAlindi(i.no))) l.Add(new HaritaIsareti { yer = y.IsYeri(i), tur = i.tur == IsTuru.Pano ? IsTuru.Acik : i.tur, ad = Metinler.Al(i.Metin("ad")), takipte = takip == i.Kimlik });
         y.EmzikIsaretleri(l);
     }
 

@@ -29,7 +29,7 @@ public static class GorevKur
 
     static readonly string[] kaliplar =
     {
-        "Karakterler/Omar01", "Karakterler/Janice01", "Karakterler/Simone01", "Karakterler/Mufettis01", "Karakterler/RakipKurye01", "Karakterler/Edna01", "Karakterler/Alder01",
+        "Karakterler/Omar01", "Karakterler/Janice01", "Karakterler/Pip01", "Karakterler/Simone01", "Karakterler/Mufettis01", "Karakterler/RakipKurye01", "Karakterler/Edna01", "Karakterler/Alder01",
         "Karakterler/Percy01", "Karakterler/Horoz01", "Karakterler/Ibibik01", "Karakterler/PipKuzen01", "Karakterler/Kaz01", "Karakterler/Marti01", "Karakterler/Marti02",
         "Karakterler/Marti03", "Karakterler/Marti04", "Karakterler/Ordek01", "Karakterler/Guvercin01", "Karakterler/Baykus01", "Karakterler/Serce01", "Karakterler/Calikusu01",
         "Karakterler/Kizilgerdan01", "Karakterler/SivilLeylek01", "Karakterler/SivilLeylek02", "Karakterler/SivilLeylek03", "Karakterler/LeylekIsci01", "Karakterler/Kurye01",
@@ -37,11 +37,11 @@ public static class GorevKur
         "Karakterler/Bianchi01", "Karakterler/Halk001", "Karakterler/Halk002", "Karakterler/Halk003", "Karakterler/Halk005", "Karakterler/Halk012", "Karakterler/Halk013",
         "Karakterler/Halk014", "Karakterler/Halk015", "Karakterler/Halk016", "Karakterler/Halk017", "Karakterler/Halk018", "Karakterler/Halk019", "Karakterler/Halk020",
         "Yerlesim/AvciTekne01", "Yerlesim/AgYigini01", "Yerlesim/BalonKirmizi01", "Yerlesim/BalonMavi01", "Yerlesim/BalonSari01", "Yerlesim/BayrakDirek01",
-        "Yerlesim/BebekBalonu01", "Yerlesim/BuyukKundak01", "Yerlesim/BuyukX01", "Yerlesim/DartTahtasi01", "Yerlesim/DevElma01", "Yerlesim/DevTop01", "Yerlesim/ElArabasi01",
+        "Yerlesim/BebekBalonu01", "Yerlesim/BuyukX01", "Yerlesim/DartTahtasi01", "Yerlesim/DevElma01", "Yerlesim/DevTop01", "Yerlesim/ElArabasi01",
         "Yerlesim/Emzik01", "Yerlesim/Emzik02", "Yerlesim/Emzik03", "Yerlesim/EskiSandik01", "Yerlesim/FizzberrySisesi01", "Yerlesim/Hamak01", "Yerlesim/HaritaParcasi01",
-        "Yerlesim/IsIlani01", "Yerlesim/Kale01", "Yerlesim/KanyonKayaEngel01", "Yerlesim/KanyonKemerEngel01", "Yerlesim/KanyonKayasi01", "Yerlesim/KanyonKayasi02",
+        "Yerlesim/Kale01", "Yerlesim/KanyonKayaEngel01", "Yerlesim/KanyonKemerEngel01", "Yerlesim/KanyonKayasi01", "Yerlesim/KanyonKayasi02",
         "Yerlesim/KanyonKayasi03", "Yerlesim/KanyonKayasi04", "Yerlesim/KemerKapagi01", "Yerlesim/Koli01", "Yerlesim/Limon01", "Yerlesim/MeyveKasasi01", "Yerlesim/OrdekYavrusu01",
-        "Yerlesim/PaketYigini01", "Yerlesim/Palet01", "Yerlesim/Parasut01", "Yerlesim/PipBayragi01", "Yerlesim/SamandiraKirmizi01", "Yerlesim/SamandiraSari01",
+        "Yerlesim/PaketYigini01", "Yerlesim/PostaKutusu03", "Yerlesim/ElIlani01", "Yerlesim/Palet01", "Yerlesim/Parasut01", "Yerlesim/PipBayragi01", "Yerlesim/SamandiraKirmizi01", "Yerlesim/SamandiraSari01",
         "Yerlesim/Sezlong01", "Yerlesim/SicakBalonEngel01", "Yerlesim/TabloCercevesi01", "Yerlesim/Tablo01", "Yerlesim/Tablo02", "Yerlesim/Tablo03", "Yerlesim/Tablo04", "Yerlesim/Foto01", "Yerlesim/Foto02", "Yerlesim/Foto03", "Yerlesim/KirmiziKundak", "Yerlesim/MaviKundak",
         "Model/BantKundagi01", "Model/BantKundagi02",
     };
@@ -83,9 +83,21 @@ public static class GorevKur
         }
     }
 
+    // Görev 2: Baby Basket'ın kapı önünde yatan el ilanı (yazısının üstü ileri bakar)
+    static void ElIlaniKur()
+    {
+        const string yol = "Assets/_Game/Prefabs/Yerlesim/ElIlani01.prefab", malYolu = "Assets/_Game/Materials/Resimler/ElIlani01.mat";
+        var doku = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Game/Textures/Resimler/ElIlani01.png"); if (doku == null) { rapor.Append("resim yok: ElIlani01; "); return; }
+        var m = AssetDatabase.LoadAssetAtPath<Material>(malYolu); if (m == null) { m = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(m, malYolu); }
+        m.SetTexture("_BaseMap", doku); m.SetFloat("_Smoothness", 0.1f); m.SetFloat("_Cull", 0); EditorUtility.SetDirty(m);
+        var g = new GameObject("ElIlani01"); var q = GameObject.CreatePrimitive(PrimitiveType.Quad); q.name = "Kagit"; Object.DestroyImmediate(q.GetComponent<Collider>()); q.transform.SetParent(g.transform, false);
+        q.transform.localPosition = new Vector3(0f, 0.035f, 0f); q.transform.localRotation = Quaternion.Euler(87f, 0f, 0f); q.transform.localScale = new Vector3(0.65f, 0.87f, 1f); q.GetComponent<Renderer>().sharedMaterial = m;
+        PrefabUtility.SaveAsPrefabAsset(g, yol); Object.DestroyImmediate(g);
+    }
+
     public static string Yap()
     {
-        rapor.Clear(); ResimleriKur();
+        rapor.Clear(); ResimleriKur(); ElIlaniKur();
         var cr = Object.FindAnyObjectByType<CizgiRoman>();
         var gorev = Object.FindAnyObjectByType<GorevYonetici>();
         if (gorev == null) gorev = new GameObject("Gorev", typeof(UIDocument), typeof(GorevEkrani), typeof(Diyalog), typeof(GorevKartlari), typeof(GorevYonetici)).GetComponent<GorevYonetici>();
@@ -93,6 +105,11 @@ public static class GorevKur
         belge.panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/_Game/Arayuz/PanelAyarlari_Hud.asset");
         belge.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/_Game/Arayuz/Gorev.uxml");
         belge.sortingOrder = 1;
+
+        // Konuşanların yüzleri (PanelCekimi "Yuz_<Ad>" çeker)
+        var es = new SerializedObject(gorev.GetComponent<GorevEkrani>());
+        Liste(es.FindProperty("yuzler"), AssetDatabase.FindAssets("Yuz_ t:Texture2D", new[] { "Assets/_Game/Textures/CizgiRoman" }).Select(g => (Object)AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(g))).ToList());
+        es.ApplyModifiedPropertiesWithoutUndo();
 
         var kart = gorev.GetComponent<GorevKartlari>();
         if (kart == null) kart = gorev.gameObject.AddComponent<GorevKartlari>();
@@ -103,12 +120,11 @@ public static class GorevKur
         SeritliKundak("KirmiziKundak", new Color(0.86f, 0.2f, 0.18f));
         SeritliKundak("MaviKundak", new Color(0.16f, 0.4f, 0.85f));
 
-        // Storky'nin patron şapkası ve büyük kundağı
+        // Storky'nin patron şapkası
         var model = Object.FindAnyObjectByType<LeylekModel>();
         Undo.RecordObject(model, "Gorev");
         model.patronKalibi = Kalip("Yerlesim/PatronSapkasi01") as GameObject;
         model.patronSusleri = sapkaSusleri.Select(a => Kalip("Yerlesim/" + a) as GameObject).ToArray();
-        model.buyukKundakKalibi = Kalip("Yerlesim/BuyukKundak01") as GameObject;
         model.sapkaYeri = new Vector3(0f, 1.045f, 0.063f);
         EditorUtility.SetDirty(model);
         PrefabUtility.RecordPrefabInstancePropertyModifications(model);

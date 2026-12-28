@@ -79,23 +79,24 @@ public partial class GorevYonetici
         }
     }
 
-    // Edna gündüzleri Storky'nin evinin önündedir
+    // Edna gündüzleri Storky'nin evinin yanındaki bankta oturur (Safa, Oturum 50)
+    static readonly Vector3 ednaYeri = new Vector3(-2927.52f, 5.60f, 476.43f);
+    const float ednaYonu = 20f;
     void EdnaGuncelle()
     {
         bool burada = Simdi >= 20 && OyunKaydi.EmzikSayisi > 0 && GunSaati.Simdi == GunSaati.Vakit.Gunduz;
         if (edna == null)
         {
             if (!burada) return;
-            KapiGecisi kapi = Kapi(evSahnesi);
-            if (kapi == null) return;
-            Vector3 disari = Duz(kapi.transform.forward).normalized, yan = Vector3.Cross(Vector3.up, disari);
-            edna = Koy("Edna01", Zemin(kapi.transform.position + disari * 4.2f + yan * 2.6f + Vector3.up), Quaternion.LookRotation(-disari).eulerAngles.y).GetComponent<LeylekNpc>();
+            edna = Koy("Edna01", ednaYeri, ednaYonu).GetComponent<LeylekNpc>();
+            edna.oturur = true;
+            edna.TavirDegistir(LeylekNpc.Tavir.Oturma);
             edna.transform.SetParent(transform, true);
             ednaNoktasi = edna.gameObject.AddComponent<KonusmaNoktasi>();
         }
         if (edna.gameObject.activeSelf != burada) edna.gameObject.SetActive(burada);
         bool konusur = serbestGun && suren == null && Serbest;
-        if (konusur) YaklasaniKarsila(edna);
+        ednaNoktasi.isaret = konusur && (OyunKaydi.EmzikOdul == 0 || OyunKaydi.EmzikSayisi / 10 > Mathf.Max(0, OyunKaydi.EmzikOdul - 1)) ? GorevSimgesi.Tur.Emzik : (GorevSimgesi.Tur?)null;
         if (konusur != (ednaNoktasi.konus != null)) ednaNoktasi.konus = konusur ? EdnaKonus : (System.Action)null;
     }
 

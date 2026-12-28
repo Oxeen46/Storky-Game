@@ -40,11 +40,12 @@
     position: relative;
     left: 0;
     top: 0;
-    width: 20px;
-    height: 20px;
-    border-radius: 10px;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
     border-width: 3px;
-    margin-right: 18px;
+    margin-right: 12px;
+    flex-shrink: 0;
 }
 
 .gv-isaret-yazi {
@@ -80,22 +81,43 @@
     border-left-color: rgb(255, 214, 72);
 }
 
-/* Hedef yazısı: üst orta */
+/* Hedef yazısı: sağ üstte, sayacın altında; küçük ve saydam (Safa, Oturum 50) */
 .gv-hedef {
     position: absolute;
+    right: 48px;
     top: 34px;
-    align-self: center;
+    max-width: 440px;
     flex-direction: row;
     align-items: center;
-    padding: 10px 26px 10px 22px;
-    border-radius: 14px;
-    border-width: 3px;
-    border-color: rgb(18, 21, 33);
-    background-color: rgba(18, 21, 33, 0.82);
+    padding: 8px 18px 8px 14px;
+    border-radius: 12px;
+    background-color: rgba(18, 21, 33, 0.42);
 }
 
 .gv-hedef-yazi {
-    font-size: 28px;
+    flex-shrink: 1;
+    white-space: normal;
+    font-size: 23px;
+    color: rgb(255, 250, 236);
+    text-shadow: 1px 2px 2px rgba(18, 21, 33, 0.8);
+}
+
+/* Kısa uyarı: üst orta */
+.gv-tam .gv-uyari {
+    position: absolute;
+    top: 96px;
+    align-self: center;
+    padding: 4px 28px 6px 28px;
+    border-radius: 14px;
+    background-color: rgba(18, 21, 33, 0.62);
+    font-size: 40px;
+    letter-spacing: 2px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(255, 214, 72);
+}
+
+.gv-tam .gv-uyari-tehlike {
+    background-color: rgba(120, 20, 14, 0.82);
     color: rgb(255, 250, 236);
 }
 
@@ -199,6 +221,27 @@
     margin-right: 0;
 }
 
+/* Eğitim: oyun donmuşken büyük kutu ve arkada hafif karartma */
+.gv-donma {
+    background-color: rgba(10, 13, 26, 0.38);
+}
+
+.gv-ders {
+    bottom: 120px;
+    padding: 22px 44px;
+    border-width: 5px;
+    border-radius: 24px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(255, 247, 226);
+}
+
+.gv-ders .gv-ipucu-yazi {
+    font-size: 44px;
+    margin-left: 14px;
+    margin-right: 40px;
+    color: rgb(18, 21, 33);
+}
+
 /* Konuşma */
 .gv-diyalog {
     position: absolute;
@@ -239,16 +282,41 @@
     color: rgb(18, 21, 33);
 }
 
+/* Konuşanın yüzü: adın solunda yuvarlak */
+.gv-kutu .gv-yuz {
+    position: absolute;
+    left: -58px;
+    top: -84px;
+    width: 156px;
+    height: 156px;
+    border-width: 6px;
+    border-radius: 78px;
+    border-color: rgb(18, 21, 33);
+    background-color: rgb(150, 200, 232);
+    overflow: hidden;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+/* Yazı yüzün altına girmez */
+.gv-yuzlu .gv-kutu {
+    padding-left: 116px;
+}
+
+.gv-yuzlu .gv-kutu .gv-ad {
+    left: 80px;
+    padding-left: 34px;
+}
+
 .gv-kutu .gv-tus-yazi {
     position: absolute;
     right: 12px;
     bottom: 12px;
 }
 
-/* Süre: hedefin altında */
+/* Süre: üst orta */
 .gv-tam .gv-sure {
     position: absolute;
-    top: 104px;
+    top: 24px;
     align-self: center;
     font-size: 58px;
     letter-spacing: 3px;
@@ -353,10 +421,10 @@
     text-shadow: 5px 6px 0 rgb(18, 21, 33);
 }
 
-/* Dolum göstergesi (mesafe, güç, yakınlık): sürenin altında */
+/* Dolum göstergesi (mesafe, güç, yakınlık): sürenin ve uyarının altında */
 .gv-gosterge {
     position: absolute;
-    top: 178px;
+    top: 160px;
     align-self: center;
     align-items: center;
 }
@@ -416,7 +484,7 @@
     color: rgb(255, 214, 72);
 }
 
-/* Emzik sayacı: sağ üst köşe, 1-2 sn */
+/* Emzik sayacı: sağ üst köşe, 3 sn */
 .gv-emzik {
     position: absolute;
     right: 48px;
@@ -425,16 +493,8 @@
     align-items: center;
 }
 
-.gv-emzik-halka {
-    width: 40px;
-    height: 40px;
-    margin-right: 14px;
-    border-width: 9px;
-    border-radius: 20px;
-    border-color: rgb(255, 214, 72);
-}
-
 .gv-emzik .gv-emzik-yazi {
+    margin-left: 14px;
     font-size: 52px;
     letter-spacing: 2px;
     -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");

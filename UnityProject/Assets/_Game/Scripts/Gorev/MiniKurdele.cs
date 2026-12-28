@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Ribbon Snake (Sunny Lagoon): eski telefonlardaki yılan oyunu. Storky sabit yükseklikte uçar (surucu), yalnızca döner;
-// arkasındaki kurdele her elmada uzar. Kurdeleye ya da alan halkasına değince oyun biter, puan alınan elmadır.
+// Ribbon Snake (Sunny Lagoon): eski telefonlardaki yılan oyunu. Storky kare alanda, sabit yükseklikte oyunun kendi dönüşüyle uçar (surucu);
+// R2 hızlandırır. Arkasındaki kurdele her elmada uzar; beş elmada bir 4 saniyelik altın elma (3 puan) çıkar. Kurdeleye ya da kenara değince oyun biter.
 public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
 {
     // Alan
@@ -11,49 +11,52 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
     [SerializeField] Vector3 merkezYeri = new Vector3(592f, 0f, -1010f);
     [SerializeField] Vector3 adaYeri = new Vector3(592f, 0f, -692f);
     [SerializeField] float ucusYuksekligi = 14f;
-    [SerializeField] float alanYaricapi = 55f;
+    [Tooltip("Kare alanın yarı kenarı (m).")]
+    [SerializeField] float yariKenar = 35f;
     [Tooltip("Bu yarıçapta denizden yüksek yüzey olmamalı; varsa alan adadan uzaklaştırılır.")]
     [SerializeField] float bosYaricap = 75f;
-    [SerializeField] int samandiraSayisi = 24;
+    [SerializeField] int kenarSamandirasi = 7;
 
     // Uçuş
     [Header("Uçuş")]
-    [SerializeField] float baslangicHizi = 17f;
-    [SerializeField] float elmaHizArtisi = 0.36f;
-    [SerializeField] float enCokHiz = 26f;
-    [Tooltip("Q/E ile keskin dönüş (derece/sn).")]
-    [SerializeField] float keskinDonus = 150f;
-    [Tooltip("A/D ile geniş dönüş (derece/sn).")]
-    [SerializeField] float genisDonus = 65f;
+    [SerializeField] float baslangicHizi = 15f;
+    [SerializeField] float elmaHizArtisi = 0.3f;
+    [SerializeField] float enCokHiz = 22f;
+    [Tooltip("R2 basılıyken hız çarpanı ve o hıza geçiş (çarpan/sn).")]
+    [SerializeField] float itmeCarpani = 1.55f, itmeGecisi = 2.2f;
 
     // Kurdele ve elma
     [Header("Kurdele ve elma")]
     [SerializeField] float ilkUzunluk = 18f;
-    [SerializeField] float elmaUzamasi = 9f;
-    [SerializeField] float kurdeleEni = 1.6f;
+    [SerializeField] float elmaUzamasi = 14f;
+    [SerializeField] float kurdeleEni = 2.4f;
     [Tooltip("Başın bu kadar arkası çarpma sayılmaz (m).")]
-    [SerializeField] float basBosluk = 6f;
-    [SerializeField] float carpmaUzakligi = 0.8f;
+    [SerializeField] float basBosluk = 9f;
+    [SerializeField] float carpmaUzakligi = 1.35f;
     [SerializeField] float elmaAlmaUzakligi = 2.8f;
     [SerializeField] float elmaBoyu = 1.5f;
+    [Tooltip("Kaç elmada bir altın elma çıkar, kaç saniye durur, kaç puandır.")]
+    [SerializeField] int altinAraligi = 5;
+    [SerializeField] float altinSuresi = 4f;
+    [SerializeField] int altinPuani = 3;
 
     // Kamera
     [Header("Kamera")]
-    [SerializeField] float kameraEgimi = 55f;
-    [SerializeField] float kameraUzakligi = 55f;
-    [SerializeField] float kameraGorusu = 55f;
+    [SerializeField] float kameraEgimi = 46f;
+    [SerializeField] float kameraUzakligi = 40f;
+    [SerializeField] float kameraGorusu = 56f;
     [SerializeField] float kameraYumusakligi = 3.5f;
     [Tooltip("Tepeden seçilsin diye Storky'nin görünüşü bu kadar büyür.")]
-    [SerializeField] float storkyBoyu = 2.4f;
+    [SerializeField] float storkyBoyu = 2f;
     [Tooltip("Kameranın baktığı yerin alan ortasına kayma oranı.")]
-    [SerializeField, Range(0f, 1f)] float merkezAgirligi = 0.3f;
+    [SerializeField, Range(0f, 1f)] float merkezAgirligi = 0.18f;
 
     // Sabitler
     const int kapasite = 4096;
     const float ornekAraligi = 0.5f, cizimBasi = 1f, seritBoyu = 1.5f, govdeYuksekligi = 0.55f, denizEsigi = 1.5f, ipucuSuresi = 9f;
     static readonly int idRenk = Shader.PropertyToID("_Renk");
     static readonly Color kirmizi = new Color(0.90f, 0.12f, 0.10f), sari = new Color(1f, 0.72f, 0.05f);
-    static readonly Color halkaRengi = new Color(1f, 0.55f, 0.10f), haleRengi = new Color(1f, 0.85f, 0.25f);
+    static readonly Color halkaRengi = new Color(1f, 0.55f, 0.10f), haleRengi = new Color(1f, 0.85f, 0.25f), altinRengi = new Color(1f, 0.78f, 0.12f);
 
     // Yol (baş geçmişi) ve o anki kurdele
     readonly Vector3[] iz = new Vector3[kapasite];
@@ -65,16 +68,20 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
 
     // Çizim
     Mesh kurdeleMesh, sinirMesh, haleMesh;
+    readonly MeshRenderer[] sinirlar = new MeshRenderer[4];
     readonly List<Vector3> kose = new List<Vector3>(8192);
     readonly List<int> ucgenKirmizi = new List<int>(16384), ucgenSari = new List<int>(16384);
-    MeshRenderer sinirCizici, haleCizici;
+    MeshRenderer haleCizici, altinHalesi;
     MaterialPropertyBlock boya;
 
     // Durum
     Transform model;
     Vector3 modelOlcegi;
     Vector3 merkez, tutulan, elmaYeri, bakilan, donusYeri;
-    Transform elma;
+    Transform elma, altin;
+    Vector3 altinYeri;
+    float altinBitis = -1f, itme = 1f;
+    int elmaSayisi;
     float donusYonu, kameraYaw, hiz, oynananSure, carpmaAni;
     bool kuruldu, oynaniyor, carpti;
     string puanYazisi = "0";
@@ -96,7 +103,7 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         SinirKur();
         KurdeleKur();
 
-        Vector3 baslangic = merkez - Vector3.forward * (alanYaricapi * 0.45f);
+        Vector3 baslangic = merkez - Vector3.forward * (yariKenar * 0.6f);
         for (float d = 30f; d >= 0f; d -= ornekAraligi) NoktaEkle(baslangic - Vector3.forward * d);
         uzunluk = hedefUzunluk = ilkUzunluk;
         hiz = baslangicHizi;
@@ -167,21 +174,40 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         return true;
     }
 
-    // Alan sınırı: havada yanan halka, denizde şamandıra çemberi
+    // Alan sınırı: havada yanan kare, denizde şamandıra sırası
     void SinirKur()
     {
-        sinirMesh = MatematikParkuru.HalkaKur(alanYaricapi, 0.4f);
-        sinirCizici = Parca("Sinir", sinirMesh, merkez + Vector3.up * govdeYuksekligi, Quaternion.Euler(90f, 0f, 0f));
-        Boya(sinirCizici, halkaRengi, 0);
-
-        for (int i = 0; i < samandiraSayisi; i++)
+        const float kalinlik = 0.55f;
+        sinirMesh = Kutu();
+        for (int k = 0; k < 4; k++)
         {
-            float a = i * 360f / samandiraSayisi;
-            Vector3 p = merkez + Quaternion.Euler(0f, a, 0f) * Vector3.forward * alanYaricapi;
-            p.y = 0.1f;
-            CarpismaKapat(koy(i % 2 == 0 ? "SamandiraKirmizi01" : "SamandiraSari01", p, a));
+            Quaternion yon = Quaternion.Euler(0f, k * 90f, 0f);
+            Vector3 orta = merkez + yon * Vector3.forward * yariKenar;
+            sinirlar[k] = Parca("Sinir", sinirMesh, orta + Vector3.up * govdeYuksekligi, yon);
+            sinirlar[k].transform.localScale = new Vector3(yariKenar * 2f + kalinlik, kalinlik, kalinlik);
+            Boya(sinirlar[k], halkaRengi, 0);
+            for (int i = 0; i < kenarSamandirasi; i++)
+            {
+                Vector3 p = orta + yon * Vector3.right * Mathf.Lerp(-yariKenar, yariKenar, i / (float)kenarSamandirasi);
+                p.y = 0.1f;
+                CarpismaKapat(koy(i % 2 == 0 ? "SamandiraKirmizi01" : "SamandiraSari01", p, k * 90f));
+            }
         }
     }
+
+    // Birim küp (çarpışmasız)
+    static Mesh Kutu()
+    {
+        var k = new Vector3[8];
+        for (int i = 0; i < 8; i++) k[i] = new Vector3((i & 1) - 0.5f, (i >> 1 & 1) - 0.5f, (i >> 2 & 1) - 0.5f);
+        var m = new Mesh { name = "Kutu", vertices = k };
+        m.triangles = new[] { 0, 2, 3, 0, 3, 1, 4, 5, 7, 4, 7, 6, 0, 4, 6, 0, 6, 2, 1, 3, 7, 1, 7, 5, 2, 6, 7, 2, 7, 3, 0, 1, 5, 0, 5, 4 };
+        m.RecalculateBounds();
+        return m;
+    }
+
+    // Kenara uzaklık: içeride artı
+    float KenaraUzaklik(Vector3 p) => yariKenar - Mathf.Max(Mathf.Abs(p.x - merkez.x), Mathf.Abs(p.z - merkez.z));
 
     void KurdeleKur()
     {
@@ -195,13 +221,29 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
 
     void ElmaKur()
     {
-        elmaYeri = merkez + new Vector3(0f, govdeYuksekligi, alanYaricapi * 0.3f);
+        elmaYeri = merkez + new Vector3(0f, govdeYuksekligi, yariKenar * 0.35f);
         GameObject g = koy("DevElma01", elmaYeri, 0f);
         CarpismaKapat(g);
         elma = g.transform;
         elma.localScale *= elmaBoyu;
         haleMesh = MatematikParkuru.HalkaKur(2.4f, 0.2f);
         haleCizici = Parca("ElmaHalesi", haleMesh, elmaYeri, Quaternion.Euler(90f, 0f, 0f));
+
+        // Altın elma: aynı model, parlayan altın renkte; sırası gelince açılır
+        g = koy("DevElma01", elmaYeri, 0f);
+        CarpismaKapat(g);
+        altin = g.transform;
+        altin.localScale *= elmaBoyu * 1.15f;
+        foreach (MeshRenderer r in g.GetComponentsInChildren<MeshRenderer>())
+        {
+            var hepsi = new Material[r.sharedMaterials.Length];
+            for (int i = 0; i < hepsi.Length; i++) hepsi[i] = halkaMalzemesi;
+            r.sharedMaterials = hepsi;
+            boya.SetColor(idRenk, altinRengi);
+            r.SetPropertyBlock(boya);
+        }
+        altinHalesi = Parca("AltinHalesi", haleMesh, elmaYeri, Quaternion.Euler(90f, 0f, 0f));
+        AltinKapat();
     }
 
     MeshRenderer Parca(string ad, Mesh mesh, Vector3 konum, Quaternion yon)
@@ -235,21 +277,13 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         pitch = 0f;
         if (oynaniyor)
         {
-            float donus;
-            if (giris.RollSol != giris.RollSag)
-            {
-                donus = giris.RollSag ? keskinDonus : -keskinDonus;
-                yatisHedefi = giris.RollSag ? 45f : -45f;
-            }
-            else
-            {
-                donus = giris.Hareket.x * genisDonus;
-                yatisHedefi = giris.Hareket.x * 22f;
-            }
-            yaw += donus * dt;
-            konum += Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * (hiz * dt);
+            KendiDonusu(dt, ref yaw, ref yatis);
+            itme = Mathf.MoveTowards(itme, giris.Itme ? itmeCarpani : 1f, itmeGecisi * dt);
+            ucusHizi = hiz * itme;
+            konum += Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * (ucusHizi * dt);
+            konum.y = merkez.y;
+            return;
         }
-        else
         {
             konum = tutulan;
             if (carpti) yatisHedefi = Mathf.Sin(Time.time * 14f) * 35f * Mathf.Clamp01(1f - (Time.time - carpmaAni));
@@ -280,12 +314,14 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         Vector3 bas = leylek.transform.position;
         if (Yatay(bas - iz[son]) >= ornekAraligi) NoktaEkle(bas);
         // uzarken kuyruk yerinde kalır; kurdele birden uzayıp Storky'nin üstünde belirmez
-        uzunluk = Mathf.MoveTowards(uzunluk, hedefUzunluk, hiz * dt);
+        uzunluk = Mathf.MoveTowards(uzunluk, hedefUzunluk, hiz * itme * dt);
         SeritTopla();
 
-        if (Yatay(bas - elmaYeri) < elmaAlmaUzakligi) ElmaAlindi();
+        if (Yatay(bas - elmaYeri) < elmaAlmaUzakligi) ElmaAlindi(false);
+        if (AltinVar && Yatay(bas - altinYeri) < elmaAlmaUzakligi) ElmaAlindi(true);
+        if (altinBitis > 0f && oynananSure >= altinBitis) AltinKapat();
 
-        if (Yatay(bas - merkez) > alanYaricapi - 0.6f) Bit("mini.2.sinir");
+        if (KenaraUzaklik(bas) < 0.8f) Bit("mini.2.sinir");
         else if (KurdeleUzakligi(bas, basBosluk) < carpmaUzakligi) Bit("mini.2.kurdele");
     }
 
@@ -302,32 +338,59 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
     }
 
     // Elma
-    void ElmaAlindi()
+    bool AltinVar => altinBitis > 0f;
+
+    void ElmaAlindi(bool altinMi)
     {
-        Puan++;
+        elmaSayisi++;
+        Puan += altinMi ? altinPuani : 1;
         puanYazisi = Puan.ToString();
-        hiz = Mathf.Min(baslangicHizi + Puan * elmaHizArtisi, enCokHiz);
-        hedefUzunluk = Mathf.Min(ilkUzunluk + Puan * elmaUzamasi, (kapasite - 8) * ornekAraligi);
-        if (Puan % 5 == 0) ekran.Buyuk(string.Format(Metinler.Al("mini.2.seri"), Puan), 1.1f);
-        else ekran.Buyuk("+1", 0.5f);
+        hiz = Mathf.Min(baslangicHizi + elmaSayisi * elmaHizArtisi, enCokHiz);
+        hedefUzunluk = Mathf.Min(ilkUzunluk + elmaSayisi * elmaUzamasi, (kapasite - 8) * ornekAraligi);
+        if (altinMi)
+        {
+            ekran.Buyuk(Metinler.Al("mini.2.altin"), 1f);
+            AltinKapat();
+            return;
+        }
         ElmaTasi();
+        if (elmaSayisi % altinAraligi == 0 && !AltinVar) AltinCikar();
+        else ekran.Buyuk("+1", 0.5f);
     }
 
-    // Kurdelenin üstünde ve Storky'nin dibinde çıkmaz; uygun yer bulunamazsa denenenlerin en iyisi
-    void ElmaTasi()
+    void ElmaTasi() => elmaYeri = BosYer(22f) + Vector3.up * govdeYuksekligi;
+
+    // Altın elma uzakta çıkar: yetişmek için hızlanmak gerekir
+    void AltinCikar()
+    {
+        altinYeri = BosYer(38f) + Vector3.up * govdeYuksekligi;
+        altinBitis = oynananSure + altinSuresi;
+        altin.gameObject.SetActive(true);
+        altinHalesi.gameObject.SetActive(true);
+        ekran.Buyuk(Metinler.Al("mini.2.altinCikti"), 1f);
+    }
+
+    void AltinKapat()
+    {
+        altinBitis = -1f;
+        altin.gameObject.SetActive(false);
+        altinHalesi.gameObject.SetActive(false);
+    }
+
+    // Kurdelenin üstünde, Storky'nin dibinde ve öteki elmada çıkmaz; uygun yer bulunamazsa denenenlerin en iyisi
+    Vector3 BosYer(float uzaklik)
     {
         Vector3 bas = leylek.transform.position, enIyi = merkez;
-        float enIyiDeger = -1f;
-        for (int i = 0; i < 60 && enIyiDeger < 1f; i++)
+        float enIyiDeger = -1f, yari = yariKenar - 5f;
+        for (int i = 0; i < 80 && enIyiDeger < 1f; i++)
         {
-            Vector2 r = Random.insideUnitCircle * (alanYaricapi - 8f);
-            Vector3 p = merkez + new Vector3(r.x, 0f, r.y);
-            float deger = Mathf.Min(KurdeleUzakligi(p, 0f) / 5f, Yatay(p - bas) / 22f);
+            Vector3 p = merkez + new Vector3(Random.Range(-yari, yari), 0f, Random.Range(-yari, yari));
+            float deger = Mathf.Min(KurdeleUzakligi(p, 0f) / 5f, Yatay(p - bas) / uzaklik, Yatay(p - elmaYeri) / 9f);
             if (deger <= enIyiDeger) continue;
             enIyiDeger = deger;
             enIyi = p;
         }
-        elmaYeri = enIyi + Vector3.up * govdeYuksekligi;
+        return enIyi;
     }
 
     void ElmaCanlandir(float dt)
@@ -338,6 +401,16 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         haleCizici.transform.position = elmaYeri - Vector3.up * 1.1f;
         haleCizici.transform.localScale = Vector3.one * (1f + 0.15f * nabiz);
         Boya(haleCizici, haleRengi * (1.2f + 0.3f * nabiz), 0);
+        if (!AltinVar) return;
+
+        // süre azaldıkça halkası daralır, son saniyede yanıp söner
+        float kalan = Mathf.Clamp01((altinBitis - oynananSure) / altinSuresi);
+        altin.position = altinYeri + Vector3.up * (0.3f + Mathf.Sin(Time.time * 5f) * 0.3f);
+        altin.Rotate(0f, 220f * dt, 0f, Space.World);
+        altin.gameObject.SetActive(kalan > 0.25f || Mathf.Repeat(Time.time * 8f, 1f) > 0.35f);
+        altinHalesi.transform.position = altinYeri - Vector3.up * 1.1f;
+        altinHalesi.transform.localScale = Vector3.one * (0.6f + 1.6f * kalan);
+        Boya(altinHalesi, altinRengi * 1.6f, 0);
     }
 
     // Kurdele
@@ -392,7 +465,7 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         return enAz == float.MaxValue ? enAz : Mathf.Sqrt(enAz);
     }
 
-    // Dikey şerit ve üstünde ince bir bant (yukarıdan okunsun); sarı-kırmızı parçalar yolun üstünde sabit durur
+    // Yatık, geniş bir bant (yukarıdan okunsun) ve iki kenarında ince kıvrım; sarı-kırmızı parçalar yolun üstünde sabit durur
     void KurdeleCiz()
     {
         kose.Clear();
@@ -403,23 +476,20 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         {
             float a0 = yay[i], a1 = yay[i + 1];
             if (a1 <= cizimBasi) continue;
-            Vector3 p0 = serit[i], p1 = serit[i + 1];
+            Vector3 p0 = serit[i], p1 = serit[i + 1], yan0 = Yan(i), yan1 = Yan(i + 1);
             if (a0 < cizimBasi)
             {
                 p0 = Vector3.Lerp(p0, p1, (cizimBasi - a0) / (a1 - a0));
                 a0 = cizimBasi;
             }
-            Vector3 yon = p1 - p0;
-            var yan = new Vector3(-yon.z, 0f, yon.x);
-            if (yan.sqrMagnitude < 1e-6f) continue;
-            yan.Normalize();
             List<int> u = ((int)((basYolu - (a0 + a1) * 0.5f) / seritBoyu) & 1) == 0 ? ucgenKirmizi : ucgenSari;
 
-            Kesit(p0, yan, a0, basYolu - a0, out Vector3 alt0, out Vector3 ust0);
-            Kesit(p1, yan, a1, basYolu - a1, out Vector3 alt1, out Vector3 ust1);
-            IkiYuzlu(u, alt0, ust0, ust1, alt1);
-            Vector3 kalinlik = yan * 0.25f;
-            IkiYuzlu(u, ust0 - kalinlik, ust0 + kalinlik, ust1 + kalinlik, ust1 - kalinlik);
+            Kesit(p0, yan0, a0, basYolu - a0, out Vector3 sol0, out Vector3 sag0);
+            Kesit(p1, yan1, a1, basYolu - a1, out Vector3 sol1, out Vector3 sag1);
+            IkiYuzlu(u, sol0, sag0, sag1, sol1);
+            Vector3 kivrim = Vector3.up * 0.45f;
+            IkiYuzlu(u, sol0, sol0 + kivrim, sol1 + kivrim, sol1);
+            IkiYuzlu(u, sag0, sag0 + kivrim, sag1 + kivrim, sag1);
         }
         kurdeleMesh.Clear();
         kurdeleMesh.SetVertices(kose);
@@ -428,13 +498,23 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         kurdeleMesh.SetTriangles(ucgenSari, 1);
     }
 
-    void Kesit(Vector3 p, Vector3 yan, float a, float yol, out Vector3 alt, out Vector3 ust)
+    // Noktadaki yan yön: iki komşunun ortalaması, dönüşte parçalar arası açılmasın
+    Vector3 Yan(int i)
+    {
+        Vector3 yon = serit[Mathf.Min(i + 1, serit.Count - 1)] - serit[Mathf.Max(i - 1, 0)];
+        var yan = new Vector3(-yon.z, 0f, yon.x);
+        return yan.sqrMagnitude < 1e-6f ? Vector3.right : yan.normalized;
+    }
+
+    void Kesit(Vector3 p, Vector3 yan, float a, float yol, out Vector3 sol, out Vector3 sag)
     {
         // başta ve kuyrukta incelir, boyunca hafif dalgalanır
         float en = kurdeleEni * Mathf.Clamp01(0.3f + (a - cizimBasi) / 3f) * Mathf.Clamp01(0.3f + (uzunluk - a) / 3f);
-        Vector3 orta = p + Vector3.up * (govdeYuksekligi + Mathf.Sin(yol * 0.7f + Time.time * 5f) * 0.18f) + yan * (Mathf.Sin(yol * 0.45f + Time.time * 3f) * 0.12f);
-        alt = orta - Vector3.up * (en * 0.5f);
-        ust = orta + Vector3.up * (en * 0.5f);
+        float egim = Mathf.Sin(yol * 0.55f + Time.time * 4f) * 0.22f;
+        Vector3 orta = p + Vector3.up * (govdeYuksekligi + Mathf.Sin(yol * 0.7f + Time.time * 5f) * 0.18f);
+        Vector3 yari = (yan + Vector3.up * egim) * (en * 0.5f);
+        sol = orta - yari;
+        sag = orta + yari;
     }
 
     void IkiYuzlu(List<int> u, Vector3 a, Vector3 b, Vector3 c, Vector3 d)
@@ -458,7 +538,7 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         Vector3 hedef = Vector3.Lerp(leylek.transform.position + ileri * 6f, merkez, merkezAgirligi);
         bakilan = Vector3.Lerp(bakilan, hedef, hemen ? 1f : 1f - Mathf.Exp(-6f * dt));
         Quaternion yon = Quaternion.Euler(kameraEgimi, kameraYaw, 0f);
-        kamera.SahneyiTasi(bakilan - yon * Vector3.forward * kameraUzakligi, yon, kameraGorusu, true);
+        kamera.SahneyiTasi(bakilan - yon * Vector3.forward * kameraUzakligi, yon, kameraGorusu + (itme - 1f) * 12f, true);
     }
 
     // Ekran ve sınır uyarısı
@@ -468,16 +548,16 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         ekran.IpucuVer(!Bitti && oynananSure < ipucuSuresi ? "mini.2.ipucu" : null);
         if (Bitti) return;
         ekran.PuanVer("mini.2.sayac", puanYazisi);
-        ekran.HedefVer("mini.2.hedef", elmaYeri + Vector3.up * 2f);
+        ekran.HedefVer(AltinVar ? "mini.2.hedefAltin" : "mini.2.hedef", (AltinVar ? altinYeri : elmaYeri) + Vector3.up * 2f);
 
-        Vector3 disari = leylek.transform.position - merkez;
-        disari.y = 0f;
-        float uzak = disari.magnitude;
-        float yonelme = uzak > 1f ? Mathf.Clamp01(Vector3.Dot(Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.forward, disari / uzak) * 2f) : 0f;
-        float tehlike = Mathf.InverseLerp(alanYaricapi - 16f, alanYaricapi - 3f, uzak) * yonelme;
+        // kenara yaklaşıp ona doğru uçarken ekran kızarır, sınır hızlı yanıp söner
+        Vector3 fark = leylek.transform.position - merkez;
+        Vector3 disari = Mathf.Abs(fark.x) > Mathf.Abs(fark.z) ? new Vector3(Mathf.Sign(fark.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(fark.z));
+        float yonelme = Mathf.Clamp01(Vector3.Dot(Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.forward, disari) * 2f);
+        float tehlike = Mathf.InverseLerp(12f, 3f, KenaraUzaklik(leylek.transform.position)) * yonelme;
         ekran.KenarVer(oynaniyor ? tehlike * 0.8f : 0f);
-        Color renk = Color.Lerp(halkaRengi, kirmizi, tehlike);
-        Boya(sinirCizici, renk * (1.15f + 0.2f * Mathf.Sin(Time.time * (3f + 9f * tehlike))), 0);
+        Color renk = Color.Lerp(halkaRengi, kirmizi, tehlike) * (1.15f + 0.2f * Mathf.Sin(Time.time * (3f + 9f * tehlike)));
+        foreach (MeshRenderer s in sinirlar) Boya(s, renk, 0);
     }
 
     static float Yatay(Vector3 v) => new Vector2(v.x, v.z).magnitude;

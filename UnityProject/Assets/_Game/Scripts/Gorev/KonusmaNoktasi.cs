@@ -5,10 +5,8 @@ using UnityEngine;
 public class KonusmaNoktasi : EtkilesimNoktasi
 {
     public Action konus;
-    public string yazi = "etkilesim.konus";
     const float yakinlik = 3.2f;
 
-    public override string YaziAnahtari => yazi;
     public override bool Kullanilabilir => konus != null && !Diyalog.Acik && !CizgiRoman.Acik;
     public override void Etkiles() => konus();
     public override bool GagaUzatir => false;

@@ -2,13 +2,13 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Üç sabit ışık (KARARLAR "Gün saati"): gündüz, gece, şafak. Saat akmaz; görev, siyah ekranın ya da çizgi romanın arkasında değiştirir.
+// Sabit ışıklar (KARARLAR "Gün saati"): gündüz, gece, şafak ve Görev 3'ün akşamı. Saat akmaz; görev, siyah ekranın ya da çizgi romanın arkasında değiştirir.
 // Gündüz değerleri sahneden okunur. Gece pencereler, lambalar, yıldızlar ve ay gölgelendiricide yanar (_StorkyGece).
 // Gece sokaktakiler evindedir: Canlilar sahnesinden yalnızca fabrika ve avlu çalışanları ile hamakta uyuyan baba kalır.
 [RequireComponent(typeof(Atmosfer))]
 public class GunSaati : MonoBehaviour
 {
-    public enum Vakit { Gunduz, Gece, Safak }
+    public enum Vakit { Gunduz, Gece, Safak, Aksam }
 
     [Serializable]
     public class Isik
@@ -46,6 +46,13 @@ public class GunSaati : MonoBehaviour
         parilti = new Color(1f, 0.50f, 0.18f), pariltiGucu = 1.1f,
         renk = new Color(1f, 0.72f, 0.46f), siddet = 1.25f, yer = new Vector2(13f, 98f),
         ortamUst = new Color(0.52f, 0.56f, 0.80f), ortamOrta = new Color(0.82f, 0.66f, 0.62f), ortamAlt = new Color(0.44f, 0.38f, 0.42f), gece = 0.22f,
+    };
+    [SerializeField] Isik aksam = new Isik
+    {
+        gokTepe = new Color(0.20f, 0.27f, 0.62f), gokUfuk = new Color(1f, 0.58f, 0.40f), gokAlt = new Color(0.74f, 0.50f, 0.56f),
+        parilti = new Color(1f, 0.42f, 0.16f), pariltiGucu = 1.2f,
+        renk = new Color(1f, 0.62f, 0.38f), siddet = 1.1f, yer = new Vector2(11f, 262f),
+        ortamUst = new Color(0.46f, 0.48f, 0.76f), ortamOrta = new Color(0.78f, 0.58f, 0.60f), ortamAlt = new Color(0.40f, 0.34f, 0.42f), gece = 0.45f,
     };
     [Tooltip("Canlilar sahnesinde gece de kalan topluluklar.")]
     [SerializeField] string[] geceKalanlar = { "StorkWorks", "Avlu" };
@@ -90,16 +97,18 @@ public class GunSaati : MonoBehaviour
     {
         if (Aktif == null || Simdi == yeni) return;
         Simdi = yeni;
-        Aktif.Uygula(yeni == Vakit.Gece ? Aktif.gece : yeni == Vakit.Safak ? Aktif.safak : Aktif.gunduz);
+        Aktif.Uygula(Aktif.IsikBul(yeni));
         Aktif.Uyut(yeni != Vakit.Gunduz);
     }
 
     // Fırtına gibi geçici ışık oyunlarından sonra vaktin kendi ışığını geri verir
     public static void Yenile()
     {
-        if (Aktif != null) Aktif.Uygula(Simdi == Vakit.Gece ? Aktif.gece : Simdi == Vakit.Safak ? Aktif.safak : Aktif.gunduz);
+        if (Aktif != null) Aktif.Uygula(Aktif.IsikBul(Simdi));
     }
     public static Atmosfer Gok => Aktif != null ? Aktif.atmosfer : null;
+
+    Isik IsikBul(Vakit v) => v switch { Vakit.Gece => gece, Vakit.Safak => safak, Vakit.Aksam => aksam, _ => gunduz };
 
     void Uygula(Isik i)
     {

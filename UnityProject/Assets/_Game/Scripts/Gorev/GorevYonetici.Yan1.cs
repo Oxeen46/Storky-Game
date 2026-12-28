@@ -36,7 +36,7 @@ public partial class GorevYonetici
         l.Add(new Is { no = 1, tur = IsTuru.Pano, kisi = "Percy01", acilis = 2, tanis = YanPercyTanis, oyun = YanPercy, kalici = YanPercyKalici });
         l.Add(new Is { no = 2, tur = IsTuru.Pano, kisi = "Horoz01", yer = yanHorozYeri, yon = 20f, ad = "kisi.horoz", acilis = 2, tanis = YanHorozTanis, oyun = YanHoroz });
         l.Add(new Is { no = 3, tur = IsTuru.Pano, kisi = "SivilLeylek01", yer = yanAlderYeri, yon = 90f, ad = "kisi.alder", acilis = 4, tanis = YanAlderTanis, oyun = YanAlder, kalici = YanAlderKalici });
-        l.Add(new Is { no = 4, tur = IsTuru.Pano, kisi = "Ordek02", ad = "kisi.anneOrdek", acilis = 2, tanis = YanOrdekTanis, oyun = YanOrdek, kalici = YanOrdekKalici });
+        l.Add(new Is { no = 4, tur = IsTuru.Pano, kisi = "Ordek02", ad = "kisi.anneOrdek", acilis = 1, tanis = YanOrdekTanis, oyun = YanOrdek, kalici = YanOrdekKalici });
         l.Add(new Is { no = 5, tur = IsTuru.Pano, kisi = "Guvercin01", ad = "kisi.postaci", acilis = 3, tanis = YanPostaTanis, oyun = YanPosta, kalici = YanPostaKalici });
 
         Transform o = Yer("AvluOmar");
@@ -94,7 +94,7 @@ public partial class GorevYonetici
 
     // ---- Yan 1: Percy's Perfect Perch ----
 
-    IEnumerator YanPercyTanis(Canli percy) => Konus(false, (percy, "yan.1.s1"), (null, "yan.1.s2"), (percy, "yan.1.s3"));
+    IEnumerator YanPercyTanis(Canli percy) => Konus(false, (null, "yan.1.a1"), (percy, "yan.1.s1"), (null, "yan.1.s2"), (percy, "yan.1.s3"));
 
     IEnumerator YanPercy(Canli percy)
     {
@@ -255,7 +255,7 @@ public partial class GorevYonetici
 
     // ---- Yan 2: Wake-Up Call ----
 
-    IEnumerator YanHorozTanis(Canli horoz) => Konus(false, (horoz, "yan.2.s1"), (null, "yan.2.s2"), (horoz, "yan.2.s3"), (null, "yan.2.s4"), (horoz, "yan.2.s5"));
+    IEnumerator YanHorozTanis(Canli horoz) => Konus(false, (null, "yan.2.a1"), (horoz, "yan.2.s1"), (null, "yan.2.s2"), (horoz, "yan.2.s3"), (null, "yan.2.s4"), (horoz, "yan.2.s5"));
 
     IEnumerator YanHoroz(Canli horoz)
     {
@@ -346,7 +346,7 @@ public partial class GorevYonetici
 
     // ---- Yan 3: Not a Single Flap ----
 
-    IEnumerator YanAlderTanis(Canli alder) => Konus(false, (alder, "yan.3.s1"), (null, "yan.3.s2"), (alder, "yan.3.s3"));
+    IEnumerator YanAlderTanis(Canli alder) => Konus(false, (null, "yan.3.a1"), (alder, "yan.3.s1"), (null, "yan.3.s2"), (alder, "yan.3.s3"));
 
     IEnumerator YanAlder(Canli alder)
     {
@@ -456,7 +456,7 @@ public partial class GorevYonetici
 
     // ---- Yan 4: Five Ducklings ----
 
-    IEnumerator YanOrdekTanis(Canli anne) => Konus(false, (anne, "yan.4.s1"), (null, "yan.4.s2"), (anne, "yan.4.s3"));
+    IEnumerator YanOrdekTanis(Canli anne) => Konus(false, (null, "yan.4.a1"), (anne, "yan.4.s1"), (null, "yan.4.s2"), (anne, "yan.4.s3"));
 
     IEnumerator YanOrdek(Canli anne)
     {
@@ -657,7 +657,7 @@ public partial class GorevYonetici
 
     // ---- Yan 5: Runaway Post ----
 
-    IEnumerator YanPostaTanis(Canli mudur) => Konus(false, (mudur, "yan.5.s1"), (null, "yan.5.s2"), (mudur, "yan.5.s3"));
+    IEnumerator YanPostaTanis(Canli mudur) => Konus(false, (null, "yan.5.a1"), (mudur, "yan.5.s1"), (null, "yan.5.s2"), (mudur, "yan.5.s3"));
 
     IEnumerator YanPosta(Canli mudur)
     {
@@ -782,7 +782,7 @@ public partial class GorevYonetici
     IEnumerator YanOmarTanis(Canli omar)
     {
         yanYarista = false;
-        return Konus(false, (omar, "yan.6.s1"), (null, "yan.6.s2"), (omar, "yan.6.s3"));
+        return Konus(false, (null, "yan.6.a1"), (omar, "yan.6.s1"), (null, "yan.6.s2"), (omar, "yan.6.s3"));
     }
 
     IEnumerator YanOmar(Canli veren)

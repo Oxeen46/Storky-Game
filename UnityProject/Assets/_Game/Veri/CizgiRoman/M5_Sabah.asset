@@ -41,7 +41,7 @@ MonoBehaviour:
       - tur: 1
         metin: cr.m5b.1
         yer: {x: 0.3, y: 0.2}
-        kuyruk: {x: 0.52, y: 0.44}
+        kuyruk: {x: 0.555, y: 0.42}
         genislik: 240
         boyut: 0
         egim: 0
@@ -69,8 +69,8 @@ MonoBehaviour:
         birlikte: 0
       - tur: 1
         metin: cr.m5b.3
-        yer: {x: 0.17, y: 0.16}
-        kuyruk: {x: 0.35, y: 0.32}
+        yer: {x: 0.16, y: 0.58}
+        kuyruk: {x: 0.345, y: 0.34}
         genislik: 420
         boyut: 0
         egim: 0
@@ -90,8 +90,8 @@ MonoBehaviour:
       yazilar:
       - tur: 1
         metin: cr.m5b.4
-        yer: {x: 0.32, y: 0.16}
-        kuyruk: {x: 0.45, y: 0.4}
+        yer: {x: 0.22, y: 0.085}
+        kuyruk: {x: 0.4, y: 0.31}
         genislik: 300
         boyut: 0
         egim: 0

@@ -58,7 +58,7 @@
       ] },
     { "ad": "Mahalleler",
       "sabit": [
-        { "ad": "HamakBaba01", "capa": "Hamak01", "yakin": [2893.75, -200.4], "yer": [0, 0], "don": 90, "oturma": 0.7, "durus": "Yatma", "uyuyor": true, "bel": 8 },
+        { "ad": "HamakBaba01", "capa": "Hamak01", "yakin": [2893.75, -200.4], "yer": [-0.03, 0.08], "don": 90, "oturma": 0.66, "durus": "Yatma", "uyuyor": true, "bel": -10 },
         { "ad": "Sulayan01", "capa": "CicekObekBeyaz01", "yakin": [2862.05, -193.06], "yer": [0.95, 0.1], "don": -90, "durus": "Sulama" }
       ] },
     { "ad": "StorkWorks",

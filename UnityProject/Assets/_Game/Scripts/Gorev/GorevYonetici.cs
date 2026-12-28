@@ -16,7 +16,7 @@ public partial class GorevYonetici : MonoBehaviour
     const int yok = 0, acilisAdimi = 10, fabrikaAdimi = 11, avluAdimi = 12, hikayeBitti = 110;
     const int anaSayisi = 10;
     // Bir kez gösterilen ipuçları; sıra kayıttaki bittir
-    enum Ipucu { Yuru, Kalk, Suzul, Hizlan, Kon, Kundak, Termik, Adacik, Dalga, Kos, Zipla, Cirp }
+    enum Ipucu { Yuru, Kalk, Suzul, Hizlan, Kon, Kundak, Termik, Adacik, Dalga, Kos, Zipla, Cirp, Bak, Fren, Roll, PipTanisma, Mini0, Mini1, Mini2, Mini3 }
 
     // Bağlantılar (Kaynak/CizgiRoman/BolumKur.cs doldurur)
     [SerializeField] CizgiRoman cizgiRoman;
@@ -112,7 +112,6 @@ public partial class GorevYonetici : MonoBehaviour
         model.altinTuy = false;
         SapkaUygula();
         EmzikOduluUygula();
-        yurunenYol = ucusSuresi = hizIpucuGecen = 0f;
         oncekiYer = leylek.transform.position;
         if (avluya) StorkyKoy("AvluKonma");
         KalicilariKur();
@@ -122,20 +121,23 @@ public partial class GorevYonetici : MonoBehaviour
     // Görevden kalan her şey: karakter, kundak, gece, hız, yazılar
     void Temizle()
     {
+        leylek.kayitKapali = false;
         // Mini oyun kare sonunda silinir; o arada ekrana yazmasın, Storky'yi sürmesin
         if (mini != null) { mini.Topla(); mini.gameObject.SetActive(false); mini = null; }
+        Coz();
         diyalog.Kapat();
         ekran.Temizle();
         konmaIsareti.Gizle();
         dalga.Sifirla();
         GeciciSil();
-        gorevYazisi = dersYazisi = gorevDersi = null;
+        gorevYazisi = gorevDersi = null;
         hedefYeri = null;
         GizliHedef(null);
         sureDurur = false;
         haritaKapilari = null;
         kamera.titreme = 0f;
         teslimKalibi = "BantKundagi01";
+        teslimOlcegi = 1f;
         donusIpucu = false;
         suren = null;
         serbestGun = ilkEmzikAcik = gorevde = false;
@@ -153,6 +155,7 @@ public partial class GorevYonetici : MonoBehaviour
 
     void GeciciSil()
     {
+        CimCizici.BoslukVer(Vector3.zero, 0f);
         if (gecici != null) Destroy(gecici.gameObject);
         if (kalan != null) Destroy(kalan.gameObject);
         kalan = null;
@@ -254,11 +257,12 @@ public partial class GorevYonetici : MonoBehaviour
         BaslamaYeri();
     }
 
-    // Bekleyen kişiyle konuşulmasını bekler; ekranda hedef göstermez
+    // Bekleyen kişiyle konuşulmasını bekler; ekranda hedef göstermez, başının üstünde ana görevin işareti durur
     IEnumerator SerbestKonus(Canli kim)
     {
         bool basildi = false;
         var nokta = kim.gameObject.AddComponent<KonusmaNoktasi>();
+        nokta.isaret = GorevSimgesi.Tur.Ana;
         nokta.konus = () => basildi = true;
         while (!basildi)
         {
@@ -332,7 +336,7 @@ public partial class GorevYonetici : MonoBehaviour
             Baslat(yeni, true);
             return;
         }
-        IpucuGuncelle(Time.deltaTime);
+        IpucuGuncelle();
     }
 
     // Yapı taşları
@@ -455,6 +459,7 @@ public partial class GorevYonetici : MonoBehaviour
         var nokta = kim.gameObject.AddComponent<KonusmaNoktasi>();
         bekleyenNoktalar.Add(nokta);
         nokta.konus = () => basildi = true;
+        nokta.isaret = suren == null ? GorevSimgesi.Tur.Ana : IsaretTuru(suren);
         if (kim is LeylekNpc n) { n.sohbetEsi = null; n.TavirDegistir(LeylekNpc.Tavir.Bekleme); }
         while (!basildi)
         {
@@ -636,7 +641,7 @@ public partial class GorevYonetici : MonoBehaviour
         ekran.PerdeYazisi(null, null);
         yield return ekran.PerdeKay(true, 0.3f);
         model.kundak = false;
-        Koy(teslimKalibi, k.position, k.eulerAngles.y);
+        Koy(teslimKalibi, k.position, k.eulerAngles.y).transform.localScale *= teslimOlcegi;
         Vector3 storky = KapidaYer(k);
         leylek.Yerlestir(storky, Quaternion.LookRotation(Duz(k.position - storky)).eulerAngles.y);
         Vector3 bak = k.position + k.right * 0.35f + Vector3.up * 0.55f;
@@ -651,6 +656,7 @@ public partial class GorevYonetici : MonoBehaviour
         yield return new WaitForSeconds(2f);
     }
     string teslimKalibi = "BantKundagi01";
+    float teslimOlcegi = 1f;
 
     // Storky kundağın yanında durur; çalının ya da saksının üstüne konmaz
     Vector3 KapidaYer(Transform k)
@@ -760,54 +766,65 @@ public partial class GorevYonetici : MonoBehaviour
         leylek.itmeIvmesi = acik ? 26f : ucusAyari.z;
     }
 
-    // Ağır yük (Görev 4): çırpış az yükseltir, hızlanma yavaştır; düşüş hızı değişmez
+    // Ağır yük (Görev 4): çırpış daha az yükseltir, hızlanma yavaştır; düşüş hızı değişmez (Safa, Oturum 50: 0,58 ve 0,55 fazlaydı)
+    const float agirVurus = 0.74f, agirItme = 0.72f;
     void AgirYuk(bool acik)
     {
-        leylek.kanatVurusYuksekligi = acik ? vurusAyari.x * 0.58f : vurusAyari.x;
-        leylek.hizliVurusYuksekligi = acik ? vurusAyari.y * 0.58f : vurusAyari.y;
-        if (acik) leylek.itmeIvmesi = ucusAyari.z * 0.55f;
+        leylek.kanatVurusYuksekligi = acik ? vurusAyari.x * agirVurus : vurusAyari.x;
+        leylek.hizliVurusYuksekligi = acik ? vurusAyari.y * agirVurus : vurusAyari.y;
+        if (acik) leylek.itmeIvmesi = ucusAyari.z * agirItme;
         else if (!stamina.sinirsiz) leylek.itmeIvmesi = ucusAyari.z;
     }
 
     // İpuçları: her biri yeri gelince bir kez; oyuncu hareketi yapınca kapanır
-    const float yuruIpucuYolu = 2.5f, suzulmeSuresi = 9f, hizIpucuSuresi = 8f, konmaIpucuUzakligi = 220f;
+    const float konmaIpucuUzakligi = 220f;
     int ipuclari;
-    float ucusSuresi, yurunenYol, hizIpucuGecen, yaziBitis;
+    float yaziBitis;
     Vector3 oncekiYer;
     bool donusIpucu;
     string gorevYazisi;             // görevin o anki ipucu; uçuş ipuçlarından önce gelir
-    string dersYazisi;              // Görev 1'in dersi; hareket yapılana kadar durur
-    string gorevDersi;              // görevin o anda istediği hareketin dersi; tamamlanmamış uçuş dersinden önce gelir
+    string gorevDersi;              // görevin o anda anlattığı hareket; yapılana ya da bölüm bitene kadar durur
 
-    void IpucuGuncelle(float dt)
+    // Temel hareketler Görev 1'de, oyun donarak öğretilir (Ana1: UcusDersi)
+    void IpucuGuncelle()
     {
         if (Simdi == yok) return;
-        LeylekHareket.Durum d = leylek.AnlikDurum;
-        bool ucuyor = d == LeylekHareket.Durum.Ucus || d == LeylekHareket.Durum.Kalkis, yerde = d == LeylekHareket.Durum.Yerde;
-        Vector3 yer = leylek.transform.position;
-        float adim = Yatay(yer - oncekiYer);
-        if (yerde && adim < 2f) yurunenYol += adim;
-        oncekiYer = yer;
-        ucusSuresi = ucuyor ? ucusSuresi + dt : 0f;
-
-        if (yurunenYol > yuruIpucuYolu) IpucuBitti(Ipucu.Yuru);
-        if (ucuyor) IpucuBitti(Ipucu.Kalk);
-        if (ucusSuresi > suzulmeSuresi) IpucuBitti(Ipucu.Suzul);
-        if (Goster(Ipucu.Hizlan) && ucusSuresi > suzulmeSuresi && (hizIpucuGecen += dt) > hizIpucuSuresi) IpucuBitti(Ipucu.Hizlan);
-        float hedefe = hedefYeri.HasValue ? Yatay(yer - hedefYeri.Value) : float.MaxValue;
-        if (yerde && hedefe < konmaIpucuUzakligi && Goster(Ipucu.Kon) && !Goster(Ipucu.Kalk)) IpucuBitti(Ipucu.Kon);
+        oncekiYer = leylek.transform.position;
         if (gorevYazisi != null && Time.time > yaziBitis) gorevYazisi = null;
+        if (gorevDersi != null) { ekran.IpucuVer(gorevDersi); return; }
+        ekran.IpucuVer(IcMekanGecisi.Iceride || kamera.Sahnede ? null : gorevYazisi ?? (donusIpucu && etkilesim.Yakindaki == null ? "ipucu.donus" : null));
+    }
 
-        // Temel tuşlar yalnızca Görev 1'de öğretilir
-        if (Simdi >= 20) ipuclari |= 1 << (int)Ipucu.Yuru | 1 << (int)Ipucu.Kalk | 1 << (int)Ipucu.Suzul | 1 << (int)Ipucu.Hizlan | 1 << (int)Ipucu.Kon;
-        if ((gorevDersi ?? dersYazisi) is string ders) { ekran.IpucuVer(ders); return; }
-        ekran.IpucuVer(Goster(Ipucu.Yuru) && yerde ? "ipucu.yuru"
-            : IcMekanGecisi.Iceride ? null
-            : Goster(Ipucu.Kalk) && !ucuyor ? "ipucu.kalk"
-            : gorevYazisi ?? (ucuyor && hedefe < konmaIpucuUzakligi && Goster(Ipucu.Kon) ? "ipucu.kon"
-            : ucuyor && Goster(Ipucu.Suzul) ? "ipucu.suzul"
-            : ucuyor && Goster(Ipucu.Hizlan) ? "ipucu.hizlan"
-            : donusIpucu && etkilesim.Yakindaki == null ? "ipucu.donus" : null));
+    // Eğitim: oyun donar, altta tek bir tuş büyükçe gösterilir; oyuncu onu yapınca oyun oradan sürer (Safa, Oturum 50)
+    bool donuk;
+    IEnumerator DonukDers(Ipucu i, string yazi, Func<bool> oldu)
+    {
+        if (!Goster(i)) yield break;
+        while (!Serbest) yield return null;
+        donuk = true;
+        for (float bas = Time.unscaledTime; ;)
+        {
+            // Menü ve harita kapanınca zamanı açar; ders bitmediyse yeniden dondurulur
+            if (!AyarlarMenusu.Acik && !HaritaEkrani.Mesgul && !HaritaEkrani.Acik && !HataBildirimi.Mesgul && !AnaMenu.Acik)
+            {
+                Time.timeScale = 0f;
+                ekran.DersVer(yazi);
+                if (Time.unscaledTime - bas < 0.3f) giris.ZiplamaTuket();      // donmadan önceki basış sayılmasın
+                else if (oldu()) break;
+            }
+            yield return null;
+        }
+        Coz();
+        IpucuBitti(i);
+    }
+
+    // Donmuş oyunu çözer
+    void Coz()
+    {
+        if (!donuk) return;
+        donuk = false;
+        ekran.DersVer(null);
+        if (!AnaMenu.Acik) Time.timeScale = 1f;
     }
 
     bool Goster(Ipucu i) => (ipuclari & 1 << (int)i) == 0;
@@ -818,6 +835,8 @@ public partial class GorevYonetici : MonoBehaviour
         ipuclari |= 1 << (int)i;
         OyunKaydi.IpucuVer(ipuclari);
     }
+
+    void IpucuGeriAl(Ipucu i) => ipuclari &= ~(1 << (int)i);
 
     // Görevin anlattığı ipucu: bir kez, belli süre
     void IpucuAnlat(Ipucu i, string yazi, float saniye = 8f)

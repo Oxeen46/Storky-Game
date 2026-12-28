@@ -41,3 +41,17 @@
     -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
     color: rgb(255, 250, 236);
 }
+
+/* İçinde tuş simgesi geçen yazı (TusluYazi) */
+.tuslu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.tuslu-yazi {
+    margin: 0;
+    padding: 0 4px;
+    white-space: pre;
+    -unity-text-align: middle-left;
+}

@@ -200,9 +200,9 @@ MonoBehaviour:
         birlikte: 0
       - tur: 1
         metin: cr.acilis.6
-        yer: {x: 0.3, y: 0.85}
-        kuyruk: {x: 0.38, y: 0.36}
-        genislik: 400
+        yer: {x: 0.69, y: 0.16}
+        kuyruk: {x: 0.41, y: 0.25}
+        genislik: 300
         boyut: 0
         egim: 0
         yuz: {fileID: 0}
@@ -242,7 +242,7 @@ MonoBehaviour:
       - tur: 1
         metin: cr.acilis.8
         yer: {x: 0.79, y: 0.24}
-        kuyruk: {x: 0.58, y: 0.44}
+        kuyruk: {x: 0.49, y: 0.45}
         genislik: 280
         boyut: 0
         egim: 0
@@ -261,7 +261,7 @@ MonoBehaviour:
       yazilar:
       - tur: 0
         metin: cr.acilis.9
-        yer: {x: 0.31, y: 0.11}
+        yer: {x: 0.33, y: 0.88}
         kuyruk: {x: 0.5, y: 0.5}
         genislik: 620
         boyut: 0
@@ -496,11 +496,11 @@ MonoBehaviour:
       yazilar:
       - tur: 6
         metin: cr.acilis.18
-        yer: {x: 0.5, y: 0.52}
+        yer: {x: 0.5, y: 0.42}
         kuyruk: {x: 0.5, y: 0.5}
-        genislik: 620
+        genislik: 640
         boyut: 0
-        egim: 0
+        egim: -4
         yuz: {fileID: 0}
         birlikte: 0
     - ad: Acilis_22
@@ -557,8 +557,8 @@ MonoBehaviour:
       yazilar:
       - tur: 2
         metin: cr.acilis.21
-        yer: {x: 0.5, y: 0.16}
-        kuyruk: {x: 0.5, y: 0.34}
+        yer: {x: 0.5, y: 0.86}
+        kuyruk: {x: 0.5, y: 0.55}
         genislik: 560
         boyut: 0
         egim: 0
