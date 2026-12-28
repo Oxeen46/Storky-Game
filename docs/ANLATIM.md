@@ -46,7 +46,7 @@ Bütün sayfalar oyundadır. Düzenin kaynağı `Kaynak/CizgiRoman/BolumKur.cs`'
 | `M7_Sabah` | Görev 7 sonu | İki aile |
 | `M8_Mufettis`, `M8_Zarf` | Görev 9 başı ve sonu | Müfettiş; acil belge |
 | `M9_Ofis`, `M9_Rosa` | Görev 10 başı; teslimattan sonra | Avcılar; başkanın kapısı |
-| `Final` | İkinci ve sonraki sonlar | Terfi, asistan şapkası |
+| `Final` | İkinci ve sonraki sonlar | Terfi, patron şapkası |
 | `Son4_Sabah` | Dördüncü son | Açılıştaki kız ve kardeşi |
 | `Emzik_Son` | 40 emzikle, sondan sonra | Kreş susar |
 

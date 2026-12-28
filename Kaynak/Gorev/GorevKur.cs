@@ -122,11 +122,11 @@ public static class GorevKur
         SeritliKundak("KirmiziKundak", new Color(0.86f, 0.2f, 0.18f));
         SeritliKundak("MaviKundak", new Color(0.16f, 0.4f, 0.85f));
 
-        // Storky'nin sonlarda aldığı asistan şapkası
+        // Storky'nin patron şapkası
         var model = Object.FindAnyObjectByType<LeylekModel>();
         Undo.RecordObject(model, "Gorev");
-        model.asistanKalibi = Kalip("Yerlesim/AsistanSapkasi01") as GameObject;
-        model.sapkaSusleri = sapkaSusleri.Select(a => Kalip("Yerlesim/" + a) as GameObject).ToArray();
+        model.patronKalibi = Kalip("Yerlesim/PatronSapkasi01") as GameObject;
+        model.patronSusleri = sapkaSusleri.Select(a => Kalip("Yerlesim/" + a) as GameObject).ToArray();
         model.sapkaYeri = new Vector3(0f, 1.045f, 0.063f);
         EditorUtility.SetDirty(model);
         PrefabUtility.RecordPrefabInstancePropertyModifications(model);

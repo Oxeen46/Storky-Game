@@ -417,7 +417,7 @@ public partial class GorevYonetici
     }
 
     // Takılan şapka: hikâye bitince kazanılanlardan seçilir
-    void SapkaUygula() => model.asistanSapkasi = OyunKaydi.Sapka;
+    void SapkaUygula() => model.patronSapkasi = OyunKaydi.Sapka;
     public static void SapkaTak(int no)
     {
         OyunKaydi.SapkaSec(no);

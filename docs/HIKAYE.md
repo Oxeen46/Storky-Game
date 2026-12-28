@@ -21,7 +21,7 @@ Orijinal senaryo ve karakterler: Canberk. Dünya, yarı açık dünya düzeni ve
 
 Çocuklara söylenen "seni leylekler getirdi" masalı gerçektir. Featherby adasındaki StorkWorks fabrikasında üretilen bebekler, geceleri Villamar'daki ailelere teslim edilir. İki yıldır işsiz olan Storky, ev sahibinin baskısından kurtulmak için yakın arkadaşı Omar'ın çalıştığı fabrikada kurye olarak işe girer. Janice onu işe alıştırır, ketum patronu Simoné ise eğitim vermeye bile vakit ayırmadan sahaya yollar.
 
-Storky rakip firmanın kuryesini izleyip deposunu bulur, fabrikaya giren bir çocuğu gizlice geri götürür, fırtınada uçar, gece mesaisine kalır, karışan iki adresi düzeltir, bozulan hattın göğe fırlattığı kundakları yakalar ve merkezden gelen müfettişin sınavına girer. Av mevsimi erken başlayınca belediye başkanının bebeğini teslim edebilecek tek kurye odur. Dönüşte Storky her durumda Simoné'nin asistanı olur; nasıl bir asistan olacağı, oyun boyunca kaç kişiye yardım ettiğine bağlıdır (bölüm 12). Simoné işinin başında kalır.
+Storky rakip firmanın kuryesini izleyip deposunu bulur, fabrikaya giren bir çocuğu gizlice geri götürür, fırtınada uçar, gece mesaisine kalır, karışan iki adresi düzeltir, bozulan hattın göğe fırlattığı kundakları yakalar ve merkezden gelen müfettişin sınavına girer. Av mevsimi erken başlayınca belediye başkanının bebeğini teslim edebilecek tek kurye odur. Dönüşte Simoné emekli olur ve Storky her durumda patron olur; nasıl bir patron olacağı, oyun boyunca kaç kişiye yardım ettiğine bağlıdır (bölüm 12).
 
 **➕ Ayrıntı (Oturum 9):** Tanıtım cümlesi: *"The storks brought you" is just a bedtime story. Except it isn't — and Storky just got hired.* ("Seni leylekler getirdi" yalnızca bir masal. Ama değil; ve Storky az önce işe alındı.)
 
@@ -116,7 +116,7 @@ Gale ve Quill ana hikâyeden çıkarılır. Mevcut modelleri gerekiyorsa rakip k
 > - **Timmy** Featherby'de yalnızca çizgi romanda ve büyük kundakta görünür (Villamar'da kendisi durur, Oturum 49).
 
 **➕ Ayrıntı (Oturum 9):**
-- **Storky** oyuna şapkasız başlar, Görev 1'de şirket şapkasını alır; her son kendi asistan şapkasını verir (bölüm 12).
+- **Storky** oyuna şapkasız başlar, Görev 1'de şirket şapkasını alır; her son kendi patron şapkasını verir (bölüm 12).
 - **Diğer kuşlar:** Featherby'de her türden kuş yaşar (çalıkuşu, ördek, kaz, karabatak, martı, baykuş…). Featherby'deki yan görevleri onlar verir.
 - **İnsanlar:** Yalnızca Villamar'da (Timmy istisnası hariç). Adı olanlar yan görevlerde ve finalde (Mayor Rosa) görünür.
 
@@ -315,14 +315,14 @@ Av mevsimi erken başladı, merkez fabrikayı kapatıyor. Son bir bebek kaldı: 
 
 ### 12. Sonlar
 
-Görev 10'un dönüşünde biten yan görev sayısına göre biri oynar. Storky hepsinde Simoné'nin asistanıdır; şapkası sona göre değişir ve sonra duraklatma ekranından takılır. Görev 10 istenildiği kadar yeniden oynanır, yeni yan görevlerle başka son görülür; yeni oyun gerekmez.
+Görev 10'un dönüşünde biten yan görev sayısına göre biri oynar. Storky hepsinde patrondur; şapkası sona göre değişir ve sonra duraklatma ekranından takılır. Görev 10 istenildiği kadar yeniden oynanır, yeni yan görevlerle başka son görülür; yeni oyun gerekmez.
 
 | Son | Yan görev | Şapka | Olan |
 | --- | --- | --- | --- |
-| *The New Simoné* | 0–4 | Asistan şapkası, bandında Simoné'nin yedek monoklü | Storky iyi bir kurye oldu ama kimseyi tanımadı. Asistan olunca Simoné'a dönüşür. |
-| *The Promotion* | 5–10 | Asistan şapkası, tek iri altın tüy | Storky işini de yaptı, birkaç kişiye de el uzattı. Hak ettiği terfiyi alır. |
-| *One of Us* | 11–15 | Asistan şapkası, yardım ettiklerinden üç renkli tüy | Storky dönerken avlu doludur. Yardım ettiğin kuşlar gelmiştir; kimin gelip konuşacağı, hangi görevleri yaptığına göre değişir. Percy ve Horoz burada örnektir. |
-| *The Storks Brought You* | 16 | Asistan şapkası, kırmızı kâğıt leylek | İyi son oynar, ardından av mevsiminin bittiği gece gelir. Asistan Storky son bir teslimatı kendisi yapar: açılıştaki kızın evine, kardeşini. |
+| *The New Boss* | 0–4 | Simoné'nin kendi şapkası, bandında zincirli monokl | Storky iyi bir kurye oldu ama kimseyi tanımadı. Patron olunca Simoné'a dönüşür. |
+| *The Promotion* | 5–10 | Patron şapkası, tek iri altın tüy | Storky işini de yaptı, birkaç kişiye de el uzattı. Hak ettiği terfiyi alır. |
+| *One of Us* | 11–15 | Patron şapkası, yardım ettiklerinden üç renkli tüy | Storky dönerken avlu doludur. Yardım ettiğin kuşlar gelmiştir; kimin gelip konuşacağı, hangi görevleri yaptığına göre değişir. Percy ve Horoz burada örnektir. |
+| *The Storks Brought You* | 16 | Patron şapkası, kırmızı kâğıt leylek | İyi son oynar, ardından av mevsiminin bittiği gece gelir. Patron Storky son bir teslimatı kendisi yapar: açılıştaki kızın evine, kardeşini. |
 
 40 emziğin hepsi toplandıysa sondan sonra kreşin sustuğu ek sayfa gelir (`Emzik_Son`).
 

@@ -64,7 +64,7 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 
 Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösterilir, onaydan sonra girer (KARARLAR "Model onayı"). Liste `Others/Storky-Others/Modeller/MODEL_TAKIP.md`'de de durur.
 
-- **Oturum 51:** AsistanSapkasi01, KaleciMaket01, genişletilen Kale01, Roll With It parkuru (KanyonParkuru01–12, KoridorDuvar, KoridorKapi, KoridorKemer, KoridorSal, KoridorSutun01/02), Mesale01, OrdekKanadi01. PatronSapkasi01 artık kullanılmıyor.
+- **Oturum 51:** KaleciMaket01, genişletilen Kale01, Roll With It parkuru (KanyonParkuru01–12, KoridorDuvar, KoridorKapi, KoridorKemer, KoridorSal, KoridorSutun01/02), Mesale01, OrdekKanadi01.
 - **Oturum 49:** Storky'nin yeni şapkası ve ağız içi (bütün leyleklerde), Alder01, Edna01, Lucia01, Rossi01, Gorevli01, ErkekCocuk01, klinik ve 30 görev eşyası (`Models/Dekor/GorevEsya/`).
 - **Oturum 45:** kalabalık modelleri (Halk001–496, Kus001–176, Leylek001–058) ve Capa01.
 - **Oturum 44:** bütün karakterler (35 insan, 22 kuş, 10 yeni leylek sürümü), EkmekTezgahi01, çatısı onarılan 80 bina, evin mutfak ve banyosu, fabrika bandı ve makineleri.
@@ -77,7 +77,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 
 **Safa ve arkadaşı**
 - Oturum 51'in son 7 maddesi (P1–P7, geri bildirim TXT'sinde "Test bekleyenler"): çözünürlük ve ekran kipi, açılış yazıları, kule freni, üçüncü kundak, ana menüdeki siyah yazılar, hızlı kaydırma, ince çubuk. Çözünürlük penceresi editörde bir kez açıldı; gerçek ekran değişimi yalnızca build'de denenebilir.
-- **Oturum 51'in son listesi:** `Others/Storky-Others/GERİ BİLDİRİMLER/Test Listesi ve Duzeltilenler (Oturum 51).txt`. 14 hata notu, asistan sonları, penaltı, Roll With It, takip, projektör ve test paneli; hiçbiri oyunda oynanmadı.
+- **Oturum 51'in son listesi:** `Others/Storky-Others/GERİ BİLDİRİMLER/Test Listesi ve Duzeltilenler (Oturum 51).txt`. 14 hata notu, penaltı, Roll With It, takip, projektör ve test paneli; hiçbiri oyunda oynanmadı.
 0. Oturum 50 düzeltmeleri: Görev 1–4, mini oyunlar, pano, duraklatma ekranı, harita. Görev 5–10 ve yan görevler hâlâ oynanmadı; eski liste [Oturum 49](oturumlar/Oturum-46-50/Oturum-49.md) notunda.
 1. Sallanan tekneler (6 tane, F3 haritasından ışınlanılabilir). Uçarak konmaya çalış: Storky yana kaymalı. İskeleden zıplayınca üstünde durabilir.
    - Villamar limanı, iskelelerin yanı: 3 balıkçı teknesi (x 2097, z −134 ve −148; x 2166, z −79).

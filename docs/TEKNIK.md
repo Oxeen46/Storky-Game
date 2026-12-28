@@ -78,7 +78,7 @@ Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat e
 
 **Şapka ve ağız (Oturum 49):** kasketi `LeylekUret.py` içindeki `sapka()` kurar; gaga açılınca ağız içi ve dil görünür. Gövde değişince `Storky.fbx`, 19 kadro ve 58 kalabalık leyleği yeniden dışa aktarılır.
 
-**Görev eşyaları (Oturum 49):** emzik, dart tahtası, dev elma ve top, pankart, klinik tabelası, asistan şapkası, kale ve maket kaleci gibi eşyalar `GorevEsya.py`'dedir → `Models/Dekor/GorevEsya/`. Şapkaların bandı ve siperi aynı ölçüdedir (`sapka_yeri`, `bant_nokta`); süsler hepsine oturur.
+**Görev eşyaları (Oturum 49):** emzik, dart tahtası, dev elma ve top, pankart, klinik tabelası, patron şapkası, kale ve maket kaleci gibi eşyalar `GorevEsya.py`'dedir → `Models/Dekor/GorevEsya/`. Şapkaların bandı ve siperi aynı ölçüdedir (`sapka_yeri`, `bant_nokta`); süsler hepsine oturur.
 
 Renk, ölçü ve aksesuar `KADRO` sözlüğündedir. Percy'nin ölçüsü farklıdır: klipleri `Percy_Animasyonlar.fbx`, bağlantısı `Percy.overrideController`. Davranış `LeylekNpc`'dedir (Bekleme, Konusma, Calisma, Sevinc; göz kırpma).
 

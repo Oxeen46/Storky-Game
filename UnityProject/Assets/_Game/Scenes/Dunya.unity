@@ -17847,9 +17847,9 @@ MonoBehaviour:
   altinTuy: 0
   kundak: 0
   buyukKundak: 0
-  asistanSapkasi: 0
-  asistanKalibi: {fileID: 7464122454460466360, guid: 23163445c77dc0741b88fef7d5243eab, type: 3}
-  sapkaSusleri:
+  patronSapkasi: 0
+  patronKalibi: {fileID: 5092688961716958450, guid: 2db76259ea73368438e6c487fb9de69f, type: 3}
+  patronSusleri:
   - {fileID: 4268370287818571949, guid: 8e2c0d4378430fd4abbdddcfe06df9d4, type: 3}
   - {fileID: 5249356948263233155, guid: 826505202597ae64d9894aebfbfdc82c, type: 3}
   - {fileID: 1002530515105001067, guid: bf1b03fc9374f2844b11b3a8b8e080f9, type: 3}

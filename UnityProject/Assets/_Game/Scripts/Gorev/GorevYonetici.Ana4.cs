@@ -150,7 +150,7 @@ public partial class GorevYonetici
         icJanice.TavirDegistir(LeylekNpc.Tavir.Bekleme);
     }
 
-    // Son 1 · The New Simoné (0-4 yan görev): Simoné'ın asistanı olan ve kimseyi tanımayan Storky, ona dönüşür
+    // Son 1 · The New Boss (0-4 yan görev): kimseyi tanımayan Storky, Simoné'a dönüşür
     IEnumerator Son1(LeylekNpc omar)
     {
         yield return KonusmayaGit(omar, "gorev.omarKonus");
@@ -169,7 +169,7 @@ public partial class GorevYonetici
             icSimone.gameObject.SetActive(false);
             leylek.Yerlestir(yer, yon);
             kamera.IsinlanmayaUy(yon);
-            model.asistanSapkasi = 1;
+            model.patronSapkasi = 1;
             kurye = Koy("Kurye01", onu, onuYon).GetComponent<Canli>();
             AdVer(kurye, "kisi.yeniKurye");
         });
@@ -183,7 +183,7 @@ public partial class GorevYonetici
     // Son 2 · The Promotion (5-10)
     IEnumerator Son2()
     {
-        yield return Sayfalar("Final", () => { GeciciSil(); model.asistanSapkasi = 2; });
+        yield return Sayfalar("Final", () => { GeciciSil(); model.patronSapkasi = 2; });
         yield return OfiseGec(() => { JaniceOfise(); });
         yield return Konus(true, (icJanice, "son2.janice"), (null, "son2.s.1"), (icSimone, "son2.simone"), (null, "son2.s.2"), (icJanice, "son2.janice2"));
     }
@@ -226,7 +226,7 @@ public partial class GorevYonetici
         if (s.Count < 4 && ordek != null) s.Add((ordek, "son3.ordek"));
         if (s.Count < 4 && marti != null) s.Add((marti, "son3.marti"));
         yield return Konus(true, s.ToArray());
-        model.asistanSapkasi = 3;
+        model.patronSapkasi = 3;
         yield return Cekim(leylek.transform.position + leylek.transform.forward * 1.9f + leylek.transform.right * 0.7f + Vector3.up * 1.1f, leylek.transform.position + Vector3.up * 0.9f, 36f, 2.4f, false);
         yield return Konus(false, (patron, "son3.simone.2"), (null, "son3.s.1"), (patron, "son3.simone.3"), (null, "son3.s.2"), (omar, "son3.omar"));
     }
@@ -251,7 +251,7 @@ public partial class GorevYonetici
         yield return Konus(true, (kiz, "son4.kiz.1"), (null, "son4.s.1"), (kiz, "son4.kiz.2"), (null, "son4.s.2"));
         kiz.Oynat("Selam");
         yield return new WaitForSeconds(1f);
-        model.asistanSapkasi = 4;
+        model.patronSapkasi = 4;
         yield return Cekim(leylek.transform.position + leylek.transform.forward * 1.8f + leylek.transform.right * 0.8f + Vector3.up * 1.1f, leylek.transform.position + Vector3.up * 0.95f, 36f, 2.6f, false);
         yield return Sayfalar("Son4_Sabah");
     }

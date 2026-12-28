@@ -895,48 +895,6 @@ def PatronSapkasi01():
     n.bitir_esya(pivot=SAPKA_TABAN, karakter=True, yumusak=38, butce=700)
 
 
-# Asistan şapkası (Canberk ve Safa, Oturum 51: Storky sonlarda patron değil asistan olur): alçak kubbeli melon şapka, kırmızı bant,
-# önde küçük altın rozet, solda banda sıkıştırılmış kurşun kalem. Siperi ve bandı patron şapkasıyla aynı ölçüdedir; son süsleri ona da oturur.
-@model
-def AsistanSapkasi01():
-    n = Esya("AsistanSapkasi01")
-    K = 18
-    G, A = "K9.6", "K9.6"                                                    # gövde ve ışık alan tepe
-    with sapka_yeri(n):
-        prof = [(0, -0.004), (0.0735, 0.002), (0.0735, 0.008), (0.0782, 0.008), (0.0790, 0.012), (0.0772, 0.036), (0.0735, 0.038),
-                (0.0768, 0.052), (0.0775, 0.072), (0.0735, 0.092), (0.0640, 0.109), (0.0470, 0.122), (0.0250, 0.129), (0, 0.131)]
-        h = ["K1.1", "K4.0", "K4.2", "K4.2", "K4.2", "K4.2", G, G, G, G, G, A, A]
-        n.don_yuz(prof, K, h, olcek=(1, ORAN))
-        V, F, C = [], [], []                                                 # kıvrık siper
-        kesit = [(0.070, 0.0, 0.0085), (0.098, 0.35, 0.0065), (0.114, 0.95, 0.0085), (0.1205, 1.15, 0.0050), (0.1165, 1.05, -0.0005),
-                 (0.070, 0.0, -0.001)]
-        renk = [G, G, A, A, "K4.0", "K4.0"]
-        m = len(kesit)
-        for i in range(K):
-            a = TAU * i / K
-            for r, kz, dz in kesit:
-                V.append((math.cos(a) * r, math.sin(a) * r * ORAN, siper_z(a) * kz + dz))
-        for i in range(K):
-            j = (i + 1) % K
-            for s in range(m):
-                t = (s + 1) % m
-                F.append((i * m + s, j * m + s, j * m + t, i * m + t))
-                C.append(renk[s])
-        n.ag(V, F, lambda i: C[i])
-        n.silindir(bant_nokta(90, 0.024, -0.002), bant_nokta(90, 0.024, 0.006), 0.0125, "K4.4", 8)          # rozet
-        n.silindir(bant_nokta(90, 0.024, 0.004), bant_nokta(90, 0.024, 0.0078), 0.0072, "K4.5", 8)
-        # kalem: banda sıkışık, arkaya yatık
-        kok, yon = bant_nokta(172, 0.004, 0.0075), Vector((-0.10, -0.52, 1.0)).normalized()
-        def p(t):
-            return tuple(kok + yon * t)
-        n.silindir(p(0.000), p(0.010), 0.0052, "K9.9", 6)                      # silgi
-        n.silindir(p(0.010), p(0.017), 0.0056, "K11.14", 6)                    # bilezik
-        n.silindir(p(0.017), p(0.088), 0.0052, "K9.2", 6)                      # gövde
-        n.boru([p(0.088), p(0.101)], [0.0052, 0.0020], "K12.0", 6)             # yontulmuş uç
-        n.boru([p(0.101), p(0.107)], [0.0020, 0.0004], "K9.14", 6)             # kurşun
-    n.bitir_esya(pivot=SAPKA_TABAN, karakter=True, yumusak=38, butce=900)
-
-
 def tuy(n, kok, yon, boy, en, ic, dis, uc, yan_yon=(0.85, 0.65, 0), dilim=5):
     """Ortadan hafif katlı tek tüy: sap ve iki yanda çentikli yaprak."""
     kok, yon = Vector(kok), Vector(yon).normalized()

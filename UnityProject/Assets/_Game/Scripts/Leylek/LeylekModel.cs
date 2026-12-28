@@ -20,11 +20,11 @@ public class LeylekModel : MonoBehaviour
     public bool kundak;
     [Tooltip("Timmy'nin kundağı (Görev 4): aynı kundağın iki katı.")]
     public bool buyukKundak;
-    [Tooltip("0: kurye şapkası. 1-4: sonların asistan şapkası (Görev 10).")]
-    public int asistanSapkasi;
-    [Tooltip("Asistan şapkası ve sonların şapka süsleri (1-4). Kaynak/Gorev/GorevKur.cs bağlar.")]
-    public GameObject asistanKalibi;
-    public GameObject[] sapkaSusleri = { };
+    [Tooltip("0: kurye şapkası. 1-4: sonların patron şapkası (Görev 10).")]
+    public int patronSapkasi;
+    [Tooltip("Patron şapkası ve sonların şapka süsleri (1-4). Kaynak/Gorev/GorevKur.cs bağlar.")]
+    public GameObject patronKalibi;
+    public GameObject[] patronSusleri = { };
 
     // Gövde açıları
     [Header("Görünüş")]
@@ -86,7 +86,7 @@ public class LeylekModel : MonoBehaviour
     Animator anim;
     Renderer rSapka, rAltinTuy, rKundak;
     public const float buyukKundakOlcegi = 2f;
-    GameObject asistan;
+    GameObject patron;
     Transform kundakKemigi;
     readonly GameObject[] susler = new GameObject[4];
     int katmanVurus, katmanTasima, katmanGoz;
@@ -135,8 +135,8 @@ public class LeylekModel : MonoBehaviour
         // Ek eşyalar modelin ayağına göre yapılır (kök uzayı), dinlenme pozunda kemiğe bağlanır
         Transform bas = Bul(m.transform, "Bas");
         KundakKemigiKur(m.transform);
-        asistan = EkEsya(asistanKalibi, m.transform, bas, sapkaYeri, sapkaEgimi);
-        for (int i = 0; i < susler.Length && i < sapkaSusleri.Length; i++) susler[i] = EkEsya(sapkaSusleri[i], m.transform, bas, sapkaYeri, sapkaEgimi);
+        patron = EkEsya(patronKalibi, m.transform, bas, sapkaYeri, sapkaEgimi);
+        for (int i = 0; i < susler.Length && i < patronSusleri.Length; i++) susler[i] = EkEsya(patronSusleri[i], m.transform, bas, sapkaYeri, sapkaEgimi);
 
         igneKoku = new GameObject("IgneYeri").transform;
         igneKoku.SetParent(m.transform, false);
@@ -455,13 +455,13 @@ public class LeylekModel : MonoBehaviour
 
     void Esyalar()
     {
-        bool sonda = sapka && asistanSapkasi > 0 && asistan != null;
-        if (rSapka) rSapka.enabled = sapka && !sonda;
-        if (rAltinTuy) rAltinTuy.enabled = altinTuy && sapka && !sonda;
+        bool patronda = sapka && patronSapkasi > 0 && patron != null;
+        if (rSapka) rSapka.enabled = sapka && !patronda;
+        if (rAltinTuy) rAltinTuy.enabled = altinTuy && sapka && !patronda;
         if (rKundak) rKundak.enabled = kundak;
         if (kundakKemigi != null) kundakKemigi.localScale = Vector3.one * (buyukKundak ? buyukKundakOlcegi : 1f);
-        Ac(asistan, sonda);
-        for (int i = 0; i < susler.Length; i++) Ac(susler[i], sonda && asistanSapkasi == i + 1);
+        Ac(patron, patronda);
+        for (int i = 0; i < susler.Length; i++) Ac(susler[i], patronda && patronSapkasi == i + 1);
         Ac(igne, igneAcik && sapka);
     }
 
