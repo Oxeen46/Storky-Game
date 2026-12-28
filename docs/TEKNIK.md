@@ -197,7 +197,7 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 
 ## 5. Test ve ölçüm
 
-- **Karar ölçümü yalnızca derlemede yapılır** (MODEL_STANDARDI bölüm 14). Derleme `-olcumTuru` ile açılınca kendi kendine ölçüp kapanır; ek bayraklar `-goruntu`, `-ucus`, `-denemeler`. Kayıtlar `Others/Storky-Others/Olcumler/`'e konur, `Storky/Olcum haritasi` ile açılır.
+- **Karar ölçümü yalnızca derlemede yapılır** (MODEL_STANDARDI bölüm 14). Derleme `-olcumTuru` ile açılınca kendi kendine ölçüp kapanır; ek bayraklar `-goruntu`, `-ucus`, `-denemeler`. Her turda akşam, gece, fırtına, görev yazıları ve termik de ölçülür (~2 dk). Kayıtlar `Others/Storky-Others/Olcumler/`'e konur, `Storky/Olcum haritasi` ile açılır.
 - **Son ölçüm (Oturum 45, 1080p, VSync kapalı, RTX 4060 Laptop, Unity editörü açıkken):** kare ortalaması 3,00 ms (en ağır yer Villamar sokağı ve Olive Groves, 3,64 ms), GPU 1,14 ms, en çok 1,48 M üçgen, bellek ~1.340 MB. 835 canlı dahil; Oturum 44'te 68 kişiyle 2,37 ms, Oturum 41'de 2,18 ms'ydi. RX 560'ta ölçülmedi.
 - **Kademeler kurulurken kullanılacak GPU kazançları:** MSAA 4x → 2x %10, SSAO kapalı %7, gölge 2048 %6, çim kapalı %10.
 - **Uçuşu ajan nasıl dener:** Play'de `script eval` ile sanal gamepad eklenir (`InputSystem.AddDevice<Gamepad>`), tetikler `leftTrigger` / `rightTrigger` değeriyle verilir. Komutlar arası gecikme ~0,5 sn'dir; kısa basış böyle denenemez, kalkış yansımayla `KalkisBaslat` çağrılarak başlatılır. Tekrarlanabilir ölçüm için bileşenler kapatılıp `UcusGuncelle` sabit adımla çağrılır. Bitince sanal gamepad silinir, Run In Background kapatılır.
@@ -210,6 +210,7 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
   - `CanliYonetici`: uzaklık karede 70 canlı ölçülür, yalnız görünenler sıralanır, karede en çok 5 canlının düzeyi değişir. Yeni canlı gelince ya da kamera ışınlanınca tur tek karede biter. 40 m'den uzakta baş çevirme, göz ve ağız hesaplanmaz.
   - `UzakVekiller`: karede en çok 1 ms parça açıp kapatır (`kareBasinaSure`).
   - Çöp toplama elle çağrılır: menüden çıkarken, kapı geçişinde ve kaza kararmasında. `OnGUI` yalnız su damlası varken açıktır.
+  - `AcilisIsitmasi` (Oturum 51): yazı tiplerinin bütün harfleri, ayarlar ve How to Play sayfaları ekranın dışında bir kez çizilir, oyunun kodu karede 3 ms'yi aşmadan önceden derlenir; görev listesi, harita ve çizgi roman görünüşü kayıt seçilince yükleme yazısının arkasında ısınır. Yeni yazı tipi eklenirse adı `yaziTipleri` listesine, büyük yeni bir ekran eklenirse `AnaMenu.SayfalariIsit`'e yazılır.
   - `GolgelendiriciIsitma` (AnaMenu nesnesinde): `koleksiyon` alanındaki kaydı ana menünün arkasında ısıtır; alan boşsa ısıtma yapılmaz. Kayıt yalnızca **Development Build**'de toplanır (normal build'de Unity izlemez, dosya boş çıkar): bütün adalar gezilip oyun kapatılınca `%USERPROFILE%/AppData/LocalLow/StorkWorks/Storky/Golgelendirici_*.graphicsstate` oluşur; projeye alınıp alana bağlanır.
 - **Hata notları:** test edenlerin klasörü `Others/Storky-Others/HataNotlari/<kişi>/`'ye açılır, `Storky/Dunya/Hata notlari` penceresinde listelenir.
 

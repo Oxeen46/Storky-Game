@@ -36,7 +36,7 @@ public class GorevEkrani : MonoBehaviour
     float damgaZamani = float.NegativeInfinity, altyaziBitis, kenarGucu, perdeGucu;
     bool sureVar, gostergeVar, puanVar, cerceveVar, soruVar;
     float emzikZamani = float.NegativeInfinity, buyukZamani = float.NegativeInfinity, buyukSuresi;
-    string yazilanPuan;
+    string yazilanPuan, yazilanPuanUst;
     Texture2D kenarDoku;
 
     void OnEnable()
@@ -61,7 +61,7 @@ public class GorevEkrani : MonoBehaviour
         diyalogAd = kok.Q<Label>("diyalogAd");
         diyalogTus = kok.Q<VisualElement>("diyalogTus");
         diyalogYuz = kok.Q<VisualElement>("diyalogYuz");
-        yazilanYuz = null;
+        yazilanYuz = yazilanSoz = null;
         donma = kok.Q<VisualElement>("donma");
         uyari = kok.Q<Label>("uyari");
         diyalog.parent.Add(diyalogAtla = new AtlamaIpucu());
@@ -214,8 +214,9 @@ public class GorevEkrani : MonoBehaviour
     public void PuanVer(string ustAnahtar, string metin)
     {
         puanVar = metin != null;
-        if (!puanVar || metin + ustAnahtar == yazilanPuan) return;
-        yazilanPuan = metin + ustAnahtar;
+        if (!puanVar || metin == yazilanPuan && ustAnahtar == yazilanPuanUst) return;
+        yazilanPuan = metin;
+        yazilanPuanUst = ustAnahtar;
         puanUst.text = ustAnahtar != null ? Metinler.Al(ustAnahtar) : "";
         puanSayi.text = metin;
     }
@@ -236,6 +237,8 @@ public class GorevEkrani : MonoBehaviour
         cerceve.style.backgroundColor = Color.Lerp(new Color(0.55f, 0.55f, 0.57f), new Color(1f, 0.78f, 0.2f), uyum);
     }
 
+    int yazilanSoruSuresi = -1;
+
     // Alt ortada soru, hemen üstünde süresi; metin null ise kapanır
     public void SoruVer(string metin, float saniye, bool acil = false)
     {
@@ -243,7 +246,11 @@ public class GorevEkrani : MonoBehaviour
         if (!soruVar) return;
         soruYazi.text = metin;
         int s = Mathf.Max(0, Mathf.CeilToInt(saniye));
-        soruSure.text = s / 60 + ":" + (s % 60).ToString("00");
+        if (s != yazilanSoruSuresi)
+        {
+            yazilanSoruSuresi = s;
+            soruSure.text = s / 60 + ":" + (s % 60).ToString("00");
+        }
         soruSure.EnableInClassList("gv-acil", acil);
     }
 
@@ -358,7 +365,14 @@ public class GorevEkrani : MonoBehaviour
             if (yuz != null) diyalogYuz.style.backgroundImage = new StyleBackground(yuz);
         }
         diyalogAd.text = ad;
-        diyalogMetin.text = harf >= metin.Length ? metin : metin.Substring(0, harf) + "<alpha=#00>" + metin.Substring(harf);
+        // Yazı yalnız yeni harf gelince kurulur (her karede kurmak çöp bırakıyordu)
+        harf = Mathf.Min(harf, metin.Length);
+        if (harf != yazilanHarf || !ReferenceEquals(metin, yazilanSoz))
+        {
+            yazilanHarf = harf;
+            yazilanSoz = metin;
+            diyalogMetin.text = harf >= metin.Length ? metin : metin.Substring(0, harf) + "<alpha=#00>" + metin.Substring(harf);
+        }
         bool kol = LeylekGiris.GamepadKullaniliyor;
         if (kol != cizilenDiyalogKol)
         {
@@ -369,7 +383,8 @@ public class GorevEkrani : MonoBehaviour
         diyalogTus.style.visibility = harf >= metin.Length ? Visibility.Visible : Visibility.Hidden;
     }
 
-    string yazilanYuz;
+    string yazilanYuz, yazilanSoz;
+    int yazilanHarf;
 
     // "kisi.omar" → Yuz_Omar
     Texture2D YuzBul(string kisi)

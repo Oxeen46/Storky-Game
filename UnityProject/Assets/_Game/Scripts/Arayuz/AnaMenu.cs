@@ -36,7 +36,7 @@ public class AnaMenu : MonoBehaviour
     int cizilenKare;
     float solma;
     bool odakBekliyor;
-    bool ayarlarAcikti;
+    bool ayarlarAcikti, sayfalarIsindi;
     Ekran ekran;
     Baslangic baslangic;
     int secilenYuva;
@@ -245,6 +245,7 @@ public class AnaMenu : MonoBehaviour
             enabled = false;
             return;
         }
+        AcilisIsitmasi.Basla(this, kok.parent, ayarlar);
         OyunKaydi.Yaz();
         ekran = Ekran.Menu;
         IcerigiGoster(true);
@@ -433,15 +434,28 @@ public class AnaMenu : MonoBehaviour
 
     void BeklemeGuncelle()
     {
-        if (yukleyici != null && !yukleyici.Hazir || !GolgelendiriciIsitma.Bitti) return;
+        if (yukleyici != null && !yukleyici.Hazir || !GolgelendiriciIsitma.Bitti || !AcilisIsitmasi.Bitti) return;
         LeylegiKoy();
         KamerayiAc();
+        if (cizilenKare == 0) SayfalariIsit();
         if (++cizilenKare < isinmaKaresi) return;
         GC.Collect();       // yüklemenin çöpü menünün arkasında toplanır
         asama = Asama.Solma;
         solma = 0f;
         yukleniyor.AddToClassList("gizli");
         if (!CizgiRoman.Acik) Time.timeScale = 1f;
+    }
+
+    // Görev listesi, harita ve çizgi roman kayda göre değişir; ilk açılışları yükleme yazısının arkasında hazırlanır
+    void SayfalariIsit()
+    {
+        if (sayfalarIsindi) return;
+        sayfalarIsindi = true;
+        StartCoroutine(ayarlar.Isit(true));
+        var harita = FindAnyObjectByType<HaritaEkrani>();
+        if (harita != null) StartCoroutine(harita.Isit());
+        var cizgiRoman = FindAnyObjectByType<CizgiRoman>();
+        if (cizgiRoman != null) StartCoroutine(cizgiRoman.Isit());
     }
 
     // Bölgeler yüklendikten sonra bir kez: leylek kayıttaki ya da baştaki yerine konur

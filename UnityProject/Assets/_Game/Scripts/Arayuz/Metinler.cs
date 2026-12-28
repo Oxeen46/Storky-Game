@@ -460,6 +460,17 @@ public static class Metinler
     // Görev metinleri ayrı dosyalardadır; önce onlara bakılır
     static readonly Dictionary<string, string>[] ekler = { MetinlerAna.Tablo, MetinlerYan1.Tablo, MetinlerYan2.Tablo, MetinlerAda.Tablo, MetinlerMini.Tablo, MetinlerMini2.Tablo, MetinlerKart.Tablo, MetinlerMenu.Tablo };
 
+    // Bütün metinlerde geçen harfler, birer kez (AcilisIsitmasi)
+    public static string Harfler()
+    {
+        var hepsi = new SortedSet<char>();
+        for (char h = ' '; h <= '~'; h++) hepsi.Add(h);
+        foreach (string m in ingilizce.Values) hepsi.UnionWith(m);
+        foreach (Dictionary<string, string> t in ekler) foreach (string m in t.Values) hepsi.UnionWith(m);
+        hepsi.RemoveWhere(char.IsControl);
+        return string.Concat(hepsi);
+    }
+
     public static string Bul(string anahtar)
     {
         if (anahtar == null) return null;

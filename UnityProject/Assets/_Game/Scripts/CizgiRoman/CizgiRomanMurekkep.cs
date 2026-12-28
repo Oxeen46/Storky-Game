@@ -14,6 +14,8 @@ public class CizgiRomanMurekkep : ScriptableRenderPass
     readonly Material materyal;
     readonly Camera kamera;
     bool acik;
+    RTHandle kopya;             // doluysa bu karenin bir parçası oraya da yazılır
+    Vector2 kopyaBoyu, kopyaYeri;
 
     public CizgiRomanMurekkep(Material materyal, Camera kamera)
     {
@@ -39,6 +41,15 @@ public class CizgiRomanMurekkep : ScriptableRenderPass
         RenderPipelineManager.beginCameraRendering -= Ekle;
     }
 
+    // Bu karede çizilen görüntünün parçasını (0-1, sol alttan) verilen dokuya kopyalar; dünya ikinci kez çizilmez (Oturum 51)
+    public void Kopyala(RenderTexture hedef, Rect parca)
+    {
+        kopya?.Release();
+        kopya = hedef != null ? RTHandles.Alloc(hedef) : null;
+        kopyaBoyu = parca.size;
+        kopyaYeri = parca.position;
+    }
+
     void Ekle(ScriptableRenderContext baglam, Camera cizen)
     {
         if (cizen == kamera) cizen.GetUniversalAdditionalCameraData().scriptableRenderer.EnqueuePass(this);
@@ -54,5 +65,8 @@ public class CizgiRomanMurekkep : ScriptableRenderPass
         TextureHandle hedef = cizelge.CreateTexture(tanim);
         cizelge.AddBlitPass(new RenderGraphUtils.BlitMaterialParameters(kaynaklar.activeColorTexture, hedef, materyal, 0), "Storky murekkep");
         kaynaklar.cameraColor = hedef;
+        if (kopya == null) return;
+        cizelge.AddBlitPass(hedef, cizelge.ImportTexture(kopya), kopyaBoyu, kopyaYeri, passName: "Storky donmus kare");
+        kopya = null;           // doku çizgi romanındır; tutamak onun sahibi değildir
     }
 }

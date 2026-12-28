@@ -34,12 +34,32 @@ Oturum 45 derlemesi, 1080p, RTX 4060 Laptop, editör açıkken. Karşılaştırm
 3. Sokak ağı, solma ve karakter teması yük getirmedi (editör): 243 yürüyen karede 0,1–0,2 ms, rota araması en çok 0,13 ms.
 4. Kazadaki uzun kare, ekran karardığında bilerek yapılan bellek temizliğidir; oyuncu görmez, dokunulmaz. Menü açılışı 10–18 ms (editör).
 
+## Yapıldı (Oturum 51)
+
+Kare süreleri editörde, profil açıkken ölçüldü; build'de daha kısadır ama henüz ölçülmedi.
+
+| İlk açılış | Önce | Sonra |
+| --- | --- | --- |
+| Duraklatma menüsü | 50 ms | 22 ms |
+| Ayarlar sayfası | 40 ms | 16 ms |
+| Harita | 81 ms | 16 ms |
+| Çizgi roman (ilk bölüm, en uzun kare) | 30 ms | 22 ms |
+| Çizgi roman (sonraki bölüm, en uzun kare) | 27 ms | 15 ms |
+
+1. İlk kullanım takılmaları: harfler, menü sayfaları ve oyun kodu ana menünün ve yükleme yazısının arkasında hazırlanır (`AcilisIsitmasi`, TEKNIK bölüm 5).
+2. Çizgi roman başlarken dünya ikinci kez çizilmez; o karenin görüntüsü kopyalanır.
+3. Konuşma, puan ve soru yazıları yalnız değişince kurulur (çöp azalır; kare süresine etkisi ölçülemeyecek kadar küçük).
+4. **Ölçüldü, dokunulmadı:** akşam çizim sayısı artıyor ama kare süresi artmıyor (Featherby sokak: gündüz 7,0 ms, akşam 5,9 ms; akşam sokak boş). 3 gölge kademesi üçgeni %12 azaltıyor, süreyi kısaltmıyor. Gece, fırtına, termik ve görev yazıları da ek yük getirmiyor.
+5. Ölçüm turu artık akşam, gece, fırtına, görev yazıları ve termiği de ölçer.
+
 ## Kalanlar
 
 1. **Isıtma kaydını projeye almak.** Kayıt yalnızca Development Build'de toplanır; normal build'in kaydı boş çıktı (Oturum 46), yani ısıtma henüz hiç çalışmadı. Safa Development Build alınmayacağına karar verdi (Oturum 46); şimdilik bekler.
 2. **IL2CPP derleme.** C# kodu genelde daha hızlı çalışır. Gerekli: Unity Hub'dan Windows IL2CPP modülü ve Visual Studio C++ araçları (kurulu değil; Safa kurar). Derleme uzar.
 3. **RX 560'ta deneme.** Oyun orada takılırsa kademeler (Yüksek / Orta / Düşük) ona göre ayarlanır.
-4. Hâlâ takılma kalırsa: uzaktaki yürüyenin hareketini 2–3 karede bir hesaplamak, 835 ayrı `Update` yerine tek yönetici döngüsü. İkisi de Unity'nin çok çekirdekte yaptığı işi tek çekirdeğe alabilir; ölçmeden yapılmaz.
+4. **Kapıdan çıkış:** bütün dünya tek karede açılır (~550 ms, Build 5); ekran o sırada siyahtır.
+5. **Bellek:** çizgi roman ve harita görselleri ~228 MB.
+6. Hâlâ takılma kalırsa: uzaktaki yürüyenin hareketini 2–3 karede bir hesaplamak, 835 ayrı `Update` yerine tek yönetici döngüsü. İkisi de Unity'nin çok çekirdekte yaptığı işi tek çekirdeğe alabilir; ölçmeden yapılmaz.
 
 ## Yapılmayacaklar
 

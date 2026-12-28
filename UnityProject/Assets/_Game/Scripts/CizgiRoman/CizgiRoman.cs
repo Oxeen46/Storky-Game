@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.UIElements;
 
 // Çizgi roman ekranı (docs/ANLATIM.md). Her basış ya sıradaki balonu ya da sıradaki paneli açar. Daha önce izlenmiş bölüm atlanabilir.
@@ -117,6 +116,26 @@ public class CizgiRoman : MonoBehaviour
         oge.AddToClassList(sinif);
         ust.Add(oge);
         return oge;
+    }
+
+    // Görünüşün gölgelendiricisi ve kodu yükleme yazısının arkasında bir kez çalışır (AcilisIsitmasi); güç 0 görüntüyü değiştirmez
+    public System.Collections.IEnumerator Isit()
+    {
+        if (Acik || Camera.main == null) yield break;
+        kamera = Camera.main;
+        gorunus ??= new CizgiRomanMurekkep(murekkep, kamera);
+        var deneme = new RenderTexture(16, 16, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        gorunus.Ac(0f);
+        gorunus.Kopyala(deneme, new Rect(0f, 0f, 1f, 1f));
+        yield return null;
+        yield return null;
+        if (!pencereAcik)      // bölüm bu arada penceresini açtıysa görünüş artık onundur
+        {
+            gorunus.Kopyala(null, default);
+            gorunus.Kapat();
+        }
+        deneme.Release();
+        Destroy(deneme);
     }
 
     // Bölümü açar; bitince oyun kaldığı yerden sürer. sonSayfada: son sayfa kurulurken çağrılır, oyun o sırada görünmez
@@ -527,17 +546,10 @@ public class CizgiRoman : MonoBehaviour
         int w = Screen.width, h = Screen.height;
         int x = Mathf.RoundToInt(delik.x / en * w), y = Mathf.RoundToInt((1f - delik.yMax / boy) * h);
         int pw = Mathf.RoundToInt(delik.width / en * w), ph = Mathf.RoundToInt(delik.height / boy * h);
-        var tam = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = Mathf.Max(1, UniversalRenderPipeline.asset.msaaSampleCount) };
-        RenderTexture eski = kamera.targetTexture;
-        kamera.targetTexture = tam;
-        kamera.Render();
-        kamera.targetTexture = eski;
-
         DonmusuSil();
         donmus = new RenderTexture(pw, ph, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-        Graphics.Blit(tam, donmus, new Vector2((float)pw / w, (float)ph / h), new Vector2((float)x / w, (float)y / h));
-        tam.Release();
-        Destroy(tam);
+        // Arayüz kameradan sonra çizildiği için resim bu karede dolmuş olur
+        gorunus.Kopyala(donmus, new Rect((float)x / w, (float)y / h, (float)pw / w, (float)ph / h));
         VisualElement resim = new VisualElement();
         Ekle(paneller[0].kutu, resim, "cr-donmus");
         resim.style.backgroundImage = Background.FromRenderTexture(donmus);
@@ -547,6 +559,7 @@ public class CizgiRoman : MonoBehaviour
     void DonmusuSil()
     {
         if (donmus == null) return;
+        gorunus.Kopyala(null, default);
         donmus.Release();
         Destroy(donmus);
         donmus = null;

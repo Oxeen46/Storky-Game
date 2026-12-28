@@ -406,6 +406,27 @@ public class HaritaEkrani : MonoBehaviour
         Ciz();
     }
 
+    // İlk açılış takılmasın diye uzak ve yakın görünüş ekranın dışında bir kez çizilir (AcilisIsitmasi)
+    public System.Collections.IEnumerator Isit()
+    {
+        if (kok == null || !enabled || Acik) yield break;
+        AcilisIsitmasi.DisariAl(kok, true);
+        kok.RemoveFromClassList("gizli");
+        TermikleriKur();
+        IsIsaretleriniKur();
+        yield return null;      // pencerenin ölçüsü bir kare sonra belli olur
+        foreach (float yakinlik in new[] { EnKucukOlcek(), acilisOlcegi, enBuyukOlcek })
+        {
+            if (Acik) break;
+            olcek = yakinlik;
+            Ciz();
+            yield return null;
+            yield return null;
+        }
+        AcilisIsitmasi.DisariAl(kok, false);
+        if (!Acik) kok.AddToClassList("gizli");
+    }
+
     void Ac()
     {
         Acik = true;

@@ -173,6 +173,29 @@ public partial class AyarlarMenusu : MonoBehaviour
         TakipYenile();
     }
 
+    // İlk açılış takılmasın diye sayfalar ekranın dışında bir kez çizilir (AcilisIsitmasi); görev listesi kayıt seçilince
+    public System.Collections.IEnumerator Isit(bool gorevler)
+    {
+        if (kok == null || Acik) yield break;
+        AcilisIsitmasi.DisariAl(kok, true);
+        kok.RemoveFromClassList("gizli");
+        if (gorevler) GorevleriYenile();
+        else SimgeleriYenile();
+        yield return null;
+        yield return null;
+        if (!gorevler)
+        {
+            if (!Acik) SayfaGit(Sayfa.Ayarlar, false);
+            for (int i = 0; i < sekmeSayfalari.Length && !Acik; i++) { SekmeGoster((Sekme)i); yield return null; }
+            if (!Acik) SayfaGit(Sayfa.Nasil, false);
+            for (int i = 0; i < konuDugmeleri.Length && !Acik; i++) { KonuGoster(i); yield return null; }
+        }
+        AcilisIsitmasi.DisariAl(kok, false);
+        if (Acik) yield break;      // oyuncu bu arada açtı: sayfası artık onundur
+        SayfaGit(Sayfa.Ana, false);
+        kok.AddToClassList("gizli");
+    }
+
     // Dinleme bittiği kare ve bir sonraki karede tuşlar menüyü etkilemez
     bool DinlemeEngeli() => Tuslar.Dinleniyor || Time.frameCount <= dinlemeBitisKaresi + 1;
 

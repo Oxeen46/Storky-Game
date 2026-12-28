@@ -35,6 +35,10 @@ public class OlcumTuru : MonoBehaviour
         ("Acik deniz", 0f, 0f, 90f, 2660f, 300f, 20f),
     };
 
+    // Her turda ölçülen oyun durumları (Oturum 51): akşam, gece, fırtına, süren görevin yazıları. "aksamgolge3" akşamı 3 gölge kademesiyle
+    // ölçer; zayıf ekran kartında kazandırıyorsa grafik kademelerinde kullanılır
+    static readonly string[] durumlar = { "aksam", "aksamgolge3", "gece", "firtina", "gorev" };
+
     // Uçuş rotaları: ad, hız (m/s), zeminden en az yükseklik, başlangıç ve bitiş (x, z)
     static readonly (string ad, float hiz, float ust, Vector2 bas, Vector2 son)[] rotalar =
     {
@@ -83,7 +87,7 @@ public class OlcumTuru : MonoBehaviour
         Application.runInBackground = true;
         float baslangic = Time.realtimeSinceStartup;
         var yukleyici = FindAnyObjectByType<BolgeYukleyici>();
-        while (yukleyici != null && !yukleyici.Hazir) yield return null;
+        while (yukleyici != null && !yukleyici.Hazir || !AcilisIsitmasi.Bitti) yield return null;
         float yukleme = Time.realtimeSinceStartup;
 
         var menu = FindAnyObjectByType<AnaMenu>();
@@ -111,19 +115,40 @@ public class OlcumTuru : MonoBehaviour
         yazici.WriteLine("Deneme;Nokta;OrtMs;P99Ms;CpuMs;RenderMs;GpuMs;UcgenBin;Cizim;BellekMB");
 
         yield return Gez("temel", oturmaSuresi, olcumSuresi, null, Var(goruntuAnahtari));
+        yield return TermikOlc();
+        foreach (string ad in durumlar) yield return Dene(ad);
         if (Var(dokumAnahtari)) yield return Dokum();
         if (Var(ucusAnahtari)) yield return Uc();
         foreach (string ad in Deger(denemeAnahtari).Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
-        {
-            Action geriAl = Uygula(ad);
-            if (geriAl == null) { yazici.WriteLine("# bilinmeyen deneme: " + ad); continue; }
-            yield return new WaitForSecondsRealtime(1f);
-            yield return Gez(ad, kisaOturma, kisaOlcum, denemeNoktalari, false);
-            geriAl();
-            yield return new WaitForSecondsRealtime(0.5f);
-        }
+            yield return Dene(ad);
         yazici.Dispose();
         Application.Quit();
+    }
+
+    // Ayarı ya da durumu uygular, ağır noktaları ölçer, geri alır
+    IEnumerator Dene(string ad)
+    {
+        Action geriAl = Uygula(ad);
+        if (geriAl == null) { yazici.WriteLine("# bilinmeyen deneme: " + ad); yield break; }
+        yield return new WaitForSecondsRealtime(1f);
+        yield return Gez(ad, kisaOturma, kisaOlcum, denemeNoktalari, Var(goruntuAnahtari) && Array.IndexOf(durumlar, ad) >= 0);
+        geriAl();
+        yield return new WaitForSecondsRealtime(0.5f);
+    }
+
+    // Bir termiğin içi ve dışı: saydam duvarlar ekranı doldurunca ekran kartı yükü
+    IEnumerator TermikOlc()
+    {
+        var termik = FindAnyObjectByType<Termik>();
+        if (termik == null) yield break;
+        Vector3 t = termik.transform.position;
+        foreach (var (ad, uzak) in new[] { ("Termik ici", 0f), ("Termik disi", 60f) })
+        {
+            Vector3 yer = new Vector3(t.x, ZeminYuksekligi(t.x, t.z) + 40f, t.z) + Vector3.back * uzak;
+            Camera.main.transform.SetPositionAndRotation(yer, Quaternion.LookRotation(Vector3.forward));
+            yield return new WaitForSecondsRealtime(oturmaSuresi);
+            yield return Olc("temel", ad, olcumSuresi);
+        }
     }
 
     IEnumerator Gez(string deneme, float oturma, float olcum, HashSet<string> secim, bool goruntu)
@@ -137,7 +162,7 @@ public class OlcumTuru : MonoBehaviour
             yield return new WaitForSecondsRealtime(oturma);
             yield return Olc(deneme, n.ad, olcum);
             if (!goruntu) continue;
-            ScreenCapture.CaptureScreenshot(Path.Combine(klasor, n.ad.Replace(' ', '_') + ".png"));
+            ScreenCapture.CaptureScreenshot(Path.Combine(klasor, (deneme == "temel" ? "" : deneme + "_") + n.ad.Replace(' ', '_') + ".png"));
             yield return new WaitForSecondsRealtime(0.3f);
         }
         yazici.Flush();
@@ -262,6 +287,27 @@ public class OlcumTuru : MonoBehaviour
     {
         switch (ad)
         {
+            case "aksam": return Isik(GunSaati.Vakit.Aksam);
+            case "gece": return Isik(GunSaati.Vakit.Gece);
+            case "aksamgolge3": { Action isik = Isik(GunSaati.Vakit.Aksam), golge = Golge(boru.shadowDistance, 3); return () => { golge(); isik(); }; }
+            case "firtina":
+            {
+                GorevYonetici y = GorevYonetici.Aktif;
+                if (y == null) return null;
+                Action isik = Isik(GunSaati.Vakit.Gece);
+                y.FirtinaDene(true);
+                return () => { y.FirtinaDene(false); isik(); };
+            }
+            case "gorev":
+            {
+                var e = FindAnyObjectByType<GorevEkrani>();
+                if (e == null) return null;
+                e.HedefVer("gorev.kundakAl", new Vector3(0f, 20f, 0f));
+                e.SureVer(90f);
+                e.PuanVer(null, "3 / 5");
+                e.GostergeVer(0.5f);
+                return e.Temizle;
+            }
             case "opaksiz": { bool e = boru.supportsCameraOpaqueTexture; boru.supportsCameraOpaqueTexture = false; return () => boru.supportsCameraOpaqueTexture = e; }
             case "ortme": { bool e = boru.gpuResidentDrawerEnableOcclusionCullingInCameras; boru.gpuResidentDrawerEnableOcclusionCullingInCameras = true; return () => boru.gpuResidentDrawerEnableOcclusionCullingInCameras = e; }
             case "kucuk04": return Kucuk(0.4f);
@@ -284,6 +330,12 @@ public class OlcumTuru : MonoBehaviour
             case "dekor05": { float e = QualitySettings.lodBias; QualitySettings.lodBias = 0.5f; return () => QualitySettings.lodBias = e; }
         }
         return null;
+    }
+
+    static Action Isik(GunSaati.Vakit vakit)
+    {
+        GunSaati.Gec(vakit);
+        return () => GunSaati.Gec(GunSaati.Vakit.Gunduz);
     }
 
     Action Kucuk(float yuzde)

@@ -96,6 +96,21 @@ public partial class GorevYonetici
     // Görev 5 · fırtına: dev dalgalar, elektriği kesik kasaba. Ev yalnızca şimşek çakınca görünür
     Firtina firtina;
 
+    void FirtinaAc()
+    {
+        firtina = new GameObject("Firtina").AddComponent<Firtina>();
+        firtina.transform.SetParent(transform, false);
+        firtina.yagmurMalzemesi = yagmurMalzemesi;
+        firtina.simsekMalzemesi = halkaMalzemesi;
+    }
+
+    // Ölçüm turu için (OlcumTuru): fırtınayı görev olmadan açıp kapatır
+    public void FirtinaDene(bool ac)
+    {
+        FirtinaKapat();
+        if (ac) FirtinaAc();
+    }
+
     void FirtinaKapat()
     {
         if (firtina != null) Destroy(firtina.gameObject);
@@ -109,10 +124,7 @@ public partial class GorevYonetici
         yield return Sayfalar("M6_Firtina", () =>
         {
             kundak = GeceAvlu();
-            firtina = new GameObject("Firtina").AddComponent<Firtina>();
-            firtina.transform.SetParent(transform, false);
-            firtina.yagmurMalzemesi = yagmurMalzemesi;
-            firtina.simsekMalzemesi = halkaMalzemesi;
+            FirtinaAc();
         });
         Basladi(5);
         yield return KundakAl(kundak, "gorev.kundakAl");

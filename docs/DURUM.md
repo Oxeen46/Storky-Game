@@ -6,7 +6,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 ## Aşama
 
-**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa ilk dört görevi oynadı; notları işlendi, yeniden deneyecek. Ses, mini harita ve optimizasyon yok.**
+**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa ilk dört görevi oynadı; notları işlendi, yeniden deneyecek. Ses ve mini harita yok.**
 
 | Alan | Durum |
 | --- | --- |
@@ -20,10 +20,10 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 ## Sıradaki işler
 
-1. Safa Oturum 51 düzeltmelerini (duraklatma, ayarlar, görev takibi, termik, tuş simgesi, konuşma yeri) dener; hiçbiri oyunda denenmedi, yalnızca derlendi. Sonra Görev 5–10 ve yan görevleri oynayıp not alır.
+1. **Safa'nın son notları (Oturum 51, build notu TXT'si "Bölüm 1B"):** On/Off seçimi, menü koyuluğu, atlama göstergesi, zıplama dersi, termikte stamina, konuşmada yer değiştirme, bitişte sıradaki görev. Optimizasyon bitti, sırada bunlar var. Sonra Safa Görev 5–10 ve yan görevleri oynayıp not alır.
 2. **Mini harita ve büyük haritanın yenilenmesi** (Safa, Oturum 49: görevlerden sonra). Fikirler `Others/Storky-Others/GorevTasarimi/Kaynak/istekler.md`'de.
 3. **Uçuş dengesi** (Safa, Oturum 49: görevlerden sonra): düz süzülme, burun kaldırınca hız kaybı, Canberk'in notları.
-4. **Optimizasyon:** build'den önce. Önce ölçüm, sonra düzeltme; başlangıç noktası [OPTIMIZASYON](OPTIMIZASYON.md). Yeni eklenenler de ölçülür: gece ve fırtına, çizgi roman görselleri (bellek), görev kişileri, mini oyunlar.
+4. **Optimizasyon:** Oturum 51'de yapıldı, yalnızca editörde ölçüldü; Safa'nın yeni build'inde `-olcumTuru` ile ve oynayarak doğrulanacak. Sonuç ve kalanlar [OPTIMIZASYON](OPTIMIZASYON.md).
 
 ## Yol haritası (Safa, Oturum 42)
 
