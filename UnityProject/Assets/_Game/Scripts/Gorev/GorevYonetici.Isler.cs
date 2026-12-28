@@ -159,6 +159,7 @@ public partial class GorevYonetici
         StopAllCoroutines();
         Temizle();
         suren = i;
+        ekran.SonrakiKapat();
         AlinanYer();
         StartCoroutine(IsAkisi(i));
     }
@@ -213,6 +214,7 @@ public partial class GorevYonetici
     void BaslamaYeri()
     {
         gorevde = true;
+        ekran.SonrakiKapat();
         if (suren == null) AlinanYer();
         baslamaYeri = !IcMekanGecisi.Iceride && Yerde ? new Vector4(leylek.transform.position.x, leylek.transform.position.y, leylek.transform.position.z, leylek.Yaw) : alinanYer;
     }

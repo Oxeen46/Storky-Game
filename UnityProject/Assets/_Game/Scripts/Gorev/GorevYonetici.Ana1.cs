@@ -156,10 +156,10 @@ public partial class GorevYonetici
                 IpucuGeriAl(Ipucu.Zipla);
                 yield return DonukDers(Ipucu.Zipla, "ders.zipla", Zipladi);
             }
-            // Zıplamanın tepesine yakın yeniden donar; yere indiyse baştan
+            // Zıplayış görülür, inerken yeniden donar (Safa, Oturum 51): yere çok yaklaşınca basış uçurmaz, pay bırakılır. Yere indiyse baştan
             float t = 0f;
             while (Yerde && (t += Time.deltaTime) < 0.3f) yield return null;
-            while (leylek.AnlikDurum == LeylekHareket.Durum.Havada && leylek.DikeyHiz > 0.8f) yield return null;
+            while (leylek.AnlikDurum == LeylekHareket.Durum.Havada && (leylek.DikeyHiz > 0f || leylek.DikeyHiz > -3.6f && leylek.YerUstu > 1f)) yield return null;
             if (leylek.AnlikDurum == LeylekHareket.Durum.Havada) yield return DonukDers(Ipucu.Kalk, "ders.kalk", Zipladi);
             else if (!Yerde) { IpucuBitti(Ipucu.Zipla); IpucuBitti(Ipucu.Kalk); }
             yield return null;

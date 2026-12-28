@@ -198,6 +198,42 @@
     text-shadow: 5px 6px 0 rgb(18, 21, 33);
 }
 
+/* Sıradaki görev: sağ üst köşe, görev bitince kısa süre */
+.gv-sonraki {
+    position: absolute;
+    right: 48px;
+    top: 34px;
+    max-width: 400px;
+    padding: 10px 20px 12px 18px;
+    border-left-width: 5px;
+    border-left-color: rgb(255, 214, 72);
+    border-radius: 12px;
+    background-color: rgba(18, 21, 33, 0.8);
+}
+
+.gv-sonraki .gv-sonraki-ust {
+    font-size: 21px;
+    letter-spacing: 2px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(255, 214, 72);
+}
+
+.gv-sonraki .gv-sonraki-ad {
+    margin-bottom: 8px;
+    white-space: normal;
+    font-size: 28px;
+    color: rgb(255, 250, 236);
+}
+
+.gv-sonraki .tuslu-yazi {
+    font-size: 23px;
+    color: rgb(255, 250, 236);
+}
+
+.gv-sonraki.gv-takipte .tuslu-yazi {
+    color: rgb(255, 214, 72);
+}
+
 /* İpucu: alt orta, tuş ve yazı */
 .gv-ipucu {
     position: absolute;

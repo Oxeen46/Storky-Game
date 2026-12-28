@@ -51,11 +51,11 @@ Dinamik saat sistemi yoktur. Gündüz serbest dolaşım, yan görevler, mini oyu
 
 Gece görevi başlatıldığında "That night…" çizgi roman karesi, gece ışığına geçiş, fabrikadan kundakla kalkış, teslimat, Cargo Yard'a dönüş ve rapor sırası izlenir. Ardından kararma, horoz sesi ve Storky'nin evinde gündüze geçiş. Timmy'nin teslimatı da bu akışı kullanır.
 
-> **✅ Karar (Oturum 21):** Üç sabit ışık ayarı vardır: **gündüz**, **gece** ve **şafak**. Şafak yalnızca Görev 10'da, teslimattan sonraki fabrikaya dönüş uçuşunda ve final sayfalarında kullanılır.
+> **✅ Karar:** Dört sabit ışık vardır: **gündüz**, **akşam** (Görev 3'ün takibi), **gece** ve **şafak** (Görev 7'nin sabahı, Görev 10'un dönüş uçuşu ve final).
 
 **➕ Ayrıntı (Oturum 9):**
 - **Gündüz:** Sıcak, hafif altın öğleden sonra ışığı.
-- **Gece:** Yalnızca bebek teslim edilen görevler (ana görevler ve teslimat panosu). Serbest dolaşımda gece olmaz.
+- **Gece:** Yalnızca bebek teslim edilen görevler (ana görevler). Serbest dolaşımda gece olmaz.
 - **Gece görünüşü:** Zifiri karanlık değildir; her şey net görünür. Parlak, soğuk mavi ay ışığı ve güçlü bir genel gece aydınlığı; koyu lacivert gök, ay ve yıldızlar. Pencereler, sokak lambaları ve deniz feneri parlar. Lambalar gerçek ışık kaynağı değil, parlayan yüzeydir (`Dunya_Parlak` materyali ve hafif parıltı efekti); bu yüzden ucuzdur. Termik, stamina ve uçuş kuralları gündüzle aynıdır.
 - **Gece görevinin akışı:** (1) Görev başlangıç noktasında başlatılır (bölüm 14). (2) Çizgi roman karesi: *"That night…"* (O gece…); ışık bu karenin arkasında geceye geçer. (3) Storky StorkWorks'te, yerdeki kundağın yanında başlar; kundağı gagasıyla alır (Safa, Oturum 47) ve teslimatı yapar. (4) Fabrikaya geri uçar ve Cargo Yard'daki rapor noktasına konarak görevi bildirir. (5) Siyah ekran. Horoz sesi: *"COCK-A-DOODLE-DOO!"* Storky sabah evinin **içinde** uyanır; yine gündüzdür (Safa, Oturum 47).
 
@@ -220,7 +220,7 @@ Storky iki yıl sonra iş buldu ve daha ilk günden geç kaldı.
 - **Sonra:** Storky eve döner, sabah olur.
 - Oyunda üç işaret: mavi balon (posta kutusuna bağlı, sallanır), limon ağacı, hamak. Yanlış evlerde işaretlerin yalnızca bir kısmı vardır.
 
-#### Görev 3 · *The Tail* · Gündüz takip, gece teslimat
+#### Görev 3 · *The Tail* · Akşam takip, gece teslimat
 
 Baby Basket adlı bir şirket bizim bölgede bebek dağıtıyor. Kimse nereden çıktığını bilmiyor.
 
@@ -346,9 +346,9 @@ Görev 10'un dönüşünde biten yan görev sayısına göre biri oynar. Storky 
 ### 14. Görev akışı
 
 1. Janice'le (Görev 1'de Omar'la) konuşulur; görev konuşma bitince başlar, ayrı onay kartı yoktur.
-2. Aşamalar oynanır. Yeni hedef üstte 5 saniye yazar. Kaybedilen aşamada iki seçenek çıkar: **Try Again** aşamayı yeniden kurar, **Give Up** görevi bırakır ve Storky'yi işi aldığı yere döndürür.
+2. Aşamalar oynanır. Hedef sağ üstte küçük yazar. Kaybedilen aşamada iki seçenek çıkar: **Try Again** aşamayı yeniden kurar, **Give Up** görevi bırakır ve Storky'yi işi aldığı yere döndürür.
 3. İş bitince "Bildirmeye dön?" kartı: evet kararmayla avluya götürür, hayır oyuncuyu bırakır.
-4. Rapor; oyun durmadan üstte **MISSION COMPLETE** yazar. Yalnızca gece biten görevlerden sonra siyah ekranla sabah olur, Storky evinde horozla uyanır.
+4. Rapor; oyun durmadan üstte **MISSION COMPLETE** yazar. Yalnızca gece biten görevlerden sonra siyah ekranla sabah olur, Storky evinde horozla uyanır. Ana görevde sağ üstte 7 saniye sıradaki görevin adı durur; o sırada takip tuşuna basılırsa takip edilir.
 5. **Serbest gün:** takip edilen işin yönü gösterilir. Janice'in, yan görev verenlerin, panonun ve mini oyunların noktaları açıktır.
 
 Yan görevde veren karakterle konuşulur, iş konuşma bitince başlar; bitince verene dönülür ve sayaç (n/16) çıkar. İş duraklatma ekranından bırakılabilir ya da baştan başlatılabilir; aynı anda tek iş yürür.
@@ -401,9 +401,9 @@ Her keşif adasında Pip'in bayrağının yanında biri vardır; Görev 1'den so
 | Oyun | Ada | Ne | Madalyalar |
 | --- | --- | --- | --- |
 | *Bullseye* | Rookstone Fort | Dev dart tahtalarının tam ortasına, yanmadan konuyorsun. 90 saniyen var. | 150 / 250 / 350 puan |
-| *Roll With It* | Twisty Canyon | Subway Surfers gibi: üç koridor var, Air Roll ile yana kayıp engellerden kaçıyorsun. | 500 / 1200 / 2500 m |
+| *Roll With It* | Twisty Canyon | Subway Surfers gibi, ama koridor yok: yükseklik sabit, sağa sola oyunun kendi uçuşuyla (Air Roll dahil) kaçıyorsun. | 500 / 1200 / 2500 m |
 | *Ribbon Snake* | Sunny Lagoon | Eski telefonlardaki yılan oyunu: arkandaki kurdele uzar, ona çarpmadan elma topluyorsun. | 8 / 16 / 25 elma |
-| *Big Kick* | Windmill Knoll | Rocket League gibi: gövdenle dev plaj topuna çarpıp kaleye sokuyorsun. Kalede Omar var. | 3 / 6 / 9 gol |
+| *Big Kick* | Windmill Knoll | Kapalı arenada penaltı: dev topa koşarak ya da uçarak bir kez vuruyorsun. Kalede bir insan var; topun hızına göre 1, 2 ya da 3 gol. | 5 / 9 / 13 gol |
 
 ### 20. Keşif adaları
 

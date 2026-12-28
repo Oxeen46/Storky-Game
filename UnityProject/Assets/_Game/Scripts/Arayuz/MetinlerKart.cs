@@ -13,6 +13,8 @@ public static class MetinlerKart
 
         // Görev bitti ve görev kaybedildi
         ["tamam.ana"] = "MISSION COMPLETE",
+        ["sonraki.ust"] = "NEXT MISSION",
+        ["sonraki.takipte"] = "Tracking",
         ["tamam.yan"] = "SIDE QUEST COMPLETE",
         ["kayip.baslik"] = "MISSION FAILED",
         ["kayip.yanBaslik"] = "SIDE QUEST FAILED",

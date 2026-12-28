@@ -6,7 +6,7 @@
     top: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(10, 16, 28, 0.2);
+    background-color: rgba(10, 16, 28, 0.32);
     -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
     color: rgb(255, 250, 236);
 }
@@ -79,9 +79,9 @@
     margin: 0 0 10px 0;
     padding: 0 22px;
     border-width: 3px;
-    border-color: rgba(255, 250, 236, 0.16);
+    border-color: rgba(255, 250, 236, 0.25);
     border-radius: 14px;
-    background-color: rgba(14, 19, 34, 0.56);
+    background-color: rgba(14, 19, 34, 0.68);
     font-size: 27px;
     white-space: normal;
     -unity-text-align: middle-left;
@@ -116,8 +116,8 @@
     padding: 26px 32px;
     border-width: 2px;
     border-radius: 20px;
-    border-color: rgba(255, 250, 236, 0.16);
-    background-color: rgba(14, 19, 34, 0.6);
+    border-color: rgba(255, 250, 236, 0.25);
+    background-color: rgba(14, 19, 34, 0.72);
 }
 
 /* İş kartı */
@@ -263,8 +263,8 @@
     padding: 0 18px;
     border-width: 3px;
     border-radius: 23px;
-    border-color: rgba(255, 250, 236, 0.16);
-    background-color: rgba(14, 19, 34, 0.56);
+    border-color: rgba(255, 250, 236, 0.25);
+    background-color: rgba(14, 19, 34, 0.68);
     font-size: 20px;
     color: rgb(255, 250, 236);
     -unity-text-align: middle-center;
@@ -297,8 +297,8 @@
     padding: 0 16px;
     border-width: 3px;
     border-radius: 14px;
-    border-color: rgba(255, 250, 236, 0.16);
-    background-color: rgba(14, 19, 34, 0.68);
+    border-color: rgba(255, 250, 236, 0.25);
+    background-color: rgba(14, 19, 34, 0.8);
     color: rgb(255, 214, 96);
 }
 
@@ -347,8 +347,8 @@
     padding: 6px 12px;
     border-width: 3px;
     border-radius: 12px;
-    border-color: rgba(255, 250, 236, 0.12);
-    background-color: rgba(14, 19, 34, 0.5);
+    border-color: rgba(255, 250, 236, 0.2);
+    background-color: rgba(14, 19, 34, 0.62);
     color: rgb(255, 250, 236);
 }
 
@@ -369,7 +369,7 @@
 /* Bitmiş iş: yeşile çalar, sağında tik durur */
 .is-satiri.bitmis {
     border-color: rgba(120, 206, 146, 0.3);
-    background-color: rgba(22, 58, 42, 0.56);
+    background-color: rgba(22, 58, 42, 0.68);
     color: rgb(204, 236, 212);
 }
 
@@ -490,9 +490,9 @@
 
 .secenek, .tus {
     border-width: 3px;
-    border-color: rgba(255, 250, 236, 0.16);
+    border-color: rgba(255, 250, 236, 0.25);
     border-radius: 12px;
-    background-color: rgba(14, 19, 34, 0.5);
+    background-color: rgba(14, 19, 34, 0.62);
     color: rgb(255, 250, 236);
     -unity-text-align: middle-center;
 }
@@ -606,7 +606,7 @@
     border-width: 3px;
     border-color: rgba(255, 250, 236, 0.3);
     border-radius: 10px;
-    background-color: rgba(14, 19, 34, 0.6);
+    background-color: rgba(14, 19, 34, 0.72);
     color: rgb(255, 250, 236);
     -unity-text-align: middle-center;
 }
@@ -757,5 +757,5 @@
 .ipucu > .tuslu {
     padding: 6px 18px;
     border-radius: 16px;
-    background-color: rgba(14, 19, 34, 0.6);
+    background-color: rgba(14, 19, 34, 0.72);
 }

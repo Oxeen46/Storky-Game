@@ -2,12 +2,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
-// "Basılı tut: atla" göstergesi, sol altta. Baştan görünmez: "ileri" tuşuna 1,5 sn içinde 3 kez basılınca çıkar, 5 sn sonra kaybolur
-// (Safa, Oturum 51). Yalnızca daha önce izlenmiş sahnede çıkar; hangi sahnelerin izlendiği kayda değil
+// "Basılı tut: atla" göstergesi, sol altta. Baştan görünmez: "ileri" tuşuna 1,5 sn içinde 3 kez basılınca ya da atlama tuşu
+// basılı tutulunca çıkar, 7 sn sonra kaybolur (Safa, Oturum 51). Yalnızca daha önce izlenmiş sahnede çıkar; hangi sahnelerin izlendiği kayda değil
 // bilgisayara yazılır, yeni oyunda da atlanabilir (Safa, Oturum 49).
 public class AtlamaIpucu : VisualElement
 {
-    const float sure = 0.7f, basisAraligi = 1.5f, gorunmeSuresi = 5f, solmaHizi = 6f;
+    const float sure = 0.7f, basisAraligi = 1.5f, gorunmeSuresi = 7f, tutmaPayi = 0.12f, solmaHizi = 6f;
     const int basisSayisi = 3;
 
     readonly VisualElement dolu, tusYeri;
@@ -31,7 +31,7 @@ public class AtlamaIpucu : VisualElement
         Sifirla();
     }
 
-    // Her karede çağrılır; gösterge açıkken tuş yeterince tutulunca doğru döner
+    // Her karede çağrılır; tuş yeterince tutulunca doğru döner; göstergenin önceden çıkmış olması gerekmez
     public bool Guncelle(bool acik)
     {
         if (!acik) { Sifirla(); return false; }
@@ -42,7 +42,10 @@ public class AtlamaIpucu : VisualElement
             siradaki = (siradaki + 1) % basisSayisi;
             if (simdi - basislar[siradaki] <= basisAraligi) kapanis = simdi + gorunmeSuresi;     // sıradaki, en eski basıştır
         }
-        bool gorunur = simdi < kapanis || basili > 0f;
+        bool tutuluyor = Keyboard.current != null && Keyboard.current.tabKey.isPressed || Gamepad.current != null && Gamepad.current.buttonEast.isPressed;
+        basili = tutuluyor ? basili + Time.unscaledDeltaTime : 0f;
+        if (basili > tutmaPayi) kapanis = simdi + gorunmeSuresi;      // kısa dokunuş (menüyü kapatan basış) göstergeyi açmaz
+        bool gorunur = simdi < kapanis;
         gorunum = Mathf.MoveTowards(gorunum, gorunur ? 1f : 0f, Time.unscaledDeltaTime * solmaHizi);
         style.display = gorunum > 0f ? DisplayStyle.Flex : DisplayStyle.None;
         style.opacity = gorunum;
@@ -55,8 +58,6 @@ public class AtlamaIpucu : VisualElement
             string yol = kol ? "<Gamepad>/buttonEast" : "<Keyboard>/tab";
             tusYeri.Add(new TusSimgesi(yol, kol ? Tuslar.Doldur("{buttonEast}") : "Tab", 40f));
         }
-        bool tutuluyor = Keyboard.current != null && Keyboard.current.tabKey.isPressed || Gamepad.current != null && Gamepad.current.buttonEast.isPressed;
-        basili = tutuluyor ? basili + Time.unscaledDeltaTime : 0f;
         dolu.style.width = Length.Percent(Mathf.Clamp01(basili / sure) * 100f);
         if (basili < sure) return false;
         Sifirla();

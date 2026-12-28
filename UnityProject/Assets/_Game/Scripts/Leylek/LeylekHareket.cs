@@ -199,7 +199,9 @@ public class LeylekHareket : MonoBehaviour
     [Tooltip("Yer etkisi (Safa, Oturum 15): yüzeye (kara veya su) bu kadar yakın ve konma hızının üstünde uçarken stamina daha hızlı dolar (m). Alçalmaya dokunmaz.")]
     public float yerEtkisiMesafesi = 4f;
     [Tooltip("Yer etkisinde süzülme dolumunun katı.")]
-    public float yerEtkisiDolumCarpani = 3f;
+    public float yerEtkisiDolumCarpani = 5f;
+    [Tooltip("Termiğin içinde stamina dolumu bu kadar kat hızlanır.")]
+    public float termikDolumCarpani = 5f;
     public bool YerEtkisinde { get; private set; }
 
     // Ağaç tacı (Safa, Oturum 35): taca konulmaz; içinden geçerken hız yarıya düşer, leylek kısaca sendeler
@@ -945,9 +947,9 @@ public class LeylekHareket : MonoBehaviour
         kanatYukselis += (kanatItki - kanatYukselis) * sonum;
         float kanatDikey = kanatYukselis / tau;
 
-        // Stamina: süzülürken dolar; yere yakın uçarken (yer etkisi, adrenalin) daha hızlı
+        // Stamina: süzülürken dolar; yere yakın uçarken (yer etkisi, adrenalin) daha hızlı, termiğin içinde de hızlı (Safa, Oturum 51)
         // R2 basılı tutulurken dolmaz (yoksa stamina bitince itme açılıp kapanır)
-        if (!giris.Itme && kanatT < 0f) stamina.SuzulurkenDoldur(dt * (YerEtkisinde ? yerEtkisiDolumCarpani : 1f));
+        if (!giris.Itme && kanatT < 0f) stamina.SuzulurkenDoldur(dt * Mathf.Max(YerEtkisinde ? yerEtkisiDolumCarpani : 1f, termik != null ? termikDolumCarpani : 1f));
 
         float dikey = hiz * sinP - alcalma + kanatDikey + termikDikey;
         Vector3 hiz3 = Yon(yaw, 0f) * (hiz * Mathf.Cos(pitch * Mathf.Deg2Rad)) + Vector3.up * dikey;

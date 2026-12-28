@@ -295,10 +295,11 @@ public partial class GorevYonetici : MonoBehaviour
         if (Simdi < hikayeBitti) AdimaGec(no * 10 + 10);
         if (eveGecildi) yield return Sabah();
         ekran.TamamVer("tamam.ana", "gorev." + no + ".ad");
+        if (no < anaSayisi) ekran.SonrakiVer("gorev." + (no + 1) + ".ad", () => OyunKaydi.TakipVer(anaKimlik));
         if (eveGecildi) yield break;
         if (gece)
         {
-            yield return new WaitForSeconds(GorevEkrani.tamamSuresi);
+            yield return new WaitForSeconds(GorevEkrani.sonrakiSuresi);      // sıradaki görev yazısı da okunur
             while (IcMekanGecisi.Mesgul) yield return null;
             yield return Sabah();
         }

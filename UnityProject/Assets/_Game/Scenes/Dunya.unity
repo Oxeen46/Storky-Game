@@ -17712,7 +17712,8 @@ MonoBehaviour:
   irtifaSiniriBaslangic: 120
   irtifaSiniriSon: 150
   yerEtkisiMesafesi: 4
-  yerEtkisiDolumCarpani: 3
+  yerEtkisiDolumCarpani: 5
+  termikDolumCarpani: 5
   tacHizOrani: 0.5
   tacYavaslamaSuresi: 0.3
   tacEnDusukHiz: 6

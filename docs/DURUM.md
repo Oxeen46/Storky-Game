@@ -20,15 +20,15 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 ## Sıradaki işler
 
-1. **Safa'nın son notları (Oturum 51, build notu TXT'si "Bölüm 1B"):** On/Off seçimi, menü koyuluğu, atlama göstergesi, zıplama dersi, termikte stamina, konuşmada yer değiştirme, bitişte sıradaki görev. Optimizasyon bitti, sırada bunlar var. Sonra Safa Görev 5–10 ve yan görevleri oynayıp not alır.
-2. **Mini harita ve büyük haritanın yenilenmesi** (Safa, Oturum 49: görevlerden sonra). Fikirler `Others/Storky-Others/GorevTasarimi/Kaynak/istekler.md`'de.
-3. **Uçuş dengesi** (Safa, Oturum 49: görevlerden sonra): düz süzülme, burun kaldırınca hız kaybı, Canberk'in notları.
+1. **Mini harita ve büyük haritanın yenilenmesi** (Safa, Oturum 51: sıradaki iş). Fikirler `Others/Storky-Others/GorevTasarimi/Kaynak/istekler.md`'de.
+2. **Uçuş dengesi** (haritadan hemen sonra): düz süzülme, burun kaldırınca hız kaybı, Canberk'in notları. Safa'nın Build 5 notlarından henüz yapılmayanlar da burada: A basılı tutulunca sürekli çırpma (7.3), R2'ye basınca aşağı hızlanma (7.4).
+3. **Sonraya kalanlar** (Safa, Oturum 51): Safa'nın Görev 5–10 ve yan görevleri oynaması; yeni build'in performansı.
 4. **Optimizasyon:** Oturum 51'de yapıldı, yalnızca editörde ölçüldü; Safa'nın yeni build'inde `-olcumTuru` ile ve oynayarak doğrulanacak. Sonuç ve kalanlar [OPTIMIZASYON](OPTIMIZASYON.md).
 
 ## Yol haritası (Safa, Oturum 42)
 
 1. **Görev ve hikâyenin oyuna bağlanması:** kuruldu; Safa'nın denemesi ve düzeltmeler kaldı.
-2. **Ses ve müzik** (görevlerden sonra; Safa, Oturum 46): ses listesi baştan ele alınacak, şimdiden ses yeri hazırlanmaz. Eski liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler.
+2. **Ses ve müzik** (en sonda, son rötuşlardan hemen önce; Safa, Oturum 51): ses listesi baştan ele alınacak, şimdiden ses yeri hazırlanmaz. Eski liste, prompt'lar ve üretim betiği `Others/Storky-Others/Ses/`te. fal kredisi bitti; üretimden önce Safa yükler.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
 
 ## Alınacak kararlar
@@ -36,7 +36,6 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 **Görevler (Oturum 49'da plandan ayrılanlar; Safa oynayınca karar verir)**
-- **Oturum 50 değişiklikleri** Safa'nın notlarından geldi, KARARLAR'daki eski maddelerle çelişiyor; yazılması için onay bekliyor (liste [Oturum 50](oturumlar/Oturum-46-50/Oturum-50.md) notunda).
 - **Ağır yük (Görev 4):** çırpış normalin %74'ü, hızlanma %72'si (önce %58 ve %55'ti). Safa deneyip karar verecek.
 - Air Roll 45° ile sınırlı olduğu için *Air Show*'da kanat sallama var. Öneri: böyle kalsın.
 - *Fort Ghost* konserinde halkaların %60'ı gerekiyor (plan: yarısı); ada görevlerindeki küçük oyuncaklar (top atışı gibi) yapılmadı. Öneri: şimdilik gerek yok.
@@ -53,7 +52,6 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 
 **Uçuş ve su**
 - **Termik (Oturum 51):** yeni görünüş ve 1,5 kat kaldırma Safa'nın denemesini bekliyor. İleri itme termikten değil süzülmeden geliyor (10 m/s altında burun −15°'ye iner); kaldırmak uçuşu değiştirir, uçuş dengesiyle birlikte ele alınacak.
-- **Oturum 51 değişiklikleri** (duraklatma düzeni, ayar sekmeleri, atlama göstergesi, elle takip, termik) KARARLAR'daki Grafik ayarları, Anlatım, Termik görünüşü, Air Roll kamerası, Duraklatma ekranı ve How to Play satırlarını değiştiriyor; yazılması için onay bekliyor.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
 
 **Hikâye ve karakterler**
@@ -76,6 +74,8 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 ## Bekleyen testler (Safa)
 
 **Safa ve arkadaşı**
+- Oturum 51'in son düzeltmeleri (On/Off seçimi, menü koyuluğu, atlama tuşu, zıplama dersi, 5 kat stamina, sıradaki görev yazısı): yazıldı, yalnızca derlendi, oyunda denenmedi. Test listesi Safa'da.
+- Diyalog ve çizgi roman sayfası (`Others/Storky-Others/IncelemeSayfalari/Storky_Inceleme.html`) Safa'nın arkadaşında; kararları gelince işlenecek.
 0. Oturum 50 düzeltmeleri: Görev 1–4, mini oyunlar, pano, duraklatma ekranı, harita. Görev 5–10 ve yan görevler hâlâ oynanmadı; eski liste [Oturum 49](oturumlar/Oturum-46-50/Oturum-49.md) notunda.
 1. Sallanan tekneler (6 tane, F3 haritasından ışınlanılabilir). Uçarak konmaya çalış: Storky yana kaymalı. İskeleden zıplayınca üstünde durabilir.
    - Villamar limanı, iskelelerin yanı: 3 balıkçı teknesi (x 2097, z −134 ve −148; x 2166, z −79).

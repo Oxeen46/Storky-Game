@@ -61,6 +61,10 @@
             <ui:Label name="tamamAd" class="gv-tamam-ad" picking-mode="Ignore" />
             <ui:Label name="tamamYazi" class="gv-tamam-yazi" picking-mode="Ignore" />
         </ui:VisualElement>
+        <ui:VisualElement name="sonraki" class="gv-sonraki" picking-mode="Ignore">
+            <ui:Label name="sonrakiUst" class="gv-sonraki-ust" picking-mode="Ignore" />
+            <ui:Label name="sonrakiAd" class="gv-sonraki-ad" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="ipucu" class="gv-ipucu" picking-mode="Ignore" />
         <ui:VisualElement name="diyalog" class="gv-diyalog" picking-mode="Ignore">
             <ui:VisualElement class="gv-kutu" picking-mode="Ignore">

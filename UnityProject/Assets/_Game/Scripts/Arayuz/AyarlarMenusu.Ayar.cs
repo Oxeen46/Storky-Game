@@ -126,7 +126,9 @@ public partial class AyarlarMenusu
 
     void SekmeyeGir()
     {
-        foreach (VisualElement oge in izgaralar[(int)sekme][0])
+        VisualElement[] ilk = izgaralar[(int)sekme][0];
+        if (SeciliSecenek(ilk) is VisualElement secili) { secili.Focus(); return; }
+        foreach (VisualElement oge in ilk)
             if (Odaklanir(oge)) { oge.Focus(); return; }
     }
 
@@ -155,6 +157,9 @@ public partial class AyarlarMenusu
         }
         Tikla(evet, () => Sec(true));
         Tikla(hayir, () => Sec(false));
+        // Sağa ya da sola geçince hemen seçilir, ayrıca onay gerekmez (Safa, Oturum 51)
+        evet.userData = (Action)(() => Sec(true));
+        hayir.userData = (Action)(() => Sec(false));
         yenileyiciler.Add(() =>
         {
             Secili(evet, oku());
@@ -453,7 +458,8 @@ public partial class AyarlarMenusu
             for (int s = sutun + (sola ? -1 : 1); s >= 0 && s < izgara[satir].Length; s += sola ? -1 : 1)
             {
                 if (!Odaklanir(izgara[satir][s])) continue;
-                ayarSutunu = s;
+                if (izgara[satir][s].userData is Action sec) sec();
+                else ayarSutunu = s;
                 return izgara[satir][s];
             }
             return sola ? sekmeDugmeleri[(int)sekme] : null;
@@ -462,16 +468,24 @@ public partial class AyarlarMenusu
         // Tek seçenekli satırdan geçerken eski sütun unutulmaz
         int acikSayisi = 0;
         foreach (VisualElement oge in izgara[satir]) if (Odaklanir(oge)) acikSayisi++;
-        if (acikSayisi > 1) ayarSutunu = sutun;
+        if (acikSayisi > 1 && !(izgara[satir][0].userData is Action)) ayarSutunu = sutun;
 
         int adim = yon == NavigationMoveEvent.Direction.Up ? -1 : 1;
         for (int r = satir + adim; r >= 0 && r < izgara.Count; r += adim)
         {
             VisualElement[] sira = izgara[r];
+            if (SeciliSecenek(sira) is VisualElement secili) return secili;
             int istenen = Mathf.Min(ayarSutunu, sira.Length - 1);
             if (Odaklanir(sira[istenen])) return sira[istenen];
             foreach (VisualElement oge in sira) if (Odaklanir(oge)) return oge;
         }
+        return null;
+    }
+
+    // İki seçenekli satırda o an geçerli olan; başka satırda null
+    static VisualElement SeciliSecenek(VisualElement[] sira)
+    {
+        foreach (VisualElement oge in sira) if (oge.userData is Action && oge.ClassListContains("secili") && Odaklanir(oge)) return oge;
         return null;
     }
 

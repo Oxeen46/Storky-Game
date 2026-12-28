@@ -108,7 +108,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 | Bileşen | Görevi | Başlıca değerler |
 | --- | --- | --- |
 | `LeylekHareket` | Yer, uçuş, çarpma, su, checkpoint | Yürüme 3,5, koşma 10, koşarak kalkış 13,5, hız tavanı 40, konma sınırı 16 m/s |
-| `LeylekStamina` | Stamina | Havuz 100; vuruş 5; itme 9/sn, 18 m/s üstünde 18,75/sn; gösterge 3 vuruşun (15) altında sarı, 1 vuruşun (5) altında kırmızı; süzülme dolumu 1/sn, yer etkisinde 3 katı; konunca 2 sn |
+| `LeylekStamina` | Stamina | Havuz 100; vuruş 5; itme 9/sn, 18 m/s üstünde 18,75/sn; gösterge 3 vuruşun (15) altında sarı, 1 vuruşun (5) altında kırmızı; süzülme dolumu 1/sn, yer etkisinde ve termiğin içinde 5 katı (`LeylekHareket`, `yerEtkisiDolumCarpani`, `termikDolumCarpani`); konunca 2 sn |
 | `LeylekKamera` | Kamera | Yerde 4,5 m; havada 4–6,2 m; FOV 60 → 82 (40 m/s'de); oyuncunun ayarları (`OyunAyarlari.Ayar`) bu değerlerin çarpanıdır |
 | `LeylekModel` | Animasyon geçişleri, eğim, yatış, takla | Geçişler kodla (CrossFade); üst katmanlar Vurus, Tasima, Goz. Görevler için: `Uzan()`, `KundakAl(tutunca)`, `donakaldi` |
 | `LeylekEfektleri` | Kanat ucu hava izleri, 35 m/s üstü hız çizgileri, suda köpük izi ve damlalar | İz 16–32 m/s'de belirir; çizgi 35 → 40 m/s'de güçlenir. Shader'lar `UcusIzi`, `HizCizgisi`, `SuIzi` |

@@ -55,6 +55,12 @@ public class GorevEkrani : MonoBehaviour
         tamamAd = kok.Q<Label>("tamamAd");
         tamamYazi = kok.Q<Label>("tamamYazi");
         Goster(tamam, false);
+        sonraki = kok.Q<VisualElement>("sonraki");
+        sonrakiAd = kok.Q<Label>("sonrakiAd");
+        kok.Q<Label>("sonrakiUst").text = Metinler.Al("sonraki.ust");
+        sonraki.Add(sonrakiTus = new TusluYazi());
+        SonrakiKapat();
+        Goster(sonraki, false);
         ipucu = kok.Q<VisualElement>("ipucu");
         diyalog = kok.Q<VisualElement>("diyalog");
         diyalogMetin = kok.Q<Label>("diyalogMetin");
@@ -152,7 +158,57 @@ public class GorevEkrani : MonoBehaviour
         bildirimZamani = float.NegativeInfinity;
     }
 
-    public void TamamKapat() => tamamGecen = float.PositiveInfinity;
+    public void TamamKapat()
+    {
+        tamamGecen = float.PositiveInfinity;
+        SonrakiKapat();
+    }
+
+    // Ana görev bitince sağ üstte sıradaki görevin adı; takip tuşuna basılırsa takipEt çalışır (Safa, Oturum 51)
+    const float gelisGecikmesi = 0.6f, takipSonrasi = 1.6f;
+    public const float sonrakiSuresi = 7f + gelisGecikmesi;
+    VisualElement sonraki;
+    Label sonrakiAd;
+    TusluYazi sonrakiTus;
+    System.Action takipEt;
+    float sonrakiGecen = float.PositiveInfinity;
+
+    public void SonrakiVer(string ad, System.Action takip)
+    {
+        sonrakiAd.text = Metinler.Al(ad);
+        takipEt = takip;
+        sonrakiGecen = 0f;
+    }
+
+    public void SonrakiKapat()
+    {
+        sonrakiGecen = float.PositiveInfinity;
+        takipEt = null;
+    }
+
+    void SonrakiCiz(bool serbest)
+    {
+        bool acik = serbest && perdeGucu <= 0f && sonrakiGecen < sonrakiSuresi;
+        Goster(sonraki, acik);
+        if (!acik) return;
+        sonrakiGecen += Mathf.Min(Time.deltaTime, 0.05f);
+        var klavye = UnityEngine.InputSystem.Keyboard.current;
+        var kolu = UnityEngine.InputSystem.Gamepad.current;
+        if (takipEt != null && (klavye != null && klavye.tKey.wasPressedThisFrame || kolu != null && kolu.buttonNorth.wasPressedThisFrame))
+        {
+            takipEt();
+            takipEt = null;
+            sonrakiGecen = sonrakiSuresi - takipSonrasi;
+        }
+        bool takipte = takipEt == null;
+        sonraki.EnableInClassList("gv-takipte", takipte);
+        sonrakiTus.Yaz(takipte ? Metinler.Al("sonraki.takipte") : "{takip}" + Metinler.Al("kart.menu.takip"), 34f);
+        if (sonraki.style.top != ust) sonraki.style.top = ust;
+        // Tamamlandı yazısından hemen sonra sağdan kayarak gelir
+        float gel = 1f - Mathf.Pow(1f - Mathf.Clamp01((sonrakiGecen - gelisGecikmesi) / 0.35f), 3f);
+        sonraki.style.translate = new Translate((1f - gel) * 60f, 0f);
+        sonraki.style.opacity = Mathf.Min(gel, Mathf.Clamp01((sonrakiSuresi - sonrakiGecen) / 0.5f));
+    }
 
     // Süre (sn); null kapatır. acil: kırmızı
     public void SureVer(float? saniye, bool acil = false)
@@ -426,11 +482,12 @@ public class GorevEkrani : MonoBehaviour
         }
 
         bool serbest = !Diyalog.Acik && !IcMekanGecisi.Mesgul;
-        Goster(hedef, hedefVar && serbest && tamamGecen >= tamamSuresi);
+        Goster(hedef, hedefVar && serbest && tamamGecen >= tamamSuresi && sonrakiGecen >= sonrakiSuresi);
         IsaretCiz(serbest);
         IpucuCiz(serbest);
         BildirimCiz(serbest);
         TamamCiz(serbest);
+        SonrakiCiz(serbest);
         DigerleriniCiz(serbest);
     }
 
