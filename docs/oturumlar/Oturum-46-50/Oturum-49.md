@@ -15,6 +15,7 @@ Safa ile görev planı baştan yazıldı (`Others/Storky-Others/GorevTasarimi/St
 ## Kontrol
 
 - Bot bütün ana görevleri, 16 yan görevi, 4 mini oyunu, Night Delivery'yi ve 40 emziği baştan sona oynadı; konsolda hata yok.
+- 21:9 ve 16:10 ekranda kartlar, sayfa ve pano sığıyor; "Hold to skip" ve mini oyunu yarıda bırakma çalışıyor.
 - Bot ışınlanır ve yavaşlamaz: süre, zorluk ve his gerçek uçuşla denenmedi.
 
 ## Kararlar
@@ -44,7 +45,7 @@ Her maddede: nerede, ne yap, ne görmelisin, ne hata sayılır.
 ## Benim denemediğim
 
 - Gerçek uçuşla süre, zorluk ve his; uzun oyunda FPS.
-- 21:9 ve 16:10 ekranda kartların sığması; PlayStation ve Nintendo kolunda simgeler.
+- PlayStation ve Nintendo kolunda tuş simgeleri; görevi yarıda kapatıp yeniden açmak (yeni görevlerde).
 
 ## Sonraki adım
 
