@@ -690,6 +690,176 @@
     color: rgb(255, 226, 150);
 }
 
+/* Çözünürlük listesi ve görüntü onayı: ekranın ortasında aynı saydam levha */
+.pencere-perdesi {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding-bottom: 60px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(10, 16, 28, 0.5);
+}
+
+.pencere {
+    flex-shrink: 1;
+    width: 560px;
+    max-height: 860px;
+    background-color: rgba(14, 19, 34, 0.95);
+}
+
+.pencere-baslik {
+    flex-shrink: 0;
+    margin-bottom: 14px;
+    font-size: 44px;
+    letter-spacing: 2px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+}
+
+.cozunurluk-listesi {
+    flex-shrink: 1;
+    height: 620px;
+    min-height: 0;
+}
+
+.cozunurluk-oran {
+    margin: 10px 0 6px 4px;
+    font-size: 27px;
+    letter-spacing: 2px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(255, 160, 104);
+}
+
+.cozunurluk {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    height: 52px;
+    margin: 0 8px 6px 0;
+    padding: 0 18px;
+    border-width: 3px;
+    border-radius: 12px;
+    border-color: rgba(255, 250, 236, 0.2);
+    background-color: rgba(14, 19, 34, 0.62);
+    font-size: 24px;
+    color: rgb(255, 250, 236);
+}
+
+.cozunurluk.secili {
+    border-color: rgb(255, 196, 40);
+}
+
+.cozunurluk:focus {
+    border-color: rgb(255, 236, 170);
+    background-color: rgb(255, 196, 40);
+    color: rgb(18, 21, 33);
+}
+
+.cozunurluk-yazi {
+    flex-grow: 1;
+    -unity-text-align: middle-left;
+}
+
+.cozunurluk-not {
+    font-size: 19px;
+    opacity: 0.75;
+}
+
+.onay-penceresi {
+    width: 640px;
+    align-items: center;
+}
+
+.onay-ozet {
+    font-size: 27px;
+    color: rgb(255, 214, 96);
+}
+
+.onay-dugmeler {
+    flex-direction: row;
+    margin-top: 26px;
+}
+
+.onay-dugme {
+    width: 230px;
+    margin: 0 10px;
+    -unity-text-align: middle-center;
+}
+
+.onay-sayac {
+    margin-top: 22px;
+    font-size: 22px;
+    color: rgba(255, 250, 236, 0.8);
+}
+
+.onay-serit {
+    align-self: stretch;
+    height: 6px;
+    margin-top: 10px;
+    border-radius: 3px;
+    background-color: rgba(255, 250, 236, 0.16);
+}
+
+.onay-dolu {
+    height: 6px;
+    border-radius: 3px;
+    background-color: rgb(255, 196, 40);
+}
+
+/* Kaydırma çubuğu: bütün listelerde ince ve saydam, oksuz (Safa, Oturum 51) */
+.unity-scroller--vertical {
+    width: 6px;
+    min-width: 6px;
+    margin: 0 0 0 6px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.unity-scroller--vertical > .unity-scroller__low-button, .unity-scroller--vertical > .unity-scroller__high-button {
+    display: none;
+}
+
+.unity-scroller--vertical > .unity-scroller__slider {
+    width: 6px;
+    min-width: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.unity-scroller--vertical .unity-base-slider__input {
+    width: 6px;
+    min-width: 6px;
+    margin: 0;
+}
+
+.unity-scroller--vertical .unity-base-slider__tracker {
+    left: 0;
+    width: 6px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 3px;
+    background-color: rgba(255, 250, 236, 0.1);
+}
+
+.unity-scroller--vertical .unity-base-slider__dragger {
+    left: 0;
+    width: 6px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 3px;
+    background-color: rgba(255, 250, 236, 0.45);
+}
+
+.unity-scroller--vertical:hover .unity-base-slider__dragger {
+    background-color: rgb(255, 196, 40);
+}
+
+.unity-scroller--vertical .unity-base-slider__dragger-border {
+    display: none;
+}
+
 /* Kamera ayarı değişirken yalnızca o satır kalır, oyun açıkça görünür */
 .perde.onizleme {
     background-color: rgba(0, 0, 0, 0);

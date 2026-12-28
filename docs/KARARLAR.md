@@ -27,7 +27,7 @@ Burada yalnızca başka işleri ve kararları etkileyen kararlar durur; her konu
 | Storky'nin aksesuarı | Şirket şapkasını Görev 1'de alır. Her son kendi patron şapkasını, 40 emzik altın iğneyi verir; şapkalar duraklatma ekranından takılır. |
 | Ortak leylek gövdesi | Bütün leylekler Storky'nin gövdesini, iskeletini ve kliplerini kullanır; fark aksesuar, tüy rengi ve ses tonunda. İstisna Percy (kendi ölçüsü ve klipleri). |
 | Oyunda olmayan hayvanlar | Keçi, kedi ve yengeç oyunda olmaz, modeli yapılmaz (O32). |
-| Grafik ayarları | Menüde VSync (varsayılan açık), FPS sınırı, FPS sayacı ve tam ekran. Yüksek / Orta / Düşük kademeleri en son, derleme ölçümlerine göre. Zamansal büyütücü (FSR 2/3, DLSS, STP) kullanılmaz. |
+| Grafik ayarları | Menüde ekran kipi (tam ekran, çerçevesiz, pencereli), çözünürlük, VSync (varsayılan açık), FPS sınırı ve FPS sayacı. Çözünürlük, farklı en-boy oranlarıyla kendi penceresinden seçilir. Kip ya da çözünürlük değişince 10 saniye onay beklenir, onaylanmazsa geri alınır (O51). Yüksek / Orta / Düşük kademeleri en son, derleme ölçümlerine göre. Zamansal büyütücü (FSR 2/3, DLSS, STP) kullanılmaz. |
 | Test donanımı | Yüksek: RTX 4060 Laptop. En düşük: RX 560 4 GB, 1080p 60 FPS. 21:9 desteklenir. |
 | Hazır modeller | Önce CC0. CC-BY'yi Claude inceler, kullanmadan önce Safa'ya sorar. Hepsi [CREDITS](../CREDITS.md)'e yazılır; CC-BY'de yapanın adı oyundaki emeği geçenler ekranında da yer alır. CC-BY-SA, ND ve NC kullanılmaz. |
 | Ölçek | 1 Unity birimi = 1 m. Leylek ~1,1 m, insan ~1,75 m; Kuş Adası'ndaki her yapı insan ölçüsünün ~0,63 katı. |
@@ -70,7 +70,7 @@ Hikâye, karakterler, görev akışları (Görev 1–10), teslimat, konuşma, ya
 | Teslimat | Bebek hedef evin kapı önündeki konma halkasına bırakılır; sepet ve bırakma animasyonu yok, kararmayla geçilir. |
 | Görev takibi | Kendiliğinden hiçbir görev takip edilmez; oyuncu duraklatma ekranından elle seçer. Ana görev bitince sağ üstte 7 sn sıradaki görevin adı durur, o sırada takip tuşuna (Y / T) basılırsa takip edilir (O51). |
 | Kaybetme ve bırakma | Aşama kaybedilince **Try Again** ya da **Give Up**. Vazgeçince görev alınmamış hâline, Storky aldığı yere döner. Duraklatma ekranında **Restart Mission** ve bırakma vardır (O50). |
-| Eğitim | Bütün kontroller baştan açık. Görev 1'de oyun donar, tek hareket tuş simgesiyle gösterilir, yapılınca sürer. "Havada bir daha bas, uç" dersi zıplayışın tepesinde gelir; bu derste kısa basış da tam zıplatır. Air Roll zorunlu değildir (O51). |
+| Eğitim | Bütün kontroller baştan açık. Görev 1'de oyun donar, tek hareket tuş simgesiyle gösterilir, yapılınca sürer. "Havada bir daha bas, uç" dersi zıplayışın tepesinde gelir; bu derste kısa basış da tam zıplatır. İlk kundak kuleye götürülürken fren altta yazar, oyun durmaz. Üçüncü kundak çemberin dışına konursa Storky onunla, havada, yolun yarısından yeniden dener. Air Roll zorunlu değildir (O51). |
 | Görev 10 avcı tehlikesi | Yalnızca denizde; projektör Storky'yi bulunca yavaşça izler. Gizlenme sistemi ve avcı yapay zekâsı yok. |
 | Timmy | "Kuş Adası'nda insan yok" kuralının tek istisnası. Orada yalnızca çizgi romanda ve ağır kundak olarak görünür; ağır yük çırpışı ve hızlanmayı azaltır. Villamar'da yan görev verir. |
 | Dolaşan canlılar | Birebir aynı görünen iki kişi olmaz. Oturan hep oturur, yürüyen hep yürür; yürüyenler sokak ağında kapıdan kapıya gezer, kapıda solar. Bütün kuşlar ve insanlar gibberish konuşur ve birbirini anlar. |
@@ -163,7 +163,7 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 | Konu | Karar |
 | --- | --- |
 | Duraklatma ekranı | Oyun durur, arkada kararmış görünür; paneller saydam koyu. Solda menü; sağda açılıp kapanan gruplarla ana hikâye, yalnızca alınan yan görevler ve bitenler; ortada seçilenin özeti. Mini oyunlar listede yazmaz (O51). |
-| Ayarlar | Tek "Settings"; solda Display, Audio, Controls, Camera. On/Off seçimi sağa sola geçince hemen uygulanır, onay istemez. Yeni ayar bu bölmelerden birine girer (O51). |
+| Ayarlar | Tek "Settings"; solda Display, Audio, Controls, Camera. On/Off seçimi sağa sola geçince hemen uygulanır, onay istemez; yalnızca ekran kipi ve çözünürlük onay ister. Listelerde yön basılı tutulunca hızlı gezilir; kaydırma çubuğu ince ve saydamdır. Yeni ayar bu bölmelerden birine girer (O51). |
 | How to Play | Yeni sistem gelince ya da sistem değişince konusu güncellenir. Uçuş dengesi bitince baştan elden geçer (O51). |
 | Harita | El çizimi 2D. Görünenler: Storky, bölge adları, termikler, aktif hedef, sıradaki ana görev, alınan ve açık yan görevler, mini oyunlar; işaretlerin açıklaması açılıp kapanır. Emzikler gösterilmez (Edna'nınkiler dışında). |
 | Test sürümü | Test build'inde haritadan ışınlanma ve F2 bilgisi açık; son sürümde ışınlanma kapanır. |

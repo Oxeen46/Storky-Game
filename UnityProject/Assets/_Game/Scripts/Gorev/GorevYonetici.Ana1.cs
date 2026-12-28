@@ -252,8 +252,8 @@ public partial class GorevYonetici
                 IpucuAnlat(Ipucu.Roll, "ders.donus", 16f);
                 yield return HalkalardanGec(HalkalarKur(donusYolu, 8f), "gorev.1.donus");
             }
-            else if (i == 2) gorevDersi = "ders.dar";
-            yield return Konul(Yer("KuleKonma").position, i == 2 ? "gorev.1.dar" : "gorev.1.kule", i == 2 ? 2.4f : 4f, null, i + 1, adet);
+            if (i == 2) yield return DarKonma(adet);
+            else yield return Konul(Yer("KuleKonma").position, "gorev.1.kule", 4f, i == 0 ? KuleFreni : null, i + 1, adet);
             gorevDersi = null;
             yield return KundakBirak("KuleKundak" + (i + 1));
             if (i == 0) ekran.Altyazi("kisi.storky", "m2.storky.2", 4f);
@@ -271,6 +271,45 @@ public partial class GorevYonetici
         yield return KonusmayaGit(omar, "gorev.omaraDon");
         yield return PanoTanit(omar);
         yield return Tamamlandi(1, false);
+    }
+
+    // İlk kundak: fabrikaya yürüyerek giden fren dersini görmemiştir; kuleye yaklaşırken altta yazar, oyunu durdurmaz (Safa, Oturum 51)
+    bool KuleFreni()
+    {
+        Vector3 kule = Yer("KuleKonma").position, p = leylek.transform.position;
+        gorevDersi = !Yerde && p.y > kule.y - 3f && Yatay(p - kule) < 75f ? "ders.kuleFren" : "ipucu.termik";
+        return false;
+    }
+
+    // Üçüncü kundak: küçük çemberin içine konulur. Kulede çemberin dışına konulursa Storky kundakla, havada, yolun yarısından yeniden dener (Safa, Oturum 51)
+    const float darHalka = 2.4f, kuleTepesi = 14f;
+    IEnumerator DarKonma(int adet)
+    {
+        Vector3 kule = Yer("KuleKonma").position;
+        Vector3 geri = Duz(Yer("AvluKundak3").position - kule);
+        for (bool ilk = true; ; ilk = false)
+        {
+            gorevDersi = "ders.dar";
+            float disarida = 0f;
+            bool kacti = false;
+            yield return Konul(kule, "gorev.1.dar", darHalka, () =>
+            {
+                float uzak = Yatay(leylek.transform.position - kule);
+                bool yanlis = Serbest && Yerde && Mathf.Abs(leylek.transform.position.y - kule.y) < 3f && uzak >= darHalka && uzak < kuleTepesi;
+                disarida = yanlis ? disarida + Time.deltaTime : 0f;
+                return kacti = disarida > 0.25f;
+            }, adet, adet);
+            if (!kacti) yield break;
+
+            giris.etkin = false;
+            gorevDersi = null;
+            HedefKapat();
+            ekran.UyariVer("gorev.1.darKacti", true);
+            if (ilk) ekran.Altyazi("kisi.storky", "m1.storky.dar", 2.6f);
+            yield return new WaitForSeconds(ilk ? 2.4f : 1.3f);
+            ekran.UyariVer(null);
+            yield return Kararma(() => StorkyKoy(kule + geri * 0.5f, Quaternion.LookRotation(-geri).eulerAngles.y, 12f));
+        }
     }
 
     IEnumerator EmzigeBak(Vector3 emzik)

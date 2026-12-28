@@ -82,6 +82,24 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="ekranPerdesi" class="pencere-perdesi">
+            <ui:VisualElement name="cozunurlukPenceresi" class="levha pencere">
+                <ui:Label name="cozunurlukBaslik" class="pencere-baslik" />
+                <ui:ScrollView name="cozunurlukListesi" class="cozunurluk-listesi" horizontal-scroller-visibility="Hidden" />
+            </ui:VisualElement>
+            <ui:VisualElement name="onayPenceresi" class="levha pencere onay-penceresi">
+                <ui:Label name="onayBaslik" class="pencere-baslik" />
+                <ui:Label name="onayOzet" class="onay-ozet" />
+                <ui:VisualElement class="onay-dugmeler">
+                    <ui:Button name="onayTut" class="oge onay-dugme" />
+                    <ui:Button name="onayGeri" class="oge onay-dugme" />
+                </ui:VisualElement>
+                <ui:Label name="onaySayac" class="onay-sayac" />
+                <ui:VisualElement class="onay-serit">
+                    <ui:VisualElement name="onayDolu" class="onay-dolu" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="altIpucu" class="ipucu" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

@@ -74,7 +74,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 ## Bekleyen testler (Safa)
 
 **Safa ve arkadaşı**
-- Oturum 51'in son düzeltmeleri: Safa denedi; üçü yeniden düzeltildi (How to Play'de 10 konu ve kaydırma, uçma dersi zıplayışın tepesinde, ilk emzik rampada ve yakın bakış). Yalnızca derlendi, oyunda denenmedi; test listesi Safa'da.
+- Oturum 51'in son 7 maddesi (P1–P7, geri bildirim TXT'sinde "Test bekleyenler"): çözünürlük ve ekran kipi, açılış yazıları, kule freni, üçüncü kundak, ana menüdeki siyah yazılar, hızlı kaydırma, ince çubuk. Çözünürlük penceresi editörde bir kez açıldı; gerçek ekran değişimi yalnızca build'de denenebilir.
 - Diyalog ve çizgi roman sayfası (`Others/Storky-Others/IncelemeSayfalari/Storky_Inceleme.html`) Safa'nın arkadaşında; kararları gelince işlenecek.
 0. Oturum 50 düzeltmeleri: Görev 1–4, mini oyunlar, pano, duraklatma ekranı, harita. Görev 5–10 ve yan görevler hâlâ oynanmadı; eski liste [Oturum 49](oturumlar/Oturum-46-50/Oturum-49.md) notunda.
 1. Sallanan tekneler (6 tane, F3 haritasından ışınlanılabilir). Uçarak konmaya çalış: Storky yana kaymalı. İskeleden zıplayınca üstünde durabilir.

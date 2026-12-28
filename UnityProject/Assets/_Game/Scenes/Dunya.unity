@@ -1969,7 +1969,7 @@ MonoBehaviour:
   buyumeSuresi: 1.1
   kaymaSuresi: 1.6
   eskiSolma: {x: 0.5, y: 0.22}
-  perdeSureleri: {x: 1, y: 2.2, z: 0.9, w: 0.7}
+  perdeSureleri: {x: 1.4, y: 5.6, z: 1.2, w: 0.7}
   perdeAcilmasi: 1.2
 --- !u!114 &307628028
 MonoBehaviour:
@@ -17778,6 +17778,7 @@ MonoBehaviour:
   ziplamaKapali: 0
   itmeKapali: 0
   dikeyKapali: 0
+  tamZiplama: 0
 --- !u!4 &2125955767
 Transform:
   m_ObjectHideFlags: 0

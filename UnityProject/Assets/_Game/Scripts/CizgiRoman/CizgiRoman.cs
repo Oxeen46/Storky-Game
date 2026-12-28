@@ -37,7 +37,7 @@ public class CizgiRoman : MonoBehaviour
     [Tooltip("Yeni panel açılınca öncekilerin solma süresi ve kâğıt renginin örtme payı.")]
     [SerializeField] Vector2 eskiSolma = new Vector2(0.5f, 0.22f);
     [Tooltip("Siyah ekranda bir yazının belirme, durma ve sönme süresi; w: yazılardan önceki ve aralarındaki boşluk.")]
-    [SerializeField] Vector4 perdeSureleri = new Vector4(1f, 2.2f, 0.9f, 0.7f);
+    [SerializeField] Vector4 perdeSureleri = new Vector4(1.4f, 5.6f, 1.2f, 0.7f);
     [Tooltip("Siyah ekranın kâğıda açılması.")]
     [SerializeField, Min(0.01f)] float perdeAcilmasi = 1.2f;
 

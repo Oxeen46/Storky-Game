@@ -209,7 +209,7 @@ public partial class AyarlarMenusu
     // Görüntü
     void GoruntuKur()
     {
-        SecimSatiri(Sekme.Goruntu, "grafik.pencere", "pencere", () => OyunAyarlari.TamEkran, OyunAyarlari.TamEkranSec, "grafik.tamEkran", "grafik.pencereli");
+        EkranBagla();
         SecimSatiri(Sekme.Goruntu, "grafik.vsync", "vsync", () => OyunAyarlari.VSync, OyunAyarlari.VSyncSec);
 
         fpsSatiri = SatirEkle(Sekme.Goruntu, "grafik.fps", "fps");
@@ -335,6 +335,7 @@ public partial class AyarlarMenusu
                 fpsKayitBekliyor = false;
                 fpsKayitIslemi?.Pause();
                 OyunAyarlari.GoruntuyuSifirla();
+                EkranDene(OyunAyarlari.EkranVarsayilani, sifirla);
                 break;
             case Sekme.Ses: Varsayilan(Ayar.SesGenel, Ayar.SesMuzik, Ayar.SesEfekt, Ayar.SesKonusma); break;
             case Sekme.Kontroller:
@@ -459,7 +460,7 @@ public partial class AyarlarMenusu
             {
                 if (!Odaklanir(izgara[satir][s])) continue;
                 if (izgara[satir][s].userData is Action sec) sec();
-                else ayarSutunu = s;
+                else if (!SecimMi(izgara[satir][s])) ayarSutunu = s;
                 return izgara[satir][s];
             }
             return sola ? sekmeDugmeleri[(int)sekme] : null;
@@ -468,7 +469,7 @@ public partial class AyarlarMenusu
         // Tek seçenekli satırdan geçerken eski sütun unutulmaz
         int acikSayisi = 0;
         foreach (VisualElement oge in izgara[satir]) if (Odaklanir(oge)) acikSayisi++;
-        if (acikSayisi > 1 && !(izgara[satir][0].userData is Action)) ayarSutunu = sutun;
+        if (acikSayisi > 1 && !SecimMi(izgara[satir][0])) ayarSutunu = sutun;
 
         int adim = yon == NavigationMoveEvent.Direction.Up ? -1 : 1;
         for (int r = satir + adim; r >= 0 && r < izgara.Count; r += adim)
@@ -482,10 +483,12 @@ public partial class AyarlarMenusu
         return null;
     }
 
-    // İki seçenekli satırda o an geçerli olan; başka satırda null
+    static bool SecimMi(VisualElement oge) => oge.ClassListContains("secenek");
+
+    // Seçenekli satırda o an geçerli olan; başka satırda null
     static VisualElement SeciliSecenek(VisualElement[] sira)
     {
-        foreach (VisualElement oge in sira) if (oge.userData is Action && oge.ClassListContains("secili") && Odaklanir(oge)) return oge;
+        foreach (VisualElement oge in sira) if (SecimMi(oge) && oge.ClassListContains("secili") && Odaklanir(oge)) return oge;
         return null;
     }
 

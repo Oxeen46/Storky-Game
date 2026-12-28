@@ -60,7 +60,8 @@ public static class AcilisIsitmasi
             var l = new Label(harfler) { pickingMode = PickingMode.Ignore, enableRichText = false };
             l.style.position = Position.Absolute;
             l.style.unityFontDefinition = FontDefinition.FromFont(f);
-            DisariAl(l, true);
+            // Yüzdeyle taşımak yazının kendi boyuna göredir ve ekranda bırakır; yazı rengi verilmediği için siyah görünüyordu
+            l.style.translate = new Translate(0f, 5000f);
             panel.Add(l);
             yazilar.Add(l);
             yield return null;

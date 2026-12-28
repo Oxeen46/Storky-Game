@@ -10,7 +10,7 @@ using Cursor = UnityEngine.Cursor;
 //   orta: solda ya da sağda üzerinde durulan şeyin içeriği (görev özeti, ayarlar, konu).
 //   sağ: görev listesi; ayarlarda seçili ayarın açıklaması.
 // "Üzerinde durmak" odaktır: kol ve oklarla gezilir, fare üstüne gelince odağı alır; içerik için tıklamak gerekmez.
-// Bu dosya açma-kapama, sayfalar, gezinme ve How to Play'dir. Görev listesi AyarlarMenusu.Gorev.cs, ayarlar AyarlarMenusu.Ayar.cs.
+// Bu dosya açma-kapama, sayfalar, gezinme ve How to Play'dir. Görev listesi AyarlarMenusu.Gorev.cs, ayarlar AyarlarMenusu.Ayar.cs, çözünürlük ve onayı AyarlarMenusu.Ekran.cs.
 // Görünüm AyarlarMenusu.uxml ve .uss dosyalarındadır; stil yalnızca USS sınıflarıyla verilir.
 [RequireComponent(typeof(UIDocument))]
 public partial class AyarlarMenusu : MonoBehaviour
@@ -111,6 +111,7 @@ public partial class AyarlarMenusu : MonoBehaviour
         if (Acik)
         {
             Acik = false;
+            PencereGeri();
             DunyayiSurdur();
         }
         if (giristeBekleyenVar)
@@ -124,6 +125,7 @@ public partial class AyarlarMenusu : MonoBehaviour
     void Update()
     {
         if (kok == null) return;
+        OnayGuncelle();
 
         // Kapanıştan sonraki karede oyun girdisi geri gelir (Resume tuşu leyleği zıplatmasın)
         if (giristeBekleyenVar && Time.frameCount > girisDonusKaresi)
@@ -158,8 +160,9 @@ public partial class AyarlarMenusu : MonoBehaviour
         if (sayfa == Sayfa.Ayarlar) KaydiriciyiKolla(gamepad, klavye);
         else if (sayfa == Sayfa.Ana) TakipKisayolu(gamepad, klavye);
 
-        if (start) Kapat();
-        else if (esc || geriTusu) Geri();
+        DikeyTekrar(gamepad, klavye);
+        if (start && !PencereAcik) Kapat();
+        else if (start || esc || geriTusu) Geri();
         if (Acik) IpucuYaz();
     }
 
@@ -235,7 +238,8 @@ public partial class AyarlarMenusu : MonoBehaviour
     // B ve Esc: önce kamera önizlemesinden, sonra ortadaki ayardan sol listeye, sonra duraklatma sayfasına, en son oyuna döner
     void Geri()
     {
-        if (onizlenen != null) OnizlemeBitir();
+        if (PencereAcik) PencereGeri();
+        else if (onizlenen != null) OnizlemeBitir();
         else if (sayfa == Sayfa.Ayarlar && Odakli is VisualElement o && ortaAyarlar.Contains(o)) sekmeDugmeleri[(int)sekme].Focus();
         else if (sayfa != Sayfa.Ana && !anaMenuden) SayfaGit(Sayfa.Ana, true);
         else Kapat();
@@ -245,6 +249,7 @@ public partial class AyarlarMenusu : MonoBehaviour
     {
         if (!Acik) return;
         Acik = false;
+        PencereGeri();
         OnizlemeBitir();
         FpsKaydiniBitir();
         OyunAyarlari.Kaydet();
@@ -376,9 +381,45 @@ public partial class AyarlarMenusu : MonoBehaviour
 
         e.StopPropagation();
         kok.focusController.IgnoreEvent(e);
+        // Basılı tutulan yukarı-aşağıyı DikeyTekrar yürütür; arayüzün kendi yavaş tekrarı araya girmesin
+        if (dikeyGecen >= tekrarIlk && (yon == NavigationMoveEvent.Direction.Up || yon == NavigationMoveEvent.Direction.Down)) return;
+        KomsuyaGit(yon);
+    }
+
+    void KomsuyaGit(NavigationMoveEvent.Direction yon)
+    {
         if (onizlenen != null) return;      // yalnızca kaydırıcı çalışır
-        VisualElement hedef = sayfa == Sayfa.Ana ? AnaKomsu(Odakli, yon) : sayfa == Sayfa.Ayarlar ? AyarKomsu(Odakli, yon) : SolKomsu(nasilListesi, Odakli, yon) ?? (Odakli == null ? konuDugmeleri[konu] : null);
+        VisualElement hedef = PencereAcik ? PencereKomsu(Odakli, yon) : sayfa == Sayfa.Ana ? AnaKomsu(Odakli, yon) : sayfa == Sayfa.Ayarlar ? AyarKomsu(Odakli, yon) : SolKomsu(nasilListesi, Odakli, yon) ?? (Odakli == null ? konuDugmeleri[konu] : null);
         hedef?.Focus();
+    }
+
+    // Yukarı-aşağı basılı tutulunca bütün listelerde hızlı gezilir ve giderek hızlanır (Safa, Oturum 51). İlk basış NavigationMoveEvent'tir
+    const float tekrarIlk = 0.32f, tekrarYavas = 0.1f, tekrarHizli = 0.045f, tekrarHizlanma = 1.2f;
+    int dikeyYon;
+    float dikeyGecen, dikeySonraki;
+
+    void DikeyTekrar(Gamepad gamepad, Keyboard klavye)
+    {
+        int yon = 0;
+        if (gamepad != null)
+        {
+            Vector2 l = gamepad.leftStick.ReadValue();
+            if (Mathf.Abs(l.y) > 0.5f && Mathf.Abs(l.y) > Mathf.Abs(l.x)) yon = l.y > 0f ? -1 : 1;
+            yon += (gamepad.dpad.down.isPressed ? 1 : 0) - (gamepad.dpad.up.isPressed ? 1 : 0);
+        }
+        if (klavye != null) yon += (klavye.downArrowKey.isPressed ? 1 : 0) - (klavye.upArrowKey.isPressed ? 1 : 0);
+        yon = Math.Sign(yon);
+        if (yon == 0 || yon != dikeyYon)
+        {
+            dikeyYon = yon;
+            dikeyGecen = 0f;
+            dikeySonraki = tekrarIlk;
+            return;
+        }
+        dikeyGecen += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+        if (dikeyGecen < dikeySonraki) return;
+        dikeySonraki = dikeyGecen + Mathf.Lerp(tekrarYavas, tekrarHizli, (dikeyGecen - tekrarIlk) / tekrarHizlanma);
+        KomsuyaGit(yon < 0 ? NavigationMoveEvent.Direction.Up : NavigationMoveEvent.Direction.Down);
     }
 
     // Sol listede bir üstteki ya da alttaki görünen düğme
@@ -399,7 +440,7 @@ public partial class AyarlarMenusu : MonoBehaviour
     {
         bool kol = LeylekGiris.GamepadKullaniliyor;
         VisualElement o = Odakli;
-        string ne = onizlenen != null ? "onizleme"
+        string ne = PencereAcik ? "geri" : onizlenen != null ? "onizleme"
             : sayfa == Sayfa.Ana ? o != null && o.ClassListContains("grup") ? "grup" : TakipEdilebilir && o != null && o.ClassListContains("is-satiri") ? "is" : "ana"
             : sayfa == Sayfa.Ayarlar && o != null && ortaAyarlar.Contains(o) ? OdakliKaydirici() != null ? "kaydirici" : "ayar" : "geri";
         string anahtar = "menu.ipucu." + ne + (kol ? ".kol" : ".klavye");

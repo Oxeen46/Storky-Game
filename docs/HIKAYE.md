@@ -203,7 +203,7 @@ Storky iki yıl sonra iş buldu ve daha ilk günden geç kaldı.
 - **Tur:** Janice fabrikayı gezdirir, avluya çıkıp kuleyi gösterir ve ne yapılacağını anlatır; sonra şapkanı takar.
 - **Birinci kundak:** Rüzgâr sütunuyla kulenin tepesine çık.
 - **İkinci kundak:** Keskin dönüş (Q/E) parkuru: direklerin arasından geç.
-- **Üçüncü kundak:** Yatış (Air Roll) ile dar kemerden geç, kulenin küçük platformuna kon. İlk kayıp emzik kalkış rampasının üstündedir: kontrol kilitlenir, kamera emziğe yaklaşır, sonra toplanır.
+- **Üçüncü kundak:** Yatış (Air Roll) ile dar kemerden geç, kulede küçük çemberin içine kon. Çemberin dışına konursa Storky kundakla, havada, yolun yarısından yeniden dener. İlk kayıp emzik kalkış rampasının üstündedir: kontrol kilitlenir, kamera emziğe yaklaşır, sonra toplanır.
 - **Kaybetme:** Kaybedilmez. Düşersen aynı adımdan devam edersin.
 - **Sonra:** Omar iş panosunu tanıtır. Gün sürer; serbest gün ve oyunun geri kalanı açılır.
 
