@@ -18,7 +18,6 @@ public partial class GorevYonetici
         IceKoy(evBaslangic);
         while (!bitti) yield return null;
         AdimaGec(fabrikaAdimi);
-        gorevBasi = Time.time;
         ekran.Bildir("gorev.ust", "gorev.1.ad", 1, anaSayisi);
     }
 
@@ -246,7 +245,7 @@ public partial class GorevYonetici
         }
         yield return KonusmayaGit(omar, "gorev.omaraDon");
         yield return Konus(false, (omar, "m1.omar.bitti"));
-        yield return Tamamlandi(1);
+        yield return Tamamlandi(1, false);
     }
 
     // Kundağı önüne bırakır
@@ -355,11 +354,11 @@ public partial class GorevYonetici
         });
         SahneyiBirak();
 
-        LeylekNpc omar = Kisi("Omar01", "AvluOmar");
+        LeylekNpc omar = Kisi("Omar01", "FabrikaSimone");
         yield return BildirmeyeDon();
         yield return KonusmayaGit(omar, "gorev.omar");
         yield return Konus(false, (omar, "m3.omar.4"), (null, "m2.s.don"), (omar, "m2.omar.don"));
-        yield return Tamamlandi(2);
+        yield return Tamamlandi(2, true);
     }
 
     // Kapının çevresindeki işaretler: direkte balon, limon ağacı, hamak
@@ -444,7 +443,7 @@ public partial class GorevYonetici
             ekran.GostergeVer(null);
             if (goruldu)
             {
-                yield return Kararma(() => { StorkyKoy(dinle + new Vector3(-70f, 0f, 50f), 125f, 40f); kurye.Unut(); }, "gorev.3.gordu", "gorev.yeniden");
+                yield return Basarisiz("gorev.3.gordu", () => { StorkyKoy(dinle + new Vector3(-70f, 0f, 50f), 125f, 40f); kurye.Unut(); });
                 continue;
             }
             duyuldu = true;
@@ -484,17 +483,17 @@ public partial class GorevYonetici
         yield return Teslim("Kapi4", "gorev.teslimEt", "adres.4");
         SahneyiBirak();
 
-        patron = Kisi("Simone01", "AvluOmar");
+        patron = Kisi("Simone01", "FabrikaSimone");
         yield return BildirmeyeDon();
         yield return KonusmayaGit(patron, "gorev.patron");
         yield return Konus(false, (patron, "m4.simone.3"), (null, "m4.storky.2"), (patron, "m4.simone.4"), (null, "m4.storky.3"), (patron, "m4.simone.5"), (null, "m3.s.kapi"));
-        yield return Tamamlandi(3);
+        yield return Tamamlandi(3, true);
     }
 
     // Kurye verilen yolun sonuna konana kadar izlenir; yakalanınca ya da iz kaybolunca bölüm baştan alınır
     IEnumerator Takip(Vector3[] yol, bool bekler, System.Action bas, System.Action<TakipKurye> sonuc)
     {
-        const float uzakSinir = 150f, sabir = 8f, yakinSinir = 35f;
+        const float uzakSinir = 150f, sabir = 8f, yakinSinir = 35f, toparlanmaSuresi = 25f;
         TakipKurye Kur()
         {
             var k = Koy("RakipKurye01", yol[0], 90f).AddComponent<TakipKurye>();
@@ -507,7 +506,7 @@ public partial class GorevYonetici
         TakipKurye kurye = Kur();
         while (true)
         {
-            float geride = 0f;
+            float geride = 0f, toparlan = 0f;
             string son = null;
             while (son == null && !kurye.Kondu)
             {
@@ -520,7 +519,11 @@ public partial class GorevYonetici
                     if (!Yerde) kurye.bekle = false;
                     continue;
                 }
-                bool uzak = kurye.Uzaklik > uzakSinir;
+                // Çarpınca iz hemen kaybolmaz: kurye durur, Storky yetişene kadar ağır gider
+                if (Yaniyor) { toparlan = toparlanmaSuresi; kurye.hizCarpani = 0f; continue; }
+                toparlan = kurye.Uzaklik < uzakSinir * 0.8f ? 0f : toparlan - Time.deltaTime;
+                kurye.hizCarpani = toparlan > 0f ? 0.25f : 1f;
+                bool uzak = toparlan <= 0f && kurye.Uzaklik > uzakSinir;
                 geride = uzak ? geride + Time.deltaTime : Mathf.Max(0f, geride - Time.deltaTime * 2f);
                 if (kurye.Gosterge >= 1f) son = "gorev.3.gordu";
                 else if (geride > sabir) son = "gorev.3.kacti";
@@ -534,7 +537,7 @@ public partial class GorevYonetici
             ekran.KenarVer(0f);
             if (son == null) break;
             if (son == "gorev.3.gordu") ekran.Altyazi("kisi.rakip", "m3.kurye.gordu", 2.5f);
-            yield return Kararma(() => { Destroy(kurye.gameObject); bas(); kurye = Kur(); }, son, "gorev.yeniden");
+            yield return Basarisiz(son, () => { Destroy(kurye.gameObject); bas(); kurye = Kur(); });
         }
         sonuc(kurye);
     }

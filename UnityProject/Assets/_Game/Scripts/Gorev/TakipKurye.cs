@@ -21,6 +21,7 @@ public class TakipKurye : MonoBehaviour
 
     [Tooltip("Doluyken yolun başında daire çizer; görev Storky havalanınca bırakır.")]
     public bool bekle;
+    [System.NonSerialized] public float hizCarpani = 1f;       // Storky çarpınca kurye onu bekler
 
     // Durum
     public bool Kondu { get; private set; }
@@ -89,7 +90,7 @@ public class TakipKurye : MonoBehaviour
             gordu = Vector3.Angle(-transform.forward, new Vector3(d.x, d.y * 0.6f, d.z)) < gorusAcisi
                     && !Physics.Raycast(bas, d.normalized, d.magnitude - 1.5f, leylek.carpismaKatmanlari, QueryTriggerInteraction.Ignore);
         }
-        if (bekle) dibinde = gordu = false;
+        if (bekle || leylek.AnlikDurum == LeylekHareket.Durum.Kapaklanma) dibinde = gordu = false;
         Gosterge = Mathf.Clamp01(Gosterge + (dibinde ? dt / yakinDolma : gordu ? dt / gorusDolma : -dt * 0.22f));
 
         koniCizici.enabled = Isaret || Bakiyor;
@@ -121,7 +122,7 @@ public class TakipKurye : MonoBehaviour
         }
         float h = u > yol.Length - 2f ? Mathf.Min(hiz, 10f) : hiz;
         Vector3 p = RakipUcus.YolNoktasi(yol, u), d = RakipUcus.YolNoktasi(yol, u + 0.01f) - p;
-        u += h * dt / Mathf.Max(1f, d.magnitude * 100f);
+        u += h * hizCarpani * dt / Mathf.Max(1f, d.magnitude * 100f);
         if (u >= yol.Length - 1f)
         {
             Kondu = true;

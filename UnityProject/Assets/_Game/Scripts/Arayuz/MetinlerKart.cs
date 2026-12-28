@@ -7,57 +7,46 @@ public static class MetinlerKart
     {
         // Kartların ortak yazıları
         ["kart.devam"] = "Continue",
-        ["kart.sure"] = "Time {0}",
-        ["kart.sayac"] = "{0} / {1}",
         ["kart.blok.ne"] = "What happened",
         ["kart.blok.yap"] = "What to do",
-        ["kart.blok.kaybetme"] = "How you lose",
         ["kart.blok.kural"] = "Good to know",
 
-        // İş emri ve görev tamamlandı
-        ["kart.isemri.baslik"] = "WORK ORDER",
-        ["kart.isemri.no"] = "MISSION {0} / {1}",
-        ["kart.isemri.basla"] = "Start",
-        ["kart.isemri.sonra"] = "Later",
-        ["kart.isemri.damga"] = "COMPLETED · PLAY AGAIN",
-        ["kart.isemri.alt"] = "STORKWORKS · COURIER DIVISION",
-        ["kart.tamam.baslik"] = "MISSION COMPLETE",
-        ["kart.tamam.kalan"] = "{0} missions to go",
-        ["kart.tamam.kalan1"] = "1 mission to go",
-        ["kart.tamam.son"] = "That was the last one!",
+        // Görev bitti ve görev kaybedildi
+        ["tamam.ana"] = "MISSION COMPLETE",
+        ["tamam.yan"] = "SIDE QUEST COMPLETE",
+        ["kayip.baslik"] = "MISSION FAILED",
+        ["kayip.yanBaslik"] = "SIDE QUEST FAILED",
+        ["kayip.tekrar"] = "Try Again",
+        ["kayip.vazgec"] = "Give Up",
+
+        // Biten hikâyede son görevi yeniden oynama
+        ["tekrar.metin"] = "Fly the big delivery one more time?",
+        ["tekrar.evet"] = "Let's go",
+        ["tekrar.hayir"] = "Not now",
 
         // Yan görev
         ["kart.yan.tur"] = "{0} · {1}",
         ["kart.yan.git"] = "Let's go",
         ["kart.yan.sonra"] = "Not now",
-        ["kart.yan.bitti"] = "SIDE JOB DONE",
-        ["kart.yan.sayac"] = "Side jobs",
-        ["yan.ust"] = "Side job",
+        ["yan.ust"] = "Side Quest",
         ["yan.git"] = "Go meet your client",
 
         // Görev bildirimi ve takip edilen işin hedef yazısı
-        ["gorev.ust"] = "Mission {0} / {1}",
+        ["gorev.ust"] = "Mission",
         ["gorev.janice"] = "Talk to Janice",
-        ["pano.git"] = "Go to the job board",
 
         // Teslimat sonrası dönüş sorusu
         ["don.baslik"] = "Head back to report?",
-        ["don.metin"] = "Skip the flight and return to the Cargo Yard?",
+        ["don.metin"] = "Skip the flight and go straight to the factory?",
         ["don.evet"] = "Go back now",
         ["don.hayir"] = "I'll fly",
 
         // Pano
         ["pano.panosu"] = "Job board",
-        ["pano.yer"] = "Cargo Yard",
-        ["pano.sayi"] = "Deliveries: {0}",
-        ["pano.ne"] = "A baby is waiting in Villamar. It's night, and somebody has to fly.",
-        ["pano.yap"] = "Pick up the bundle.\nDeliver it before the timer runs out.\nReport to Omar.",
-        ["pano.kural"] = "Late still gets delivered, just late. Waves are out, so stay high.",
         ["kart.pano.al"] = "Take the job",
         ["kart.pano.geri"] = "Back",
         ["kart.pano.kapat"] = "Close",
         ["kart.pano.bos"] = "Nothing on the board today.",
-        ["kart.pano.gece"] = "Extra shift. Doesn't count toward your story.",
 
         // Mini oyun
         ["kart.mini.etiket"] = "MINI GAME",
@@ -80,7 +69,7 @@ public static class MetinlerKart
 
         // Son kartı
         ["kart.son.etiket"] = "YOUR ENDING",
-        ["kart.son.yan"] = "Side jobs {0} / {1}",
+        ["kart.son.yan"] = "Side Quests {0} / {1}",
         ["kart.son.aralik.1"] = "0–4",
         ["kart.son.aralik.2"] = "5–10",
         ["kart.son.aralik.3"] = "11–15",
@@ -94,9 +83,12 @@ public static class MetinlerKart
         ["kart.menu.bosGun"] = "Free day",
         ["kart.menu.bosGunMetin"] = "Nothing on your plate. Fly around, or pick something from the list.",
         ["kart.menu.emzik"] = "Pacifiers {0} / {1}",
-        ["kart.menu.yan"] = "Side jobs {0} / {1}",
+        ["kart.menu.yan"] = "Side Quests {0} / {1}",
         ["kart.menu.sapka"] = "Your hat",
-        ["kart.menu.birak"] = "Give up this job",
+        ["kart.menu.birak"] = "Give Up",
+        ["kart.menu.bastan"] = "Restart Mission",
+        ["kart.menu.bastanYan"] = "Restart Side Quest",
+        ["kart.menu.bastanOnay"] = "Press again to restart",
         ["kart.menu.birakOnay"] = "Press again to give up",
         ["kart.menu.isler"] = "Jobs",
         ["kart.menu.bosListe"] = "No jobs yet.",

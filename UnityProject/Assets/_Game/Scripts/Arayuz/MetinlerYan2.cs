@@ -109,8 +109,7 @@ public static class MetinlerYan2
         ["yan.10.h.sicradi"] = "SPLASH!",
         ["yan.10.h.yanlis"] = "WRONG SIDE +2",
         ["yan.10.h.kuru"] = "NO SPLASH +2",
-        ["yan.10.h.doldu.ust"] = "Time's up",
-        ["yan.10.h.doldu"] = "Try again",
+        ["yan.10.h.doldu"] = "You ran out of time",
         ["yan.10.h.bitis"] = "FINISH!",
         ["yan.10.h.don"] = "Go back to Timmy on the beach",
 

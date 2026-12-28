@@ -290,7 +290,7 @@ public partial class GorevYonetici
         while (uyanan < adet)
         {
             if (!Serbest) { yield return null; continue; }
-            kalan -= Time.deltaTime;
+            if (!Yaniyor) kalan -= Time.deltaTime;
             if (kalan <= 0f)
             {
                 kalan = yanUyandirmaSuresi;
@@ -841,7 +841,11 @@ public partial class GorevYonetici
             rakipNesne.transform.SetPositionAndRotation(bitis, Quaternion.Euler(0f, YanYon(leylek.transform.position - bitis), 0f));
             npc.TavirDegistir(LeylekNpc.Tavir.Bekleme);
             if (kazandi) yield return Konus(false, (null, "yan.6.s4"), (npc, "yan.6.s5"));
-            else yield return Konus(false, (npc, "yan.6.s6"), (npc, "yan.6.h.rovans"));
+            else
+            {
+                yield return Konus(false, (npc, "yan.6.s6"), (npc, "yan.6.h.rovans"));
+                yield return Basarisiz("yan.6.h.kaybettin", null);
+            }
         }
     }
 

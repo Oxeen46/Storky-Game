@@ -8,6 +8,7 @@
             <ui:VisualElement name="sayfaAna" class="sayfa ana-sayfa">
                 <ui:VisualElement name="bolmeSol" class="bolme bolme-sol">
                     <ui:Button name="devam" class="dugme" />
+                    <ui:Button name="bastanBasla" class="dugme" />
                     <ui:Button name="nasil" class="dugme" />
                     <ui:Button name="grafik" class="dugme" />
                     <ui:Button name="tuslar" class="dugme" />

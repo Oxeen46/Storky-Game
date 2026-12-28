@@ -20,10 +20,6 @@ public class CizgiRoman : MonoBehaviour
 
     // Bağlantılar
     [SerializeField] Material murekkep;
-    [Tooltip("Test tuşlarıyla açılan bölümler: F5, F6, F7 (gamepad: yön tuşu sol, yukarı, sağ).")]
-    [SerializeField] CizgiRomanVerisi[] denemeler = { };
-    [Tooltip("Son sürümde kapatılır.")]
-    [SerializeField] bool testSurumu = true;
 
     // Süreler (sn)
     [Header("Süreler")]
@@ -69,8 +65,7 @@ public class CizgiRoman : MonoBehaviour
     Asama asama;
     int sayfaNo, acilan, perdeNo;
     float sure;
-    bool cevrildi, girisAcikti, pencereAcik, dondur;
-    float eskiZaman;
+    bool cevrildi, pencereAcik, dondur;
     readonly List<PanelOgesi> paneller = new List<PanelOgesi>();
 
     // Kamera penceresi
@@ -143,10 +138,7 @@ public class CizgiRoman : MonoBehaviour
         kamera = Camera.main;
         gorunus ??= new CizgiRomanMurekkep(murekkep, kamera);
         giris = FindAnyObjectByType<LeylekGiris>();
-        // Yeni oyunda ana menünün arkasında başlar: zaman ve girdi menüde kapalıdır, sonunda açık olmalıdır
-        girisAcikti = giris != null && (giris.etkin || AnaMenu.Acik);
         if (giris != null) giris.etkin = false;
-        eskiZaman = AnaMenu.Acik ? 1f : Time.timeScale;
         Time.timeScale = 0f;
 
         SayfayiKur(0);
@@ -176,11 +168,7 @@ public class CizgiRoman : MonoBehaviour
     // Akış
     void Update()
     {
-        if (!Acik)
-        {
-            if (testSurumu) DenemeTuslari();
-            return;
-        }
+        if (!Acik) return;
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
         sure += dt;
         bool atlanabilir = atlanir && asama != Asama.Buyume && !AnaMenu.Acik && !IcMekanGecisi.Mesgul;
@@ -211,17 +199,6 @@ public class CizgiRoman : MonoBehaviour
         if (sonSayfaKuruldu) return;
         sonSayfaKuruldu = true;
         sonSayfada?.Invoke();
-    }
-
-    void DenemeTuslari()
-    {
-        if (AnaMenu.Acik || AyarlarMenusu.Acik || HaritaEkrani.Mesgul || HaritaEkrani.Acik || HataBildirimi.Acik || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
-        var k = Keyboard.current;
-        var p = Gamepad.current;
-        int secilen = k != null && k.f5Key.wasPressedThisFrame || p != null && p.dpad.left.wasPressedThisFrame ? 0
-                    : k != null && k.f6Key.wasPressedThisFrame || p != null && p.dpad.up.wasPressedThisFrame ? 1
-                    : k != null && k.f7Key.wasPressedThisFrame || p != null && p.dpad.right.wasPressedThisFrame ? 2 : -1;
-        if (secilen >= 0 && secilen < denemeler.Length) Oynat(denemeler[secilen]);
     }
 
     // Siyah ekran: yazılar sırayla belirir ve söner. Menü kapanmadan ve arkada iç mekân yüklenirken başlamaz.
@@ -612,8 +589,12 @@ public class CizgiRoman : MonoBehaviour
         if (kok != null) kok.style.display = DisplayStyle.None;
         sayfa?.Clear();
         paneller.Clear();
-        Time.timeScale = eskiZaman;
-        if (giris != null) giris.etkin = girisAcikti;
+        // Bölüm bitince oyun her zaman yürür: başlarken bulduğu "durmuş" hâle dönmez (Oturum 50, donma hatası)
+        if (!AnaMenu.Acik)
+        {
+            Time.timeScale = 1f;
+            if (giris != null) giris.etkin = true;
+        }
         Action islem = bitince;
         bitince = null;
         islem?.Invoke();

@@ -246,7 +246,7 @@ public class HaritaEkrani : MonoBehaviour
                 IsParcasi(e, "harita-is-direk");
                 IsParcasi(e, "harita-is-bayrak").generateVisualContent += Bayrak;
             }
-            else if (i.tur == GorevYonetici.IsTuru.Pano || i.tur == GorevYonetici.IsTuru.Gece)
+            else if (i.tur == GorevYonetici.IsTuru.Pano)
                 IsParcasi(IsParcasi(e, "harita-is-pano"), "harita-is-ilan");
             else
             {

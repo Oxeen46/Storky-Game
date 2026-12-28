@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 using Cursor = UnityEngine.Cursor;
 using Random = UnityEngine.Random;
 
-// Görev kartları (Oturum 49): iş emri, soru, görev tamamlandı, yan görev kartı, pano, mini oyun kartı ve sonucu, son kartı.
+// Görev kartları (Oturum 49): soru, yan görev kartı, pano, mini oyun kartı ve sonucu, son kartı.
 // Açıkken zaman ve oyun girdisi durur. Arayüz GorevKart.uxml ve .uss dosyalarındadır; kendi UIDocument'ı ayrı bir nesnede kurulur.
 // Kartta UI Toolkit odağı kullanılmaz: seçim, fare, klavye ve gamepad burada okunur.
 public class GorevKartlari : MonoBehaviour
@@ -29,7 +29,7 @@ public class GorevKartlari : MonoBehaviour
     [SerializeField] float isinDonusHizi = 14f;
     [SerializeField, Min(0.01f)] float puanSayimSuresi = 0.8f;
 
-    const int anaToplami = 10, yanToplami = 16, sonToplami = 4;
+    const int yanToplami = 16, sonToplami = 4;
     const float cubukEsigi = 0.6f, ilkTekrar = 0.35f, sonrakiTekrar = 0.16f;
     const float damgaInisi = 0.18f, sarsintiSuresi = 0.22f, sarsintiGucu = 9f;
     const float konfetiYercekimi = 1100f, konfetiSonHizi = 300f;
@@ -45,23 +45,14 @@ public class GorevKartlari : MonoBehaviour
     // Öğeler
     GameObject nesne;
     VisualElement kok, isinlar, konfetiKatmani;
-    VisualElement kartIsEmri, kartSoru, kartTamam, kartYan, kartYanBitti, kartPano, kartMini, kartMiniSonuc, kartSon;
+    VisualElement kartSoru, kartYan, kartPano, kartMini, kartMiniSonuc, kartSon;
     VisualElement[] kartlar;
-    Label isEmriBaslik, isEmriNo, isEmriAd, isEmriAlt, isEmriDamga;
-    VisualElement isEmriBloklar;
-    Button isEmriBasla, isEmriSonra;
     Label soruBaslik, soruMetin;
     Button soruEvet, soruHayir;
-    Label tamamDamga, tamamAd, tamamSure, tamamKalan;
-    VisualElement tamamNoktalar;
-    Button tamamDevam;
     Label yanTur, yanAd, yanYer;
     VisualElement yanBloklar;
     Button yanGit, yanSonra;
-    Label yanBittiDamga, yanBittiAd, yanBittiSure, yanBittiSayacYazi, yanBittiSayac;
-    VisualElement yanBittiNoktalar;
-    Button yanBittiDevam;
-    Label panoBaslik, panoBos, detayAd, detayYer, detayNot;
+    Label panoBaslik, panoBos, detayAd, detayYer;
     VisualElement panoMantar, panoIlanlar, panoDetay, detayBloklar;
     Button panoKapat, detayAl, detayGeri;
     VisualElement miniBant, miniKurallar;
@@ -165,37 +156,18 @@ public class GorevKartlari : MonoBehaviour
         isinlar = kok.Q<VisualElement>("isinlar");
         konfetiKatmani = kok.Q<VisualElement>("konfeti");
 
-        kartIsEmri = kok.Q<VisualElement>("kartIsEmri");
         kartSoru = kok.Q<VisualElement>("kartSoru");
-        kartTamam = kok.Q<VisualElement>("kartTamam");
         kartYan = kok.Q<VisualElement>("kartYan");
-        kartYanBitti = kok.Q<VisualElement>("kartYanBitti");
         kartPano = kok.Q<VisualElement>("kartPano");
         kartMini = kok.Q<VisualElement>("kartMini");
         kartMiniSonuc = kok.Q<VisualElement>("kartMiniSonuc");
         kartSon = kok.Q<VisualElement>("kartSon");
-        kartlar = new[] { kartIsEmri, kartSoru, kartTamam, kartYan, kartYanBitti, kartPano, kartMini, kartMiniSonuc, kartSon };
-
-        isEmriBaslik = kok.Q<Label>("isEmriBaslik");
-        isEmriNo = kok.Q<Label>("isEmriNo");
-        isEmriAd = kok.Q<Label>("isEmriAd");
-        isEmriBloklar = kok.Q<VisualElement>("isEmriBloklar");
-        isEmriBasla = kok.Q<Button>("isEmriBasla");
-        isEmriSonra = kok.Q<Button>("isEmriSonra");
-        isEmriAlt = kok.Q<Label>("isEmriAlt");
-        isEmriDamga = kok.Q<Label>("isEmriDamga");
+        kartlar = new[] { kartSoru, kartYan, kartPano, kartMini, kartMiniSonuc, kartSon };
 
         soruBaslik = kok.Q<Label>("soruBaslik");
         soruMetin = kok.Q<Label>("soruMetin");
         soruEvet = kok.Q<Button>("soruEvet");
         soruHayir = kok.Q<Button>("soruHayir");
-
-        tamamDamga = kok.Q<Label>("tamamDamga");
-        tamamAd = kok.Q<Label>("tamamAd");
-        tamamSure = kok.Q<Label>("tamamSure");
-        tamamNoktalar = kok.Q<VisualElement>("tamamNoktalar");
-        tamamKalan = kok.Q<Label>("tamamKalan");
-        tamamDevam = kok.Q<Button>("tamamDevam");
 
         yanTur = kok.Q<Label>("yanTur");
         yanAd = kok.Q<Label>("yanAd");
@@ -203,14 +175,6 @@ public class GorevKartlari : MonoBehaviour
         yanBloklar = kok.Q<VisualElement>("yanBloklar");
         yanGit = kok.Q<Button>("yanGit");
         yanSonra = kok.Q<Button>("yanSonra");
-
-        yanBittiDamga = kok.Q<Label>("yanBittiDamga");
-        yanBittiAd = kok.Q<Label>("yanBittiAd");
-        yanBittiSure = kok.Q<Label>("yanBittiSure");
-        yanBittiSayacYazi = kok.Q<Label>("yanBittiSayacYazi");
-        yanBittiSayac = kok.Q<Label>("yanBittiSayac");
-        yanBittiNoktalar = kok.Q<VisualElement>("yanBittiNoktalar");
-        yanBittiDevam = kok.Q<Button>("yanBittiDevam");
 
         panoBaslik = kok.Q<Label>("panoBaslik");
         panoMantar = kok.Q<VisualElement>("panoMantar");
@@ -220,7 +184,6 @@ public class GorevKartlari : MonoBehaviour
         panoDetay = kok.Q<VisualElement>("panoDetay");
         detayAd = kok.Q<Label>("detayAd");
         detayYer = kok.Q<Label>("detayYer");
-        detayNot = kok.Q<Label>("detayNot");
         detayBloklar = kok.Q<VisualElement>("detayBloklar");
         detayAl = kok.Q<Button>("detayAl");
         detayGeri = kok.Q<Button>("detayGeri");
@@ -263,7 +226,7 @@ public class GorevKartlari : MonoBehaviour
 
     void DugmeleriBagla()
     {
-        foreach (Button b in new[] { isEmriBasla, isEmriSonra, soruEvet, soruHayir, tamamDevam, yanGit, yanSonra, yanBittiDevam,
+        foreach (Button b in new[] { soruEvet, soruHayir, yanGit, yanSonra,
                      panoKapat, detayAl, detayGeri, miniOyna, miniSonra, sonucTekrar, sonucBitti, sonDevam })
             Bagla(b);
     }
@@ -281,33 +244,7 @@ public class GorevKartlari : MonoBehaviour
     }
 
     // Kartlar
-    public IEnumerator IsEmri(int no, bool tekrar, Action<bool> sonuc)
-    {
-        if (!Hazir()) { sonuc(true); yield break; }
-        if (Engel) yield return EngelBekle();
-
-        isEmriBaslik.text = Metinler.Al("kart.isemri.baslik");
-        isEmriNo.text = string.Format(Metinler.Al("kart.isemri.no"), no, anaToplami);
-        isEmriAd.text = Metinler.Al("gorev." + no + ".ad");
-        Bloklar(isEmriBloklar, "gorev." + no, "kart.blok.kaybetme");
-        isEmriBasla.text = Metinler.Al("kart.isemri.basla");
-        isEmriSonra.text = Metinler.Al("kart.isemri.sonra");
-        isEmriAlt.text = Metinler.Al("kart.isemri.alt");
-        isEmriDamga.text = Metinler.Al("kart.isemri.damga");
-        Goster(isEmriDamga, tekrar);
-
-        int o = Ac(kartIsEmri, girdiBeklemesi);
-        if (tekrar) Damgala(isEmriDamga, gecisSuresi);
-        Secenekler(0, (isEmriBasla, 1), (isEmriSonra, 0));
-        while (o == oturum && secim < 0) yield return null;
-        if (o != oturum) yield break;
-
-        bool basla = secim == 1;
-        yield return Kapanis(o);
-        if (o == oturum) sonuc(basla);
-    }
-
-    public IEnumerator Sor(string baslik, string metin, string evet, string hayir, Action<bool> sonuc)
+    public IEnumerator Sor(string baslik, string metin, string evet, string hayir, Action<bool> sonuc, bool kayip = false)
     {
         if (!Hazir()) { sonuc(true); yield break; }
         if (Engel) yield return EngelBekle();
@@ -316,6 +253,7 @@ public class GorevKartlari : MonoBehaviour
         soruMetin.text = Metinler.Al(metin);
         soruEvet.text = Metinler.Al(evet);
         soruHayir.text = Metinler.Al(hayir);
+        kartSoru.EnableInClassList("kk-kayip", kayip);
 
         int o = Ac(kartSoru, girdiBeklemesi);
         Secenekler(0, (soruEvet, 1), (soruHayir, 0));
@@ -325,29 +263,6 @@ public class GorevKartlari : MonoBehaviour
         bool yanit = secim == 1;
         yield return Kapanis(o);
         if (o == oturum) sonuc(yanit);
-    }
-
-    public IEnumerator Tamamlandi(int no, float sure, int kalan)
-    {
-        if (!Hazir()) yield break;
-        if (Engel) yield return EngelBekle();
-
-        tamamDamga.text = Metinler.Al("kart.tamam.baslik");
-        tamamAd.text = Metinler.Al("gorev." + no + ".ad");
-        tamamSure.text = string.Format(Metinler.Al("kart.sure"), SureYazisi(sure));
-        tamamKalan.text = kalan <= 0 ? Metinler.Al("kart.tamam.son")
-            : kalan == 1 ? Metinler.Al("kart.tamam.kalan1") : string.Format(Metinler.Al("kart.tamam.kalan"), kalan);
-        Noktalar(tamamNoktalar, anaToplami, anaToplami - Mathf.Max(0, kalan));
-        tamamDevam.text = Metinler.Al("kart.devam");
-
-        int o = Ac(kartTamam, kutlamaBeklemesi);
-        Goster(isinlar, true);
-        Damgala(tamamDamga, gecisSuresi + 0.1f);
-        KonfetiHazirla(konfetiSayisi, gecisSuresi + 0.1f + damgaInisi);
-        Secenekler(0, (tamamDevam, 0));
-        while (o == oturum && secim < 0) yield return null;
-        if (o != oturum) yield break;
-        yield return Kapanis(o);
     }
 
     public IEnumerator YanKart(int no, Action<bool> sonuc)
@@ -373,28 +288,6 @@ public class GorevKartlari : MonoBehaviour
         bool basla = secim == 1;
         yield return Kapanis(o);
         if (o == oturum) sonuc(basla);
-    }
-
-    public IEnumerator YanBitti(int no, float sure, int toplam)
-    {
-        if (!Hazir()) yield break;
-        if (Engel) yield return EngelBekle();
-
-        yanBittiDamga.text = Metinler.Al("kart.yan.bitti");
-        yanBittiAd.text = Metinler.Al("yan." + no + ".ad");
-        yanBittiSure.text = string.Format(Metinler.Al("kart.sure"), SureYazisi(sure));
-        yanBittiSayacYazi.text = Metinler.Al("kart.yan.sayac");
-        yanBittiSayac.text = string.Format(Metinler.Al("kart.sayac"), toplam, yanToplami);
-        Noktalar(yanBittiNoktalar, yanToplami, toplam);
-        yanBittiDevam.text = Metinler.Al("kart.devam");
-
-        int o = Ac(kartYanBitti, kutlamaBeklemesi);
-        Damgala(yanBittiDamga, gecisSuresi + 0.1f);
-        KonfetiHazirla(konfetiSayisi / 2, gecisSuresi + 0.1f + damgaInisi);
-        Secenekler(0, (yanBittiDevam, 0));
-        while (o == oturum && secim < 0) yield return null;
-        if (o != oturum) yield break;
-        yield return Kapanis(o);
     }
 
     public IEnumerator Pano(List<GorevYonetici.ListeSatiri> isler, Action<int> secilen)
@@ -558,7 +451,7 @@ public class GorevKartlari : MonoBehaviour
         Gizle();
     }
 
-    static bool Engel => AyarlarMenusu.Acik || HaritaEkrani.Mesgul || HataBildirimi.Mesgul;
+    static bool Engel => AyarlarMenusu.Acik || HaritaEkrani.Mesgul || HataBildirimi.Mesgul || CizgiRoman.Acik || Diyalog.Acik;
 
     // Kart menünün üstüne açılmaz; menü oyun girdisini geri verdikten sonra açılır
     IEnumerator EngelBekle()
@@ -896,18 +789,14 @@ public class GorevKartlari : MonoBehaviour
 
     Button IlanKur(GorevYonetici.ListeSatiri s)
     {
-        bool gece = s.tur == GorevYonetici.IsTuru.Gece;
         var ilan = new Button();
         ilan.AddToClassList("kk-ilan");
-        ilan.EnableInClassList("kk-ilan-gece", gece);
         ilan.style.rotate = new Rotate((s.kimlik * 37 % 7 - 3) * 0.9f);
         Yeni(ilan, "kk-ilan-golge");
         VisualElement kagit = Yeni(ilan, "kk-ilan-kagit");
-        if (gece) Yeni(Yeni(kagit, "kk-ay"), "kk-ay-ic");
         Yazi(kagit, s.ad, "kk-ilan-ad");
         Yazi(kagit, s.yer, "kk-ilan-yer");
         Yazi(kagit, s.alt, "kk-ilan-alt");
-        if (gece) Yazi(kagit, Metinler.Al("kart.pano.gece"), "kk-ilan-not");
         Yeni(Yeni(ilan, "kk-igne"), "kk-igne-parlak");
         panoIlanlar.Add(ilan);
         Bagla(ilan);
@@ -916,29 +805,14 @@ public class GorevKartlari : MonoBehaviour
 
     void DetayDoldur(GorevYonetici.ListeSatiri s)
     {
-        bool gece = s.tur == GorevYonetici.IsTuru.Gece;
         detayAd.text = s.ad;
         detayYer.text = s.yer;
-        detayNot.text = gece ? Metinler.Al("kart.pano.gece") : "";
-        Goster(detayNot, gece);
-        Bloklar(detayBloklar, gece ? "pano" : "yan." + (s.kimlik - GorevYonetici.yanTabani), "kart.blok.kural");
-    }
-
-    static void Noktalar(VisualElement ust, int adet, int dolu)
-    {
-        ust.Clear();
-        for (int i = 0; i < adet; i++) Yeni(ust, "kk-nokta").EnableInClassList("kk-nokta-dolu", i < dolu);
+        Bloklar(detayBloklar, "yan." + (s.kimlik - GorevYonetici.yanTabani), "kart.blok.kural");
     }
 
     // İş türünün liste grubu: 0 hikâye, 1 pano, 2 dünya, 3 adalar, 4 mini oyun
     internal static int Grup(GorevYonetici.IsTuru tur) =>
         tur == GorevYonetici.IsTuru.Ana ? 0 : tur == GorevYonetici.IsTuru.Acik ? 2 : tur == GorevYonetici.IsTuru.Ada ? 3 : tur == GorevYonetici.IsTuru.Mini ? 4 : 1;
-
-    static string SureYazisi(float saniye)
-    {
-        TimeSpan t = TimeSpan.FromSeconds(Mathf.Max(0f, saniye));
-        return t.TotalHours >= 1.0 ? $"{(int)t.TotalHours}:{t.Minutes:00}:{t.Seconds:00}" : $"{t.Minutes}:{t.Seconds:00}";
-    }
 
     static VisualElement Yeni(VisualElement ust, string sinif)
     {

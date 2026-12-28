@@ -1349,8 +1349,11 @@ public class LeylekHareket : MonoBehaviour
     // Havada, verilen hızla uçarak başlar (mini oyun, yarış, takip)
     public void HavayaKoy(Vector3 konum, float yeniYaw, float yeniHiz)
     {
+        // Altı su ya da uygunsuz yerse eski checkpoint kalır; çarpınca denizin dibinde ya da dalın içinde doğmasın
+        Vector3 eski = checkpointKonum;
         Yerlestir(konum, yeniYaw);
         transform.position = konum;
+        CheckpointVer(AltindaUygunYer(out Vector3 yer) ? yer : eski);
         hiz = yeniHiz;
         Gec(Durum.Ucus);
     }

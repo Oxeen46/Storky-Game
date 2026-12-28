@@ -103,7 +103,7 @@ public partial class GorevYonetici
             ekran.SureVer(null);
             ekran.GostergeVer(null);
             if (kalan > 0f) break;
-            yield return Kararma(DegisKur, "gorev.7.alti", "gorev.yeniden");
+            yield return Basarisiz("gorev.7.alti", DegisKur);
         }
         ekran.Damgala("gorev.7.oldu");
         yield return new WaitForSeconds(4.5f);
@@ -117,7 +117,7 @@ public partial class GorevYonetici
         });
         yield return KonusmayaGit(janice, "gorev.janiceKonus");
         yield return Konus(false, (janice, "m7.janice.4"), (null, "m7.s.4"));
-        yield return Tamamlandi(7);
+        yield return Tamamlandi(7, true);
     }
 
     static string SeritliKundak(int no) => no == 0 ? "KirmiziKundak" : "MaviKundak";
@@ -240,7 +240,7 @@ public partial class GorevYonetici
         LeylekNpc patron = Yanina("Simone01", "AvluOmar", -1.6f), omar = Yanina("Omar01", "AvluOmar", 1.6f);
         yield return KonusmayaGit(janice, "gorev.8.don");
         yield return Konus(false, (null, "m8.s.2"), (patron, "m8.simone.rekor"), (omar, "m8.omar.3"), (janice, "m8.janice.merkez"), (patron, "m8.simone.tebrik"), (janice, "m8.janice.teftis"));
-        yield return Tamamlandi(8);
+        yield return Tamamlandi(8, false);
     }
 
     // Adlı yerin sağına (+) ya da soluna (-) koyar
@@ -303,7 +303,7 @@ public partial class GorevYonetici
             }
             HedefKapat();
             if (kacan <= sinir) { yield return new WaitForSeconds(1.6f); yield break; }
-            yield return Kararma(() => { foreach (ParasutluKundak k in hepsi) if (k != null) Destroy(k.gameObject); }, "gorev.8.cok", "gorev.yeniden");
+            yield return Basarisiz("gorev.8.cok", () => { foreach (ParasutluKundak k in hepsi) if (k != null) Destroy(k.gameObject); });
         }
     }
 
@@ -347,7 +347,7 @@ public partial class GorevYonetici
                     yield return null;
                     if (!Serbest || parkur.Bitti) continue;
                     basladi |= !Yerde;
-                    if (basladi) kalan -= Time.deltaTime;
+                    if (basladi && !Yaniyor) kalan -= Time.deltaTime;
                     MatematikParkuru.Soru s = parkur.sorular[parkur.No];
                     HedefGoster("gorev.9.soru", s.yer, 0f, 0f, parkur.No + 1, parkur.sorular.Length);
                     ekran.SoruVer(s.soru, kalan, kalan < 40f);
@@ -375,7 +375,7 @@ public partial class GorevYonetici
             HedefKapat();
             if (!kaldi) break;
             if (Yerde) yield return Konus(false, (mufettis, "m9.kaldi")); else ekran.Altyazi("kisi.mufettis", "m9.kaldi", 3f);
-            yield return Kararma(Kur, "gorev.9.kaldi", "gorev.yeniden");
+            yield return Basarisiz("gorev.9.kaldi", Kur);
         }
         ekran.Damgala("gorev.9.gecti");
         yield return new WaitForSeconds(1.6f);
@@ -383,9 +383,14 @@ public partial class GorevYonetici
 
         yield return OfiseGec(GeciciSil);
         yield return Konus(true, (null, "m8.storky.3"), (icSimone, "m9.simone.1a"), (null, "m8.storky.4"));
-        yield return Sayfalar("M8_Zarf");
+        // Gün sürer: sayfa bitince Storky fabrikanın önündedir
+        yield return Sayfalar("M8_Zarf", () =>
+        {
+            if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
+            StorkyKoy("FabrikaOnu");
+        });
         SahneyiBirak();
-        yield return Tamamlandi(9);
+        yield return Tamamlandi(9, false);
     }
 
     MatematikParkuru ParkurKur(int tur)

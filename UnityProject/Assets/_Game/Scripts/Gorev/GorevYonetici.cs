@@ -35,7 +35,7 @@ public partial class GorevYonetici : MonoBehaviour
     [SerializeField] Vector4 storkyOfiste = new Vector4(18.2f, 2.8f, -10.5f, 90f);
     [SerializeField] Vector4 janiceOfiste = new Vector4(18.1f, 2.8f, -9.2f, 115f);
 
-    [Tooltip("Son sürümde kapatılır: F8 (gamepad: sağ çubuğa bas) sıradaki göreve geçer.")]
+    [Tooltip("Son sürümde kapatılır: Shift + F8 sıradaki göreve geçer.")]
     [SerializeField] bool testSurumu = true;
 
     const string evSahnesi = "StorkyEviIc", fabrikaSahnesi = "FabrikaIc";
@@ -60,7 +60,6 @@ public partial class GorevYonetici : MonoBehaviour
     Vector3 ucusAyari;              // hizTavani, itmeTavani, itmeIvmesi (Fizzberry'den önceki)
     Vector2 vurusAyari;             // kanat vuruşunun yüksekliği (ağır yükten önceki)
     Vector4 staminaAyari;           // havuz ve maliyetler (emzik ödülünden önceki)
-    float gorevBasi;                // görevin başladığı an (Time.time)
     readonly List<GameObject> gizlenenler = new List<GameObject>();
 
     // Kurulum
@@ -102,12 +101,13 @@ public partial class GorevYonetici : MonoBehaviour
         Baslat(yarim ? adim / 10 * 10 : adim, yarim);
     }
 
-    void Baslat(int adim, bool avluya)
+    // dogrudan: Janice beklenmez, görev hemen başlar (baştan başlatma)
+    void Baslat(int adim, bool avluya, bool dogrudan = false)
     {
         StopAllCoroutines();
         Temizle();
+        ekran.TamamKapat();
         Simdi = adim;
-        gorevBasi = Time.time;
         model.sapka = Simdi >= avluAdimi;
         model.altinTuy = false;
         SapkaUygula();
@@ -116,7 +116,7 @@ public partial class GorevYonetici : MonoBehaviour
         oncekiYer = leylek.transform.position;
         if (avluya) StorkyKoy("AvluKonma");
         KalicilariKur();
-        if (Simdi != yok) StartCoroutine(Hikaye());
+        if (Simdi != yok) StartCoroutine(Hikaye(dogrudan));
     }
 
     // Görevden kalan her şey: karakter, kundak, gece, hız, yazılar
@@ -138,7 +138,7 @@ public partial class GorevYonetici : MonoBehaviour
         teslimKalibi = "BantKundagi01";
         donusIpucu = false;
         suren = null;
-        serbestGun = panoda = ilkEmzikAcik = false;
+        serbestGun = ilkEmzikAcik = gorevde = false;
         kartlar.Kapat();
         giris.yalnizBakis = giris.ziplamaKapali = giris.itmeKapali = giris.dikeyKapali = false;
         model.kundak = model.donakaldi = false;
@@ -154,6 +154,8 @@ public partial class GorevYonetici : MonoBehaviour
     void GeciciSil()
     {
         if (gecici != null) Destroy(gecici.gameObject);
+        if (kalan != null) Destroy(kalan.gameObject);
+        kalan = null;
         foreach (KonusmaNoktasi n in bekleyenNoktalar) if (n != null) Destroy(n);      // yarıda kalan işin kalıcı karakterdeki noktası
         bekleyenNoktalar.Clear();
         gecici = new GameObject("Gecici").transform;
@@ -170,9 +172,42 @@ public partial class GorevYonetici : MonoBehaviour
         OyunKaydi.GorevVer(yeni);
     }
 
-    // Hikâyenin sırası: görev · bildirme · sabah · serbest gün. Serbest günde ekranda hedef yoktur; işi Janice verir
-    IEnumerator Hikaye()
+    // Gündüz biten görevin kişileri ve eşyaları: oyuncunun gözü önünde silinmez, uzaklaşınca kalkar
+    Transform kalan;
+    const float kalanYakin = 45f, kalanUzak = 120f;
+
+    void KalaniBirak()
     {
+        gorevde = false;
+        if (kalan != null) Destroy(kalan.gameObject);
+        kalan = gecici;
+        kalan.name = "Kalan";
+        gecici = new GameObject("Gecici").transform;
+        gecici.SetParent(transform, false);
+    }
+
+    // Kameranın arkasında kalan ya da iyice uzaklaşılan kalkar
+    void KalanTemizle()
+    {
+        if (kalan == null) return;
+        Vector3 k = kamera.transform.position, bak = kamera.transform.forward;
+        foreach (Transform t in kalan)
+        {
+            float uzak = Yatay(t.position - leylek.transform.position);
+            if (uzak > kalanUzak || uzak > kalanYakin && Vector3.Dot(t.position - k, bak) < 0f) Destroy(t.gameObject);
+        }
+        if (kalan.childCount > 0) return;
+        Destroy(kalan.gameObject);
+        kalan = null;
+    }
+
+    // Aynı karakter iki yerde birden görünmesin
+    bool KalanVar(string ad) => kalan != null && kalan.Find(ad) != null;
+
+    // Hikâyenin sırası: görev · bildirme · (gece göreviyse sabah) · serbest gün. İşi Janice verir; serbest günde yönü gösterilir
+    IEnumerator Hikaye(bool dogrudan = false)
+    {
+        gorevde = dogrudan;
         if (Simdi == acilisAdimi) yield return Acilis();
         while (AnaMenu.Acik) yield return null;
         if (Simdi == fabrikaAdimi) yield return Gorev1Fabrika();
@@ -180,7 +215,8 @@ public partial class GorevYonetici : MonoBehaviour
         while (Simdi < hikayeBitti)
         {
             int no = Simdi / 10;
-            yield return AnaBekle(no);
+            if (!dogrudan) yield return AnaBekle(no);
+            dogrudan = false;
             yield return no switch
             {
                 2 => Gorev2(), 3 => Gorev3(), 4 => Gorev4(), 5 => Gorev5(), 6 => Gorev6(), 7 => Gorev7(), 8 => Gorev8(), 9 => Gorev9(), _ => Gorev10(),
@@ -189,30 +225,33 @@ public partial class GorevYonetici : MonoBehaviour
         // Hikâye bitti: yan görevler, emzikler ve mini oyunlar sürer; büyük teslimat yeniden oynanabilir
         while (true)
         {
-            yield return AnaBekle(anaSayisi);
+            if (!dogrudan) yield return AnaBekle(anaSayisi);
+            dogrudan = false;
             yield return Gorev10();
         }
     }
 
-    // Serbest gün: Janice fabrikanın önünde bekler. Konuşunca iş emri çıkar; "Sonra" denirse beklemeye döner
+    // Serbest gün: Janice fabrikanın önünde bekler. Onunla konuşmak görevi başlatır; ayrı bir onay yoktur (Safa, Oturum 50).
+    // Yalnızca hikâye bitince yeniden oynanan son görev sorulur
     IEnumerator AnaBekle(int no)
     {
-        bool tekrar = Simdi >= hikayeBitti, anlatildi = tekrar;
+        bool tekrar = Simdi >= hikayeBitti;
         serbestGun = true;
+        anaYeri = Yer("FabrikaJanice").position;
+        if (!tekrar && OyunKaydi.Takip == 0) OyunKaydi.TakipVer(anaKimlik);
+        while (KalanVar("Janice01") || KalanVar("Omar01")) yield return null;
         LeylekNpc janice = Kisi("Janice01", "FabrikaJanice"), omar = !tekrar && (no == 2 || no == 5 || no == 8) ? Kisi("Omar01", "FabrikaSimone") : null;
-        anaYeri = janice.transform.position;
         while (true)
         {
             yield return SerbestKonus(janice);
-            if (!anlatildi) yield return AnaTanis(no, janice, omar);
-            anlatildi = true;
+            if (!tekrar) { yield return AnaTanis(no, janice, omar); break; }
             bool basla = false;
-            yield return kartlar.IsEmri(no, tekrar, v => basla = v);
+            yield return kartlar.Sor("gorev." + no + ".ad", "tekrar.metin", "tekrar.evet", "tekrar.hayir", v => basla = v);
             if (basla) break;
         }
         serbestGun = false;
         OyunKaydi.TakipVer(0);
-        gorevBasi = Time.time;
+        BaslamaYeri();
     }
 
     // Bekleyen kişiyle konuşulmasını bekler; ekranda hedef göstermez
@@ -241,20 +280,30 @@ public partial class GorevYonetici : MonoBehaviour
     void Basladi(int no)
     {
         AdimaGec(Simdi >= hikayeBitti ? Simdi : no * 10 + 1);
-        ekran.Bildir("gorev.ust", "gorev." + no + ".ad", no, anaSayisi);
+        ekran.Bildir("gorev.ust", "gorev." + no + ".ad");
     }
 
-    // Görev bitti: kart, sonra evde sabah. Kayıt kartla birlikte ilerler
-    IEnumerator Tamamlandi(int no, bool sabah = true)
+    // Görev bitti: oyun durmaz, üstte büyük yazı çıkar. Yalnızca gece biten görevlerden sonra evde sabah olur (Safa, Oturum 50)
+    // eveGecildi: sabah sayfası görüldü, ekran siyah; yazı evde çıkar
+    IEnumerator Tamamlandi(int no, bool gece, bool eveGecildi = false)
     {
         HedefKapat();
+        gorevde = false;
         if (Simdi < hikayeBitti) AdimaGec(no * 10 + 10);
-        yield return kartlar.Tamamlandi(no, Time.time - gorevBasi, anaSayisi - no);
-        if (sabah) yield return Sabah();
+        if (eveGecildi) yield return Sabah();
+        ekran.TamamVer("tamam.ana", "gorev." + no + ".ad");
+        if (eveGecildi) yield break;
+        if (gece)
+        {
+            yield return new WaitForSeconds(GorevEkrani.tamamSuresi);
+            while (IcMekanGecisi.Mesgul) yield return null;
+            yield return Sabah();
+        }
+        else KalaniBirak();
     }
 
-    // Teslimattan sonra: "Bildirmeye dön?" Evet: ekran kararır, avluda. Hayır: uçarak döner
-    IEnumerator BildirmeyeDon(Action avluda = null, string yer = "AvluKonma")
+    // Teslimattan sonra: "Bildirmeye dön?" Evet: ekran kararır, bildirilecek yerde (fabrikanın önü). Hayır: uçarak döner
+    IEnumerator BildirmeyeDon(string yer = "FabrikaOnu")
     {
         HedefKapat();
         yield return new WaitForSeconds(0.4f);
@@ -262,20 +311,20 @@ public partial class GorevYonetici : MonoBehaviour
         yield return kartlar.Sor("don.baslik", "don.metin", "don.evet", "don.hayir", v => don = v);
         if (don)
         {
-            yield return Kararma(() => { StorkyKoy(yer); avluda?.Invoke(); });
+            yield return Kararma(() => StorkyKoy(yer));
             yield break;
         }
         yield return Donus("gorev.donus", true, yer);
-        avluda?.Invoke();
     }
 
     // Test: sıradaki görevin başı
     void Update()
     {
         IslerGuncelle();
+        KalanTemizle();
         if (!Serbest) return;
         var k = UnityEngine.InputSystem.Keyboard.current;
-        if (testSurumu && Simdi != yok && Simdi < hikayeBitti && k != null && k.f8Key.wasPressedThisFrame)
+        if (testSurumu && Simdi != yok && Simdi < hikayeBitti && k != null && k.shiftKey.isPressed && k.f8Key.wasPressedThisFrame)
         {
             if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
             int yeni = Simdi < 20 ? 20 : (Simdi / 10 + 1) * 10;
@@ -291,6 +340,8 @@ public partial class GorevYonetici : MonoBehaviour
     // Oyuncu oyunda: menü, sayfa, konuşma, kapı geçişi yok
     static bool Serbest => !AnaMenu.Acik && !GorevKartlari.Acik && !CizgiRoman.Acik && !Diyalog.Acik && !IcMekanGecisi.Mesgul && Time.timeScale > 0f;
     bool Yerde => leylek.AnlikDurum == LeylekHareket.Durum.Yerde;
+    // Çarptı, checkpoint'e dönüyor: bu sırada süre işlemez, gösterge dolmaz, kimse kaybetmez
+    bool Yaniyor => leylek.AnlikDurum == LeylekHareket.Durum.Kapaklanma;
 
     Transform Yer(string ad)
     {
@@ -486,7 +537,8 @@ public partial class GorevYonetici : MonoBehaviour
             yield break;
         }
         bool bitti = false;
-        giris.etkin = true;     // konuşma ya da çekimden gelince kapalıdır; sayfalar kapanınca bulduğu hâli geri verir
+        // Kart, menü ya da harita açıkken sayfa açılmaz; ikisi birden zamanı durdurup bırakamaz
+        while (GorevKartlari.Acik || Diyalog.Acik || CizgiRoman.Acik || AyarlarMenusu.Acik || HaritaEkrani.Mesgul || HaritaEkrani.Acik || HataBildirimi.Mesgul) yield return null;
         cizgiRoman.Oynat(veri, () =>
         {
             bitti = true;
@@ -512,6 +564,24 @@ public partial class GorevYonetici : MonoBehaviour
         giris.etkin = true;
         yield return ekran.PerdeKay(false, 0.45f);
         ekran.PerdeYazisi(null, null);
+    }
+
+    // Görevin bu aşaması kaybedildi: yeniden dene ya da vazgeç (Safa, Oturum 50). yeniden: ekran siyahken aşamayı baştan kurar.
+    // Çarpıp yanmak kayıp değildir; o durumda son checkpoint'ten kundakla sürülür
+    IEnumerator Basarisiz(string neden, Action yeniden)
+    {
+        HedefKapat();
+        while (Yaniyor) yield return null;
+        giris.etkin = false;
+        yield return new WaitForSeconds(0.5f);
+        bool tekrar = true;
+        yield return kartlar.Sor(suren != null ? "kayip.yanBaslik" : "kayip.baslik", neden, "kayip.tekrar", "kayip.vazgec", v => tekrar = v, true);
+        if (!tekrar)
+        {
+            Birak();
+            yield break;
+        }
+        if (yeniden != null) yield return Kararma(yeniden);
     }
 
     // Yerdeki kundağı alana kadar bekler

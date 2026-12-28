@@ -57,12 +57,12 @@ public class AyarlarMenusu : MonoBehaviour
     const int emzikToplami = 40, yanToplami = 16, anaToplami = 10;
     Label surenUst, surenAd, surenYer, surenAlt, emzikSayisi, yanSayisi, sapkaYazi, islerBaslik;
     VisualElement emzikDolu, yanDolu, sapkaBolumu, sapkalar;
-    Button isiBirak, takipDugmesi, seciliSatir, ilkSatir;
+    Button isiBirak, bastanBasla, takipDugmesi, seciliSatir, ilkSatir;
     ScrollView isListesi;
     VisualElement[] solDugmeler;
     VisualElement sonSol;       // orta ve sağdan sola dönünce gelinen düğme
     int seciliIs;               // listede altı açık iş (GorevYonetici kimliği; 0 yok)
-    bool birakOnayi;
+    bool birakOnayi, bastanOnayi;
 
     // FPS kaydırıcısı sürüklenirken diske her adımda yazılmaz
     IVisualElementScheduledItem fpsKayitIslemi;
@@ -389,7 +389,8 @@ public class AyarlarMenusu : MonoBehaviour
         isiBirak = kok.Q<Button>("isiBirak");
         islerBaslik = kok.Q<Label>("islerBaslik");
         isListesi = kok.Q<ScrollView>("isListesi");
-        solDugmeler = new VisualElement[] { devam, nasilDugme, grafikDugme, tuslarDugme, anaMenuDugme, cikis };
+        bastanBasla = kok.Q<Button>("bastanBasla");
+        solDugmeler = new VisualElement[] { devam, bastanBasla, nasilDugme, grafikDugme, tuslarDugme, anaMenuDugme, cikis };
         sonSol = devam;
 
         surenUst.text = Metinler.Al("kart.menu.suren");
@@ -398,6 +399,8 @@ public class AyarlarMenusu : MonoBehaviour
 
         Tikla(isiBirak, IsiBirak);
         isiBirak.RegisterCallback<FocusOutEvent>(_ => BirakOnayiVer(false));
+        Tikla(bastanBasla, BastanBasla);
+        bastanBasla.RegisterCallback<FocusOutEvent>(_ => BastanOnayiVer(false));
         kok.RegisterCallback<NavigationMoveEvent>(AnaGezinme, TrickleDown.TrickleDown);
     }
 
@@ -415,6 +418,8 @@ public class AyarlarMenusu : MonoBehaviour
         SapkalariKur();
         Goster(isiBirak, GorevYonetici.Birakilir);
         BirakOnayiVer(false);
+        Goster(bastanBasla, GorevYonetici.BastanBaslar);
+        BastanOnayiVer(false);
 
         seciliIs = 0;
         ListeKur(liste);
@@ -451,11 +456,10 @@ public class AyarlarMenusu : MonoBehaviour
         }
         GorevYonetici.ListeSatiri s = liste[sira];
         surenAd.text = s.ad;
-        surenYer.text = Metinler.Al("kart.menu.grup." + GorevKartlari.Grup(s.tur)) + " · " + s.yer;
+        surenYer.text = Metinler.Al("kart.menu.grup." + GorevKartlari.Grup(s.tur)) + (string.IsNullOrEmpty(s.yer) ? "" : " · " + s.yer);
 
         // Ne yapılacağı metin tablosundan; yoksa listedeki alt yazı
         string anahtar = s.tur == GorevYonetici.IsTuru.Ana ? "gorev." + Mathf.Clamp(GorevYonetici.Aktif.Simdi / 10, 1, anaToplami) + ".yap"
-            : s.tur == GorevYonetici.IsTuru.Gece ? "pano.yap"
             : s.tur == GorevYonetici.IsTuru.Mini ? "mini." + (s.kimlik - GorevYonetici.miniTabani) + ".ne"
             : "yan." + (s.kimlik - GorevYonetici.yanTabani) + ".yap";
         surenAlt.text = Metinler.Bul(anahtar) ?? s.alt;
@@ -493,10 +497,34 @@ public class AyarlarMenusu : MonoBehaviour
             return;
         }
         GorevYonetici.Birak();
-        // Bırakma girdiyi açar; onay basışı zıplatmasın diye menü kapanışı geri versin
+        GorevdenCik();
+    }
+
+    // Görevi baştan başlatma da iki basışla onaylanır
+    void BastanBasla()
+    {
+        if (!bastanOnayi)
+        {
+            BastanOnayiVer(true);
+            return;
+        }
+        GorevYonetici.BastanBaslat();
+        GorevdenCik();
+    }
+
+    // Onay basışı zıplatmasın diye girdiyi menü kapanışı geri verir
+    void GorevdenCik()
+    {
         if (GirisBul()) giris.etkin = false;
         saklananGirisEtkin = true;
         Kapat();
+    }
+
+    void BastanOnayiVer(bool onay)
+    {
+        bastanOnayi = onay;
+        bastanBasla.text = Metinler.Al(onay ? "kart.menu.bastanOnay" : GorevYonetici.YanSuruyor ? "kart.menu.bastanYan" : "kart.menu.bastan");
+        bastanBasla.EnableInClassList("bastan-onay", onay);
     }
 
     void BirakOnayiVer(bool onay)
@@ -636,8 +664,13 @@ public class AyarlarMenusu : MonoBehaviour
         if (i >= 0)
         {
             sonSol = odakli;
-            if (yukari) return solDugmeler[Mathf.Max(0, i - 1)];
-            if (asagi) return solDugmeler[Mathf.Min(solDugmeler.Length - 1, i + 1)];
+            if (yukari || asagi)
+            {
+                // Gizli düğme atlanır
+                for (int s = i + (yukari ? -1 : 1); s >= 0 && s < solDugmeler.Length; s += yukari ? -1 : 1)
+                    if (!solDugmeler[s].ClassListContains("gizli")) return solDugmeler[s];
+                return odakli;
+            }
             return sag ? OrtaGiris() ?? SagGiris() : null;
         }
 

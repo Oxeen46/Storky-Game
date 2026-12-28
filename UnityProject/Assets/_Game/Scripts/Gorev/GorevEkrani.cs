@@ -12,10 +12,11 @@ public class GorevEkrani : MonoBehaviour
     [Tooltip("İşaretin ekran kenarından en az uzaklığı (1080p pikseli).")]
     [SerializeField] float kenarPayi = 90f;
     [SerializeField] float bildirimSuresi = 3.6f;
+    public const float tamamSuresi = 5f;
 
     // Öğeler
-    VisualElement kok, hedef, isaret, isaretOk, bildirim, ipucu, diyalog, fis, kenar, altyazi, perde;
-    Label hedefYazi, isaretYazi, bildirimUst, bildirimAd, diyalogMetin, diyalogAd, sureYazi, fisYazi, damga, altyaziAd, altyaziMetin, perdeUst, perdeAlt;
+    VisualElement kok, hedef, isaret, isaretOk, bildirim, tamam, tamamSerit, ipucu, diyalog, fis, kenar, altyazi, perde;
+    Label hedefYazi, isaretYazi, bildirimUst, bildirimAd, diyalogMetin, diyalogAd, sureYazi, fisYazi, damga, altyaziAd, altyaziMetin, perdeUst, perdeAlt, tamamAd, tamamYazi;
     VisualElement gosterge, gostergeDolu, puan, emzik, cerceve, cerceveResim, soru;
     Label gostergeYazi, puanUst, puanSayi, emzikYazi, soruSure, soruYazi, buyuk;
     readonly Label[] dunyaYazilari = new Label[4];
@@ -24,7 +25,7 @@ public class GorevEkrani : MonoBehaviour
     // Durum
     bool hedefVar, isaretVar;
     Vector3 hedefKonum;
-    float ipucuGorunum, bildirimZamani = float.NegativeInfinity;
+    float tamamGecen = float.PositiveInfinity, ipucuGorunum, bildirimZamani = float.NegativeInfinity;
     string ipucuAnahtar, cizilenIpucu;
     bool cizilenGamepad;
     int yazilanMetre = -1, yazilanSure = -1;
@@ -45,6 +46,11 @@ public class GorevEkrani : MonoBehaviour
         bildirim = kok.Q<VisualElement>("bildirim");
         bildirimUst = kok.Q<Label>("bildirimUst");
         bildirimAd = kok.Q<Label>("bildirimAd");
+        tamam = kok.Q<VisualElement>("tamam");
+        tamamSerit = kok.Q<VisualElement>("tamamSerit");
+        tamamAd = kok.Q<Label>("tamamAd");
+        tamamYazi = kok.Q<Label>("tamamYazi");
+        Goster(tamam, false);
         ipucu = kok.Q<VisualElement>("ipucu");
         diyalog = kok.Q<VisualElement>("diyalog");
         diyalogMetin = kok.Q<Label>("diyalogMetin");
@@ -113,6 +119,17 @@ public class GorevEkrani : MonoBehaviour
         bildirimAd.style.fontSize = Mathf.Clamp(2300f / Mathf.Max(1, bildirimAd.text.Length), 64f, 120f);
         bildirimZamani = Time.time;
     }
+
+    // Görev bitti: üst ortada görevin adı ve büyük yazı. Oyun durmaz; Temizle bunu silmez (serbest güne geçerken de okunur)
+    public void TamamVer(string yazi, string ad)
+    {
+        tamamYazi.text = Metinler.Al(yazi);
+        tamamAd.text = Metinler.Al(ad);
+        tamamGecen = 0f;
+        bildirimZamani = float.NegativeInfinity;
+    }
+
+    public void TamamKapat() => tamamGecen = float.PositiveInfinity;
 
     // Süre (sn); null kapatır. acil: kırmızı
     public void SureVer(float? saniye, bool acil = false)
@@ -217,7 +234,7 @@ public class GorevEkrani : MonoBehaviour
 
     // Siyah perde: hemen ya da yumuşak; üstünde iki satır yazı olabilir. Menü dışında her şeyi örter
     public bool PerdeKapali => perdeGucu >= 1f;
-    public void PerdeHemen(bool kapali) => PerdeVer(kapali ? 1f : 0f);
+    public void PerdeHemen(bool kapali) { AcilaniBirak(); PerdeVer(kapali ? 1f : 0f); }
 
     public void PerdeYazisi(string ust, string alt)
     {
@@ -225,8 +242,33 @@ public class GorevEkrani : MonoBehaviour
         perdeAlt.text = alt == null ? "" : Metinler.Al(alt);
     }
 
+    // Perde kapalıyken çağrılır, kendi açılır; bu sırada başka bir perde işi başlarsa ona bırakır
+    Coroutine acilan;
+    public void PerdeAcil(float saniye)
+    {
+        PerdeHemen(true);
+        acilan = StartCoroutine(Ac());
+        System.Collections.IEnumerator Ac()
+        {
+            for (int i = 0; i < 4; i++) yield return null;
+            while (perdeGucu > 0f)
+            {
+                PerdeVer(Mathf.MoveTowards(perdeGucu, 0f, Mathf.Min(Time.unscaledDeltaTime, 0.05f) / saniye));
+                yield return null;
+            }
+            acilan = null;
+        }
+    }
+
+    void AcilaniBirak()
+    {
+        if (acilan != null) StopCoroutine(acilan);
+        acilan = null;
+    }
+
     public System.Collections.IEnumerator PerdeKay(bool kapat, float saniye)
     {
+        AcilaniBirak();
         while (perdeGucu != (kapat ? 1f : 0f))
         {
             PerdeVer(Mathf.MoveTowards(perdeGucu, kapat ? 1f : 0f, Mathf.Min(Time.unscaledDeltaTime, 0.05f) / saniye));
@@ -317,10 +359,11 @@ public class GorevEkrani : MonoBehaviour
         if (puan.style.top != ust) puan.style.top = ust;
 
         bool serbest = !Diyalog.Acik && !IcMekanGecisi.Mesgul;
-        Goster(hedef, hedefVar && serbest);
+        Goster(hedef, hedefVar && serbest && tamamGecen >= tamamSuresi);
         IsaretCiz(serbest);
         IpucuCiz(serbest);
         BildirimCiz(serbest);
+        TamamCiz(serbest);
         DigerleriniCiz(serbest);
     }
 
@@ -439,6 +482,22 @@ public class GorevEkrani : MonoBehaviour
         l.AddToClassList(sinif);
         ipucu.Add(l);
         return l;
+    }
+
+    // Şerit ortadan iki yana açılır, yazı üstüne oturur
+    void TamamCiz(bool serbest)
+    {
+        bool acik = serbest && perdeGucu <= 0f && tamamGecen < tamamSuresi;
+        Goster(tamam, acik);
+        if (!acik) return;
+        tamamGecen += Mathf.Min(Time.deltaTime, 0.05f);
+        float t = tamamGecen, ac = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / 0.35f), 3f), yazi = Mathf.Clamp01((t - 0.15f) / 0.3f);
+        tamam.style.opacity = Mathf.Clamp01((tamamSuresi - t) / 0.6f);
+        tamamSerit.style.scale = new Scale(new Vector2(ac, 1f));
+        tamamYazi.style.opacity = yazi;
+        float b = 1f + 0.55f * Mathf.Pow(1f - yazi, 3f) + 0.05f * Mathf.Sin(Mathf.Clamp01((t - 0.45f) / 0.35f) * Mathf.PI);
+        tamamYazi.style.scale = new Scale(new Vector2(b, b));
+        tamamAd.style.opacity = Mathf.Clamp01((t - 0.4f) / 0.3f);
     }
 
     void BildirimCiz(bool serbest)

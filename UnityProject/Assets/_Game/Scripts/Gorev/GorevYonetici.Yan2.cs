@@ -568,9 +568,9 @@ public partial class GorevYonetici
             ekran.SureVer(Mathf.Max(0f, kalan), kalan < 10f);
             if (kalan > 0f) continue;
 
-            // Süre doldu: hemen baştan
-            ekran.Bildir("yan.10.h.doldu.ust", "yan.10.h.doldu");
-            yield return Kararma(() =>
+            // Süre doldu
+            ekran.SureVer(null);
+            yield return Basarisiz("yan.10.h.doldu", () =>
             {
                 leylek.HavayaKoy(basla, yon, 12f);
                 kamera.IsinlanmayaUy(yon);

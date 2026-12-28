@@ -52,6 +52,14 @@
             <ui:Label name="bildirimUst" class="gv-bildirim-ust" picking-mode="Ignore" />
             <ui:Label name="bildirimAd" class="gv-bildirim-ad" picking-mode="Ignore" />
         </ui:VisualElement>
+        <ui:VisualElement name="tamam" class="gv-tamam" picking-mode="Ignore">
+            <ui:VisualElement name="tamamSerit" class="gv-tamam-serit" picking-mode="Ignore">
+                <ui:VisualElement class="gv-tamam-cizgi" picking-mode="Ignore" />
+                <ui:VisualElement class="gv-tamam-cizgi gv-tamam-cizgi-alt" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="tamamAd" class="gv-tamam-ad" picking-mode="Ignore" />
+            <ui:Label name="tamamYazi" class="gv-tamam-yazi" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="ipucu" class="gv-ipucu" picking-mode="Ignore" />
         <ui:VisualElement name="diyalog" class="gv-diyalog" picking-mode="Ignore">
             <ui:VisualElement class="gv-kutu" picking-mode="Ignore">

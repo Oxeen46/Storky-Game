@@ -4,15 +4,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Oyundaki bütün işlerin listesi: 16 yan görev, 4 mini oyun ve gece teslimatı. Kim verir, nerede durur, ne zaman açılır, bitince ne kalır.
-// Yan görev: verenle konuşulur (tanis) → kart çıkar → oynanır (oyun) → bitti kartı → serbest güne dönülür. Yan görevler gündüzdür ve yalnızca serbest günde başlar.
+// Oyundaki bütün işlerin listesi: 16 yan görev ve 4 mini oyun. Kim verir, nerede durur, ne zaman açılır, bitince ne kalır.
+// Yan görev: verenle konuşulur (tanis) → kart çıkar → oynanır (oyun) → üstte bitti yazısı → serbest güne dönülür. Yan görevler gündüzdür ve yalnızca serbest günde başlar.
 // Duraklatma ekranındaki görev listesi, "Takip et" ve haritadaki işaretler buradan okunur.
 public partial class GorevYonetici
 {
-    public enum IsTuru { Ana, Gece, Pano, Acik, Ada, Mini }
+    public enum IsTuru { Ana, Pano, Acik, Ada, Mini }
 
-    // Kimlikler: ana görev 1, gece teslimatı 2, yan görev 10 + no, mini oyun 31-34
-    public const int anaKimlik = 1, geceKimlik = 2, yanTabani = 10, miniTabani = 31;
+    // Kimlikler: ana görev 1, yan görev 10 + no, mini oyun 31-34
+    public const int anaKimlik = 1, yanTabani = 10, miniTabani = 31;
 
     // Bir iş. Metinleri "yan.<no>.ad/.yer/.ne/.yap/.kural/.sonra" ya da "mini.<no>.…" anahtarlarındadır
     class Is
@@ -114,8 +114,8 @@ public partial class GorevYonetici
         if (Simdi == yok || AnaMenu.Acik) return;
         PanoGuncelle();
         EmzikGuncelle();
-        bool uygun = serbestGun && suren == null && Serbest && !IcMekanGecisi.Iceride && GunSaati.Simdi == GunSaati.Vakit.Gunduz;
-        if (uygun) TakipGoster();
+        bool bosta = serbestGun && suren == null && Serbest, uygun = bosta && !IcMekanGecisi.Iceride && GunSaati.Simdi == GunSaati.Vakit.Gunduz;
+        if (bosta) TakipGoster();       // içerideyken önce kapı gösterilir
         if (Time.time >= isTaramasi)
         {
             isTaramasi = Time.time + 0.5f;
@@ -156,52 +156,126 @@ public partial class GorevYonetici
         StopAllCoroutines();
         Temizle();
         suren = i;
-        gorevBasi = Time.time;
+        AlinanYer();
         StartCoroutine(IsAkisi(i));
     }
 
-    IEnumerator IsAkisi(Is i)
+    // bastan: görev baştan başlatıldı; konuşma ve kart atlanır
+    IEnumerator IsAkisi(Is i, bool bastan = false)
     {
         GameObject g = VerenBul(i);
         Canli veren = g != null ? g.GetComponent<Canli>() : null;
+        bool bitti = false;
         if (i.tur == IsTuru.Mini) yield return i.oyun(veren);
         else
         {
             // Panodan alınan işte önce verene gidilir; kart panoda görülmüştür
-            bool basla = i.tur == IsTuru.Pano;
-            if (basla) yield return KonusmayaGit(veren, "yan.git");
-            yield return i.tanis(veren);
+            bool basla = i.tur == IsTuru.Pano || bastan;
+            if (basla && !bastan) yield return KonusmayaGit(veren, "yan.git");
+            if (!bastan) yield return i.tanis(veren);
             if (!basla) yield return kartlar.YanKart(i.no, v => basla = v);
             if (basla)
             {
                 OyunKaydi.TakipVer(0);
-                gorevBasi = Time.time;
+                BaslamaYeri();
                 ekran.Bildir("yan.ust", i.Metin("ad"));
                 yield return i.oyun(veren);
                 HedefKapat();
                 bool ilk = !i.Bitti;
                 OyunKaydi.YanVer(i.no);
                 if (ilk) KaliciUygula(i);
-                yield return kartlar.YanBitti(i.no, Time.time - gorevBasi, OyunKaydi.YanSayisi);
+                bitti = true;
             }
         }
         Temizle();
+        if (bitti) ekran.TamamVer("tamam.yan", i.Metin("ad"));
         StartCoroutine(Hikaye());
     }
 
-    // Süren işi bırakır: yan işte bulunduğu yerde kalır, ana görevde görev avluda baştan bekler
-    public static bool Birakilir => Aktif != null && (Aktif.suren != null || Aktif.panoda || Aktif.Simdi > 20 && Aktif.Simdi < hikayeBitti && Aktif.Simdi % 10 != 0 && !Aktif.serbestGun || Aktif.Simdi >= hikayeBitti && !Aktif.serbestGun);
+    // Bırakma ve baştan başlatma
 
+    // Görevin alındığı ve oynanmaya başladığı yer (yerde, dışarıda). Vazgeçince ilkine, baştan başlatınca ikincisine dönülür
+    Vector4? alinanYer, baslamaYeri;
+    bool gorevde;       // görevin oynanan kısmı sürüyor
+
+    void AlinanYer()
+    {
+        baslamaYeri = null;
+        if (!IcMekanGecisi.Iceride && Yerde) alinanYer = new Vector4(leylek.transform.position.x, leylek.transform.position.y, leylek.transform.position.z, leylek.Yaw);
+        else alinanYer = null;
+    }
+
+    void BaslamaYeri()
+    {
+        gorevde = true;
+        if (suren == null) AlinanYer();
+        baslamaYeri = !IcMekanGecisi.Iceride && Yerde ? new Vector4(leylek.transform.position.x, leylek.transform.position.y, leylek.transform.position.z, leylek.Yaw) : alinanYer;
+    }
+
+    void DonusYerineKoy(Vector4? yer)
+    {
+        if (yer is Vector4 y) StorkyKoy(new Vector3(y.x, y.y, y.z), y.w);
+        else StorkyKoy("FabrikaOnu");
+    }
+
+    public static bool Birakilir => Aktif != null && (Aktif.suren != null || Aktif.gorevde);
+    public static bool YanSuruyor => Aktif != null && Aktif.suren != null;
+    public static bool BastanBaslar => Aktif != null && (Aktif.gorevde && Aktif.suren?.tur != IsTuru.Mini || Aktif.Simdi == avluAdimi);
+
+    // Vazgeçme: görev alınmamış hâline döner, Storky onu aldığı yerdedir
     public static void Birak()
     {
         if (!Birakilir) return;
         GorevYonetici y = Aktif;
-        bool yerinde = y.suren != null && !y.panoda;
-        y.panoda = false;
-        if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
         int adim = y.Simdi >= hikayeBitti ? hikayeBitti : y.Simdi / 10 * 10;
-        if (adim != y.Simdi) OyunKaydi.GorevVer(adim);
-        y.Baslat(adim, !yerinde);
+        y.PerdeArkasinda(() =>
+        {
+            if (adim != y.Simdi) OyunKaydi.GorevVer(adim);
+            y.Baslat(adim, false);
+            y.DonusYerineKoy(y.alinanYer);
+        });
+    }
+
+    // Süren görevi baştan başlatır; konuşma ve kart yinelenmez
+    public static void BastanBaslat()
+    {
+        if (!BastanBaslar) return;
+        GorevYonetici y = Aktif;
+        Is i = y.suren;
+        Vector4? yer = y.baslamaYeri;
+        y.PerdeArkasinda(() =>
+        {
+            if (i != null)
+            {
+                y.Temizle();
+                y.DonusYerineKoy(yer);
+                y.suren = i;
+                y.StartCoroutine(y.IsAkisi(i, true));
+                return;
+            }
+            bool avlu = y.Simdi == avluAdimi;
+            y.Baslat(y.Simdi >= hikayeBitti ? hikayeBitti : avlu ? avluAdimi : y.Simdi / 10 * 10, avlu, !avlu);
+            if (avlu) return;
+            y.DonusYerineKoy(yer);
+            y.baslamaYeri = yer;
+        });
+    }
+
+    // Süren her şeyi durdurur, ekranı karartır, işi siyahın arkasında yapar
+    void PerdeArkasinda(Action is_)
+    {
+        StopAllCoroutines();
+        StartCoroutine(Akis());
+        IEnumerator Akis()
+        {
+            diyalog.Kapat();
+            kartlar.Kapat();
+            ekran.PerdeYazisi(null, null);
+            for (Coroutine k = StartCoroutine(ekran.PerdeKay(true, 0.3f)); !ekran.PerdeKapali;) { giris.etkin = false; yield return null; }
+            if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
+            is_();          // buradaki Temizle ve Baslat bu akışı da durdurur; perdeyi ekran kendisi açar
+            ekran.PerdeAcil(0.5f);
+        }
     }
 
     // Takip edilen işin yönü
@@ -218,7 +292,6 @@ public partial class GorevYonetici
         yer = default;
         ad = null;
         if (kimlik == anaKimlik) { yer = anaYeri; ad = "gorev.janice"; return serbestGun; }
-        if (kimlik == geceKimlik) { yer = Yer("AvluPano").position; ad = "pano.git"; return BitenAna >= panoAcilisi; }
         Is i = Array.Find(Isler, x => x.Kimlik == kimlik);
         if (i == null || !AcikMi(i) || i.Bitti) return false;
         yer = IsYeri(i);
@@ -252,11 +325,9 @@ public partial class GorevYonetici
         l.Add(new ListeSatiri
         {
             kimlik = anaKimlik, tur = IsTuru.Ana, bitti = hepsi, takipte = takip == anaKimlik, takipEdilir = y.serbestGun,
-            ad = Metinler.Al("gorev." + no + ".ad"), yer = no + " / " + anaSayisi,
+            ad = Metinler.Al("gorev." + no + ".ad"), yer = "",
             alt = Metinler.Al(hepsi ? "liste.yeniden" : y.serbestGun ? "liste.janice" : "liste.suruyor"),
         });
-        if (y.suren == null && BitenAna >= panoAcilisi)
-            l.Add(new ListeSatiri { kimlik = geceKimlik, tur = IsTuru.Gece, takipte = takip == geceKimlik, takipEdilir = y.serbestGun, ad = Metinler.Al("pano.ad"), yer = Metinler.Al("pano.yer"), alt = y.panoda ? Metinler.Al("liste.suruyor") : string.Format(Metinler.Al("pano.sayi"), OyunKaydi.Teslimat) });
         foreach (Is i in y.Isler)
         {
             if (!y.AcikMi(i)) continue;
@@ -278,7 +349,7 @@ public partial class GorevYonetici
     }
 
     // Panodaki işler
-    List<ListeSatiri> PanoListesi() => Liste().FindAll(s => s.tur == IsTuru.Gece || s.tur == IsTuru.Pano && !s.bitti);
+    List<ListeSatiri> PanoListesi() => Liste().FindAll(s => s.tur == IsTuru.Pano && !s.bitti);
 
     // Harita: süren işin hedefi ayrı gösterilir (HaritaHedefi); bunlar başlanabilecek işlerdir
     public struct HaritaIsareti
@@ -304,7 +375,7 @@ public partial class GorevYonetici
         if (y == null || !y.serbestGun) return;
         int takip = OyunKaydi.Takip;
         l.Add(new HaritaIsareti { yer = y.anaYeri, tur = IsTuru.Ana, ad = Metinler.Al("gorev." + Mathf.Clamp(y.Simdi / 10, 1, anaSayisi) + ".ad"), takipte = takip == anaKimlik });
-        if (BitenAna >= panoAcilisi) l.Add(new HaritaIsareti { yer = y.Yer("AvluPano").position, tur = IsTuru.Pano, ad = Metinler.Al("pano.panosu"), takipte = takip == geceKimlik });
+        if (BitenAna >= panoAcilisi) l.Add(new HaritaIsareti { yer = y.Yer("AvluPano").position, tur = IsTuru.Pano, ad = Metinler.Al("pano.panosu") });
         foreach (Is i in y.Isler)
             if (i.tur != IsTuru.Pano && y.AcikMi(i) && !i.Bitti) l.Add(new HaritaIsareti { yer = y.IsYeri(i), tur = i.tur, ad = Metinler.Al(i.Metin("ad")), takipte = takip == i.Kimlik });
         y.EmzikIsaretleri(l);

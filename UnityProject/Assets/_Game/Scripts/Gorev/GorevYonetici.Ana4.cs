@@ -73,7 +73,7 @@ public partial class GorevYonetici
             yield return Teslim("Kapi9", "gorev.10.teslim", "adres.9", () => { Dur(); Destroy(avcilar.gameObject); }, "gorev.teslim", () => kalan <= 0f);
             if (kalan > 0f) break;
             Dur();
-            yield return Kararma(GeceKur, "gorev.10.safak", "gorev.yeniden");
+            yield return Basarisiz("gorev.10.safak", GeceKur);
         }
 
         // Başkan kapıyı açar; şafak söker. Avcı yok, süre yok: eve uçuş
@@ -98,6 +98,7 @@ public partial class GorevYonetici
         yield return son switch { 1 => Son1(bekleyen), 2 => Son2(), 3 => Son3(kalabalik), _ => Son4(kalabalik) };
 
         // Şapka, sonuç kartı ve serbest dünya
+        gorevde = false;
         OyunKaydi.SonVer(son);
         SapkaUygula();
         model.altinTuy = false;

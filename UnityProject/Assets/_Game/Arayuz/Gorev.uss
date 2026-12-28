@@ -125,6 +125,57 @@
     text-shadow: 6px 7px 0 rgb(18, 21, 33);
 }
 
+/* Görev bitti: üst ortada, oyun sürerken */
+.gv-tamam {
+    position: absolute;
+    top: 70px;
+    align-self: center;
+    align-items: center;
+    padding: 18px 150px 14px 150px;
+}
+
+.gv-tamam-serit {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 10px;
+    background-color: rgba(18, 21, 33, 0.86);
+}
+
+.gv-tamam-cizgi {
+    position: absolute;
+    left: 26px;
+    right: 26px;
+    top: 8px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: rgb(255, 214, 72);
+}
+
+.gv-tamam-cizgi-alt {
+    top: auto;
+    bottom: 8px;
+}
+
+.gv-tamam .gv-tamam-ad {
+    font-size: 36px;
+    letter-spacing: 2px;
+    color: rgb(255, 250, 236);
+}
+
+.gv-tamam .gv-tamam-yazi {
+    margin-top: -4px;
+    font-size: 108px;
+    letter-spacing: 5px;
+    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    color: rgb(255, 214, 72);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(18, 21, 33);
+    text-shadow: 5px 6px 0 rgb(18, 21, 33);
+}
+
 /* İpucu: alt orta, tuş ve yazı */
 .gv-ipucu {
     position: absolute;

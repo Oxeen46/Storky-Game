@@ -76,12 +76,12 @@ public static class MetinlerAna
         ["m1.omar.yatis"] = "Last one's tight. Roll on your side and think thin thoughts.",
         ["m1.omar.yat"] = "Almost! Come around and try again.",
         ["m1.storky.emzik"] = "What's that? A pacifier? Up here?",
-        ["m1.omar.bitti"] = "See? Nobody dropped, nobody cried. You're a courier now, brozingo. Go get some sleep. The real work starts tomorrow night.",
+        ["m1.omar.bitti"] = "See? Nobody dropped, nobody cried. You're a courier now, brozingo. Go see Janice at the factory. She has your first real delivery.",
 
         // Görev 2
         ["gorev.2.bul"] = "Find the house with all three signs",
         ["adres.2"] = "Blue balloon, lemon tree, hammock\nCentral Villas, Villamar",
-        ["m2.janice.1"] = "Morning, sweetie. Your first delivery is tonight. The other island, Villamar.",
+        ["m2.janice.1"] = "There you are, sweetie. Your first delivery is tonight. The other island, Villamar.",
         ["m2.s.1"] = "The human island.",
         ["m2.janice.2"] = "There are three signs on the slip. A blue balloon, a lemon tree, a hammock. The house with all three is ours.",
         ["m2.s.2"] = "Aren't they surprised to find a baby at the door?",

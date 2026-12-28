@@ -256,8 +256,6 @@ public static class BolumKur
         belge.sortingOrder = 5;
         var s = new SerializedObject(cr);
         s.FindProperty("murekkep").objectReferenceValue = mat;
-        var d = s.FindProperty("denemeler"); d.arraySize = veriler.Count;
-        for (int i = 0; i < veriler.Count; i++) d.GetArrayElementAtIndex(i).objectReferenceValue = veriler[i];
         s.ApplyModifiedPropertiesWithoutUndo();
         AssetDatabase.SaveAssets();
         EditorSceneManager.MarkSceneDirty(cr.gameObject.scene);

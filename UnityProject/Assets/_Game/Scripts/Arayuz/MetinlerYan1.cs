@@ -143,6 +143,7 @@ public static class MetinlerYan1
         ["yan.6.s5"] = "Fine. Somebody carry me to the cafeteria and I'll buy.",
         ["yan.6.s6"] = "I won. Give me two minutes to be happy about it.",
         ["yan.6.h.rovans"] = "Rematch. Right now. Before I remember how tired I am.",
+        ["yan.6.h.kaybettin"] = "Omar got back first",
         ["yan.6.h.basla"] = "Go!",
         ["yan.6.h.fener"] = "Fly around the lighthouse",
         ["yan.6.h.avlu"] = "Land in the yard before Omar",

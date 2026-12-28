@@ -6,8 +6,8 @@ public static class BotAc
     public static string Ana(string a) // "adim;hiz;dur"  dur: bu adıma gelince biter
     {
         var p = a.Split(';'); var y = GorevYonetici.Aktif; int adim = int.Parse(p[0]);
-        Kapa();
-        if (adim > 0) { OyunKaydi.GorevVer(adim); typeof(GorevYonetici).GetMethod("Baslat", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(y, new object[] { adim, adim >= 20 }); }
+        Kapa(); if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
+        if (adim > 0) { OyunKaydi.GorevVer(adim); typeof(GorevYonetici).GetMethod("Baslat", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(y, new object[] { adim, adim >= 20, false }); }
         var b = new GameObject("BOT").AddComponent<Bot>(); UnityEngine.Object.DontDestroyOnLoad(b.gameObject);
         b.hiz = float.Parse(p[1], System.Globalization.CultureInfo.InvariantCulture); b.dur = int.Parse(p[2]); if (p.Length > 3) b.yan = int.Parse(p[3]);
         return "bot basladi";
@@ -16,7 +16,7 @@ public static class BotAc
     {
         var p = a.Split(';'); var y = GorevYonetici.Aktif; Kapa();
         var M = typeof(GorevYonetici); const BindingFlags F = BindingFlags.NonPublic | BindingFlags.Instance;
-        if (y.Simdi != 110) { OyunKaydi.GorevVer(110); M.GetMethod("Baslat", F).Invoke(y, new object[] { 110, true }); }
+        if (y.Simdi != 110) { OyunKaydi.GorevVer(110); M.GetMethod("Baslat", F).Invoke(y, new object[] { 110, true, false }); }
         var isler = (Array)M.GetProperty("Isler", F).GetValue(y); object bu = null;
         foreach (var i in isler) if ((int)i.GetType().GetProperty("Kimlik").GetValue(i) == int.Parse(p[0])) bu = i;
         var b = new GameObject("BOT").AddComponent<Bot>(); b.hiz = float.Parse(p[1], System.Globalization.CultureInfo.InvariantCulture); b.dur = 999; b.yan = int.Parse(p[0]);
@@ -231,7 +231,7 @@ public class Bot : MonoBehaviour
         }
         if (hy == null || Al<bool>(y, "serbestGun") )
         {
-            if (Al<bool>(y, "serbestGun")) { var jn = noktalar.OfType<KonusmaNoktasi>().FirstOrDefault(n => n.name.StartsWith("Janice")); if (jn != null) { Yanina(jn.transform); jn.Etkiles(); } return; }
+            if (Al<bool>(y, "serbestGun")) { var jn = noktalar.OfType<KonusmaNoktasi>().FirstOrDefault(n => n.name.StartsWith("Janice")); if (jn != null) { Yanina(jn.transform); jn.Etkiles(); } else Kon(Al<Vector3>(y, "anaYeri") + new Vector3(-6f, 0f, -4f), 0f); return; }
             string gizli = hedef.text.Contains("three signs") ? "Kapi3" : hedef.text.Contains("mustard") ? "Kapi6" : null;
             if (gizli == null) return; hy = Kapi(gizli);
         }

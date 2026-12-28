@@ -39,7 +39,7 @@ public partial class GorevYonetici
             if (gosterge < 1f) break;
             StopCoroutine(bakan);
             ekran.GostergeVer(null);
-            yield return Kararma(() => { Vector3 p = Ust(2236f, -352f); StorkyKoy(p, 300f); }, "gorev.4.gordu", "gorev.yeniden");
+            yield return Basarisiz("gorev.4.gordu", () => StorkyKoy(Ust(2236f, -352f), 300f));
         }
         teslimKalibi = "BantKundagi01";
         AgirYuk(false);
@@ -50,13 +50,12 @@ public partial class GorevYonetici
         yield return new WaitForSeconds(3f);
         SahneyiBirak();
 
-        LeylekNpc omar = Kisi("Omar01", "AvluOmar");
+        LeylekNpc omar = Kisi("Omar01", "FabrikaSimone");
         yield return BildirmeyeDon();
         yield return KonusmayaGit(omar, "gorev.omar");
         yield return Konus(true, (omar, "m5.omar.2"), (null, "m5.storky.3"));
-        yield return Sayfalar("M5_Sabah");
-        SahneyiBirak();
-        yield return Tamamlandi(4);
+        yield return Sayfalar("M5_Sabah", null, true);
+        yield return Tamamlandi(4, true, true);
     }
 
     // Işıkta kalınca dolan gösterge
@@ -65,7 +64,7 @@ public partial class GorevYonetici
         float g = 0f;
         while (true)
         {
-            if (Serbest && !sureDurur)
+            if (Serbest && !sureDurur && !Yaniyor)
             {
                 g = Mathf.Clamp01(g + (goruldu() ? Time.deltaTime / dolma : -Time.deltaTime * 0.35f));
                 yaz(g);
@@ -159,10 +158,10 @@ public partial class GorevYonetici
         yield return new WaitForSeconds(4f);
         SahneyiBirak();
 
-        Kisi("Omar01", "AvluOmar");
+        Kisi("Omar01", "FabrikaSimone");
         yield return BildirmeyeDon();
-        yield return Sayfalar("M6_Sabah", FirtinaKapat);
-        yield return Tamamlandi(5);
+        yield return Sayfalar("M6_Sabah", FirtinaKapat, true);
+        yield return Tamamlandi(5, true, true);
     }
 
     IEnumerator SimsekIpucu()
@@ -213,7 +212,7 @@ public partial class GorevYonetici
             ekran.SureVer(null);
             ekran.KenarVer(0f);
             if (acik.Count == 0) break;
-            yield return Kararma(DaisyKur, "gorev.6.gec", "gorev.yeniden");
+            yield return Basarisiz("gorev.6.gec", DaisyKur);
         }
         yield return new WaitForSeconds(1.2f);
 
@@ -242,7 +241,7 @@ public partial class GorevYonetici
             yield return Teslim("Kapi7c", "gorev.6.vipTeslim", "adres.7c", Dur, "gorev.zamaninda", () => kalan <= 0f);
             if (kalan > 0f) break;
             Dur();
-            yield return Kararma(() => vip = GeceAvlu(), "gorev.6.gec", "gorev.yeniden");
+            yield return Basarisiz("gorev.6.gec", () => vip = GeceAvlu());
         }
         // Kapıdaki not, sonra fazla kaçan içecek
         ekran.Altyazi("kisi.not", "m6.not", 5f);
@@ -251,7 +250,7 @@ public partial class GorevYonetici
         ekran.Altyazi("kisi.storky", "m7.storky.2", 3f);
         yield return new WaitForSeconds(3f);
         SahneyiBirak();
-        yield return Tamamlandi(6);
+        yield return Tamamlandi(6, true);
     }
 
     IEnumerator FizzSuresi()
@@ -310,7 +309,7 @@ public partial class GorevYonetici
         while (oku() > 0f)
         {
             yield return null;
-            if (!Serbest || sureDurur) continue;
+            if (!Serbest || sureDurur || Yaniyor) continue;
             float k = oku() - Time.deltaTime;
             yaz(k);
             ekran.SureVer(k, k < acil);
