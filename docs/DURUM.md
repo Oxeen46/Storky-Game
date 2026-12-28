@@ -10,11 +10,11 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 | Alan | Durum |
 | --- | --- |
-| Dünya | İki ana ada ve 4 keşif adası dizili. 5 adacığın içeriği dizilmedi; M9'un avcı tekneleri yalnızca o görevde görünür. |
+| Dünya | İki ana ada ve 4 keşif adası dizili. 5 adacığın içeriği dizilmedi; Görev 10'un avcı tekneleri yalnızca o görevde görünür. |
 | Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, suya yürüyerek girme, 12 termik, checkpoint, 4 kayıt yuvası çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
 | Arayüz | Ana menü, duraklatma menüsü (iş listesi, sayaçlar, şapkalar), ayarlar, tuş değiştirme, How to Play, görev kartları, pano, harita (ışınlanmalı test sürümü). |
-| Karakterler | Adı olan 76 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
+| Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Bot baştan sona oynadı; süre, zorluk ve his gerçek uçuşla ayarlanmadı. |
 | Ses | Başlanmadı. |
 
@@ -99,7 +99,7 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 **Leylek (Safa, Oturum 45)**
 - Uçuş mekanikleri daha iyi ama cilası bitmedi (Safa, Oturum 46); ayrıntı konuşulacak.
 - Hazır ama Storky'nin oyunda kullanmadığı klipler: `TuyDuzeltme`, `GagaTakirdatma`.
-- Safa'nın şimdilik istemediği öneriler: irkilme (M9), seslenme (*Echo Rocks*), silkelenme (M6), uyanma, esneme.
+- Safa'nın şimdilik istemediği öneriler: irkilme (Görev 10), seslenme (*Echo Rocks*), silkelenme (Görev 5), uyanma, esneme.
 - Simoné'nin oturup kalkma animasyonu yok: hikâyede başka yerde gerekince ekran karanlıkken taşınır.
 
 **Kod ve ayar**

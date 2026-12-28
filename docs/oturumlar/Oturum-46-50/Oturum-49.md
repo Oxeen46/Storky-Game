@@ -47,6 +47,10 @@ Her maddede: nerede, ne yap, ne görmelisin, ne hata sayılır.
 - Gerçek uçuşla süre, zorluk ve his; uzun oyunda FPS.
 - PlayStation ve Nintendo kolunda tuş simgeleri; görevi yarıda kapatıp yeniden açmak (yeni görevlerde).
 
+## Test bekleyenler
+
+- Safa bu oturumda hiçbir şeyi denemedi; yukarıdaki test listesinin hepsi sonraki oturuma kaldı. Yeni modeller de onayını bekliyor (DURUM).
+
 ## Sonraki adım
 
-Safa ile arkadaşının notları → düzeltmeler → mini harita ve harita → uçuş dengesi → optimizasyon → build.
+Safa ile arkadaşının denemesi ve notları → düzeltmeler → mini harita ve harita → uçuş dengesi → optimizasyon → build.

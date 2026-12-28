@@ -57,7 +57,7 @@ Dosyadaki y, 2,5 m aralıklı yükseklik haritasından gelir. "Işınla" yazan s
 | `deniz` | Deniz yüzeyi, y = 0 (tekne, iskele, şamandıra) |
 | `havada` | y olduğu gibi (kartpostallar) |
 
-`ek` alanları: `ad` (planın verdiği ad), `teslimat` (adres numarası), `yalniz` (yalnızca o görevde görünür; örnek M9 avcı tekneleri), `ust`, `en`, `gom` (parça o kadar metre gömülür: yamaçta dik duran kaya, kaktüs ve ağaç).
+`ek` alanları: `ad` (planın verdiği ad), `teslimat` (adres numarası), `yalniz` (yalnızca o görevde görünür; örnek Görev 10 avcı tekneleri), `ust`, `en`, `gom` (parça o kadar metre gömülür: yamaçta dik duran kaya, kaktüs ve ağaç).
 
 ## Yerleşim kuralları (onaylı)
 
@@ -66,11 +66,11 @@ Ne ve neden [KARARLAR](KARARLAR.md) "Dünya"dadır. South Villas'ta onaylanan ku
 | Konu | Kural |
 | --- | --- |
 | Ana adalar | ~1.500 × 1.200 m, organik kıyılı; Kuş Adası batıda, İnsan Adası doğuda, arası ~3,9 km. Dünya ~10 × 6 km. Featherby'nin batısı ~55 m uçurumlu yayla; Villamar'ın en yükseği Bell Tower Hill. |
-| Konma adacıkları | Ana adalar arasında ~650 m arayla 5 tane. M9 avcı tekneleri bunların arasındadır. |
+| Konma adacıkları | Ana adalar arasında ~650 m arayla 5 tane. Görev 10 avcı tekneleri bunların arasındadır. |
 | Kayalıklar | 40 tane, dengeli ama simetrik değil (komşular ~350–600 m), harita kenarında yok: 6 büyük (termikli), 11 orta (8–12 m), 23 küçük (4–7 m). |
 | Keşif adaları | Rookstone Fort ~380 × 320 m, Twisty Canyon ~600 × 480, Sunny Lagoon ~520 × 400, Windmill Knoll ~480 × 400. |
 | Mahalleler | Evler sıkı mahallelerde; aralarında adı olan park, çayır, tarla ve koru açık kalır. Kuş Adası'nda ~490, Villamar'da ~375 ev; Villamar'da ev arası ~9 m. |
-| Karakter evleri | Storky: The Grove. Simoné'nin villası: Cliffside burnu. Omar ve Janice: Old Featherby. Timmy: South Villas. Hammock House (M3): Villamar. |
+| Karakter evleri | Storky: The Grove. Simoné'nin villası: Cliffside burnu. Omar ve Janice: Old Featherby. Timmy: South Villas. Hammock House (Görev 2): Villamar. |
 | Villa sokağı, ön | Garaj yok. Ön bahçe açık çim, çitsiz; kapıdan kaldırıma yürüme yolu; posta kutusu yolun yanında (kırmızı silindir kutu yalnızca meydanda). Kapının iki yanında çalı, geniş evde köşelerde çiçek; bahçe derinse bir süs ağacı (teslimat evinde yok, kapı görünsün). |
 | Villa sokağı, arka | Yan ve arka sınırda kesintisiz ahşap çit, kapısız, parçalar üst üste binmez; Featherby'de kuş ölçeğinde. Köşelerde meyve ağacı; bazı evlerde kulübe ya da lavanta (evler kopya olmaz). |
 | Villa sokağı, yol | Bordür ile kaldırım arasındaki şeritte iki parselde bir ağaç, sokak başına tek tür. Lambalar ~30 m arayla iki yanda sırayla; kavşakta, kapı önünde ve yürüme yolunda yok. |

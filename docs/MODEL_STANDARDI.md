@@ -71,7 +71,7 @@ Hangi yere girilir ve nasıl geçilir: KARARLAR "İç mekânlar" ve "İç mekân
 - Aynı palet ve materyaller kullanılır. Bir iç sahnenin toplamı ~50.000 üçgeni geçmez (fabrika istisna: ~58 bin).
 - **Storky'nin evi:** içi dıştan 1,2 kat büyük. Eşya leylek boyuna göre: masa üstündekilerle 1,3 ölçek (yüzey 0,78 m), komodin 1,35, yuva yatak ~2,4 m.
 - **Fabrika:** salon ~44 × 26 m, dışına uyar: 6 bölmeli testere dişi çatı, tek kapı, dıştakiyle eşleşen pencereler. Simoné'nin ofisi aynı sahnede, asma katta, kalın duvarlı; salona bakan camı saydam, girişi kapısız geçit, masa ve koltuk karşıda. Makinelerden duvara kablolar, sağ ön köşede bol koli.
-- **Çocuk odası** iki sahnenin setidir: açılışta kızın (sıcak yamalı yorgan, ayıcık), M5 sonunda Timmy'nin (mavi-yeşil yorgan, oyuncak tekne).
+- **Çocuk odası** iki sahnenin setidir: açılışta kızın (sıcak yamalı yorgan, ayıcık), Görev 4 sonunda Timmy'nin (mavi-yeşil yorgan, oyuncak tekne).
 - Pencerelerin arkasında, binanın dünyadaki gerçek yerinden çekilmiş 360° görüntü durur.
 
 ## 4. Üçgen bütçeleri
