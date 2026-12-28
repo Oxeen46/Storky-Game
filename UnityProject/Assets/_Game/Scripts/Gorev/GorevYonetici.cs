@@ -241,7 +241,6 @@ public partial class GorevYonetici : MonoBehaviour
         bool tekrar = Simdi >= hikayeBitti;
         serbestGun = true;
         anaYeri = Yer("FabrikaJanice").position;
-        if (!tekrar && OyunKaydi.Takip == 0) OyunKaydi.TakipVer(anaKimlik);
         while (KalanVar("Janice01") || KalanVar("Omar01")) yield return null;
         LeylekNpc janice = Kisi("Janice01", "FabrikaJanice"), omar = !tekrar && (no == 2 || no == 5 || no == 8) ? Kisi("Omar01", "FabrikaSimone") : null;
         while (true)

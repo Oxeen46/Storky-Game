@@ -109,12 +109,12 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 | --- | --- | --- |
 | `LeylekHareket` | Yer, uçuş, çarpma, su, checkpoint | Yürüme 3,5, koşma 10, koşarak kalkış 13,5, hız tavanı 40, konma sınırı 16 m/s |
 | `LeylekStamina` | Stamina | Havuz 100; vuruş 5; itme 9/sn, 18 m/s üstünde 18,75/sn; gösterge 3 vuruşun (15) altında sarı, 1 vuruşun (5) altında kırmızı; süzülme dolumu 1/sn, yer etkisinde 3 katı; konunca 2 sn |
-| `LeylekKamera` | Kamera | Yerde 4,5 m; havada 4–6,2 m; FOV 60 → 82 (40 m/s'de) |
+| `LeylekKamera` | Kamera | Yerde 4,5 m; havada 4–6,2 m; FOV 60 → 82 (40 m/s'de); oyuncunun ayarları (`OyunAyarlari.Ayar`) bu değerlerin çarpanıdır |
 | `LeylekModel` | Animasyon geçişleri, eğim, yatış, takla | Geçişler kodla (CrossFade); üst katmanlar Vurus, Tasima, Goz. Görevler için: `Uzan()`, `KundakAl(tutunca)`, `donakaldi` |
 | `LeylekEfektleri` | Kanat ucu hava izleri, 35 m/s üstü hız çizgileri, suda köpük izi ve damlalar | İz 16–32 m/s'de belirir; çizgi 35 → 40 m/s'de güçlenir. Shader'lar `UcusIzi`, `HizCizgisi`, `SuIzi` |
 | `LeylekYigilma` | Kazada fizikle yığılma | Eklem sınırları `parcalar` |
 | `LeylekSuUyarisi` | Su damlacıkları ve titreşim | |
-| `Termik` | Yükselten hava | Güç 15 m/s, kenar oranı 1; tepe hepsinde 180 m |
+| `Termik` | Yükselten hava | Güç 22,5 m/s, kenar oranı 1; tepe hepsinde 180 m |
 
 **Zıplama ve kalkış:** zıplama 9,9 m/s, erken bırakınca 3,5'e kesilir; tampon 0,5 m / 0,5 sn. Yükselirken yer çekimi 20, düşerken 12 m/s². Kalkış duruştan 6 m, koşarak 4 m.
 
@@ -132,7 +132,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 
 **Checkpoint ve kayıt:** uçarken `havaCheckpointAraligi` (10 sn; değer Dunya sahnesinde de kayıtlı) dolunca `AltindaUygunYer` bakar (kuru, 30°'den az eğimli, çevresi düz, üstü boş, ağaç altı değil); uygun değilse `havaCheckpointTekrari` (1 sn) sonra yeniden. Dışarıdaki her checkpoint `OyunKaydi`'na geçer: seçili yuvanın dosyası `persistentDataPath/Kayit1–4.json` (editörde `Kayit_Editor1–4.json`), 30 sn'de bir arka planda, menüye dönünce ve kapanırken yazılır. İçeride kapatılan oyun kapının önünde başlar. Yuvayı ana menü seçer (`AnaMenu.YuvaBaslat(i)`; test betikleri de bunu çağırır). Eski tek kayıt ilk açılışta 1. yuvaya geçer. Görev adımı ve pano sayıları da oradadır. Klasör `AppData/LocalLow/StorkWorks/Storky`'dir; şirket ya da oyun adı değişirse eski kayıt ve ayarlar bulunmaz.
 
-**How to Play:** konular `Metinler.cs`'te `nasil.N.baslik` ve `nasil.N.satirlar`; sayısı `nasil.sayi`. `{Zipla}|yazı` satırın önüne tuş simgesi koyar; simge kullanılan aygıta ve oyuncunun tuş ayarına göre değişir (`AyarlarMenusu.TusAdlari`).
+**How to Play:** konular `Metinler.cs`'te `nasil.N.baslik` ve `nasil.N.satirlar`; sayısı `nasil.sayi`. `{Zipla}|yazı` satırın önüne tuş simgesi koyar; simge kullanılan aygıta ve oyuncunun tuş ayarına göre değişir (`Tuslar.Simgeler`).
 
 **Su:** sıyırma bölgesi modelin boyuna oranla hesaplanır (`suYaklasmaOrani` 0,75). Model tamamen batmadan yanma yok (`suBatmaOrani` 1). Suda dibe basılıp yürünür: `ZeminBul`, `basilanSuDerinligi`'ne (1,6 m; leyleğin boyundan büyük olmalı) kadar suyun dibini verir. Hız derinlikle azalır (`suYavaslamaDerinligi` 1,1 m'de yürüyüşün 0,3'ü), 0,55 m'den sonra damla uyarısı çıkar, tamamen batınca (`Batti`, ~1 m) yanılır. Önü 1,6 m'den derinse leylek kenardan düşer gibi suya düşer. `Kon`'da derinlik ayaktan değil dipten ölçülür, çünkü değme anında ayak ~0,2 m dibin altına iner. Suda dururken checkpoint kaydedilmez. **Suya yakınlık hissi** `Su.shader`'dadır: alçaldıkça sıklaşan kopuk dalga çizgileri (`_DokuBoyu`, `_DokuGucu`), leyleğin su üstündeki gölgesi ve 4 m altında halkalar; leyleğin yerini `LeylekEfektleri` global verir (`_StorkyKus`, `_StorkyKusYon`).
 
@@ -166,17 +166,18 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 | Termik | İtme son ~10 m'de söner. |
 | Stamina halkası | Kalın, ortada küçük delik, ince koyu kenar, ışıltı yok; üst yarı açık, alt yarı ana renk, üstte beyaz parlama. Tepeden saat yönünde dolar, her şeyin önünde çizilir. Yetmeyen harekette ~1 sn kırmızı yanıp söner. |
 
-**Termik görünüşü:** parçacık izleriyle sarmal şeritler. Hız eğrisinin x, y ve z'si aynı türde olmalı; yoksa Unity hızı uygulamaz.
+**Termik görünüşü:** üç parça: sınırı gösteren saydam duvar (`Shaders/Termik.shader`, ayarı `Materials/TermikDuvar.mat`), içinde sarmal şeritler (parçacık izi), Storky içerideyken çevresinde hızla yükselen çizgiler. Termik ileri hız vermez; içeride ileri gidiş süzülmenin kendisidir, frenle yerinde yükselinir. Hız eğrisinin x, y ve z'si aynı türde olmalı; yoksa Unity hızı uygulamaz.
 
 ## 4. Arayüz, etkileşim, iç mekân
 
-- **Menüler:** UI Toolkit; görünüm `Assets/_Game/Arayuz/`, kod `Scripts/Arayuz/`. `AnaMenu`, `AyarlarMenusu` (Esc / Start), `OyunAyarlari` (VSync, FPS sınırı; PlayerPrefs), `Tuslar` (değiştirilebilir tuşlar, kol tanıma), `Metinler` (metin tablosu; tuş `{buttonSouth}` gibi yer tutucuyla yazılır).
+- **Menüler:** UI Toolkit; görünüm `Assets/_Game/Arayuz/`, kod `Scripts/Arayuz/`. `AnaMenu`, `AyarlarMenusu` (Esc / Start), `OyunAyarlari` (bütün ayarlar; PlayerPrefs), `Tuslar` (değiştirilebilir tuşlar, kol tanıma), `Metinler` (metin tablosu; tuş `{buttonSouth}` gibi yer tutucuyla yazılır).
+- **Duraklatma ekranı (Oturum 51):** `AyarlarMenusu` üç dosyadır: çekirdek ve How to Play, `.Gorev.cs` (görev listesi, özet kartı, şapka), `.Ayar.cs` (sekmeler). Sayfa değişince yalnızca sol liste değişir; içerik odakla gösterilir, fare üstüne gelince odağı alır. Yeni ayar: `OyunAyarlari.Ayar`'a ve tablosuna eklenir, `.Ayar.cs`'te sekmesine satırı konur, `ayar.ad.*` ve `ayar.aciklama.*` metni yazılır. Kamera kaydırıcısı oynarken `LeylekKamera.onizleme` kamerayı oyun dururken de çizer.
 - **HUD:** stamina halkası, etkileşim noktası, tuş kutusu ve F2 bilgisi `LeylekHud`'dadır; ayrı panel ayarı `PanelAyarlari_Hud.asset`. Halkanın boş ve dolu hâli açılışta boyanır, oyunda yalnızca karıştırılır; her karede baştan boyamak 4060 Laptop'ta kareyi 7–12 ms'ye çıkarıyordu (Oturum 46).
 - **Harita:** `HaritaEkrani`, Select / F3. Son sürümde `testSurumu` kapatılır.
-- **Kayıt yuvası yazısı:** yer adı, oyun süresi, son tarih. **How to Play konuları:** kontroller, uçuş, stamina, alçak uçuş, termik, konma, kaza, kayıt, harita.
+- **Kayıt yuvası yazısı:** yer adı, oyun süresi, son tarih. **How to Play konuları:** kontroller, uçuş, Air Roll, stamina, alçak uçuş, termik, konma, kaza, görevler, konuşma, kayıt, harita.
 - **Etkileşim noktası uzaklığı:** evde 12,5 m, fabrikada 22,5 m.
 - **Etkileşim:** temel sınıf `EtkilesimNoktasi`; mektup ve karakter konuşması da bundan türetilir. Seçimi `LeylekEtkilesim` yapar.
-- **Görev:** `Scripts/Gorev/`. `GorevYonetici` adımları yürütür (adım numarası kayıttaki `gorev`; 0 görevsiz eski kayıttır), `Diyalog` yerde konuşma ve kamerası (önü kapalı yerde satıra `Cekim` verilir), `GorevEkrani` hedef, sayaç ve damga, `GorevKartlari` soru, yan görev ve pano kartları, `KonmaIsareti` konma halkası, `KonusmaNoktasi` konuşulacak kişi. Sahnedeki "Gorev" nesnesini, görev karakterlerini ve bütün görev yerlerini `Kaynak/Gorev/GorevKur.cs` kurar; elle değil oradan değiştirilir.
+- **Görev:** `Scripts/Gorev/`. `GorevYonetici` adımları yürütür (adım numarası kayıttaki `gorev`; 0 görevsiz eski kayıttır), `Diyalog` yerde konuşma ve kamerası (önü kapalı yerde satıra `Cekim` verilir; arada duran biri varsa `YereGec` Storky'yi açık yere yürütür), `GorevEkrani` hedef, sayaç ve damga, `GorevKartlari` soru, yan görev ve pano kartları, `KonmaIsareti` konma halkası, `KonusmaNoktasi` konuşulacak kişi. Sahnedeki "Gorev" nesnesini, görev karakterlerini ve bütün görev yerlerini `Kaynak/Gorev/GorevKur.cs` kurar; elle değil oradan değiştirilir.
   - **Adımlar:** ana görevin başı 10'un katıdır (20 = Görev 1 … 110 = hikâye bitti), ara adımlar +1. Yarıda çıkan o görevin başından başlar.
   - **Bitiş (Oturum 50):** `Tamamlandi(no, gece)` üstte 5 sn yazı gösterir (`GorevEkrani.TamamVer`), oyun durmaz. `gece` ise ardından `Sabah`; değilse görevin kişileri `kalan` altına geçer, kameranın arkasında ya da uzakta kalınca silinir. Janice ancak eskisi silinince fabrikada belirir.
   - **Kaybetme:** aşama `Basarisiz(neden, yeniden)` ile kaybedilir: "Try Again" aşamayı siyah ekranda yeniden kurar, "Give Up" `Birak()` çağırır (iş alınmamış olur, Storky aldığı yere döner). Duraklatmadaki "Restart Mission" `BastanBaslat()`tır. Çarpma kayıp değildir: `Yaniyor` iken süre işlemez, gösterge dolmaz.
@@ -191,7 +192,7 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
   - **Çimde boşluk:** yere konan küçük eşyanın üstünü ot kapatmasın diye `CimCizici.BoslukVer(yer, yarıçap)`; `GeciciSil` kapatır.
   - **Süreler:** gerçek oyuncu uçuşuyla ayarlanmadı.
 - **Tuş simgesi:** `TusSimgesi` (görünüm `Tus.uss`) kola ve klavyeye göre tuşu çizer; metinde yazı yerine kullanılır.
-- **Atlama:** `AtlamaIpucu`; izlenen sahne `PlayerPrefs` "Izlendi_<sahne>" ile tutulur, izlenmemişte görünmez.
+- **Atlama:** `AtlamaIpucu`; izlenen sahne `PlayerPrefs` "Izlendi_<sahne>" ile tutulur, izlenmemişte görünmez. İzlenmişte de baştan gizlidir: "ileri" 1,5 sn'de 3 kez basılınca 5 sn görünür, yalnızca o sırada basılı tutma işler.
 - **İç mekân:** `Scripts/IcMekan/` (`KapiGecisi`, `IcMekanSahnesi`, `IcMekanGecisi`). Sahneler `Scenes/IcMekan/`; `Storky/Ic mekan/Sahneleri kur` yerleşimi `Kaynak/Dunya/IcMekanYerlesim.json`'dan baştan kurar, elle değişikliği siler. Lambalar yalnızca `IcMekan.mat` ile görünür. İç sahne oyunda 200 m yukarı taşınır (0 m ve altı su sayılır). Çocuk odasında `Kiz` açık, `Timmy` kapalı gruptur. Plan ve eşya listesi `Others/Storky-Others/IcMekanPlani.md`'de; iç mekân işinden önce okunur.
 
 ## 5. Test ve ölçüm

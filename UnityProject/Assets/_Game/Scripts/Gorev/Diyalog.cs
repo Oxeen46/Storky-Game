@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Oyunun içindeki konuşma (docs/HIKAYE.md bölüm 7): iki taraf birbirine döner, kamera yaklaşır, altta isim ve altyazı çıkar.
 // Yazı harf harf gelir; ilk basış yazıyı tamamlar, sonraki basış sıradaki satıra geçer. Daha önce izlenmiş konuşma atlanabilir. Uçarken konuşulmaz.
 // Konuşma başlarken Storky karşısındakinden belli bir uzaklığa çekilir; gagalar iç içe geçmez (Safa, Oturum 48).
+// Arada ya da dibinde başka biri duruyorsa Storky karşısındakinin çevresinde açık bir yere yürür; yürüyüp geçenler sayılmaz (Safa, Oturum 51).
 // Kamera, dinleyenin omzunun arkasından konuşana bakar. Storky konuşurken yerinden oynamaz: hep karşısındakini gösterir (Safa, Oturum 50).
 // Başka biri söze girince ona keser, kaymaz. Adın yanında konuşanın yüzü durur.
 [RequireComponent(typeof(GorevEkrani))]
@@ -107,6 +109,7 @@ public class Diyalog : MonoBehaviour
     {
         YanSec(satirlar[0]);
         yield return null;      // etkileşim basışı ilk satırı geçmesin
+        yield return YereGec(satirlar);
         yield return AralikAc(satirlar[0]);
         YanSec(satirlar[0]);
         // İzlenmiş konuşma atlanabilir: ilk sözü ve satır sayısı onu tanıtır
@@ -167,6 +170,104 @@ public class Diyalog : MonoBehaviour
     {
         if (kim is LeylekNpc l) l.TavirDegistir(konusuyor ? LeylekNpc.Tavir.Konusma : LeylekNpc.Tavir.Bekleme);
         else if (kim is Koylu k) k.DurusVer(konusuyor ? k.konusmaKlibi : "Bekleme");
+    }
+
+    // Yer seçimi: karşısındakinin çevresindeki açılardan, araya kimsenin girmediği en yakını
+    const float kisiAraligi = 1.2f, hatAraligi = 0.75f, yerlesmeHizi = 4.2f, yerlesmeSuresi = 2f;
+
+    IEnumerator YereGec(Satir[] satirlar)
+    {
+        Canli es = satirlar[0].kim != null ? satirlar[0].kim : satirlar[0].kime;
+        if (es == null || satirlar[0].cekim != null) yield break;
+        // Konuşmaya katılanların hepsi görülmeli
+        var katilan = new List<Canli> { es };
+        foreach (Satir s in satirlar)
+        {
+            if (s.kim != null && !katilan.Contains(s.kim)) katilan.Add(s.kim);
+            if (s.kime != null && !katilan.Contains(s.kime)) katilan.Add(s.kime);
+        }
+        Vector3 merkez = es.transform.position, simdi = leylek.transform.position - merkez;
+        simdi.y = 0f;
+        if (simdi.sqrMagnitude < 0.01f) simdi = es.transform.forward;
+        float uzaklik = es is LeylekNpc ? aralik.x : aralik.y;
+        float simdikiAci = Mathf.Atan2(simdi.x, simdi.z) * Mathf.Rad2Deg;
+        float enIyi = Engel(merkez + simdi.normalized * Mathf.Max(simdi.magnitude, uzaklik), es, katilan);
+        if (enIyi < 0.05f) yield break;
+        float sapma = 0f;
+        for (int i = 1; i <= 18; i++)
+        {
+            float a = (i + 1) / 2 * 20f * (i % 2 == 0 ? -1f : 1f);
+            Vector3 yer = merkez + Quaternion.Euler(0f, simdikiAci + a, 0f) * Vector3.forward * uzaklik;
+            if (!YerUygun(ref yer, merkez)) continue;
+            float puan = Engel(yer, es, katilan) + Mathf.Abs(a) / 180f * 0.6f;
+            if (puan >= enIyi) continue;
+            enIyi = puan;
+            sapma = a;
+        }
+        if (sapma == 0f) yield break;
+
+        // Karşısındakinin çevresinden dolaşarak yürür; bu sırada kimseye takılmaz
+        float hedefAci = simdikiAci + sapma, aci = simdikiAci, r = simdi.magnitude;
+        for (float sure = 0f; sure < yerlesmeSuresi; sure += Time.deltaTime)
+        {
+            foreach (Canli c in CanliYonetici.Cevre) if (c != null && c != es) c.gecilir = true;
+            r = Mathf.MoveTowards(r, uzaklik, yerlesmeHizi * 0.6f * Time.deltaTime);
+            aci = Mathf.MoveTowards(aci, hedefAci, yerlesmeHizi / uzaklik * Mathf.Rad2Deg * Time.deltaTime);
+            Vector3 hedef = merkez + Quaternion.Euler(0f, aci, 0f) * Vector3.forward * r, d = hedef - leylek.transform.position;
+            d.y = 0f;
+            bool vardi = aci == hedefAci && Mathf.Abs(r - uzaklik) < 0.01f;
+            if (vardi && d.sqrMagnitude < 0.01f) break;
+            leylek.Kay(Vector3.ClampMagnitude(d, yerlesmeHizi * 1.3f * Time.deltaTime), true);
+            float kalan = Mathf.Abs(hedefAci - aci) * Mathf.Deg2Rad * uzaklik;
+            if (kalan > 0.8f && d.sqrMagnitude > 1e-6f) leylek.Don(Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, donmeHizi * 1.5f * Time.deltaTime);
+            else Birbirine(satirlar[0]);
+            yield return null;
+        }
+    }
+
+    // Storky burada dursa kaç kişi dibinde ya da konuştuğuyla arasında kalır (0: hiç)
+    float Engel(Vector3 yer, Canli es, List<Canli> katilan)
+    {
+        float puan = 0f;
+        foreach (Canli c in CanliYonetici.Cevre)
+        {
+            if (c == null || c == es || c.YerDegistirir || c.Gorunum <= 0f) continue;
+            Vector3 p = c.transform.position;
+            if (Mathf.Abs(p.y - yer.y) > 2f) continue;
+            float yakin = Yatay(p - yer);
+            if (yakin < kisiAraligi) puan += 1f + 2f * (kisiAraligi - yakin);
+            foreach (Canli k in katilan)
+            {
+                if (k == c) continue;
+                // Kamera Storky'nin omzunun arkasındadır; hat oradan başlar
+                Vector3 h = k.transform.position, geri = yer - h;
+                geri.y = 0f;
+                float hat = HataUzaklik(p, yer + geri.normalized * omuz.z, h);
+                if (hat < hatAraligi) puan += (k == es ? 1f : 0.5f) + (hatAraligi - hat);
+            }
+        }
+        return puan;
+    }
+
+    static float Yatay(Vector3 v) => new Vector2(v.x, v.z).magnitude;
+
+    // Noktanın a-b doğru parçasına yatay uzaklığı
+    static float HataUzaklik(Vector3 p, Vector3 a, Vector3 b)
+    {
+        Vector2 ab = new Vector2(b.x - a.x, b.z - a.z), ap = new Vector2(p.x - a.x, p.z - a.z);
+        float t = Mathf.Clamp01(Vector2.Dot(ap, ab) / Mathf.Max(ab.sqrMagnitude, 1e-4f));
+        return (ap - ab * t).magnitude;
+    }
+
+    // Zemini var, düz, üstü boş ve karşısındakiyle arasında duvar yok
+    bool YerUygun(ref Vector3 yer, Vector3 merkez)
+    {
+        int maske = kamera.carpismaKatmanlari;
+        if (!Physics.Raycast(yer + Vector3.up * 1.2f, Vector3.down, out RaycastHit h, 2f, maske, QueryTriggerInteraction.Ignore)) return false;
+        if (Mathf.Abs(h.point.y - merkez.y) > 0.45f || h.normal.y < 0.86f) return false;
+        yer = h.point;
+        if (Physics.CheckCapsule(yer + Vector3.up * 0.62f, yer + Vector3.up * 1.1f, 0.32f, maske, QueryTriggerInteraction.Ignore)) return false;
+        return !Physics.Linecast(yer + Vector3.up * 0.8f, merkez + Vector3.up * 0.8f, maske, QueryTriggerInteraction.Ignore);
     }
 
     // Storky geri çekilir; arkası kapalıysa karşısındaki çekilir. Kamera bu sırada yaklaşmaya başlar
@@ -236,12 +337,27 @@ public class Diyalog : MonoBehaviour
         return dinleyen + giden.normalized * uzak;
     }
 
+    // Bu yandan bakınca konuşanın önüne giren var mı
+    float KadrajEngeli(Satir s, float y)
+    {
+        Canli es = s.kim != null ? s.kim : s.kime;
+        if (es == null) return 0f;
+        Vector3 k = KameraYeri(new Satir(es, null, "", ""), y);
+        float puan = 0f;
+        foreach (Canli c in CanliYonetici.Cevre)
+        {
+            if (c == null || c == es || c.YerDegistirir || c.Gorunum <= 0f || Mathf.Abs(c.transform.position.y - es.transform.position.y) > 2f) continue;
+            puan += Mathf.Max(0f, 0.6f - HataUzaklik(c.transform.position, k, es.transform.position)) * 2f;
+        }
+        return puan;
+    }
+
     // Kameranın iki yandan daha açık olanı bütün konuşma boyunca kullanılır
     void YanSec(Satir s) => yan = Aciklik(s, 1f) >= Aciklik(s, -1f) ? 1f : -1f;
 
     float Aciklik(Satir s, float y)
     {
         var ters = new Satir(s.kime, s.kim, "", "");
-        return Vector3.Distance(KameraYeri(s, y), Bas(s.kime)) + Vector3.Distance(KameraYeri(ters, y), Bas(ters.kime));
+        return Vector3.Distance(KameraYeri(s, y), Bas(s.kime)) + Vector3.Distance(KameraYeri(ters, y), Bas(ters.kime)) - KadrajEngeli(s, y);
     }
 }

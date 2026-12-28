@@ -143,6 +143,13 @@ public class LeylekKamera : MonoBehaviour
         }
     }
 
+    // Ayarlar menüsü kamera ayarını değiştirirken oyun durur ama kamera çizilmeye devam eder (AyarlarMenusu).
+    // Yatis: tam Air Roll'daki, Hiz: en yüksek hızdaki görüntü gösterilir; yoksa durduğu yerde fark edilmezler
+    public enum Onizleme { Yok, Duz, Yatis, Hiz }
+    [System.NonSerialized] public Onizleme onizleme;
+    bool onizlemeydi;
+    const float tamYatis = 45f;
+
     // Konuşma kamerası (Diyalog, GorevYonetici): oyun kamerasından yumuşak ayrılır, yakın çekimler arasında yumuşak kayar, uzaktakine keser, sonunda geri döner
     const float sahneGecisSuresi = 0.6f, cekimGecisSuresi = 0.55f, cekimKaymaSiniri = 7f;
     bool sahnede;
@@ -304,8 +311,10 @@ public class LeylekKamera : MonoBehaviour
     // Kamera hesabı
     void LateUpdate()
     {
-        if (leylek == null || AyarlarMenusu.Acik) return;
-        float dt = Time.deltaTime;
+        if (leylek == null || AyarlarMenusu.Acik && onizleme == Onizleme.Yok && !onizlemeydi) return;
+        onizlemeydi = onizleme != Onizleme.Yok;
+        float dt = AyarlarMenusu.Acik ? Mathf.Min(Time.unscaledDeltaTime, 0.05f) : Time.deltaTime;
+        float yatisAyari = OyunAyarlari.Oran(OyunAyarlari.Ayar.YatisKamerasi), uzaklikAyari = OyunAyarlari.Oran(OyunAyarlari.Ayar.KameraUzakligi);
 
         var durum = leylek.AnlikDurum;
         bool havada = durum == LeylekHareket.Durum.Ucus || durum == LeylekHareket.Durum.Kalkis
@@ -342,14 +351,14 @@ public class LeylekKamera : MonoBehaviour
         float sertlik = Time.time < arkayaDonusBitis ? arkayaDonusSertligi : takipSertligi;
         if (havaSerbest)
         {
-            float sRoll = Mathf.Clamp(-leylek.Yatis * serbestYatisOrani, -enFazlaKameraYatisi, enFazlaKameraYatisi);
+            float sRoll = Mathf.Clamp(-leylek.Yatis * serbestYatisOrani * yatisAyari, -enFazlaKameraYatisi, enFazlaKameraYatisi);
             hedefHava = Quaternion.Euler(Mathf.Clamp(serbestPitch + frenEkPitch * frenW, -80f, 80f), serbestYaw, sRoll);
             sertlik = takipSertligi;
         }
         else
         {
             float hPitch = Mathf.Clamp(-leylek.Pitch * havaPitchOrani + havaEkPitch + frenEkPitch * frenW, -80f, 80f);
-            float hRoll = Mathf.Clamp(-leylek.Yatis * yatisOrani, -enFazlaKameraYatisi, enFazlaKameraYatisi);
+            float hRoll = Mathf.Clamp(-leylek.Yatis * yatisOrani * yatisAyari, -enFazlaKameraYatisi, enFazlaKameraYatisi);
             hedefHava = Quaternion.Euler(hPitch, leylek.Yaw, hRoll);
         }
         havaRot = Quaternion.Slerp(havaRot, hedefHava, 1f - Mathf.Exp(-sertlik * dt));
@@ -373,7 +382,7 @@ public class LeylekKamera : MonoBehaviour
         // Birleştir
         float w = Mathf.SmoothStep(0f, 1f, havaAgirlik);
         Quaternion rot = Quaternion.Slerp(yerRot, havaRot, w);
-        float mesafe = Mathf.Lerp(yerMesafe, Mathf.Lerp(havaMesafeYavas, havaMesafeHizli, hizOran) + frenEkMesafe * frenW, w);
+        float mesafe = Mathf.Lerp(yerMesafe, Mathf.Lerp(havaMesafeYavas, havaMesafeHizli, hizOran) + frenEkMesafe * frenW, w) * uzaklikAyari;
         Vector3 pivot = leylek.transform.position + Vector3.up * Mathf.Lerp(yerPivotYuksekligi, havaPivotYuksekligi, w);
 
         pivot.y += YukseklikSuz(durum == LeylekHareket.Durum.Yerde, dt);
@@ -387,9 +396,11 @@ public class LeylekKamera : MonoBehaviour
 
         Vector3 konum = pivot + geri * mesafe;
         konum.y = Mathf.Max(konum.y, denizUstuEnAz);
-        if (titreme > 0f) rot *= Quaternion.Euler((Mathf.PerlinNoise(Time.time * 17f, 0f) - 0.5f) * 2f * titreme, (Mathf.PerlinNoise(0f, Time.time * 17f) - 0.5f) * 2f * titreme, 0f);
+        if (titreme > 0f && OyunAyarlari.Acik(OyunAyarlari.Ayar.KameraTitremesi)) rot *= Quaternion.Euler((Mathf.PerlinNoise(Time.time * 17f, 0f) - 0.5f) * 2f * titreme, (Mathf.PerlinNoise(0f, Time.time * 17f) - 0.5f) * 2f * titreme, 0f);
+        if (onizleme == Onizleme.Yatis) rot = Quaternion.Euler(rot.eulerAngles.x, rot.eulerAngles.y, -tamYatis * yatisOrani * yatisAyari);
         transform.SetPositionAndRotation(konum, rot);
-        kamera.fieldOfView = Mathf.Lerp(fovYavas, Mathf.Lerp(fovYavas, fovHizli, hizOran), w);
+        float gorus = fovYavas * OyunAyarlari.Oran(OyunAyarlari.Ayar.GorusAcisi), genisleme = (fovHizli - fovYavas) * OyunAyarlari.Oran(OyunAyarlari.Ayar.HizGenislemesi);
+        kamera.fieldOfView = Mathf.Min(gorus + genisleme * (onizleme == Onizleme.Hiz ? 1f : hizOran * w), 105f);
         SahneyeKaristir(dt);
     }
 }

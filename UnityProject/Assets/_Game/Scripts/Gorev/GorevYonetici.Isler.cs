@@ -321,7 +321,9 @@ public partial class GorevYonetici
         public string ad, yer, alt;         // metin (anahtar değil)
         public bool bitti, takipte, takipEdilir;
         public bool alindi;                 // yan görev alındı (oyuncunun listesinde durur)
+        public bool suruyor;                // şu an oynanıyor
         public string yap;                  // ne yapılacağı (satırlar "\n" ile ayrılır)
+        public string onek;                 // metin tablosundaki öneki ("gorev.3", "yan.5")
     }
 
     public static List<ListeSatiri> Liste()
@@ -333,7 +335,7 @@ public partial class GorevYonetici
         bool hepsi = y.Simdi >= hikayeBitti, oynuyor = hepsi && y.gorevde && y.suren == null;     // son görev yeniden oynanıyor
         l.Add(new ListeSatiri
         {
-            kimlik = anaKimlik, tur = IsTuru.Ana, bitti = hepsi && !oynuyor, takipte = takip == anaKimlik, takipEdilir = y.serbestGun,
+            kimlik = anaKimlik, tur = IsTuru.Ana, bitti = hepsi && !oynuyor, takipte = takip == anaKimlik, takipEdilir = y.serbestGun, suruyor = !y.serbestGun && y.suren == null, onek = "gorev." + no,
             ad = Metinler.Al("gorev." + no + ".ad"), yer = "",
             alt = Metinler.Al(oynuyor ? "liste.suruyor" : hepsi ? "liste.yeniden" : y.serbestGun ? "liste.janice" : "liste.suruyor"),
         });
@@ -342,11 +344,24 @@ public partial class GorevYonetici
             if (!y.AcikMi(i)) continue;
             l.Add(new ListeSatiri
             {
-                kimlik = i.Kimlik, tur = i.tur, bitti = i.Bitti, takipte = takip == i.Kimlik, takipEdilir = y.serbestGun && !i.Bitti,
+                kimlik = i.Kimlik, tur = i.tur, bitti = i.Bitti, takipte = takip == i.Kimlik, takipEdilir = y.serbestGun && !i.Bitti, suruyor = y.suren == i, onek = (i.tur == IsTuru.Mini ? "mini." : "yan.") + i.no,
                 ad = Metinler.Al(i.Metin("ad")), yer = Metinler.Al(i.Metin("yer")), alindi = y.suren == i || i.tur != IsTuru.Mini && OyunKaydi.YanAlindi(i.no), yap = Metinler.Bul(i.Metin("yap")) ?? "",
                 alt = y.suren == i ? Metinler.Al("liste.suruyor") : i.tur == IsTuru.Mini ? string.Format(Metinler.Al("liste.rekor"), OyunKaydi.Rekor(i.no)) : Metinler.Al(OyunKaydi.YanAlindi(i.no) && !i.Bitti ? "liste.konus" : i.Metin("ne")),
             });
         }
+        return l;
+    }
+
+    // Bitmiş görevler: ana hikâye oynanış sırasıyla, sonra yan görevler. Kimlikleri eksidir, takip edilmezler
+    public static List<ListeSatiri> Bitenler()
+    {
+        var l = new List<ListeSatiri>();
+        GorevYonetici y = Aktif;
+        if (y == null || y.Simdi == yok) return l;
+        for (int no = 1; no <= BitenAna; no++)
+            l.Add(new ListeSatiri { kimlik = -no, tur = IsTuru.Ana, bitti = true, ad = Metinler.Al("gorev." + no + ".ad"), yer = "", alt = "", onek = "gorev." + no });
+        foreach (Is i in y.Isler)
+            if (i.Bitti) l.Add(new ListeSatiri { kimlik = -i.Kimlik, tur = i.tur, bitti = true, ad = Metinler.Al(i.Metin("ad")), yer = Metinler.Al(i.Metin("yer")), alt = "", onek = "yan." + i.no });
         return l;
     }
 

@@ -36,6 +36,9 @@ public class LeylekGiris : MonoBehaviour
 
     bool ziplamaBekliyor, etkilesimBekliyor, kameraArkayaBekliyor;
 
+    // Uçarken çubuk ileri burnu kaldırır (menüden ya da sahneden)
+    public bool BurunTers => pitchTers != OyunAyarlari.Acik(OyunAyarlari.Ayar.BurunTersi);
+
     // Son kullanılan cihaz: ekrandaki tuş adı buna göre yazılır
     public static bool GamepadKullaniliyor { get; private set; }
 
@@ -77,13 +80,13 @@ public class LeylekGiris : MonoBehaviour
 
             // Sabit girişler: fareyle kamera ve çubuklar
             var fare = Mouse.current;
-            if (fare != null && Cursor.lockState == CursorLockMode.Locked) kamera += fare.delta.ReadValue() * fareHassasiyeti;
+            if (fare != null && Cursor.lockState == CursorLockMode.Locked) kamera += fare.delta.ReadValue() * (fareHassasiyeti * OyunAyarlari.Oran(OyunAyarlari.Ayar.FareHizi));
 
             var pad = Gamepad.current;
             if (pad != null)
             {
                 hareket += pad.leftStick.ReadValue();
-                kamera += pad.rightStick.ReadValue() * gamepadKameraHizi * Time.unscaledDeltaTime;
+                kamera += pad.rightStick.ReadValue() * (gamepadKameraHizi * OyunAyarlari.Oran(OyunAyarlari.Ayar.CubukHizi) * Time.unscaledDeltaTime);
             }
         }
 
@@ -96,7 +99,7 @@ public class LeylekGiris : MonoBehaviour
         if (itmeKapali) itme = false;
         if (dikeyKapali) hareket.y = 0f;
         if (hareket.sqrMagnitude > 1f) hareket.Normalize();
-        if (kameraYTers) kamera.y = -kamera.y;
+        if (kameraYTers != OyunAyarlari.Acik(OyunAyarlari.Ayar.KameraTersi)) kamera.y = -kamera.y;
 
         Hareket = hareket;
         KameraDelta = kamera;

@@ -276,15 +276,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1 &57346105
@@ -4077,15 +4078,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1001 &527436337
@@ -4484,15 +4486,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1 &557342973
@@ -7204,15 +7207,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1 &885617414
@@ -7441,15 +7445,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1 &912418991
@@ -9100,15 +9105,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1001 &1077962450
@@ -10908,15 +10914,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1 &1344019899
@@ -12960,15 +12967,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 60
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1001 &1633160475
@@ -13331,15 +13339,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1 &1653575523
@@ -14195,15 +14204,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 45
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1 &1791743613
@@ -15479,15 +15489,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 30
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1001 &1937867688
@@ -15660,15 +15671,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Termik
   cap: 60
   yukseklik: 180
-  guc: 15
+  guc: 22.5
   sonmeMesafesi: 10
   kenarOrani: 1
   gorunusGoster: 1
-  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.22}
-  cizgiSayisi: 26
-  cizgiYukselmeHizi: 11
+  duvarMalzemesi: {fileID: 2100000, guid: c245205a7656d4b4a81608d9be4caf09, type: 2}
+  cizgiRengi: {r: 1, g: 1, b: 1, a: 0.34}
+  cizgiSayisi: 44
+  cizgiYukselmeHizi: 16.5
   cizgiDonmeHizi: 0.32
-  cizgiKalinligi: {x: 0.3, y: 0.6}
+  cizgiKalinligi: {x: 0.45, y: 1.1}
   izOrani: 0.13
   gorusMesafesi: 1500
 --- !u!1 &1960916814

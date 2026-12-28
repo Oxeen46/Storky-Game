@@ -156,12 +156,14 @@ public class CizgiRoman : MonoBehaviour
         Goster(ilk, true);
     }
 
+    static float MuzikSesi => OyunAyarlari.Sayi(OyunAyarlari.Ayar.SesMuzik) / 100f;
+
     void MuzikBaslat()
     {
         if (bolum.muzik == null) return;
         if (muzik == null) muzik = gameObject.AddComponent<AudioSource>();
         muzik.clip = bolum.muzik;
-        muzik.volume = 1f;
+        muzik.volume = MuzikSesi;
         muzik.Play();
     }
 
@@ -406,7 +408,7 @@ public class CizgiRoman : MonoBehaviour
                     p.kutu.style.scale = p.golge.style.scale = new Scale(new Vector2(b, b));
                     p.kutu.style.opacity = p.golge.style.opacity = Mathf.Clamp01(t * 2.5f);
                 }
-                float k = Mathf.SmoothStep(0f, 1f, Mathf.Sqrt(Mathf.Clamp01(p.acilis / kaymaSuresi))) - 0.5f;
+                float k = KaymaYeri(p);
                 p.resim.style.translate = new Translate(Length.Percent(k * 100f * Sinirla(p.veri.kayma.x)), Length.Percent(k * 100f * Sinirla(p.veri.kayma.y)));
             }
 
@@ -414,9 +416,11 @@ public class CizgiRoman : MonoBehaviour
             {
                 p.gecen[i] += dt;
                 float y = p.gecen[i] / yaziSuresi;
+                bool mektup = p.veri.yazilar[i].tur == CizgiRomanVerisi.YaziTuru.Mektup;
+                if (mektup && p.resim != null) CizgiRomanYazisi.Kaydir(p.yazilar[i], MektupKaymasi(p));
                 if (y <= 0f) continue;
                 p.yazilar[i].style.visibility = Visibility.Visible;
-                float o = Mathf.LerpUnclamped(0.6f, 1f, GeriSekme(Mathf.Clamp01(y)));
+                float o = mektup ? 1f : Mathf.LerpUnclamped(0.6f, 1f, GeriSekme(Mathf.Clamp01(y)));
                 p.yazilar[i].style.scale = new Scale(new Vector2(o, o));
                 p.yazilar[i].style.opacity = Mathf.Clamp01(y * 2f) * Mathf.Lerp(1f, 0.72f, p.eski);
             }
@@ -434,6 +438,12 @@ public class CizgiRoman : MonoBehaviour
 
     // Görüntü çerçeveden bu payla taşar; kayma payı geçemez, yoksa kenarda boşluk görünür
     static float Sinirla(float kayma) => Mathf.Clamp(kayma, -resimPayi, resimPayi) / (1f + 2f * resimPayi);
+
+    // Resmin kayması: -0,5 (panel açılırken) … 0,5 (durduğu yer)
+    float KaymaYeri(PanelOgesi p) => Mathf.SmoothStep(0f, 1f, Mathf.Sqrt(Mathf.Clamp01(p.acilis / kaymaSuresi))) - 0.5f;
+
+    // Mektubun yazısı resimle birlikte kayar, kâğıda yapışık durur; resim durunca kendi yerindedir (Safa, Oturum 51)
+    Vector2 MektupKaymasi(PanelOgesi p) => Vector2.Scale(new Vector2(Mathf.Clamp(p.veri.kayma.x, -resimPayi, resimPayi), Mathf.Clamp(p.veri.kayma.y, -resimPayi, resimPayi)), p.veri.yer.size) * (KaymaYeri(p) - 0.5f);
 
     static float GeriSekme(float t)
     {
@@ -497,7 +507,7 @@ public class CizgiRoman : MonoBehaviour
         }
         else PencereyiKapat();
         if (dondur) Dondur(delik, en, boy);
-        if (asama == Asama.Buyume && muzik != null) muzik.volume = 1f - buyume;
+        if (asama == Asama.Buyume && muzik != null) muzik.volume = (1f - buyume) * MuzikSesi;
         if (asama == Asama.Buyume && sure >= buyumeSuresi) Bitir();
     }
 

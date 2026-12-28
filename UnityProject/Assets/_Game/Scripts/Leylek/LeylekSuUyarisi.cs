@@ -95,7 +95,7 @@ public class LeylekSuUyarisi : MonoBehaviour
         titresiyor = ac;
         var pad = Gamepad.current;
         if (pad == null) return;
-        if (ac) pad.SetMotorSpeeds(dusukMotor, yuksekMotor);
+        if (ac && OyunAyarlari.Acik(OyunAyarlari.Ayar.Titresim)) pad.SetMotorSpeeds(dusukMotor, yuksekMotor);
         else pad.SetMotorSpeeds(0f, 0f);
     }
 

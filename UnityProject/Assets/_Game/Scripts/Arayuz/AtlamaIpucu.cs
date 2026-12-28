@@ -2,14 +2,18 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
-// "Basılı tut: atla" düğmesi. Yalnızca daha önce izlenmiş sahnede çıkar; hangi sahnelerin izlendiği kayda değil
+// "Basılı tut: atla" göstergesi, sol altta. Baştan görünmez: "ileri" tuşuna 1,5 sn içinde 3 kez basılınca çıkar, 5 sn sonra kaybolur
+// (Safa, Oturum 51). Yalnızca daha önce izlenmiş sahnede çıkar; hangi sahnelerin izlendiği kayda değil
 // bilgisayara yazılır, yeni oyunda da atlanabilir (Safa, Oturum 49).
 public class AtlamaIpucu : VisualElement
 {
-    const float sure = 0.7f;
+    const float sure = 0.7f, basisAraligi = 1.5f, gorunmeSuresi = 5f, solmaHizi = 6f;
+    const int basisSayisi = 3;
 
     readonly VisualElement dolu, tusYeri;
-    float basili;
+    float basili, kapanis, gorunum;
+    readonly float[] basislar = new float[basisSayisi];     // son basışların zamanı
+    int siradaki;
     bool? cizilenKol;
 
     public AtlamaIpucu()
@@ -24,14 +28,25 @@ public class AtlamaIpucu : VisualElement
         var yazi = new Label(Metinler.Al("sahne.atla")) { pickingMode = PickingMode.Ignore };
         yazi.AddToClassList("atla-yazi");
         Add(yazi);
-        style.display = DisplayStyle.None;
+        Sifirla();
     }
 
-    // Her karede çağrılır; tuş yeterince tutulunca doğru döner
+    // Her karede çağrılır; gösterge açıkken tuş yeterince tutulunca doğru döner
     public bool Guncelle(bool acik)
     {
-        style.display = acik ? DisplayStyle.Flex : DisplayStyle.None;
-        if (!acik) { basili = 0f; return false; }
+        if (!acik) { Sifirla(); return false; }
+        float simdi = Time.unscaledTime;
+        if (Diyalog.IleriBasildi())
+        {
+            basislar[siradaki] = simdi;
+            siradaki = (siradaki + 1) % basisSayisi;
+            if (simdi - basislar[siradaki] <= basisAraligi) kapanis = simdi + gorunmeSuresi;     // sıradaki, en eski basıştır
+        }
+        bool gorunur = simdi < kapanis || basili > 0f;
+        gorunum = Mathf.MoveTowards(gorunum, gorunur ? 1f : 0f, Time.unscaledDeltaTime * solmaHizi);
+        style.display = gorunum > 0f ? DisplayStyle.Flex : DisplayStyle.None;
+        style.opacity = gorunum;
+        if (!gorunur) return false;
         bool kol = LeylekGiris.GamepadKullaniliyor;
         if (kol != cizilenKol)
         {
@@ -44,8 +59,16 @@ public class AtlamaIpucu : VisualElement
         basili = tutuluyor ? basili + Time.unscaledDeltaTime : 0f;
         dolu.style.width = Length.Percent(Mathf.Clamp01(basili / sure) * 100f);
         if (basili < sure) return false;
-        basili = 0f;
+        Sifirla();
         return true;
+    }
+
+    void Sifirla()
+    {
+        style.display = DisplayStyle.None;
+        basili = gorunum = 0f;
+        kapanis = float.NegativeInfinity;
+        for (int i = 0; i < basisSayisi; i++) basislar[i] = float.NegativeInfinity;
     }
 
     // İzlenmiş sahneler

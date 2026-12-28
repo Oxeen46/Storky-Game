@@ -13,14 +13,14 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Dünya | İki ana ada ve 4 keşif adası dizili. 5 adacığın içeriği dizilmedi; Görev 10'un avcı tekneleri yalnızca o görevde görünür. |
 | Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, suya yürüyerek girme, 12 termik, checkpoint, 4 kayıt yuvası çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
-| Arayüz | Ana menü, saydam duraklatma ekranı (süren görev, alınan yan görevler, şapkalar), tek "Settings" sayfası, tuş değiştirme, How to Play, pano, konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
+| Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Oturum 50'de Safa'nın notlarıyla elden geçti; bot on ana görevi yeniden baştan sona oynadı. Süre, zorluk ve his gerçek uçuşla ayarlanmadı. |
 | Ses | Başlanmadı. |
 
 ## Sıradaki işler
 
-1. Safa Oturum 50 düzeltmelerini dener; sonra Görev 5–10 ve yan görevleri oynayıp not alır.
+1. Safa Oturum 51 düzeltmelerini (duraklatma, ayarlar, görev takibi, termik, tuş simgesi, konuşma yeri) dener; hiçbiri oyunda denenmedi, yalnızca derlendi. Sonra Görev 5–10 ve yan görevleri oynayıp not alır.
 2. **Mini harita ve büyük haritanın yenilenmesi** (Safa, Oturum 49: görevlerden sonra). Fikirler `Others/Storky-Others/GorevTasarimi/Kaynak/istekler.md`'de.
 3. **Uçuş dengesi** (Safa, Oturum 49: görevlerden sonra): düz süzülme, burun kaldırınca hız kaybı, Canberk'in notları.
 4. **Optimizasyon:** build'den önce. Önce ölçüm, sonra düzeltme; başlangıç noktası [OPTIMIZASYON](OPTIMIZASYON.md). Yeni eklenenler de ölçülür: gece ve fırtına, çizgi roman görselleri (bellek), görev kişileri, mini oyunlar.
@@ -52,8 +52,8 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - **Fabrika bayrak direği:** 16 m/s üstünde çarpmak yanma; böyle kalsın mı?
 
 **Uçuş ve su**
-- **Termik görünüşü (Safa, Oturum 45):** değişecek; sınırları daha net çizilecek. Nasıl olacağı konuşulacak. Eski fikirler: tepede küçük bulut, yükselen tüy ve yaprak, taban tozu, ısı dalgalanması, içeride rüzgâr sesi.
-- Termikte ileri hız kazanma.
+- **Termik (Oturum 51):** yeni görünüş ve 1,5 kat kaldırma Safa'nın denemesini bekliyor. İleri itme termikten değil süzülmeden geliyor (10 m/s altında burun −15°'ye iner); kaldırmak uçuşu değiştirir, uçuş dengesiyle birlikte ele alınacak.
+- **Oturum 51 değişiklikleri** (duraklatma düzeni, ayar sekmeleri, atlama göstergesi, elle takip, termik) KARARLAR'daki Grafik ayarları, Anlatım, Termik görünüşü, Air Roll kamerası, Duraklatma ekranı ve How to Play satırlarını değiştiriyor; yazılması için onay bekliyor.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
 
 **Hikâye ve karakterler**
@@ -106,7 +106,6 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 
 **Kod ve ayar**
 - Neon'un Play kaydında gördükleri (Oturum 47, doğrulanmadı): koşarken açık kanat bank ve oturan kuşun içinden geçiyor; F2 yazısı açık gökte zor okunuyor. ~35 m/s'de leylek ekranda küçülüyor ve stamina halkası yanında büyük kalıyor.
-- Termikte ileri hız kendiliğinden artıyor olabilir (`yavasBurunAcisi`; doğrulanmadı).
 - Yerleşimdeki çift nesne (her eşya boş kök + model) sadeleşecekti; yapıldığı kayıtlı değil.
 - Play'e giriş ~14–16 sn sürüyor; sonra konuşulacak.
 

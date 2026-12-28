@@ -13,6 +13,7 @@ public class TusSimgesi : VisualElement
     readonly string yol;
     readonly float boy;
     readonly Tuslar.TusSekli sekil;
+    readonly char harf;         // ön tuşun harfi (A, B, X, Y): yazı tipiyle değil çizgiyle çizilir, tam ortadadır
 
     public TusSimgesi(string yol, string yazi, float boy)
     {
@@ -28,9 +29,11 @@ public class TusSimgesi : VisualElement
             : pad ? Tur.Omuz : Tur.Klavye;
         sekil = tur == Tur.Dugme ? Tuslar.Sekil(yol) : Tuslar.TusSekli.Yok;
 
+        if (tur == Tur.Dugme && sekil == Tuslar.TusSekli.Yok && yazi != null && yazi.Length == 1 && "ABXY".Contains(yazi)) harf = yazi[0];
+
         style.height = boy;
         style.minWidth = tur == Tur.Fare ? boy * 0.78f : boy;
-        bool yaziVar = tur == Tur.Klavye || tur == Tur.Omuz || tur == Tur.Dugme && sekil == Tuslar.TusSekli.Yok;
+        bool yaziVar = tur == Tur.Klavye || tur == Tur.Omuz || tur == Tur.Dugme && sekil == Tuslar.TusSekli.Yok && harf == 0;
         if (tur == Tur.Cubuk) yazi = yol.Contains("/left") ? "L" : "R";
         if (yaziVar || tur == Tur.Cubuk)
         {
@@ -66,9 +69,9 @@ public class TusSimgesi : VisualElement
                 Kutu(c, new Rect(3f, h * 0.08f + 3f, en - 6f, h * 0.84f - 6f), h * 0.30f, acik);
                 break;
             case Tur.Dugme:
-                Daire(c, orta, h * 0.5f, acik);
-                Daire(c, orta, h * 0.5f - 3f, sekil != Tuslar.TusSekli.Yok ? koyu : DugmeRengi());
-                if (sekil != Tuslar.TusSekli.Yok) SekilCiz(c, orta, h * 0.23f);
+                DugmeCiz(c, orta, h);
+                if (sekil != Tuslar.TusSekli.Yok) SekilCiz(c, orta + new Vector2(0f, -h * 0.025f), h * 0.19f);
+                else if (harf != 0) HarfCiz(c, orta + new Vector2(0f, -h * 0.025f), h * 0.2f);
                 break;
             case Tur.Cubuk:
                 Daire(c, orta, h * 0.5f, acik);
@@ -140,14 +143,54 @@ public class TusSimgesi : VisualElement
         if (!sol && !sag) Kutu(c, new Rect(orta - h * 0.07f, h * 0.12f, h * 0.14f, h * 0.22f), h * 0.06f, yol.EndsWith("middleButton") ? vurgu : koyu);
     }
 
-    Color DugmeRengi()
+    // Ön tuş: açık çerçeve içinde koyu, bombeli düğme; ışık üstten gelir
+    static void DugmeCiz(Painter2D c, Vector2 o, float h)
     {
-        bool nintendo = Tuslar.Kol == Tuslar.KolTuru.Nintendo;
-        if (nintendo) return koyu;
-        if (yol.EndsWith("South")) return new Color32(52, 138, 72, 255);
-        if (yol.EndsWith("East")) return new Color32(190, 48, 46, 255);
-        if (yol.EndsWith("West")) return new Color32(38, 104, 186, 255);
-        return new Color32(202, 142, 20, 255);
+        Daire(c, o, h * 0.5f, acik);
+        Daire(c, o, h * 0.455f, new Color32(8, 10, 18, 255));
+        Daire(c, o + new Vector2(0f, -h * 0.025f), h * 0.42f, new Color32(74, 80, 102, 255));
+        Daire(c, o + new Vector2(0f, -h * 0.008f), h * 0.405f, new Color32(36, 40, 56, 255));
+        Daire(c, o + new Vector2(0f, h * 0.012f), h * 0.37f, new Color32(28, 31, 45, 255));
+    }
+
+    // Harfin rengi gerçek Xbox kolundaki gibidir; Nintendo'da harfler beyazdır
+    Color HarfRengi() => Tuslar.Kol == Tuslar.KolTuru.Nintendo ? acik
+        : harf == 'A' ? new Color32(124, 222, 92, 255) : harf == 'B' ? new Color32(255, 98, 84, 255)
+        : harf == 'X' ? new Color32(92, 178, 255, 255) : new Color32(255, 206, 62, 255);
+
+    void HarfCiz(Painter2D c, Vector2 o, float r)
+    {
+        c.lineWidth = r * 0.44f;
+        c.strokeColor = HarfRengi();
+        void Cizgi(params Vector2[] n)
+        {
+            c.BeginPath();
+            for (int i = 0; i < n.Length; i++) if (i == 0) c.MoveTo(o + n[i] * r); else c.LineTo(o + n[i] * r);
+            c.Stroke();
+        }
+        switch (harf)
+        {
+            case 'A':
+                Cizgi(new Vector2(-0.82f, 0.95f), new Vector2(0f, -1f), new Vector2(0.82f, 0.95f));
+                Cizgi(new Vector2(-0.52f, 0.36f), new Vector2(0.52f, 0.36f));
+                break;
+            case 'B':
+                var b = new System.Collections.Generic.List<Vector2> { new Vector2(-0.64f, 0f), new Vector2(-0.64f, -1f) };
+                for (int i = 0; i <= 8; i++) b.Add(new Vector2(0.06f, -0.5f) + Don(new Vector2(0f, -0.5f), i * 22.5f));
+                b.Add(new Vector2(-0.64f, 0f));
+                b.Add(new Vector2(-0.64f, 1f));
+                for (int i = 8; i >= 0; i--) b.Add(new Vector2(0.14f, 0.5f) + Don(new Vector2(0f, -0.5f), i * 22.5f));
+                Cizgi(b.ToArray());
+                break;
+            case 'X':
+                Cizgi(new Vector2(-0.74f, -0.95f), new Vector2(0.74f, 0.95f));
+                Cizgi(new Vector2(0.74f, -0.95f), new Vector2(-0.74f, 0.95f));
+                break;
+            case 'Y':
+                Cizgi(new Vector2(-0.76f, -1f), new Vector2(0f, 0.08f), new Vector2(0.76f, -1f));
+                Cizgi(new Vector2(0f, 0.08f), new Vector2(0f, 1f));
+                break;
+        }
     }
 
     void SekilCiz(Painter2D c, Vector2 o, float r)

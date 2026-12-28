@@ -359,7 +359,7 @@ Adres fişi bölge ve işaretlerle verilir. Hedefe konunca kısa yakın çekim, 
 
 ### 16. Duraklatma ekranı ve harita
 
-Oyun durur, arkada görünür. Solda menü; ortada süren görevin kartı (ne oldu, ne yapılacak) ve sayaçlar; sağda yalnızca alınmış ve bitmemiş yan görevler. Listeden seçilen iş takip edilir ve işareti oyunda görünür. Haritada konum, bölgeler, termikler, sıradaki ana görev, alınan yan görevler ve mini oyunlar görünür; emziklerden yalnızca Edna'nın gösterdikleri görünür.
+Oyun durur, arkada görünür. Solda menü; sağda açılıp kapanan gruplarla ana hikâye, alınmış yan görevler ve bitenler; ortada üzerinde durulan görevin özeti (ne oldu, ne yapılacak). Görev biterse sıradaki kendiliğinden takip edilmez; oyuncu listeden seçer ve işareti oyunda görünür. Haritada konum, bölgeler, termikler, sıradaki ana görev, alınan yan görevler ve mini oyunlar görünür; emziklerden yalnızca Edna'nın gösterdikleri görünür.
 
 ### 17. İş panosu
 

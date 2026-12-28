@@ -257,7 +257,7 @@ public class LeylekHareket : MonoBehaviour
 
     // Dışa açık durum (kamera, görünüş, arayüz okur)
     public Durum AnlikDurum => durum;
-    public float Hiz => durum == Durum.Ucus || durum == Durum.Kalkis ? hiz : yerHizi.magnitude;
+    public float Hiz => durum == Durum.Ucus || durum == Durum.Kalkis ? hiz : Time.frameCount - kayisKaresi <= 1 ? kayisHizi : yerHizi.magnitude;
     public float Yaw => yaw;
     public float Pitch => pitch;
     public float Yatis => yatis;
@@ -815,7 +815,7 @@ public class LeylekHareket : MonoBehaviour
 
         // Burun açısı: çubuk bırakılınca yavaşça düz süzülmeye döner. Frende çubuk burnu oynatmaz.
         // Çubuk yana itilirken parmağın verdiği küçük aşağı-yukarı burnu oynatmasın: eşik yana itme oranında büyür.
-        float pitchHam = giris.pitchTers ? g.y : -g.y;
+        float pitchHam = giris.BurunTers ? g.y : -g.y;
         float pitchEsigi = pitchOluBolge + pitchYanEsigi * Mathf.Abs(g.x);
         float pitchGirdi = Mathf.Sign(pitchHam) * Mathf.Max(0f, Mathf.Abs(pitchHam) - pitchEsigi) / Mathf.Max(0.01f, 1f - pitchEsigi);
         if (fren) pitchGirdi = 0f;
@@ -1369,10 +1369,17 @@ public class LeylekHareket : MonoBehaviour
     }
 
     // Yerde küçük kayma: konuşmadan önce aralık açma, kundağın başına geçme. Duvarda durur
-    public void Kay(Vector3 adim)
+    // yuru: uzun kaymada adım atıyormuş gibi görünür (yürüme canlandırması Hiz'dan okunur)
+    int kayisKaresi = -10;
+    float kayisHizi;
+    public void Kay(Vector3 adim, bool yuru = false)
     {
         adim.y = 0f;
-        if (durum == Durum.Yerde) Tasi(adim, out _, false);
+        if (durum != Durum.Yerde) return;
+        Tasi(adim, out _, false);
+        if (!yuru || Time.deltaTime <= 0f) return;
+        kayisKaresi = Time.frameCount;
+        kayisHizi = adim.magnitude / Time.deltaTime;
     }
 
     // Görevdeki tehlike (dalga, avcı): mevcut kaza kuralı işler, son checkpoint'ten sürülür

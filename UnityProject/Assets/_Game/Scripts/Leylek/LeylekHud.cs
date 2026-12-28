@@ -76,7 +76,7 @@ public class LeylekHud : MonoBehaviour
     int noktaKullanilan;
 
     // Etkileşim tuşu: alanına girince noktanın yerini tuşun simgesi alır (Safa, Oturum 50)
-    const float noktaCapi = 14f, tusBoyu = 32f;      // tuş, noktanın dış halkasının 1,5 katı
+    const float noktaCapi = 14f, tusBoyu = 48f, tusBelirmeSuresi = 0.16f;
     VisualElement tusKabi;
     string sonTusAdi;
     bool sonGamepad;
@@ -88,6 +88,8 @@ public class LeylekHud : MonoBehaviour
     readonly Dictionary<EtkilesimNoktasi, GorevSimgesi> isaretler = new Dictionary<EtkilesimNoktasi, GorevSimgesi>();
     readonly List<EtkilesimNoktasi> silinecekler = new List<EtkilesimNoktasi>();
     static readonly List<Vector3> gorunenler = new List<Vector3>();
+    static Vector3? tusYeri;        // görünen tuşun dünyadaki yeri
+    float tusBelirme;
 
     // F2 bilgisi: metin 0,1 sn'de bir yenilenir
     float sonBilgiZamani = -10f;
@@ -278,6 +280,7 @@ public class LeylekHud : MonoBehaviour
     {
         int kullanilan = 0;
         bool tusVar = false;
+        tusYeri = null;
         Camera kam = Camera.main;
         if (kam != null)
         {
@@ -297,6 +300,7 @@ public class LeylekHud : MonoBehaviour
                 if (yakin)
                 {
                     tusVar = true;
+                    tusYeri = p;
                     TusGuncelle(m, olcek, n.simgeGorunurluk);
                     continue;
                 }
@@ -305,7 +309,11 @@ public class LeylekHud : MonoBehaviour
                 kullanilan++;
             }
         }
-        if (!tusVar) tusKabi.style.display = DisplayStyle.None;
+        if (!tusVar)
+        {
+            tusKabi.style.display = DisplayStyle.None;
+            tusBelirme = 0f;
+        }
         for (int i = kullanilan; i < noktaKullanilan; i++) noktaDisleri[i].style.display = DisplayStyle.None;
         noktaKullanilan = kullanilan;
     }
@@ -334,11 +342,19 @@ public class LeylekHud : MonoBehaviour
                 sonGamepad = gamepad;
                 sonTusAdi = ad;
                 tusKabi.Clear();
-                foreach (TusSimgesi t in Tuslar.Simgeler("Etkilesim", gamepad, tusBoyu * olcek)) tusKabi.Add(t);
+                foreach (TusSimgesi t in Tuslar.Simgeler("Etkilesim", gamepad, tusBoyu * olcek))
+                {
+                    t.style.marginRight = 0f;      // yazı içindeki boşluk burada tuşu yana kaydırır
+                    tusKabi.Add(t);
+                }
             }
         }
         tusKabi.style.display = DisplayStyle.Flex;
+        // Noktanın yerinde büyüyerek belirir
+        tusBelirme = Mathf.MoveTowards(tusBelirme, 1f, Time.unscaledDeltaTime / tusBelirmeSuresi);
+        float buyume = Mathf.Lerp(0.45f, 1f, 1f - (1f - tusBelirme) * (1f - tusBelirme));
         tusKabi.style.opacity = a;
+        tusKabi.style.scale = new Scale(new Vector2(buyume, buyume));
         float en = tusKabi.resolvedStyle.width, boy = tusKabi.resolvedStyle.height;
         if (float.IsNaN(en) || en < 1f) en = boy = tusBoyu * olcek;
         tusKabi.style.translate = new Translate(m.x - en * 0.5f, m.y - boy * 0.5f);
@@ -389,7 +405,13 @@ public class LeylekHud : MonoBehaviour
     public static bool IsaretliMi(Vector3 yer)
     {
         foreach (Vector3 p in gorunenler) if (new Vector2(p.x - yer.x, p.z - yer.z).sqrMagnitude < 4f && Mathf.Abs(p.y - yer.y) < 4f) return true;
-        return false;
+        if (tusYeri is not Vector3 t) return false;
+        if (new Vector2(t.x - yer.x, t.z - yer.z).sqrMagnitude < 4f && Mathf.Abs(t.y - yer.y) < 4f) return true;
+        // Tuşun arkasında kalan daha uzak hedef de ekranda ona binmesin
+        Camera k = Camera.main;
+        if (k == null) return false;
+        Vector3 a = k.WorldToViewportPoint(t), b = k.WorldToViewportPoint(yer);
+        return a.z > 0f && b.z > 0f && new Vector2((a.x - b.x) * k.aspect, a.y - b.y).sqrMagnitude < 0.07f * 0.07f;
     }
 
     // Açık renk nokta, çevresinde ince koyu halka (her zeminde seçilsin)

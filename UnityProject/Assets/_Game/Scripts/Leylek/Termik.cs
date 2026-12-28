@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Termik prototipi (KARARLAR "Stamina ve termik"): dikey silindir; içinde yavaşça tepeye yükselinir, itme tepedeki son metrelerde söner.
-// Nesnenin konumu termiğin tabanıdır (zemine konur). Görünüş: tabandan spiral çizerek yükselen, uçları incelen yarı saydam rüzgâr şeritleri.
+// Termik (KARARLAR "Stamina ve termik"): dikey silindir; içinde tepeye yükselinir, itme tepedeki son metrelerde söner.
+// Nesnenin konumu termiğin tabanıdır (zemine konur). Görünüş üç parçadır (Safa, Oturum 51: dolgun olsun, sınırı ve içeride olunduğu belli olsun):
+// sınırı gösteren saydam duvar (Shaders/Termik.shader), içinde sarmal çizerek yükselen şeritler, Storky içerideyken çevresinde hızla yükselen ince çizgiler.
 // Checkpoint değildir (Safa, Oturum 46).
 public class Termik : MonoBehaviour
 {
@@ -13,25 +14,26 @@ public class Termik : MonoBehaviour
     [Tooltip("Tabandan tepeye yükseklik (m); bütün termiklerde 180 (Safa, Oturum 45).")]
     public float yukseklik = 180f;
     [Tooltip("İçinde asılıyken net yükselme (m/s). Yalnızca yükseklik verir; leyleğin hızına dokunmaz.")]
-    public float guc = 15f;
+    public float guc = 22.5f;
     [Tooltip("İtme tepedeki bu kadar metrede kademeli söner (m).")]
     public float sonmeMesafesi = 10f;
     [Tooltip("Kenarda gücün kalan oranı (merkezde 1). 1: kenarda da merkezle aynı güç.")]
     [Range(0f, 1f)] public float kenarOrani = 1f;
 
-    // Görünüş: Zelda tarzı yukarı hava akımı; yukarı süzülen ince rüzgâr çizgileri, sınır çizgisi yok (Safa, Oturum 18)
     [Header("Görünüş")]
     public bool gorunusGoster = true;
+    [Tooltip("Sınırı gösteren saydam duvarın malzemesi (Materials/TermikDuvar).")]
+    public Material duvarMalzemesi;
     [Tooltip("Şeritlerin rengi; alfa genel saydamlıktır.")]
-    public Color cizgiRengi = new Color(1f, 1f, 1f, 0.22f);
+    public Color cizgiRengi = new Color(1f, 1f, 1f, 0.34f);
     [Tooltip("Saniyede doğan şerit sayısı, 60 m çaplı termik için; çapın karesiyle ölçeklenir.")]
-    public float cizgiSayisi = 26f;
+    public float cizgiSayisi = 44f;
     [Tooltip("Şeritlerin yukarı süzülme hızı (m/s).")]
-    public float cizgiYukselmeHizi = 11f;
+    public float cizgiYukselmeHizi = 16.5f;
     [Tooltip("Eksen çevresinde dönme hızı (radyan/sn); şeritler sarmal çizer.")]
     public float cizgiDonmeHizi = 0.32f;
     [Tooltip("Şerit genişliği aralığı (m).")]
-    public Vector2 cizgiKalinligi = new Vector2(0.3f, 0.6f);
+    public Vector2 cizgiKalinligi = new Vector2(0.45f, 1.1f);
     [Tooltip("Şeridin uzunluğu: parçacık ömrünün bu oranı kadar iz bırakır.")]
     [Range(0.02f, 0.4f)] public float izOrani = 0.13f;
     [Tooltip("Kamera bundan uzaktaysa şeritler hesaplanmaz (m); şerit orada bir pikselden incedir.")]
@@ -54,8 +56,12 @@ public class Termik : MonoBehaviour
 
     void Start()
     {
-        if (gorunusGoster) GorunusuKur();
+        if (!gorunusGoster) return;
+        GorunusuKur();
+        DuvariKur();
     }
+
+    void Update() => IcRuzgariGuncelle();
 
     // İtme oranı: 0 dışarıda, 1 merkezde ve tepeden uzakta
     public float Oran(Vector3 konum)
@@ -191,15 +197,130 @@ public class Termik : MonoBehaviour
 
         var r = go.GetComponent<ParticleSystemRenderer>();
         r.renderMode = ParticleSystemRenderMode.None;
-        var mat = new Material(Shader.Find("Sprites/Default"));
-        mat.mainTexture = SeritDokusu();
-        mat.color = cizgiRengi;
-        r.trailMaterial = mat;
+        r.trailMaterial = SeritMalzemesi(cizgiRengi);
         r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         r.receiveShadows = false;
 
         ps.Play();
         MesafeyeGoreAcik.Kur(gameObject, go, gorusMesafesi);
+    }
+
+    static Material SeritMalzemesi(Color renk) => new Material(Shader.Find("Sprites/Default")) { mainTexture = SeritDokusu(), color = renk };
+
+    // Duvar: birim silindir, çapa ve yüksekliğe göre büyütülür; çarpışması yoktur
+    static Mesh silindir;
+
+    void DuvariKur()
+    {
+        if (duvarMalzemesi == null) return;
+        if (silindir == null) silindir = SilindirKur();
+        var go = new GameObject("Duvar");
+        go.transform.SetParent(transform, false);
+        go.transform.localScale = new Vector3(cap * 0.5f, yukseklik, cap * 0.5f);
+        go.AddComponent<MeshFilter>().sharedMesh = silindir;
+        var r = go.AddComponent<MeshRenderer>();
+        r.sharedMaterial = duvarMalzemesi;
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+        r.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+        r.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
+    }
+
+    static Mesh SilindirKur()
+    {
+        const int dilim = 72;
+        var yerler = new Vector3[(dilim + 1) * 2];
+        var yonler = new Vector3[yerler.Length];
+        var uv = new Vector2[yerler.Length];
+        var ucgenler = new int[dilim * 6];
+        for (int i = 0; i <= dilim; i++)
+        {
+            float a = i * Mathf.PI * 2f / dilim;
+            var d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+            for (int k = 0; k < 2; k++)
+            {
+                yerler[i * 2 + k] = d + Vector3.up * k;
+                yonler[i * 2 + k] = d;
+                uv[i * 2 + k] = new Vector2((float)i / dilim, k);
+            }
+            if (i == dilim) break;
+            int v = i * 2, u = i * 6;
+            ucgenler[u] = v; ucgenler[u + 1] = v + 1; ucgenler[u + 2] = v + 2;
+            ucgenler[u + 3] = v + 2; ucgenler[u + 4] = v + 1; ucgenler[u + 5] = v + 3;
+        }
+        return new Mesh { name = "TermikDuvar", vertices = yerler, normals = yonler, uv = uv, triangles = ucgenler };
+    }
+
+    // İçerideki rüzgâr: Storky termiğin içindeyken çevresinde ondan hızlı yükselen ince çizgiler doğar, dışarı çıkınca kesilir
+    const float icYaricap = 13f, icOmur = 0.95f, icSayi = 46f;
+    ParticleSystem icRuzgar;
+
+    void IcRuzgariGuncelle()
+    {
+        if (!gorunusGoster) return;
+        Transform storky = Canli.Storky;
+        float oran = storky != null ? Oran(storky.position) : 0f;
+        if (oran <= 0f && icRuzgar == null) return;
+        if (icRuzgar == null) IcRuzgariKur();
+        var salim = icRuzgar.emission;
+        salim.rateOverTime = icSayi * oran;
+        if (oran > 0f) icRuzgar.transform.position = storky.position + Vector3.down * 9f;
+    }
+
+    void IcRuzgariKur()
+    {
+        var go = new GameObject("IcRuzgar");
+        go.transform.SetParent(transform, false);
+        icRuzgar = go.AddComponent<ParticleSystem>();
+        icRuzgar.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var ana = icRuzgar.main;
+        ana.loop = true;
+        ana.simulationSpace = ParticleSystemSimulationSpace.World;
+        ana.startLifetime = new ParticleSystem.MinMaxCurve(icOmur * 0.8f, icOmur);
+        ana.startSpeed = 0f;
+        ana.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.11f);
+        ana.startColor = new Color(1f, 0.98f, 0.9f, 1f);
+        ana.maxParticles = 80;
+
+        var sekil = icRuzgar.shape;
+        sekil.enabled = true;
+        sekil.shapeType = ParticleSystemShapeType.Circle;
+        sekil.radius = icYaricap;
+        sekil.radiusThickness = 0.85f;      // Storky'nin tam üstünden geçmez
+        sekil.rotation = new Vector3(-90f, 0f, 0f);
+
+        var hiz = icRuzgar.velocityOverLifetime;
+        hiz.enabled = true;
+        hiz.space = ParticleSystemSimulationSpace.World;
+        hiz.x = new ParticleSystem.MinMaxCurve(0f, 0f);
+        hiz.y = new ParticleSystem.MinMaxCurve(guc + 12f, guc + 24f);
+        hiz.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+
+        var renk = icRuzgar.colorOverLifetime;
+        renk.enabled = true;
+        var g = new Gradient();
+        g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+            new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.25f), new GradientAlphaKey(1f, 0.6f), new GradientAlphaKey(0f, 1f) });
+        renk.color = g;
+
+        var iz = icRuzgar.trails;
+        iz.enabled = true;
+        iz.mode = ParticleSystemTrailMode.PerParticle;
+        iz.ratio = 1f;
+        iz.lifetime = 0.16f;
+        iz.minVertexDistance = 0.6f;
+        iz.worldSpace = true;
+        iz.dieWithParticles = true;
+        iz.sizeAffectsWidth = true;
+        iz.inheritParticleColor = true;
+        iz.widthOverTrail = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.2f), new Keyframe(0.3f, 1f), new Keyframe(1f, 0f)));
+
+        var r = go.GetComponent<ParticleSystemRenderer>();
+        r.renderMode = ParticleSystemRenderMode.None;
+        r.trailMaterial = SeritMalzemesi(new Color(1f, 1f, 1f, 0.6f));
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+        icRuzgar.Play();
     }
 
     // Şerit dokusu: enine yumuşak kenarlı (ortası dolu, kenarları saydam) beyaz çizgi

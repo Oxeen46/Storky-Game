@@ -39,6 +39,13 @@ public class CizgiRomanYazisi : VisualElement
         Insert(0, yuz);
     }
 
+    // Yerinden bu kadar kaydırır (sayfa birimi); translate ortalamaya ayrılmıştır
+    public static void Kaydir(VisualElement yazi, Vector2 pay)
+    {
+        yazi.style.marginLeft = pay.x;
+        yazi.style.marginTop = pay.y;
+    }
+
     // Uzun yazı sayfanın kenarından taşarsa içeri çekilir
     void SayfadaTut()
     {

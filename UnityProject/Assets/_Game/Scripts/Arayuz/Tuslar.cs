@@ -128,6 +128,9 @@ public static class Tuslar
             case "harita": return new[] { new TusSimgesi(pad ? "<Gamepad>/select" : "<Keyboard>/f3", pad ? Doldur("{select}") : "F3", boy) };
             case "hata": return new[] { new TusSimgesi(pad ? "<Gamepad>/dpad/down" : "<Keyboard>/f4", pad ? Metinler.Al("tus.asagi") : "F4", boy) };
             case "ileri": return new[] { new TusSimgesi(pad ? "<Gamepad>/buttonSouth" : "<Keyboard>/space", pad ? Doldur("{buttonSouth}") : "Space", boy) };
+            case "atla": return new[] { new TusSimgesi(pad ? "<Gamepad>/buttonEast" : "<Keyboard>/tab", pad ? Doldur("{buttonEast}") : "Tab", boy) };
+            case "takip": return new[] { new TusSimgesi(pad ? "<Gamepad>/buttonNorth" : "<Keyboard>/t", pad ? Doldur("{buttonNorth}") : "T", boy) };
+            case "duraklat": return new[] { new TusSimgesi(pad ? "<Gamepad>/start" : "<Keyboard>/escape", pad ? Doldur("{start}") : "Esc", boy) };
             case "dpad": return new[] { new TusSimgesi("<Gamepad>/dpad", "", boy) };
         }
         // Sabit tuşlar: "key:enter" klavyede, "buttonSouth" gibi adlar koldadır
