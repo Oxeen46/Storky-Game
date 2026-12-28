@@ -27,9 +27,18 @@ Safa ilk dört görevi oynadı. Notları (`Others/Storky-Others/GERİ BİLDİRİ
 4. İş panosunu Görev 1'den sonra Omar tanıtır.
 5. Duraklatma ekranında yalnızca alınan yan görevler görünür.
 
-## Test bekleyenler
+## Test bekleyenler (Safa)
 
-- Safa: Görev 1–4 yeniden, mini oyunlar, pano, duraklatma, harita; ilk kez Görev 5–10 ve yan görevler.
+Yeni kayıtla başlanır. Bot ışınlandığı için zorluk, süre ve his hiçbirinde denenmedi.
+
+1. **Görev 1, eğitim:** evden fabrikaya. *Görmen gereken:* oyun donar, tek tuş görünür, yapınca sürer; sayfayı yalnızca yazan tuş ilerletir. *Hata:* tuşa basınca donuk kalması.
+2. **Görev 2:** mavi balon, limon ağacı, hamak olan ev. *Görmen gereken:* balonlar bağlı ve sallanıyor, babanın başı yastıkta. *Hata:* havada duran eşya.
+3. **Görev 3:** kuryenin fenerinden kaç. *Görmen gereken:* "That evening" geçişi, dar ve net ışık. *Hata:* ışığın dışında ve uzaktayken gösterge dolması. Fazla kolay olmuş olabilir.
+4. **Görev 4:** Timmy'yi taşı. *Görmen gereken:* iki kat torba, içeriden gelen ses, açık pencere ve yatak sayfası. *Hata:* denizi geçmeye yetmeyen kanat gücü. Ağır yükün hissi (%74 ve %72) sorulacak.
+5. **Görev 5–10:** *Görmen gereken:* bitince üstte yazı; sabah yalnızca gece görevlerinden sonra. *Hata:* hedefsiz kalmak, donma.
+6. **Pano ve yan görevler:** iş al, birini bırak. *Görmen gereken:* işler Görev 1–4'ten sonra 1, 2, 1, 1 açılır; bırakılan yeniden alınır. *Hata:* alınmamış işin duraklatmada görünmesi.
+7. **Mini oyunlar:** birkaç kez oyna, birinde uzaklaş. *Görmen gereken:* Pip anlatır, 3'ten sayar, uzaklaşınca iptal olur. *Hata:* bitince bayrağa dönmemek. Big Kick'te kaleci vuruşta yana atlıyor; Safa istemezse sabitlenir.
+8. **Duraklatma, harita, konuşmalar:** kolla gez. *Hata:* yazıyla yazılmış tuş, ulaşılamayan düğme. Çok geniş ekran, menüde kolla gezinme, gerçek PlayStation ve Nintendo kolu denenmedi.
 
 ## Sonraki adım
 
