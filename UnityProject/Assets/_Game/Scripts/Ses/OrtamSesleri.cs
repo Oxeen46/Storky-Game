@@ -109,7 +109,8 @@ public partial class OrtamSesleri : MonoBehaviour
             foreach (EsyaHareketi e in t.GetComponentsInChildren<EsyaHareketi>(true)) if (e.tur == EsyaHareketi.Tur.Salla) canlar.Add(e);
             return true;
         }
-        if (t.TryGetComponent(out CesmeSicramasi _)) SurenSes.Kur(t, t.position + Vector3.up, SesAdi.Cesme, 32f);
+        // Kuş banyosunun suyu sessizdir, yalnızca sıçraması görünür (Safa, Oturum 54)
+        if (!ad.StartsWith("KusBanyosu", System.StringComparison.Ordinal) && t.TryGetComponent(out CesmeSicramasi _)) SurenSes.Kur(t, t.position + Vector3.up, SesAdi.Cesme, 32f);
         if (ad.StartsWith("DegirmenKanat", System.StringComparison.Ordinal) && t.TryGetComponent(out EsyaHareketi d)) { degirmenler.Add((d, SurenSes.Kur(transform, t.position, SesAdi.DegirmenDonus, 80f))); return true; }
         if (t.TryGetComponent(out EsyaHareketi s) && s.tur == EsyaHareketi.Tur.Salla) sallananlar.Add(s);
         if (t.TryGetComponent(out BantYuku b)) { bantlar.Add(b); return true; }
