@@ -230,7 +230,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: ba175397132ca404284bd2b863c597ac, type: 3}
     - {fileID: 8300000, guid: 76586d2bdf9636a42850d36a4835d528, type: 3}
     - {fileID: 8300000, guid: d400d38d1fa76d84a9f959dbd6128509, type: 3}
-    duzey: 0.24
+    duzey: 0.5
     perdeOynamasi: 0.02
     enAzAra: 0.3
   - ad: 29

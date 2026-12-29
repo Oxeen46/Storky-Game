@@ -250,21 +250,21 @@ public static class SesTarifleri
         });
 
         // Kapı: kol, dil, menteşenin kısa gıcırtısı, açılan kanadın havası
-        Ekle(SesAdi.KapiAc, 3, 0.74f, 0.24f, 0.02f, 0.3f, (c, s) =>
+        Ekle(SesAdi.KapiAc, 3, 0.8f, 0.5f, 0.02f, 0.3f, (c, s) =>
         {
             float b = s.Ara(0.94f, 1.07f);
-            // kol iner, dil çekilir
-            s.Cisim(0f, new[] { 230f * b, 430f * b, 780f * b, 1350f * b }, new[] { 0.8f, 1f, 0.6f, 0.3f }, new[] { 0.035f, 0.03f, 0.02f, 0.012f }, 0.003f, 2600f, 0.75f)
-                .Cisim(0.062f, new[] { 170f * b, 310f * b, 580f * b, 1700f * b }, new[] { 1f, 0.9f, 0.5f, 0.3f }, new[] { 0.045f, 0.038f, 0.024f, 0.01f }, 0.004f, 2400f, 0.7f);
-            // menteşe takılıp kayar: düzensiz aralıklı küçük vuruşlar aynı kapı kanadını titretir; aralık daralıp yeniden açılır
-            for (float t = 0f; t < 0.36f; )
+            // kol iner, dil çekilir: iki ayrı tık
+            s.Cisim(0f, new[] { 240f * b, 520f * b, 940f * b, 1650f * b }, new[] { 0.6f, 1f, 0.8f, 0.4f }, new[] { 0.035f, 0.028f, 0.02f, 0.012f }, 0.0018f, 3400f, 0.8f)
+                .Cisim(0.075f, new[] { 175f * b, 380f * b, 720f * b, 1850f * b }, new[] { 0.9f, 1f, 0.7f, 0.4f }, new[] { 0.05f, 0.04f, 0.026f, 0.012f }, 0.0022f, 3200f, 0.9f);
+            // menteşe takılıp kayar: takılmalar sıklaşınca "iiyk" diye incelir, kapı durunca seyrelir
+            for (float t = 0f; t < 0.44f; )
             {
-                float yol = Tumsek(t, -0.04f, 0.18f, 0.37f);
-                s.Cisim(0.18f + t, new[] { 345f * b, 610f * b, 965f * b, 1480f * b }, new[] { 0.6f, 1f, 0.7f, 0.2f }, new[] { 0.03f, 0.026f, 0.018f, 0.01f }, 0.0026f, 1800f, 0.32f * yol * s.Ara(0.5f, 1f), 0.03f);
-                t += s.Ara(0.8f, 1.25f) / Mathf.Lerp(24f, 58f, yol);
+                float yol = Tumsek(t, -0.03f, 0.2f, 0.45f);
+                s.Cisim(0.17f + t, new[] { 430f * b, 760f * b, 1180f * b, 1720f * b }, new[] { 0.6f, 1f, 0.7f, 0.3f }, new[] { 0.016f, 0.014f, 0.01f, 0.006f }, 0.0014f, 2600f, 0.3f * yol * s.Ara(0.55f, 1f), 0.015f);
+                t += s.Ara(0.86f, 1.16f) / Mathf.Lerp(48f, 132f, yol);
             }
-            return s.Doku(0.14f, 0.5f, t => 200f + 190f * Tumsek(t, 0f, 0.22f, 0.49f), 0.8f, t => Tumsek(t, 0f, 0.2f, 0.49f), 500f, new Vector2(0.025f, 0.07f), 0.9f)
-                .Oda(0.12f, 0.026f).Yuksek(90f).Alcak(2400f).Bitir(0.8f, 1.2f);
+            return s.Doku(0.16f, 0.5f, t => 200f + 170f * Tumsek(t, 0f, 0.22f, 0.49f), 0.8f, t => Tumsek(t, 0f, 0.2f, 0.49f), 500f, new Vector2(0.025f, 0.07f), 0.5f)
+                .Oda(0.14f, 0.026f).Yuksek(90f).Alcak(2800f).Bitir(0.8f, 1.2f);
         });
 
         // Arkadan kapanış: hava sıkışır, tahta tok oturur, dil yerine düşer
