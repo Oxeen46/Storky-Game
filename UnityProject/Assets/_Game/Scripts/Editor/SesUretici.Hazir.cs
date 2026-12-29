@@ -4,7 +4,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-// Hazır sesler: Sesler/Hazir altındaki <Ad>_<n>.wav dosyaları (Storky-Others/Ses/Araclar: fal_oyuna.py, isaret_sesleri.py yazar). Yenisi aynı adla üstüne konur,
+// Hazır sesler: Sesler/Hazir altındaki <Ad>_<n>.wav dosyaları (Storky-Others/Ses/Araclar: fal_oyuna.py, isaret_sesleri.py, konusan_tuba.py yazar). Yenisi aynı adla üstüne konur,
 // "Hazırları bağla" çeşitleri, içe aktarma ayarını ve düzeyi yeniler.
 public partial class SesUretici
 {
@@ -13,7 +13,7 @@ public partial class SesUretici
     // Kulağa gelen gürlük (dB; ölçü SesTarifleri ile aynı), perde oynaması, en az ara (sn), sürer mi
     static readonly (SesAdi ad, float gurluk, float perde, float ara, bool dongu)[] hazirlar =
     {
-        (SesAdi.StaminaBitti, -28f, 0.03f, 1f, false), (SesAdi.DalgaKirilma, -21f, 0.05f, 0.3f, false), (SesAdi.HorlamaKesildi, -27f, 0.04f, 0.3f, false),
+        (SesAdi.DalgaKirilma, -21f, 0.05f, 0.3f, false), (SesAdi.HorlamaKesildi, -27f, 0.04f, 0.3f, false),
         (SesAdi.GokGurultusu, -21f, 0.05f, 0.5f, false), (SesAdi.GokYirtilma, -21f, 0.02f, 0.5f, false), (SesAdi.HorozFisilti, -28f, 0.02f, 1f, false),
         (SesAdi.OrdekYavrusu, -30f, 0.06f, 0.2f, false), (SesAdi.OrdekVak, -30f, 0.05f, 0.3f, false), (SesAdi.GuvercinGu, -32f, 0.05f, 0.3f, false), (SesAdi.MartiSesi, -30f, 0.05f, 0.3f, false),
         (SesAdi.DerinSes, -23f, 0.04f, 1f, false), (SesAdi.DomatesIsabet, -26f, 0.06f, 0.05f, false), (SesAdi.TubaNota, -25f, 0f, 0.3f, false), (SesAdi.TubaInleme, -25f, 0.02f, 2.4f, false),

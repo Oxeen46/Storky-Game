@@ -38,7 +38,7 @@ public class StorkySesleri : MonoBehaviour
     LeylekHareket.Durum onceki;
     int oncekiAdim = -1;
     bool solAyak, suyaDegiyor, batiyordu, kanatIniyor, yerdeydi, yatikti, azaldi, termikte, carpti;
-    float oncekiKanat = -1f, dususHizi, kolUcu, oncekiTac, oncekiTemas = -10f, oncekiYetersiz = -10f, oncekiOran = 1f, enAzOran = 1f, termikZamani = -10f;
+    float oncekiKanat = -1f, dususHizi, kolUcu, oncekiTac, oncekiTemas = -10f, oncekiOran = 1f, enAzOran = 1f, termikZamani = -10f;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void DegerleriSifirla() => RuzgarPayi = 1f;
@@ -171,7 +171,7 @@ public class StorkySesleri : MonoBehaviour
         SesCalar.Cal(fren ? SesAdi.FrenKanat : SesAdi.ItmeKanat);
     }
 
-    const float gulmeArasi = 25f, nefesArasi = 2.5f;
+    const float gulmeArasi = 25f;
     // Gövde: yana yatma, ağaç tacına dalma, birine toslama, taklanın sonunda yere serilme
     void Govde(LeylekHareket.Durum durum)
     {
@@ -193,16 +193,13 @@ public class StorkySesleri : MonoBehaviour
         yerdeydi = yerde;
     }
 
-    // Güç %20'nin altına inince bir kez (yeniden çalması için %35'i geçmeli), yarıdan azken konup dolunca bir kez; termiğe giriş
+    // Gösterge kırmızıya dönünce bir kez (yeniden çalması için %35'i geçmeli), yarıdan azken konup dolunca bir kez; termiğe giriş
     void Guc(LeylekHareket.Durum durum)
     {
         if (stamina != null)
         {
             float oran = stamina.Oran;
-            // Gücü yetmeyen çırpış: tuş basılı tutulurken yinelenmez
-            if (stamina.SonYetersizZaman != oncekiYetersiz && SesCalar.Gecen(SesAdi.StaminaBitti) > nefesArasi) SesCalar.Cal(SesAdi.StaminaBitti);
-            oncekiYetersiz = stamina.SonYetersizZaman;
-            if (oran < 0.2f && !azaldi && !stamina.sinirsiz) { azaldi = true; SesCalar.Cal(SesAdi.StaminaAz); }
+            if (stamina.Azaldi && !azaldi && !stamina.sinirsiz) { azaldi = true; SesCalar.Cal(SesAdi.StaminaAz); }
             else if (oran > 0.35f) azaldi = false;
             enAzOran = Mathf.Min(enAzOran, oran);
             if (oran >= 1f)

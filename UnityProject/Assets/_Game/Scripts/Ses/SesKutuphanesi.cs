@@ -19,8 +19,8 @@ public enum SesAdi
     TopVurus, TopSekme, DirekVurus, KaleAgi, MaketVurus, MaketTeker, Saskinlik, Sessizlik, BaretVurus, FabrikaDuduk, Telas, KapiTokmagi, ZarfYirtma,
     KoliKaydir, SilahKurma, OrtamEv, OrtamYuksek, Ates, BayrakDalga, TekneGicirti, BuharMotoru, BesikMakinesi, BacaBuhar, Caydanlik, KovanVizilti,
     CanKulesi, SalincakGicirti, Supurge, Capa, Baykus, KusSelam,
-    // Hazır sesler (Sesler/Hazir): fal'da üretilir, kodla değil
-    StaminaBitti, DalgaKirilma, Horlama, HorlamaKesildi, Yagmur, GokGurultusu, FabrikaBasinc, TekneMotoru, HorozFisilti, OrdekYavrusu, OrdekVak, GuvercinGu, DerinSes,
+    // Hazır sesler (Sesler/Hazir): gerçek kayıt ya da yapay zekâ, kodla değil. Bosluk2: kaldırılan yorulma sesi (Safa, Oturum 54)
+    Bosluk2, DalgaKirilma, Horlama, HorlamaKesildi, Yagmur, GokGurultusu, FabrikaBasinc, TekneMotoru, HorozFisilti, OrdekYavrusu, OrdekVak, GuvercinGu, DerinSes,
     DomatesIsabet, TubaNota, TubaInleme, SandikCikis, DegirmenFren, DegirmenDonus, SuruKalkis, SuruUcus, SeyirciAlkis, SeyirciOoo, GokYirtilma, KovaSu,
     OrtamDeniz, OrtamKiyi, OrtamLiman, OrtamKir, OrtamKusKasabasi, OrtamVillamar, OrtamGece, OrtamKanyon, OrtamKale, OrtamFabrika,
     Cesme, Nehir, CocukOyunu, MartiSesi, Horoz, BebekGulme, BebekSaskin, BebekAglama,

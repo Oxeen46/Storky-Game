@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-// Bütün konuşmalar homurtudur (Safa, Oturum 52): balon ya da altyazı başına bir homurtu, kişiye sabit ses. Sözcük duyulmaz.
-// Her sesin üç söyleyişi vardır (Ses/Araclar/homurtu_cesit.py üretir); her söyleyişin altı klibi sırayla: kısa, orta, uzun, soru, kızgın, şaşkın. Klip metnin boyuna ve noktalamasına göre seçilir.
+// Bütün konuşmalar konuşan tubadır (Safa, Oturum 54; önce homurtuydu): balon ya da altyazı başına bir söz, kişiye sabit ses. Sözcük duyulmaz.
+// Her sesin üç söyleyişi vardır (Ses/Araclar/konusan_tuba.py gerçek tuba kaydından üretir); her söyleyişin altı klibi sırayla: kısa, orta, uzun, soru, kızgın, şaşkın. Klip metnin boyuna ve noktalamasına göre seçilir.
 public static class Homurtu
 {
     // Kişi (metin anahtarındaki "kisi." ya da resimdeki "Yuz_" sonrası), sesi ve perdesi. Listede olmayan ortak erkek sesiyle konuşur

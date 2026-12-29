@@ -1100,17 +1100,6 @@ MonoBehaviour:
     duzey: 0.105566375
     perdeOynamasi: 0.03
     enAzAra: 0.3
-  - ad: 146
-    klipler:
-    - {fileID: 8300000, guid: e26d62c38a954ee49b1546c1418689fb, type: 3}
-    - {fileID: 8300000, guid: 261d457abe1180641a44f98e601404a6, type: 3}
-    - {fileID: 8300000, guid: 282a2d5f4336caa4fbb4932f5c07ecb0, type: 3}
-    - {fileID: 8300000, guid: e3b3b129387034a4eb96dd2e76000f42, type: 3}
-    - {fileID: 8300000, guid: 11fd055650a1e3d43ad3d02dc20e3c1a, type: 3}
-    - {fileID: 8300000, guid: 6fd4598f90dfbdf44a7911b2b3c4e2a7, type: 3}
-    duzey: 0.27967554
-    perdeOynamasi: 0.03
-    enAzAra: 1
   - ad: 147
     klipler:
     - {fileID: 8300000, guid: c0094025b6c97ca428a0a4341517ffb7, type: 3}
