@@ -11,12 +11,17 @@ public static class SesCalar
     static AudioSource[] kaynaklar;
     static int siradaki, siradakiMenu, siradakiYer;
     static Transform dinleyen;
+    static readonly AudioSource[] agizlar = new AudioSource[2];       // konuşma: yenisi başlarken eskisi söner
+    static readonly float[] agizSonu = new float[2];
+    static int agiz;
     static SesKutuphanesi kutuphane;
 
     // Test: son çalan sesler (Play denemesi ve ses kaydı okur)
     public static event System.Action<SesAdi, AudioClip, float, float> Caldi;
 
     public static float EfektDuzeyi => OyunAyarlari.Sayi(OyunAyarlari.Ayar.SesEfekt) / 100f;
+    static float KonusmaDuzeyi => OyunAyarlari.Sayi(OyunAyarlari.Ayar.SesKonusma) / 100f;
+    public static float Duzey(SesAdi ad) => kutuphane != null && kutuphane.Bul(ad) is SesKutuphanesi.Kayit k ? k.duzey : 0f;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void DegerleriSifirla()
@@ -26,6 +31,7 @@ public static class SesCalar
         Caldi = null;
         siradaki = siradakiMenu = siradakiYer = 0;
         dinleyen = null;
+        agiz = 0;
         sonMenuSesi = sonGezinme = sonKaydirma = sonBasma = sonOzel = -10f;
         bekleyen = null;
         uzerindeki = null;
@@ -50,6 +56,12 @@ public static class SesCalar
             kaynaklar[i].playOnAwake = false;
             kaynaklar[i].ignoreListenerPause = i >= kaynakSayisi && !yerde;
             if (yerde) YereKoy(kaynaklar[i]); else kaynaklar[i].spatialBlend = 0f;
+        }
+        for (int i = 0; i < agizlar.Length; i++)
+        {
+            agizlar[i] = g.AddComponent<AudioSource>();
+            agizlar[i].playOnAwake = false;
+            agizlar[i].spatialBlend = 0f;
         }
     }
 
@@ -130,9 +142,46 @@ public static class SesCalar
         Caldi?.Invoke(k.ad, klip, s.volume, s.pitch);
     }
 
+    // Konuşma (Homurtu verir): aynı anda bir kişi konuşur; enCok saniyeyi geçen homurtu yumuşakça söner. Düzeyi "Konuşma" ayarındadır
+    const float konusmaSonmesi = 0.14f;
+    public static void Konus(SesAdi ad, int cesit, float perde, float enCok, bool menu, float gecikme)
+    {
+        if (agizlar[0] == null) return;
+        AudioClip klip = Hazirla(ad, cesit, gecikme, out SesKutuphanesi.Kayit k);
+        if (klip == null) return;
+        agizSonu[agiz] = Mathf.Min(agizSonu[agiz], Time.unscaledTime + gecikme);
+        agiz = 1 - agiz;
+        AudioSource s = agizlar[agiz];
+        s.Stop();
+        s.ignoreListenerPause = menu;
+        s.clip = klip;
+        s.volume = k.duzey * KonusmaDuzeyi;
+        s.pitch = perde * Random.Range(1f - k.perdeOynamasi, 1f + k.perdeOynamasi);
+        agizSonu[agiz] = Time.unscaledTime + gecikme + enCok;
+        if (gecikme > 0f) s.PlayDelayed(gecikme); else s.Play();
+        Caldi?.Invoke(ad, klip, s.volume, s.pitch);
+    }
+
+    public static void KonusmaSus()
+    {
+        for (int i = 0; i < agizSonu.Length; i++) agizSonu[i] = 0f;
+    }
+
+    // OrtamSesleri her karede çağırır
+    public static void KonusmaGuncelle()
+    {
+        for (int i = 0; i < agizlar.Length; i++)
+        {
+            AudioSource s = agizlar[i];
+            if (s == null || !s.isPlaying || Time.unscaledTime < agizSonu[i]) continue;
+            s.volume -= Mathf.Max(0.02f, KonusmaDuzeyi) * Time.unscaledDeltaTime / konusmaSonmesi * 0.5f;
+            if (s.volume <= 0.001f) s.Stop();
+        }
+    }
+
     // Süren ses: kaynağı bir kez kurulur (menzil 0 ise ortadan gelir), her karede Ayarla ile istenen düzeye yaklaştırılır; düzeyi 0 olunca kendisi durur.
     // Taşıyan nesne yok olunca kaynak da yok olur.
-    public static AudioSource Dongu(SesAdi ad, Transform tasiyan, float menzil = 0f)
+    public static AudioSource Dongu(SesAdi ad, Transform tasiyan, float menzil = 0f, int cesit = -1)
     {
         SesKutuphanesi.Kayit k = kutuphane != null ? kutuphane.Bul(ad) : null;
         if (k == null || k.klipler == null || k.klipler.Length == 0) return null;
@@ -140,7 +189,7 @@ public static class SesCalar
         g.transform.SetParent(tasiyan, false);
         var s = g.AddComponent<AudioSource>();
         s.playOnAwake = false;
-        s.clip = k.klipler[0];
+        s.clip = k.klipler[cesit >= 0 ? cesit % k.klipler.Length : Random.Range(0, k.klipler.Length)];
         s.loop = true;
         s.volume = 0f;
         if (menzil > 0f) { YereKoy(s); Menzil(s, menzil); } else s.spatialBlend = 0f;

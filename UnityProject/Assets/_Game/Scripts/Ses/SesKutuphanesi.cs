@@ -18,7 +18,13 @@ public enum SesAdi
     DomatesSavur, KemerAc, SiseMantar, SandikAc, KanatGecis, DartKonma, TahtaBelirme, EngelGecis, HizArtisi, IpUyari, ElmaIsirik, KurdeleDegme,
     TopVurus, TopSekme, DirekVurus, KaleAgi, MaketVurus, MaketTeker, Saskinlik, Sessizlik, BaretVurus, FabrikaDuduk, Telas, KapiTokmagi, ZarfYirtma,
     KoliKaydir, SilahKurma, OrtamEv, OrtamYuksek, Ates, BayrakDalga, TekneGicirti, BuharMotoru, BesikMakinesi, BacaBuhar, Caydanlik, KovanVizilti,
-    CanKulesi, SalincakGicirti, Supurge, Capa, Baykus, KusSelam
+    CanKulesi, SalincakGicirti, Supurge, Capa, Baykus, KusSelam,
+    // Hazır sesler (Sesler/Hazir): fal'da üretilir, kodla değil
+    StaminaBitti, DalgaKirilma, Horlama, HorlamaKesildi, Yagmur, GokGurultusu, FabrikaBasinc, TekneMotoru, HorozFisilti, OrdekYavrusu, OrdekVak, GuvercinGu, DerinSes,
+    DomatesIsabet, TubaNota, TubaInleme, SandikCikis, DegirmenFren, DegirmenDonus, SuruKalkis, SuruUcus, SeyirciAlkis, SeyirciOoo, GokYirtilma, KovaSu,
+    OrtamDeniz, OrtamKiyi, OrtamLiman, OrtamKir, OrtamKusKasabasi, OrtamVillamar, OrtamGece, OrtamKanyon, OrtamKale, OrtamFabrika,
+    Cesme, Nehir, CocukOyunu, MartiSesi, Horoz, BebekGulme, BebekSaskin, BebekAglama,
+    HomurtuStorky, HomurtuOmar, HomurtuJanice, HomurtuSimone, HomurtuErkek, HomurtuKadin, HomurtuCocuk, Nida
 }
 
 // Efektlerin klipleri ve çalma ayarları. Klipler kodla üretilir (Editor/SesUretici.cs); düzeyler burada elle değiştirilebilir.

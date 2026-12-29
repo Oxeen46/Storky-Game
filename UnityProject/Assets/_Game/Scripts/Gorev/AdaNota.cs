@@ -12,6 +12,9 @@ public class AdaNota : MonoBehaviour
     [Tooltip("0: yakınlığa göre sıklaşır.")]
     public float sabitAralik;
     public bool sus;
+    [Tooltip("Her vuruşta çalan ses, menzili (m) ve düzeyi.")]
+    public SesAdi ses = SesAdi.TubaNota;
+    public float sesMenzili = 400f, sesDuzeyi = 1f;
     [Tooltip("Kaynaktan yayılan ses halkaları görünsün mü.")]
     public bool halkaGoster = true;
     public Color renk = new Color(1f, 0.78f, 0.25f);
@@ -61,6 +64,7 @@ public class AdaNota : MonoBehaviour
     public void Cal()
     {
         Kur();
+        SesCalar.CalYer(ses, transform.position, sesMenzili, sesDuzeyi);
         float uzak = dinleyen != null ? Vector3.Distance(dinleyen.position, transform.position) : 0f;
         float yakin = dinleyen != null ? 1f - Mathf.Clamp01(uzak / menzil) : 0.7f;
         Vector3 yer, hiz;

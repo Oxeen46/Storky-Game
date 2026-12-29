@@ -29,7 +29,7 @@ public class StorkySesleri : MonoBehaviour
     LeylekModel model;
     LeylekStamina stamina;
     Animator anim;
-    AudioSource ruzgar, termik, siyirma, kundakBezi;
+    AudioSource ruzgar, termik, siyirma, kundakBezi, timmyHorultusu;
     AudioLowPassFilter ruzgarSuzgec;
     Transform ustKol;
 
@@ -38,7 +38,7 @@ public class StorkySesleri : MonoBehaviour
     LeylekHareket.Durum onceki;
     int oncekiAdim = -1;
     bool solAyak, suyaDegiyor, batiyordu, kanatIniyor, yerdeydi, yatikti, azaldi, termikte, carpti;
-    float oncekiKanat = -1f, dususHizi, kolUcu, oncekiTac, oncekiTemas = -10f, oncekiOran = 1f, enAzOran = 1f, termikZamani = -10f;
+    float oncekiKanat = -1f, dususHizi, kolUcu, oncekiTac, oncekiTemas = -10f, oncekiYetersiz = -10f, oncekiOran = 1f, enAzOran = 1f, termikZamani = -10f;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void DegerleriSifirla() => RuzgarPayi = 1f;
@@ -63,6 +63,7 @@ public class StorkySesleri : MonoBehaviour
         termik = SesCalar.Dongu(SesAdi.TermikRuzgar, transform);
         siyirma = SesCalar.Dongu(SesAdi.SuSiyirma, transform);
         kundakBezi = SesCalar.Dongu(SesAdi.KundakRuzgar, transform);
+        timmyHorultusu = SesCalar.Dongu(SesAdi.Horlama, transform);
         onceki = hareket.AnlikDurum;
     }
 
@@ -170,11 +171,14 @@ public class StorkySesleri : MonoBehaviour
         SesCalar.Cal(fren ? SesAdi.FrenKanat : SesAdi.ItmeKanat);
     }
 
+    const float gulmeArasi = 25f, nefesArasi = 2.5f;
     // Gövde: yana yatma, ağaç tacına dalma, birine toslama, taklanın sonunda yere serilme
     void Govde(LeylekHareket.Durum durum)
     {
         bool yatik = durum == LeylekHareket.Durum.Ucus && Mathf.Abs(hareket.Yatis) > 6f;
         if (yatik && !yatikti) SesCalar.Cal(SesAdi.YatisKumas);
+        // Kundaktaki bebek yana yatınca arada bir güler
+        if (yatik && !yatikti && model != null && model.kundak && !model.buyukKundak && SesCalar.Gecen(SesAdi.BebekGulme) > gulmeArasi) SesCalar.Cal(SesAdi.BebekGulme, 0.7f, gecikme: 0.35f);
         yatikti = yatik;
 
         if (hareket.SonTacGirisi != oncekiTac) SesCalar.Cal(SesAdi.AgacHisirti, perde: Mathf.Lerp(0.92f, 1.12f, hareket.Hiz / 30f));
@@ -195,6 +199,9 @@ public class StorkySesleri : MonoBehaviour
         if (stamina != null)
         {
             float oran = stamina.Oran;
+            // Gücü yetmeyen çırpış: tuş basılı tutulurken yinelenmez
+            if (stamina.SonYetersizZaman != oncekiYetersiz && SesCalar.Gecen(SesAdi.StaminaBitti) > nefesArasi) SesCalar.Cal(SesAdi.StaminaBitti);
+            oncekiYetersiz = stamina.SonYetersizZaman;
             if (oran < 0.2f && !azaldi && !stamina.sinirsiz) { azaldi = true; SesCalar.Cal(SesAdi.StaminaAz); }
             else if (oran > 0.35f) azaldi = false;
             enAzOran = Mathf.Min(enAzOran, oran);
@@ -221,11 +228,12 @@ public class StorkySesleri : MonoBehaviour
         if (ruzgarSuzgec != null) ruzgarSuzgec.cutoffFrequency = Mathf.Lerp(ruzgarSuzgec.cutoffFrequency, ruzgarSuzgeci.x * Mathf.Pow(ruzgarSuzgeci.y / ruzgarSuzgeci.x, h), 1f - Mathf.Exp(-6f * Time.deltaTime));
         SesCalar.Ayarla(termik, SesAdi.TermikRuzgar, Mathf.Clamp01(hareket.TermikOrani), 1f, 1.5f);
         SesCalar.Ayarla(kundakBezi, SesAdi.KundakRuzgar, model != null && model.kundak ? h : 0f, Mathf.Lerp(0.9f, 1.15f, h), 1.5f);
+        SesCalar.Ayarla(timmyHorultusu, SesAdi.Horlama, BuyukYuk ? 0.6f : 0f, 1f, 0.5f);      // baygın Timmy
     }
 
     void DonguleriSustur()
     {
-        foreach (AudioSource s in new[] { ruzgar, termik, siyirma, kundakBezi })
+        foreach (AudioSource s in new[] { ruzgar, termik, siyirma, kundakBezi, timmyHorultusu })
             SesCalar.Sustur(s);
     }
 

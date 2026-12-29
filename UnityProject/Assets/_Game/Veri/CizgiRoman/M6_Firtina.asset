@@ -27,6 +27,7 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: M6a_01
       yer:
         serializedVersion: 2
@@ -56,6 +57,12 @@ MonoBehaviour:
         egim: -7
         yuz: {fileID: 0}
         birlikte: 1
+      sesler:
+      - ad: 169
+        yazi: 1
+        gecikme: 0
+        duzey: 1
+        perde: 1
     - ad: M6a_02
       yer:
         serializedVersion: 2
@@ -67,6 +74,7 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: M6a_03
       yer:
         serializedVersion: 2
@@ -87,6 +95,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: cc36878c0b6bb3b47ace6d8ee726b6cd, type: 3}
         birlikte: 0
+      sesler: []
   - paneller:
     - ad: M6a_04
       yer:
@@ -108,6 +117,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: Oyun
       yer:
         serializedVersion: 2
@@ -119,3 +129,4 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []

@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 
 // Efektleri kodla üretir ve dinletir: Storky/Sesler. Sesler SesTarifleri.cs'den hesaplanır, Assets/_Game/Sesler altına yazılır, SesKutuphanesi'ne bağlanır.
-public class SesUretici : EditorWindow
+public partial class SesUretici : EditorWindow
 {
     public const string Klasor = "Assets/_Game/Sesler", KutuphaneYolu = Klasor + "/SesKutuphanesi.asset";
 
@@ -24,6 +24,7 @@ public class SesUretici : EditorWindow
         using (new EditorGUILayout.HorizontalScope())
         {
             if (GUILayout.Button("Hepsini yeniden üret", GUILayout.Height(26f))) Uret();
+            if (GUILayout.Button("Hazırları bağla", GUILayout.Height(26f))) HazirlariBagla();
             if (GUILayout.Button("Sustur", GUILayout.Width(90f), GUILayout.Height(26f))) Sustur();
         }
         if (k == null) return;
@@ -141,6 +142,7 @@ public class SesUretici : EditorWindow
                 enAzAra = t.Value.ara,
             });
         }
+        HazirEkle(k, sesler, dz);
         k.sesler = sesler.ToArray();
         EditorUtility.SetDirty(k);
         AssetDatabase.SaveAssets();

@@ -260,8 +260,11 @@ public class GorevEkrani : MonoBehaviour
     }
 
     // Uçarken söylenen söz: oyunu durdurmaz
+    string altyaziAnahtari;
     public void Altyazi(string ad, string metin, float saniye)
     {
+        if (metin != altyaziAnahtari || Time.time > altyaziBitis) Homurtu.Soyle(ad, Metinler.Al(metin));
+        altyaziAnahtari = metin;
         altyaziAd.text = Metinler.Al(ad);
         altyaziMetin.text = Metinler.Al(metin);
         altyaziBitis = Time.time + saniye;

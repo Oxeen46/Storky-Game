@@ -292,6 +292,7 @@ public partial class GorevYonetici
         string zzz = Metinler.Al("yan.2.h.zzz");
         float kalan = yanUyandirmaSuresi;
         int uyanan = 0;
+        SurenSes horultu = SurenSes.Kur(gecici, tepeler[0], SesAdi.Horlama, 45f, 0f);     // en yakın uyuyan evden
         ekran.PuanVer("yan.2.h.sayac", "0 / " + adet);
         while (uyanan < adet)
         {
@@ -321,6 +322,7 @@ public partial class GorevYonetici
                     continue;
                 }
                 SesCalar.CalYer(SesAdi.CamTitremesi, evler[i].b.center, 45f, gecikme: 0.05f);
+                SesCalar.CalYer(SesAdi.HorlamaKesildi, evler[i].b.center, 60f);
                 uyandi[i] = true;
                 uyanan++;
                 ekran.PuanVer("yan.2.h.sayac", uyanan + " / " + adet);
@@ -348,6 +350,8 @@ public partial class GorevYonetici
                 if (k == 0) enYakin = m;
                 ekran.DunyaYazisi(k, m >= 0 ? tepeler[m] + Vector3.up * 1.2f : (Vector3?)null, zzz);
             }
+            if (enYakin >= 0) horultu.transform.position = tepeler[enYakin];
+            horultu.duzey = enYakin >= 0 ? 1f : 0f;
             if (enYakin >= 0) HedefGoster("yan.2.h.uyandir", tepeler[enYakin], 3f);
             ekran.SureVer(kalan, kalan < 20f);
             yield return null;
@@ -357,12 +361,14 @@ public partial class GorevYonetici
         ekran.SureVer(null);
         ekran.PuanVer(null, null);
         for (int k = 0; k < yazi; k++) ekran.DunyaYazisi(k, null);
+        horultu.duzey = 0f;
         ekran.Altyazi("kisi.komsu", "yan.2.s6", 2.8f);
         yield return new WaitForSeconds(3f);
         ekran.Altyazi("kisi.storky", "yan.2.s7", 2.4f);
         yield return new WaitForSeconds(2.6f);
         ekran.Altyazi("kisi.komsu", "yan.2.s8", 2.8f);
         yield return new WaitForSeconds(3f);
+        SesCalar.Cal(SesAdi.HorozFisilti);
     }
 
     // ---- Yan 3: Not a Single Flap ----
@@ -507,7 +513,7 @@ public partial class GorevYonetici
         var sira = new List<int>(adet);
         var iz = new Vector3[128];
         int bas = 0, dolu = 0, evde = 0;
-        float hizli = 0f;
+        float hizli = 0f, sonrakiVik = 0f;
         string vak = Metinler.Al("yan.4.h.vak");
         ekran.PuanVer("yan.4.h.sayac", "0 / " + adet);
         while (evde < adet)
@@ -560,6 +566,11 @@ public partial class GorevYonetici
                 if (durum[i] != 0) continue;
                 float u = (yavrular[i].position - s).sqrMagnitude;
                 if (u < enYakin) { enYakin = u; yakin = i; }
+            }
+            if (yakin >= 0 && Time.time >= sonrakiVik)
+            {
+                sonrakiVik = Time.time + Random.Range(1.4f, 2.6f);
+                SesCalar.CalYer(SesAdi.OrdekYavrusu, yavrular[yakin].position, 120f);
             }
             ekran.DunyaYazisi(0, yakin >= 0 ? yavrular[yakin].position + Vector3.up * 1.4f : (Vector3?)null, vak);
 

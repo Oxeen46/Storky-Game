@@ -409,6 +409,7 @@ public partial class GorevYonetici
         // Ev haritada ve ekranda gösterilmez; uzaktayken yalnızca mahalle gösterilir
         GizliHedef(new Vector3(2890f, 20f, -165f), 330f);
         Coroutine bakan = StartCoroutine(YanlisEvler(evler));
+        SurenSes horultu = baba != null ? SurenSes.Kur(gecici, baba.BasYeri, SesAdi.Horlama, 28f) : null;
         yield return Teslim("Kapi3", "gorev.2.bul", "adres.2");
         StopCoroutine(bakan);
         GizliHedef(null);
@@ -418,7 +419,9 @@ public partial class GorevYonetici
         {
             model.donakaldi = true;
             Vector3 b = baba.BasYeri;
-            SesCalar.CalYer(SesAdi.HamakGicirti, b, 25f);
+            if (horultu != null) Destroy(horultu.gameObject);
+            SesCalar.CalYer(SesAdi.HorlamaKesildi, b, 40f);
+            SesCalar.CalYer(SesAdi.HamakGicirti, b, 25f, gecikme: 0.3f);
             yield return Cekim(b + Yer("Kapi3").forward * 2.6f + Vector3.up * 0.9f, b, 34f, 0.8f);
             ekran.Altyazi("kisi.baba", "m3.baba", 2.6f);
             yield return new WaitForSeconds(2.8f);

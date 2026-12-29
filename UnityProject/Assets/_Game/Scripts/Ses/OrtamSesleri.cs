@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // Dünyada bir yerden gelen sesler: ateş, bayrak, kovan, çaydanlık (sürer); tekne, buhar, makine, çan (vuruş vuruş);
-// kasabalıların adımı, süpürgesi, çapası; gece baykuşu, ev içi ve yüksek hava.
+// kasabalıların adımı, süpürgesi, çapası; gece baykuşu, ev içi ve yüksek hava. Yere göre değişen ortam OrtamSesleri.Bolge.cs'dedir.
 // SesCalar'ın ses havuzunda durur, sahneye konmaz. Kaynaklar sahne yüklenince adlarından bir kez bulunur; her türden yalnızca en yakındaki çalar.
-public class OrtamSesleri : MonoBehaviour
+public partial class OrtamSesleri : MonoBehaviour
 {
     // Süren kaynaklar: prefab adının başı, ses, menzil (m; kameradan ölçülür, kamera Storky'nin birkaç metre gerisindedir)
     class Kaynak
@@ -109,6 +109,8 @@ public class OrtamSesleri : MonoBehaviour
             foreach (EsyaHareketi e in t.GetComponentsInChildren<EsyaHareketi>(true)) if (e.tur == EsyaHareketi.Tur.Salla) canlar.Add(e);
             return true;
         }
+        if (t.TryGetComponent(out CesmeSicramasi _)) SurenSes.Kur(t, t.position + Vector3.up, SesAdi.Cesme, 32f);
+        if (ad.StartsWith("DegirmenKanat", System.StringComparison.Ordinal) && t.TryGetComponent(out EsyaHareketi d)) { degirmenler.Add((d, SurenSes.Kur(transform, t.position, SesAdi.DegirmenDonus, 80f))); return true; }
         if (t.TryGetComponent(out EsyaHareketi s) && s.tur == EsyaHareketi.Tur.Salla) sallananlar.Add(s);
         if (t.TryGetComponent(out BantYuku b)) { bantlar.Add(b); return true; }
         return false;
@@ -118,11 +120,13 @@ public class OrtamSesleri : MonoBehaviour
     void LateUpdate()
     {
         SesCalar.MenuBekleyen();
+        SesCalar.KonusmaGuncelle();
         if (Time.deltaTime <= 0f)
         {
             foreach (Kaynak k in kaynaklar) SesCalar.Sustur(k.calan);
             SesCalar.Sustur(evIci);
             SesCalar.Sustur(yuksek);
+            YataklariSustur();
             return;
         }
         if (Time.time >= sonrakiBakis)
@@ -131,6 +135,8 @@ public class OrtamSesleri : MonoBehaviour
             foreach (Kaynak k in kaynaklar) k.yakin = EnYakin(k.yerler, k.menzil);
             KisileriSec();
             Baykus();
+            BolgeBak();
+            Degirmenler();
         }
         foreach (Kaynak k in kaynaklar) KaynakCal(k);
         Makineler();
@@ -284,5 +290,14 @@ public class OrtamSesleri : MonoBehaviour
         float h = !IcMekanGecisi.Iceride && Canli.Storky != null ? Mathf.InverseLerp(yuksekAraligi.x, yuksekAraligi.y, Canli.Storky.position.y) : 0f;
         if (yuksek == null && h > 0f) yuksek = SesCalar.Dongu(SesAdi.OrtamYuksek, transform);
         SesCalar.Ayarla(yuksek, SesAdi.OrtamYuksek, h, 1f, 0.3f);
+        Yataklar(h);
+    }
+
+    // Değirmen kanadı döndükçe; Yan görev 16'da durunca susar
+    readonly List<(EsyaHareketi kanat, SurenSes ses)> degirmenler = new List<(EsyaHareketi, SurenSes)>();
+    void Degirmenler()
+    {
+        foreach ((EsyaHareketi kanat, SurenSes ses) in degirmenler)
+            if (kanat != null && ses != null) ses.duzey = kanat.isActiveAndEnabled && kanat.hiz != 0f ? 1f : 0f;
     }
 }

@@ -395,7 +395,7 @@ public class MiniTop : MiniOyun
         if (hiz < sekmeEnAzHizi) return;
         Vector3 yer = rb.position;
         bool kale = c.collider.gameObject == kaleCarpismasi;
-        if (kale && c.collider is CapsuleCollider) SesCalar.CalYer(SesAdi.DirekVurus, yer, 160f);
+        if (kale && c.collider is CapsuleCollider) { SesCalar.CalYer(SesAdi.DirekVurus, yer, 160f); SesCalar.Cal(SesAdi.SeyirciOoo, 0.8f, gecikme: 0.15f); }
         else if (kale && golOldu)
         {
             if (!agDegdi) SesCalar.CalYer(SesAdi.KaleAgi, yer, 160f);
@@ -662,6 +662,7 @@ public class MiniTop : MiniOyun
         {
             int gol = GolDegeri(vurusHizi);
             golOldu = true;
+            SesCalar.Cal(SesAdi.SeyirciAlkis, gol == 3 ? 1f : 0.75f, gecikme: 0.2f);
             Puan += gol;
             ekran.PuanVer("mini.3.sayac", Puan.ToString());
             ekran.Buyuk(string.Format(Metinler.Al("mini.3.gol"), gol), sonucSuresi);

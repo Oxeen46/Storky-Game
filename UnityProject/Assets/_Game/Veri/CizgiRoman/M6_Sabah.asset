@@ -70,7 +70,7 @@ MonoBehaviour:
         yuz: {fileID: 0}
         birlikte: 1
       sesler:
-      - ad: 22
+      - ad: 170
         yazi: 0
         gecikme: 0
         duzey: 1

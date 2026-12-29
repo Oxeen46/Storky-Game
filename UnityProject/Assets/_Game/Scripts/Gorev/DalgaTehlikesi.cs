@@ -33,6 +33,7 @@ public class DalgaTehlikesi : MonoBehaviour
     MeshRenderer cizici;
     float sonraki, gecen = -1f, tepe, buEn, buKalinlik;
     [System.NonSerialized] public bool firtina;
+    bool kirildi;
     Vector3 oncekiYer;
     Mesh orgu;
 
@@ -82,6 +83,7 @@ public class DalgaTehlikesi : MonoBehaviour
         Vector2 b = firtina ? firtinaBoyu : boy;
         tepe = Random.Range(b.x, b.y);
         gecen = 0f;
+        kirildi = false;
         cizici.enabled = true;
         // Hızlı uçarken dalga 90 m'den uzakta doğar; uyarı yine de duyulsun
         SesCalar.CalYer(SesAdi.DalgaYaklasma, p, Mathf.Max(90f, SesCalar.Uzaklik(p) * 2f));
@@ -94,7 +96,7 @@ public class DalgaTehlikesi : MonoBehaviour
         if (t < sureler.x) k = uyariBoyu * Mathf.SmoothStep(0f, 1f, t / sureler.x * 2f) * (1f + 0.25f * Mathf.Sin(t * 14f));
         else if ((t -= sureler.x) < sureler.y) k = Mathf.Lerp(uyariBoyu, 1f, Mathf.SmoothStep(0f, 1f, t / sureler.y));
         else if ((t -= sureler.y) < sureler.z) k = 1f;
-        else if ((t -= sureler.z) < sureler.w) k = 1f - Mathf.SmoothStep(0f, 1f, t / sureler.w);
+        else if ((t -= sureler.z) < sureler.w) { k = 1f - Mathf.SmoothStep(0f, 1f, t / sureler.w); Kir(yer); }
         else
         {
             gecen = -1f;
@@ -111,7 +113,15 @@ public class DalgaTehlikesi : MonoBehaviour
         if (leylek.AnlikDurum != LeylekHareket.Durum.Ucus) return;
         Vector3 d = Quaternion.Inverse(transform.rotation) * (yer - transform.position);
         float x = d.x / (buEn * 0.5f), z = d.z / (buKalinlik * 0.5f);
-        if (Mathf.Abs(x) < 1f && Mathf.Abs(z) < 1f && d.y < Yukseklik(x, z) * y - 0.2f) leylek.Carpildi(true);
+        if (Mathf.Abs(x) < 1f && Mathf.Abs(z) < 1f && d.y < Yukseklik(x, z) * y - 0.2f) { Kir(yer); leylek.Carpildi(true); }
+    }
+
+    // Dalga inerken ya da Storky'ye çarpınca bir kez
+    void Kir(Vector3 yer)
+    {
+        if (kirildi) return;
+        kirildi = true;
+        SesCalar.CalYer(SesAdi.DalgaKirilma, transform.position, Mathf.Max(120f, SesCalar.Uzaklik(transform.position) * 1.6f));
     }
 
     // Biçim: ortası yüksek, iki ucu alçalan, öne yatık sırt

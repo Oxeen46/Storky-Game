@@ -323,6 +323,7 @@ public class CizgiRoman : MonoBehaviour
         while (p.acilanYazi < p.yazilar.Count && (ilk || p.veri.yazilar[p.acilanYazi].birlikte))
         {
             SesleriCal(p, p.acilanYazi, gecikme);
+            Homurtu.Balon(p.veri.yazilar[p.acilanYazi], gecikme);
             p.gecen[p.acilanYazi++] = -gecikme;
             gecikme += yaziAraligi;
             ilk = false;
@@ -609,6 +610,7 @@ public class CizgiRoman : MonoBehaviour
     void Bitir()
     {
         AtlamaIpucu.Isaretle(bolum.name);
+        SesCalar.KonusmaSus();
         atlama.Guncelle(false);
         Acik = false;
         asama = Asama.Kapali;

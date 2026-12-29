@@ -223,7 +223,12 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: b6b8c916238e9b54d97fbc267f7ed1a2, type: 3}
         birlikte: 0
-      sesler: []
+      sesler:
+      - ad: 149
+        yazi: 1
+        gecikme: 0
+        duzey: 1
+        perde: 1
     - ad: M1_08
       yer:
         serializedVersion: 2

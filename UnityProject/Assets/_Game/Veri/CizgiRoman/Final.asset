@@ -69,7 +69,12 @@ MonoBehaviour:
         egim: -4
         yuz: {fileID: 0}
         birlikte: 1
-      sesler: []
+      sesler:
+      - ad: 167
+        yazi: 0
+        gecikme: 0
+        duzey: 1
+        perde: 1
   - paneller:
     - ad: Final_03
       yer:

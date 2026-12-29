@@ -55,7 +55,7 @@ public class ParasutluKundak : MonoBehaviour
         // Yanından geçen tutar: iki kare arasındaki yol da sayılır
         Vector3 p = transform.position + Vector3.up * 1.6f, yol = kus - eski;
         float t = yol.sqrMagnitude > 1e-4f && yol.sqrMagnitude < 900f ? Mathf.Clamp01(Vector3.Dot(p - eski, yol) / yol.sqrMagnitude) : 1f;
-        if ((eski + yol * t - p).sqrMagnitude < tutmaUzakligi * tutmaUzakligi) { Tutuldu = true; basi = transform.position; sure = 0f; ucusSuresi = Mathf.Clamp(Vector3.Distance(basi, ag) / 34f, 1.6f, 7f); SesCalar.Cal(SesAdi.IpCek); return; }
+        if ((eski + yol * t - p).sqrMagnitude < tutmaUzakligi * tutmaUzakligi) { Tutuldu = true; basi = transform.position; sure = 0f; ucusSuresi = Mathf.Clamp(Vector3.Distance(basi, ag) / 34f, 1.6f, 7f); SesCalar.Cal(SesAdi.IpCek); SesCalar.Cal(SesAdi.BebekGulme, gecikme: 0.25f); return; }
 
         if (transform.position.y > enAlt && !(dusus > 0f && itis.sqrMagnitude < 4f && Physics.Raycast(transform.position + Vector3.up * 0.5f, Vector3.down, 0.8f, ~(1 << 2), QueryTriggerInteraction.Ignore))) return;
         Kacti = true;

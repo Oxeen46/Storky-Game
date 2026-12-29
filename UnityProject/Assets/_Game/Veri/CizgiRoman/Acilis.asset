@@ -434,7 +434,12 @@ MonoBehaviour:
         egim: -5
         yuz: {fileID: 0}
         birlikte: 1
-      sesler: []
+      sesler:
+      - ad: 185
+        yazi: 0
+        gecikme: 0
+        duzey: 1
+        perde: 1
     - ad: Acilis_17
       yer:
         serializedVersion: 2

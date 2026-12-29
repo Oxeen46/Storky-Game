@@ -128,6 +128,8 @@ public partial class GorevYonetici
         AdaNota nota = AdaBileseni<AdaNota>("TubaSesi");
         nota.malzeme = halkaMalzemesi;
         nota.dinleyen = leylek.transform;
+        nota.ses = SesAdi.TubaInleme;
+        nota.sesMenzili = 220f;
 
         // Bölüm 1: sesin izini sür
         Vector3[] duraklar = { Zemin(kislaYeri), Zemin(avluYeri), salon };
@@ -151,6 +153,8 @@ public partial class GorevYonetici
         }
         ekran.GostergeVer(null);
         nota.sus = true;
+        nota.ses = SesAdi.TubaNota;
+        nota.sesMenzili = 600f;
         yield return KonusmayaGit(muzisyen, "yan.13.h.tubaci");
         yield return Konus(false, new[]
         {
@@ -366,6 +370,8 @@ public partial class GorevYonetici
         nota.malzeme = halkaMalzemesi;
         nota.sabitAralik = 1.2f;
         nota.olcu = 0.7f;
+        nota.sesMenzili = 45f;
+        nota.sesDuzeyi = 0.5f;
         nota.halkaGoster = false;       // görevden sonra yerde sarı-beyaz halka kalmasın
 
         AdaSuru seyirci = AdaSurusu("AvluSeyircisi", 1.1f, kalicilar);
@@ -844,6 +850,7 @@ public partial class GorevYonetici
             sandik = Koy("EskiSandik01", x + Vector3.down * 1.4f, 180f).transform;
         });
         giris.etkin = false;
+        SesCalar.CalYer(SesAdi.SandikCikis, x, 45f);
         for (float t = 0f; t < 1f; t += Time.deltaTime / 1.6f)
         {
             sandik.position = x + Vector3.down * (1.4f * (1f - Mathf.SmoothStep(0f, 1f, t)));
@@ -1058,12 +1065,14 @@ public partial class GorevYonetici
             yield return null;
         }
         HedefKapat();
+        SesCalar.CalYer(SesAdi.DegirmenFren, ust, 60f);
         for (float t = 0f; t < 1f; t += Time.deltaTime / 0.7f)
         {
             kol.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-35f, -80f, t));
             yield return null;
         }
         degirmenKanadi.hiz = 22f;
+        SurenSes.Kur(degirmenKanadi.transform, kanatGobegi, SesAdi.DegirmenDonus, 80f);
         ekran.Buyuk(Metinler.Al("yan.16.h.acildi"), 1.5f);
     }
 

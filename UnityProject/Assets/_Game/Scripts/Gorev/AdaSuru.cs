@@ -31,6 +31,7 @@ public class AdaSuru : MonoBehaviour
     readonly List<Kus> kuslar = new List<Kus>();
     AdaDon kanat;
     int inen;
+    SurenSes ucusSesi;
     public int Yolda { get; private set; }
     public int Binen { get; private set; }
     public Vector3 TarlaMerkezi { get; private set; }
@@ -93,6 +94,7 @@ public class AdaSuru : MonoBehaviour
             kuslar[i].hal = Hal.Biniyor;
         }
         Binen = kuslar.Count;
+        SesCalar.CalYer(SesAdi.SuruKalkis, TarlaMerkezi, 200f);
     }
 
     // Geçilen yerin çevresindeki kuşlar iner; en az enAz kuş. Kuyruktaki sıradaki yerlere giderler
@@ -115,6 +117,7 @@ public class AdaSuru : MonoBehaviour
             Binen--;
             sayi++;
         }
+        if (sayi > 0) SesCalar.CalYer(SesAdi.SuruKalkis, nokta, 90f, 0.7f);
         return sayi;
     }
 
@@ -124,7 +127,7 @@ public class AdaSuru : MonoBehaviour
         float dt = Time.deltaTime;
         if (dt <= 0f) return;
         Vector3 toplam = Vector3.zero;
-        int tarlada = 0;
+        int tarlada = 0, kacan = 0;
         for (int i = 0; i < kuslar.Count; i++)
         {
             Kus k = kuslar[i];
@@ -135,6 +138,7 @@ public class AdaSuru : MonoBehaviour
                     TarlaHareketi(k, dt);
                     toplam += k.yer;
                     tarlada++;
+                    if (k.hiz.sqrMagnitude > 9f) kacan++;
                     break;
                 case Hal.Yol:
                     ZeminOlc(k);
@@ -162,6 +166,20 @@ public class AdaSuru : MonoBehaviour
             Ciz(k, k.yer - once, dt);
         }
         if (tarlada > 0) TarlaMerkezi = toplam / tarlada;
+        if (yol != null) SuruSesi(tarlada > 0 ? kacan : 0);
+    }
+
+    // Kaçan kuş çoğaldıkça kanat uğultusu artar; sürü birden kalkınca havalanma sesi
+    void SuruSesi(int kacan)
+    {
+        if (ucusSesi == null)
+        {
+            if (kacan == 0) return;
+            ucusSesi = SurenSes.Kur(transform, TarlaMerkezi, SesAdi.SuruUcus, 90f, 0f);
+        }
+        if (kacan >= 8 && ucusSesi.duzey < 0.3f && SesCalar.Gecen(SesAdi.SuruKalkis) > 6f) SesCalar.CalYer(SesAdi.SuruKalkis, TarlaMerkezi, 120f);
+        ucusSesi.transform.position = TarlaMerkezi;
+        ucusSesi.duzey = Mathf.Clamp01(kacan / 10f);
     }
 
     void TarlaHareketi(Kus k, float dt)

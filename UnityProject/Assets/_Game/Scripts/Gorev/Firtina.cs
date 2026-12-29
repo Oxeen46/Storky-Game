@@ -23,11 +23,12 @@ public class Firtina : MonoBehaviour
     LineRenderer simsek;
     Transform yagmur;
     Mesh yagmurOrgusu;
-    AudioSource ruzgar;
+    AudioSource ruzgar, yagmurSesi;
 
     void Start()
     {
         ruzgar = SesCalar.Dongu(SesAdi.FirtinaRuzgari, transform);
+        yagmurSesi = SesCalar.Dongu(SesAdi.Yagmur, transform);
         StorkySesleri.RuzgarPayi = 0.7f;     // uçuş rüzgârı fırtınaya yer açar
         gok = GunSaati.Gok;
         YagmurKur();
@@ -47,9 +48,10 @@ public class Firtina : MonoBehaviour
         float dt = Time.deltaTime;
         Camera k = Camera.main;
         if (k != null && yagmur != null) yagmur.position = k.transform.position;
-        if (dt <= 0f) { SesCalar.Sustur(ruzgar); return; }
+        if (dt <= 0f) { SesCalar.Sustur(ruzgar); SesCalar.Sustur(yagmurSesi); return; }
         // Fırtınanın gücü yavaş dalgalarla değişir (yaklaşık 7 sn)
         SesCalar.Ayarla(ruzgar, SesAdi.FirtinaRuzgari, Mathf.Lerp(0.6f, 1f, 0.5f + 0.5f * Mathf.Sin(Time.time * 0.85f)), 1f, 0.5f);
+        SesCalar.Ayarla(yagmurSesi, SesAdi.Yagmur, IcMekanGecisi.Iceride ? 0.4f : 1f, 1f, 0.3f);
         gecen += dt;
         if ((sayac -= dt) <= 0f)
         {
@@ -57,6 +59,7 @@ public class Firtina : MonoBehaviour
             gecen = 0f;
             Sayi++;
             if (k != null) SimsekCiz(k.transform);
+            SesCalar.Cal(SesAdi.GokGurultusu, gecikme: Random.Range(0.35f, 1.1f), yon: Random.Range(-0.6f, 0.6f));     // ışıktan sonra gelir
         }
         // İki kısa parlama, sonra ağır sönme
         float t = gecen / sure;

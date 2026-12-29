@@ -29,6 +29,7 @@ public class AvciHatti : MonoBehaviour
         public MeshRenderer cizici;
         public int desen;
         public float faz, uyari, yon, takip, dinlenme;
+        public SurenSes motor;
     }
     readonly List<Tekne> tekneler = new List<Tekne>();
     LeylekHareket leylek;
@@ -38,6 +39,10 @@ public class AvciHatti : MonoBehaviour
     float isikta, korunmaBitis, beyaz;
     Vector3 yakalayan;              // en son gören projektör
     const float sesMenzili = 600f;  // ışığın boyundan uzun: uzaktaki tekne de duyulur
+
+    const float motorMenzili = 220f;
+    const int duyulanTekne = 4;
+    float sonrakiMotor;
 
     // 0 güvende, 1 vurulmak üzere
     public float Tehlike => Mathf.Clamp01(isikta / sabir);
@@ -75,6 +80,7 @@ public class AvciHatti : MonoBehaviour
             t.cizici.sharedMaterial = malzeme;
             t.cizici.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             t.huzme = h.transform;
+            t.motor = SurenSes.Kur(transform, t.govde.position, SesAdi.TekneMotoru, motorMenzili, 0f);
             tekneler.Add(t);
         }
     }
@@ -84,6 +90,7 @@ public class AvciHatti : MonoBehaviour
     {
         float dt = Time.deltaTime, zaman = Time.time;
         if (dt <= 0f) return;
+        if (zaman >= sonrakiMotor) { sonrakiMotor = zaman + 0.5f; MotorlariSec(); }
         Vector3 kus = leylek.transform.position + Vector3.up * 0.7f;
         bool ucuyor = leylek.AnlikDurum == LeylekHareket.Durum.Ucus || leylek.AnlikDurum == LeylekHareket.Durum.Kalkis;
         bool goruldu = false;
@@ -128,6 +135,18 @@ public class AvciHatti : MonoBehaviour
         SesCalar.CalYer(SesAdi.AvciAtis, yakalayan, sesMenzili);
         leylek.Carpildi(false);
         vuruldu?.Invoke();
+    }
+
+    // Yalnızca en yakın birkaç teknenin motoru duyulur
+    void MotorlariSec()
+    {
+        foreach (Tekne t in tekneler)
+        {
+            float u = SesCalar.Uzaklik(t.motor.transform.position);
+            int yakin = 0;
+            foreach (Tekne o in tekneler) if (SesCalar.Uzaklik(o.motor.transform.position) < u) yakin++;
+            t.motor.duzey = yakin < duyulanTekne ? 1f : 0f;
+        }
     }
 
     void Parlat(float guc) => Parlat(govde, degerler, guc);

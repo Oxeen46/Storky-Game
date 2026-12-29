@@ -182,6 +182,7 @@ public partial class GorevYonetici
     readonly List<IsikKonisi> komsular = new List<IsikKonisi>();
     IEnumerator UyananEvler()
     {
+        var horultular = new SurenSes[2];
         while (true)
         {
             yield return null;
@@ -193,6 +194,9 @@ public partial class GorevYonetici
                 y.sayac -= Time.deltaTime;
                 bool yanik = y.sayac < 0f, sessiz = y.sayac < 2f;
                 y.isik.acik = yanik;
+                if (horultular[i] == null) horultular[i] = SurenSes.Kur(y.isik.transform, y.isik.transform.position, SesAdi.Horlama, 45f, 0f);
+                if (sessiz && horultular[i].duzey > 0f) SesCalar.CalYer(SesAdi.HorlamaKesildi, y.isik.transform.position, 60f);
+                horultular[i].duzey = sessiz ? 0f : 1f;
                 Vector3 ust = y.isik.transform.position + Vector3.up * 0.8f;
                 ekran.DunyaYazisi(i, Yatay(leylek.transform.position - y.yer) < 60f && !yanik ? ust : (Vector3?)null, Metinler.Al(sessiz ? "m7.sessiz" : (int)(Time.time * 0.8f) % 2 == 0 ? "m7.horultu1" : "m7.horultu2"));
                 if (y.sayac < -3.4f) y.sayac = Random.Range(7f, 11f);
@@ -221,6 +225,7 @@ public partial class GorevYonetici
     // Görev 8 · bacadan fırlayan kundaklar: yanından geç, ipini çek. Üçten fazlası kaçarsa dalga yeniden başlar
     static readonly Vector3 bacaAgzi = new Vector3(-2620f, 40f, 400f), agYeri = new Vector3(-2466f, 9f, 240f);
 
+    SurenSes fabrikaBasinci;
     IEnumerator Gorev8()
     {
         Vector3 ag = Ust(agYeri.x, agYeri.z);
@@ -238,12 +243,14 @@ public partial class GorevYonetici
         for (int i = 0; i < 6; i++) { float a = i * 60f * Mathf.Deg2Rad; birinci[i] = new Vector4(-2490f + Mathf.Cos(a) * 55f, 230f + Mathf.Sin(a) * 45f, 62f + i * 9f, 1.35f); }
         var ikinci = new Vector4[8];
         for (int i = 0; i < 8; i++) { float a = i * 135f * Mathf.Deg2Rad; ikinci[i] = new Vector4(-2525f + Mathf.Cos(a) * 48f, 32f + Mathf.Sin(a) * 48f, 128f - i * 10f, 1.5f); }
+        fabrikaBasinci = SurenSes.Kur(gecici, bacaAgzi, SesAdi.FabrikaBasinc, 280f, 0.6f);
         yield return KundakDalgasi(birinci, 1, "gorev.8.dalga1", false, ag);
         yield return KundakDalgasi(ikinci, 2, "gorev.8.dalga2", false, ag);
         yield return KundakDalgasi(new Vector4[6], 3, "gorev.8.dalga3", true, ag);
         yield return KundakDalgasi(new[] { new Vector4(-2468f, 24f, 34f, -2.6f) }, 4, "gorev.8.dalga4", false, ag);
         ekran.PuanVer(null, null);
         ekran.Damgala("gorev.8.hepsi");
+        if (fabrikaBasinci != null) fabrikaBasinci.duzey = 0f;
 
         LeylekNpc janice = Kisi("Janice01", "AvluOmar");
         LeylekNpc patron = Yanina("Simone01", "AvluOmar", -1.6f), omar = Yanina("Omar01", "AvluOmar", 1.6f);
@@ -268,6 +275,7 @@ public partial class GorevYonetici
             float sonraki = 0f;
             int sinir = yerler_.Length > 1 ? 3 : 0;
             ekran.Bildir("gorev.8.dalga", yazi, no, 4);
+            if (fabrikaBasinci != null) fabrikaBasinci.duzey = bacadan ? 1f : 0.6f;
             while (true)
             {
                 yield return null;
@@ -291,7 +299,7 @@ public partial class GorevYonetici
                     k.ag = ag + new Vector3(Random.Range(-1.4f, 1.4f), 0.5f, Random.Range(-1.4f, 1.4f));
                     k.Kur(System.Array.Find(kaliplar, x => x != null && x.name == "Parasut01"));
                     hepsi.Add(k);
-                    if (bacadan) { sonraki = 4.2f; ekran.Buyuk(Metinler.Al("gorev.8.pat"), 0.7f); SesCalar.CalYer(SesAdi.BacaFirlat, p, 300f); }
+                    if (bacadan) { sonraki = 4.2f; ekran.Buyuk(Metinler.Al("gorev.8.pat"), 0.7f); SesCalar.CalYer(SesAdi.BacaFirlat, p, 300f); SesCalar.CalYer(SesAdi.BebekSaskin, p, 300f, gecikme: 0.2f); }
                 }
                 ParasutluKundak yakin = null;
                 float en = float.MaxValue;

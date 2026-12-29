@@ -99,6 +99,7 @@ public class Diyalog : MonoBehaviour
         akis = null;
         if (!Acik) return;
         Acik = false;
+        SesCalar.KonusmaSus();
         ekran.DiyalogKapat();
         if (kamera != null) kamera.SahnedenCik(true);
         if (giris != null) giris.etkin = true;
@@ -123,6 +124,7 @@ public class Diyalog : MonoBehaviour
             Konustur(s.kim, true);
             string metin = Metinler.Al(s.metin), ad = Metinler.Al(s.ad);
             float harf = 0f, sonrakiKonusma = 0f;
+            Homurtu.Soyle(s.ad, metin);
             while (true)
             {
                 yield return null;
@@ -147,6 +149,7 @@ public class Diyalog : MonoBehaviour
         }
 
         AtlamaIpucu.Isaretle(kimlik);
+        SesCalar.KonusmaSus();
         ekran.DiyalogKapat();
         if (!sahnedeKal)
         {

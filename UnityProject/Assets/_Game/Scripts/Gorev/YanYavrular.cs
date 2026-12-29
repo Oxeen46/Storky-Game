@@ -33,6 +33,7 @@ public class YanYavrular : MonoBehaviour
             }
             // Suya değdiği kare
             if (s >= atlamaSuresi && s - Time.deltaTime < atlamaSuresi) SesCalar.CalYer(SesAdi.SuyaDusme, suda, 25f, 0.4f, 1.6f);
+            if (s >= 0f && s - Time.deltaTime < 0f) SesCalar.CalYer(SesAdi.OrdekYavrusu, yuva, 30f, 0.8f);
             bak.y = 0f;
             yavrular[i].position = p;
             if (bak.sqrMagnitude > 0.01f) yavrular[i].rotation = Quaternion.LookRotation(bak);

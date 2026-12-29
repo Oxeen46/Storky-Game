@@ -198,6 +198,7 @@ public partial class GorevYonetici
                 }
 
                 // Yüzeye yaklaşır: üstünde durup bak
+                SesCalar.CalYer(SesAdi.DerinSes, iz.yer, 160f);
                 ekran.Altyazi("kisi.storky", "yan.7.a.yaklasti", 2.5f);
                 Vector3 orta = YanIkiYardim.Nokta(yol, u);
                 float bakma = 0f, pencere = 0f, aci = 0f;
@@ -820,6 +821,7 @@ public partial class GorevYonetici
                 Vector3 yeni = eski + hizlar[i] * dt;
                 toplar[i].position = yeni;
                 omurler[i] += dt;
+                if (yeni.y < orta.y + 0.1f) SesCalar.CalYer(SesAdi.DomatesIsabet, yeni, 35f, 0.6f);
                 if (omurler[i] > 4f || yeni.y < orta.y + 0.1f) { toplar[i].gameObject.SetActive(false); continue; }
                 if (savruk[i]) continue;
                 float uzak = ParcaUzakligi(eski - onceki, yeni - p);
@@ -834,6 +836,7 @@ public partial class GorevYonetici
                 {
                     toplar[i].gameObject.SetActive(false);
                     kizarma = 1f;
+                    SesCalar.Cal(SesAdi.DomatesIsabet);
                     ekran.Buyuk(Metinler.Al("yan.11.h.isabetli"), 0.6f);
                     if (gecersiz || ++isabet < a.izinliIsabet) continue;
                     gecersiz = true;
@@ -920,6 +923,7 @@ public partial class GorevYonetici
             int kazanc = (a.hareketPuanlari[h] >> Mathf.Min(tekrar, 10)) * carpan;
             puan += kazanc;
             SesCalar.Cal(SesAdi.Topla);
+            SesCalar.CalYer(gosteriAdlari[h] == "alcak" ? SesAdi.SeyirciOoo : SesAdi.SeyirciAlkis, meydan, 260f, gecikme: 0.2f);
             son = h;
             sonHareket = gecen;
             ekran.Buyuk(carpan > 1 ? "+" + kazanc + " x" + carpan : "+" + kazanc, 1f);
@@ -1044,6 +1048,7 @@ public partial class GorevYonetici
         ekran.GostergeVer(1f, "yan.12.h.gosterge");
         ekran.Buyuk(Metinler.Al("yan.12.h.bravo"), 2f);
         Alkisla();
+        SesCalar.Cal(SesAdi.SeyirciAlkis);
         yield return new WaitForSeconds(2.5f);
         ekran.GostergeVer(null);
         ekran.PuanVer(null, null);
