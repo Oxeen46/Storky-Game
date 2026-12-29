@@ -148,6 +148,7 @@ public class HalkaYolu : MonoBehaviour
         int no = No;
         parlama[no] = 1f;
         iyi[no] = oldu;
+        SesCalar.Cal(oldu ? SesAdi.Topla : SesAdi.Olmadi);
         if (oldu) Gecilen++;
         if (oldu || kacanGecer) No++;
         gecildi?.Invoke(no, oldu);

@@ -430,6 +430,7 @@ public class HaritaEkrani : MonoBehaviour
     void Ac()
     {
         Acik = true;
+        SesCalar.Cal(SesAdi.Kagit, menu: true);
         if (!giristeBekleyenVar) saklananGirisEtkin = giris.etkin;
         giristeBekleyenVar = false;
         giris.etkin = false;
@@ -452,6 +453,7 @@ public class HaritaEkrani : MonoBehaviour
     void Kapat()
     {
         Acik = false;
+        SesCalar.Cal(SesAdi.Kagit, 0.7f, 0.9f, menu: true);
         kapanisKaresi = Time.frameCount;
         giristeBekleyenVar = true;
         surukleniyor = false;

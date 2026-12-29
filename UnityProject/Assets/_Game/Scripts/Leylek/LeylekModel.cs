@@ -315,6 +315,7 @@ public class LeylekModel : MonoBehaviour
     {
         kundakBekliyor = false;
         kundak = true;
+        SesCalar.Cal(SesAdi.KundakAl);
         System.Action is_ = kundakTutulunca;
         kundakTutulunca = null;
         is_?.Invoke();

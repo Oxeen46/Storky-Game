@@ -17503,6 +17503,7 @@ GameObject:
   - component: {fileID: 2125955770}
   - component: {fileID: 2125955771}
   - component: {fileID: 2125955772}
+  - component: {fileID: 2125955773}
   m_Layer: 0
   m_Name: Leylek
   m_TagString: Untagged
@@ -17937,6 +17938,24 @@ MonoBehaviour:
   cizgiGecisi: 0.35
   suIziYuksekligi: 2.5
   damlaYuksekligi: 0.35
+--- !u!114 &2125955773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2125955761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc697cd18b441a94e8d6c2f054db4368, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StorkySesleri
+  kutuphane: {fileID: 11400000, guid: f7bea0a1f09ec3d40837c211b68b0d43, type: 2}
+  ruzgarHizi: {x: 5, y: 38}
+  ruzgarPerdesi: {x: 0.82, y: 1.2}
+  ruzgarSuzgeci: {x: 500, y: 5200}
+  vuusHizi: 34
+  enAzAdimHizi: 0.5
 --- !u!1001 &2132291335
 PrefabInstance:
   m_ObjectHideFlags: 0

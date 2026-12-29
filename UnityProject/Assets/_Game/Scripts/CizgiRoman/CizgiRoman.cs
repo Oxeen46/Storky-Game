@@ -274,7 +274,7 @@ public class CizgiRoman : MonoBehaviour
         else if (son.acilanYazi < son.yazilar.Count) YaziAc(son, 0f);
         else if (acilan < paneller.Count) PanelAc();
         else if (OyunPenceresi(son)) BuyumeyeGec();
-        else if (sayfaNo + 1 < bolum.sayfalar.Length) { asama = Asama.Cevirme; sure = 0f; }
+        else if (sayfaNo + 1 < bolum.sayfalar.Length) { asama = Asama.Cevirme; sure = 0f; SesCalar.Cal(SesAdi.Kagit, menu: true); }
         else Bitir();
     }
 
@@ -302,6 +302,7 @@ public class CizgiRoman : MonoBehaviour
     {
         PanelOgesi p = paneller[acilan++];
         p.acilis = 0f;
+        SesCalar.Cal(SesAdi.Belirme, menu: true);
         if (OyunPenceresi(p)) CanliyiAc();
         YaziAc(p, p.sure);
     }

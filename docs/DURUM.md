@@ -6,7 +6,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 ## Aşama
 
-**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa bütün ana görevleri ve mini oyunları oynadı; notları Oturum 52'de işlenecek. Ses ve mini harita yok.**
+**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa bütün ana görevleri ve mini oyunları oynadı; notları Oturum 52'de işlenecek. Ses efektleri oyunda (Oturum 52); müzik, konuşma sesleri ve mini harita yok.**
 
 | Alan | Durum |
 | --- | --- |
@@ -16,7 +16,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, test paneli (F6; son sürümde yok), konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Oturum 50'de Safa'nın notlarıyla elden geçti; Safa on ana görevi Oturum 51'de oynadı; süre, zorluk ve akış notları düzeltme listesinde. |
-| Ses | Oyunda ses yok. Liste Oturum 52'de koddan baştan, az sesle çıkarıldı (59 efekt, 8 konuşma sesi, 20 müzik): `Others/Storky-Others/Ses/Storky_Ses_Listesi.html`. Safa sayfada seçecek. |
+| Ses | 26 efekt oyunda, hepsi Unity içinde kodla üretildi (87 dosya, `Assets/_Game/Sesler/`); Safa'nın dinlemesini bekliyor. Dinleme ve düzey: Unity menüsü **Storky > Sesler**. Homurtu, bebek, yorulma ve müzik yok. |
 
 ## Sıradaki işler
 
@@ -30,7 +30,11 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 ## Yol haritası (Safa, Oturum 42)
 
 1. **Görev ve hikâyenin oyuna bağlanması:** kuruldu; Safa'nın denemesi ve düzeltmeler kaldı.
-2. **Ses ve müzik** (en sonda, son rötuşlardan hemen önce; Safa, Oturum 51): liste ve üretim istekleri hazır, üretim Safa'nın seçimini bekliyor (`Others/Storky-Others/Ses/`). Efekt ve konuşma fal. Müzikte Gemini bırakıldı (Safa, Oturum 52; KARARLAR "Ses üretimi" satırı Safa'nın onayıyla güncellenecek). Sıradaki: lisansı temiz 19 hazır parça (Kevin MacLeod, CC BY 4.0) `Ses/Storky_Hazir_Muzik.html`'de Safa'nın seçimini bekliyor; bulunamayan sahneler fal'da üretilir. Safa beğendiklerini `Masaüstü/SESLERRR`'e koyar. Efektlerde ilk test beğenilmedi (fazla gerçekçi; Safa, Oturum 52): ikinci test stilize ve komik, Storky lastik/kumaş/tahta, ödül ve menü sesleri büro eşyası, dünya sesleri sade. Ham sesler Safa'ya verilmeden kesilip işlenir (`Ses/Araclar/isle.py`). İkinci testin kesilmiş hâli `Ses/Storky_Ses_Test2_Dinle.html`'de; üçüncü test (7 ses) geldi, kesildi ve Safa'nın seçimini bekliyor: `Ses/Storky_Ses_Test3_Dinle.html`, tek parçalar `Ses/Test3Kesilmis/Parcalar`, betik `Ses/Araclar/kes_t3.py`. Kurallar (Safa, Oturum 52): her testte en çok 6-7 üretim; konuşma hece değil homurdanma, kısa parçalar yazı akarken dizilir. Adım aralığı yürürken 0,22, koşarken 0,18 sn'dir: adım sesi en çok 0,1 sn, en az 6 çeşit, animasyonda ayağın değdiği anda (evre 0 ve 0,5). Oyuna OGG konur; Unity'de MP3 0,05 sn geç başlar (ölçüldü). Test onaylanınca `SesListesi.json`'daki efekt istekleri bu dile göre yeniden yazılacak. fal kredisi bitti; üretimden önce Safa yükler.
+2. **Ses ve müzik** (Safa, Oturum 52: üretilen ve bulunan hiçbir sesi beğenmedi; efektler kodla yapılsın):
+   - **Efektler:** 26 ses oyunda. Tarifler `Scripts/Editor/SesTarifleri.cs`, sentez `SesSentezi.cs`, üretim ve dinleme penceresi `SesUretici.cs` (Storky > Sesler), çalma `Scripts/Ses/`. Safa'nın notuna göre tarif değişir, "Hepsini yeniden üret" ile dosyalar yenilenir. Neon'un zayıf bulduğu: su yüzünde kayma, çim adımı.
+   - **Yok:** homurtu (konuşma), bebek, yorulma, müzik. Yönü Safa'yla konuşulacak. Konuşma hece değil homurdanma olur, kısa parçalar yazı akarken dizilir. Müzikte Gemini bırakıldı, hazır parçalar da beğenilmedi.
+   - KARARLAR "Ses üretimi" satırı eski (fal ve Gemini); Safa'nın onayıyla güncellenecek.
+   - Eski denemeler `Others/Storky-Others/Ses/` içinde. fal kredisi bitti.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
 
 ## Alınacak kararlar

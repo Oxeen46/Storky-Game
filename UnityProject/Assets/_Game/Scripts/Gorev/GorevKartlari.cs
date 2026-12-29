@@ -31,7 +31,7 @@ public class GorevKartlari : MonoBehaviour
 
     const int yanToplami = 16, sonToplami = 4;
     const float cubukEsigi = 0.6f, ilkTekrar = 0.35f, sonrakiTekrar = 0.16f;
-    const float damgaInisi = 0.18f, sarsintiSuresi = 0.22f, sarsintiGucu = 9f;
+    const float damgaInisi = 0.18f, sarsintiSuresi = 0.22f, sarsintiGucu = 9f, damgaSesiOnu = 0.03f;   // sesin vuruşu dosyanın 0,03. saniyesindedir
     const float konfetiYercekimi = 1100f, konfetiSonHizi = 300f;
 
     struct Konfeti
@@ -686,6 +686,7 @@ public class GorevKartlari : MonoBehaviour
             (VisualElement oge, float an) = damgalar[i];
             float t = simdi - an;
             if (t < 0f) continue;
+            if (t >= damgaInisi - damgaSesiOnu && t - Time.unscaledDeltaTime < damgaInisi - damgaSesiOnu) SesCalar.Cal(SesAdi.Damga, menu: true);
             float b = 1f + 1.6f * Mathf.Pow(1f - Mathf.Clamp01(t / damgaInisi), 2f);
             oge.style.scale = new Scale(new Vector2(b, b));
             oge.style.opacity = Mathf.Clamp01(t / 0.08f);

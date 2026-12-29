@@ -67,6 +67,7 @@ public class AnaMenu : MonoBehaviour
             Debug.LogError("AnaMenu: UXML içinde 'kok' bulunamadı (UIDocument'a AnaMenu.uxml atanmış mı?).", this);
             return false;
         }
+        SesCalar.MenuyeBagla(kok);
         icerik = kok.Q<VisualElement>("icerik");
         gamepad = kok.Q<VisualElement>("gamepad");
         yukleniyor = kok.Q<Label>("yukleniyor");
@@ -399,7 +400,10 @@ public class AnaMenu : MonoBehaviour
         var klavye = Keyboard.current;
         var pad = Gamepad.current;
         if (klavye != null && klavye.escapeKey.wasPressedThisFrame || pad != null && pad.buttonEast.wasPressedThisFrame)
+        {
+            SesCalar.MenuSesi(SesAdi.MenuGeri);
             EkranaGec(ekran == Ekran.Silme ? Ekran.Yuvalar : Ekran.Menu);
+        }
         else if (ekran == Ekran.Yuvalar && (klavye != null && klavye.deleteKey.wasPressedThisFrame || pad != null && pad.buttonWest.wasPressedThisFrame))
             SilmeyiSor(secilenYuva);
     }

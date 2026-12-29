@@ -63,6 +63,7 @@ public partial class AyarlarMenusu : MonoBehaviour
             return;
         }
 
+        SesCalar.MenuyeBagla(kok);
         sag = kok.Q<VisualElement>("sag");
         solAna = kok.Q<VisualElement>("solAna");
         solAyarlar = kok.Q<VisualElement>("solAyarlar");
@@ -210,6 +211,7 @@ public partial class AyarlarMenusu : MonoBehaviour
     {
         if (Acik) return;
         Acik = true;
+        SesCalar.MenuSesi(SesAdi.MenuOnay);
         anaMenuden = ilk != Sayfa.Ana;
         kok.EnableInClassList("menuden", anaMenuden);
 
@@ -238,6 +240,7 @@ public partial class AyarlarMenusu : MonoBehaviour
     // B ve Esc: önce kamera önizlemesinden, sonra ortadaki ayardan sol listeye, sonra duraklatma sayfasına, en son oyuna döner
     void Geri()
     {
+        SesCalar.MenuSesi(SesAdi.MenuGeri);
         if (PencereAcik) PencereGeri();
         else if (onizlenen != null) OnizlemeBitir();
         else if (sayfa == Sayfa.Ayarlar && Odakli is VisualElement o && ortaAyarlar.Contains(o)) sekmeDugmeleri[(int)sekme].Focus();
@@ -249,6 +252,7 @@ public partial class AyarlarMenusu : MonoBehaviour
     {
         if (!Acik) return;
         Acik = false;
+        SesCalar.MenuSesi(SesAdi.MenuGeri);
         PencereGeri();
         OnizlemeBitir();
         FpsKaydiniBitir();

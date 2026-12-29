@@ -144,6 +144,7 @@ public class GorevEkrani : MonoBehaviour
     {
         bildirimUst.text = string.Format(Metinler.Al(ustAnahtar), degerler);
         bildirimAd.text = Metinler.Al(adAnahtar);
+        SesCalar.Cal(SesAdi.Bildirim);
         // Cümle uzunluğundaki başlık ekranı kaplamasın
         bildirimAd.style.fontSize = Mathf.Clamp(2300f / Mathf.Max(1, bildirimAd.text.Length), 64f, 120f);
         bildirimZamani = Time.time;
@@ -156,6 +157,7 @@ public class GorevEkrani : MonoBehaviour
         tamamAd.text = Metinler.Al(ad);
         tamamGecen = 0f;
         bildirimZamani = float.NegativeInfinity;
+        SesCalar.Cal(yazi == "tamam.ana" ? SesAdi.IsaretTamam : SesAdi.IsaretOdul);
     }
 
     public void TamamKapat()
@@ -218,6 +220,7 @@ public class GorevEkrani : MonoBehaviour
         int s = Mathf.Max(0, Mathf.CeilToInt(saniye.Value));
         sureYazi.EnableInClassList("gv-acil", acil);
         if (s == yazilanSure) return;
+        if (acil && s > 0) SesCalar.Cal(SesAdi.Sayac, 0.7f);
         yazilanSure = s;
         sureYazi.text = s / 60 + ":" + (s % 60).ToString("00");
     }
@@ -282,6 +285,7 @@ public class GorevEkrani : MonoBehaviour
     {
         emzikYazi.text = sayi + " / " + toplam;
         emzikZamani = Time.time;
+        SesCalar.Cal(SesAdi.Parilti);
     }
 
     // Köşedeki tablo; uyum 0 gri, 1 altın çerçeve. resim null ise kapanır
@@ -316,6 +320,7 @@ public class GorevEkrani : MonoBehaviour
         buyuk.text = metin;
         buyukZamani = Time.time;
         buyukSuresi = saniye;
+        if (int.TryParse(metin, out _)) SesCalar.Cal(SesAdi.Sayac);   // geri sayım
     }
 
     // Siyah perde: hemen ya da yumuşak; üstünde iki satır yazı olabilir. Menü dışında her şeyi örter
