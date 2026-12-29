@@ -1,12 +1,12 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 53](oturumlar/Oturum-51-55/Oturum-53.md) · Düzeltme listesi, müzik ve ana menü
+**Son oturum:** [Oturum 54](oturumlar/Oturum-51-55/Oturum-54.md) · Uçuş dengesi, konuşma sesleri ve build hazırlığı
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
 ## Aşama
 
-**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa ana görevleri ve mini oyunları Oturum 51'de oynadı; notları Oturum 53'te işlendi, yeniden denenmesi bekleniyor. Bütün sesler ve müzik oyunda.**
+**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa ana görevleri ve mini oyunları Oturum 51'de oynadı; notları Oturum 53'te işlendi, yeniden denenmesi bekleniyor. Uçuş Oturum 54'te yeniden dengelendi; sıradaki adım Safa'nın yeni build'i. Bütün sesler ve müzik oyunda.**
 
 | Alan | Durum |
 | --- | --- |
@@ -24,13 +24,13 @@ Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodl
 
 1. **Düzeltme listesinin sonucu:** Safa denedikten sonra çıkanlar düzeltilir ("Test edilmeyenler" A).
 2. **Ses ve harita notları:** Safa denedikten sonra çıkanlar düzeltilir.
-3. **Uçuş dengesi (Oturum 54):** 250 m sınırı, basılı A ile çırpma, düz bakan leylek ve hıza göre alçalma, yeni R2 (30 m/s üstünde yarım güç, düzde ~36) ve stamina (sıfırlanınca 15'e kadar kilit), frende A ile yükselme, kendiliğinden döndüren Air Roll, harita kenarında geri dönüş, yeni klavye tuşları yapıldı ve ölçüldü; koşu sol Shift'e ayrıldı (sol tık yalnız havada iter, denenmedi); Safa'nın denemesini bekliyor. R2 dolu staminayla ~17 sn sürdüğü için **süreli görevler (6, 9, 10, Omar's Dare)**, dönüşü değişen *Roll With It* ve *Ribbon Snake* ile Timmy'nin ağırlığı yeni uçuşla oynanmalı; süreler gerekirse uzatılır. Bir test kaydında A hiç algılanmadı, sonraki denemelerde çıkmadı; nedeni bilinmiyor.
+3. **Uçuş dengesi (Oturum 54):** 250 m sınırı, basılı A ile çırpma, düz bakan leylek ve hıza göre alçalma, yeni R2 (30 m/s üstünde yarım güç, düzde ~36) ve stamina (sıfırlanınca 15'e kadar kilit), frende A ile yükselme, kendiliğinden döndüren Air Roll, harita kenarında geri dönüş, yeni klavye tuşları yapıldı ve ölçüldü; Safa'nın denemesini bekliyor ("Test edilmeyenler" A11). R2 dolu staminayla ~17 sn sürdüğü için **süreli görevler (6, 9, 10, Omar's Dare)**, dönüşü değişen *Roll With It* ve *Ribbon Snake* ile Timmy'nin ağırlığı yeni uçuşla oynanmalı; süreler gerekirse uzatılır. Bir test kaydında A hiç algılanmadı, sonraki denemelerde çıkmadı; nedeni bilinmiyor.
 4. **Görev tasarım raporu** (`Gorev Tasarim Raporu (Oturum 51).txt`): Safa'nın seçtiği öneriler ("Alınacak kararlar").
 5. **Müzik ve ana menü:** 13 parça oyunda, menünün leylek harfli yazısı, seçenekleri ve yeni manzarası (Storky'siz Featherby limanı) yapıldı; Safa dinleyip baktıktan sonra çıkanlar düzeltilir. Dinleme sayfası: `Others/Storky-Others/Ses/Storky_Oyundaki_Sesler.html` (bütün sesler ve müzikler, döngü ayarlı; `Araclar/oyun_dinle.py` yeniler).
 6. **Seslerden kalanlar:** yeni konuşma mırıltıları (12 kişi sesi) Safa'nın kulağını bekliyor; sayfa `Storky-Others/Ses/Storky_Mirilti_Sesleri.html`. Görev tamam, küçük başarı, "olmadı" ve "?!" sesleri "Test edilmeyenler" A10'da. "Sploosh!" (Görev 5 sonu, `KovaSu`) oyunda duyulduktan sonra kararlaşır.
 7. **Yan görevler ve Son 2–4:** Safa oynadıktan sonra notları düzeltilir.
 8. **Hatalar:** "Bilinen küçük sorunlar" ve "Sıraya girmeyen işler"den finalden önce yapılacakları Safa seçer.
-9. **Yeni build ve performans:** build'i Safa ister; oynayarak, FPS Counter ve Details ile ölçülür (ölçüm turu Oturum 53'te kaldırıldı). Oturum 51 optimizasyonu yalnızca editörde ölçüldü, sesler ve mini harita sonra eklendi ([OPTIMIZASYON](OPTIMIZASYON.md)).
+9. **Yeni build ve performans:** build'i Safa ister; oynayarak, FPS Counter ve Details ile ölçülür (ölçüm turu Oturum 53'te kaldırıldı). Oturum 51 optimizasyonu yalnızca editörde ölçüldü, Oturum 54'ünki hiç ölçülmedi; sesler ve mini harita sonra eklendi ([OPTIMIZASYON](OPTIMIZASYON.md)).
 10. **Son sürüm:** grafik kademeleri (Yüksek / Orta / Düşük); IL2CPP derlemesi (modülü ve Visual Studio C++ araçlarını Safa kurar); haritadan ışınlanma ve hedef atlama (F1 / D-pad sol) kapatılır, harita kalır ([TEKNIK](TEKNIK.md) bölüm 7; öteki test araçları Oturum 53'te kaldırıldı); beğenilmeyen modeller ayıklanır, son model kontrolü yapılır (`KopukTara.py` ~230 eski modelde işaret verdi; Safa'ya topluca gösterilir). Ders bitince Safa repoyu gizliye alır: ElevenLabs koşulları `Sesler/Hazir/` dosyalarının tek başına dağıtılmasını yasaklıyor, repo açık kaldıkça bu sürer.
 11. **Microsoft Store:** sonraya bırakıldı (Safa, Oturum 53). Paket ve mağaza sayfası. Belgelerde bu işe dair hiçbir hazırlık yok; hedef 22 Ocak 2027'den önce.
 
@@ -58,6 +58,9 @@ Bunlar yapıldı ama Safa denemedi ya da sonucunu söylemedi. Denenip beğenilen
 8. Konuşmaları atlamadan baştan sona akış: ajan görevleri konuşmaları geçerek denedi.
 9. **Menü, müzik, Edna:** yeni ana menü, 13 müzik parçası ve Edna'nın konuşurken oynayan gagası (`Test Listesi (Oturum 53).txt`, M1–M7).
 10. **Dört yeni ses:** görev tamam, küçük başarı, "Olmadı, yeniden", "?!" (aynı liste, M8–M9). "Olmadı" ve "?!" Oturum 54'te yeni konuşma sesiyle yeniden yapıldı.
+11. **Uçuş (Oturum 54):** 250 m tavanı, harita kenarında dönüş, basılı A, 30 m/s üstünde R2, frende A ve L1/R1, Air Roll, stamina kilidi ve dolumu.
+12. **Klavye ve How to Play (ajan da denemedi):** sol Shift yerde koşu, sol tık yalnız havada itme, koşarak kalkış, uçma dersinde hızlanma adımı, Ayarlar'da ayrı "Run" ve "Boost" satırları, 12 yardım sayfasının sığması.
+13. **Konuşma mırıltıları:** 12 kişi sesi; Erkek 1, Erkek 3, Kadın 1, Çocuk 2 oyunda hiç çaldırılmadı.
 
 **B. Oturum 51–52'den kalanlar**
 1. **Konuşma:** her satırda bir söz, satır geçince eskisi susar, üst üste binmez. Düzeyi Settings > Audio > Voices.
