@@ -81,7 +81,7 @@ public partial class GorevYonetici : MonoBehaviour
         etkilesim = leylek.GetComponent<LeylekEtkilesim>();
         ucusAyari = new Vector3(leylek.hizTavani, leylek.itmeTavani, leylek.itmeIvmesi);
         vurusAyari = new Vector2(leylek.kanatTirmanma, leylek.hizliTirmanma);
-        staminaAyari = new Vector4(stamina.havuz, stamina.cirpmaMaliyeti, stamina.itmeMaliyeti, stamina.seyirMaliyeti);
+        staminaAyari = new Vector4(stamina.havuz, stamina.cirpmaMaliyeti, stamina.itmeMaliyeti, stamina.ustItmeMaliyeti);
     }
 
     void OnEnable() => IcMekanGecisi.Girildi += IceriGirildi;

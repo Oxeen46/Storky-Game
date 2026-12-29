@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Leyleğin staminası (KARARLAR "Stamina ve termik"): havuz 100; havada yalnızca kanat çırpma ve ileri itme harcar. Sayıların hesabı: aynı staminayla A, R2 ile hızlanıp burnu dikmekten ~2 kat çok yükseltir;
-// süzülürken dolum, sonsuz uçuşa yeten sınırın (alçalma / A verimi = 0,46/sn) yarısından azdır (Oturum 54).
+// süzülürken dolum, yüksekte sonsuz uçuşa yeten sınırın (alçalma / A verimi = 0,46/sn) altındadır (Oturum 54).
 public class LeylekStamina : MonoBehaviour
 {
     // Değerler
@@ -11,14 +11,16 @@ public class LeylekStamina : MonoBehaviour
     public float cirpmaMaliyeti = 6.5f;
     [Tooltip("R2 ile hızlanırken saniye başına maliyet.")]
     public float itmeMaliyeti = 9f;
-    [Tooltip("R2 en yüksek hızını yalnızca korurken saniye başına maliyet.")]
-    public float seyirMaliyeti = 1.2f;
+    [Tooltip("R2'nin gücü yarıya indikten sonra (30 m/s üstü) saniye başına maliyet.")]
+    public float ustItmeMaliyeti = 4.5f;
     [Tooltip("Süzülürken saniye başına dolum.")]
-    public float suzulmeDolumu = 0.2f;
+    public float suzulmeDolumu = 0.25f;
     [Tooltip("Termikte ve yere yakın hızlı uçuşta saniye başına dolum.")]
     public float hizliDolum = 5f;
-    [Tooltip("Gösterge: kalan güç bu kadar saniyelik çırpmaya inince tam sarı (x) ve tam kırmızı (y); aralar yumuşak geçer.")]
-    public Vector2 uyariSureleri = new Vector2(5.5f, 2.5f);
+    [Tooltip("Stamina sıfırlanınca A ve R2 bu değere dolana kadar kilitlenir; gösterge o sürece kırmızıdır.")]
+    public float kilitEsigi = 15f;
+    [Tooltip("Gösterge bunun altında sarıdır; hareketler çalışmaya devam eder.")]
+    public float sariEsigi = 15f;
     [Tooltip("Konunca boştan doluya geçen süre (sn).")]
     public float konmaDolumSuresi = 2f;
 
@@ -28,9 +30,9 @@ public class LeylekStamina : MonoBehaviour
     public float Deger { get; private set; }
     public float Oran => havuz > 0f ? Deger / havuz : 0f;
     public bool Bos => Deger <= 0f;
-    // Kalan gücün çırpma süresi (sn): maliyet düşerse (emzik ödülü) uyarılar da geç gelir
-    public float KalanSure => Deger / Mathf.Max(0.01f, cirpmaMaliyeti);
-    public bool Azaldi => KalanSure < uyariSureleri.y;
+    public bool Azaldi => Deger < sariEsigi;
+    // Sıfırlandı; kilitEsigi'ne dolana kadar çırpılmaz ve itilmez
+    public bool Kilitli { get; private set; }
     // Stamina yetmediği için yapılamayan son hareketin zamanı (gösterge kırmızı yanıp söner)
     public float SonYetersizZaman { get; private set; } = -10f;
 
@@ -40,10 +42,10 @@ public class LeylekStamina : MonoBehaviour
     }
 
     // Harcama
-    // Çırpmaya başlamak için en az bir kısa vuruşluk stamina ister
+    // Sıfırlanmadıysa son damlasına kadar kullanılır; sıfırlandıysa kilit açılana kadar beklenir
     public bool CirpmaYeter()
     {
-        if (sinirsiz || Deger >= cirpmaMaliyeti * 0.3f) return true;
+        if (sinirsiz || !Kilitli) return true;
         SonYetersizZaman = Time.time;
         return false;
     }
@@ -52,28 +54,36 @@ public class LeylekStamina : MonoBehaviour
     public bool CirpmaHarca(float gucluSure)
     {
         if (sinirsiz) return true;
-        if (Deger <= 0f) { SonYetersizZaman = Time.time; return false; }
-        Deger = Mathf.Max(0f, Deger - cirpmaMaliyeti * gucluSure);
-        return true;
+        return Harca(cirpmaMaliyeti * gucluSure);
     }
 
-    // gaz: 1 hızlanırken, 0 hızı korurken
-    public bool ItmeHarca(float dt, float gaz)
+    // ust: 0 tam güçte (30 m/s'ye kadar), 1 yarım güçte
+    public bool ItmeHarca(float dt, float ust)
     {
         if (sinirsiz) return true;
-        if (Deger <= 0f) { SonYetersizZaman = Time.time; return false; }
-        float maliyet = Mathf.Lerp(seyirMaliyeti, itmeMaliyeti, gaz * gaz);
-        Deger = Mathf.Max(0f, Deger - maliyet * dt);
+        return Harca(Mathf.Lerp(itmeMaliyeti, ustItmeMaliyeti, ust) * dt);
+    }
+
+    bool Harca(float miktar)
+    {
+        if (Kilitli) { SonYetersizZaman = Time.time; return false; }
+        Deger = Mathf.Max(0f, Deger - miktar);
+        if (Deger <= 0f) Kilitli = true;
         return true;
     }
 
     // Dolum
     public void SuzulurkenDoldur(float dt, bool hizli) => Ekle((hizli ? hizliDolum : suzulmeDolumu) * dt);
     public void YerdeDoldur(float dt) => Ekle(havuz / Mathf.Max(0.01f, konmaDolumSuresi) * dt);
-    public void Doldur() => Deger = havuz;
+    public void Doldur()
+    {
+        Deger = havuz;
+        Kilitli = false;
+    }
 
     void Ekle(float miktar)
     {
         Deger = Mathf.Min(havuz, Deger + miktar);
+        if (Deger >= Mathf.Min(kilitEsigi, havuz)) Kilitli = false;
     }
 }

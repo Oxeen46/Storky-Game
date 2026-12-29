@@ -32,6 +32,9 @@ public static class Homurtu
         ["cr.acilis.19"] = "storky", ["cr.acilis.20"] = "storky", ["cr.acilis.21"] = "storky",
     };
 
+    // Tuba sesleri beğenilmedi; yeni konuşma sesleri gelene kadar kişiler sessizdir, yalnız ördek yavruları duyulur (Safa, Oturum 54)
+    static readonly bool kisiSesleriAcik = false;
+
     const string kisiEki = "kisi.", yuzEki = "Yuz_";
     static readonly int[] yedek = { 1, 2, 1, 0, 5, 4 };     // aynı klip art arda gelince bunun yerine çalan
     static readonly Regex etiket = new Regex("<[^>]*>");
@@ -51,6 +54,7 @@ public static class Homurtu
         metin = etiket.Replace(metin, "").Trim();
         if (!Regex.IsMatch(metin, @"\p{L}")) return;        // "..." sessizdir
         (SesAdi ses, float perde) = kisi != null && kisiler.TryGetValue(kisi, out var bulunan) ? bulunan : (SesAdi.HomurtuErkek, 1f);
+        if (!kisiSesleriAcik && ses != SesAdi.OrdekYavrusu) return;
 
         int boy = metin.Length, klip = metin.Contains("?!") || boy < 8 && metin.EndsWith("-") ? 5 : metin.EndsWith("?") ? 3 : metin.EndsWith("!") ? boy < 14 ? 5 : 4 : boy < 24 ? 0 : boy < 65 ? 1 : 2;
         if (ses == SesAdi.Nida || ses == SesAdi.OrdekYavrusu) { if (ses == sonSes && klip == sonKlip) klip = yedek[klip]; }

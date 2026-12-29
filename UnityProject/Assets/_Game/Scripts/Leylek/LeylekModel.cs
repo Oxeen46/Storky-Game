@@ -32,6 +32,9 @@ public class LeylekModel : MonoBehaviour
     public float donusEgilmesi = 20f;
     [Tooltip("Frende gövdenin dikleşmesi (derece).")]
     public float frenDiklesmesi = 50f;
+    [Tooltip("Frende A ile çırparken gövdenin dikleşmesi (derece) ve kanat vuruşunun büyüklüğü (0-1).")]
+    public float frenCirpmaDiklesmesi = 28f;
+    [Range(0f, 1f)] public float frenVurusAgirligi = 0.6f;
     public float yumusaklik = 12f;
     [Tooltip("Air Roll düze oturunca sallantının açısı (derece) ve süresi (sn).")]
     public float oturmaGenligi = 6f;
@@ -179,7 +182,7 @@ public class LeylekModel : MonoBehaviour
         float hedefPitch = 0f, hedefRoll = 0f;
         if (ucuyor)
         {
-            hedefPitch = hareket.Pitch + (hareket.Frenliyor ? frenDiklesmesi : 0f);
+            hedefPitch = hareket.Pitch + (!hareket.Frenliyor ? 0f : hareket.KanatVurusIlerleme >= 0f ? frenCirpmaDiklesmesi : frenDiklesmesi);
             hedefRoll = hareket.Yatis + hareket.CubukDonus * donusEgilmesi + hareket.KenarDonusu * hareket.kenarYatisi;
         }
         else if (hareket.KeskinDonus)
@@ -433,10 +436,13 @@ public class LeylekModel : MonoBehaviour
         // Kanat vuruşu: ilk vuruş baştan oynar; A basılı tutulurken sonraki vuruşa düz duruşa uğramadan karışarak geçilir. Kalkışın kendi vuruşları var
         float vurus = hareket.KanatVurusIlerleme;
         bool vuruyor = vurus >= 0f && hareket.AnlikDurum == LeylekHareket.Durum.Ucus;
-        if (vuruyor && oncekiVurus < 0f) anim.Play("KanatVurus", katmanVurus, 0f);
+        bool frende = vuruyor && hareket.Frenliyor;
+        // Frende vuruş daha sıktır: klip hareketin zamanını kare kare izler
+        if (frende) anim.Play("KanatVurus", katmanVurus, vurus);
+        else if (vuruyor && oncekiVurus < 0f) anim.Play("KanatVurus", katmanVurus, 0f);
         else if (vuruyor && vurus < oncekiVurus) anim.CrossFadeInFixedTime("KanatVurus", 0.1f, katmanVurus, vurus * hareket.kanatVurusSuresi);
         oncekiVurus = vurus;
-        vurusAgirlik = Mathf.MoveTowards(vurusAgirlik, vuruyor ? 1f : 0f, dt / (vuruyor ? 0.05f : 0.12f));
+        vurusAgirlik = Mathf.MoveTowards(vurusAgirlik, frende ? frenVurusAgirligi : vuruyor ? 1f : 0f, dt / (vuruyor ? 0.05f : 0.12f));
         anim.SetLayerWeight(katmanVurus, vurusAgirlik);
 
         // Kundak taşıma: boyun-baş-gaga katmanı; kundağı alırken boynu klip sürer

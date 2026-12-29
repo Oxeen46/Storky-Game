@@ -19350,9 +19350,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeylekHud
   leylek: {fileID: 2125955764}
   stamina: {fileID: 2125955765}
-  yesil: {r: 0.12, g: 0.95, b: 0.5, a: 1}
-  sari: {r: 1, g: 0.72, b: 0, a: 1}
-  kirmizi: {r: 1, g: 0.13, b: 0.1, a: 1}
+  yesil: {r: 0.3, g: 1, b: 0.18, a: 1}
+  sari: {r: 1, g: 0.86, b: 0.08, a: 1}
+  kirmizi: {r: 1, g: 0.2, b: 0.15, a: 1}
   mor: {r: 0.78, g: 0.28, b: 1, a: 1}
   malzeme: 1
   doluGizlemeSuresi: 1.5
@@ -19439,7 +19439,7 @@ MonoBehaviour:
   frenYakinMesafe: 2
   frenYakinAlcalma: 2
   frenDonusHizi: 120
-  frenYatisDonusu: 50
+  frenAirRollDonusu: 170
   frenYatisi: 30
   frenIleriHiz: 9
   frenGeriHiz: 9
@@ -19542,6 +19542,9 @@ MonoBehaviour:
   tirmanmaTamHizi: 14
   hizliTirmanma: 9
   kanatIlkGuc: 0.5
+  frenTirmanma: 4
+  frenCirpmaMaliyeti: 0.85
+  frenVurusHizi: 1.25
   kanatGucSuresi: 1.5
   kanatYumusakligi: 0.25
   donusHizKaybi: 0.5
@@ -19550,7 +19553,8 @@ MonoBehaviour:
   pitchYanEsigi: 0.35
   tavanYuksekligi: 250
   tavanSonmesi: 30
-  yerEtkisiMesafesi: 4
+  yerEtkisiMesafesi: 6
+  yerEtkisiHizi: 12
   kenarDonusMesafesi: 200
   kenarDonusHizi: 60
   kenarYatisi: 50
@@ -19594,10 +19598,11 @@ MonoBehaviour:
   havuz: 100
   cirpmaMaliyeti: 6.5
   itmeMaliyeti: 9
-  seyirMaliyeti: 1.2
-  suzulmeDolumu: 0.2
+  ustItmeMaliyeti: 4.5
+  suzulmeDolumu: 0.25
   hizliDolum: 5
-  uyariSureleri: {x: 5.5, y: 2.5}
+  kilitEsigi: 15
+  sariEsigi: 15
   konmaDolumSuresi: 2
 --- !u!114 &2125955766
 MonoBehaviour:
@@ -19683,6 +19688,8 @@ MonoBehaviour:
   - {fileID: 4346741191815702565, guid: c2edd629429ecdc4abea74b35e3a73d4, type: 3}
   donusEgilmesi: 20
   frenDiklesmesi: 50
+  frenCirpmaDiklesmesi: 28
+  frenVurusAgirligi: 0.6
   yumusaklik: 12
   oturmaGenligi: 6
   oturmaSuresi: 0.35

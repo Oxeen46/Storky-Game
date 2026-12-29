@@ -50,7 +50,7 @@ Git, iş dağıtımı, efor, Antigravity ve kontrol ölçüsü [CLAUDE.md](../CL
 | Seçim | Safa görsel, model önizlemesi ve animasyon videosunu seçim sayfasında seçer. |
 | Model onayı | Yeni model önce Safa'ya gösterilir, onaylayınca oyuna girer; Safa aksini söylerse değişir (O47). |
 | Model üretimi | Sıra: standarda uyan hazır CC0 model → basit parça Blender'da elle → karmaşık simge yapı Meshy'den. Bütün karakterler Blender'da betikle. Kuş iskeleti ve animasyonu Blender'da elle; insanların iskeleti ve hazır hareketleri Meshy'den (`model-hatti` tarifi). |
-| Ses üretimi | Efektler Unity içinde kodla üretilir; kodla iyi olmayanlar (ortam, hayvan, bebek) fal ile (toplam tavan 7,5 $; krediyi Safa yükler). Arayüz ve işaret sesleri kısa, pes ve yumuşak olur; jenerik duyulan bip, çan ve arpej istenmez, ses gerçek çalgıya, eşyaya benzer. Oyundaki hayvan sesleri beğenildi, değişmez (O53). Konuşma sesleri insan sesi ya da anlamsız hece değildir (O54). |
+| Ses üretimi | Efektler Unity içinde kodla üretilir; kodla iyi olmayanlar (ortam, hayvan, bebek) fal ile (toplam tavan 7,5 $; krediyi Safa yükler). Arayüz ve işaret sesleri kısa, pes ve yumuşak olur; jenerik duyulan bip, çan ve arpej istenmez, ses gerçek çalgıya, eşyaya benzer. Oyundaki hayvan sesleri beğenildi, değişmez (O53). Konuşma sesleri: yapay homurtu ve konuşan tuba reddedildi; yenisi seçilene kadar kişiler sessizdir (O54). |
 | Repo görünürlüğü | Repo ders bitene kadar herkese açık kalır; sonra Safa gizliye alır (O53). |
 | Müzik | Kendi ezgimiz, gerçek piyano ve tuba kayıtlarıyla (CC0) kodla çalınır; az çalgı, sık susar. Yapay zekâ müziği (Gemini dahil) kullanılmaz (O53). |
 | Ses düzeyi | Ses ayarlarında %50 olağan düzeydir; oyuncu iki katına kadar açabilir (O53). |
@@ -115,9 +115,9 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 | Burun açısı | Çubuk bırakılınca burun düze döner ve her hızda düz kalır; Storky kendiliğinden aşağı bakmaz (O54). Stall'da çubuk burnu kaldıramaz. |
 | Alçalma eğrisi | Düz bakan leylek hızına göre alçalır, sonsuza kadar düz uçulmaz. En verimli hız 12–14 m/s; yavaşta ve hızlıda alçalma artar. Yavaşken alçalan leylek kendiliğinden hızını toparlar; alçalmıyorsa (termikte asılı, yerinde çırpma) ileri hız kazanmaz (O54). |
 | Kanat çırpma (A) | Yalnızca yükseklik verir, hıza dokunmaz; hızlandıkça azalır. Basılı tutuldukça kanatlar durmadan çırpar: yükseliş biraz yavaş başlar, 1,5 sn'de tam hızına çıkar; bırakınca süzülür. Kısa dokunuş bir vuruştur (O54). Yükselmenin en kârlı yoludur: aynı staminayla R2 ile burnu dikmenin ~2 katı yükseltir (O54). |
-| İleri itme (R2) | Basılı tutuldukça iter; en çok 30 m/s'ye çıkarır, üstüne yalnız dalarak çıkılır. Hızlanmak pahalı, hızı korumak ucuzdur (O54). |
+| İleri itme (R2) | Basılı tutuldukça iter ve stamina harcar. 30 m/s'den sonra hızlanma ve harcama yarıya iner; düzde ~36 m/s'ye çıkarır, 40 yalnız dalışta (O54). |
 | Hız tavanı | 40 m/s (dalışta). |
-| Fren (L2) | Stamina harcamaz, sıfıra kadar yavaşlatır; A ve R2 kilitli, L1/R1 çalışır, R2 ile birlikte basılırsa fren kazanır. Çubuk sağ/sol döndürür, ileri/geri yavaşça ilerletir. Otomatik iniş yok. |
+| Fren (L2) | Stamina harcamaz, sıfıra kadar yavaşlatır; R2 ile birlikte basılırsa fren kazanır. L1/R1 yön vermeden döndürür. L2 bırakılmadan A'ya basılınca fren alçalması kesilir, Storky basılı tutulduğu sürece hafifçe yükselir (O54). Çubuk sağ/sol döndürür, ileri/geri yavaşça ilerletir. Otomatik iniş yok. |
 | Air Roll (L1/R1) | Basılıyken 45° yatık, bırakınca düz; ara açı yok. Her hızda açık, ek alçalma getirmez. Yatınca o yöne kendiliğinden döner, çubuk gerekmez; kolda ve klavyede aynıdır (O54). Parkurların ana hareketi. |
 | Dönüş | Çubuk ve Air Roll ayrı ayrı döndürür; biri öbürünü hızlandırmaz ya da yavaşlatmaz, ikisi birden basılıysa dönüşleri toplanır (O54). Dönüş hız kaybettirir. Kontroller dünyaya göredir, yatışla değişmez. |
 | Yer etkisi | Zemine veya suya ~4 m'den yakın ve 16 m/s üstünde stamina hızlı dolar (O51, risk ödülü); alçalmaya ve hıza dokunmaz. |
@@ -129,7 +129,7 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 | Konu | Karar |
 | --- | --- |
 | Harcama ve dolum | Havuz 100. Yalnızca A ve R2 harcar; kalkış ve fren harcamaz. Konunca 2 sn'de dolar, süzülürken çok yavaş (sonsuz uçuşa yetmez, O54), termiğin içinde ve yere yakın hızlı uçuşta hızlı (O51). R2 basılıyken dolmaz. |
-| Gösterge | Renk, kalan gücün kaç saniye çırpmaya yettiğine göre yeşilden sarıya, sarıdan kırmızıya yumuşak geçer. Storky'nin yorulma sesi yoktur (O54). |
+| Gösterge | Yeşil, 15'in altında sarı; sıfırlanınca kırmızı: 15'e dolana kadar A ve R2 çalışmaz. Renkler keskin değişir. Storky'nin yorulma sesi yoktur (O54). |
 | Termik | Dikey silindir; içinde her yerde aynı güçte yükselinir, tepede söner. Hıza dokunmaz; L2 ile yerinde yükselinir, daire çizmek gerekmez. Sınırı saydam duvarla bellidir. Checkpoint değildir (O51). |
 | Termik sınıfları | Hepsi 180 m yüksek. Her ana adada 1 büyük (çap 60 m), her keşif adasında 1 orta (45 m), her büyük kayalıkta 1 küçük (30 m); açık denizde yok. |
 
