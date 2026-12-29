@@ -3763,7 +3763,6 @@ MonoBehaviour:
   evBaslangic: {x: -0.3, y: 0, z: -0.2, w: 4}
   storkyOfiste: {x: 18.2, y: 2.8, z: -10.5, w: 90}
   janiceOfiste: {x: 18.1, y: 2.8, z: -9.2, w: 115}
-  testSurumu: 1
 --- !u!114 &443108799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19361,7 +19360,6 @@ MonoBehaviour:
   dunyaUzakligi: {x: 0.4, y: 1.2}
   yetersizSuresi: 1
   okRengi: {r: 1, g: 0.8, b: 0.06, a: 1}
-  bilgiGoster: 1
 --- !u!114 &2125955764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19440,7 +19438,7 @@ MonoBehaviour:
   frenYakinMesafe: 2
   frenYakinAlcalma: 2
   frenDonusHizi: 120
-  frenYatisDonusEki: 120
+  frenYatisDonusEki: 50
   frenYatisi: 30
   frenIleriHiz: 9
   frenGeriHiz: 9
@@ -19541,21 +19539,24 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   kanatVurusSuresi: 0.55
-  kanatVurusYuksekligi: 8.75
-  vurusYukseklikHizi: 14
-  hizliVurusYuksekligi: 6.25
-  kanatSonrasiMuafiyet: 0.5
-  kanatAlcalmaDonusu: 0.3
-  kanatYumusakligi: 0.35
+  kanatTirmanma: 12
+  tirmanmaTamHizi: 14
+  hizliTirmanma: 9
+  kanatIlkGuc: 0.5
+  kanatGucSuresi: 1.5
+  kanatYumusakligi: 0.25
   donusHizKaybi: 0.5
   yatikDonusKayipOrani: 0.3
   pitchOluBolge: 0.1
   pitchYanEsigi: 0.35
-  irtifaSiniriBaslangic: 120
-  irtifaSiniriSon: 150
+  tavanYuksekligi: 250
+  tavanSonmesi: 30
   yerEtkisiMesafesi: 4
   yerEtkisiDolumCarpani: 5
   termikDolumCarpani: 5
+  kenarDonusMesafesi: 200
+  kenarDonusHizi: 60
+  kenarYatisi: 50
   tacHizOrani: 0.5
   tacYavaslamaSuresi: 0.3
   tacEnDusukHiz: 6
@@ -19594,7 +19595,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LeylekStamina
   havuz: 100
-  vurusMaliyeti: 5
+  cirpmaMaliyeti: 7
+  azEsigi: 5
   itmeMaliyeti: 9
   yuksekHizItmeMaliyeti: 18.75
   suzulmeDolumu: 1

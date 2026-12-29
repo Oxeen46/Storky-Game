@@ -180,7 +180,7 @@ public class LeylekModel : MonoBehaviour
         if (ucuyor)
         {
             hedefPitch = hareket.Pitch + (hareket.Frenliyor ? frenDiklesmesi : 0f);
-            hedefRoll = hareket.Yatis + hareket.CubukDonus * donusEgilmesi;
+            hedefRoll = hareket.Yatis + hareket.CubukDonus * donusEgilmesi + hareket.KenarDonusu * hareket.kenarYatisi;
         }
         else if (hareket.KeskinDonus)
         {
@@ -430,10 +430,11 @@ public class LeylekModel : MonoBehaviour
     {
         float dt = Time.deltaTime;
 
-        // Kanat vuruşu: her yeni vuruşta baştan oynar; kalkışın kendi vuruşları var
+        // Kanat vuruşu: ilk vuruş baştan oynar; A basılı tutulurken sonraki vuruşa düz duruşa uğramadan karışarak geçilir. Kalkışın kendi vuruşları var
         float vurus = hareket.KanatVurusIlerleme;
         bool vuruyor = vurus >= 0f && hareket.AnlikDurum == LeylekHareket.Durum.Ucus;
-        if (vuruyor && (oncekiVurus < 0f || vurus < oncekiVurus)) anim.Play("KanatVurus", katmanVurus, 0f);
+        if (vuruyor && oncekiVurus < 0f) anim.Play("KanatVurus", katmanVurus, 0f);
+        else if (vuruyor && vurus < oncekiVurus) anim.CrossFadeInFixedTime("KanatVurus", 0.1f, katmanVurus, vurus * hareket.kanatVurusSuresi);
         oncekiVurus = vurus;
         vurusAgirlik = Mathf.MoveTowards(vurusAgirlik, vuruyor ? 1f : 0f, dt / (vuruyor ? 0.05f : 0.12f));
         anim.SetLayerWeight(katmanVurus, vurusAgirlik);

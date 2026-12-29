@@ -25,7 +25,7 @@ public static class Metinler
         ["nasil.0.baslik"] = "Controls",
         ["nasil.0.satirlar"] = "{yon}|Walk. In the air: steer, nose up and down.\n{bakis}|Look around\n{Zipla}|Jump, take off, flap\n{Kos}|Run, boost\n{Fren}|Brake\n{RollSol}{RollSag}|Air Roll: tilt sideways\n{Etkilesim}|Talk, open doors, pick things up\n{KameraArkaya}|Camera behind Storky\n{harita}|Map\n{duraklat}|Pause: quests and settings",
         ["nasil.1.baslik"] = "Flying",
-        ["nasil.1.satirlar"] = "{Zipla}|Jump. Hold to jump higher.\n{Zipla}{Zipla}|Press again in the air to take off.\n{Kos}{Zipla}|Take off while running to start fast.\n{Zipla}|Flap to climb.\n{Kos}|Hold to speed up.\n{yon}|Nose down to gain speed, nose up to trade speed for height.\n{Fren}|Brake to slow down and come down gently.",
+        ["nasil.1.satirlar"] = "{Zipla}|Jump. Hold to jump higher.\n{Zipla}{Zipla}|Press again in the air to take off.\n{Kos}{Zipla}|Take off while running to start fast.\n{Zipla}|Hold to flap and climb.\n{Kos}|Hold to speed up.\n{yon}|Nose down to gain speed, nose up to trade speed for height.\n{Fren}|Brake to slow down and come down gently.",
         ["nasil.2.baslik"] = "Air Roll",
         ["nasil.2.satirlar"] = "{RollSol}{RollSag}|Hold one to tilt Storky onto its side. Let go to level out.\n{RollSol}{yon}|Tilt and steer the same way for a much sharper turn.\nSteering against the tilt makes the turn slower.\nTilted wings fit through narrow gaps, like alleys and arches.\nHow far the camera leans is in Settings, under Camera.",
         ["nasil.3.baslik"] = "Stamina",

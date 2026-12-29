@@ -114,7 +114,7 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 | Enerji modeli | Toplam enerji = hız + yükseklik; hiçbir hareket bedava hız eklemez. Enerji yalnızca termik ve stamina (A, R2) ile kazanılır. Dalıp çıkan leylek düz süzülenden verimli olamaz. |
 | Burun açısı | Çubuk bırakılınca burun yavaşça düzelir. Çok yavaşlayınca burun kendiliğinden iner ve hız toparlanır; stall'da çubuk burnu kaldıramaz. Düşük hızda asılı kalınmaz. |
 | Alçalma eğrisi | En verimli hız 12–14 m/s; yavaşta ve hızlıda alçalma artar. |
-| Kanat çırpma (A) | Yalnızca yükseklik verir, hıza dokunmaz; hızlandıkça azalır. Vuruş bitmeden yenisi yok; tam vuruş maliyeti yoksa çırpılmaz. Aynı staminayla R2 ile hızlanıp burnu kaldırmaktan belirgin daha çok yükseltir. |
+| Kanat çırpma (A) | Yalnızca yükseklik verir, hıza dokunmaz; hızlandıkça azalır. Basılı tutuldukça kanatlar durmadan çırpar: yükseliş biraz yavaş başlar, 1,5 sn'de tam hızına çıkar; bırakınca süzülür. Kısa dokunuş bir vuruştur (O54). Aynı staminayla R2 ile hızlanıp burnu kaldırmaktan belirgin daha çok yükseltir. |
 | İleri itme (R2) | Basılı tutuldukça iter; ~18 m/s üstünde gücü azalır, maliyeti artar. Hız kazandıran tek tuştur. |
 | Hız tavanı | 40 m/s. |
 | Fren (L2) | Stamina harcamaz, sıfıra kadar yavaşlatır; A ve R2 kilitli, L1/R1 çalışır, R2 ile birlikte basılırsa fren kazanır. Çubuk sağ/sol döndürür, ileri/geri yavaşça ilerletir. Otomatik iniş yok. |
@@ -122,7 +122,7 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 | Dönüş | Yatış tek başına döndürmez, çubuk döndürür; yatıkken aynı yöne çubuk çok daha hızlı döndürür. Dönüş hız kaybettirir. Kontroller dünyaya göredir, yatışla değişmez. |
 | Yer etkisi | Zemine veya suya ~4 m'den yakın ve 16 m/s üstünde stamina 5 kat hızlı dolar (O51, risk ödülü); alçalmaya ve hıza dokunmaz. |
 | Ağaçlar | Ağaçlara konulmaz. Taçtan geçerken hız yarıya düşer; gövde katıdır. |
-| Dünya sınırı | Görünmez duvar ve tavan yok: kanat vuruşu 120 m'den sonra zayıflar, 150 m'de yükseltmez; adalardan ~1 km uzakta sis leyleği nazikçe geri çevirir. |
+| Dünya sınırı | Yükseklik sınırı her şey için 250 m: çırpma, itme, hızla tırmanma ve termik bunun üstüne çıkarmaz (O54). Yanlarda görünmez duvar yok: adalardan ~1 km uzakta sis leyleği nazikçe geri çevirir. |
 
 ## Stamina ve termik
 

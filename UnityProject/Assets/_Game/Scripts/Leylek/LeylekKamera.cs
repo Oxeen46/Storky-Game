@@ -100,6 +100,7 @@ public class LeylekKamera : MonoBehaviour
     float yorungeYaw, yorungePitch;
     bool havaSerbest;
     float serbestYaw, serbestPitch;
+    bool kenardaydi;
     float arkayaDonusBitis;
     float havaAgirlik, frenAgirlik;
     Quaternion havaRot;
@@ -326,6 +327,10 @@ public class LeylekKamera : MonoBehaviour
 
         // Havada serbest kamera: ilk dokunuşta o anki bakıştan devralır, sonra bırakıldığı yönde kalır
         bool arkayaAl = giris != null && giris.KameraArkayaTuket();
+        // Harita kenarında leylek geri dönerken serbest kamera arkasına geçer; oyuncu nereye döndüğünü görür
+        bool kenarda = Mathf.Abs(leylek.KenarDonusu) > 0.3f;
+        if (kenarda && !kenardaydi) arkayaAl = true;
+        kenardaydi = kenarda;
         if (havada && havaAgirlik >= 1f && girisVar)
         {
             if (!havaSerbest)

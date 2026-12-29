@@ -24,7 +24,7 @@ Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodl
 
 1. **Düzeltme listesinin sonucu:** Safa denedikten sonra çıkanlar düzeltilir ("Test edilmeyenler" A).
 2. **Ses ve harita notları:** Safa denedikten sonra çıkanlar düzeltilir.
-3. **Uçuş dengesi** (ayrıntı Safa'yla konuşulacak): düz süzülme, burun kaldırınca hız kaybı, termikten sonra ileri itme (süzülmeden geliyor: 10 m/s altında burun −15°'ye iner), A basılı tutulunca sürekli çırpma (Build 5 notu 7.3), R2'ye basınca aşağı hızlanma (7.4). Bitince How to Play baştan elden geçer.
+3. **Uçuş dengesi:** Oturum 54'te 250 m sınırı, basılı A ile sürekli çırpma, frende 170°/sn Air Roll ve harita kenarında geri dönüş yapıldı; Safa'nın denemesini bekliyor. Kalan (onay bekliyor): yavaşken de düz bakan leylek ve hıza göre alçalma (7.4), R2, stamina. Sonra: süreli görevler (6, 9, 10, Omar's Dare) ve Timmy'nin ağırlığı yeni uçuşla denenir, How to Play baştan elden geçer. Bir test kaydında A hiç algılanmadı, sonraki beş denemede çıkmadı; nedeni bilinmiyor.
 4. **Görev tasarım raporu** (`Gorev Tasarim Raporu (Oturum 51).txt`): Safa'nın seçtiği öneriler ("Alınacak kararlar").
 5. **Müzik ve ana menü:** 13 parça oyunda, menünün leylek harfli yazısı, seçenekleri ve yeni manzarası (Storky'siz Featherby limanı) yapıldı; Safa dinleyip baktıktan sonra çıkanlar düzeltilir. Dinleme sayfası: `Others/Storky-Others/Ses/Storky_Oyundaki_Sesler.html` (bütün sesler ve müzikler, döngü ayarlı; `Araclar/oyun_dinle.py` yeniler).
 6. **Seslerden kalanlar:** yenilenen dört ses Safa'nın denemesini bekliyor ("Test edilmeyenler" A10). "Sploosh!" (Görev 5 sonu, `KovaSu`) oyunda duyulduktan sonra kararlaşır.

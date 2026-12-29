@@ -6,7 +6,10 @@ public class LeylekStamina : MonoBehaviour
     // Değerler
     [Header("Değerler")]
     public float havuz = 100f;
-    public float vurusMaliyeti = 5f;
+    [Tooltip("Tam güçte kanat çırpmanın saniye başına maliyeti; güç azken az harcar.")]
+    public float cirpmaMaliyeti = 7f;
+    [Tooltip("Gösterge bunun altında kırmızı, üç katının altında sarıdır.")]
+    public float azEsigi = 5f;
     [Tooltip("İleri itmenin saniye başına maliyeti.")]
     public float itmeMaliyeti = 9f;
     [Tooltip("İtme tavanının (18 m/s) üstünde ileri itmenin saniye başına maliyeti.")]
@@ -22,9 +25,8 @@ public class LeylekStamina : MonoBehaviour
     public float Deger { get; private set; }
     public float Oran => havuz > 0f ? Deger / havuz : 0f;
     public bool Bos => Deger <= 0f;
-    // Gösterge renkleri vuruş maliyetine bağlıdır: kırmızıda bir vuruşluk bile kalmamıştır, sarıda en çok üç vuruş kalmıştır
-    public bool Tukendi => Deger < vurusMaliyeti;
-    public bool Azaldi => Deger < vurusMaliyeti * 3f;
+    public bool Tukendi => Deger < azEsigi;
+    public bool Azaldi => Deger < azEsigi * 3f;
     // Stamina yetmediği için yapılamayan son hareketin zamanı (gösterge kırmızı yanıp söner)
     public float SonYetersizZaman { get; private set; } = -10f;
 
@@ -34,12 +36,20 @@ public class LeylekStamina : MonoBehaviour
     }
 
     // Harcama
-    public bool VurusHarca()
+    // Çırpmaya başlamak için en az bir kısa vuruşluk stamina ister
+    public bool CirpmaYeter()
+    {
+        if (sinirsiz || Deger >= cirpmaMaliyeti * 0.3f) return true;
+        SonYetersizZaman = Time.time;
+        return false;
+    }
+
+    // gucluSure: geçen süre × çırpmanın gücü
+    public bool CirpmaHarca(float gucluSure)
     {
         if (sinirsiz) return true;
-        // vuruş ancak tam maliyeti karşılanırsa yapılır
-        if (Deger < vurusMaliyeti) { SonYetersizZaman = Time.time; return false; }
-        Deger -= vurusMaliyeti;
+        if (Deger <= 0f) { SonYetersizZaman = Time.time; return false; }
+        Deger = Mathf.Max(0f, Deger - cirpmaMaliyeti * gucluSure);
         return true;
     }
 

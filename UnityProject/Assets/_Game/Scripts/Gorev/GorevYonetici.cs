@@ -55,7 +55,7 @@ public partial class GorevYonetici : MonoBehaviour
     Transform gecici;               // görevin sahneye koydukları; adım değişince silinir
     Vector3? hedefYeri;             // haritadaki hedef
     Vector3 ucusAyari;              // hizTavani, itmeTavani, itmeIvmesi (Fizzberry'den önceki)
-    Vector2 vurusAyari;             // kanat vuruşunun yüksekliği (ağır yükten önceki)
+    Vector2 vurusAyari;             // kanat çırpmanın tırmanma hızları (ağır yükten önceki)
     Vector4 staminaAyari;           // havuz ve maliyetler (emzik ödülünden önceki)
     readonly List<GameObject> gizlenenler = new List<GameObject>();
 
@@ -80,8 +80,8 @@ public partial class GorevYonetici : MonoBehaviour
         stamina = leylek.GetComponent<LeylekStamina>();
         etkilesim = leylek.GetComponent<LeylekEtkilesim>();
         ucusAyari = new Vector3(leylek.hizTavani, leylek.itmeTavani, leylek.itmeIvmesi);
-        vurusAyari = new Vector2(leylek.kanatVurusYuksekligi, leylek.hizliVurusYuksekligi);
-        staminaAyari = new Vector4(stamina.havuz, stamina.vurusMaliyeti, stamina.itmeMaliyeti, stamina.yuksekHizItmeMaliyeti);
+        vurusAyari = new Vector2(leylek.kanatTirmanma, leylek.hizliTirmanma);
+        staminaAyari = new Vector4(stamina.havuz, stamina.cirpmaMaliyeti, stamina.itmeMaliyeti, stamina.yuksekHizItmeMaliyeti);
     }
 
     void OnEnable() => IcMekanGecisi.Girildi += IceriGirildi;
@@ -778,8 +778,8 @@ public partial class GorevYonetici : MonoBehaviour
     const float agirVurus = 0.74f, agirItme = 0.72f;
     void AgirYuk(bool acik)
     {
-        leylek.kanatVurusYuksekligi = acik ? vurusAyari.x * agirVurus : vurusAyari.x;
-        leylek.hizliVurusYuksekligi = acik ? vurusAyari.y * agirVurus : vurusAyari.y;
+        leylek.kanatTirmanma = acik ? vurusAyari.x * agirVurus : vurusAyari.x;
+        leylek.hizliTirmanma = acik ? vurusAyari.y * agirVurus : vurusAyari.y;
         if (acik) leylek.itmeIvmesi = ucusAyari.z * agirItme;
         else if (!stamina.sinirsiz) leylek.itmeIvmesi = ucusAyari.z;
     }

@@ -161,7 +161,7 @@ public partial class GorevYonetici
 
     void StaminaAyarla(float carpan)
     {
-        stamina.vurusMaliyeti = staminaAyari.y * carpan;
+        stamina.cirpmaMaliyeti = staminaAyari.y * carpan;
         stamina.itmeMaliyeti = staminaAyari.z * carpan;
         stamina.yuksekHizItmeMaliyeti = staminaAyari.w * carpan;
     }

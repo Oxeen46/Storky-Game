@@ -32,6 +32,7 @@ public class LeylekGiris : MonoBehaviour
     public bool KameraGirisiVar { get; private set; }
     public bool Itme { get; private set; }
     public bool ZiplamaBasili { get; private set; }
+    public bool CirpmaBasili { get; private set; }      // tuşun kendisi; uçma dersinin tamZiplama'sından etkilenmez
     public bool Fren { get; private set; }
     public bool RollSol { get; private set; }
     public bool RollSag { get; private set; }
@@ -108,6 +109,7 @@ public class LeylekGiris : MonoBehaviour
         KameraGirisiVar = kamera.sqrMagnitude > 1e-4f;
         Itme = itme;
         ZiplamaBasili = ziplamaBasili || tamZiplama;
+        CirpmaBasili = ziplamaBasili;
         Fren = fren;
         RollSol = rollSol;
         RollSag = rollSag;

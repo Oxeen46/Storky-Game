@@ -109,7 +109,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 | Bileşen | Görevi | Başlıca değerler |
 | --- | --- | --- |
 | `LeylekHareket` | Yer, uçuş, çarpma, su, checkpoint | Yürüme 3,5, koşma 10, koşarak kalkış 13,5, hız tavanı 40, konma sınırı 16 m/s |
-| `LeylekStamina` | Stamina | Havuz 100; vuruş 5; itme 9/sn, 18 m/s üstünde 18,75/sn; gösterge 3 vuruşun (15) altında sarı, 1 vuruşun (5) altında kırmızı; süzülme dolumu 1/sn, yer etkisinde ve termiğin içinde 5 katı (`LeylekHareket`, `yerEtkisiDolumCarpani`, `termikDolumCarpani`); konunca 2 sn |
+| `LeylekStamina` | Stamina | Havuz 100; tam güçte çırpma 7/sn (`cirpmaMaliyeti`; güç azken az harcar); itme 9/sn, 18 m/s üstünde 18,75/sn; gösterge 15'in altında sarı, 5'in altında kırmızı; süzülme dolumu 1/sn, yer etkisinde ve termiğin içinde 5 katı (`LeylekHareket`, `yerEtkisiDolumCarpani`, `termikDolumCarpani`); konunca 2 sn |
 | `LeylekKamera` | Kamera | Yerde 4,5 m; havada 4–6,2 m; FOV 60 → 82 (40 m/s'de); oyuncunun ayarları (`OyunAyarlari.Ayar`) bu değerlerin çarpanıdır |
 | `LeylekModel` | Animasyon geçişleri, eğim, yatış, takla | Geçişler kodla (CrossFade); üst katmanlar Vurus, Tasima, Goz. Görevler için: `Uzan()`, `KundakAl(tutunca)`, `donakaldi` |
 | `LeylekEfektleri` | Kanat ucu hava izleri, 35 m/s üstü hız çizgileri, suda köpük izi ve damlalar | İz 16–32 m/s'de belirir; çizgi 35 → 40 m/s'de güçlenir. Shader'lar `UcusIzi`, `HizCizgisi`, `SuIzi` |
@@ -121,7 +121,7 @@ Yürüme klibinin doğal hızı insanda 1,23 m/s'dir. Oturan 3 cm yukarı konur;
 
 **Süzülme:** burun açısında hız ↔ yükseklik için g = 6. Sürüklenme 0,015 + 0,00125 × (hız − 15)². 10 m/s altında burun −15°'ye doğru iner; 3 m/s altında stall (burun −20°, alçalma 5 m/sn'ye kadar).
 
-**Kanat vuruşu:** 0,55 sn, 14 m/s'ye kadar +8,75 m, 40 m/s'de +6,25 m; 120 m yükseklikten sonra zayıflar, 150 m'de yükseltmez; vuruş boyunca ve 0,5 sn sonrasında alçalma yok. **İtme:** 8 m/s², 18 üstünde 40'ta 0,6 katına iner; 18'den 40 m/s'ye ~4 sn'de çıkarır, dolu staminanın dörtte üçünü harcar. **Burun:** çubukla 105°/sn (`pitchHizi`), bırakınca 50°/sn ile düzelir. **Fren (L2):** uçuştan gelen yavaşlama 3 m/s², çubuk geri çekildikçe 14'e çıkar; alçalma 2 sn'de 5 m/sn'ye; çubukla ileri-geri 9 m/s (ivme 14), bırakınca 7 m/s² ile durur; dönüş 120°/sn, aynı yöne L1/R1 ile 240°/sn, ters yöne 48°/sn, yatış 30°.
+**Kanat çırpma (A basılı):** 14 m/s'ye kadar 12 m/s, 40 m/s'de 9 m/s tırmanır; %50 güçle başlar, 1,5 sn'de tama çıkar (`kanatIlkGuc`, `kanatGucSuresi`); tek dokunuş ~3 m; dolu depo ~15 sn, ~170 m. Stamina bitince A bırakılmadan yeniden çırpılmaz ve dolmaz. Animasyon tek vuruşluk `KanatVurus` klibidir, basılıyken %80'inden %10'una karışarak döner (`vurusBaglanma`). **Tavan:** 250 m, son 30 m'de yükselme söner (`tavanYuksekligi`, `tavanSonmesi`). **Harita kenarı:** `KenardaDondur`; `Atmosfer.sinir` dışında leylek kendiliğinden içeri döner, 200 m'de tam güç (60°/sn); 40 m/s ile en çok ~165 m dışarı çıkılır. **İtme:** 8 m/s², 18 üstünde 40'ta 0,6 katına iner; 18'den 40 m/s'ye ~4 sn'de çıkarır, dolu staminanın dörtte üçünü harcar. **Burun:** çubukla 105°/sn (`pitchHizi`), bırakınca 50°/sn ile düzelir. **Fren (L2):** uçuştan gelen yavaşlama 3 m/s², çubuk geri çekildikçe 14'e çıkar; alçalma 2 sn'de 5 m/sn'ye; çubukla ileri-geri 9 m/s (ivme 14), bırakınca 7 m/s² ile durur; dönüş 120°/sn, aynı yöne L1/R1 ile 170°/sn, ters yöne 48°/sn, yatış 30°.
 
 **Dönüş:** çubuk 45°/sn, 45° yatıkta aynı yöne 135°/sn; dönüş hız kaybı 0,5 m/s². Air Roll 180°/sn.
 
@@ -152,7 +152,7 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 | Konu | Değer |
 | --- | --- |
 | Burun | En çok 70°. Yana itilen çubuktaki küçük aşağı-yukarı burnu oynatmaz. |
-| Kanat vuruşu | Kısa sürede en hızlı yükselişe çıkar, yavaşça söner; art arda vuruşlar üst üste biner. |
+| Kanat çırpma | Basılı tutunca vuruşlar aralıksız bağlanır; yükseliş yavaş başlayıp hızlanır, bırakınca yumuşakça süzülmeye döner. |
 | Fren | Alçalma yere ~2 m kala en çok ~2 m/sn'dir, 1 m yukarıdan yumuşakça azalır. İleri-geri hıza ~0,7 sn'de varılır. Gövde dik, bacaklar aşağı, kuyruk yelpaze; hız sıfırken paraşüt pozu ve hafif tutunma çırpması. |
 | Air Roll | ~0,25 sn'de yatar ve düzelir; L1 ve R1 birlikteyse düz. Düze varınca kısa oturma sallantısı. Çubukla dönerken ~20° görsel eğilme. |
 | Dönüş | Yatıkken ters yöne çubuk dönüşü yavaşlatır; hız kaybı yatış açısına göre kademeli azalır. |
@@ -186,7 +186,7 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
   - **Dosyalar:** ana görevler `GorevYonetici.Ana1–4.cs`; yan görev ve mini oyun listesi `.Isler.cs`; içerikleri `.Yan1.cs` (1–6), `.Yan2.cs` (7–12), `.Ada.cs` (13–16), `.Mini.cs`, `.Pano.cs`, `.Emzik.cs`. Metinler `Scripts/Arayuz/Metinler*.cs`.
   - **Yeni yan görev:** `Is` kaydı (veren, yer, açılış, `tanis`, `oyun`, `kalici`) eklenir. `kalici`, biten görevin dünyada bıraktığıdır ve kayıt açılınca yeniden çağrılır. Görev sırasında konan her şey `gecici` altına konur; bitince `GeciciSil` siler.
   - **Mini oyunlar:** `MiniOyun` tabanından `MiniDart`, `MiniKoridor`, `MiniKurdele`, `MiniTop`; madalya sınırları `.Mini.cs`'te. Duraklatmadan dönünce 3'ten sayılır. `MiniKoridor` kapalı halka bir kanyondur: 9 m'de uçulur, hız 22'den 45 m/s'ye ~2000 m'de çıkar; engel düzenleri karışık dizilir ve geçilebilen boşluklar hesaplanır. `MiniTop` puanı hız × bölge; bölge topun değdiği alanla ölçülür. Mini oyunda mini harita gizlidir (`MiniOynaniyor`).
-  - **Emzik:** 40 yer `.Emzik.cs`'te; ödül 10, 20, 30, 40'ta. Kanat gücü +%5, vuruş maliyetini düşürür. Altın iğne `LeylekModel.IgneTak`.
+  - **Emzik:** 40 yer `.Emzik.cs`'te; ödül 10, 20, 30, 40'ta. Kanat gücü +%5, çırpma ve itme maliyetini düşürür. Altın iğne `LeylekModel.IgneTak`.
   - **Gece ve hava:** `GunSaati.Gec(Vakit)`, `Firtina` (yağmur, şimşek, sönen pencereler), `GeceLambasi` Storky'nin çevresini hafifçe aydınlatır.
   - **Göreve özel:** `TakipKurye` (Görev 3; görüş alanı: `gorusAcisi`, `caprazAcisi`, `gorusDolma`, `alanGucu`), `DalgaTehlikesi` (2, 5; `sakin` ve `firtinada` ayarı, dört tür, aynı anda birden çok dalga; uyarı süresi tırmanmaya yetecek kadar hesaplanır), `IsikKonisi` (7), `ParasutluKundak` (8), `MatematikParkuru` (9), `YanlisKapi` (7; kapıları `Kaynak/Gorev/YanlisAdresKur.cs` kurar, evi adla bulur), `AvciHatti` (10; `huzmeAcisi`; tekneler hatta gidip gelir, yerleri `Ana4.cs` → `tekneYerleri`: x hat boyunca, y yana; adacıklara girmemeli), `BalonDemeti` (Görev 2'nin sallanan balonları), `YanYavruHareket` (yan 4: yavru yürür, yüzer, uçar), `YanGuvercin` (yan 5), `YanLimanIzi` ve `Shaders/SuGolgesi.shader` (yan 7), `AdaSuru` (yan 13'ün kuşları).
   - **Ağır yük (Görev 4):** `GorevYonetici` → `agirVurus` 0,74 (çırpış) ve `agirItme` 0,72 (hızlanma); 1 normal uçuştur.
