@@ -265,6 +265,7 @@ public partial class GorevYonetici : MonoBehaviour
         while (!basildi)
         {
             if (Serbest) YaklasaniKarsila(kim);
+            if (Gec()) { TestYanina(kim); basildi = true; }
             yield return null;
         }
         Destroy(nokta);
@@ -324,6 +325,7 @@ public partial class GorevYonetici : MonoBehaviour
     {
         IslerGuncelle();
         KalanTemizle();
+        GecGuncelle();
         if (!Serbest) return;
         IpucuGuncelle();
     }
@@ -439,6 +441,7 @@ public partial class GorevYonetici : MonoBehaviour
     {
         while (birak == null || !birak())
         {
+            if (Gec()) { TestYerde(yer); break; }
             if (Serbest && HedefGoster(yazi, yer, 2f, halka, degerler) && Yerde && Yatay(leylek.transform.position - yer) < halka && Mathf.Abs(leylek.transform.position.y - yer.y) < 3f)
             {
                 konmaIsareti.Parla();
@@ -462,6 +465,7 @@ public partial class GorevYonetici : MonoBehaviour
         while (!basildi)
         {
             if (kim == null) { HedefKapat(); yield break; }
+            if (Gec()) { TestYanina(kim); basildi = true; }
             if (Serbest)
             {
                 if (iceride != null && iceride()) { hedefYeri = null; konmaIsareti.Gizle(); ekran.HedefVer(yazi, kim.transform.position + Vector3.up * 1.6f); }
@@ -595,6 +599,7 @@ public partial class GorevYonetici : MonoBehaviour
         while (!k.Alindi)
         {
             if (birak != null && birak()) yield break;
+            if (Gec()) { TestYerde(Zemin(k.transform.position - Duz(k.transform.forward).normalized * 0.9f), k.transform.eulerAngles.y); model.kundak = true; break; }
             if (Serbest) HedefGoster(yazi, k.transform.position, 0.9f, 0f, degerler);
             yield return null;
         }
@@ -813,7 +818,8 @@ public partial class GorevYonetici : MonoBehaviour
                 Time.timeScale = 0f;
                 ekran.DersVer(yazi);
                 if (Time.unscaledTime - bas < 0.3f) giris.ZiplamaTuket();      // donmadan önceki basış sayılmasın
-                else if (oldu()) break;
+                else if (oldu()) { dersAtlandi = false; break; }
+                else if (Gec()) { dersAtlandi = true; break; }
             }
             yield return null;
         }

@@ -222,7 +222,7 @@ Build'i Safa alır: Windows, normal **Build**, Development Build ve Diagnostics 
 
 ## 7. Son sürümden önce kapatılacaklar
 
-Test paneli, hedef ve görev geçme, F2 bilgisi, hata bildirimi ve ölçüm kaydı Oturum 53'te kaldırıldı. Kalan tek test aracı haritadan ışınlanmadır: `Dunya` sahnesinde `HaritaEkrani.testSurumu` kapatılır. Bu alan kapalıyken build'de haritanın kendisi de kapanır; önce ışınlanma haritadan ayrılmalıdır. Haritadaki "Teleport" yazıları da o zaman kalkar.
+Test paneli, görev atlama, F2 bilgisi, hata bildirimi ve ölçüm kaydı Oturum 53'te kaldırıldı. Kalan iki test aracı: **hedef atlama** (F1 ya da D-pad sol basılı; `GorevYonetici.Gec.cs`, hedef bekleyen döngülerdeki `if (Gec())` blokları, `TestBitir` metotları ve `AtlamaIpucu.TestGecti`) ve haritadan ışınlanma: `Dunya` sahnesinde `HaritaEkrani.testSurumu` kapatılır. Bu alan kapalıyken build'de haritanın kendisi de kapanır; önce ışınlanma haritadan ayrılmalıdır. Haritadaki "Teleport" yazıları da o zaman kalkar.
 
 ## 8. Tuzaklar
 

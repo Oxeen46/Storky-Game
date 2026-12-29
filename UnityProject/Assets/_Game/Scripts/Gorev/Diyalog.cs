@@ -137,7 +137,7 @@ public class Diyalog : MonoBehaviour
                     sonrakiKonusma = Time.time + konusmaTekrari;
                     model.Konus();
                 }
-                if (atlanir && ekran.DiyalogAtla()) { atlandi = true; break; }
+                if (AtlamaIpucu.TestGecti || atlanir && ekran.DiyalogAtla()) { atlandi = true; break; }
                 bool basildi = IleriBasildi();
                 if (basildi) SesCalar.Cal(SesAdi.Ileri);
                 if (basildi && !bitmedi) break;

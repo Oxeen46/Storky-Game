@@ -119,6 +119,7 @@ public partial class GorevYonetici
                 if (sure <= 0f) nota = 0;
                 else if (nota < 2 && sure >= yanTunemeSuresi * (nota + 1) / 3f) SesCalar.Cal(SesAdi.Isabet, cesit: nota++);
                 HedefGoster(hedefler[i], tunekler[i], 1.5f, yaricaplar[i], i + 1);
+                if (Gec()) { TestYerde(tunekler[i]); break; }
                 ekran.GostergeVer(sure > 0f ? sure / yanTunemeSuresi : (float?)null, "yan.1.h.dur");
                 yield return null;
             }
@@ -296,6 +297,7 @@ public partial class GorevYonetici
         while (uyanan < adet)
         {
             if (!Serbest) { yield return null; continue; }
+            if (Gec()) break;
             if (!Yaniyor) kalan -= Time.deltaTime;
             if (kalan <= 0f)
             {
@@ -400,6 +402,7 @@ public partial class GorevYonetici
         while (true)
         {
             if (!Serbest) { yield return null; continue; }
+            if (Gec()) { TestYerde(Zemin(kapi + Vector3.forward * 3f)); break; }
             Vector3 p = leylek.transform.position;
             LeylekHareket.Durum d = leylek.AnlikDurum;
             giris.ziplamaKapali = giris.itmeKapali = havada;
@@ -516,6 +519,7 @@ public partial class GorevYonetici
         while (evde < adet)
         {
             if (!Serbest) { yield return null; continue; }
+            if (Gec()) break;
             Vector3 s = leylek.transform.position;
             if (dolu == 0 || Yatay(s - iz[bas]) > 0.5f)
             {
@@ -696,6 +700,7 @@ public partial class GorevYonetici
             while (yakin < yanYakalamaSuresi)
             {
                 if (!Serbest) { yield return null; continue; }
+                if (Gec()) break;
                 float d = Vector3.Distance(leylek.Merkez, g.transform.position);
                 yakin = d < yanYakalamaUzakligi ? yakin + Time.deltaTime : Mathf.Max(0f, yakin - 2f * Time.deltaTime);
                 if (yakin <= 0f) nota = 0;
@@ -863,6 +868,7 @@ public partial class GorevYonetici
                     ekran.Bildir("yan.6.ad", "yan.6.h.dondun");
                 }
                 if (dondu && Yerde && Yatay(p - avlu.position) < 8f) { kazandi = true; break; }
+                if (Gec()) { TestYerde(avlu.position); kazandi = true; break; }
                 if (rakip.Kondu) break;
                 if (dondu) HedefGoster("yan.6.h.avlu", avlu.position, 2f, 8f);
                 else HedefGoster("yan.6.h.fener", FenerNoktasi(gecilen, gecilen > 0 ? taraf : Yatay(p - FenerNoktasi(0, 1f)) < Yatay(p - FenerNoktasi(0, -1f)) ? 1f : -1f), 0f, 0f, gecilen + 1);

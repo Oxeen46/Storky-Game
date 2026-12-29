@@ -142,6 +142,7 @@ public partial class GorevYonetici
             while (true)
             {
                 if (!Serbest) { yield return null; continue; }
+                if (Gec()) { TestYerde(Zemin(duraklar[i] + Vector3.forward * 3f)); break; }
                 Vector3 d = leylek.transform.position - duraklar[i];
                 ekran.HedefVer("yan.13.h.ara", null, i + 1);
                 ekran.GostergeVer(1f - Mathf.Clamp01(d.magnitude / nota.menzil), "yan.13.h.tuba");
@@ -249,6 +250,7 @@ public partial class GorevYonetici
         {
             if (!Serbest) { yield return null; continue; }
             HedefGoster("yan.13.h.kemer", yol.Siradaki, 3f, 0f, yol.No, halkalar.Length);
+            if (Gec()) yol.TestBitir();
             ekran.GostergeVer(kemer.Acik ? 1f - kemer.Evre / kemerAcikSuresi : 0f, "yan.13.h.kapak");
             ekran.DunyaYazisi(0, kemer.Evre < 1f ? yol.Siradaki + Vector3.up * 6f : (Vector3?)null, vurus);
             yield return null;
@@ -316,6 +318,7 @@ public partial class GorevYonetici
                     if (yol.gorunen < 3) yol.gorunen++;
                 }
                 HedefGoster("yan.13.h.konser", yol.Siradaki, 4f);
+                if (Gec()) yol.TestBitir();
                 if (yol.Gecilen != yazilan)
                 {
                     yazilan = yol.Gecilen;
@@ -469,6 +472,7 @@ public partial class GorevYonetici
                 bool ustunde = Yerde && yakin < 10f && Mathf.Abs(p.y - tepeler[kaya].y) < 8f;
                 nokta.transform.position = p;
                 nokta.konus = ustunde ? seslen : null;
+                if (Gec()) { TestYerde(tepeler[kaya]); seslendi = true; }
                 yield return null;
             }
             nokta.konus = null;
@@ -503,6 +507,7 @@ public partial class GorevYonetici
             while (!YankiHavada)
             {
                 if (Serbest) HedefGoster("yan.14.h.orta", kanyonOrtasi, 0f);
+                if (Gec()) TestHavada(kanyonOrtasi + Vector3.up * 45f, kanyonOrtasi + Vector3.right * 50f);
                 yield return null;
             }
             ekran.HedefVer("yan.14.h.izle", null, yazili);
@@ -516,6 +521,7 @@ public partial class GorevYonetici
             for (int j = 0; j < sira.Length;)
             {
                 if (!Serbest) { yield return null; continue; }
+                if (Gec()) break;
                 if (!YankiHavada)
                 {
                     HedefGoster("yan.14.h.orta", kanyonOrtasi, 0f);
@@ -610,6 +616,7 @@ public partial class GorevYonetici
                 YankiEsle(gus, p);
                 HedefGoster("yan.14.h.kapi", yer, 3f, 0f, ad);
                 ekran.DunyaYazisi(0, yer + Vector3.up * 4f, ad);
+                if (Gec()) oldu = true;
                 if (oldu || s > 15f) break;         // hareket yapılınca viraj geçilmiş sayılır
                 if (!pencere && s > -35f && uzak < 45f)
                 {
@@ -707,6 +714,7 @@ public partial class GorevYonetici
         while (toplanan < parcalar.Length)
         {
             if (!Serbest) { yield return null; continue; }
+            if (Gec()) { foreach (Transform h in parcalar) h.gameObject.SetActive(false); break; }
             Vector3 p = leylek.Merkez, hedef = haritaSutunu;
             float yakin = float.MaxValue;
             for (int i = 0; i < parcalar.Length; i++)
@@ -765,6 +773,7 @@ public partial class GorevYonetici
             if (!Serbest) { yield return null; continue; }
             Vector3 p = leylek.transform.position;
             HedefGoster("yan.15.h.yol", ara, 3f);
+            if (Gec()) break;
             float a = hat.x * (onceki.z - batiYigini.z) - hat.z * (onceki.x - batiYigini.x);
             float b = hat.x * (p.z - batiYigini.z) - hat.z * (p.x - batiYigini.x);
             if (a > 0f != b > 0f && (p - onceki).sqrMagnitude < 900f)
@@ -799,6 +808,7 @@ public partial class GorevYonetici
         while (true)
         {
             if (!Serbest) { yield return null; continue; }
+            if (Gec()) { if (!hazir) TestHavada(tepe, x); else { TestYerde(x); break; } }
             Vector3 p = leylek.transform.position;
             if (!hazir)
             {
@@ -963,6 +973,7 @@ public partial class GorevYonetici
         {
             if (!Serbest) { yield return null; continue; }
             HedefGoster("yan.16.h.sur", suru.TarlaMerkezi, 2f);
+            if (Gec()) break;
             ekran.GostergeVer(suru.Yolda / (float)kusSayisi, "yan.16.h.yol");
             if (suru.Yolda != yazilan)
             {
@@ -1048,6 +1059,7 @@ public partial class GorevYonetici
             if (!Serbest) { yield return null; continue; }
             Vector3 p = leylek.transform.position;
             HedefGoster("yan.16.h.kol", ust, 2f, 2.5f);
+            if (Gec()) { TestYerde(ust); break; }
             bool ustunde = Yatay(p - ust) < 2.6f && Mathf.Abs(p.y - ust.y) < 2.2f && (Yerde || leylek.Frenliyor);
             durus = ustunde ? durus + Time.deltaTime : 0f;
             yield return null;
@@ -1077,6 +1089,7 @@ public partial class GorevYonetici
             if (!Serbest) { yield return null; continue; }
             Vector3 p = leylek.Merkez, n = degirmenKanadi.Eksen;
             HedefGoster("yan.16.h.gec", gobek, 0f);
+            if (Gec()) break;
             if (suru.Binen != yazilan)
             {
                 yazilan = suru.Binen;

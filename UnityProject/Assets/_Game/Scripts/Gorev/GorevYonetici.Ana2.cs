@@ -90,6 +90,7 @@ public partial class GorevYonetici
         KapiGecisi kapi = Kapi(fabrikaSahnesi);
         while (!(Serbest && IcMekanGecisi.Iceride && IcMekanGecisi.SahneAdi == fabrikaSahnesi && icOmar != null))
         {
+            if (Gec()) TestIceri(kapi);
             if (Serbest) HedefGoster("gorev.fabrikayaGir", kapi.transform.position, kapi.SimgeKonumu.y - kapi.transform.position.y);
             yield return null;
         }

@@ -193,7 +193,7 @@ public class CizgiRoman : MonoBehaviour
         float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
         sure += dt;
         bool atlanabilir = atlanir && asama != Asama.Buyume && !AnaMenu.Acik && !IcMekanGecisi.Mesgul;
-        if (atlama.Guncelle(atlanabilir))
+        if (atlama.Guncelle(atlanabilir) || AtlamaIpucu.TestGecti && asama != Asama.Buyume)
         {
             Atla();
             return;

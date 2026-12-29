@@ -31,7 +31,7 @@ Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodl
 7. **Yan görevler ve Son 2–4:** Safa oynadıktan sonra notları düzeltilir.
 8. **Hatalar:** Edna konuşurken gagası oynamıyor (kod `AltGaga` kemiğini arıyor, modelinde adı `GagaAlt`; `LeylekNpc.Awake`). "Bilinen küçük sorunlar" ve "Sıraya girmeyen işler"den finalden önce yapılacakları Safa seçer.
 9. **Yeni build ve performans:** build'i Safa ister; oynayarak, FPS Counter ve Details ile ölçülür (ölçüm turu Oturum 53'te kaldırıldı). Oturum 51 optimizasyonu yalnızca editörde ölçüldü, sesler ve mini harita sonra eklendi ([OPTIMIZASYON](OPTIMIZASYON.md)).
-10. **Son sürüm:** grafik kademeleri (Yüksek / Orta / Düşük); IL2CPP derlemesi (modülü ve Visual Studio C++ araçlarını Safa kurar); haritadan ışınlanma kapatılır, harita kalır ([TEKNIK](TEKNIK.md) bölüm 7; öteki test araçları Oturum 53'te kaldırıldı); beğenilmeyen modeller ayıklanır, son model kontrolü yapılır (`KopukTara.py` ~230 eski modelde işaret verdi; Safa'ya topluca gösterilir).
+10. **Son sürüm:** grafik kademeleri (Yüksek / Orta / Düşük); IL2CPP derlemesi (modülü ve Visual Studio C++ araçlarını Safa kurar); haritadan ışınlanma ve hedef atlama (F1 / D-pad sol) kapatılır, harita kalır ([TEKNIK](TEKNIK.md) bölüm 7; öteki test araçları Oturum 53'te kaldırıldı); beğenilmeyen modeller ayıklanır, son model kontrolü yapılır (`KopukTara.py` ~230 eski modelde işaret verdi; Safa'ya topluca gösterilir).
 11. **Microsoft Store:** paket ve mağaza sayfası. Belgelerde bu işe dair hiçbir hazırlık yok; hedef 22 Ocak 2027'den önce.
 
 **Bu aşamada yapılmayacak:** Türkçe dil (Safa, Oturum 52).
