@@ -143,21 +143,6 @@
     background-color: rgb(255, 196, 40);
 }
 
-/* Pencerenin dışında kalan işaretin yönü */
-.harita-kenar-ok {
-    position: absolute;
-    width: 0;
-    height: 0;
-    margin-left: -11px;
-    margin-top: -8px;
-    border-left-width: 11px;
-    border-right-width: 11px;
-    border-bottom-width: 16px;
-    border-left-color: rgba(0, 0, 0, 0);
-    border-right-color: rgba(0, 0, 0, 0);
-    border-bottom-color: rgb(255, 255, 255);
-}
-
 /* Başlık: seçili yer ve uzaklığı */
 .harita-baslik-yeri {
     position: absolute;

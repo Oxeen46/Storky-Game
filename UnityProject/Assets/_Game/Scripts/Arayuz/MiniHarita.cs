@@ -16,6 +16,7 @@ public class MiniHarita
     // Gösterilen alan: yarıçap (m); yavaşken yakın, bu hızda (m/sn) en geniş
     const float yakinYaricap = 170f, genisYaricap = 430f, genisHiz = 34f, yaricapHizi = 0.9f;
     const float isYoklama = 0.5f;
+    static readonly Vector2 solmaAraligi = new Vector2(16f, 38f);       // Storky'ye bu kadar yaklaşan simge solar (piksel)
     const float yukseklikFarki = 25f;       // hedef bu kadar yukarıda ya da aşağıdaysa (m) ok çıkar
 
     // Görsel ağaç
@@ -195,6 +196,8 @@ public class MiniHarita
         foreach (Isaret i in ruzgarlar) Koy(i, p, olcek, donus);
         foreach (Isaret i in isler) Koy(i, p, olcek, donus);
         bool hedefVar = GorevYonetici.HaritaHedefi(out hedefIsareti.yer);
+        // Hedef takip edilen işin kendisiyse onun simgesi yeter
+        foreach (Isaret i in isler) if (i.tutunur && (i.yer - hedefIsareti.yer).sqrMagnitude < HaritaEkrani.AyniYer * HaritaEkrani.AyniYer) hedefVar = false;
         if (hedefVar) Koy(hedefIsareti, p, olcek, donus);
         else Goster(hedef, false);
     }
@@ -217,6 +220,10 @@ public class MiniHarita
         if (disarida && !i.tutunur) return;
         if (disarida) e *= sinir / uzak;
         i.oge.style.translate = new Translate(e.x, e.y);
+        // Storky'nin dibindeki simge soluklaşıp küçülür, oku örtmez; yanındayken işareti zaten dünyada görünür
+        float yakinlik = Mathf.InverseLerp(solmaAraligi.x, solmaAraligi.y, uzak);
+        i.oge.style.opacity = Mathf.Lerp(0.25f, 1f, yakinlik);
+        i.oge.style.scale = new Scale(Vector2.one * Mathf.Lerp(0.65f, 1f, yakinlik));
         if (i.fark != null) FarkCiz(i.fark, i.yer.y - leylek.y, takipBoyu * 0.5f);
     }
 

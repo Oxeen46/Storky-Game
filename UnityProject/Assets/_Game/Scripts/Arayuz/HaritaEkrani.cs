@@ -47,8 +47,8 @@ public class HaritaEkrani : MonoBehaviour
     [SerializeField] float emzikBoyu = 30f;
     const float storkyBoyu = 54f, ruzgarBoyu = 26f;
     const int itmeTuru = 4;
-    static readonly Vector2 kenarPayi = new Vector2(70f, 130f);     // kenara tutunan işaretin payı (yan, üst)
-    const float kenarAltPayi = 110f, kenarOkUzakligi = 44f, gorunmePayi = 24f;
+    static readonly Vector2 kenarPayi = new Vector2(100f, 130f);     // kenara tutunan işaretin payı (yan, üst)
+    const float kenarAltPayi = 110f, kenarOkUzakligi = 56f, gorunmePayi = 24f;
 
     // Açıklama kutusu ve tuş ipuçları
     [Header("Açıklama ve ipuçları")]
@@ -123,6 +123,7 @@ public class HaritaEkrani : MonoBehaviour
 
     // Mini haritanın kullandıkları
     public static readonly Color DenizRengi = new Color32(47, 127, 158, 255);
+    public const float AyniYer = 15f;       // hedef takip edilen işe bu kadar yakınsa (m) ayrıca çizilmez
     public bool VeriVar => VeriOku() != null;
 
     Veri VeriOku() => veri ??= veriDosyasi != null ? JsonUtility.FromJson<Veri>(veriDosyasi.text) : null;
@@ -254,7 +255,7 @@ public class HaritaEkrani : MonoBehaviour
         kenarOklari.Clear();
         for (int i = 0; i < 3; i++)
         {
-            VisualElement ok = Oge("harita-kenar-ok");
+            VisualElement ok = new KenarOku(34f);
             isaretKatmani.Add(ok);
             kenarOklari.Add(ok);
         }
@@ -823,6 +824,7 @@ public class HaritaEkrani : MonoBehaviour
         DoluYap(storkyYeri, storkyBoyu);
 
         bool hedefVar = GorevYonetici.HaritaHedefi(out Vector3 h);
+        foreach (GorevYonetici.HaritaIsareti i in isler) if (i.takipte && (i.yer - h).sqrMagnitude < AyniYer * AyniYer) hedefVar = false;
         hedef.style.display = hedefVar ? DisplayStyle.Flex : DisplayStyle.None;
         if (hedefVar)
         {
@@ -892,6 +894,8 @@ public class HaritaEkrani : MonoBehaviour
         var alt = new Rect(altYer.x - gen * 0.5f, altYer.y + aralik, gen, boy);
         var ust = new Rect(ustYer.x - gen * 0.5f, ustYer.y - aralik - boy, gen, boy);
         Rect ilk = ustte ? ust : alt, ikinci = ustte ? alt : ust;
+        // Zorunlu ad iki yere de sığmıyorsa engelin üstüne çıkar
+        if (zorunlu && !Bos(ust) && !Bos(alt)) for (int i = 0; i < 6 && !Bos(ilk); i++) ilk.y -= boy * 0.4f;
         bool ilkBos = Bos(ilk), sigar = ilkBos || Bos(ikinci) || zorunlu;
         Rect yer = ilkBos || !Bos(ikinci) ? ilk : ikinci;
         y.style.visibility = sigar ? Visibility.Visible : Visibility.Hidden;

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-// Büyük haritanın ve mini haritanın ortak çizimleri: Storky'nin oku ve rüzgâr sütunu. İş simgeleri GorevSimgesi'dedir.
+// Büyük haritanın ve mini haritanın ortak çizimleri: Storky'nin oku, kenar oku ve rüzgâr sütunu. İş simgeleri GorevSimgesi'dedir.
 
 // Storky (Safa, Oturum 52: baktığı yön net belli olsun): leylek renklerinde bir ok ucu; ucu kırmızı gaga, arka uçları siyah kanat.
 // Ok gövdenin yönünü, arkasındaki ışık konisi kameranın baktığı yönü gösterir. Öğenin sol üst köşesi Storky'nin yeridir.
@@ -92,6 +92,37 @@ public class StorkyIsareti : VisualElement
             m.SetNextIndex(i);
             m.SetNextIndex((ushort)(i + 1));
         }
+    }
+}
+
+// Pencerenin kenarına tutunan işaretin yönü: koyu çerçeveli beyaz üçgen, yukarı bakar
+public class KenarOku : VisualElement
+{
+    static readonly Vector2[] ucgen = { new Vector2(50, 18), new Vector2(84, 76), new Vector2(16, 76) };
+
+    public KenarOku(float boy)
+    {
+        pickingMode = PickingMode.Ignore;
+        style.position = Position.Absolute;
+        style.width = style.height = boy;
+        style.marginLeft = style.marginTop = -boy * 0.5f;
+        generateVisualContent += Ciz;
+    }
+
+    static void Ciz(MeshGenerationContext baglam)
+    {
+        float k = baglam.visualElement.resolvedStyle.width / 100f;
+        if (float.IsNaN(k) || k <= 0f) return;
+        Painter2D c = baglam.painter2D;
+        c.lineJoin = LineJoin.Round;
+        c.BeginPath();
+        for (int i = 0; i < 3; i++) if (i == 0) c.MoveTo(ucgen[i] * k); else c.LineTo(ucgen[i] * k);
+        c.ClosePath();
+        c.strokeColor = new Color32(18, 21, 33, 255);
+        c.lineWidth = 22f * k;
+        c.Stroke();
+        c.fillColor = Color.white;
+        c.Fill();
     }
 }
 
