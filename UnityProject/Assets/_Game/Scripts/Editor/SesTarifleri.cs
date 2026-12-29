@@ -183,7 +183,7 @@ public static class SesTarifleri
                 .Yuksek(90f).Alcak(1300f).Bitir(0.8f, 1.2f);
         });
 
-        Ekle(SesAdi.AdimYumusak, 8, 0.12f, 0.46f, 0.04f, 0.09f, (c, s) =>
+        Ekle(SesAdi.AdimYumusak, 8, 0.12f, 0.55f, 0.04f, 0.09f, (c, s) =>
         {
             float b = s.Ara(0.9f, 1.1f);
             return s.Cisim(0f, new[] { 135f * b, 215f * b, 330f * b, 500f * b }, new[] { 0.55f, 0.9f, 1f, 0.3f }, new[] { 0.05f, 0.046f, 0.036f, 0.02f }, 0.009f, 800f, 0.8f, 0.1f)
@@ -201,13 +201,14 @@ public static class SesTarifleri
                 .Oda(0.1f, 0.02f).Yuksek(85f).Alcak(1700f).Bitir(0.8f, 1.5f);
         });
 
-        // Frende tutunma: aynı kanadın küçük, telaşlı çırpışı. Saniyede üç dört kez çalar; tepe kanat inerken gelir
-        Ekle(SesAdi.FrenKanat, 8, 0.2f, 0.18f, 0.05f, 0.12f, (c, s) =>
+        // Frende tutunma: kanat vuruşunun yarı süreye sığan küçüğü (aynı katmanlar). Saniyede üç dört kez çalar; tepe kanat inerken gelir
+        Ekle(SesAdi.FrenKanat, 8, 0.24f, 0.5f, 0.05f, 0.12f, (c, s) =>
         {
-            float an = s.Ara(0.046f, 0.058f), b = s.Ara(0.9f, 1.12f);
-            return s.Doku(0f, 0.18f, t => (330f + 420f * Tumsek(t, -0.02f, an, 0.17f)) * b, 0.7f, t => Tumsek(t, 0f, an, 0.175f), 900f, new Vector2(0.016f, 0.045f), 1.4f)
-                .Cisim(an - 0.018f, new[] { 165f * b, 250f * b, 375f * b }, new[] { 0.8f, 1f, 0.5f }, new[] { 0.05f, 0.045f, 0.03f }, 0.032f, 500f, 0.13f, 0.08f)
-                .Yuksek(110f).Alcak(1250f).Bitir(0.6f, 1.2f);
+            float an = s.Ara(0.042f, 0.054f), b = s.Ara(1.02f, 1.28f);
+            return s.Doku(0f, 0.16f, t => 270f * b + 340f * Tumsek(t, -0.02f, an, 0.15f), 0.9f, t => Tumsek(t, 0f, an, 0.15f), 400f, new Vector2(0.01f, 0.03f), 1f)
+                .Cisim(an - 0.012f, new[] { 125f * b, 190f * b, 285f * b, 420f * b }, new[] { 0.7f, 1f, 0.7f, 0.3f }, new[] { 0.06f, 0.055f, 0.04f, 0.025f }, 0.012f, 700f, 0.4f, 0.08f)
+                .Doku(an + 0.035f, 0.1f, t => Mathf.Lerp(850f, 600f, t / 0.1f), 1f, t => Tumsek(t, 0f, 0.02f, 0.095f), 260f, new Vector2(0.008f, 0.022f), 0.35f)
+                .Oda(0.1f, 0.02f).Yuksek(100f).Alcak(1700f).Bitir(0.8f, 1.5f);
         });
 
         Ekle(SesAdi.Konma, 4, 0.4f, 0.55f, 0.04f, 0.15f, (c, s) =>
@@ -249,20 +250,20 @@ public static class SesTarifleri
         });
 
         // Kapı: kol, dil, menteşenin kısa gıcırtısı, açılan kanadın havası
-        Ekle(SesAdi.KapiAc, 3, 0.68f, 0.23f, 0.02f, 0.3f, (c, s) =>
+        Ekle(SesAdi.KapiAc, 3, 0.74f, 0.24f, 0.02f, 0.3f, (c, s) =>
         {
             float b = s.Ara(0.94f, 1.07f);
             // kol iner, dil çekilir
             s.Cisim(0f, new[] { 230f * b, 430f * b, 780f * b, 1350f * b }, new[] { 0.8f, 1f, 0.6f, 0.3f }, new[] { 0.035f, 0.03f, 0.02f, 0.012f }, 0.003f, 2600f, 0.75f)
                 .Cisim(0.062f, new[] { 170f * b, 310f * b, 580f * b, 1700f * b }, new[] { 1f, 0.9f, 0.5f, 0.3f }, new[] { 0.045f, 0.038f, 0.024f, 0.01f }, 0.004f, 2400f, 0.7f);
             // menteşe takılıp kayar: düzensiz aralıklı küçük vuruşlar aynı kapı kanadını titretir; aralık daralıp yeniden açılır
-            for (float t = 0f; t < 0.3f; )
+            for (float t = 0f; t < 0.36f; )
             {
-                float yol = Tumsek(t, -0.04f, 0.15f, 0.31f);
-                s.Cisim(0.18f + t, new[] { 345f * b, 610f * b, 965f * b, 1480f * b }, new[] { 0.6f, 1f, 0.7f, 0.2f }, new[] { 0.03f, 0.026f, 0.018f, 0.01f }, 0.0026f, 1800f, 0.16f * yol * s.Ara(0.5f, 1f), 0.03f);
+                float yol = Tumsek(t, -0.04f, 0.18f, 0.37f);
+                s.Cisim(0.18f + t, new[] { 345f * b, 610f * b, 965f * b, 1480f * b }, new[] { 0.6f, 1f, 0.7f, 0.2f }, new[] { 0.03f, 0.026f, 0.018f, 0.01f }, 0.0026f, 1800f, 0.32f * yol * s.Ara(0.5f, 1f), 0.03f);
                 t += s.Ara(0.8f, 1.25f) / Mathf.Lerp(24f, 58f, yol);
             }
-            return s.Doku(0.14f, 0.5f, t => 200f + 190f * Tumsek(t, 0f, 0.22f, 0.49f), 0.8f, t => Tumsek(t, 0f, 0.2f, 0.49f), 500f, new Vector2(0.025f, 0.07f), 1.3f)
+            return s.Doku(0.14f, 0.5f, t => 200f + 190f * Tumsek(t, 0f, 0.22f, 0.49f), 0.8f, t => Tumsek(t, 0f, 0.2f, 0.49f), 500f, new Vector2(0.025f, 0.07f), 0.9f)
                 .Oda(0.12f, 0.026f).Yuksek(90f).Alcak(2400f).Bitir(0.8f, 1.2f);
         });
 

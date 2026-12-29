@@ -131,15 +131,17 @@ public class SesUretici : EditorWindow
     {
         if (x.Length < 2) return;
         float[] g = Array.ConvertAll(x, SesSentezi.Gurluk);
-        float hedef = 0f;
+        float hedef = 0f, enCok = float.PositiveInfinity;
         foreach (float a in g) hedef += Mathf.Log(a) / g.Length;
         for (int c = 0; c < x.Length; c++)
         {
             float tepe = 1e-6f;
             foreach (float s in x[c]) tepe = Mathf.Max(tepe, Mathf.Abs(s));
-            float k = Mathf.Min(Mathf.Exp(hedef) / g[c], 0.95f / tepe);
-            for (int i = 0; i < x[c].Length; i++) x[c][i] *= k;
+            enCok = Mathf.Min(enCok, 0.95f / tepe * g[c]);
         }
+        hedef = Mathf.Min(Mathf.Exp(hedef), enCok);     // tepesi yer bırakmayan çeşit varsa ötekiler ona iner
+        for (int c = 0; c < x.Length; c++)
+            for (int i = 0; i < x[c].Length; i++) x[c][i] *= hedef / g[c];
     }
 
     // Kısa sesler açılışta çözülür (gecikmesiz), döngüler sıkışık durur. MP3 kullanılmaz: Unity'de 0,05 sn geç başlar
