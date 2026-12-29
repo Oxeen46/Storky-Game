@@ -55,23 +55,23 @@ public static partial class SesTarifleri
     // Menü ve büro
     static void Menu()
     {
-        Ekle(SesAdi.MenuGezin, 4, 0.06f, 0.26f, 0.03f, 0.035f, (c, s) => s
-            .Cisim(0f, new[] { 410f, 880f, 1540f, 2650f }, new[] { 0.8f, 1f, 0.5f, 0.22f }, new[] { 0.03f, 0.024f, 0.014f, 0.008f }, 0.0018f, 4500f, 1f)
-            .Yuksek(160f).Alcak(6000f).Bitir());
+        Ekle(SesAdi.MenuGezin, 4, 0.06f, 0.13f, 0.03f, 0.035f, (c, s) => s
+            .Cisim(0f, new[] { 560f, 1080f, 1720f }, new[] { 1f, 0.75f, 0.2f }, new[] { 0.026f, 0.018f, 0.01f }, 0.0045f, 2200f, 1f)
+            .Yuksek(260f).Alcak(3000f).Bitir());
 
         // Tükenmez kalem: basılır, kilitlenir (kısa: Safa, Oturum 52)
-        Ekle(SesAdi.MenuOnay, 3, 0.1f, 0.44f, 0.02f, 0.05f, (c, s) => s
-            .Tik(0f, 2900f, 0.005f, 0.5f)
+        Ekle(SesAdi.MenuOnay, 3, 0.1f, 0.32f, 0.02f, 0.05f, (c, s) => s
+            .Tik(0f, 2900f, 0.005f, 0.2f)
             .Cisim(0.007f, new[] { 196f, 392f, 784f, 1180f }, new[] { 0.7f, 1f, 0.6f, 0.25f }, new[] { 0.035f, 0.042f, 0.028f, 0.015f }, 0.002f, 3500f, 1.1f, 0.01f)
             .Oda(0.08f, 0.012f).Yuksek(110f).Alcak(6000f).Bitir());
 
         // Zaten seçili olana basış: aynı düğme, altında keçe varmış gibi
-        Ekle(SesAdi.MenuYumusak, 3, 0.09f, 0.5f, 0.02f, 0.05f, (c, s) => s
+        Ekle(SesAdi.MenuYumusak, 3, 0.09f, 0.36f, 0.02f, 0.05f, (c, s) => s
             .Cisim(0f, new[] { 165f, 330f, 610f }, new[] { 0.9f, 1f, 0.3f }, new[] { 0.032f, 0.03f, 0.016f }, 0.006f, 1100f, 1f, 0.01f)
             .Yuksek(110f).Alcak(1500f).Bitir(0.8f, 1f));
 
         // Kaydırıcının tırtığı: art arda çok çalar, bu yüzden en küçük ve en kısa ses budur
-        Ekle(SesAdi.Kaydirma, 5, 0.03f, 0.2f, 0.015f, 0.03f, (c, s) => s
+        Ekle(SesAdi.Kaydirma, 5, 0.03f, 0.12f, 0.015f, 0.03f, (c, s) => s
             .Cisim(0f, new[] { 460f, 830f, 1400f }, new[] { 1f, 0.9f, 0.25f }, new[] { 0.014f, 0.01f, 0.005f }, 0.002f, 2400f, 1f, 0.02f)
             .Yuksek(220f).Alcak(2200f).Bitir());
 
@@ -81,7 +81,7 @@ public static partial class SesTarifleri
             .Doku(0.006f, 0.06f, t => 1500f, 0.8f, t => Tumsek(t, 0f, 0.012f, 0.06f), 500f, new Vector2(0.002f, 0.007f), 0.3f)
             .Yuksek(140f).Alcak(3600f).Bitir());
 
-        Ekle(SesAdi.MenuGeri, 3, 0.15f, 0.42f, 0.02f, 0.05f, (c, s) => s
+        Ekle(SesAdi.MenuGeri, 3, 0.15f, 0.31f, 0.02f, 0.05f, (c, s) => s
             .Tik(0f, 2000f, 0.006f, 0.3f)
             .Cisim(0.004f, new[] { 233f, 466f, 930f }, new[] { 1f, 0.7f, 0.3f }, new[] { 0.045f, 0.035f, 0.02f }, 0.0025f, 3000f, 0.6f, 0.01f)
             .Cisim(0.05f, new[] { 175f, 349f, 700f }, new[] { 1f, 0.7f, 0.25f }, new[] { 0.055f, 0.045f, 0.025f }, 0.003f, 2500f, 0.8f, 0.01f)   // ikinci vuruş alçalır: geri
@@ -177,7 +177,7 @@ public static partial class SesTarifleri
     // Storky: lastik, kumaş, tahta
     static void Hareket()
     {
-        Ekle(SesAdi.AdimSert, 8, 0.11f, 0.38f, 0.03f, 0.09f, (c, s) =>
+        Ekle(SesAdi.AdimSert, 8, 0.11f, 0.24f, 0.03f, 0.09f, (c, s) =>
         {
             // geniş lastik palet: topuk oturur, uç arkasından yumuşakça kapanır. Tizi yok: saniyede beş kez duyulur
             float uc = s.Ara(0.012f, 0.02f), b = s.Ara(0.92f, 1.08f);
@@ -187,7 +187,7 @@ public static partial class SesTarifleri
                 .Yuksek(90f).Alcak(1300f).Bitir(0.8f, 1.2f);
         });
 
-        Ekle(SesAdi.AdimYumusak, 8, 0.12f, 0.55f, 0.04f, 0.09f, (c, s) =>
+        Ekle(SesAdi.AdimYumusak, 8, 0.12f, 0.35f, 0.04f, 0.09f, (c, s) =>
         {
             float b = s.Ara(0.9f, 1.1f);
             return s.Cisim(0f, new[] { 135f * b, 215f * b, 330f * b, 500f * b }, new[] { 0.55f, 0.9f, 1f, 0.3f }, new[] { 0.05f, 0.046f, 0.036f, 0.02f }, 0.009f, 800f, 0.8f, 0.1f)

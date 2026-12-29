@@ -16,7 +16,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, test paneli (F6; son sürümde yok), konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Oturum 50'de Safa'nın notlarıyla elden geçti; Safa on ana görevi Oturum 51'de oynadı; süre, zorluk ve akış notları düzeltme listesinde. |
-| Ses | 146 efekt Unity içinde kodla üretildi (403 dosya, `Assets/_Game/Sesler/`) ve yerlerine bağlandı: Storky, kasabalılar, dünya, görevler, mini oyunlar, menü, çizgi roman ([TEKNIK](TEKNIK.md) bölüm 9). Yalnızca `KayitYapildi` çalmıyor (oyunda kayıt simgesi yok). **Safa'nın dinleyip seçmesini bekliyor.** Ortam sesleri, hayvanlar, bebek, homurtu ve müzik yok. |
+| Ses | 145 efekt Unity içinde kodla üretildi (402 dosya, `Assets/_Game/Sesler/`) ve yerlerine bağlandı: Storky, kasabalılar, dünya, görevler, mini oyunlar, menü, çizgi roman ([TEKNIK](TEKNIK.md) bölüm 9). Yalnızca `KayitYapildi` çalmıyor (oyunda kayıt simgesi yok). **Safa'nın dinleyip seçmesini bekliyor.** Ortam sesleri, hayvanlar, bebek, homurtu ve müzik yok. |
 
 ## Sıradaki işler
 

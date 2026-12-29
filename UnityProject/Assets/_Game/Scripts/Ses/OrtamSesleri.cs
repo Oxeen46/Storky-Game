@@ -28,7 +28,6 @@ public class OrtamSesleri : MonoBehaviour
         new Kaynak(SesAdi.Ates, 18f, default, "KampAtesi", "Soba01", "TasFirin"),
         new Kaynak(SesAdi.BayrakDalga, 24f, default, "BayrakDirek"),
         new Kaynak(SesAdi.KovanVizilti, 14f, default, "AriKovani"),
-        new Kaynak(SesAdi.Caydanlik, 11f, default, "Caydanlik"),
         new Kaynak(SesAdi.TekneGicirti, 26f, new Vector2(4f, 9f), "BalikciTeknesi", "DaisyTeknesi", "Kayik01", "SandalKus", "MavnaKus", "YelkenliKus"),
         new Kaynak(SesAdi.BacaBuhar, 24f, new Vector2(3f, 7f), "BuharHatti", "BuharKazani"),
     };

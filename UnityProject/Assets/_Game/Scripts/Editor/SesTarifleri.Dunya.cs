@@ -448,17 +448,6 @@ public static partial class SesTarifleri
             .Cisim(0f, new[] { 122f, 190f, 285f, 430f }, new[] { 0.9f, 1f, 0.8f, 0.3f }, new[] { 0.1f, 0.085f, 0.055f, 0.028f }, 0.016f, 800f, 1f, 0.05f)
             .Doku(0f, 0.16f, t => 520f, 0.8f, t => Tumsek(t, 0f, 0.03f, 0.16f), 600f, new Vector2(0.01f, 0.03f), 0.5f).Zil(0.14f, 784f, 0.3f, 0.2f).Oda(0.14f, 0.03f).Yuksek(95f).Alcak(2200f));
         Yeni(SesAdi.BacaBuhar, 3, 0.75f, dokunus, 0.05f, 0.4f, (c, s) => s.Doku(0f, 0.72f, t => Mathf.Lerp(900f, 520f, t / 0.7f), 0.6f, t => Tumsek(t, 0f, 0.06f, 0.72f), 1300f, new Vector2(0.004f, 0.016f), 1f).Doku(0f, 0.6f, t => 340f, 0.7f, t => Tumsek(t, 0f, 0.05f, 0.5f), 400f, new Vector2(0.015f, 0.04f), 0.5f).Yuksek(200f).Alcak(1500f));
-        // Kaynamaya yakın su
-        Yeni(SesAdi.Caydanlik, 1, 6f, dongude, 0f, 0f, (c, s) =>
-        {
-            s.Doku(0f, 6f, t => 300f, 0.7f, t => 1f + 0.2f * Dalga(t, 6f, 4, 0f), 90f, new Vector2(0.03f, 0.09f), 0.3f, true)
-                .Doku(0f, 6f, t => 880f + 80f * Dalga(t, 6f, 3, 0.2f), 0.8f, t => 0.8f + 0.2f * Dalga(t, 6f, 5, 0.1f), 900f, new Vector2(0.01f, 0.03f), 0.5f, true);
-            for (float t = 0.03f; t < 5.85f; t += s.Ara(0.02f, 0.08f)) Kabarcik(s, t, s.Ara(320f, 760f), s.Ara(0.014f, 0.028f), 0.5f * Mathf.Pow(s.Ara(0.35f, 1f), 2f));
-            // arada kapak tıkırdar
-            for (float t = 0.7f; t < 5.6f; t += s.Ara(0.9f, 1.7f))
-                for (int i = 0; i < 3; i++) s.Cisim(t + 0.07f * i + s.Ara(0f, 0.015f), new[] { 610f, 980f, 1530f }, new[] { 1f, 0.8f, 0.3f }, new[] { 0.022f, 0.016f, 0.01f }, 0.0015f, 2400f, 0.3f - 0.07f * i, 0.03f);
-            return s.Yuksek(140f, true).Alcak(1500f, true);
-        }, dongu: true);
         Yeni(SesAdi.KovanVizilti, 1, 8f, dongude, 0f, 0f, (c, s) =>
         {
             // altı arı: her birinin perdesi gezinir, sırayla yaklaşıp uzaklaşır

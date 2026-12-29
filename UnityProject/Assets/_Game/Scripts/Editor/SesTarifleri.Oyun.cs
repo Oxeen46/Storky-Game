@@ -69,7 +69,7 @@ public static partial class SesTarifleri
     // Adımlar: AdimSert ile aynı palet, altındaki zemin başka
     static void Bacaklar()
     {
-        Yeni(SesAdi.AdimAhsap, 8, 0.15f, fisilti, 0.03f, 0.09f, (c, s) =>
+        Yeni(SesAdi.AdimAhsap, 8, 0.15f, fisilti - 4f, 0.03f, 0.09f, (c, s) =>
         {
             float b = s.Ara(0.92f, 1.08f), uc = s.Ara(0.012f, 0.02f);
             return s.Cisim(0f, Kat(b, 145f, 230f, 360f, 550f), new[] { 0.5f, 0.9f, 1f, 0.35f }, new[] { 0.05f, 0.046f, 0.036f, 0.02f }, s.Ara(0.006f, 0.008f), 1100f, 0.6f, 0.08f)
@@ -78,7 +78,7 @@ public static partial class SesTarifleri
                 .Yuksek(95f).Alcak(1500f);
         });
 
-        Yeni(SesAdi.AdimKum, 8, 0.17f, fisilti, 0.05f, 0.09f, (c, s) =>
+        Yeni(SesAdi.AdimKum, 8, 0.17f, fisilti - 4f, 0.05f, 0.09f, (c, s) =>
         {
             float b = s.Ara(0.88f, 1.12f);
             Func<float, float> ezilme = t => Tumsek(t, 0f, 0.03f, 0.1f) + 0.55f * Tumsek(t, 0.055f, 0.085f, 0.165f);
@@ -88,7 +88,7 @@ public static partial class SesTarifleri
                 .Yuksek(170f).Alcak(1500f);
         });
 
-        Yeni(SesAdi.AdimSu, 6, 0.26f, dokunus, 0.06f, 0.1f, (c, s) =>
+        Yeni(SesAdi.AdimSu, 6, 0.26f, dokunus - 4f, 0.06f, 0.1f, (c, s) =>
         {
             float b = s.Ara(0.88f, 1.12f);
             s.Cisim(0f, Kat(b, 190f, 330f, 560f), new[] { 0.7f, 1f, 0.4f }, new[] { 0.045f, 0.04f, 0.024f }, 0.008f, 1300f, 0.55f, 0.1f);
@@ -293,13 +293,13 @@ public static partial class SesTarifleri
             KagitSes(s, 0f, 0.17f, 700f, 1700f, 0.09f, 0.7f);
             return s.Cisim(0.13f, new[] { 152f, 245f, 390f, 640f }, new[] { 0.9f, 1f, 0.5f, 0.2f }, new[] { 0.065f, 0.055f, 0.035f, 0.02f }, 0.007f, 1500f, 0.9f, 0.03f).Oda(0.1f, 0.02f).Yuksek(110f).Alcak(3000f);
         });
-        Yeni(SesAdi.SekmeDegis, 3, 0.15f, dokunus, 0.03f, 0.05f, (c, s) => KagitSes(s, 0f, 0.075f, 620f, 1300f, 0.04f, 0.6f)
-            .Cisim(0.045f, new[] { 290f, 520f, 880f, 1450f }, new[] { 0.8f, 1f, 0.6f, 0.25f }, new[] { 0.035f, 0.028f, 0.018f, 0.01f }, 0.0025f, 2800f, 0.8f, 0.03f).Yuksek(160f).Alcak(3200f));
+        Yeni(SesAdi.SekmeDegis, 3, 0.15f, -37f, 0.03f, 0.05f, (c, s) => KagitSes(s, 0f, 0.075f, 620f, 1300f, 0.04f, 0.6f)
+            .Cisim(0.045f, new[] { 290f, 520f, 880f, 1450f }, new[] { 0.8f, 1f, 0.6f, 0.25f }, new[] { 0.035f, 0.028f, 0.018f, 0.01f }, 0.0045f, 2000f, 0.6f, 0.03f).Yuksek(200f).Alcak(2600f));
         // Lamba anahtarı: 0 kapanış (pes), 1 açılış
-        Yeni(SesAdi.AyarAcKapa, 2, 0.1f, dokunus, 0.015f, 0.05f, (c, s) =>
+        Yeni(SesAdi.AyarAcKapa, 2, 0.1f, -37f, 0.015f, 0.05f, (c, s) =>
         {
             float b = c == 0 ? 0.76f : 1f;
-            return s.Cisim(0f, Kat(b, 480f, 860f, 1500f), new[] { 0.8f, 1f, 0.4f }, new[] { 0.018f, 0.014f, 0.008f }, 0.0015f, 3500f, 0.5f, 0.02f)
+            return s.Cisim(0f, Kat(b, 480f, 860f, 1500f), new[] { 0.8f, 1f, 0.4f }, new[] { 0.018f, 0.014f, 0.008f }, 0.003f, 2400f, 0.35f, 0.02f)
                 .Cisim(0.018f, Kat(b, 250f, 480f, 860f, 1400f), new[] { 0.7f, 1f, 0.6f, 0.2f }, new[] { 0.035f, 0.03f, 0.018f, 0.009f }, 0.002f, 2800f, 1f, 0.02f).Yuksek(150f).Alcak(3200f);
         });
         Yeni(SesAdi.Yapilamaz, 2, 0.24f, dokunus, 0.02f, 0.2f, (c, s) =>
