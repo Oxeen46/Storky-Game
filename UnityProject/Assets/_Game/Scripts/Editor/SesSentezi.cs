@@ -302,6 +302,25 @@ public class SesSentezi
         return (float)Math.Sqrt(en / n);
     }
 
+    // Kulağa gelen gürlük (dB): A eğrisi ve küçük hoparlör (180 Hz altı kesik), en gür 50 ms
+    public static float KulakDb(float[] ses)
+    {
+        float[] y = new SesSentezi(0f, 0) { x = ses }.Yuksek(180f).x;
+        foreach (float f in new[] { 20.6f, 20.6f, 107.7f, 737.9f })
+        {
+            float a = 1f / (1f + 2f * Mathf.PI * f / Hiz), onceki = 0f, c = 0f;
+            for (int i = 0; i < y.Length; i++) { c = a * (c + y[i] - onceki); onceki = y[i]; y[i] = c; }
+        }
+        int n = Mathf.Min(y.Length, Hiz / 20);
+        double toplam = 0, en = 1e-12;
+        for (int i = 0; i < y.Length; i++)
+        {
+            toplam += y[i] * y[i] - (i >= n ? y[i - n] * y[i - n] : 0f);
+            en = Math.Max(en, toplam);
+        }
+        return 10f * (float)Math.Log10(en / (Hiz / 20)) + 2f;
+    }
+
     // Bitiş: hafif doygunluk, tepe düzeyi ve kısa sönüş
     public float[] Bitir(float tepe = 0.8f, float doygunluk = 1.2f, bool dongu = false)
     {

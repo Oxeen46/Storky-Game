@@ -72,16 +72,31 @@ public class SesUretici : EditorWindow
         Directory.CreateDirectory(Klasor);
         var yollar = new Dictionary<SesAdi, string[]>();
         var kullanilan = new HashSet<string>();
+
+        // Hesap Unity'ye dokunmaz: çekirdeklere bölünür
+        var uretilen = new System.Collections.Concurrent.ConcurrentDictionary<SesAdi, float[][]>();
+        System.Threading.Tasks.Parallel.ForEach(SesTarifleri.Hepsi, t =>
+        {
+            var x = new float[t.Value.cesit][];
+            int tohum = (int)t.Key + (t.Key < SesAdi.SuyaDusme ? 1 : 2);     // aradan bir ses çıktı; ötekilerin tohumu, yani sesi değişmesin
+            for (int c = 0; c < x.Length; c++) x[c] = t.Value.uret(c, new SesSentezi(t.Value.sure, tohum * 1000 + c));
+            if (t.Value.esit) Esitle(x);
+            if (t.Value.gurluk is float hedef)
+            {
+                float en = float.NegativeInfinity;
+                foreach (float[] cesit in x) en = Mathf.Max(en, SesSentezi.KulakDb(cesit));
+                t.Value.duzey = Mathf.Clamp01(Mathf.Pow(10f, (hedef - en) / 20f));
+            }
+            uretilen[t.Key] = x;
+        });
+
         AssetDatabase.StartAssetEditing();
         try
         {
             foreach (var t in SesTarifleri.Hepsi)
             {
                 var y = new string[t.Value.cesit];
-                var x = new float[y.Length][];
-                int tohum = (int)t.Key + (t.Key < SesAdi.SuyaDusme ? 1 : 2);     // aradan bir ses çıktı; ötekilerin tohumu, yani sesi değişmesin
-                for (int c = 0; c < y.Length; c++) x[c] = t.Value.uret(c, new SesSentezi(t.Value.sure, tohum * 1000 + c));
-                Esitle(x);
+                float[][] x = uretilen[t.Key];
                 for (int c = 0; c < y.Length; c++)
                 {
                     y[c] = Klasor + "/" + t.Key + (y.Length > 1 ? "_" + (c + 1) : "") + ".wav";
@@ -98,8 +113,14 @@ public class SesUretici : EditorWindow
         foreach (string f in Directory.GetFiles(Klasor, "*.wav"))
             if (!kullanilan.Contains(Path.GetFileName(f))) AssetDatabase.DeleteAsset(f.Replace('\\', '/'));
 
-        foreach (var y in yollar)
-            foreach (string yol in y.Value) IceAktarmaAyari(yol, SesTarifleri.Hepsi[y.Key].dongu);
+        // Ayarı değişenler toplu alınır: tek tek almak dakikalar sürüyor
+        AssetDatabase.StartAssetEditing();
+        try
+        {
+            foreach (var y in yollar)
+                foreach (string yol in y.Value) IceAktarmaAyari(yol, SesTarifleri.Hepsi[y.Key].dongu);
+        }
+        finally { AssetDatabase.StopAssetEditing(); }
 
         var k = AssetDatabase.LoadAssetAtPath<SesKutuphanesi>(KutuphaneYolu);
         if (k == null)

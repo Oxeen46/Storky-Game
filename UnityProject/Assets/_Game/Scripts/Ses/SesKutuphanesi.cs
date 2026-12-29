@@ -8,7 +8,17 @@ public enum SesAdi
     MenuGezin, MenuOnay, MenuGeri, Sayac, Bildirim, Topla, Parilti, IsaretOdul, IsaretTamam, Olmadi,
     AdimSert, AdimYumusak, KanatVurus, Konma, Carpma, Damga, Pat, Kagit, Belirme, KundakAl,
     UcusRuzgari, TermikRuzgar, SuyaDusme, SuSicrama, SuSiyirma,
-    MenuYumusak, Kaydirma, Ileri, KapiAc, KapiKapan, FrenKanat
+    MenuYumusak, Kaydirma, Ileri, KapiAc, KapiKapan, FrenKanat,
+    AdimAhsap, AdimKum, AdimSu, AgirKanat, ItmeKanat, KanatAcma, YatisKumas, Yigilma, Toparlanma, AgacHisirti, KarakterTemasi, GagaTakirdatma,
+    TuyDuzeltme, StaminaAz, StaminaDoldu, TermikGiris, KundakBirak, KundakRuzgar, SapkaTak, Batma, DalgaYaklasma, Kabarcik, SuFiskirma, MenuAcilis,
+    SekmeDegis, AyarAcKapa, Yapilamaz, HaritaIsaret, PanoKagit, KayitYapildi, HedefYeni, HedefTamam, SayimBasla, SureBitti, PuanSayimi, Madalya,
+    Konfeti, IsaretKayip, Gosterge, Yakalandin, DersDur, HalkaBelirme, Isabet, MektupKay, IsikAc, HamakGicirti, FenerTitreme, FenerTarama, DepoKoli,
+    FirtinaRuzgari, FizzAc, Yutkunma, EnerjiBasla, EnerjiDongu, EnerjiBitti, SaatVurusu, BacaFirlat, ParasutAcil, IpCek, AgaDusus, MufettisKalem,
+    SoruGeldi, ProjektorAc, AvciAtis, CamTitremesi, PerdeAc, GuvercinKacis, CerceveOtur, FircaDarbesi, Deklansor, SamandiraGec, DomatesAt,
+    DomatesSavur, KemerAc, SiseMantar, SandikAc, KanatGecis, DartKonma, TahtaBelirme, EngelGecis, HizArtisi, IpUyari, ElmaIsirik, KurdeleDegme,
+    TopVurus, TopSekme, DirekVurus, KaleAgi, MaketVurus, MaketTeker, Saskinlik, Sessizlik, BaretVurus, FabrikaDuduk, Telas, KapiTokmagi, ZarfYirtma,
+    KoliKaydir, SilahKurma, OrtamEv, OrtamYuksek, Ates, BayrakDalga, TekneGicirti, BuharMotoru, BesikMakinesi, BacaBuhar, Caydanlik, KovanVizilti,
+    CanKulesi, SalincakGicirti, Supurge, Capa, Baykus, KusSelam
 }
 
 // Efektlerin klipleri ve çalma ayarları. Klipler kodla üretilir (Editor/SesUretici.cs); düzeyler burada elle değiştirilebilir.
@@ -28,9 +38,17 @@ public class SesKutuphanesi : ScriptableObject
 
     public Kayit[] sesler = { };
 
+    [NonSerialized] Kayit[] sirali;
+
     public Kayit Bul(SesAdi ad)
     {
-        foreach (Kayit k in sesler) if (k.ad == ad) return k;
-        return null;
+        if (sirali == null || sirali.Length == 0)
+        {
+            sirali = new Kayit[Enum.GetValues(typeof(SesAdi)).Length];
+            foreach (Kayit k in sesler) if ((int)k.ad < sirali.Length) sirali[(int)k.ad] = k;
+        }
+        return sirali[(int)ad];
     }
+
+    void OnValidate() => sirali = null;
 }

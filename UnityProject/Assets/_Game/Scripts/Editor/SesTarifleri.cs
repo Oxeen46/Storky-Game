@@ -4,13 +4,15 @@ using UnityEngine;
 
 // Her efektin tarifi: kaç çeşit, ne kadar yüksek, hangi katmanlardan oluşur. Ses dili (Safa, Oturum 52): Storky lastik, kumaş ve tahta;
 // menü ve ödüller büro eşyası (damga, resepsiyon zili, daktilo, kalem); dünya sesleri sade. Kısa, sıcak, tiz değil. Melodiler do majör pentatoniktir.
-public static class SesTarifleri
+public static partial class SesTarifleri
 {
     public class Tarif
     {
         public int cesit;
+        // gurluk verilmişse duzey kullanılmaz: kulağa gelen gürlük (dB) o olacak biçimde hesaplanır
         public float duzey, perde, ara;
-        public bool dongu;
+        public float? gurluk;
+        public bool dongu, esit = true;
         public Func<int, SesSentezi, float[]> uret;
         public float sure;
     }
@@ -46,6 +48,8 @@ public static class SesTarifleri
         Hareket();
         Hava();
         Su();
+        Oyun();
+        Dunya();
     }
 
     // Menü ve büro
@@ -89,8 +93,8 @@ public static class SesTarifleri
             .Cisim(0.009f, new[] { 235f, 520f, 1050f, 1760f, 3100f }, new[] { 1f, 0.7f, 0.5f, 0.4f, 0.25f }, new[] { 0.045f, 0.04f, 0.03f, 0.035f, 0.016f }, 0.0014f, 7000f, 1.2f, 0.015f)
             .Oda(0.15f, 0.02f).Yuksek(130f).Alcak(7000f).Bitir());
 
-        Ekle(SesAdi.Bildirim, 2, 1.3f, 0.42f, 0.004f, 0.2f, (c, s) => s
-            .Zil(0f, 2093f, 0.95f, 0.8f).Zil(0.13f, 2093f, 1.1f, 0.65f)
+        Ekle(SesAdi.Bildirim, 2, 1.3f, 0.24f, 0.004f, 0.2f, (c, s) => s
+            .Zil(0f, 1865f, 0.95f, 0.8f).Zil(0.13f, 1865f, 1.1f, 0.65f)
             .Oda(0.14f, 0.035f).Yuksek(150f).Alcak(8500f).Bitir(0.7f, 0.8f));
 
         // Kaşe: kapağın tıkı, masaya basış, yayın geri tepmesi
@@ -123,7 +127,7 @@ public static class SesTarifleri
     // Ödüller: çekilen teller ve resepsiyon zili
     static void Oduller()
     {
-        Ekle(SesAdi.Topla, 2, 0.5f, 0.52f, 0f, 0.05f, (c, s) => s
+        Ekle(SesAdi.Topla, 2, 0.5f, 0.33f, 0f, 0.05f, (c, s) => s
             .Tel(0f, G4, 0.16f, 0.6f).Tel(0.075f, D5, 0.3f, 0.75f, 3000f).Tel(0.078f, G5, 0.24f, 0.35f, 3000f)
             .Cisim(0f, new[] { 196f, 392f, 900f }, new[] { 0.8f, 0.6f, 0.3f }, new[] { 0.05f, 0.04f, 0.02f }, 0.002f, 3500f, 0.6f)
             .Oda(0.15f, 0.03f).Yuksek(120f).Alcak(6500f).Bitir(0.8f, 1.1f));
@@ -220,7 +224,7 @@ public static class SesTarifleri
                 .Oda(0.12f, 0.02f).Yuksek(60f).Alcak(4000f).Bitir(0.8f, 1.5f);
         });
 
-        Ekle(SesAdi.Carpma, 4, 0.75f, 0.8f, 0.04f, 0.15f, (c, s) =>
+        Ekle(SesAdi.Carpma, 4, 0.75f, 0.57f, 0.04f, 0.15f, (c, s) =>
         {
             // boş tahta kutu "bonk", arkasından yaylanan cetvel gibi "doyoyoyn"
             float b = s.Ara(0.88f, 1.14f), l = 175f * b;
@@ -289,7 +293,7 @@ public static class SesTarifleri
             .Yuksek(70f, true).Alcak(1500f, true).Bitir(0.7f, 1f, true), true);
 
         // Sürekli yükseliyormuş gibi: tırmanan dört bant sırayla girip çıkar
-        Ekle(SesAdi.TermikRuzgar, 1, 8f, 0.32f, 0f, 0f, (c, s) =>
+        Ekle(SesAdi.TermikRuzgar, 1, 8f, 0.23f, 0f, 0f, (c, s) =>
         {
             for (int b = 0; b < 4; b++)
             {
@@ -327,7 +331,7 @@ public static class SesTarifleri
             return s.Oda(0.12f, 0.028f).Yuksek(140f).Alcak(3600f).Bitir(0.8f, 1.4f);
         });
 
-        Ekle(SesAdi.SuSiyirma, 1, 4f, 0.45f, 0f, 0f, (c, s) =>
+        Ekle(SesAdi.SuSiyirma, 1, 4f, 0.25f, 0f, 0f, (c, s) =>
         {
             s.DonguGurultusu(t => 480f + 90f * Dalga(t, 4f, 7, 0f), 1f, t => 1f + 0.3f * Dalga(t, 4f, 9, 0.2f), 0.35f);
             // ayak ucunda art arda çırpınan küçük dalgalar; dikişe taşmasın diye son 0,2 sn'ye konmaz
