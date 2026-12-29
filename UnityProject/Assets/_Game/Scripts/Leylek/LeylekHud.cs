@@ -21,9 +21,9 @@ public class LeylekHud : MonoBehaviour
     // Görünüş (Safa, Oturum 29, Zelda görseliyle): kalın, içi dolu halka, ortada küçük delik; kenarlar düz ince koyu çizgi,
     // ışıltı yok; dolgu parlak metal gibi (üstte keskin parlama, altta koyu yansıma). Adrenalin okları altın sarısı, aynı metal.
     [Header("Stamina göstergesi")]
-    public Color yesil = new Color(0.3f, 1f, 0.18f);
-    public Color sari = new Color(1f, 0.86f, 0.08f);
-    public Color kirmizi = new Color(1f, 0.2f, 0.15f);
+    public Color yesil = new Color(0.12f, 0.95f, 0.5f);
+    public Color sari = new Color(1f, 0.72f, 0f);
+    public Color kirmizi = new Color(1f, 0.13f, 0.1f);
     [Tooltip("Fizzberry: sınırsız stamina.")]
     public Color mor = new Color(0.78f, 0.28f, 1f);
     // Malzeme: halka dolgusu ve okların görünüşü (Safa seçecek, Oturum 29)
@@ -51,6 +51,7 @@ public class LeylekHud : MonoBehaviour
     float sonOran = -1f;
     Malzeme halkaMalzeme;
     Color sonRenk;
+    float sonKarisim = -1f;
     bool sonYanip;
     Vector2 halkaKonum;
     bool halkaKonumVar, halkaAcik, oklarAcik;
@@ -447,10 +448,15 @@ public class LeylekHud : MonoBehaviour
         halkaKonumVar = true;
 
         bool yanip = yetersiz && Mathf.Repeat(Time.time * 7f, 1f) < 0.5f;
-        Color renk = stamina.Tukendi ? kirmizi : stamina.Azaldi ? sari : yesil;
-        if (stamina.sinirsiz) renk = mor;
-        if (yanip) renk = kirmizi;
-        HalkaHazirla(stamina.sinirsiz ? 1f : stamina.Oran, renk, yanip);
+        // Renk kalan çırpma süresine göre yumuşak kayar: yeşil → sarı → kırmızı (Safa, Oturum 54)
+        float sureKalan = stamina.KalanSure;
+        Vector2 u = stamina.uyariSureleri;
+        bool ust = sureKalan >= u.x;
+        Color renk = ust ? yesil : sari, sonraki = ust ? sari : kirmizi;
+        float karisim = ust ? Mathf.InverseLerp(u.x + 2f, u.x, sureKalan) : Mathf.InverseLerp(u.x - 1f, u.y, sureKalan);
+        karisim = Mathf.Round(karisim * 12f) / 12f;
+        if (stamina.sinirsiz || yanip) { renk = sonraki = yanip ? kirmizi : mor; karisim = 0f; }
+        HalkaHazirla(stamina.sinirsiz ? 1f : stamina.Oran, renk, sonraki, karisim, yanip);
 
         halkaOgesi.style.width = r * 2f;
         halkaOgesi.style.height = r * 2f;
@@ -518,14 +524,15 @@ public class LeylekHud : MonoBehaviour
 
     // Halka dokusu: tepeden saat yönünde dolar. Dışta ve iç delikte düz ince koyu çizgi; dolgu seçili malzeme; boş kısım koyu.
     // Yetersizken boş kısım kırmızılaşır. Doku yalnızca oran, renk, yanıp sönme ya da malzeme değişince yeniden boyanır.
-    void HalkaHazirla(float oran, Color renk, bool yanip)
+    void HalkaHazirla(float oran, Color renk, Color sonraki, float karisim, bool yanip)
     {
         oran = Mathf.Clamp01(oran);
-        if (halkaDoku != null && Mathf.Abs(oran - sonOran) < 0.002f && renk == sonRenk && yanip == sonYanip && malzeme == halkaMalzeme) return;
+        if (halkaDoku != null && Mathf.Abs(oran - sonOran) < 0.002f && renk == sonRenk && karisim == sonKarisim && yanip == sonYanip && malzeme == halkaMalzeme) return;
         halkaMalzeme = malzeme;
         sonYanip = yanip;
         sonOran = oran;
         sonRenk = renk;
+        sonKarisim = karisim;
         if (halkaDoku == null)
         {
             halkaDoku = new Texture2D(halkaBoyu, halkaBoyu, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
@@ -536,7 +543,7 @@ public class LeylekHud : MonoBehaviour
         {
             halkaOgesi.style.backgroundImage = new StyleBackground(halkaDoku);   // ağaç yeniden kurulduysa
         }
-        HalkaKaristir(oran, renk, yanip);
+        HalkaKaristir(oran, renk, sonraki, karisim, yanip);
         halkaDoku.SetPixels32(halkaPiksel);
         halkaDoku.Apply(false);
         halkaOgesi.MarkDirtyRepaint();
@@ -555,7 +562,7 @@ public class LeylekHud : MonoBehaviour
         return kalip;
     }
 
-    void HalkaKaristir(float oran, Color renk, bool yanip)
+    void HalkaKaristir(float oran, Color renk, Color sonraki, float karisim, bool yanip)
     {
         if (halkaAci == null)
         {
@@ -569,10 +576,13 @@ public class LeylekHud : MonoBehaviour
             }
         }
         var (bos, dolu) = HalkaKalibi(renk, yanip);
+        Color32[] dolu2 = karisim > 0f ? HalkaKalibi(sonraki, yanip).dolu : dolu;
         for (int i = 0; i < halkaPiksel.Length; i++)
         {
             float d = (oran - halkaAci[i]) * halkaKeskinlik[i];
-            halkaPiksel[i] = d <= 0f ? bos[i] : d >= 1f ? dolu[i] : Color32.Lerp(bos[i], dolu[i], d);
+            if (d <= 0f) { halkaPiksel[i] = bos[i]; continue; }
+            Color32 c = karisim > 0f ? Color32.Lerp(dolu[i], dolu2[i], karisim) : dolu[i];
+            halkaPiksel[i] = d >= 1f ? c : Color32.Lerp(bos[i], c, d);
         }
     }
 

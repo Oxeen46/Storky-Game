@@ -91,7 +91,7 @@ public static class MetinlerAda
         ["yan.14.h.basla"] = "Final test! Side by side. Do the move at each bend.",
         ["yan.14.h.kapi"] = "Next bend: {0}",
         ["yan.14.h.kacti"] = "Missed that bend. Once more from just before it.",
-        ["yan.14.h.ipucu"] = "{yon}|Dive, climb, bank\n{RollSol}{RollSag}|Roll and steer the same way for a sharp turn",
+        ["yan.14.h.ipucu"] = "{yon}|Dive and climb\n{RollSol}{RollSag}|Bank. Steer the same way too for a sharp turn",
 
         // 15: Message in a Bottle
         ["yan.15.ad"] = "Message in a Bottle",

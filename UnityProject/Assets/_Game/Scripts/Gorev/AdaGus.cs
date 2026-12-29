@@ -144,7 +144,7 @@ public class AdaGus : MonoBehaviour
 public class AdaHareketOkur
 {
     // Eşikler
-    const float keskinDonusHizi = 95f, yatisDonusSiniri = 65f, yatisAcisi = 27f, dalisAcisi = 25f, tirmanisAcisi = 22f, tirmanisHizi = 5f;
+    const float keskinDonusHizi = 112f, yatisDonusSiniri = 105f, yatisAcisi = 27f, dalisAcisi = 25f, tirmanisAcisi = 22f, tirmanisHizi = 5f;
     const float tutmaSuresi = 0.4f, bosSuresi = 0.25f;
 
     // Durum

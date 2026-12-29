@@ -97,6 +97,8 @@ public class LeylekHareket : MonoBehaviour
     [Header("Uçuş")]
     [Tooltip("Burun yukarı/aşağıdayken hız ↔ yükseklik dönüşümündeki yer çekimi (m/s²). Düşük değer: 18 → 12 m/s yavaşlarken 180 / (2 × g) m yükselir (6'da 15 m).")]
     public float yercekimi = 6f;
+    [Tooltip("Burun yukarıdayken hızın eridiği çekim (m/s²). Dalıştakinden büyüktür: dalıp çıkan ya da R2 ile hızlanıp burnu diken, A ile çırpandan az yükselir (Safa, Oturum 54).")]
+    public float tirmanisCekimi = 9f;
     [Tooltip("Çubuk tam itildiğinde burun açısının değişme hızı (derece/sn).")]
     public float pitchHizi = 105f;
     public float enFazlaPitch = 70f;
@@ -104,28 +106,28 @@ public class LeylekHareket : MonoBehaviour
     public float pitchDuzelmeHizi = 50f;
     [Tooltip("Çubuğun düz uçarken verdiği dönüş (derece/sn).")]
     public float cubukDonusHizi = 45f;
-    [Tooltip("Tam yatıkken aynı yöne çubuğun ek dönüşü (derece/sn): 45 + 90 = 135°/sn. Yatış tek başına döndürmez.")]
-    public float yatisDonusEki = 90f;
-    [Tooltip("Tam yatıkken ters yöne çubuğun dönüşü bu oranda azalır.")]
-    [Range(0f, 1f)] public float tersCubukAzalmasi = 0.6f;
+    [Tooltip("Air Roll'un kendi dönüşü (derece/sn): L1/R1 basılıyken leylek yattığı yöne kendiliğinden döner. Çubuğun dönüşüne eklenir, onu değiştirmez (Safa, Oturum 54).")]
+    public float yatisDonusu = 90f;
     [Tooltip("Air Roll'da yatma ve düze dönme hızı (derece/sn): 180 ile 45°'ye ~0,25 sn.")]
     public float rollHizi = 180f;
     public float enFazlaYatis = 45f;
-    [Tooltip("R2'nin tam güçteki ivmesi (m/s²).")]
+    [Tooltip("R2'nin yavaşken ivmesi (m/s²); itmeGucHizi'ne kadar sabittir.")]
     public float itmeIvmesi = 8f;
-    [Tooltip("Bu hıza kadar R2 tam güçtedir; üstünde gücü azalır ve stamina maliyeti artar.")]
-    public float itmeTavani = 18f;
-    [Tooltip("En yüksek hızda R2 gücünün kalan oranı.")]
-    [Range(0f, 1f)] public float tavandaItmeOrani = 0.6f;
-    [Tooltip("Sürüklenme bu hızın üstünde artar: kayıp = katsayı × (hız − rahat hız)² (m/s²). 30 m/s'de ~0,28, 40 m/s'de ~0,8.")]
-    public float suruklenmeKatsayisi = 0.00125f;
+    [Tooltip("Bu hızın üstünde R2 sabit güçlü bir motor gibidir: ivme hızla ters orantılı azalır (m/s).")]
+    public float itmeGucHizi = 10f;
+    [Tooltip("R2 ile çıkılan en yüksek hız (m/s); üstüne yalnız dalarak çıkılır.")]
+    public float itmeTavani = 30f;
+    [Tooltip("Sürüklenme bu hızın üstünde artar: kayıp = katsayı × (hız − rahat hız)² (m/s²). 30 m/s'de ~0,4, 40 m/s'de ~1,1.")]
+    public float suruklenmeKatsayisi = 0.0018f;
     public float rahatHiz = 15f;
     [Tooltip("Her hızdaki çok küçük sabit hız kaybı (m/s²); düz süzülmede hız çok yavaş azalır.")]
     public float tabanSuruklenme = 0.015f;
-    [Tooltip("Fren basılı değilken bu hızın altında süzülme 'yavaş' sayılır: burun hafifçe iner, alçalma artar (Oturum 16).")]
+    [Tooltip("Fren basılı değilken bu hızın altında süzülme 'yavaş' sayılır: alçalma artar. Burun hep düz kalır (Safa, Oturum 54).")]
     public float yavasHiz = 10f;
-    [Tooltip("Çubuk bırakılmışken stall hızında burnun indiği açı; yavasHiz'de 0°.")]
-    public float yavasBurunAcisi = -15f;
+    [Tooltip("Yavaşken gerçekten alçalan leylek bu hıza kadar kendiliğinden toparlanır (m/s). Termikte, çırparken ve frende hız kazanmaz.")]
+    public float toparlanmaHizi = 11f;
+    [Tooltip("Toparlanmada her 1 m/s alçalmanın verdiği ivme ve en çok ivme (m/s²).")]
+    public Vector2 toparlanma = new Vector2(1.5f, 4f);
     [Tooltip("Yavaş süzülmede alçalma (m/s): 0, 3 ve 6 m/s'deki değerler; yavasHiz'de normal eğriye bağlanır.")]
     public Vector3 yavasAlcalma = new Vector3(4.5f, 4f, 2.5f);
     // Fren (paraşüt hali): hız çubuğun istediği hıza kademeli iner; burun kilitli, Air Roll dönüşü hızlandırır (Oturum 45)
@@ -141,8 +143,8 @@ public class LeylekHareket : MonoBehaviour
     public float frenYakinAlcalma = 2f;
     [Tooltip("Frende çubuğun sağ/sol dönüşü (derece/sn), hızdan bağımsız.")]
     public float frenDonusHizi = 120f;
-    [Tooltip("Frende aynı yöne Air Roll'un ek dönüşü (derece/sn): 120 + 50 = 170°/sn (Safa, Oturum 54). Ters yönde tersCubukAzalmasi geçerlidir.")]
-    public float frenYatisDonusEki = 50f;
+    [Tooltip("Frende Air Roll'un kendi dönüşü (derece/sn); çubukla aynı yöne 120 + 50 = 170°/sn (Safa, Oturum 54).")]
+    public float frenYatisDonusu = 50f;
     [Tooltip("Frende Air Roll'un yatış açısı (derece).")]
     public float frenYatisi = 30f;
     [Tooltip("Frende çubuk ileri itilince süzülme hızı (m/s).")]
@@ -156,11 +158,9 @@ public class LeylekHareket : MonoBehaviour
 
     [Header("Uçuş (devam)")]
     public float hizTavani = 40f;
-    [Tooltip("Fren basılı değilken bu hızın altında burun kendiliğinden düşer.")]
+    [Tooltip("Fren basılı değilken bu hızın altında çubuk burnu kaldıramaz, kalkık burun düze iner.")]
     public float stallHizi = 3f;
-    public float stallPitch = -20f;
-    public float stallDususHizi = 30f;
-    [Tooltip("Stall'da burun düzün üstündeyken düşme hızı (derece/sn).")]
+    [Tooltip("Stall'da kalkık burnun düze inme hızı (derece/sn).")]
     public float stallUstDususHizi = 90f;
     [Tooltip("Stall'da burun yukarıdayken alçalma (m/s); stallAlcalmaPitch'ten 60°'ye kademeli artar.")]
     public float stallAlcalma = 5f;
@@ -186,7 +186,7 @@ public class LeylekHareket : MonoBehaviour
     // Dönüş ve çubuk
     [Tooltip("Yatışsız tam çubukla dönüşün saniyede hız kaybı (m/s²).")]
     public float donusHizKaybi = 0.5f;
-    [Tooltip("45° yatıkken dönüş hız kaybının kalan oranı.")]
+    [Tooltip("Air Roll dönüşünün hız kaybı, çubuk dönüşününkine göre.")]
     [Range(0f, 1f)] public float yatikDonusKayipOrani = 0.3f;
     [Tooltip("Burun için çubuk ölü bölgesi.")]
     public float pitchOluBolge = 0.1f;
@@ -198,10 +198,6 @@ public class LeylekHareket : MonoBehaviour
     public float tavanSonmesi = 30f;
     [Tooltip("Yer etkisi (Safa, Oturum 15): yüzeye (kara veya su) bu kadar yakın ve konma hızının üstünde uçarken stamina daha hızlı dolar (m). Alçalmaya dokunmaz.")]
     public float yerEtkisiMesafesi = 4f;
-    [Tooltip("Yer etkisinde süzülme dolumunun katı.")]
-    public float yerEtkisiDolumCarpani = 5f;
-    [Tooltip("Termiğin içinde stamina dolumu bu kadar kat hızlanır.")]
-    public float termikDolumCarpani = 5f;
     public bool YerEtkisinde { get; private set; }
 
     // Harita kenarı: sınırın dışında leylek kendiliğinden geri döner; duvar yoktur, sis Atmosfer'dedir (KARARLAR "Dünya sınırı")
@@ -840,17 +836,9 @@ public class LeylekHareket : MonoBehaviour
         if (stall) pitchGirdi = Mathf.Min(pitchGirdi, 0f);
         if (pitchGirdi != 0f)
             pitch = Mathf.Clamp(pitch + pitchGirdi * pitchHizi * dt, -enFazlaPitch, enFazlaPitch);
-        else if (fren || hiz >= stallHizi)
-        {
-            // yavaş süzülmede burun hafifçe aşağı iner, leylek kendiliğinden hız alır (Safa, Oturum 16)
-            float burunHedef = fren ? 0f : Mathf.Lerp(yavasBurunAcisi, 0f, Mathf.InverseLerp(stallHizi, yavasHiz, hiz));
-            pitch = Mathf.MoveTowards(pitch, burunHedef, pitchDuzelmeHizi * dt);
-        }
-
-        // Çok yavaşlayınca burun düşer (fren basılıyken değil)
-        // Burun yukarıdaysa daha hızlı düşer (70° → 0° ~0,8 sn), düzün altında eski yumuşak hızla
-        if (stall)
-            pitch = Mathf.MoveTowards(pitch, stallPitch, (pitch > 0f ? stallUstDususHizi : stallDususHizi) * dt);
+        // Çubuk bırakılınca burun düze döner ve düz kalır; stall'da kalkık burun daha hızlı iner
+        else pitch = Mathf.MoveTowards(pitch, 0f, (stall && pitch > 0f ? stallUstDususHizi : pitchDuzelmeHizi) * dt);
+        if (stall && pitchGirdi != 0f && pitch > 0f) pitch = Mathf.MoveTowards(pitch, 0f, stallUstDususHizi * dt);
 
         // Air Roll (Safa, Oturum 16): basılıyken tam yatış (45°), bırakınca düze döner; ara açı yok.
         // İkisi birden basılıysa düz; frende yatış daha azdır (frenYatisi). Düze varınca görünüş kısa bir "oturma" sallantısı yapar.
@@ -861,28 +849,23 @@ public class LeylekHareket : MonoBehaviour
         yatis = Mathf.MoveTowards(yatis, hedefYatis, rollHizi * dt);
         if (oncekiYatis != 0f && yatis == 0f) DuzeOturmaZamani = Time.time;
 
-        // Dönüş: çubuk döndürür; yatış aynı yöndeki çubuğu hızlandırır, ters yöndekini yavaşlatır (kontroller dünyaya göre).
-        // Frende aynı kural daha çevik değerlerle işler; hız kaybı yok.
+        // Dönüş: çubuk ve Air Roll ayrı ayrı döndürür, birbirini değiştirmez (Safa, Oturum 54). Leylek yattığı yöne kendiliğinden döner.
         float yatisOrani = Mathf.Clamp(yatis / Mathf.Max(1f, yatisSiniri), -1f, 1f);
-        float duzDonus = fren ? frenDonusHizi : cubukDonusHizi, ekDonus = fren ? frenYatisDonusEki : yatisDonusEki;
-        float donusHizi = g.x * yatisOrani >= 0f
-            ? duzDonus + ekDonus * Mathf.Abs(yatisOrani)
-            : duzDonus * (1f - tersCubukAzalmasi * Mathf.Abs(yatisOrani));
-        yaw += KenardaDondur(g.x * donusHizi, dt);
+        yaw += KenardaDondur(g.x * (fren ? frenDonusHizi : cubukDonusHizi) + yatisOrani * (fren ? frenYatisDonusu : yatisDonusu), dt);
 
         // Hız: burun açısı, dönüş, itme, fren
         float sinP = Mathf.Sin(pitch * Mathf.Deg2Rad);
         // Tavana yaklaşınca yükselme söner; tırmanamayan leylek hızını da boşuna harcamaz
         float tavanOrani = Mathf.Clamp01((tavanYuksekligi - transform.position.y) / Mathf.Max(0.01f, tavanSonmesi));
-        hiz -= yercekimi * (sinP > 0f ? sinP * tavanOrani : sinP) * dt;
-        // Dönüş hız kaybettirir; yatıkken (Air Roll) daha az: 0° → tam, 45° → 0,3
-        if (!fren) hiz -= donusHizKaybi * Mathf.Abs(g.x) * Mathf.Lerp(1f, yatikDonusKayipOrani, Mathf.Abs(yatisOrani)) * dt;
-        // R2: tavana kadar tam güç; tavanın üstünde güç azalır, maliyet artar (en yüksek hıza R2 ile çıkılabilir ama pahalı)
-        float yuksekHiz = Mathf.InverseLerp(itmeTavani, hizTavani, hiz);
-        // Tam tavanda da sürer (yoksa bir kare yanıp bir kare söner); dalışta hız tavanı aşmışsa stamina harcanmaz
-        if (itme && hiz <= hizTavani && stamina.ItmeHarca(dt, yuksekHiz))
+        hiz -= (sinP > 0f ? tirmanisCekimi * sinP * tavanOrani : yercekimi * sinP) * dt;
+        // Dönüş hız kaybettirir; Air Roll daha az
+        if (!fren) hiz -= donusHizKaybi * (Mathf.Abs(g.x) + yatikDonusKayipOrani * Mathf.Abs(yatisOrani)) * dt;
+        // R2: sabit güçlü motor gibi iter, itmeTavani'na yaklaşınca gazı kısılır ve orada yalnızca hızı korur.
+        // Stamina gaza göre gider: hızlanmak pahalı, hızı korumak ucuz. Dalışta tavan aşılmışsa itmez ve harcamaz.
+        float gaz = Mathf.Clamp01((itmeTavani - hiz) / 1.5f);
+        if (itme && gaz > 0f && stamina.ItmeHarca(dt, gaz))
         {
-            hiz += itmeIvmesi * Mathf.Lerp(1f, tavandaItmeOrani, yuksekHiz) * dt;
+            hiz += itmeIvmesi * Mathf.Min(1f, itmeGucHizi / Mathf.Max(1f, hiz)) * gaz * dt;
             Itiyor = true;
         }
         // Sürüklenme: düz süzülmede hız çok yavaş azalır, rahat hızın üstünde belirgin
@@ -901,6 +884,10 @@ public class LeylekHareket : MonoBehaviour
         }
         // Geri giderken fren bırakılırsa hız birden kesilmez
         else if (geriGidiyor) hiz = Mathf.MoveTowards(hiz, 0f, frenSurusIvmesi * dt);
+        // Yavaşken toparlanma: ancak gerçekten alçalıyorsa (önceki karenin dikey hızı) kaybettiği yükseklik hıza döner.
+        // Termikte asılıyken ya da çırparken alçalmadığı için ileri kaymaz (Safa, Oturum 54)
+        else if (hiz < toparlanmaHizi && pitch <= 0f && DikeyHiz < 0f && TermikOrani <= 0f && kanatT < 0f)
+            hiz = Mathf.Min(toparlanmaHizi, hiz + Mathf.Min(toparlanma.y, -DikeyHiz * toparlanma.x) * dt);
         TacYavaslat(dt);
         hiz = Mathf.Clamp(hiz, fren || geriGidiyor ? -frenGeriHiz : 0f, hizTavani);
 
@@ -952,8 +939,8 @@ public class LeylekHareket : MonoBehaviour
         }
         float tirmanma = cirpiyor ? Mathf.Max(kanatGuc, kanatIlkGuc) * Mathf.Lerp(kanatTirmanma, hizliTirmanma, Mathf.InverseLerp(tirmanmaTamHizi, hizTavani, hiz)) : 0f;
         kanatDikey = Mathf.Lerp(kanatDikey, tirmanma, 1f - Mathf.Exp(-dt / Mathf.Max(0.01f, kanatYumusakligi)));
-        // Çırparken doğal alçalma yoktur; yükseliş sönerken yumuşakça geri gelir
-        alcalma *= 1f - Mathf.Clamp01(kanatDikey / Mathf.Max(0.01f, kanatIlkGuc * hizliTirmanma));
+        // Çırpma gücü oranında doğal alçalmayı da karşılar: yarım güçte kısa kısa basmak alçalmayı yarı fiyata silmez (Neon, Oturum 54)
+        alcalma *= 1f - Mathf.Clamp01(kanatDikey / Mathf.Max(0.01f, hizliTirmanma));
 
         // Termik: alçalmayı karşılar ve net "güç" kadar yükseltir; tepede söner (leylek tepeye yakın asılı kalır).
         // L2 ile durunca da yerinde yükselinir (fren alçalması da karşılanır).
@@ -963,7 +950,7 @@ public class LeylekHareket : MonoBehaviour
 
         // Stamina: süzülürken dolar; yere yakın uçarken (yer etkisi, adrenalin) daha hızlı, termiğin içinde de hızlı (Safa, Oturum 51)
         // R2 ya da A basılı tutulurken dolmaz (yoksa stamina bitince itme ve çırpma açılıp kapanır)
-        if (!giris.Itme && kanatT < 0f && !kanatKilidi) stamina.SuzulurkenDoldur(dt * Mathf.Max(YerEtkisinde ? yerEtkisiDolumCarpani : 1f, termik != null ? termikDolumCarpani : 1f));
+        if (!giris.Itme && kanatT < 0f && !kanatKilidi) stamina.SuzulurkenDoldur(dt, YerEtkisinde || termik != null);
 
         float dikey = hiz * sinP - alcalma + kanatDikey + termikDikey;
         if (dikey > 0f) dikey *= tavanOrani;
@@ -1536,10 +1523,10 @@ public class LeylekHareket : MonoBehaviour
 
     static AnimationCurve VarsayilanAlcalma()
     {
-        // KARARLAR "Alçalma eğrisi" %25 azaltılmış (Safa, Oturum 14)
+        // En az 12–14 m/s'de; hızlandıkça artar ama R2 yolculuğunu yere çekmez (Oturum 54). yavasHiz'in altında yavasAlcalma geçerlidir
         var e = new AnimationCurve(
             new Keyframe(0f, 2.25f), new Keyframe(6f, 1.5f), new Keyframe(9f, 1.05f),
-            new Keyframe(12f, 0.83f), new Keyframe(14f, 0.86f), new Keyframe(18f, 1.13f), new Keyframe(25f, 1.88f), new Keyframe(30f, 2.55f), new Keyframe(40f, 4f));
+            new Keyframe(12f, 0.85f), new Keyframe(14f, 0.86f), new Keyframe(18f, 1.1f), new Keyframe(25f, 1.55f), new Keyframe(30f, 2f), new Keyframe(40f, 3.2f));
         for (int i = 0; i < e.length; i++) e.SmoothTangents(i, 0f);
         return e;
     }

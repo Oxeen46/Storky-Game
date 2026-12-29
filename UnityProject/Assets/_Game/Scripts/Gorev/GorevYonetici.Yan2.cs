@@ -994,13 +994,13 @@ public partial class GorevYonetici
                 if (leylek.Yatis <= -a.gosteriYatisi) solAni = gecen;
                 if (gecen - sagAni < 1.2f && gecen - solAni < 1.2f) { sagAni = solAni = -10f; Yap(1); }
 
-                // Yan uçuş: düz giderken yatık kalmak
-                yanSure = Mathf.Abs(leylek.Yatis) >= a.gosteriYatisi && Mathf.Abs(donen) < 30f * dt ? yanSure + dt : 0f;
+                // Yan uçuş: çubuğa dokunmadan yatık kalmak (Air Roll kendiliğinden döndürür)
+                yanSure = Mathf.Abs(leylek.Yatis) >= a.gosteriYatisi && Mathf.Abs(donen) < 105f * dt ? yanSure + dt : 0f;
                 if (yanHazir && yanSure >= a.yanUcusSuresi) { yanHazir = false; Yap(2); }
                 else if (Mathf.Abs(leylek.Yatis) < 10f) yanHazir = true;
 
                 // Keskin dönüş
-                if (Mathf.Abs(donen) >= 80f * dt) donus = donus * donen >= 0f ? donus + donen : donen;
+                if (Mathf.Abs(donen) >= 112f * dt) donus = donus * donen >= 0f ? donus + donen : donen;
                 else { donus = 0f; if (Mathf.Abs(donen) < 40f * dt) donusHazir = true; }
                 if (donusHazir && Mathf.Abs(donus) >= 90f) { donusHazir = false; donus = 0f; Yap(3); }
 

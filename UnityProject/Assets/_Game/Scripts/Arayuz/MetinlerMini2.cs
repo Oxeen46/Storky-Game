@@ -24,7 +24,7 @@ public static class MetinlerMini2
         ["mini.2.sayac"] = "Apples",
         ["mini.2.hedef"] = "Grab the apple",
         ["mini.2.hedefAltin"] = "Golden apple! Hurry",
-        ["mini.2.ipucu"] = "{yon}|Steer\n{RollSol}{RollSag}|Tilt and steer for a sharp turn\n{Kos}|Speed up",
+        ["mini.2.ipucu"] = "{yon}|Steer\n{RollSol}{RollSag}|Bank for a sharp turn\n{Kos}|Speed up",
         ["mini.2.altin"] = "GOLDEN! +3",
         ["mini.2.altinCikti"] = "Golden apple!",
         ["mini.2.kurdele"] = "Tangled!",

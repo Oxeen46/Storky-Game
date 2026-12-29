@@ -16,7 +16,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, konuşmada yüz resimleri, bütün tuşlar simgeyle, büyük harita (ışınlanmalı test sürümü) ve mini harita. |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Safa on ana görevi Oturum 51'de oynadı; notları Oturum 53'te işlendi. |
-| Ses | 139 efekt kodla üretildi, 56 ses fal'dan geldi, 4'ü gerçek çalgı ve homurtudan kesildi (kaynakları [CREDITS](../CREDITS.md)'te) (`Assets/_Game/Sesler/`, `Sesler/Hazir/`); hepsi yerlerine bağlandı ([TEKNIK](TEKNIK.md) bölüm 9). Konuşmada 12 ses, her birinde 18 klip (Oturum 53, kodla türetildi). Ayarlarda %50 olağan düzey. Müzik: 13 parça (piyano ve tuba), menüden sonlara kadar bağlı (Oturum 53). |
+| Ses | 139 efekt kodla üretildi, fal'dan gelenler ve gerçek çalgıdan yapılanlar `Sesler/Hazir/`'dadır (kaynakları [CREDITS](../CREDITS.md)'te); hepsi yerlerine bağlandı ([TEKNIK](TEKNIK.md) bölüm 9). Konuşma: Oturum 54'te baştan yapıldı, gerçek tubadan 12 ses, her birinde 18 klip. Ayarlarda %50 olağan düzey. Müzik: 13 parça (piyano ve tuba), menüden sonlara kadar bağlı (Oturum 53). |
 
 ## Yapılacaklar
 
@@ -24,10 +24,10 @@ Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodl
 
 1. **Düzeltme listesinin sonucu:** Safa denedikten sonra çıkanlar düzeltilir ("Test edilmeyenler" A).
 2. **Ses ve harita notları:** Safa denedikten sonra çıkanlar düzeltilir.
-3. **Uçuş dengesi:** Oturum 54'te 250 m sınırı, basılı A ile sürekli çırpma, frende 170°/sn Air Roll ve harita kenarında geri dönüş yapıldı; Safa'nın denemesini bekliyor. Kalan (onay bekliyor): yavaşken de düz bakan leylek ve hıza göre alçalma (7.4), R2, stamina. Sonra: süreli görevler (6, 9, 10, Omar's Dare) ve Timmy'nin ağırlığı yeni uçuşla denenir, How to Play baştan elden geçer. Bir test kaydında A hiç algılanmadı, sonraki beş denemede çıkmadı; nedeni bilinmiyor.
+3. **Uçuş dengesi (Oturum 54):** 250 m sınırı, basılı A ile çırpma, düz bakan leylek ve hıza göre alçalma, yeni R2 (en çok 30 m/s) ve stamina, kendiliğinden döndüren Air Roll, harita kenarında geri dönüş, yeni klavye tuşları yapıldı ve ölçüldü; Safa'nın denemesini bekliyor. R2 artık 40 değil 30 m/s'ye çıkardığı için **süreli görevler (6, 9, 10, Omar's Dare)**, dönüşü değişen *Roll With It* ve *Ribbon Snake* ile Timmy'nin ağırlığı yeni uçuşla oynanmalı; süreler gerekirse uzatılır. Bir test kaydında A hiç algılanmadı, sonraki denemelerde çıkmadı; nedeni bilinmiyor.
 4. **Görev tasarım raporu** (`Gorev Tasarim Raporu (Oturum 51).txt`): Safa'nın seçtiği öneriler ("Alınacak kararlar").
 5. **Müzik ve ana menü:** 13 parça oyunda, menünün leylek harfli yazısı, seçenekleri ve yeni manzarası (Storky'siz Featherby limanı) yapıldı; Safa dinleyip baktıktan sonra çıkanlar düzeltilir. Dinleme sayfası: `Others/Storky-Others/Ses/Storky_Oyundaki_Sesler.html` (bütün sesler ve müzikler, döngü ayarlı; `Araclar/oyun_dinle.py` yeniler).
-6. **Seslerden kalanlar:** yenilenen dört ses Safa'nın denemesini bekliyor ("Test edilmeyenler" A10). "Sploosh!" (Görev 5 sonu, `KovaSu`) oyunda duyulduktan sonra kararlaşır.
+6. **Seslerden kalanlar:** yeni konuşma sesleri Safa'nın seçimini bekliyor: `Others/Storky-Others/Ses/Storky_Konusma_Sesleri.html` (üç biçim ve bütün kişiler; oyunda "Konuşan tuba" var). Görev tamam, küçük başarı, "olmadı" ve "?!" sesleri "Test edilmeyenler" A10'da. "Sploosh!" (Görev 5 sonu, `KovaSu`) oyunda duyulduktan sonra kararlaşır.
 7. **Yan görevler ve Son 2–4:** Safa oynadıktan sonra notları düzeltilir.
 8. **Hatalar:** "Bilinen küçük sorunlar" ve "Sıraya girmeyen işler"den finalden önce yapılacakları Safa seçer.
 9. **Yeni build ve performans:** build'i Safa ister; oynayarak, FPS Counter ve Details ile ölçülür (ölçüm turu Oturum 53'te kaldırıldı). Oturum 51 optimizasyonu yalnızca editörde ölçüldü, sesler ve mini harita sonra eklendi ([OPTIMIZASYON](OPTIMIZASYON.md)).
@@ -57,10 +57,10 @@ Bunlar yapıldı ama Safa denemedi ya da sonucunu söylemedi. Denenip beğenilen
 7. **Son 2, 3, 4** ve patron şapkasının dört süsü (T8).
 8. Konuşmaları atlamadan baştan sona akış: ajan görevleri konuşmaları geçerek denedi.
 9. **Menü, müzik, Edna:** yeni ana menü, 13 müzik parçası ve Edna'nın konuşurken oynayan gagası (`Test Listesi (Oturum 53).txt`, M1–M7).
-10. **Dört yeni ses:** görev tamam, küçük başarı, "Olmadı, yeniden", "?!" (aynı liste, M8–M9).
+10. **Dört yeni ses:** görev tamam, küçük başarı, "Olmadı, yeniden", "?!" (aynı liste, M8–M9). "Olmadı" ve "?!" Oturum 54'te yeni konuşma sesiyle yeniden yapıldı.
 
 **B. Oturum 51–52'den kalanlar**
-1. **Homurtu:** her satırda bir homurtu, satır geçince eskisi susar, üst üste binmez. Düzeyi Settings > Audio > Voices. Storky daha genç duyulur, sesler daha az tekrar eder, düzey eskisinin yarısıdır.
+1. **Konuşma:** her satırda bir söz, satır geçince eskisi susar, üst üste binmez. Düzeyi Settings > Audio > Voices.
 2. **Ortam sesleri:** meydandan denize alçaktan uç; ses yumuşakça değişir, sessiz bölge kalmaz.
 3. **Fabrika avlusu:** kısık bebek ağlaması; her 10 emzikte bir bebek susar.
 4. **Görev sesleri:** 2 babanın horlaması · 5 yağmur ve gök gürültüsü · 7 ışıktan önce kesilen horultu · 8 fabrika basıncı · 10 avcı tekne motorları.

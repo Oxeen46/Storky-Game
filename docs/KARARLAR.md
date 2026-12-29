@@ -50,7 +50,7 @@ Git, iş dağıtımı, efor, Antigravity ve kontrol ölçüsü [CLAUDE.md](../CL
 | Seçim | Safa görsel, model önizlemesi ve animasyon videosunu seçim sayfasında seçer. |
 | Model onayı | Yeni model önce Safa'ya gösterilir, onaylayınca oyuna girer; Safa aksini söylerse değişir (O47). |
 | Model üretimi | Sıra: standarda uyan hazır CC0 model → basit parça Blender'da elle → karmaşık simge yapı Meshy'den. Bütün karakterler Blender'da betikle. Kuş iskeleti ve animasyonu Blender'da elle; insanların iskeleti ve hazır hareketleri Meshy'den (`model-hatti` tarifi). |
-| Ses üretimi | Efektler Unity içinde kodla üretilir; kodla iyi olmayanlar (ortam, hayvan, bebek, konuşma homurtusu) fal ile (toplam tavan 7,5 $; krediyi Safa yükler). Arayüz ve işaret sesleri kısa, pes ve yumuşak olur; jenerik duyulan bip, çan ve arpej istenmez, ses gerçek çalgıya, eşyaya ya da homurtuya benzer. Oyundaki hayvan sesleri ve homurtular beğenildi, değişmez (O53). |
+| Ses üretimi | Efektler Unity içinde kodla üretilir; kodla iyi olmayanlar (ortam, hayvan, bebek) fal ile (toplam tavan 7,5 $; krediyi Safa yükler). Arayüz ve işaret sesleri kısa, pes ve yumuşak olur; jenerik duyulan bip, çan ve arpej istenmez, ses gerçek çalgıya, eşyaya benzer. Oyundaki hayvan sesleri beğenildi, değişmez (O53). Konuşma sesleri insan sesi ya da anlamsız hece değildir (O54). |
 | Repo görünürlüğü | Repo ders bitene kadar herkese açık kalır; sonra Safa gizliye alır (O53). |
 | Müzik | Kendi ezgimiz, gerçek piyano ve tuba kayıtlarıyla (CC0) kodla çalınır; az çalgı, sık susar. Yapay zekâ müziği (Gemini dahil) kullanılmaz (O53). |
 | Ses düzeyi | Ses ayarlarında %50 olağan düzeydir; oyuncu iki katına kadar açabilir (O53). |
@@ -76,7 +76,7 @@ Hikâye, karakterler, görev akışları (Görev 1–10), teslimat, konuşma, ya
 | Eğitim | Bütün kontroller baştan açık. Görev 1'de oyun donar, tek hareket tuş simgesiyle gösterilir, yapılınca sürer. "Havada bir daha bas, uç" dersi zıplayışın tepesinde gelir; bu derste kısa basış da tam zıplatır. İlk kundak kuleye götürülürken fren altta yazar, oyun durmaz. Üçüncü kundak çemberin dışına konursa Storky onunla, havada, yolun yarısından yeniden dener. Air Roll zorunlu değildir (O51). |
 | Görev 10 avcı tehlikesi | Yalnızca denizde. Yirmi tekne iki ada arasındaki hatta gidip gelir; geniş projektörleri Storky'yi bulunca yavaşça izler. Her an ışığa girmeden geçilecek bir yol vardır. Gizlenme sistemi ve avcı yapay zekâsı yok (O53). |
 | Timmy | "Kuş Adası'nda insan yok" kuralının tek istisnası. Orada yalnızca çizgi romanda ve ağır kundak olarak görünür; ağır yük çırpışı ve hızlanmayı azaltır. Villamar'da yan görev verir. |
-| Dolaşan canlılar | Birebir aynı görünen iki kişi olmaz. Oturan hep oturur, yürüyen hep yürür; yürüyenler sokak ağında kapıdan kapıya gezer, kapıda solar. Bütün kuşlar ve insanlar homurtuyla konuşur (sözcük duyulmaz, O52) ve birbirini anlar. |
+| Dolaşan canlılar | Birebir aynı görünen iki kişi olmaz. Oturan hep oturur, yürüyen hep yürür; yürüyenler sokak ağında kapıdan kapıya gezer, kapıda solar. Bütün kuşlar ve insanlar sözcüksüz konuşur (O52; insan sesi değil, O54) ve birbirini anlar. |
 | Yan görevler | 16 tane: 5 pano, 7 açık dünya, 4 keşif adası. Hepsi gündüz ve birbirinden farklı bir uçuş işi. Birden çoğu alınabilir, aynı anda biri oynanır. Görev verenin başındaki işaret haritadakiyle aynıdır (O50). |
 | Kayıp emzikler | 40 emzik; içinden geçince toplanır, haritada görünmez. Edna sayar: her 10 emzikte kanat gücü +%5; 30'dan sonra en yakın emziği haritada işaretler (O49). |
 | Mini oyunlar | 4 tane, her keşif adasında bir: Bullseye, Roll With It, Ribbon Snake, Big Kick. Pip konuşarak anlatır, 3'ten geri sayılır, çok uzaklaşınca iptal olur. Bronz, gümüş ve altın madalya; sonu değiştirmez (O50). Duraklatmadan dönünce de 3'ten sayılır. Bullseye: tahtalar giderek küçülür, sonra gezer. Roll With It: yüksekliği sabit, hızlanan koridor; dışına çıkmak yanmaktır. Big Kick: 10 atış, süre ve yanma yok; havada başlar, kalede maket yürür, puan hız × bölge (O53). |
@@ -111,16 +111,16 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 | Konu | Karar |
 | --- | --- |
 | Hareketler | Kanat çırpma, süzülme (varsayılan durum), fren, Air Roll. Ayrı dalış hareketi yok: burnu indirmek yüksekliği hıza, kaldırmak hızı yüksekliğe çevirir. |
-| Enerji modeli | Toplam enerji = hız + yükseklik; hiçbir hareket bedava hız eklemez. Enerji yalnızca termik ve stamina (A, R2) ile kazanılır. Dalıp çıkan leylek düz süzülenden verimli olamaz. |
-| Burun açısı | Çubuk bırakılınca burun yavaşça düzelir. Çok yavaşlayınca burun kendiliğinden iner ve hız toparlanır; stall'da çubuk burnu kaldıramaz. Düşük hızda asılı kalınmaz. |
-| Alçalma eğrisi | En verimli hız 12–14 m/s; yavaşta ve hızlıda alçalma artar. |
-| Kanat çırpma (A) | Yalnızca yükseklik verir, hıza dokunmaz; hızlandıkça azalır. Basılı tutuldukça kanatlar durmadan çırpar: yükseliş biraz yavaş başlar, 1,5 sn'de tam hızına çıkar; bırakınca süzülür. Kısa dokunuş bir vuruştur (O54). Aynı staminayla R2 ile hızlanıp burnu kaldırmaktan belirgin daha çok yükseltir. |
-| İleri itme (R2) | Basılı tutuldukça iter; ~18 m/s üstünde gücü azalır, maliyeti artar. Hız kazandıran tek tuştur. |
-| Hız tavanı | 40 m/s. |
+| Enerji modeli | Toplam enerji = hız + yükseklik; hiçbir hareket bedava hız eklemez. Enerji yalnızca termik ve stamina (A, R2) ile kazanılır. Dalıp çıkan leylek düz süzülenden verimli olamaz: tırmanış, dalışın verdiğinden çok hız yer (O54). |
+| Burun açısı | Çubuk bırakılınca burun düze döner ve her hızda düz kalır; Storky kendiliğinden aşağı bakmaz (O54). Stall'da çubuk burnu kaldıramaz. |
+| Alçalma eğrisi | Düz bakan leylek hızına göre alçalır, sonsuza kadar düz uçulmaz. En verimli hız 12–14 m/s; yavaşta ve hızlıda alçalma artar. Yavaşken alçalan leylek kendiliğinden hızını toparlar; alçalmıyorsa (termikte asılı, yerinde çırpma) ileri hız kazanmaz (O54). |
+| Kanat çırpma (A) | Yalnızca yükseklik verir, hıza dokunmaz; hızlandıkça azalır. Basılı tutuldukça kanatlar durmadan çırpar: yükseliş biraz yavaş başlar, 1,5 sn'de tam hızına çıkar; bırakınca süzülür. Kısa dokunuş bir vuruştur (O54). Yükselmenin en kârlı yoludur: aynı staminayla R2 ile burnu dikmenin ~2 katı yükseltir (O54). |
+| İleri itme (R2) | Basılı tutuldukça iter; en çok 30 m/s'ye çıkarır, üstüne yalnız dalarak çıkılır. Hızlanmak pahalı, hızı korumak ucuzdur (O54). |
+| Hız tavanı | 40 m/s (dalışta). |
 | Fren (L2) | Stamina harcamaz, sıfıra kadar yavaşlatır; A ve R2 kilitli, L1/R1 çalışır, R2 ile birlikte basılırsa fren kazanır. Çubuk sağ/sol döndürür, ileri/geri yavaşça ilerletir. Otomatik iniş yok. |
-| Air Roll (L1/R1) | Basılıyken 45° yatık, bırakınca düz; ara açı yok. Her hızda açık, ek alçalma getirmez. Parkurların ana hareketi. |
-| Dönüş | Yatış tek başına döndürmez, çubuk döndürür; yatıkken aynı yöne çubuk çok daha hızlı döndürür. Dönüş hız kaybettirir. Kontroller dünyaya göredir, yatışla değişmez. |
-| Yer etkisi | Zemine veya suya ~4 m'den yakın ve 16 m/s üstünde stamina 5 kat hızlı dolar (O51, risk ödülü); alçalmaya ve hıza dokunmaz. |
+| Air Roll (L1/R1) | Basılıyken 45° yatık, bırakınca düz; ara açı yok. Her hızda açık, ek alçalma getirmez. Yatınca o yöne kendiliğinden döner, çubuk gerekmez; kolda ve klavyede aynıdır (O54). Parkurların ana hareketi. |
+| Dönüş | Çubuk ve Air Roll ayrı ayrı döndürür; biri öbürünü hızlandırmaz ya da yavaşlatmaz, ikisi birden basılıysa dönüşleri toplanır (O54). Dönüş hız kaybettirir. Kontroller dünyaya göredir, yatışla değişmez. |
+| Yer etkisi | Zemine veya suya ~4 m'den yakın ve 16 m/s üstünde stamina hızlı dolar (O51, risk ödülü); alçalmaya ve hıza dokunmaz. |
 | Ağaçlar | Ağaçlara konulmaz. Taçtan geçerken hız yarıya düşer; gövde katıdır. |
 | Dünya sınırı | Yükseklik sınırı her şey için 250 m: çırpma, itme, hızla tırmanma ve termik bunun üstüne çıkarmaz (O54). Yanlarda görünmez duvar yok: adalardan ~1 km uzakta sis leyleği nazikçe geri çevirir. |
 
@@ -128,7 +128,8 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 
 | Konu | Karar |
 | --- | --- |
-| Harcama ve dolum | Havuz 100. Yalnızca A ve R2 harcar; kalkış ve fren harcamaz. Konunca 2 sn'de dolar, süzülürken yavaşça, termiğin içinde ve yere yakın hızlı uçuşta 5 kat hızlı (O51). R2 basılıyken dolmaz. |
+| Harcama ve dolum | Havuz 100. Yalnızca A ve R2 harcar; kalkış ve fren harcamaz. Konunca 2 sn'de dolar, süzülürken çok yavaş (sonsuz uçuşa yetmez, O54), termiğin içinde ve yere yakın hızlı uçuşta hızlı (O51). R2 basılıyken dolmaz. |
+| Gösterge | Renk, kalan gücün kaç saniye çırpmaya yettiğine göre yeşilden sarıya, sarıdan kırmızıya yumuşak geçer. Storky'nin yorulma sesi yoktur (O54). |
 | Termik | Dikey silindir; içinde her yerde aynı güçte yükselinir, tepede söner. Hıza dokunmaz; L2 ile yerinde yükselinir, daire çizmek gerekmez. Sınırı saydam duvarla bellidir. Checkpoint değildir (O51). |
 | Termik sınıfları | Hepsi 180 m yüksek. Her ana adada 1 büyük (çap 60 m), her keşif adasında 1 orta (45 m), her büyük kayalıkta 1 küçük (30 m); açık denizde yok. |
 
@@ -137,7 +138,7 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 | Konu | Karar |
 | --- | --- |
 | Gamepad | Sol çubuk: yürüme, havada burun ve dönüş. Sağ çubuk: kamera; R3 havada kamerayı arkaya alır. A: zıplama, havada kalkış, kanat vuruşu, düşerken kanat açma. R2: koşma, itme. L2: fren. L1/R1: Air Roll. X: etkileşim (yalnızca yerde). Tetikler dijital. |
-| Klavye ve fare | W/S burun, A/D dönüş, Q/E Air Roll, sol tık zıplama ve kanat, Sol Shift koşma ve itme, sağ tık fren, F etkileşim, fare kamera. |
+| Klavye ve fare | W/S burun, A/D dönüş, Q/E Air Roll, Space zıplama ve kanat, sol tık koşma ve itme, sağ tık fren (O54), F etkileşim, fare kamera. |
 | Tuş değiştirme | Klavye/fare ve gamepad ayrı değişir; seçilen tuş başka işlemdeyse ikisi yer değiştirir. Çubuklar, fareyle kamera, Esc ve Start sabit. Xbox, PlayStation ve Nintendo kolunda tuşların yeri aynıdır; Nintendo'nun ters onay düzeni kullanılmaz. |
 | Kamera | Yerde ve havada serbest: bırakıldığı yerde kalır, kuşa kilitlenmez, asla ters dönmez. Frende biraz geri çekilip yukarıdan bakar (konma yeri görünsün). |
 | Kamera ayarları | Kamera uzaklığı, görüş açısı, hız genişlemesi, Air Roll yatışı (0°–45°, varsayılan yarısı) ve titreme oyuncunun ayarıdır; yeni kamera işi bu ayarlara uyar (O51). |

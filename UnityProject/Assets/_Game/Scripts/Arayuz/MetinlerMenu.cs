@@ -127,8 +127,8 @@ public static class MetinlerMenu
         ["ayar.aciklama.islem.Kos"] = "Runs on the ground and boosts in the air. Boosting uses wing power.",
         ["ayar.aciklama.islem.Fren"] = "Slows Storky down.",
         ["ayar.oneri.islem.Fren"] = "Use it just before you land, or to stay inside a wind column.",
-        ["ayar.aciklama.islem.RollSol"] = "Tilts Storky to the left in the air, for narrow gaps and sharp turns.",
-        ["ayar.aciklama.islem.RollSag"] = "Tilts Storky to the right in the air, for narrow gaps and sharp turns.",
+        ["ayar.aciklama.islem.RollSol"] = "Banks Storky to the left in the air and turns that way by itself.",
+        ["ayar.aciklama.islem.RollSag"] = "Banks Storky to the right in the air and turns that way by itself.",
         ["ayar.aciklama.islem.Etkilesim"] = "Opens doors, talks to people and picks things up.",
         ["ayar.aciklama.islem.KameraArkaya"] = "Swings the camera back behind Storky.",
     };

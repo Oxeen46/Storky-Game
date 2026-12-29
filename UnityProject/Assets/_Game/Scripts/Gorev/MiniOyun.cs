@@ -29,7 +29,7 @@ public abstract class MiniOyun : MonoBehaviour
 
     protected virtual void OnDestroy() => Topla();
 
-    // Sabit yükseklikli oyunlar (Roll With It, Ribbon Snake) oyunun kendi dönüşünü kullanır: çubuk döndürür, Air Roll aynı yöndeki dönüşü keskinleştirir.
+    // Sabit yükseklikli oyunlar (Roll With It, Ribbon Snake) oyunun kendi dönüşünü kullanır: çubuk ve Air Roll ayrı ayrı döndürür.
     // Hesap LeylekHareket.UcusGuncelle ile aynıdır; sayılar oradan okunur
     protected void KendiDonusu(float dt, ref float yaw, ref float yatis)
     {
@@ -37,8 +37,7 @@ public abstract class MiniOyun : MonoBehaviour
         float hedef = giris.RollSol != giris.RollSag ? (giris.RollSag ? sinir : -sinir) : 0f;
         yatis = Mathf.MoveTowards(yatis, hedef, leylek.rollHizi * dt);
         float oran = Mathf.Clamp(yatis / sinir, -1f, 1f);
-        float donus = g * oran >= 0f ? leylek.cubukDonusHizi + leylek.yatisDonusEki * Mathf.Abs(oran) : leylek.cubukDonusHizi * (1f - leylek.tersCubukAzalmasi * Mathf.Abs(oran));
-        yaw += g * donus * dt;
+        yaw += (g * leylek.cubukDonusHizi + oran * leylek.yatisDonusu) * dt;
     }
 
     // Verilen noktadaki en üst zemin

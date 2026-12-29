@@ -15,7 +15,7 @@ public static class MetinlerAna
         ["ders.fren"] = "{Fren}|Hold to brake",
         ["ders.kon"] = "{Fren}{yon}|Keep holding, and steer to your landing spot",
         ["ders.konSur"] = "{Fren}{yon}|Brake and steer down into the circle",
-        ["ders.donus"] = "{RollSol}{RollSag}|Tip: tilt and steer the same way for a sharper turn",
+        ["ders.donus"] = "{RollSol}{RollSag}|Tip: hold one to bank and turn sharply",
         ["ders.dar"] = "{Fren}|Land INSIDE the small ring. Brake early and come down slowly",
         ["ders.kuleFren"] = "{Fren}|Hold to brake, then land on the tower",
 
@@ -75,7 +75,7 @@ public static class MetinlerAna
         ["m1.storky.dar"] = "I should have landed inside the ring.",
         ["gorev.1.emzik"] = "Pick up the pacifier",
         ["m1.omar.3"] = "See that guy? That's our boss, regional manager Simoné. A man of few words. Ambitious, very ambitious...",
-        ["m1.omar.donus"] = "Next one, zigzag. Tilt and steer together, brozingo. Sharp turns save lives. Mostly yours.",
+        ["m1.omar.donus"] = "Next one, zigzag. Bank into it, brozingo. Sharp turns save lives. Mostly yours.",
         ["m1.omar.dar"] = "Last one. Same tower, but land inside the small ring. Not next to it, brozingo. Inside it.",
         ["m1.storky.emzik"] = "What's that? A pacifier? Up here?",
         ["m1.omar.bitti"] = "See? Nobody dropped, nobody cried. You're a courier now, brozingo.",

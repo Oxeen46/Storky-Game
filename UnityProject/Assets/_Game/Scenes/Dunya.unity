@@ -19350,9 +19350,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LeylekHud
   leylek: {fileID: 2125955764}
   stamina: {fileID: 2125955765}
-  yesil: {r: 0.3, g: 1, b: 0.18, a: 1}
-  sari: {r: 1, g: 0.86, b: 0.08, a: 1}
-  kirmizi: {r: 1, g: 0.2, b: 0.15, a: 1}
+  yesil: {r: 0.12, g: 0.95, b: 0.5, a: 1}
+  sari: {r: 1, g: 0.72, b: 0, a: 1}
+  kirmizi: {r: 1, g: 0.13, b: 0.1, a: 1}
   mor: {r: 0.78, g: 0.28, b: 1, a: 1}
   malzeme: 1
   doluGizlemeSuresi: 1.5
@@ -19415,22 +19415,23 @@ MonoBehaviour:
   kosarakYukseklik: 4
   kanatAcmaYuksekligi: 3
   yercekimi: 6
+  tirmanisCekimi: 9
   pitchHizi: 105
   enFazlaPitch: 70
   pitchDuzelmeHizi: 50
   cubukDonusHizi: 45
-  yatisDonusEki: 90
-  tersCubukAzalmasi: 0.6
+  yatisDonusu: 90
   rollHizi: 180
   enFazlaYatis: 45
   itmeIvmesi: 8
-  itmeTavani: 18
-  tavandaItmeOrani: 0.6
-  suruklenmeKatsayisi: 0.00125
+  itmeGucHizi: 10
+  itmeTavani: 30
+  suruklenmeKatsayisi: 0.0018
   rahatHiz: 15
   tabanSuruklenme: 0.015
   yavasHiz: 10
-  yavasBurunAcisi: -15
+  toparlanmaHizi: 11
+  toparlanma: {x: 1.5, y: 4}
   yavasAlcalma: {x: 4.5, y: 4, z: 2.5}
   frenIvmesi: 3
   frenAlcalmaTavani: 5
@@ -19438,7 +19439,7 @@ MonoBehaviour:
   frenYakinMesafe: 2
   frenYakinAlcalma: 2
   frenDonusHizi: 120
-  frenYatisDonusEki: 50
+  frenYatisDonusu: 50
   frenYatisi: 30
   frenIleriHiz: 9
   frenGeriHiz: 9
@@ -19446,8 +19447,6 @@ MonoBehaviour:
   frenDurmaIvmesi: 7
   hizTavani: 40
   stallHizi: 3
-  stallPitch: -20
-  stallDususHizi: 30
   stallUstDususHizi: 90
   stallAlcalma: 5
   stallAlcalmaPitch: 30
@@ -19475,17 +19474,17 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 9
       value: 1.05
-      inSlope: -0.11166667
-      outSlope: -0.11166667
+      inSlope: -0.108333334
+      outSlope: -0.108333334
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 12
-      value: 0.83
-      inSlope: -0.029166654
-      outSlope: -0.029166654
+      value: 0.85
+      inSlope: -0.030833323
+      outSlope: -0.030833323
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -19493,44 +19492,44 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 14
       value: 0.86
-      inSlope: 0.041250005
-      outSlope: 0.041250005
+      inSlope: 0.0325
+      outSlope: 0.0325
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 18
-      value: 1.13
-      inSlope: 0.08732143
-      outSlope: 0.08732143
+      value: 1.1
+      inSlope: 0.062142853
+      outSlope: 0.062142853
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 25
-      value: 1.88
-      inSlope: 0.12057142
-      outSlope: 0.12057142
+      value: 1.55
+      inSlope: 0.07714286
+      outSlope: 0.07714286
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 30
-      value: 2.55
-      inSlope: 0.13949999
-      outSlope: 0.13949999
+      value: 2
+      inSlope: 0.105000004
+      outSlope: 0.105000004
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 40
-      value: 4
-      inSlope: 0.14500001
-      outSlope: 0.14500001
+      value: 3.2
+      inSlope: 0.120000005
+      outSlope: 0.120000005
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -19552,8 +19551,6 @@ MonoBehaviour:
   tavanYuksekligi: 250
   tavanSonmesi: 30
   yerEtkisiMesafesi: 4
-  yerEtkisiDolumCarpani: 5
-  termikDolumCarpani: 5
   kenarDonusMesafesi: 200
   kenarDonusHizi: 60
   kenarYatisi: 50
@@ -19595,11 +19592,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LeylekStamina
   havuz: 100
-  cirpmaMaliyeti: 7
-  azEsigi: 5
+  cirpmaMaliyeti: 6.5
   itmeMaliyeti: 9
-  yuksekHizItmeMaliyeti: 18.75
-  suzulmeDolumu: 1
+  seyirMaliyeti: 1.2
+  suzulmeDolumu: 0.2
+  hizliDolum: 5
+  uyariSureleri: {x: 5.5, y: 2.5}
   konmaDolumSuresi: 2
 --- !u!114 &2125955766
 MonoBehaviour:

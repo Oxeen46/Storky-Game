@@ -163,6 +163,6 @@ public partial class GorevYonetici
     {
         stamina.cirpmaMaliyeti = staminaAyari.y * carpan;
         stamina.itmeMaliyeti = staminaAyari.z * carpan;
-        stamina.yuksekHizItmeMaliyeti = staminaAyari.w * carpan;
+        stamina.seyirMaliyeti = staminaAyari.w * carpan;
     }
 }

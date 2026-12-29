@@ -80,6 +80,6 @@ public static class MetinlerMini
         ["mini.1.disari"] = "Out of the course! {0} m",
         ["mini.1.kenar"] = "Too close to the flag line!",
         ["mini.1.ters"] = "Wrong way!",
-        ["mini.1.ipucu"] = "{yon}|Steer\n{RollSol}{RollSag}|Tilt and steer for a sharp turn",
+        ["mini.1.ipucu"] = "{yon}|Steer\n{RollSol}{RollSag}|Bank for a sharp turn",
     };
 }

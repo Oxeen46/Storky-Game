@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 // Leyleğin oyuncu girişi. Gamepad ve klavye/fare birlikte okunur (KARARLAR "Kontroller ve kamera").
 // Tuşlar Tuslar sınıfından gelir ve ayarlar menüsünden değiştirilir; aşağıdakiler varsayılanlardır.
 // Gamepad: sol çubuk hareket, sağ çubuk kamera, A zıplama/kanat, R2 koşma/itme, L2 fren, L1/R1 Air Roll, X etkileşim, R3 kamerayı arkaya al.
-// Klavye/fare: WASD, Q/E Air Roll, sol tık zıplama/kanat, Sol Shift koşma/itme, sağ tık fren, F etkileşim, fare kamera, orta tık kamerayı arkaya al.
+// Klavye/fare: WASD, Q/E Air Roll, Space zıplama/kanat, sol tık koşma/itme, sağ tık fren, F etkileşim, fare kamera, orta tık kamerayı arkaya al.
 [DefaultExecutionOrder(-50)]
 public class LeylekGiris : MonoBehaviour
 {
