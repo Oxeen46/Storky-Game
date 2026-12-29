@@ -16,7 +16,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, test paneli (F6; son sürümde yok), konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Oturum 50'de Safa'nın notlarıyla elden geçti; Safa on ana görevi Oturum 51'de oynadı; süre, zorluk ve akış notları düzeltme listesinde. |
-| Ses | Oyunda ses yok. Liste Oturum 52'de koddan baştan, az sesle çıkarıldı (59 efekt, 8 konuşma sesi, 28 müzik): `Others/Storky-Others/Ses/Storky_Ses_Listesi.html`. Safa sayfada seçecek. |
+| Ses | Oyunda ses yok. Liste Oturum 52'de koddan baştan, az sesle çıkarıldı (59 efekt, 8 konuşma sesi, 20 müzik): `Others/Storky-Others/Ses/Storky_Ses_Listesi.html`. Safa sayfada seçecek. |
 
 ## Sıradaki işler
 
@@ -30,7 +30,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 ## Yol haritası (Safa, Oturum 42)
 
 1. **Görev ve hikâyenin oyuna bağlanması:** kuruldu; Safa'nın denemesi ve düzeltmeler kaldı.
-2. **Ses ve müzik** (en sonda, son rötuşlardan hemen önce; Safa, Oturum 51): liste ve üretim istekleri hazır, üretim Safa'nın seçimini bekliyor (`Others/Storky-Others/Ses/`). Efekt ve konuşma fal, müzik Gemini uygulaması. Üretim betiği yok, seçimden sonra yazılacak. fal kredisi bitti; üretimden önce Safa yükler.
+2. **Ses ve müzik** (en sonda, son rötuşlardan hemen önce; Safa, Oturum 51): liste ve üretim istekleri hazır, üretim Safa'nın seçimini bekliyor (`Others/Storky-Others/Ses/`). Efekt ve konuşma fal, müzik Gemini uygulaması (`Storky_Muzik_Uretimi.html`). Müzik sakin arka plan oyun müziği olacak; ilk istekler fazla masalsı ve öne çıkan bulundu (Safa, Oturum 52). Üretim betiği yok, seçimden sonra yazılacak. fal kredisi bitti; üretimden önce Safa yükler.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
 
 ## Alınacak kararlar
