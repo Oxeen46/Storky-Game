@@ -287,6 +287,21 @@ public class SesSentezi
         return this;
     }
 
+    // Kulağa gelen yükseklik: pesi az duyulur (küçük hoparlör ve kulak eğrisi), en gür 50 ms ölçülür
+    public static float Gurluk(float[] ses)
+    {
+        var s = new SesSentezi(0f, 0) { x = ses };
+        float[] y = s.Yuksek(180f).Yuksek(400f).x;
+        int n = Mathf.Min(y.Length, Hiz / 20);
+        double toplam = 0, en = 1e-12;
+        for (int i = 0; i < y.Length; i++)
+        {
+            toplam += y[i] * y[i] - (i >= n ? y[i - n] * y[i - n] : 0f);
+            en = Math.Max(en, toplam);
+        }
+        return (float)Math.Sqrt(en / n);
+    }
+
     // Bitiş: hafif doygunluk, tepe düzeyi ve kısa sönüş
     public float[] Bitir(float tepe = 0.8f, float doygunluk = 1.2f, bool dongu = false)
     {

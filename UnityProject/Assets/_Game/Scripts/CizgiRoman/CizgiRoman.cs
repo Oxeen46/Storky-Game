@@ -268,6 +268,7 @@ public class CizgiRoman : MonoBehaviour
         PanelOgesi son = paneller[acilan - 1];
         IpucuCiz(Bitti(son));
         if (!IleriBasildi() || sure < 0.1f) return;
+        SesCalar.Cal(SesAdi.Ileri, menu: true);
 
         // Açılmakta olan şey varsa önce o tamamlanır; sonra sıradaki balon, o da yoksa sıradaki panel gelir
         if (!Bitti(son)) Tamamla(son);

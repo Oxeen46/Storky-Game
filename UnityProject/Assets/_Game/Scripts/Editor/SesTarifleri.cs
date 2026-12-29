@@ -55,12 +55,27 @@ public static class SesTarifleri
             .Cisim(0f, new[] { 410f, 880f, 1540f, 2650f }, new[] { 0.8f, 1f, 0.5f, 0.22f }, new[] { 0.03f, 0.024f, 0.014f, 0.008f }, 0.0018f, 4500f, 1f)
             .Yuksek(160f).Alcak(6000f).Bitir());
 
-        // Tükenmez kalem: basılır, kilitlenir
-        Ekle(SesAdi.MenuOnay, 3, 0.16f, 0.46f, 0.02f, 0.05f, (c, s) => s
-            .Tik(0f, 2700f, 0.006f, 0.45f)
-            .Tik(0.026f, 3300f, 0.007f, 0.6f)
-            .Cisim(0.026f, new[] { 196f, 392f, 784f, 1180f }, new[] { 0.7f, 1f, 0.6f, 0.25f }, new[] { 0.06f, 0.075f, 0.05f, 0.025f }, 0.0025f, 3500f, 1.1f, 0.01f)
-            .Oda(0.12f, 0.018f).Yuksek(110f).Alcak(6500f).Bitir());
+        // Tükenmez kalem: basılır, kilitlenir (kısa: Safa, Oturum 52)
+        Ekle(SesAdi.MenuOnay, 3, 0.1f, 0.44f, 0.02f, 0.05f, (c, s) => s
+            .Tik(0f, 2900f, 0.005f, 0.5f)
+            .Cisim(0.007f, new[] { 196f, 392f, 784f, 1180f }, new[] { 0.7f, 1f, 0.6f, 0.25f }, new[] { 0.035f, 0.042f, 0.028f, 0.015f }, 0.002f, 3500f, 1.1f, 0.01f)
+            .Oda(0.08f, 0.012f).Yuksek(110f).Alcak(6000f).Bitir());
+
+        // Zaten seçili olana basış: aynı düğme, altında keçe varmış gibi
+        Ekle(SesAdi.MenuYumusak, 3, 0.09f, 0.5f, 0.02f, 0.05f, (c, s) => s
+            .Cisim(0f, new[] { 165f, 330f, 610f }, new[] { 0.9f, 1f, 0.3f }, new[] { 0.032f, 0.03f, 0.016f }, 0.006f, 1100f, 1f, 0.01f)
+            .Yuksek(110f).Alcak(1500f).Bitir(0.8f, 1f));
+
+        // Kaydırıcının tırtığı: art arda çok çalar, bu yüzden en küçük ve en kısa ses budur
+        Ekle(SesAdi.Kaydirma, 5, 0.03f, 0.2f, 0.015f, 0.03f, (c, s) => s
+            .Cisim(0f, new[] { 460f, 830f, 1400f }, new[] { 1f, 0.9f, 0.25f }, new[] { 0.014f, 0.01f, 0.005f }, 0.002f, 2400f, 1f, 0.02f)
+            .Yuksek(220f).Alcak(2200f).Bitir());
+
+        // Çizgi romanda ilerleme: parmak ucu kalın kâğıda dokunur
+        Ekle(SesAdi.Ileri, 4, 0.09f, 0.42f, 0.03f, 0.05f, (c, s) => s
+            .Cisim(0f, new[] { 235f, 415f, 760f, 1280f }, new[] { 0.9f, 1f, 0.5f, 0.2f }, new[] { 0.03f, 0.026f, 0.016f, 0.009f }, 0.003f, 2200f, 0.9f, 0.04f)
+            .Doku(0.006f, 0.06f, t => 1500f, 0.8f, t => Tumsek(t, 0f, 0.012f, 0.06f), 500f, new Vector2(0.002f, 0.007f), 0.3f)
+            .Yuksek(140f).Alcak(3600f).Bitir());
 
         Ekle(SesAdi.MenuGeri, 3, 0.15f, 0.42f, 0.02f, 0.05f, (c, s) => s
             .Tik(0f, 2000f, 0.006f, 0.3f)
@@ -158,22 +173,22 @@ public static class SesTarifleri
     // Storky: lastik, kumaş, tahta
     static void Hareket()
     {
-        Ekle(SesAdi.AdimSert, 8, 0.11f, 0.34f, 0.04f, 0.09f, (c, s) =>
+        Ekle(SesAdi.AdimSert, 8, 0.11f, 0.38f, 0.03f, 0.09f, (c, s) =>
         {
-            // geniş lastik palet: topuk oturur, uç arkasından şaplar
-            float uc = s.Ara(0.011f, 0.02f), b = s.Ara(0.88f, 1.14f);
-            float[] f = { 168f * b, 290f * b, 505f * b, 860f * b, 1420f * b, 2300f * b };
-            return s.Cisim(0f, f, new[] { 0.8f, 1f, 0.8f, 0.5f, 0.28f, 0.12f }, new[] { 0.035f, 0.035f, 0.028f, 0.02f, 0.014f, 0.009f }, s.Ara(0.003f, 0.005f), 2200f, 0.8f, 0.1f)
-                .Cisim(uc, f, new[] { 0.2f, 0.6f, 1f, 0.9f, 0.5f, 0.2f }, new[] { 0.02f, 0.025f, 0.024f, 0.02f, 0.014f, 0.009f }, 0.002f, 4000f, s.Ara(0.45f, 0.8f), 0.12f)
-                .Oda(0.14f, 0.013f).Yuksek(110f).Alcak(4500f).Bitir(0.8f, 1.5f);
+            // geniş lastik palet: topuk oturur, uç arkasından yumuşakça kapanır. Tizi yok: saniyede beş kez duyulur
+            float uc = s.Ara(0.012f, 0.02f), b = s.Ara(0.92f, 1.08f);
+            float[] f = { 145f * b, 230f * b, 360f * b, 550f * b, 840f * b };
+            return s.Cisim(0f, f, new[] { 0.55f, 0.9f, 1f, 0.35f, 0.1f }, new[] { 0.05f, 0.046f, 0.036f, 0.02f, 0.01f }, s.Ara(0.006f, 0.008f), 1100f, 0.8f, 0.08f)
+                .Cisim(uc, f, new[] { 0.3f, 0.7f, 1f, 0.5f, 0.15f }, new[] { 0.022f, 0.024f, 0.022f, 0.015f, 0.009f }, 0.005f, 1500f, s.Ara(0.35f, 0.55f), 0.1f)
+                .Yuksek(90f).Alcak(1300f).Bitir(0.8f, 1.2f);
         });
 
-        Ekle(SesAdi.AdimYumusak, 8, 0.13f, 0.38f, 0.06f, 0.09f, (c, s) =>
+        Ekle(SesAdi.AdimYumusak, 8, 0.12f, 0.46f, 0.04f, 0.09f, (c, s) =>
         {
-            float b = s.Ara(0.86f, 1.18f);
-            return s.Cisim(0f, new[] { 155f * b, 250f * b, 420f * b, 690f * b, 1050f * b }, new[] { 0.8f, 1f, 0.8f, 0.5f, 0.25f }, new[] { 0.04f, 0.036f, 0.028f, 0.02f, 0.012f }, 0.006f, 1500f, 0.8f, 0.12f)
-                .Doku(0.002f, 0.09f, _ => 1900f * b, 0.8f, t => Tumsek(t, 0f, 0.024f, 0.09f), 380f, new Vector2(0.004f, 0.012f), s.Ara(0.5f, 0.85f))   // ezilen otlar
-                .Yuksek(130f).Alcak(3800f).Bitir(0.8f, 1.3f);
+            float b = s.Ara(0.9f, 1.1f);
+            return s.Cisim(0f, new[] { 135f * b, 215f * b, 330f * b, 500f * b }, new[] { 0.55f, 0.9f, 1f, 0.3f }, new[] { 0.05f, 0.046f, 0.036f, 0.02f }, 0.009f, 800f, 0.8f, 0.1f)
+                .Doku(0.002f, 0.09f, _ => 850f * b, 0.8f, t => Tumsek(t, 0f, 0.028f, 0.09f), 340f, new Vector2(0.005f, 0.015f), s.Ara(0.45f, 0.7f))   // ezilen otlar
+                .Yuksek(90f).Alcak(1500f).Bitir(0.8f, 1.2f);
         });
 
         Ekle(SesAdi.KanatVurus, 6, 0.44f, 0.72f, 0.05f, 0.15f, (c, s) =>
@@ -184,6 +199,15 @@ public static class SesTarifleri
                 .Cisim(an - 0.014f, new[] { 118f * b, 182f * b, 275f * b, 410f * b }, new[] { 0.9f, 1f, 0.7f, 0.3f }, new[] { 0.13f, 0.11f, 0.07f, 0.04f }, 0.014f, 800f, 0.7f, 0.08f)
                 .Doku(an + 0.07f, 0.16f, t => Mathf.Lerp(850f, 600f, t / 0.15f), 1f, t => Tumsek(t, 0f, 0.03f, 0.15f), 170f, new Vector2(0.01f, 0.03f), 0.3f)
                 .Oda(0.1f, 0.02f).Yuksek(85f).Alcak(1700f).Bitir(0.8f, 1.5f);
+        });
+
+        // Frende tutunma: aynı kanadın küçük, telaşlı çırpışı. Saniyede üç dört kez çalar; tepe kanat inerken gelir
+        Ekle(SesAdi.FrenKanat, 8, 0.2f, 0.18f, 0.05f, 0.12f, (c, s) =>
+        {
+            float an = s.Ara(0.046f, 0.058f), b = s.Ara(0.9f, 1.12f);
+            return s.Doku(0f, 0.18f, t => (330f + 420f * Tumsek(t, -0.02f, an, 0.17f)) * b, 0.7f, t => Tumsek(t, 0f, an, 0.175f), 900f, new Vector2(0.016f, 0.045f), 1.4f)
+                .Cisim(an - 0.018f, new[] { 165f * b, 250f * b, 375f * b }, new[] { 0.8f, 1f, 0.5f }, new[] { 0.05f, 0.045f, 0.03f }, 0.032f, 500f, 0.13f, 0.08f)
+                .Yuksek(110f).Alcak(1250f).Bitir(0.6f, 1.2f);
         });
 
         Ekle(SesAdi.Konma, 4, 0.4f, 0.55f, 0.04f, 0.15f, (c, s) =>
@@ -213,15 +237,43 @@ public static class SesTarifleri
                 .Oda(0.24f, 0.028f).Yuksek(90f).Alcak(6000f).Bitir(0.9f, 1.8f);
         });
 
-        Ekle(SesAdi.KundakAl, 3, 0.44f, 0.65f, 0.03f, 0.1f, (c, s) =>
+        Ekle(SesAdi.KundakAl, 4, 0.56f, 0.26f, 0.03f, 0.1f, (c, s) =>
         {
-            float b = s.Ara(0.94f, 1.08f);
-            // gaga düğümü kavrar, bez toplanır, bohça tok bir sesle asılı kalır
-            return s.Tahta(0.005f, 760f * b, 0.035f, 0.7f).Tik(0.005f, 2400f, 0.006f, 0.35f).Tahta(0.03f, 640f * b, 0.03f, 0.4f)
-                .Doku(0.02f, 0.2f, t => (900f + 3200f * t) * b, 0.9f, t => Tumsek(t, 0f, 0.1f, 0.2f), 260f, new Vector2(0.01f, 0.03f), 0.8f)
-                .Cisim(0.19f, new[] { 175f * b, 270f * b, 430f * b, 700f * b }, new[] { 0.9f, 1f, 0.6f, 0.25f }, new[] { 0.08f, 0.07f, 0.045f, 0.025f }, 0.009f, 1500f, 0.6f, 0.04f)
-                .Doku(0.2f, 0.18f, t => 750f, 0.9f, t => Tumsek(t, 0f, 0.03f, 0.17f), 170f, new Vector2(0.012f, 0.036f), 0.4f)
-                .Oda(0.1f, 0.02f).Yuksek(120f).Alcak(3400f).Bitir(0.8f, 1.3f);
+            float b = s.Ara(0.94f, 1.08f), sil = s.Ara(0.11f, 0.13f);
+            // çarşaf: bez kavranınca hışırdar, havalanıp dolar, ağırlık binince toplanır. Taneler uzun ve sık: kısa taneler kâğıt gibi çıtırdar
+            return s.Doku(0f, 0.24f, t => (420f + 800f * Mathf.SmoothStep(0f, 1f, t / 0.14f)) * b, 0.7f, t => Tumsek(t, 0f, 0.09f, 0.23f), 1100f, new Vector2(0.014f, 0.045f), 0.9f)
+                .Doku(sil, 0.26f, t => (200f + 230f * Tumsek(t, -0.03f, 0.08f, 0.24f)) * b, 0.8f, t => Tumsek(t, 0f, 0.08f, 0.25f), 500f, new Vector2(0.02f, 0.06f), 1.5f)
+                .Doku(sil + 0.05f, 0.34f, t => Mathf.Lerp(1250f, 520f, t / 0.32f) * b, 0.7f, t => Tumsek(t, 0f, 0.07f, 0.33f) * (0.75f + 0.25f * Mathf.Sin(2f * Mathf.PI * 13f * t)), 900f, new Vector2(0.014f, 0.045f), 0.8f)
+                .Cisim(sil + 0.09f, new[] { 132f * b, 205f * b, 310f * b }, new[] { 0.8f, 1f, 0.6f }, new[] { 0.09f, 0.075f, 0.045f }, 0.024f, 500f, 0.55f, 0.05f)
+                .Yuksek(120f).Alcak(1500f).Bitir(0.8f, 1.1f);
+        });
+
+        // Kapı: kol, dil, menteşenin kısa gıcırtısı, açılan kanadın havası
+        Ekle(SesAdi.KapiAc, 3, 0.68f, 0.23f, 0.02f, 0.3f, (c, s) =>
+        {
+            float b = s.Ara(0.94f, 1.07f);
+            // kol iner, dil çekilir
+            s.Cisim(0f, new[] { 230f * b, 430f * b, 780f * b, 1350f * b }, new[] { 0.8f, 1f, 0.6f, 0.3f }, new[] { 0.035f, 0.03f, 0.02f, 0.012f }, 0.003f, 2600f, 0.75f)
+                .Cisim(0.062f, new[] { 170f * b, 310f * b, 580f * b, 1700f * b }, new[] { 1f, 0.9f, 0.5f, 0.3f }, new[] { 0.045f, 0.038f, 0.024f, 0.01f }, 0.004f, 2400f, 0.7f);
+            // menteşe takılıp kayar: düzensiz aralıklı küçük vuruşlar aynı kapı kanadını titretir; aralık daralıp yeniden açılır
+            for (float t = 0f; t < 0.3f; )
+            {
+                float yol = Tumsek(t, -0.04f, 0.15f, 0.31f);
+                s.Cisim(0.18f + t, new[] { 345f * b, 610f * b, 965f * b, 1480f * b }, new[] { 0.6f, 1f, 0.7f, 0.2f }, new[] { 0.03f, 0.026f, 0.018f, 0.01f }, 0.0026f, 1800f, 0.16f * yol * s.Ara(0.5f, 1f), 0.03f);
+                t += s.Ara(0.8f, 1.25f) / Mathf.Lerp(24f, 58f, yol);
+            }
+            return s.Doku(0.14f, 0.5f, t => 200f + 190f * Tumsek(t, 0f, 0.22f, 0.49f), 0.8f, t => Tumsek(t, 0f, 0.2f, 0.49f), 500f, new Vector2(0.025f, 0.07f), 1.3f)
+                .Oda(0.12f, 0.026f).Yuksek(90f).Alcak(2400f).Bitir(0.8f, 1.2f);
+        });
+
+        // Arkadan kapanış: hava sıkışır, tahta tok oturur, dil yerine düşer
+        Ekle(SesAdi.KapiKapan, 3, 0.42f, 0.8f, 0.03f, 0.3f, (c, s) =>
+        {
+            float b = s.Ara(0.94f, 1.07f);
+            return s.Doku(0f, 0.12f, t => 240f + 1500f * t, 0.8f, t => Tumsek(t, 0f, 0.095f, 0.12f), 260f, new Vector2(0.014f, 0.04f), 0.7f)
+                .Cisim(0.1f, new[] { 88f * b, 136f * b, 212f * b, 335f * b, 540f * b, 860f * b }, new[] { 0.9f, 1f, 0.8f, 0.5f, 0.25f, 0.1f }, new[] { 0.1f, 0.095f, 0.07f, 0.045f, 0.028f, 0.016f }, 0.007f, 1400f, 1f, 0.05f)
+                .Tik(0.135f, 1500f, 0.01f, 0.22f).Cisim(0.137f, new[] { 260f * b, 480f * b, 850f * b }, new[] { 1f, 0.8f, 0.4f }, new[] { 0.035f, 0.028f, 0.016f }, 0.003f, 2200f, 0.35f)
+                .Oda(0.16f, 0.028f).Yuksek(65f).Alcak(2800f).Bitir(0.85f, 1.4f);
         });
     }
 
@@ -229,14 +281,14 @@ public static class SesTarifleri
     static void Hava()
     {
         // Sesi, perdesi ve süzgeci oyunda hıza göre değişir (StorkySesleri)
-        Ekle(SesAdi.UcusRuzgari, 1, 10f, 0.32f, 0f, 0f, (c, s) => s
+        Ekle(SesAdi.UcusRuzgari, 1, 10f, 0.2f, 0f, 0f, (c, s) => s
             .DonguGurultusu(t => 190f + 35f * Dalga(t, 10f, 1, 0f), 0.6f, t => 1f + 0.15f * Dalga(t, 10f, 2, 0.1f), 1f)
             .Doku(0f, 10f, t => 380f + 80f * Dalga(t, 10f, 2, 0.6f), 0.6f, t => 1f + 0.2f * Dalga(t, 10f, 3, 0.4f), 34f, new Vector2(0.1f, 0.45f), 0.5f, true)
             .Doku(0f, 10f, t => 760f + 120f * Dalga(t, 10f, 3, 0.2f), 0.7f, t => 1f + 0.2f * Dalga(t, 10f, 1, 0.7f), 34f, new Vector2(0.08f, 0.3f), 0.2f, true)
             .Yuksek(70f, true).Alcak(1500f, true).Bitir(0.7f, 1f, true), true);
 
         // Sürekli yükseliyormuş gibi: tırmanan dört bant sırayla girip çıkar
-        Ekle(SesAdi.TermikRuzgar, 1, 8f, 0.42f, 0f, 0f, (c, s) =>
+        Ekle(SesAdi.TermikRuzgar, 1, 8f, 0.32f, 0f, 0f, (c, s) =>
         {
             for (int b = 0; b < 4; b++)
             {
@@ -246,15 +298,6 @@ public static class SesTarifleri
             return s.Doku(0f, 8f, t => 420f, 0.7f, t => 1f, 26f, new Vector2(0.15f, 0.6f), 0.7f, true)   // yanından geçen ılık hava
                 .Yuksek(90f, true).Alcak(1200f, true).Bitir(0.7f, 1f, true);
         }, true);
-
-        Ekle(SesAdi.Hisim, 5, 0.5f, 0.85f, 0.05f, 0.15f, (c, s) =>
-        {
-            float tepe = s.Oyna(1000f, 0.12f), an = s.Ara(0.14f, 0.18f);
-            return s.Doku(0f, 0.48f, t => 180f + (tepe - 180f) * Tumsek(t, -0.02f, an, 0.46f), 1f, t => Tumsek(t, 0f, an, 0.47f), 300f, new Vector2(0.02f, 0.07f), 1.3f)
-                .Gurultu(an * 0.4f, 0.36f, t => Mathf.Lerp(300f, 150f, t / 0.3f), 0.8f, t => Tumsek(t, 0f, 0.09f, 0.34f), 0.9f, true)
-                .Egri(0.03f, t => 130f + 130f * Tumsek(t, -0.02f, an, 0.4f), an, 0.2f, 0.16f, 0.3f)
-                .Oda(0.1f, 0.028f).Yuksek(80f).Alcak(2600f).Bitir(0.85f, 1.3f);
-        });
     }
 
     // Su: kabarcık, perdesi hızla yükselen kısa bir tondur

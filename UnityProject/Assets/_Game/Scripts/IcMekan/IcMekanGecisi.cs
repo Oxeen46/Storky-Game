@@ -68,6 +68,7 @@ public class IcMekanGecisi : MonoBehaviour
     public void KapidanGec(KapiGecisi kapi)
     {
         if (leylek == null || giris == null || !GecisHazir) return;
+        SesCalar.Cal(SesAdi.KapiAc);
         StartCoroutine(Iceride ? Cik() : Gir(kapi));
     }
 
@@ -222,6 +223,7 @@ public class IcMekanGecisi : MonoBehaviour
         System.GC.Collect();    // çöp ekran kararmışken toplanır, uçarken değil
         // Yeni sahnenin ilk kareleri (yükleme takılması) siyah ekranın arkasında kalır
         for (int i = 0; i < 4; i++) yield return null;
+        SesCalar.Cal(SesAdi.KapiKapan);     // kapı Storky'nin arkasından kapanır
         giris.etkin = girisAcikti;
         while (Karartma > 0f) { Karartma = Mathf.MoveTowards(Karartma, 0f, Adim()); yield return null; }
         gecisSuruyor = false;

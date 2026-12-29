@@ -17952,9 +17952,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StorkySesleri
   kutuphane: {fileID: 11400000, guid: f7bea0a1f09ec3d40837c211b68b0d43, type: 2}
   ruzgarHizi: {x: 5, y: 38}
-  ruzgarPerdesi: {x: 0.82, y: 1.2}
-  ruzgarSuzgeci: {x: 500, y: 5200}
-  vuusHizi: 34
+  ruzgarPerdesi: {x: 0.82, y: 1.05}
+  ruzgarSuzgeci: {x: 350, y: 1100}
   enAzAdimHizi: 0.5
 --- !u!1001 &2132291335
 PrefabInstance:

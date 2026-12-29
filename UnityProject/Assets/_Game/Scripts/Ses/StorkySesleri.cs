@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Storky'nin sesleri: hareketi izler, ayak yere değdiğinde adımı, kanat inince vuruşu, hıza göre rüzgârı çalar. Oyuna karışmaz.
+// Storky'nin sesleri: hareketi izler, ayak yere değdiğinde adımı, kanat her indiğinde vuruşu, hıza göre rüzgârı çalar. Oyuna karışmaz.
 // Kütüphaneyi SesCalar'a da bu verir; bütün efektler onun üstünden çalar.
 [RequireComponent(typeof(LeylekHareket))]
 [DefaultExecutionOrder(210)]
@@ -13,11 +13,9 @@ public class StorkySesleri : MonoBehaviour
     [Tooltip("Rüzgârın duyulmaya başladığı ve en güçlü olduğu hız (m/s).")]
     public Vector2 ruzgarHizi = new Vector2(5f, 38f);
     [Tooltip("En yavaş ve en hızlı uçuşta perde.")]
-    public Vector2 ruzgarPerdesi = new Vector2(0.82f, 1.2f);
+    public Vector2 ruzgarPerdesi = new Vector2(0.82f, 1.05f);
     [Tooltip("En yavaş ve en hızlı uçuşta tizin kesildiği yer (Hz).")]
-    public Vector2 ruzgarSuzgeci = new Vector2(500f, 5200f);
-    [Tooltip("Bu hıza çıkınca bir kez vuuş çalar (m/s).")]
-    public float vuusHizi = 34f;
+    public Vector2 ruzgarSuzgeci = new Vector2(350f, 1100f);
 
     [Header("Adım")]
     [Tooltip("Bundan yavaşken adım sesi çıkmaz (m/s).")]
@@ -28,13 +26,14 @@ public class StorkySesleri : MonoBehaviour
     Animator anim;
     AudioSource ruzgar, termik, siyirma;
     AudioLowPassFilter ruzgarSuzgec;
+    Transform ustKol;
 
     // İzlenen durum
-    static readonly int yerDurumu = Animator.StringToHash("Yer");
+    static readonly int yerDurumu = Animator.StringToHash("Yer"), frenDurumu = Animator.StringToHash("Fren");
     LeylekHareket.Durum onceki;
     int oncekiAdim = -1;
-    bool solAyak, suyaDegiyor, hizliydi, batiyordu;
-    float oncekiKanat = -1f, dususHizi;
+    bool solAyak, suyaDegiyor, batiyordu, kanatIniyor;
+    float oncekiKanat = -1f, dususHizi, kolUcu;
 
     // Kurulum
     void Awake()
@@ -46,6 +45,7 @@ public class StorkySesleri : MonoBehaviour
     void Start()
     {
         anim = GetComponentInChildren<Animator>();
+        if (anim != null) foreach (Transform t in anim.GetComponentsInChildren<Transform>()) if (t.name == "UstKol_R") ustKol = t;
         if (FindAnyObjectByType<AudioListener>() == null && Camera.main != null) Camera.main.gameObject.AddComponent<AudioListener>();
         ruzgar = Dongu(SesAdi.UcusRuzgari);
         termik = Dongu(SesAdi.TermikRuzgar);
@@ -84,6 +84,7 @@ public class StorkySesleri : MonoBehaviour
 
         Adimlar(durum);
         Kanat();
+        FrenKanadi(durum);
         Donguler(durum);
         Su();
     }
@@ -112,23 +113,45 @@ public class StorkySesleri : MonoBehaviour
     void Adimlar(LeylekHareket.Durum durum)
     {
         if (anim == null || durum != LeylekHareket.Durum.Yerde || hareket.Hiz < enAzAdimHizi || !anim.isActiveAndEnabled) { oncekiAdim = -1; return; }
-        AnimatorStateInfo a = anim.IsInTransition(0) ? anim.GetNextAnimatorStateInfo(0) : anim.GetCurrentAnimatorStateInfo(0);
+        AnimatorStateInfo a = Animasyon();
         if (a.shortNameHash != yerDurumu) { oncekiAdim = -1; return; }
         int adim = Mathf.FloorToInt(a.normalizedTime * 2f);
         if (oncekiAdim >= 0 && adim != oncekiAdim)
         {
             solAyak = !solAyak;
             float kosu = Mathf.InverseLerp(2f, hareket.kosmaHizi, hareket.Hiz);
-            SesCalar.Cal(YumusakZemin() ? SesAdi.AdimYumusak : SesAdi.AdimSert, Mathf.Lerp(0.65f, 1f, kosu), (solAyak ? 0.95f : 1.05f) * Mathf.Lerp(0.97f, 1.05f, kosu));
+            SesCalar.Cal(YumusakZemin() ? SesAdi.AdimYumusak : SesAdi.AdimSert, Mathf.Lerp(0.65f, 1f, kosu), solAyak ? 0.96f : 1.03f);
         }
         oncekiAdim = adim;
     }
+
+    AnimatorStateInfo Animasyon() => anim.IsInTransition(0) ? anim.GetNextAnimatorStateInfo(0) : anim.GetCurrentAnimatorStateInfo(0);
 
     void Kanat()
     {
         float k = hareket.KanatVurusIlerleme;
         if (k >= 0f && (oncekiKanat < 0f || k < oncekiKanat)) SesCalar.Cal(SesAdi.KanatVurus);
         oncekiKanat = k;
+    }
+
+    // Frende tutunma çırpması: animasyon hıza göre iki klibin karışımıdır (3–3,75 çırpış/sn), bu yüzden kolun kendisi izlenir.
+    // Dönüşün x'i kanat yukarıdayken en küçüktür; oradan artmaya başlayınca kanat iniyordur
+    const float kolPayi = 0.025f;
+    void FrenKanadi(LeylekHareket.Durum durum)
+    {
+        if (ustKol == null || durum != LeylekHareket.Durum.Ucus || !hareket.Frenliyor || hareket.KanatVurusIlerleme >= 0f || Animasyon().shortNameHash != frenDurumu) { kanatIniyor = true; kolUcu = -1f; return; }
+        float x = ustKol.localRotation.x;
+        if (kanatIniyor)
+        {
+            kolUcu = Mathf.Max(kolUcu, x);
+            if (x < kolUcu - kolPayi) { kanatIniyor = false; kolUcu = x; }
+            return;
+        }
+        kolUcu = Mathf.Min(kolUcu, x);
+        if (x <= kolUcu + kolPayi) return;
+        kanatIniyor = true;
+        kolUcu = x;
+        SesCalar.Cal(SesAdi.FrenKanat);
     }
 
     // Döngüler: düzey, perde ve süzgeç hareketi yumuşakça izler
@@ -139,10 +162,6 @@ public class StorkySesleri : MonoBehaviour
         Ayarla(ruzgar, SesAdi.UcusRuzgari, ucuyor ? Mathf.Lerp(0.12f, 1f, h * h) : 0f, Mathf.Lerp(ruzgarPerdesi.x, ruzgarPerdesi.y, h), 2.5f);
         if (ruzgarSuzgec != null) ruzgarSuzgec.cutoffFrequency = Mathf.Lerp(ruzgarSuzgec.cutoffFrequency, ruzgarSuzgeci.x * Mathf.Pow(ruzgarSuzgeci.y / ruzgarSuzgeci.x, h), 1f - Mathf.Exp(-6f * Time.deltaTime));
         Ayarla(termik, SesAdi.TermikRuzgar, Mathf.Clamp01(hareket.TermikOrani), 1f, 1.5f);
-
-        bool hizli = ucuyor && hareket.Hiz > (hizliydi ? vuusHizi - 4f : vuusHizi);
-        if (hizli && !hizliydi) SesCalar.Cal(SesAdi.Hisim, gecikme: 0.22f);   // hız kanat vuruşuyla aşılır; vuuş onun altında kalmasın
-        hizliydi = hizli;
     }
 
     void Ayarla(AudioSource s, SesAdi ad, float hedef, float perde, float gecis)

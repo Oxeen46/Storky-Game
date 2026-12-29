@@ -23,7 +23,9 @@ public static class SesCalar
         kutuphane = null;
         Caldi = null;
         siradaki = siradakiMenu = 0;
-        sonMenuSesi = -10f;
+        sonMenuSesi = sonGezinme = sonKaydirma = sonBasma = -10f;
+        uzerindeki = null;
+        sonKaydirici = null;
     }
 
     // Kurulum
@@ -64,28 +66,71 @@ public static class SesCalar
         Caldi?.Invoke(ad, s.clip, s.volume, s.pitch);
     }
 
-    // Menüler: odak değişince gezinme, düğmeye basınca onay. Sayfa kendisi odak verince (basıştan hemen sonra) gezinme çalmaz
-    static float sonMenuSesi = -10f;
+    // Menüler: odak değişince ya da fare bir seçeneğin üstüne gelince gezinme, basınca onay, zaten seçili olana basınca yumuşak onay, kaydırıcıda tırtık
+    static float sonMenuSesi = -10f, sonGezinme = -10f, sonKaydirma = -10f, sonBasma = -10f, sonOran;
+    static VisualElement uzerindeki;
+    static SliderInt sonKaydirici;
+    static bool basilanSecili;
 
     public static void MenuyeBagla(VisualElement kok)
     {
-        kok.RegisterCallback<FocusInEvent>(e =>
+        kok.RegisterCallback<FocusInEvent>(e => { if (e.target is VisualElement o && o.focusable && Gecti(sonBasma, 0.1f)) Gezinme(); });
+        kok.RegisterCallback<PointerMoveEvent>(e => UzerineGel(e.target as VisualElement), TrickleDown.TrickleDown);
+        kok.RegisterCallback<PointerDownEvent>(e =>
         {
-            if (e.target is VisualElement o && o.focusable && Time.unscaledTime - sonMenuSesi > 0.15f) Cal(SesAdi.MenuGezin, menu: true);
-        });
-        kok.RegisterCallback<ClickEvent>(e => Onayla(e.target as VisualElement), TrickleDown.TrickleDown);
-        kok.RegisterCallback<NavigationSubmitEvent>(e => Onayla(e.target as VisualElement), TrickleDown.TrickleDown);
+            sonBasma = Time.unscaledTime;       // basınca gelen odak gezinme sayılmaz
+            basilanSecili = Secili(Dugme(e.target as VisualElement));       // tıklama bitince seçenek zaten seçili olur; öncesine bakılır
+        }, TrickleDown.TrickleDown);
+        kok.RegisterCallback<ClickEvent>(e => Onayla(Dugme(e.target as VisualElement), basilanSecili), TrickleDown.TrickleDown);
+        kok.RegisterCallback<NavigationSubmitEvent>(e => { Button d = Dugme(e.target as VisualElement); Onayla(d, Secili(d)); }, TrickleDown.TrickleDown);
+        kok.RegisterCallback<ChangeEvent<int>>(e => { if (e.target is SliderInt k) Kaydir(k); });
     }
 
-    static void Onayla(VisualElement o)
+    static Button Dugme(VisualElement o) => o as Button ?? o?.GetFirstAncestorOfType<Button>();
+    static bool Secili(Button d) => d != null && (d.ClassListContains("secili") || d.ClassListContains("acik-sekme"));
+
+    static void Onayla(Button d, bool secili)
     {
-        if (o is Button || o?.GetFirstAncestorOfType<Button>() != null) MenuSesi(SesAdi.MenuOnay);
+        if (d != null) MenuSesi(secili ? SesAdi.MenuYumusak : SesAdi.MenuOnay);
     }
 
     public static void MenuSesi(SesAdi ad)
     {
-        if (Time.unscaledTime >= sonMenuSesi && Time.unscaledTime - sonMenuSesi < 0.06f) return;
+        if (!Gecti(sonMenuSesi, 0.06f)) return;
         sonMenuSesi = Time.unscaledTime;
         Cal(ad, menu: true);
     }
+
+    // Sayfa kendisi odak verince (basıştan hemen sonra) çalmaz; fareyle gelinen seçenek odak da alırsa bir kez çalar
+    static void Gezinme()
+    {
+        if (!Gecti(sonMenuSesi, 0.15f) || !Gecti(sonGezinme, 0.03f)) return;
+        sonGezinme = Time.unscaledTime;
+        Cal(SesAdi.MenuGezin, menu: true);
+    }
+
+    // Farenin altındaki seçenek: düğme, kaydırıcı ya da ayar satırı. Satırdan kendi düğmesine geçiş ve düğmeden satırına dönüş ayrıca ses vermez
+    static void UzerineGel(VisualElement o)
+    {
+        while (o != null && !(o is Button || o is SliderInt || o.ClassListContains("satir"))) o = o.hierarchy.parent;
+        if (o == uzerindeki) return;
+        VisualElement eski = uzerindeki;
+        uzerindeki = o;
+        if (o == null || !o.enabledInHierarchy || eski != null && o.Contains(eski) || eski != null && eski.Contains(o) && !Gecti(sonGezinme, 0.15f)) return;
+        Gezinme();
+    }
+
+    // Kaydırıcı: sürüklerken yolun her 1/25'inde, tek tek basarken her adımda bir tırtık; sağa gittikçe incelir
+    static void Kaydir(SliderInt k)
+    {
+        float oran = Mathf.InverseLerp(k.lowValue, k.highValue, k.value);
+        if (k == sonKaydirici && (!Gecti(sonKaydirma, 0.04f) || !Gecti(sonKaydirma, 0.1f) && Mathf.Abs(oran - sonOran) < 0.04f)) return;
+        sonKaydirici = k;
+        sonOran = oran;
+        sonKaydirma = Time.unscaledTime;
+        Cal(SesAdi.Kaydirma, 1f, Mathf.Lerp(0.85f, 1.2f, oran), menu: true);
+    }
+
+    // Oyun yeniden başlayınca zaman geriye döner; o da geçmiş sayılır
+    static bool Gecti(float son, float sure) => Time.unscaledTime < son || Time.unscaledTime - son >= sure;
 }

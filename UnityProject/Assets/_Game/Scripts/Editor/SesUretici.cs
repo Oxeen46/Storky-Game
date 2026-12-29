@@ -78,11 +78,14 @@ public class SesUretici : EditorWindow
             foreach (var t in SesTarifleri.Hepsi)
             {
                 var y = new string[t.Value.cesit];
+                var x = new float[y.Length][];
+                int tohum = (int)t.Key + (t.Key < SesAdi.SuyaDusme ? 1 : 2);     // aradan bir ses çıktı; ötekilerin tohumu, yani sesi değişmesin
+                for (int c = 0; c < y.Length; c++) x[c] = t.Value.uret(c, new SesSentezi(t.Value.sure, tohum * 1000 + c));
+                Esitle(x);
                 for (int c = 0; c < y.Length; c++)
                 {
-                    float[] x = t.Value.uret(c, new SesSentezi(t.Value.sure, ((int)t.Key + 1) * 1000 + c));
                     y[c] = Klasor + "/" + t.Key + (y.Length > 1 ? "_" + (c + 1) : "") + ".wav";
-                    WavYaz(y[c], x);
+                    WavYaz(y[c], x[c]);
                     kullanilan.Add(Path.GetFileName(y[c]));
                 }
                 yollar[t.Key] = y;
@@ -121,6 +124,22 @@ public class SesUretici : EditorWindow
         EditorUtility.SetDirty(k);
         AssetDatabase.SaveAssets();
         return sesler.Count + " ses, " + kullanilan.Count + " dosya";
+    }
+
+    // Aynı sesin çeşitleri kulağa eşit yükseklikte gelsin (yoksa adımlar biri kısık biri yüksek sıralanır); tepe 0,95'i aşmaz
+    static void Esitle(float[][] x)
+    {
+        if (x.Length < 2) return;
+        float[] g = Array.ConvertAll(x, SesSentezi.Gurluk);
+        float hedef = 0f;
+        foreach (float a in g) hedef += Mathf.Log(a) / g.Length;
+        for (int c = 0; c < x.Length; c++)
+        {
+            float tepe = 1e-6f;
+            foreach (float s in x[c]) tepe = Mathf.Max(tepe, Mathf.Abs(s));
+            float k = Mathf.Min(Mathf.Exp(hedef) / g[c], 0.95f / tepe);
+            for (int i = 0; i < x[c].Length; i++) x[c][i] *= k;
+        }
     }
 
     // Kısa sesler açılışta çözülür (gecikmesiz), döngüler sıkışık durur. MP3 kullanılmaz: Unity'de 0,05 sn geç başlar

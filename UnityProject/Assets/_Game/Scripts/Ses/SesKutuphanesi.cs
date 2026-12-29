@@ -7,7 +7,8 @@ public enum SesAdi
 {
     MenuGezin, MenuOnay, MenuGeri, Sayac, Bildirim, Topla, Parilti, IsaretOdul, IsaretTamam, Olmadi,
     AdimSert, AdimYumusak, KanatVurus, Konma, Carpma, Damga, Pat, Kagit, Belirme, KundakAl,
-    UcusRuzgari, TermikRuzgar, Hisim, SuyaDusme, SuSicrama, SuSiyirma
+    UcusRuzgari, TermikRuzgar, SuyaDusme, SuSicrama, SuSiyirma,
+    MenuYumusak, Kaydirma, Ileri, KapiAc, KapiKapan, FrenKanat
 }
 
 // Efektlerin klipleri ve çalma ayarları. Klipler kodla üretilir (Editor/SesUretici.cs); düzeyler burada elle değiştirilebilir.
