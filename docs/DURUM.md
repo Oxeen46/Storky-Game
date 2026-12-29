@@ -16,7 +16,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, test paneli (F6; son sürümde yok), konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Oturum 50'de Safa'nın notlarıyla elden geçti; Safa on ana görevi Oturum 51'de oynadı; süre, zorluk ve akış notları düzeltme listesinde. |
-| Ses | 26 efekt oyunda, hepsi Unity içinde kodla üretildi (87 dosya, `Assets/_Game/Sesler/`); Safa'nın dinlemesini bekliyor. Dinleme ve düzey: Unity menüsü **Storky > Sesler**. Homurtu, bebek, yorulma ve müzik yok. |
+| Ses | 31 efekt oyunda, hepsi Unity içinde kodla üretildi (109 dosya, `Assets/_Game/Sesler/`). Safa'nın ilk dinleme notları işlendi (menü, kapı, fren, çizgi roman tuşu eklendi; adım, rüzgâr, kundak yumuşadı; tiz vuuş kalktı); ikinci dinlemesini bekliyor. Dinleme ve düzey: Unity menüsü **Storky > Sesler**. Ortam, homurtu, bebek ve müzik yok. |
 
 ## Sıradaki işler
 
@@ -31,10 +31,12 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 1. **Görev ve hikâyenin oyuna bağlanması:** kuruldu; Safa'nın denemesi ve düzeltmeler kaldı.
 2. **Ses ve müzik** (Safa, Oturum 52: üretilen ve bulunan hiçbir sesi beğenmedi; efektler kodla yapılsın):
-   - **Efektler:** 26 ses oyunda. Tarifler `Scripts/Editor/SesTarifleri.cs`, sentez `SesSentezi.cs`, üretim ve dinleme penceresi `SesUretici.cs` (Storky > Sesler), çalma `Scripts/Ses/`. Safa'nın notuna göre tarif değişir, "Hepsini yeniden üret" ile dosyalar yenilenir. Neon'un zayıf bulduğu: su yüzünde kayma, çim adımı.
-   - **Yok:** homurtu (konuşma), bebek, yorulma, müzik. Yönü Safa'yla konuşulacak. Konuşma hece değil homurdanma olur, kısa parçalar yazı akarken dizilir. Müzikte Gemini bırakıldı, hazır parçalar da beğenilmedi.
+   - **Efektler:** 31 ses oyunda. Tarifler `Scripts/Editor/SesTarifleri.cs`, sentez `SesSentezi.cs`, üretim ve dinleme penceresi `SesUretici.cs` (Storky > Sesler), çalma `Scripts/Ses/`. Safa'nın notuna göre tarif değişir, "Hepsini yeniden üret" ile dosyalar yenilenir. Düzey ham sese değil kulağa göre ölçülür (A eğrisi, 180 Hz altı kesik). Neon'un zayıf bulduğu: fren çırpışı ve kapı açılışı.
+   - **Yeni efekt listesi (müziksiz):** `Others/Storky-Others/Ses/Storky_Efekt_Listesi.html`; 170 eksik ses, her birinin yeri, çalma anı, süresi, gürlük ailesi, tarifi ya da fal isteği yazılı. Kaynağı `Ses/EfektListesi/*.txt`, sayfayı `kur.py` yazar. **Safa'nın bakışını bekliyor.** Önerilen sıra: 1. öncelikli 40 kod sesi ve bağlama işleri, 6 sesle fal denemesi (~0,25 $), sonra kalan fal sesleri (toplam ~5 $; kredi yok). Mirelo'nun ticari kullanım koşulu doğrulanmadı.
+   - Listede "kısılmalı" yazan 5 ses (Bildirim, Topla, Carpma, SuSiyirma, TermikRuzgar) Safa onaylarsa kısılacak.
+   - **Müzik:** Gemini bırakıldı, hazır parçalar da beğenilmedi; yönü Safa'yla konuşulacak.
    - KARARLAR "Ses üretimi" satırı eski (fal ve Gemini); Safa'nın onayıyla güncellenecek.
-   - Eski denemeler `Others/Storky-Others/Ses/` içinde. fal kredisi bitti.
+   - Eski denemeler `Others/Storky-Others/Ses/` içinde.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
 
 ## Alınacak kararlar
