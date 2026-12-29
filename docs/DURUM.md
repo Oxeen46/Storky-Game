@@ -30,7 +30,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 ## Yol haritası (Safa, Oturum 42)
 
 1. **Görev ve hikâyenin oyuna bağlanması:** kuruldu; Safa'nın denemesi ve düzeltmeler kaldı.
-2. **Ses ve müzik** (en sonda, son rötuşlardan hemen önce; Safa, Oturum 51): liste ve üretim istekleri hazır, üretim Safa'nın seçimini bekliyor (`Others/Storky-Others/Ses/`). Efekt ve konuşma fal, müzik Gemini uygulaması (`Storky_Muzik_Uretimi.html`). Müzik sakin arka plan oyun müziği olacak; ilk istekler fazla masalsı ve öne çıkan bulundu (Safa, Oturum 52). Üretim betiği yok, seçimden sonra yazılacak. fal kredisi bitti; üretimden önce Safa yükler.
+2. **Ses ve müzik** (en sonda, son rötuşlardan hemen önce; Safa, Oturum 51): liste ve üretim istekleri hazır, üretim Safa'nın seçimini bekliyor (`Others/Storky-Others/Ses/`). Efekt ve konuşma fal, müzik Gemini uygulaması (`Storky_Muzik_Uretimi.html`). Müzik sakin arka plan oyun müziği olacak; ilk istekler fazla masalsı ve öne çıkan bulundu (Safa, Oturum 52). Efektlerde ilk test beğenilmedi (fazla gerçekçi; Safa, Oturum 52): ikinci test stilize ve komik, Storky lastik/kumaş/tahta, ödül ve menü sesleri büro eşyası, dünya sesleri sade. Ham sesler Safa'ya verilmeden kesilip işlenir (`Ses/Araclar/isle.py`). Test onaylanınca `SesListesi.json`'daki efekt istekleri bu dile göre yeniden yazılacak. fal kredisi bitti; üretimden önce Safa yükler.
 3. **Son rötuşlar:** grafik kademeleri (Yüksek / Orta / Düşük), F4 hata bildiriminin kaldırılması ([TEKNIK](TEKNIK.md) bölüm 7), IL2CPP derlemesi, ışınlanmanın kapatılması.
 
 ## Alınacak kararlar
