@@ -4,6 +4,7 @@ using UnityEngine.Rendering;
 
 // Ribbon Snake (Sunny Lagoon): eski telefonlardaki yılan oyunu. Storky kare alanda, sabit yükseklikte oyunun kendi dönüşüyle uçar (surucu);
 // R2 hızlandırır. Arkasındaki kurdele her elmada uzar; beş elmada bir 4 saniyelik altın elma (3 puan) çıkar. Kurdeleye ya da kenara değince oyun biter.
+// Dönüş bu oyunda biraz daha hassastır; kenar uyarısı yalnızca sınıra yakın ve dışarı doğru uçarken yumuşakça belirir.
 public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
 {
     // Alan
@@ -24,6 +25,17 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
     [SerializeField] float enCokHiz = 22f;
     [Tooltip("R2 basılıyken hız çarpanı ve o hıza geçiş (çarpan/sn).")]
     [SerializeField] float itmeCarpani = 1.55f, itmeGecisi = 2.2f;
+    [Tooltip("Dönüş hassasiyeti: oyunun kendi dönüşünün (çubuk ve Air Roll) katı; yalnızca bu oyunda.")]
+    [SerializeField] float donusCarpani = 1.25f;
+
+    // Sınır uyarısı
+    [Header("Sınır uyarısı")]
+    [Tooltip("Uyarının başladığı ve tam güce çıktığı sınıra uzaklık (m).")]
+    [SerializeField] Vector2 uyariMesafesi = new Vector2(6f, 2f);
+    [Tooltip("En güçlü hâlinde ekran kızarması ve sınır çizgisinin kırmızıya kayması (0-1).")]
+    [SerializeField, Range(0f, 1f)] float uyariKizarmasi = 0.4f, uyariRengi = 0.7f;
+    [Tooltip("Uyarının belirme ve kaybolma hızı (1/sn).")]
+    [SerializeField] float uyariBelirme = 2.5f, uyariSonme = 5f;
 
     // Kurdele ve elma
     [Header("Kurdele ve elma")]
@@ -86,7 +98,7 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
     bool kuruldu, oynaniyor, carpti;
     string puanYazisi = "0";
     AudioSource ipSesi;
-    float ipHedefi;
+    float ipHedefi, uyari;
 
     // Kurulum
     public override void Kur()
@@ -281,7 +293,9 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         pitch = 0f;
         if (oynaniyor)
         {
+            float oncekiYaw = yaw;
             KendiDonusu(dt, ref yaw, ref yatis);
+            yaw = oncekiYaw + (yaw - oncekiYaw) * donusCarpani;
             itme = Mathf.MoveTowards(itme, giris.Itme ? itmeCarpani : 1f, itmeGecisi * dt);
             ucusHizi = hiz * itme;
             konum += Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * (ucusHizi * dt);
@@ -560,18 +574,26 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         ekran.PuanVer("mini.2.sayac", puanYazisi);
         ekran.HedefVer(AltinVar ? "mini.2.hedefAltin" : "mini.2.hedef", (AltinVar ? altinYeri : elmaYeri) + Vector3.up * 2f);
 
-        // kenara yaklaşıp ona doğru uçarken ekran kızarır, sınır hızlı yanıp söner
+        // sınıra yaklaşıp ona doğru uçarken ekran hafifçe kızarır ve sınır yumuşakça kırmızıya döner; içe dönünce söner
         Vector3 fark = leylek.transform.position - merkez;
-        Vector3 disari = Mathf.Abs(fark.x) > Mathf.Abs(fark.z) ? new Vector3(Mathf.Sign(fark.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(fark.z));
-        float yonelme = Mathf.Clamp01(Vector3.Dot(Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.forward, disari) * 2f);
-        float tehlike = Mathf.InverseLerp(12f, 3f, KenaraUzaklik(leylek.transform.position)) * yonelme;
-        ekran.KenarVer(oynaniyor ? tehlike * 0.8f : 0f);
-        ipHedefi = tehlike;
+        Vector3 ileri = Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.forward;
+        float tehlikeX = KenarTehlikesi(fark.x, ileri.x), tehlikeZ = KenarTehlikesi(fark.z, ileri.z);    // iki kenar ayrı: köşede de doğru
+        float tehlike = Mathf.Max(tehlikeX, tehlikeZ);
+        uyari = Mathf.MoveTowards(uyari, oynaniyor ? tehlike : 0f, (tehlike > uyari ? uyariBelirme : uyariSonme) * Time.deltaTime);
+        ekran.KenarVer(oynaniyor ? uyari * uyariKizarmasi : 0f);
+        ipHedefi = uyari;
         if (ipSesi != null && tehlike > 0f)     // sınırın olduğu kulak, Storky'nin yönüne göre
+        {
+            Vector3 disari = tehlikeX > tehlikeZ ? new Vector3(Mathf.Sign(fark.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(fark.z));
             ipSesi.panStereo = Vector3.Dot(Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.right, disari) >= 0f ? 0.7f : -0.7f;
-        Color renk = Color.Lerp(halkaRengi, kirmizi, tehlike) * (1.15f + 0.2f * Mathf.Sin(Time.time * (3f + 9f * tehlike)));
+        }
+        Color renk = Color.Lerp(halkaRengi, kirmizi, uyari * uyariRengi) * 1.15f;
         foreach (MeshRenderer s in sinirlar) Boya(s, renk, 0);
     }
+
+    // Bir eksendeki kenar: yakınlık × o kenara doğru yönelme (kenardan uzaklaşırken 0)
+    float KenarTehlikesi(float fark, float ileri) =>
+        Mathf.InverseLerp(uyariMesafesi.x, uyariMesafesi.y, yariKenar - Mathf.Abs(fark)) * Mathf.Clamp01(ileri * Mathf.Sign(fark) * 2f);
 
     static float Yatay(Vector3 v) => new Vector2(v.x, v.z).magnitude;
 }

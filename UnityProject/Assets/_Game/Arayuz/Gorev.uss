@@ -112,7 +112,7 @@
     background-color: rgba(18, 21, 33, 0.62);
     font-size: 40px;
     letter-spacing: 2px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 214, 72);
 }
 
@@ -140,7 +140,7 @@
 .gv-bildirim .gv-bildirim-ad {
     font-size: 120px;
     letter-spacing: 4px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 222, 122);
     -unity-text-outline-width: 4px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -191,7 +191,7 @@
     margin-top: -4px;
     font-size: 108px;
     letter-spacing: 5px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 214, 72);
     -unity-text-outline-width: 3px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -214,7 +214,7 @@
 .gv-sonraki .gv-sonraki-ust {
     font-size: 21px;
     letter-spacing: 2px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 214, 72);
 }
 
@@ -314,7 +314,7 @@
     background-color: rgb(255, 214, 72);
     font-size: 40px;
     letter-spacing: 2px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(18, 21, 33);
 }
 
@@ -356,7 +356,7 @@
     align-self: center;
     font-size: 58px;
     letter-spacing: 3px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 250, 236);
     -unity-text-outline-width: 3px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -408,7 +408,7 @@
 .gv-altyazi .gv-altyazi-ad {
     margin-right: 18px;
     font-size: 32px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 214, 72);
 }
 
@@ -437,7 +437,7 @@
     background-color: rgba(255, 250, 236, 0.92);
     font-size: 130px;
     letter-spacing: 6px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(214, 52, 38);
 }
 
@@ -450,7 +450,7 @@
     height: 120px;
     -unity-text-align: middle-center;
     font-size: 104px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 250, 236);
     -unity-text-outline-width: 4px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -516,7 +516,7 @@
 .gv-puan .gv-puan-sayi {
     font-size: 68px;
     letter-spacing: 3px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 214, 72);
 }
 
@@ -533,7 +533,7 @@
     margin-left: 14px;
     font-size: 52px;
     letter-spacing: 2px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 250, 236);
     -unity-text-outline-width: 3px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -570,7 +570,7 @@
     margin-bottom: 8px;
     font-size: 54px;
     letter-spacing: 3px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 250, 236);
     -unity-text-outline-width: 3px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -580,7 +580,7 @@
     padding: 10px 44px 14px 44px;
     font-size: 72px;
     letter-spacing: 3px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     -unity-text-align: middle-center;
     color: rgb(18, 21, 33);
     border-width: 5px;
@@ -598,7 +598,7 @@
     -unity-text-align: middle-center;
     font-size: 170px;
     letter-spacing: 6px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 214, 72);
     -unity-text-outline-width: 5px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -628,6 +628,6 @@
     margin-top: 14px;
     font-size: 110px;
     letter-spacing: 5px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 214, 72);
 }

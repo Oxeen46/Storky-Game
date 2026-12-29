@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Roll With It: kanyon koridoru (Safa, Oturum 51: baştan yapıldı). Denizin ortasında kapalı bir halka kanyon vardır; engelleri baştan dizilidir ve hiç değişmez.
-// Storky sabit yükseklikte, oyunun kendi dönüşü ve kendi kamerasıyla serbestçe uçar. İlerledikçe hızlanır, engeller sıklaşır ve zorlaşır.
+// Roll With It: kanyon koridoru (Safa, Oturum 51: baştan yapıldı). Denizin ortasında kapalı bir halka kanyon vardır; oyuncu tur görmez, yalnızca mesafe.
+// Engeller önde, görünmeyen uzaklıkta dizilir: baştaki alıştırma sırasından sonra düzenler karışık ve aynalı gelir, her oyun ve her geçiş farklıdır.
+// Storky sabit yükseklikte, oyunun kendi dönüşü ve kendi kamerasıyla serbestçe uçar. İlerledikçe hızlanır, engeller sıklaşır, geçişler daralır, sallar hızlanır.
 // Engele çarpmak da iki yandaki bayraklı ipi geçmek de yanmaktır. Puan, parkur boyunca gidilen yoldur (m).
 // Orta çizginin formülü Kaynak/Blender/GorevEsya.py "koridor_orta" ile AYNIDIR: biri değişirse öbürü de değişir, kanyon yeniden üretilir.
 public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
@@ -16,22 +17,45 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     [SerializeField] float koridorYari = 14.5f, kenarUyarisi = 3.5f;
     [Tooltip("Storky başlangıç kapısının bu kadar gerisinde bekler; ilk engel kapıdan bu kadar sonradır (m).")]
     [SerializeField] float baslangicPayi = 45f, ilkEngel = 85f;
+    [Tooltip("Engeller bu kadar ileriye kadar dizilir; başlangıç kapısı bu kadar geride kalınca kaldırılır (m).")]
+    [SerializeField] float dizilisUfku = 700f, kapiGizlenir = 90f;
 
     [Header("Hız")]
-    [Tooltip("Hız yolla artar: v² = başlangıç² + 2 · ivme · yol (m/s, m/s²).")]
-    [SerializeField] float hizBasi = 16f, hizSonu = 38f, ivme = 0.115f;
+    [Tooltip("Hız yolla artar: v² = başlangıç² + 2 · ivme · yol (m/s, m/s²). 22'den 45'e yaklaşık 2000. metrede.")]
+    [SerializeField] float hizBasi = 22f, hizSonu = 45f, ivme = 0.385f;
 
     // Ayarlar: dizilişin adaleti
     [Header("Engeller")]
     [Tooltip("İki sıra arası en az süre: başta ve en hızlıyken (sn).")]
-    [SerializeField] Vector2 ritim = new Vector2(2.1f, 0.95f);
+    [SerializeField] Vector2 ritim = new Vector2(1.45f, 0.75f);
     [Tooltip("Görüp karar verme süresi (sn) ve yana geçişte sayılan dönüş hızı: başta ve en hızlıyken (derece/sn).")]
     [SerializeField] float tepkiSuresi = 0.45f;
-    [SerializeField] Vector2 sayilanDonus = new Vector2(34f, 85f);
+    [SerializeField] Vector2 sayilanDonus = new Vector2(42f, 90f);
     [Tooltip("Düzenler arasındaki nefes payı (sn) ve geniş boşluklara fazladan sütun konmaya başlanan yol (m).")]
-    [SerializeField] float nefes = 1.1f, fazladanBaslar = 1200f;
+    [SerializeField] float nefes = 0.6f, fazladanBaslar = 350f;
+    [Tooltip("Ortasına sütun konacak boşluk genişliği: başta ve daralma bitince (m).")]
+    [SerializeField] Vector2 fazladanBosluk = new Vector2(14.5f, 12f);
+
+    [Header("Daralma")]
+    [Tooltip("Geçişler bu yol aralığında daralır (m).")]
+    [SerializeField] Vector2 daralmaYolu = new Vector2(400f, 2200f);
+    [Tooltip("En sonda duvarların geçide doğru fazladan uzadığı ve kemer geçidinin iki yandan daraldığı pay (m).")]
+    [SerializeField] float duvarDaralmasi = 2f, kemerDaralmasi = 1.2f;
+
+    [Header("Hareketli engel")]
+    [Tooltip("Bu yoldan sonra tek duran kalın sütunların yerine bu oranda sal gelir; o salın gezme payı (m).")]
+    [SerializeField] float salCogalir = 500f;
+    [SerializeField, Range(0f, 1f)] float salOrani = 0.65f;
+    [SerializeField] float ekSalGenligi = 5f;
+    [Tooltip("Salın yana en yüksek hızı: başta ve sonda (m/s), bu hızlanmanın yol aralığı (m).")]
+    [SerializeField] Vector2 salHizi = new Vector2(5.5f, 9.5f);
+    [SerializeField] Vector2 salHizlanma = new Vector2(800f, 2500f);
+
+    [Header("Çarpışma")]
     [Tooltip("Çarpışmada Storky'nin yarıçapı (m); kanat uçları sayılmaz.")]
     [SerializeField] float govde = 0.65f;
+    [Tooltip("Sıyırmalar bağışlanır: çarpışma gövdeden bu kadar içeriden sayılır (m). Geçilebilirlik hesabı bunu saymaz.")]
+    [SerializeField] float bagis = 0.25f;
 
     [Header("Ses")]
     [Tooltip("Engelin bu kadar yakınından geçince vuuş duyulur (gövdeyle engel arası, m).")]
@@ -39,15 +63,17 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     [Tooltip("Hız sesi her bu kadar metrede bir, yarım ses yukarıdan çalar.")]
     [SerializeField, Min(1f)] float hizKademesiYolu = 250f;
 
-    // Engeller: yarı en ve yarı derinlik uçuş yüksekliğindeki ölçülerdir
+    // Engeller: yarı en ve yarı derinlik uçuş yüksekliğinde görünen ölçülerdir (GorevEsya.py modelleri)
     public enum Tur { Sutun, KalinSutun, Duvar, Kemer, Sal }
     static readonly string[] kaliplar = { "KoridorSutun01", "KoridorSutun02", "KoridorDuvar01", "KoridorKemer01", "KoridorSal01" };
-    static readonly float[] yariEn = { 2.5f, 4.3f, 24f, 5.5f, 4.5f }, yariDerin = { 2.5f, 4.3f, 2.1f, 2.3f, 0.8f };
+    static readonly float[] yariEn = { 2.4f, 4.2f, 24f, 5.5f, 4.2f }, yariDerin = { 2.4f, 4.2f, 1.7f, 1.8f, 0.35f };
+    const float carpmaAdimi = 0.4f;         // hızlıyken ince engel iki kare arasından kaçmasın (m)
 
     public struct Parca
     {
         public Tur tur;
         public float x, yon, genlik;        // yana yer (sağ artı), duvarın gittiği yan, salın gidip geldiği pay (m)
+        public float dar, hizi;             // kemer geçidinin daralma payı (m), salın en yüksek yan hızı (m/s)
         public Parca Ayna() { Parca p = this; p.x = -x; p.yon = -yon; return p; }
     }
 
@@ -73,10 +99,12 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         new[] { Sr(B(-7f), S(4f)), Sr(S(-11f), S(-1f), B(9f)), Sr(S(-6f), S(5f)), Sr(B(0f)) },                                      // 8 sık orman
         new[] { Sr(L(-3f, 7f)), Sr(L(3f, 7f)), Sr(S(-11f), L(4f, 5f)), Sr(L(0f, 9f)) },                                             // 9 sal geçidi
         new[] { Sr(Sol(2f)), Sr(K(-4f)), Sr(B(-3f), S(9f)), Sr(L(0f, 8f)), Sr(Sag(-3f)) },                                          // 10 hepsi bir arada
+        new[] { Sr(Sag(-6f)), Sr(Sol(6f)), Sr(Sag(-5f)) },                                                                          // 11 keskin makas
+        new[] { Sr(L(-4f, 6f)), Sr(Sol(3f)), Sr(L(4f, 6f)), Sr(Sag(-3f)) },                                                         // 12 sal ve duvar
     };
-    // Düzenlerin sırası; eksi olan aynadan (sağ ile sol yer değişir). Biter bitmez tekrar bölümü sürer
-    static readonly int[] akis = { 0, 1, 2, 3, -1, 4, 5, 2, 6, -3, 7, 4, 8, -5, 9, 10 };
-    static readonly int[] tekrar = { -6, 8, 5, -9, 7, -10, 6, -8, -5, 9, -7, 10 };
+    // Baştaki alıştırma sırası; bitince karışık havuzdan çekilir (keskin ve hareketli düzenler havuzda iki kez)
+    static readonly int[] akis = { 0, 1, 5, 4, 7, 3, 11, 6, 12 };
+    static readonly int[] havuzDuzenleri = { 3, 4, 5, 5, 6, 7, 8, 9, 9, 10, 11, 11, 12, 12 };
 
     public class Sira
     {
@@ -89,10 +117,13 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     // Sahne
     readonly Stack<Transform>[] havuz = new Stack<Transform>[5];
     readonly List<Sira> siralar = new List<Sira>();
+    GameObject kapiNesnesi;
+    Vector3 kemerOlcegi = Vector3.one;
 
     // Durum
     bool kuruldu, basladi, carpti;
-    int duzen, satir, tur;                  // sıradaki düzen, onun satırı, bitirilen tur
+    int duzen, satir;                       // sıradaki düzen ve onun satırı
+    int secilen, aynaYonu = 1;              // şu an dizilen düzen ve aynalı mı
     float yol, enIleri, yan, gecen, dusmeHizi, geriHizi, kizarma, puanZamani, donusYaw;
     Vector3 donusYeri;
     Sira son;
@@ -175,7 +206,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
             foreach (MeshRenderer r in Koy("KanyonParkuru" + i.ToString("00"), merkez, 0f).GetComponentsInChildren<MeshRenderer>())
                 r.forceMeshLod = 0;     // parçaların birleşme yerleri uzakta da kapalı kalsın
         Nokta(0f, out Vector3 kapi, out Vector3 yon);
-        Koy("KoridorKapi01", merkez + kapi, Aci(yon));
+        kapiNesnesi = Koy("KoridorKapi01", merkez + kapi, Aci(yon));
         for (int i = 0; i < havuz.Length; i++) havuz[i] = new Stack<Transform>();
         Doldur();
 
@@ -224,16 +255,16 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         KendiDonusu(dt, ref yaw, ref yatis);
         konum += Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * (hiz * dt);
         konum.y = merkez.y + yukseklik;
-        float oncekiYol = yol;
+        float oncekiYol = yol, oncekiYan = yan;
         yol = Izdusum(konum - merkez, yol, out yan);
         enIleri = Mathf.Max(enIleri, yol);
         Puan = Mathf.Max(0, (int)enIleri);
         if (Time.time >= puanZamani) PuanYaz();
-        if (enIleri >= (tur + 1) * uzunluk) ekran.Buyuk(string.Format(Metinler.Al("mini.1.tur"), ++tur + 1), 1.2f);
+        if (kapiNesnesi.activeSelf && enIleri > kapiGizlenir) kapiNesnesi.SetActive(false);   // kapı bir daha görünmesin: tur belli olmaz
         Doldur();
 
         if (Mathf.Abs(yan) > koridorYari - 0.5f) { Yan("mini.1.disari"); return; }
-        if (CarpanVar(yol, yan)) { Yan("mini.1.carpti"); return; }
+        if (CarpanVar(oncekiYol, oncekiYan, yol, yan)) { Yan("mini.1.carpti"); return; }
         YakinGecisDinle(oncekiYol, yol);
         int kademe = (int)(Puan / hizKademesiYolu);
         if (kademe > hizKademesi)
@@ -262,7 +293,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
             if (r.s <= once) continue;
             foreach (Parca p in r.parcalar)
             {
-                float dx = yan - Yeri(p, gecen), en = yariEn[(int)p.tur], pay, yon;
+                float dx = yan - Yeri(p, gecen), en = yariEn[(int)p.tur] - p.dar, pay, yon;
                 if (p.tur == Tur.Duvar) { pay = -dx * p.yon - govde; yon = p.yon; }
                 else if (p.tur == Tur.Kemer) { pay = en - govde - Mathf.Abs(dx); yon = Mathf.Sign(dx); }
                 else { pay = Mathf.Abs(dx) - en - govde; yon = -Mathf.Sign(dx); }
@@ -312,6 +343,15 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     }
 
     // ---- Çarpışma: parkurun kendi ölçüsünde (s, yan); kanyonun ve engellerin çarpışması kapalıdır, kamera zıplamaz
+    // İki kare arasındaki yol küçük adımlarla taranır
+    bool CarpanVar(float s0, float x0, float s1, float x1)
+    {
+        int adim = Mathf.Max(1, Mathf.CeilToInt(Mathf.Abs(s1 - s0) / carpmaAdimi));
+        for (int i = 1; i <= adim; i++)
+            if (CarpanVar(Mathf.Lerp(s0, s1, i / (float)adim), Mathf.Lerp(x0, x1, i / (float)adim))) return true;
+        return false;
+    }
+
     bool CarpanVar(float s, float x)
     {
         foreach (Sira r in siralar)
@@ -319,27 +359,28 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
             float ds = s - r.s;
             if (ds < -8f) break;
             if (ds > 8f) continue;
-            foreach (Parca p in r.parcalar) if (Degiyor(p, ds, x - Yeri(p, gecen))) return true;
+            foreach (Parca p in r.parcalar) if (Degiyor(p, ds, x - Yeri(p, gecen), govde - bagis)) return true;
         }
         return false;
     }
 
-    bool Degiyor(Parca p, float ds, float dx)
+    // yaricap: Storky'nin sayılan yarıçapı (çarpışmada bağışlamalı, diziliş hesabında tam gövde)
+    bool Degiyor(Parca p, float ds, float dx, float yaricap)
     {
-        float derin = yariDerin[(int)p.tur] + govde, en = yariEn[(int)p.tur];
+        float derin = yariDerin[(int)p.tur] + yaricap, en = yariEn[(int)p.tur] - p.dar;
         switch (p.tur)
         {
-            case Tur.Duvar: return Mathf.Abs(ds) < derin && dx * p.yon > -govde;
-            case Tur.Kemer: return Mathf.Abs(ds) < derin && Mathf.Abs(dx) > en - govde;
-            case Tur.Sal: return Mathf.Abs(ds) < derin && Mathf.Abs(dx) < en + govde;
-            default: return dx * dx + ds * ds < (en + govde) * (en + govde);
+            case Tur.Duvar: return Mathf.Abs(ds) < derin && dx * p.yon > -yaricap;
+            case Tur.Kemer: return Mathf.Abs(ds) < derin && Mathf.Abs(dx) > en - yaricap;
+            case Tur.Sal: return Mathf.Abs(ds) < derin && Mathf.Abs(dx) < en + yaricap;
+            default: return dx * dx + ds * ds < (en + yaricap) * (en + yaricap);
         }
     }
 
     // Salın o anki yeri; ötekiler durur
-    static float Yeri(Parca p, float zaman) => p.genlik > 0f ? p.x + p.genlik * Mathf.Sin(zaman * 5.5f / p.genlik + p.x) : p.x;
+    static float Yeri(Parca p, float zaman) => p.genlik > 0f ? p.x + p.genlik * Mathf.Sin(zaman * p.hizi / p.genlik + p.x) : p.x;
 
-    // ---- Diziliş: hep aynı sırayla, bir tur ilerisi hazır durur
+    // ---- Diziliş: görünmeyen uzaklığa kadar hazır durur, geride kalan kaldırılır
     void Doldur()
     {
         while (siralar.Count > 0 && siralar[0].s < yol - 45f)
@@ -348,7 +389,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
             siralar.RemoveAt(0);
             for (int i = 0; i < r.nesneler.Count; i++) { r.nesneler[i].gameObject.SetActive(false); havuz[(int)r.parcalar[i].tur].Push(r.nesneler[i]); }
         }
-        while (son == null || son.s < yol + Uzunluk - 220f)
+        while (son == null || son.s < yol + Mathf.Min(dizilisUfku, Uzunluk - 220f))
         {
             son = SiradakiSira(son, ref duzen, ref satir);
             siralar.Add(son);
@@ -362,54 +403,84 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         }
     }
 
-    // Düzen listesinden sıradaki satır: önceki satırın her boşluğundan yetişilecek kadar ileriye konur
+    // Yeni düzene geçiş: önce alıştırma sırası, sonra havuzdan bir öncekinden farklı rastgele düzen; her biri rastgele aynalı
+    void DuzenSec(int duzenNo)
+    {
+        if (duzenNo < akis.Length) secilen = akis[duzenNo];
+        else
+        {
+            int yeni = secilen;
+            while (yeni == secilen) yeni = havuzDuzenleri[Random.Range(0, havuzDuzenleri.Length)];
+            secilen = yeni;
+        }
+        aynaYonu = Random.value < 0.5f ? -1 : 1;
+    }
+
+    // Düzenden sıradaki satır: önceki satırın her boşluğundan yetişilecek kadar ileriye konur
     public Sira SiradakiSira(Sira once, ref int duzenNo, ref int satirNo)
     {
-        int d = duzenNo < akis.Length ? akis[duzenNo] : tekrar[(duzenNo - akis.Length) % tekrar.Length];
-        Parca[][] duzeni = duzenler[Mathf.Abs(d)];
+        if (satirNo == 0) DuzenSec(duzenNo);
+        Parca[][] duzeni = duzenler[secilen];
+        float oncekiS = once != null ? once.s : 0f, hiz = Hiz(oncekiS), zor = Mathf.InverseLerp(hizBasi, hizSonu, hiz);
+        float daralma = Mathf.InverseLerp(daralmaYolu.x, daralmaYolu.y, oncekiS);
+
         var r = new Sira();
-        foreach (Parca p in duzeni[satirNo])
+        foreach (Parca taban in duzeni[satirNo])
         {
-            r.parcalar.Add(d < 0 ? p.Ayna() : p);
+            Parca p = aynaYonu < 0 ? taban.Ayna() : taban;
+            // tek duran kalın sütunun yerine bazen gezen sal
+            if (p.tur == Tur.KalinSutun && duzeni[satirNo].Length == 1 && oncekiS > salCogalir && Random.value < salOrani) p = L(p.x, ekSalGenligi);
+            if (p.tur == Tur.Duvar) p.x -= p.yon * duvarDaralmasi * daralma;
+            if (p.tur == Tur.Kemer) p.dar = kemerDaralmasi * daralma;
+            if (p.tur == Tur.Sal) p.hizi = Mathf.Lerp(salHizi.x, salHizi.y, Mathf.InverseLerp(salHizlanma.x, salHizlanma.y, oncekiS));
+            r.parcalar.Add(p);
             r.derin = Mathf.Max(r.derin, yariDerin[(int)p.tur]);
         }
-        Bosluklar(r);
+        Bosluklar(r, 0f);
         bool ilkSatir = satirNo == 0;
         if (++satirNo >= duzeni.Length) { satirNo = 0; duzenNo++; }
         if (once == null) { r.s = ilkEngel; return r; }
 
-        float hiz = Hiz(once.s), zor = Mathf.InverseLerp(hizBasi, hizSonu, hiz);
         // ilerledikçe geniş boşlukların ortasına bir sütun daha
-        if (once.s > fazladanBaslar)
+        bool salli = r.parcalar.Exists(p => p.tur == Tur.Sal);
+        if (oncekiS > fazladanBaslar && !salli)
+        {
+            float genis = Mathf.Lerp(fazladanBosluk.x, fazladanBosluk.y, daralma);
             for (int i = 0; i < r.bosluklar.Count; i++)
             {
                 Vector2 b = r.bosluklar[i];
-                if (b.y - b.x < 14.5f || r.parcalar[0].tur == Tur.Sal) continue;
+                if (b.y - b.x < genis) continue;
                 r.parcalar.Add(S((b.x + b.y) * 0.5f));
                 r.derin = Mathf.Max(r.derin, yariDerin[(int)Tur.Sutun]);
-                Bosluklar(r);
+                Bosluklar(r, 0f);
                 break;
             }
-        // en kötü durumda yana ne kadar gitmek gerekir: her boşluğun ortasından yeni boşlukların en yakınına
-        float gerek = 0f;
-        foreach (Vector2 a in once.bosluklar)
-        {
-            float x = (a.x + a.y) * 0.5f, enYakin = 99f;
-            foreach (Vector2 b in r.bosluklar) enYakin = Mathf.Min(enYakin, x < b.x ? b.x - x + 1.5f : x > b.y ? x - b.y + 1.5f : 0f);
-            gerek = Mathf.Max(gerek, enYakin);
         }
+
+        // en kötü durumda yana ne kadar gitmek gerekir: her boşluğun ortasından yeni boşlukların en yakınına.
+        // Sallı sırada salın iki uçta ve ortada olduğu durumların en kötüsü alınır
+        float gerek = 0f;
+        for (int kayma = salli ? -1 : 0; kayma <= (salli ? 1 : 0); kayma++)
+        {
+            if (salli) Bosluklar(r, kayma);
+            foreach (Vector2 a in once.bosluklar)
+            {
+                float x = (a.x + a.y) * 0.5f, enYakin = 99f;
+                foreach (Vector2 b in r.bosluklar) enYakin = Mathf.Min(enYakin, x < b.x ? b.x - x + 1.5f : x > b.y ? x - b.y + 1.5f : 0f);
+                gerek = Mathf.Max(gerek, enYakin);
+            }
+        }
+        if (salli) Bosluklar(r, 0f);
+
         float donus = Mathf.Lerp(sayilanDonus.x, sayilanDonus.y, zor) * Mathf.Deg2Rad;
         float sure = Mathf.Max(Mathf.Lerp(ritim.x, ritim.y, zor), tepkiSuresi + 2f * Mathf.Sqrt(gerek / (hiz * donus)));
         if (ilkSatir) sure += nefes * Mathf.Lerp(1f, 0.25f, zor);
         r.s = once.s + once.derin + r.derin + hiz * sure;
-        // başlangıç kapısının önü ve arkası açık kalır
-        float kapida = Mathf.Repeat(r.s + 30f, Uzunluk);
-        if (kapida < 60f) r.s += 60f - kapida;
         return r;
     }
 
-    // Satırın geçilebilen aralıkları. Sal ortasındaymış gibi sayılır: gezerken bir yanı hep bundan geniştir
-    void Bosluklar(Sira r)
+    // Satırın geçilebilen aralıkları. kayma: sallar ortada (0) ya da gezme payının ucunda (-1, 1) sayılır
+    void Bosluklar(Sira r, float kayma)
     {
         const float adim = 0.25f;
         r.bosluklar.Clear();
@@ -417,7 +488,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         for (float x = -sinir; x <= sinir + adim; x += adim)
         {
             bool dolu = x > sinir;
-            foreach (Parca p in r.parcalar) dolu |= Degiyor(p, 0f, x - p.x);
+            foreach (Parca p in r.parcalar) dolu |= Degiyor(p, 0f, x - p.x - kayma * p.genlik, govde);
             if (!dolu && float.IsNaN(bas)) bas = x;
             if (!dolu || float.IsNaN(bas)) continue;
             if (x - bas > 2.5f) r.bosluklar.Add(new Vector2(bas, x - adim));
@@ -437,14 +508,16 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     {
         GameObject g = Koy(kaliplar[(int)tur], merkez, 0f);
         foreach (MeshRenderer r in g.GetComponentsInChildren<MeshRenderer>()) r.meshLodSelectionBias = -2f;
+        if (tur == Tur.Kemer) kemerOlcegi = g.transform.localScale;
         return g.transform;
     }
 
-    // Duvarın gövdesi kendi +x yönüne uzanır; sola giden duvar arkasını döner
+    // Duvarın gövdesi kendi +x yönüne uzanır; sola giden duvar arkasını döner. Daralan kemer yana doğru küçültülür
     void Yerlestir(Transform t, Parca p, float s, float zaman)
     {
         Nokta(s, out Vector3 orta, out Vector3 ileri);
         float sallanma = p.tur == Tur.Sal ? 0.12f * Mathf.Sin(zaman * 1.7f + p.x) : 0f;
+        if (p.tur == Tur.Kemer) t.localScale = Vector3.Scale(kemerOlcegi, new Vector3(1f - p.dar / yariEn[(int)Tur.Kemer], 1f, 1f));
         t.SetPositionAndRotation(merkez + orta + Sagi(ileri) * Yeri(p, zaman) + Vector3.up * sallanma, Quaternion.Euler(0f, Aci(ileri) + (p.yon < 0f ? 180f : 0f), sallanma * 14f));
     }
 

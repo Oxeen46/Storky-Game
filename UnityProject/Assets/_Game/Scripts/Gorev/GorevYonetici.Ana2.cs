@@ -6,11 +6,11 @@ using UnityEngine;
 public partial class GorevYonetici
 {
     // Ayarlar (süreler oynandıkça ayarlanır)
-    const float geceSuresi = 360f, vipSuresi = 150f, fizzSuresi = 90f;
+    const float geceSuresi = 300f, vipSuresi = 150f, fizzSuresi = 90f;
     static readonly string[] geceKapilari = { "Kapi7a", "Kapi7b", "Pano02", "Pano09", "Pano03", "Pano12" };
 
     bool sureDurur;                     // teslim sahnesinde süre işlemez
-    List<string> haritaKapilari;        // Görev 6'nın bekleyen kapıları; haritada hepsi görünür
+    List<string> haritaKapilari;        // Görev 6'da taşınan kundağın kapısı; haritada adıyla görünür
 
     // Görev 4 · Timmy'yi evine götür: ağır yük. Annesi evin içindedir, sesi içeriden gelir (Safa, Oturum 50)
     IEnumerator Gorev4()
@@ -156,7 +156,7 @@ public partial class GorevYonetici
         yaziBitis = Time.time + 12f;
     }
 
-    // Görev 6 · The Daisy'den altı kapı (sıra oyuncunun), sonra VIP
+    // Görev 6 · The Daisy'den altı kapı, sonra VIP. Her kundağın tek ve sabit adresi vardır (Safa, Oturum 52)
     void DaisyKur()
     {
         if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
@@ -174,29 +174,34 @@ public partial class GorevYonetici
         {
             float kalan = geceSuresi;
             Coroutine sayac = null;
-            var acik = new List<string>(geceKapilari);
+            int verilen = 0;
             sureDurur = false;
-            for (int i = 0; acik.Count > 0; i++)
+            while (verilen < geceKapilari.Length)
             {
-                Kundak k = KundakKoy("DaisyKundak" + (i % 2 + 1));
-                yield return KundakAl(k, "gorev.6.al", () => kalan <= 0f, i + 1, geceKapilari.Length);
+                Kundak k = KundakKoy("DaisyKundak" + (verilen % 2 + 1));
+                yield return KundakAl(k, "gorev.6.al", () => kalan <= 0f, verilen + 1, geceKapilari.Length);
                 if (kalan <= 0f) break;
                 sayac ??= StartCoroutine(GeriSay(() => kalan, v => kalan = v, 45f));
-                string kapi = null;
-                yield return KapiSec(acik, v => kapi = v, () => kalan <= 0f);
-                if (kapi == null) break;
+                string kapi = geceKapilari[verilen];
+                Transform t = Yer(kapi);
+                haritaKapilari = new List<string> { kapi };
+                ekran.AdresVer(AdresAnahtari(kapi));
+                GeceLambasi(t.position + t.forward * 1.9f - t.right * 0.7f + Vector3.up * 2.3f, 2.2f);
+                yield return Konul(Zemin(t.position + t.forward * 4.5f), "gorev.6.kapi", 4.5f, () => kalan <= 0f, geceKapilari.Length - verilen);
+                ekran.AdresVer(null);
+                if (kalan <= 0f) break;
                 sureDurur = true;
-                yield return KundakBirak(Yer(kapi).position, Yer(kapi).eulerAngles.y);
+                yield return KundakBirak(t.position, t.eulerAngles.y);
                 ekran.Damgala("gorev.teslim");
-                acik.Remove(kapi);
-                haritaKapilari = acik;
+                verilen++;
+                haritaKapilari = null;
                 sureDurur = false;
             }
             haritaKapilari = null;
             if (sayac != null) StopCoroutine(sayac);
             ekran.SureVer(null);
             ekran.KenarVer(0f);
-            if (acik.Count == 0) break;
+            if (verilen >= geceKapilari.Length) break;
             yield return Basarisiz("gorev.6.gec", DaisyKur);
         }
         yield return new WaitForSeconds(1.2f);
@@ -218,11 +223,16 @@ public partial class GorevYonetici
                 StopCoroutine(sayac);
                 StopCoroutine(fizz);
                 Fizzberry(false);
+                GizliHedef(null);
                 kamera.titreme = 0f;
                 ekran.GostergeVer(null);
                 ekran.SureVer(null);
                 ekran.KenarVer(0f);
             }
+            // Yalnızca bölge gösterilir: evi oyuncu arar. Kapısında ışık yanar, halka dibine gelince çıkar
+            Transform ev = Yer("Kapi7c");
+            GeceLambasi(ev.position + ev.forward * 2.6f + Vector3.up * 3f, 2.4f);
+            GizliHedef(new Vector3(3265f, 24f, 75f), 170f, null, true);
             yield return Teslim("Kapi7c", "gorev.6.vipTeslim", "adres.7c", Dur, "gorev.zamaninda", () => kalan <= 0f);
             if (kalan > 0f) break;
             Dur();
@@ -259,41 +269,6 @@ public partial class GorevYonetici
         ekran.GostergeVer(null);
         kamera.titreme = 0f;
         Fizzberry(false);
-    }
-
-    // Bekleyen kapılardan birine konulmasını bekler: bakılan yöndeki kapı gösterilir, çok yakındaki her zaman seçilir
-    IEnumerator KapiSec(List<string> acik, System.Action<string> sonuc, System.Func<bool> birak)
-    {
-        haritaKapilari = acik;
-        string secili = null;
-        float degisim = 0f;
-        while (!birak())
-        {
-            if (Serbest)
-            {
-                Vector3 p = leylek.transform.position, bak = Duz(kamera.transform.forward);
-                string iyi = null;
-                float enIyi = float.MaxValue;
-                foreach (string ad in acik)
-                {
-                    Vector3 d = Duz(Yer(ad).position - p);
-                    float puan = d.magnitude < 45f ? d.magnitude - 1000f : Vector3.Angle(bak, d) - (ad == secili ? 8f : 0f);
-                    if (puan < enIyi) { enIyi = puan; iyi = ad; }
-                }
-                // Hedef titremesin: yeni seçim kısa süre korunur
-                degisim -= Time.deltaTime;
-                if (iyi != secili && (degisim <= 0f || enIyi < -500f || !acik.Contains(secili))) { secili = iyi; degisim = 0.6f; ekran.AdresVer(AdresAnahtari(secili)); }
-                Transform k = Yer(secili);
-                Vector3 halka = Zemin(k.position + k.forward * 4.5f);
-                HedefGoster("gorev.6.kapi", halka, 2f, 4.5f, acik.Count);
-                if (Gec()) { TestYerde(halka); sonuc(secili); break; }
-                if (Yerde && Yatay(p - halka) < 4.5f && Mathf.Abs(p.y - halka.y) < 3f) { konmaIsareti.Parla(); sonuc(secili); break; }
-            }
-            yield return null;
-        }
-        ekran.AdresVer(null);
-        hedefYeri = null;
-        ekran.HedefVer(null, null);
     }
 
     static string AdresAnahtari(string kapi) => kapi.StartsWith("Pano") ? "adres.p" + kapi.Substring(4) : "adres." + kapi.Substring(4);

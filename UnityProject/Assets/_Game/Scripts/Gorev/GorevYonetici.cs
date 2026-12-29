@@ -137,6 +137,7 @@ public partial class GorevYonetici : MonoBehaviour
         GizliHedef(null);
         sureDurur = false;
         haritaKapilari = null;
+        YanlisAdresKapat();
         kamera.titreme = 0f;
         teslimKalibi = "BantKundagi01";
         teslimOlcegi = 1f;
@@ -304,7 +305,7 @@ public partial class GorevYonetici : MonoBehaviour
         if (eveGecildi) yield break;
         if (gece)
         {
-            yield return new WaitForSeconds(GorevEkrani.sonrakiSuresi);      // sıradaki görev yazısı da okunur
+            yield return new WaitForSeconds(GorevEkrani.eveGecis);
             while (IcMekanGecisi.Mesgul) yield return null;
             yield return Sabah();
         }
@@ -420,7 +421,7 @@ public partial class GorevYonetici : MonoBehaviour
             // Aranan ev: uzaktayken mahalle, yaklaşınca yalnızca yazı; halka dibine gelince belirir
             Vector3 p = leylek.transform.position;
             bool uzakta = Yatay(p - gizliBolge.Value) > gizliUzaklik;
-            hedefYeri = uzakta ? gizliBolge : null;
+            hedefYeri = uzakta || gizliHaritada ? gizliBolge : null;
             ekran.HedefVer(yazi, uzakta ? gizliBolge : null, degerler);
             if (halka > 0f && Vector3.Distance(p, yer) < gizliHalka) konmaIsareti.Goster(yer, halka); else konmaIsareti.Gizle();
             return true;
@@ -435,8 +436,10 @@ public partial class GorevYonetici : MonoBehaviour
     Vector3? gizliBolge;
     float gizliUzaklik;
     Func<bool> gizliGorunur;
-    void GizliHedef(Vector3? bolge, float uzaklik = 300f, Func<bool> gorunur = null)
+    bool gizliHaritada;         // bölgeye girince de haritada bölgenin işareti kalır
+    void GizliHedef(Vector3? bolge, float uzaklik = 300f, Func<bool> gorunur = null, bool haritada = false)
     {
+        gizliHaritada = haritada;
         gizliBolge = bolge;
         gizliUzaklik = uzaklik;
         gizliGorunur = gorunur;
@@ -467,9 +470,9 @@ public partial class GorevYonetici : MonoBehaviour
     }
 
     // Karakterin yanına gidip konuşmasını bekler; karakter yaklaşan Storky'ye döner
-    IEnumerator KonusmayaGit(Canli kim, string yazi, Func<bool> iceride = null)
+    IEnumerator KonusmayaGit(Canli kim, string yazi, Func<bool> iceride = null, bool selamlar = true)
     {
-        bool basildi = false, selam = false;
+        bool basildi = false, selam = !selamlar;
         var nokta = kim.gameObject.AddComponent<KonusmaNoktasi>();
         bekleyenNoktalar.Add(nokta);
         nokta.konus = () => basildi = true;

@@ -27,6 +27,7 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: M8a_01
       yer:
         serializedVersion: 2
@@ -47,6 +48,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: 64eb095bb1f594e49bf731fd452c3dcb, type: 3}
         birlikte: 0
+      sesler: []
     - ad: M8a_02
       yer:
         serializedVersion: 2
@@ -94,6 +96,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: 64eb095bb1f594e49bf731fd452c3dcb, type: 3}
         birlikte: 0
+      sesler: []
     - ad: Oyun
       yer:
         serializedVersion: 2
@@ -105,3 +108,4 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []

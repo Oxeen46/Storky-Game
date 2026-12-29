@@ -362,7 +362,10 @@ public partial class GorevYonetici
             case 6: yield return Konus(false, (janice, "m6.janice.1"), (null, "m6.s.1"), (janice, "m6.janice.2")); break;
             case 7: yield return Konus(false, (janice, "m7.janice.0"), (null, "m7.s.0")); break;
             case 8:
-                yield return Konus(false, (janice, "m8.janice.tut"), (null, "m8.s.1"), (omar, "m8.omar.1"), (janice, "m8.janice.kac"), (omar, "m8.omar.2"), (janice, "m8.janice.ag"));
+                // Neden uçtukları ve paraşüt oyuncu yakalamaya başlamadan anlatılır (Safa, Oturum 52)
+                yield return Sayfalar("M8_Patlama");
+                yield return Konus(false, (janice, "m8.janice.tut"), (null, "m8.s.1"), (omar, "m8.omar.1"), (janice, "m8.janice.kac"), (omar, "m8.omar.2"),
+                    (null, "m8.s.parasut"), (janice, "m8.janice.parasut"), (janice, "m8.janice.ag"));
                 break;
             case 9:
                 yield return Konus(false, (janice, "m8.janice.1"), (null, "m8.storky.1"), (janice, "m9.janice.1"), (null, "m8.storky.2"), (janice, "m8.janice.3"));
@@ -434,8 +437,10 @@ public partial class GorevYonetici
             Vector3 i = brosur.transform.position, yan = -brosur.transform.right * 0.80f + brosur.transform.forward * 0.12f;
             leylek.Yerlestir(Zemin(i + yan) + Vector3.up * 0.02f, Quaternion.LookRotation(-yan).eulerAngles.y);
             yield return Cekim(i - brosur.transform.forward * 0.75f + Vector3.up * 1.5f, i, 36f, 0.5f, false);
-            ekran.Altyazi("kisi.storky", "m2.s.ilan", 5f);
-            yield return new WaitForSeconds(5f);
+            ekran.Altyazi("kisi.storky", "m2.s.ilan", 4f);
+            yield return new WaitForSeconds(4.1f);
+            ekran.Altyazi("kisi.storky", "m2.s.ilan2", 4.4f);
+            yield return new WaitForSeconds(4.4f);
         }
         yield return Sayfalar("M3_Baba", () =>
         {
@@ -570,7 +575,7 @@ public partial class GorevYonetici
         yield return Takip(kuryeYolu2, true, () => StorkyKoy(dinle, 125f), v => kurye = v);
         var npc = kurye.GetComponent<LeylekNpc>();
         kurye.enabled = false;
-        yield return KonusmayaGit(npc, "gorev.3.depo");
+        yield return KonusmayaGit(npc, "gorev.3.depo", selamlar: false);
         Kundak kundak = null;
         yield return Sayfalar("M4_Yuzlesme", () =>
         {
@@ -596,7 +601,7 @@ public partial class GorevYonetici
         yield return Tamamlandi(3, true);
     }
 
-    // Gün batımında kurye görünür: kamera Storky'nin omzundan ona bakar, sonra yanına geçip fenerini gösterir; Simoné işi söyler
+    // Gün batımında kurye görünür: kamera Storky'nin omzundan ona bakar, sonra yanına geçip arkasına bakışını gösterir; Simoné işi söyler
     IEnumerator KuryeGoster(TakipKurye kurye, LeylekNpc patron)
     {
         giris.etkin = false;
@@ -608,7 +613,7 @@ public partial class GorevYonetici
             kamera.SahneyeGec(yer, kurye.transform.position, Mathf.Lerp(46f, 20f, Mathf.SmoothStep(0f, 1f, t / 1.6f)), t == 0f);
             yield return null;
         }
-        kurye.fenerGoster = true;
+        kurye.bakisGoster = true;
         for (float t = 0f; t < 3.4f; t += Time.deltaTime)
         {
             Transform k = kurye.transform;
@@ -616,7 +621,7 @@ public partial class GorevYonetici
             kamera.SahneyiTasi(goz, Quaternion.LookRotation(bak - goz), 48f, true);
             yield return null;
         }
-        kurye.fenerGoster = false;
+        kurye.bakisGoster = false;
         SahneyiBirak();
         kamera.IsinlanmayaUy(YonBul(Duz(kurye.transform.position - leylek.transform.position)));
     }

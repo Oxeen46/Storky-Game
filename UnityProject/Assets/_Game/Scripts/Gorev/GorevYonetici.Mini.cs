@@ -11,14 +11,15 @@ public partial class GorevYonetici
     // Sıra kayıttaki rekor sırasıdır. Madalya puanları: bronz, gümüş, altın
     static readonly (Vector3 bayrak, float yon, Type oyun, int[] madalya)[] miniler =
     {
-        (new Vector3(-1752f, 0f, 962f), 330f, typeof(MiniDart), new[] { 150, 250, 350 }),
-        (new Vector3(-3228f, 0f, -1178f), 30f, typeof(MiniKoridor), new[] { 500, 1200, 2500 }),
+        (new Vector3(-1752f, 0f, 962f), 330f, typeof(MiniDart), new[] { 120, 200, 280 }),
+        (new Vector3(-3228f, 0f, -1178f), 30f, typeof(MiniKoridor), new[] { 800, 1800, 3200 }),
         (new Vector3(632f, 0f, -668f), 205f, typeof(MiniKurdele), new[] { 8, 16, 25 }),
-        (new Vector3(2338f, 0f, 1160f), 180f, typeof(MiniTop), new[] { 10, 18, 26 }),
+        (new Vector3(2338f, 0f, 1160f), 180f, typeof(MiniTop), new[] { 12, 24, 40 }),
     };
     static readonly string[] madalyaKisileri = { null, "kisi.janice", "kisi.omar", "kisi.pip" };
 
     MiniOyun mini;
+    public bool MiniOynaniyor => mini != null;
 
     void MinileriEkle(List<Is> l)
     {
@@ -80,6 +81,25 @@ public partial class GorevYonetici
         AdVer(g.GetComponent<Koylu>(), "kisi.pip");
     }
 
+    // Zaman durur, 3-2-1 sayılır. Sayarken menü yeniden açılırsa bırakılır; kapanınca baştan sayılır
+    IEnumerator DevamSay(Action<bool> kesildi)
+    {
+        Time.timeScale = 0f;
+        for (int s = 3; s > 0; s--)
+        {
+            ekran.Buyuk(s.ToString());
+            for (float t = 0f; t < 1f; t += Mathf.Min(Time.unscaledDeltaTime, 0.05f))
+            {
+                yield return null;
+                if (!AyarlarMenusu.Acik && !HaritaEkrani.Acik && !AnaMenu.Acik) continue;
+                kesildi(true);
+                yield break;
+            }
+        }
+        kesildi(false);
+        Time.timeScale = 1f;
+    }
+
     bool miniIptal;
 
     IEnumerator MiniOyna(int no, Canli anlatan)
@@ -118,7 +138,15 @@ public partial class GorevYonetici
             }
             ekran.Buyuk(Metinler.Al("mini.basla"));
             o.Basla();
-            while (!o.Bitti && !o.Uzakta) { if (Gec()) o.TestBitir(); yield return null; }
+            bool durdu = false;
+            while (!o.Bitti && !o.Uzakta)
+            {
+                if (Gec()) o.TestBitir();
+                // Menüden ya da haritadan dönünce oyun hemen sürmez: önce 3 saniye sayılır (Safa, Oturum 52)
+                if (AyarlarMenusu.Acik || HaritaEkrani.Acik) durdu = true;
+                else if (durdu && Time.timeScale > 0f) { yield return DevamSay(v => durdu = v); continue; }
+                yield return null;
+            }
             // Çok uzaklaştı: oyun iptal olur, Storky olduğu yerde kalır
             if (!o.Bitti)
             {

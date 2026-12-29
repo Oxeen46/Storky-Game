@@ -1,59 +1,89 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Dalgalar (KARARLAR "Dalgalar"): açık denizin üstünde alçaktan uçarken arada bir önde deniz kabarır; önce köpüklü bir şişme (uyarı),
-// sonra yüksek bir sırt. Değen yanar. 25 m'nin (fırtınada 45 m) üstünde uçan görmez. Fırtınada (Görev 5) sık, geniş ve yüksektir.
-[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
+// Dalgalar (KARARLAR "Dalgalar"): açık denizin üstünde alçaktan uçarken önde deniz kabarır; önce köpüklü bir şişme (uyarı), sonra yüksek bir sırt.
+// Dört tür vardır: uzun sırt, ortası açık çift tepe, çapraz gelen ve arka arkaya üç küçük dalga. Birkaçı aynı anda yaşayabilir (Safa, Oturum 52).
+// Uyarı, Storky'nin o tepenin üstüne tırmanabileceği kadar sürer: geçilemeyen dalga çıkmaz. Değen, duvara çarpmış gibi savrulup denize düşer.
+// Yükseklik sınırının üstünde uçan görmez. Fırtınada (Görev 5) sık, geniş ve çok yüksektir. Nesnenin kendi çizicisi yalnızca malzemeyi taşır.
+[RequireComponent(typeof(MeshRenderer))]
 public class DalgaTehlikesi : MonoBehaviour
 {
     // Ayarlar
-    [Tooltip("İki dalga arasındaki süre (sn).")]
-    public Vector2 aralik = new Vector2(12f, 22f);
-    [Tooltip("Tepenin denizden yüksekliği (m).")]
-    public Vector2 boy = new Vector2(6f, 9f);
-    [SerializeField] float en = 52f, kalinlik = 17f;
-    [Tooltip("Bundan alçakta uçana dalga gelir (m).")]
-    [SerializeField] float yukseklikSiniri = 25f;
-    [Header("Fırtınada")]
-    [SerializeField] Vector2 firtinaAraligi = new Vector2(2.2f, 4.5f);
-    [SerializeField] Vector2 firtinaBoyu = new Vector2(22f, 36f);
-    [SerializeField] float firtinaEni = 110f, firtinaKalinligi = 30f, firtinaSiniri = 45f;
-    [Tooltip("Uyarı, yükselme, durma ve inme süresi (sn).")]
-    [SerializeField] Vector4 sureler = new Vector4(2.0f, 0.7f, 1.1f, 1.3f);
-    [Tooltip("Dalganın Storky'ye doğru hızı (m/s).")]
-    [SerializeField] float hiz = 5f;
+    [System.Serializable]
+    public struct Ayar
+    {
+        [Tooltip("İki dalga arasındaki süre (sn).")]
+        public Vector2 aralik;
+        [Tooltip("Tepenin denizden yüksekliği (m).")]
+        public Vector2 boy;
+        [Tooltip("Sırtın genişliği ve kalınlığı (m).")]
+        public float en, kalinlik;
+        [Tooltip("Bundan alçakta uçana dalga gelir (m).")]
+        public float sinir;
+    }
+    [SerializeField] Ayar sakin = new Ayar { aralik = new Vector2(9f, 16f), boy = new Vector2(12f, 18f), en = 92f, kalinlik = 27f, sinir = 34f };
+    [SerializeField] Ayar firtinada = new Ayar { aralik = new Vector2(1.5f, 3.0f), boy = new Vector2(33f, 54f), en = 170f, kalinlik = 46f, sinir = 68f };
+    [Tooltip("Dalganın hızı (m/s).")]
+    [SerializeField] float dalgaHizi = 10f;
+    [Tooltip("En kısa ve en uzun uyarı (sn). Aradaki süre tepeye tırmanmaya yetecek kadardır.")]
+    [SerializeField] Vector2 uyariSuresi = new Vector2(1.6f, 6.5f);
+    [Tooltip("Uyarı süresi hesaplanırken Storky'nin tırmanma hızı (m/s).")]
+    [SerializeField] float sayilanTirmanma = 8f;
+    [Tooltip("Yükselme, durma ve inme süresi (sn).")]
+    [SerializeField] Vector3 evreler = new Vector3(0.7f, 1.6f, 1.4f);
+    [Tooltip("Türlerin payı: uzun sırt, çift tepe, çapraz, üçlü.")]
+    [SerializeField] Vector4 turPaylari = new Vector4(0.34f, 0.24f, 0.26f, 0.16f);
+    [Tooltip("Fırtınada yanda, yolun dışında kabaran ek dalga olasılığı.")]
+    [SerializeField, Range(0f, 1f)] float yanDalga = 0.45f;
     [Tooltip("Dalganın çıkacağı denizin en az derinliği (m).")]
-    [SerializeField] float enAzDerinlik = 5f;
+    [SerializeField] float derinlik = 5f;
 
-    const float uyariBoyu = 0.14f, varisSuresi = 3.5f;
+    const float uyariBoyu = 0.14f;
+    const int enCok = 12;
 
     // Durum
-    [System.NonSerialized] public bool etkin;
+    class Dalga
+    {
+        public Transform yer;
+        public MeshRenderer cizici;
+        public MeshFilter filtre;
+        public bool cift, kirildi, duyuldu;
+        public float gecen, uyari, tepe, en, kalinlik;
+        public bool Canli => cizici.enabled || gecen < 0f;
+    }
+    [System.NonSerialized] public bool etkin, firtina;
+    readonly List<Dalga> dalgalar = new List<Dalga>();
     LeylekHareket leylek;
-    MeshRenderer cizici;
-    float sonraki, gecen = -1f, tepe, buEn, buKalinlik;
-    [System.NonSerialized] public bool firtina;
-    bool kirildi;
+    float sonraki;
     Vector3 oncekiYer;
-    Mesh orgu;
+    Mesh sirtOrgusu, ciftOrgusu;
 
     void Awake()
     {
         leylek = FindAnyObjectByType<LeylekHareket>();
-        cizici = GetComponent<MeshRenderer>();
-        cizici.enabled = false;
-        GetComponent<MeshFilter>().sharedMesh = orgu = OrguKur();
-        sonraki = aralik.x;
+        GetComponent<MeshRenderer>().enabled = false;
+        sirtOrgusu = OrguKur(false);
+        ciftOrgusu = OrguKur(true);
+        sonraki = sakin.aralik.x;
     }
 
-    void OnDestroy() => Destroy(orgu);
+    void OnDestroy()
+    {
+        Destroy(sirtOrgusu);
+        Destroy(ciftOrgusu);
+    }
 
     public void Sifirla()
     {
         etkin = firtina = false;
-        gecen = -1f;
-        cizici.enabled = false;
-        sonraki = aralik.x;
+        foreach (Dalga d in dalgalar) Kapat(d);
+        sonraki = sakin.aralik.x;
+    }
+
+    static void Kapat(Dalga d)
+    {
+        d.gecen = float.PositiveInfinity;
+        d.cizici.enabled = false;
     }
 
     void Update()
@@ -62,86 +92,129 @@ public class DalgaTehlikesi : MonoBehaviour
         if (dt <= 0f) return;
         Vector3 yer = leylek.transform.position, v = (yer - oncekiYer) / dt;
         oncekiYer = yer;
-        if (gecen >= 0f) Ilerlet(dt, yer);
-        else if (etkin && leylek.AnlikDurum == LeylekHareket.Durum.Ucus && yer.y < (firtina ? firtinaSiniri : yukseklikSiniri) && v.sqrMagnitude < 4000f && (sonraki -= dt) <= 0f) Kaldir(yer, v);
+        foreach (Dalga d in dalgalar) if (d.Canli) Ilerlet(d, dt, yer);
+        Ayar a = firtina ? firtinada : sakin;
+        if (etkin && leylek.AnlikDurum == LeylekHareket.Durum.Ucus && yer.y < a.sinir && v.sqrMagnitude < 4000f && (sonraki -= dt) <= 0f) Kaldir(a, yer, v);
     }
 
-    // Leyleğin birazdan geçeceği yerde kabarır
-    void Kaldir(Vector3 yer, Vector3 v)
+    // Sıradaki dalga: Storky'nin birazdan geçeceği yerde yükselir
+    void Kaldir(Ayar a, Vector3 yer, Vector3 v)
     {
         v.y = 0f;
         if (v.magnitude < 4f) return;
-        buEn = firtina ? firtinaEni : en;
-        buKalinlik = firtina ? firtinaKalinligi : kalinlik;
-        Vector3 p = yer + v * varisSuresi;
-        p.y = 0f;
-        // sığ yerde, kıyıda ve adacıkta çıkmaz
-        Vector3 yan = Vector3.Cross(Vector3.up, v.normalized);
-        for (int i = -1; i <= 1; i++)
-            if (Physics.Raycast(p + yan * (i * buEn * 0.55f) + Vector3.up * 60f, Vector3.down, out RaycastHit h, 60f + enAzDerinlik, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore)) { sonraki = 1f; return; }
-        transform.SetPositionAndRotation(p, Quaternion.LookRotation(-v.normalized));
-        Vector2 b = firtina ? firtinaBoyu : boy;
-        tepe = Random.Range(b.x, b.y);
-        gecen = 0f;
-        kirildi = false;
-        cizici.enabled = true;
-        // Hızlı uçarken dalga 90 m'den uzakta doğar; uyarı yine de duyulsun
-        SesCalar.CalYer(SesAdi.DalgaYaklasma, p, Mathf.Max(90f, SesCalar.Uzaklik(p) * 2f));
-    }
-
-    void Ilerlet(float dt, Vector3 yer)
-    {
-        gecen += dt;
-        float t = gecen, k;
-        if (t < sureler.x) k = uyariBoyu * Mathf.SmoothStep(0f, 1f, t / sureler.x * 2f) * (1f + 0.25f * Mathf.Sin(t * 14f));
-        else if ((t -= sureler.x) < sureler.y) k = Mathf.Lerp(uyariBoyu, 1f, Mathf.SmoothStep(0f, 1f, t / sureler.y));
-        else if ((t -= sureler.y) < sureler.z) k = 1f;
-        else if ((t -= sureler.z) < sureler.w) { k = 1f - Mathf.SmoothStep(0f, 1f, t / sureler.w); Kir(yer); }
+        float zar = Random.value * (turPaylari.x + turPaylari.y + turPaylari.z + turPaylari.w), isaret = Random.value < 0.5f ? -1f : 1f, boy = Random.Range(a.boy.x, a.boy.y);
+        bool oldu;
+        if ((zar -= turPaylari.x) < 0f) oldu = Dik(a, yer, v, boy, 1.25f, Random.Range(-14f, 14f), 0f, 0f, false);
+        else if ((zar -= turPaylari.y) < 0f) oldu = Dik(a, yer, v, boy, 1.35f, Random.Range(-10f, 10f), isaret * Random.Range(0.1f, 0.3f), 0f, true);
+        else if ((zar -= turPaylari.z) < 0f) oldu = Dik(a, yer, v, boy, 1f, isaret * Random.Range(32f, 58f), 0f, 0f, false);
         else
         {
-            gecen = -1f;
-            cizici.enabled = false;
-            Vector2 a = firtina ? firtinaAraligi : aralik;
-            sonraki = Random.Range(a.x, a.y);
-            return;
+            float aci = Random.Range(-18f, 18f);
+            oldu = false;
+            for (int i = 0; i < 3; i++) oldu |= Dik(a, yer, v, boy * (0.5f + 0.08f * i), 0.9f, aci, 0f, i * 1.5f, false);
         }
-        transform.position += transform.forward * (hiz * dt);
-        float y = tepe * k;
-        transform.localScale = new Vector3(buEn * 0.5f, Mathf.Max(0.02f, y), buKalinlik * 0.5f);
+        // Fırtınada deniz yalnızca yolun üstünde kabarmaz
+        if (oldu && firtina && Random.value < yanDalga)
+            Dik(a, yer + Vector3.Cross(Vector3.up, v.normalized) * (isaret * a.en * Random.Range(0.95f, 1.3f)) + v * Random.Range(0f, 2f), v, Random.Range(a.boy.x, a.boy.y), 1f, Random.Range(-40f, 40f), 0f, 0f, Random.value < 0.3f);
+        sonraki = oldu ? Random.Range(a.aralik.x, a.aralik.y) : 0.6f;
+    }
 
-        // Temas
+    // Tek dalga. aci: Storky'nin tam karşısından sapma; kayma: yana kayma (yarı genişliğin oranı); gecikme: varışa eklenen süre
+    bool Dik(Ayar a, Vector3 yer, Vector3 v, float tepe, float enPayi, float aci, float kayma, float gecikme, bool cift)
+    {
+        float uyari = Mathf.Clamp((tepe + 5f - yer.y) / sayilanTirmanma - evreler.x * 0.5f, uyariSuresi.x, uyariSuresi.y), varis = uyari + evreler.x + evreler.y * 0.4f + gecikme, en = a.en * enPayi;
+        Quaternion yon = Quaternion.LookRotation(-v) * Quaternion.Euler(0f, aci, 0f);
+        Vector3 ileri = yon * Vector3.forward, yan = yon * Vector3.right, son = yer + v * varis + yan * (kayma * en * 0.5f), p = son - ileri * (dalgaHizi * (varis - gecikme));
+        p.y = 0f;
+        // Sığ yerde, kıyıda ve adacıkta çıkmaz: yolunun başına, varışına ve sonuna bakılır
+        for (int j = 0; j < 3; j++)
+            for (int i = -2; i <= 2; i++)
+            {
+                Vector3 n = p + ileri * (dalgaHizi * j * 0.5f * (uyari + evreler.x + evreler.y + evreler.z)) + yan * (i * en * 0.27f);
+                if (Physics.Raycast(new Vector3(n.x, 90f, n.z), Vector3.down, 90f + derinlik, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore)) return false;
+            }
+        Dalga d = Bos();
+        if (d == null) return false;
+        d.yer.SetPositionAndRotation(p, yon);
+        d.cift = cift;
+        d.filtre.sharedMesh = cift ? ciftOrgusu : sirtOrgusu;
+        d.tepe = tepe;
+        d.en = en;
+        d.kalinlik = a.kalinlik * Mathf.Lerp(0.7f, 1f, Mathf.InverseLerp(a.boy.x * 0.5f, a.boy.y, tepe));
+        d.uyari = uyari;
+        d.gecen = -gecikme;
+        d.kirildi = d.duyuldu = false;
+        return true;
+    }
+
+    Dalga Bos()
+    {
+        foreach (Dalga d in dalgalar) if (!d.Canli) return d;
+        if (dalgalar.Count >= enCok) return null;
+        var g = new GameObject("Dalga", typeof(MeshFilter), typeof(MeshRenderer));
+        g.transform.SetParent(transform.parent, false);
+        var yeni = new Dalga { yer = g.transform, filtre = g.GetComponent<MeshFilter>(), cizici = g.GetComponent<MeshRenderer>() };
+        yeni.cizici.sharedMaterial = GetComponent<MeshRenderer>().sharedMaterial;
+        yeni.cizici.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        Kapat(yeni);
+        dalgalar.Add(yeni);
+        return yeni;
+    }
+
+    void Ilerlet(Dalga d, float dt, Vector3 yer)
+    {
+        d.gecen += dt;
+        float t = d.gecen, k;
+        if (t < 0f) return;
+        if (!d.duyuldu)
+        {
+            // Hızlı uçarken dalga uzakta doğar; uyarı yine de duyulsun
+            d.duyuldu = d.cizici.enabled = true;
+            SesCalar.CalYer(SesAdi.DalgaYaklasma, d.yer.position, Mathf.Max(90f, SesCalar.Uzaklik(d.yer.position) * 2f));
+        }
+        if (t < d.uyari) k = uyariBoyu * Mathf.SmoothStep(0f, 1f, t / d.uyari * 2f) * (1f + 0.25f * Mathf.Sin(t * 14f));
+        else if ((t -= d.uyari) < evreler.x) k = Mathf.Lerp(uyariBoyu, 1f, Mathf.SmoothStep(0f, 1f, t / evreler.x));
+        else if ((t -= evreler.x) < evreler.y) k = 1f;
+        else if ((t -= evreler.y) < evreler.z) { k = 1f - Mathf.SmoothStep(0f, 1f, t / evreler.z); Kir(d); }
+        else { Kapat(d); return; }
+        d.yer.position += d.yer.forward * (dalgaHizi * dt);
+        float y = d.tepe * k;
+        d.yer.localScale = new Vector3(d.en * 0.5f, Mathf.Max(0.02f, y), d.kalinlik * 0.5f);
+
+        // Temas: dalganın yüzü duvar gibidir
         if (leylek.AnlikDurum != LeylekHareket.Durum.Ucus) return;
-        Vector3 d = Quaternion.Inverse(transform.rotation) * (yer - transform.position);
-        float x = d.x / (buEn * 0.5f), z = d.z / (buKalinlik * 0.5f);
-        if (Mathf.Abs(x) < 1f && Mathf.Abs(z) < 1f && d.y < Yukseklik(x, z) * y - 0.2f) { Kir(yer); leylek.Carpildi(true); }
+        Vector3 f = Quaternion.Inverse(d.yer.rotation) * (yer - d.yer.position);
+        float x = f.x / (d.en * 0.5f), z = f.z / (d.kalinlik * 0.5f);
+        if (Mathf.Abs(x) < 1f && Mathf.Abs(z) < 1f && f.y < Yukseklik(x, z, d.cift) * y - 0.4f) { Kir(d); leylek.Carpildi(false, d.yer.forward); }
     }
 
     // Dalga inerken ya da Storky'ye çarpınca bir kez
-    void Kir(Vector3 yer)
+    static void Kir(Dalga d)
     {
-        if (kirildi) return;
-        kirildi = true;
-        SesCalar.CalYer(SesAdi.DalgaKirilma, transform.position, Mathf.Max(120f, SesCalar.Uzaklik(transform.position) * 1.6f));
+        if (d.kirildi) return;
+        d.kirildi = true;
+        SesCalar.CalYer(SesAdi.DalgaKirilma, d.yer.position, Mathf.Max(120f, SesCalar.Uzaklik(d.yer.position) * 1.6f));
     }
 
-    // Biçim: ortası yüksek, iki ucu alçalan, öne yatık sırt
-    static float Yukseklik(float x, float z)
+    // Biçim: öne yatık sırt, iki ucu alçalır. Çift tepenin ortası neredeyse deniz düzeyindedir
+    static float Yukseklik(float x, float z, bool cift)
     {
-        float uc = 1f - Mathf.Pow(Mathf.Abs(x), 2.4f);
+        float a = Mathf.Abs(x), uc = 1f - Mathf.Pow(a, cift ? 5f : 3.2f);
+        if (cift) uc *= Mathf.Lerp(0.05f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.17f, 0.46f, a)));
         float sirt = Mathf.Exp(-Mathf.Pow((z - 0.12f) / (z > 0.12f ? 0.34f : 0.5f), 2f));
         return uc * sirt * (0.9f + 0.1f * Mathf.Sin(x * 11f));
     }
 
-    static Mesh OrguKur()
+    static Mesh OrguKur(bool cift)
     {
-        const int nx = 30, nz = 14;
+        const int nx = 40, nz = 14;
         var kose = new List<Vector3>();
         var uv = new List<Vector2>();
         var ucgen = new List<int>();
         Vector3 Nokta(int i, int j)
         {
             float x = i * 2f / nx - 1f, z = j * 2f / nz - 1f;
-            float h = Yukseklik(x, z);
+            float h = Yukseklik(x, z, cift);
             // Kenarlar denizin altında kalır: kıyısı düz çizgi değil, dalganın kendi biçimidir
             return new Vector3(x * (1f + 0.05f * Mathf.Sin(j * 1.9f)), h * (1.12f + 0.07f * Mathf.Sin(i * 2.3f + j)) - 0.13f - 0.05f * Mathf.Sin(i * 1.3f + j * 2.1f), z + h * h * 0.42f);
         }
@@ -156,7 +229,7 @@ public class DalgaTehlikesi : MonoBehaviour
                 Ucgen(a, b, c);
                 Ucgen(c, b, d);
             }
-        var m = new Mesh { name = "Dalga" };
+        var m = new Mesh { name = cift ? "DalgaCift" : "Dalga" };
         m.SetVertices(kose);
         m.SetUVs(0, uv);
         m.SetTriangles(ucgen, 0);

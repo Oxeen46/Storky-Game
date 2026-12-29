@@ -845,12 +845,24 @@ public partial class GorevYonetici
             var rakip = rakipNesne.AddComponent<RakipUcus>();
             rakip.yol = yol;
             rakip.hizlar = Vector3.one * yanOmarHizi;
+            // Fenerin çevresi: sıradaki noktaya, feneri dıştan dolanarak varılır; hangi yandan başlanacağı oyuncunundur
+            Vector3 gidis = Duz(yanFener - avlu.position).normalized;
+            int gecilen = 0;
+            float taraf = 0f;
             bool dondu = false;
             while (true)
             {
                 if (!Serbest) { yield return null; continue; }
                 Vector3 p = leylek.transform.position;
-                if (!dondu && Yatay(p - yanFener) < 55f)
+                Vector3 FenerNoktasi(int i, float t) => yanFener + Quaternion.Euler(0f, t * (-90f + 90f * i), 0f) * gidis * fenerYaricapi + Vector3.up * 26f;
+                if (!dondu)
+                {
+                    // İlk nokta hangi yandaysa dönüş o yöne sürer
+                    if (gecilen == 0)
+                        for (int t = -1; t <= 1; t += 2) if (Yatay(p - FenerNoktasi(0, t)) < fenerPayi) { taraf = t; gecilen = 1; ekran.Damgala("yan.6.h.nokta1"); break; }
+                    if (gecilen > 0 && gecilen < 3 && Yatay(p - FenerNoktasi(gecilen, taraf)) < fenerPayi) { gecilen++; if (gecilen < 3) ekran.Damgala("yan.6.h.nokta2"); }
+                }
+                if (!dondu && gecilen == 3)
                 {
                     dondu = true;
                     ekran.Bildir("yan.6.ad", "yan.6.h.dondun");
@@ -859,7 +871,7 @@ public partial class GorevYonetici
                 if (Gec()) { TestYerde(avlu.position); kazandi = true; break; }
                 if (rakip.Kondu) break;
                 if (dondu) HedefGoster("yan.6.h.avlu", avlu.position, 2f, 8f);
-                else HedefGoster("yan.6.h.fener", yanFener + Vector3.up * 28f, 0f);
+                else HedefGoster("yan.6.h.fener", FenerNoktasi(gecilen, gecilen > 0 ? taraf : Yatay(p - FenerNoktasi(0, 1f)) < Yatay(p - FenerNoktasi(0, -1f)) ? 1f : -1f), 0f, 0f, gecilen + 1);
                 yield return null;
             }
             HedefKapat();
@@ -879,6 +891,9 @@ public partial class GorevYonetici
         }
     }
 
+    // Fenerin çevresindeki üç geçiş noktasının fenere uzaklığı ve geçilmiş sayılma payı (m): yan, arka, öteki yan
+    const float fenerYaricapi = 36f, fenerPayi = 24f;
+
     // Omar'ın yolu: avludan fenere, çevresinden dönüp geri; altındaki yüzeyin üstünde kalır
     Vector3[] YanYarisYolu(Vector3 bas, Vector3 bitis)
     {
@@ -888,9 +903,9 @@ public partial class GorevYonetici
         void Ekle(Vector3 p) => l.Add(new Vector3(p.x, Mathf.Max(boy, Ust(p.x, p.z).y + 14f), p.z));
         const int parca = 5;
         for (int i = 1; i < parca; i++) Ekle(bas + ileri * (uzunluk * i / parca) + yan * 14f);
-        Ekle(yanFener - ileri * 8f + yan * 34f);
-        Ekle(yanFener + ileri * 34f);
-        Ekle(yanFener - ileri * 8f - yan * 34f);
+        Ekle(yanFener + yan * fenerYaricapi);
+        Ekle(yanFener + ileri * fenerYaricapi);
+        Ekle(yanFener - yan * fenerYaricapi);
         for (int i = parca - 1; i > 0; i--) Ekle(bas + ileri * (uzunluk * i / parca) - yan * 14f);
         l.Add(bitis + ileri * 22f + Vector3.up * 9f);
         l.Add(bitis);

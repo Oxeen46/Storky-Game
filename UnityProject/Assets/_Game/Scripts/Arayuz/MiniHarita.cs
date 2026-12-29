@@ -158,7 +158,8 @@ public class MiniHarita
     // Çizim: LeylekHud her karenin sonunda çağırır
     public void Ciz(LeylekHareket leylek, float panelOlcek)
     {
-        bool gorunur = OyunAyarlari.Acik(OyunAyarlari.Ayar.MiniHarita) && !IcMekanGecisi.Iceride && !GorevKartlari.Acik && !kamera.Sahnede;
+        bool gorunur = OyunAyarlari.Acik(OyunAyarlari.Ayar.MiniHarita) && !IcMekanGecisi.Iceride && !GorevKartlari.Acik && !kamera.Sahnede
+            && !(GorevYonetici.Aktif != null && GorevYonetici.Aktif.MiniOynaniyor);     // mini oyunun kendi alanı haritada yoktur
         if (gorunur != acik)
         {
             acik = gorunur;

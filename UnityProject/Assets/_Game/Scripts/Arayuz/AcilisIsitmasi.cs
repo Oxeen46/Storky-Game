@@ -16,7 +16,7 @@ public static class AcilisIsitmasi
     // Ayarlar
     const float kareSuresi = 3f;            // kod derlemeye karede ayrılan süre (ms)
     const float enCokBekleme = 5f;          // Play'e basılınca ısınmanın bitmesi en çok bu kadar beklenir (sn)
-    static readonly string[] yaziTipleri = { "ComicNeue-Bold", "ComicNeue-BoldItalic", "Bangers-Regular" };
+    static readonly string[] yaziTipleri = { "ComicNeue-Bold", "ComicNeue-BoldItalic", "StorkyBaslik" };
 
     // Durum
     static bool basladi, bitti;

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Gece görevlerinde kundağın ve teslimat kapısının başındaki sıcak ışık. Dış mekân gölgelendiricisi (Dunya.shader) tek güneşle çalışır;
-// en çok dört lamba ona genel değerle verilir.
+// en çok dört lamba ona genel değerle verilir; daha çoksa kameraya en yakın dördü yanar.
 public class GeceLambasi : MonoBehaviour
 {
     const int enCok = 4;
@@ -23,6 +23,17 @@ public class GeceLambasi : MonoBehaviour
     void OnEnable() => acik.Add(this);
 
     void Start() => Yolla();
+
+    static float sonrakiSira;
+    void Update()
+    {
+        if (acik.Count <= enCok || Time.unscaledTime < sonrakiSira) return;
+        sonrakiSira = Time.unscaledTime + 0.2f;
+        if (Camera.main == null) return;
+        Vector3 k = Camera.main.transform.position;
+        acik.Sort((a, b) => (b.transform.position - k).sqrMagnitude.CompareTo((a.transform.position - k).sqrMagnitude));
+        Yolla();
+    }
 
     void OnDisable()
     {

@@ -36,6 +36,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: 96863a3f2c830e346b85cab95025e0a7, type: 3}
         birlikte: 0
+      sesler: []
     - ad: Son4_02
       yer:
         serializedVersion: 2
@@ -56,6 +57,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: 7f2be153a2362bd48a30f6306c5a4416, type: 3}
         birlikte: 0
+      sesler: []
     - ad: Son4_03
       yer:
         serializedVersion: 2
@@ -76,3 +78,4 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []

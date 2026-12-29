@@ -43,12 +43,18 @@ public static class BolumKur
     {
         ["Storky"] = "m4.0a m4.1 m4.4 m5.3 m5.5 m5.10 m5.14 m5.16 m5.19 m5c.1 m6b.1 m6b.4 m7.1 m7.3 m7.5 m7.9 m9.1 m9.6 m9.8 m9.10",
         ["Janice"] = "m1.1 m1.2 m1.4 m1.5 m1.7 m1.8a m1.9a m1.9 m1.13 m1.10 m1.12 m5.2 m5.4 m5.11 m5.17 m5.18 m8b.2 final.3 final.4",
-        ["Omar"] = "m5.1 m5.13 m5.15 m6b.3 m7.7 m7.8 final.1",
+        ["Omar"] = "m8p.1 m5.1 m5.13 m5.15 m6b.3 m7.7 m7.8 final.1",
         ["Simone"] = "m6.2 m7.2 m7.4 m8b.1 m8b.4 m9.2 m9.3 m9.5 m9.7 m9.9a m9.9 m9.11 final.5 final.6",
         ["Rakip"] = "m4.0b", ["Mufettis"] = "m8.1 m8.3", ["Timmy"] = "m5.8 m5.9 m5b.1 m5b.2 m5b.4", ["TimmyAnne"] = "m5b.3", ["Baba"] = "m3b.2",
         ["Baba1"] = "m7s.2 m7s.4", ["Baba2"] = "m7s.3", ["Rosa"] = "m9b.0 m9b.2", ["Anne"] = "son4.1", ["Kiz"] = "son4.2",
     };
     static readonly Dictionary<string, string> yuzler = konusanlar.SelectMany(k => k.Value.Split(' ').Select(m => ("cr." + m, k.Key))).ToDictionary(x => x.Item1, x => x.Key);
+
+    // Yeni panellerin ilk sesleri; sonrası asset'te değişir
+    static readonly Dictionary<string, (SesAdi ses, int yazi)[]> ilkSesler = new Dictionary<string, (SesAdi, int)[]>
+    {
+        ["M8p_01"] = new[] { (SesAdi.FizzAc, 0) }, ["M8p_02"] = new[] { (SesAdi.BuharMotoru, 1) }, ["M8p_03"] = new[] { (SesAdi.BacaFirlat, 0) }, ["M8p_04"] = new[] { (SesAdi.ParasutAcil, 0) },
+    };
 
     // Bölümler
     static readonly Dictionary<string, System.Func<V.Sayfa[]>> bolumler = new Dictionary<string, System.Func<V.Sayfa[]>>
@@ -172,6 +178,14 @@ public static class BolumKur
               R(52, P("M7s_02", 100, Y(T.Konusma, "cr.m7s.2", 0.20f, 0.22f, 0.40f, 0.42f, 300), Y(T.Konusma, "cr.m7s.3", 0.80f, 0.22f, 0.60f, 0.42f, 300)))),
             S(R(100, P("M7s_03", 46, Y(T.Konusma, "cr.m7s.4", 0.5f, 0.12f, 0.5f, 0.34f, 520)), Canli(54))),
         },
+        // Görev 8 başlamadan: gazoz hatta dökülür, basınç yükselir, baca kundak atar, paraşüt açılır (Safa, Oturum 52)
+        ["M8_Patlama"] = () => new[]
+        {
+            S(R(52, Canli(38), P("M8p_01", 62, Y(T.Ses, "cr.m8p.1ses", 0.24f, 0.86f, en: 520, egim: -6, boyut: 90), Y(T.Bagirma, "cr.m8p.1", 0.24f, 0.19f, 0.46f, 0.36f, 380))),
+              R(48, P("M8p_02", 100, Y(T.Anlatici, "cr.m8p.2", 0.19f, 0.12f, en: 560), Y(T.Ses, "cr.m8p.2ses", 0.76f, 0.80f, en: 800, egim: -6, boyut: 130)))),
+            S(R(56, P("M8p_03", 100, Y(T.Ses, "cr.m8p.3ses", 0.24f, 0.36f, en: 700, egim: -10, boyut: 240))),
+              R(44, P("M8p_04", 58, Y(T.Ses, "cr.m8p.4ses", 0.25f, 0.24f, en: 560, egim: -8, boyut: 110), Y(T.Anlatici, "cr.m8p.4", 0.32f, 0.88f, en: 620)), Canli(42))),
+        },
         ["M8_Mufettis"] = () => new[]
         {
             S(R(50, Canli(40), P("M8a_01", 60, Y(T.Konusma, "cr.m8.1", 0.25f, 0.18f, 0.45f, 0.40f, 420))),
@@ -246,7 +260,10 @@ public static class BolumKur
             string yol = veriYolu + b.Key + ".asset";
             var v = AssetDatabase.LoadAssetAtPath<V>(yol);
             if (v == null) { v = ScriptableObject.CreateInstance<V>(); AssetDatabase.CreateAsset(v, yol); }
+            // Panele bağlı sesler asset'te durur; kurulum onları panelin adıyla geri koyar
+            var eskiSesler = (v.sayfalar ?? new V.Sayfa[0]).SelectMany(x => x.paneller).Where(p => p.sesler != null && p.sesler.Length > 0).GroupBy(p => p.ad).ToDictionary(g => g.Key, g => g.First().sesler);
             v.sayfalar = b.Value();
+            foreach (var p in v.sayfalar.SelectMany(x => x.paneller)) p.sesler = eskiSesler.TryGetValue(p.ad, out var es) ? es : ilkSesler.TryGetValue(p.ad, out var i) ? i.Select(k => new V.PanelSesi { ad = k.ses, yazi = k.yazi }).ToArray() : p.sesler;
             v.perde = perdeler.TryGetValue(b.Key, out var perde) ? perde : new string[0];
             EditorUtility.SetDirty(v); veriler.Add(v);
         }

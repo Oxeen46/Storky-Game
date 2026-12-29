@@ -27,6 +27,7 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: Gece_01
       yer:
         serializedVersion: 2
@@ -47,6 +48,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: Gece_02
       yer:
         serializedVersion: 2
@@ -58,6 +60,7 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: Oyun
       yer:
         serializedVersion: 2
@@ -69,3 +72,4 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []

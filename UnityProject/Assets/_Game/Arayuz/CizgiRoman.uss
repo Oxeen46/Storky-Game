@@ -104,7 +104,7 @@
 
 .cr-bagirma .cr-metin {
     font-size: 50px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
 }
 
 .cr-anlatici {
@@ -122,7 +122,7 @@
 .cr-ses .cr-metin {
     font-size: 110px;
     white-space: nowrap;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 196, 40);
     -unity-text-outline-width: 4px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -133,7 +133,7 @@
     font-size: 190px;
     white-space: nowrap;
     letter-spacing: 4px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 214, 72);
     -unity-text-outline-width: 6px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -143,7 +143,7 @@
 .cr-logo .cr-metin {
     font-size: 200px;
     letter-spacing: 6px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 250, 236);
     -unity-text-outline-width: 5px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -161,7 +161,7 @@
     font-size: 84px;
     letter-spacing: 3px;
     white-space: nowrap;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 250, 236);
 }
 
@@ -184,7 +184,7 @@
     padding: 0;
     font-size: 44px;
     letter-spacing: 2px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     white-space: nowrap;
     color: rgb(18, 21, 33);
 }

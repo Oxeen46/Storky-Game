@@ -76,7 +76,7 @@ Label {
     letter-spacing: 3px;
     white-space: normal;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(18, 21, 33);
 }
 
@@ -94,7 +94,7 @@ Label {
     border-radius: 10px;
     font-size: 30px;
     letter-spacing: 2px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     background-color: rgb(214, 100, 30);
     color: rgb(255, 250, 236);
 }
@@ -135,7 +135,7 @@ Label {
     margin-bottom: 4px;
     font-size: 27px;
     letter-spacing: 2px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(110, 90, 60);
 }
 
@@ -185,7 +185,7 @@ Label {
     font-size: 38px;
     letter-spacing: 2px;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
 }
 
 .kk-dugme-ana {
@@ -213,7 +213,7 @@ Label {
     color: rgb(204, 48, 34);
     letter-spacing: 4px;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
 }
 
 /* Soru */
@@ -226,7 +226,7 @@ Label {
     letter-spacing: 2px;
     white-space: normal;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
 }
 
 .kk-soru-metin {
@@ -392,7 +392,7 @@ Label {
 .kk-tabela-yazi {
     font-size: 58px;
     letter-spacing: 5px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
 }
 
 .kk-mantar {
@@ -449,7 +449,7 @@ Label {
     letter-spacing: 1px;
     white-space: normal;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
 }
 
 .kk-ilan-yer {
@@ -553,7 +553,7 @@ Label {
 .kk-mini-etiket {
     font-size: 26px;
     letter-spacing: 6px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 226, 120);
 }
 
@@ -562,7 +562,7 @@ Label {
     letter-spacing: 3px;
     white-space: normal;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 250, 236);
     -unity-text-outline-width: 3px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -650,7 +650,7 @@ Label {
     margin: -4px 0 -18px 0;
     font-size: 160px;
     letter-spacing: 5px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 204, 48);
     -unity-text-outline-width: 4px;
     -unity-text-outline-color: rgb(18, 21, 33);
@@ -736,7 +736,7 @@ Label {
     margin-top: 4px;
     font-size: 42px;
     letter-spacing: 3px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
 }
 
 .kk-soz {
@@ -758,7 +758,7 @@ Label {
 .kk-soz-kim {
     align-self: flex-end;
     font-size: 26px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(30, 122, 140);
 }
 
@@ -778,7 +778,7 @@ Label {
 .kk-son-etiket {
     font-size: 30px;
     letter-spacing: 6px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 250, 236);
 }
 
@@ -800,7 +800,7 @@ Label {
 .kk-son-aralik {
     width: 130px;
     font-size: 32px;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 214, 72);
 }
 
@@ -830,7 +830,7 @@ Label {
     letter-spacing: 2px;
     white-space: normal;
     -unity-text-align: middle-center;
-    -unity-font-definition: url("../Yazitipleri/Bangers-Regular.ttf");
+    -unity-font-definition: url("../Yazitipleri/StorkyBaslik.ttf");
     color: rgb(255, 214, 72);
 }
 

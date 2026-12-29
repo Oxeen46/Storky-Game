@@ -3,6 +3,7 @@ using UnityEngine;
 
 // Bullseye: yerdeki dev dart tahtalarına konma (Rookstone Fort). Tahtanın yeri oyun kurulurken ışınla bulunur (açık ve düz zemin);
 // uygun yer yoksa tahta balonlarla havada durur. İki tahta dönüşümlü kullanılır: üstüne konulan, Storky uzaklaşana kadar yerinde kalır.
+// Her başarılı konuşta sıradaki tahta: ilk ikisi büyük, sonra küçülür; altıncıdan itibaren yarı boy ve altı, üstelik gezer.
 // Uçarak gelip tahtanın dışına konmak yanmadır.
 public class MiniDart : MiniOyun
 {
@@ -29,9 +30,9 @@ public class MiniDart : MiniOyun
     [Header("Oyun")]
     [SerializeField] float sure = 90f, yanmaCezasi = 3f, yanmaBeklemesi = 0.9f;
     [Tooltip("Sırayla tahtaların yarıçapı (m): her başarılı konuşta bir sonraki; sonuncuda kalır.")]
-    [SerializeField] float[] boylar = { 10f, 10f, 10f, 8.5f, 7.2f, 6.2f, 5.4f, 4.8f, 4.5f };
-    [Tooltip("Bu kadar başarılı konuştan sonraki tahtalar gezer.")]
-    [SerializeField] int hareketBaslar = 7;
+    [SerializeField] float[] boylar = { 10f, 10f, 7.5f, 7.5f, 7.5f, 5f, 4.6f, 4.2f, 3.95f, 3.75f };
+    [Tooltip("Bu kadar başarılı konuştan sonraki tahtalar gezer (5: altıncı tahtadan itibaren).")]
+    [SerializeField] int hareketBaslar = 5;
     [Tooltip("10 m'lik tahtada bölgelerin yarıçapı: tam orta, orta halka, dış.")]
     [SerializeField] Vector3 bolgeler = new Vector3(2f, 5f, 10f);
     [SerializeField] int ortaPuani = 50, halkaPuani = 25, disPuani = 10;

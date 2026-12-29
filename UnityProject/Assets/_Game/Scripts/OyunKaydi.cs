@@ -37,7 +37,7 @@ public static class OyunKaydi
     const float yazmaAraligi = 30f;
 
     // Durum
-    static readonly Veri[] veriler = new Veri[YuvaSayisi];
+    static readonly Veri[] veriler = new Veri[YuvaSayisi + 1];      // sonuncusu deneme yuvası (Kaynak/Oyna.sh); menüde görünmez
     static bool degisti;
     static float sonYazma, sureBasi;
     static Task yazma;
@@ -57,7 +57,7 @@ public static class OyunKaydi
         Application.quitting += Kapanista;
         EskiKaydiTasi();
         // yazma yarıda kesilmişse sağlam kalan yedek okunur
-        for (int i = 0; i < YuvaSayisi; i++) veriler[i] = Oku(Yol(i)) ?? Oku(Yol(i) + ".yedek");
+        for (int i = 0; i < veriler.Length; i++) veriler[i] = Oku(Yol(i)) ?? Oku(Yol(i) + ".yedek");
     }
 
     static string Ek => Application.isEditor ? "Kayit_Editor" : "Kayit";

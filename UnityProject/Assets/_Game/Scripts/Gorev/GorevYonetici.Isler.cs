@@ -407,6 +407,8 @@ public partial class GorevYonetici
         GorevYonetici y = Aktif;
         if (y != null && y.haritaKapilari != null)
             foreach (string k in y.haritaKapilari) l.Add(new HaritaIsareti { yer = y.Yer(k).position, tur = IsTuru.Ana, ad = Metinler.Al(AdresAnahtari(k)).Split((char)10)[0] });
+        if (y != null && y.haritaYerleri != null)
+            foreach (Vector3 k in y.haritaYerleri) l.Add(new HaritaIsareti { yer = k, tur = IsTuru.Ana, ad = Metinler.Al("gorev.7.kapi") });
         if (y == null || !y.serbestGun) return;
         int takip = OyunKaydi.Takip;
         l.Add(new HaritaIsareti { yer = y.anaYeri, tur = IsTuru.Ana, ad = Metinler.Al("gorev." + Mathf.Clamp(y.Simdi / 10, 1, anaSayisi) + ".ad"), takipte = takip == anaKimlik });

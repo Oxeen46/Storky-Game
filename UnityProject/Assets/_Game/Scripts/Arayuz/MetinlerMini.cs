@@ -17,10 +17,10 @@ public static class MetinlerMini
         ["pip.5"] = "...Mine. All of them. I'm very good when nobody's watching.",
         ["pip.sonra"] = "Four flags, four islands! Go on, I'll meet you there.",
         ["mini.0.p1"] = "Bullseye! See the giant dart boards? You're the dart.",
-        ["mini.0.p2"] = "Fly to the glowing board and land on it. The closer to the middle, the more points. The boards get smaller as you go.",
+        ["mini.0.p2"] = "Fly to the glowing board and land on it. The middle pays best. The boards shrink, and later they stroll off.",
         ["mini.0.p3"] = "And if I miss?",
         ["mini.0.p4"] = "You lose three seconds. You've got ninety. Off you go, dart!",
-        ["mini.1.p1"] = "Roll With It! One canyon, round and round, faster and faster.",
+        ["mini.1.p1"] = "Roll With It! One long canyon, lots of rocks and no brakes.",
         ["mini.1.p2"] = "Steer past the rocks and stay between the flag lines. Tilt too, if you need to turn harder. You can't go up or down.",
         ["mini.1.p3"] = "How does it end?",
         ["mini.1.p4"] = "With a rock, usually. The farther you get, the better.",
@@ -29,7 +29,7 @@ public static class MetinlerMini
         ["mini.2.p3"] = "Can I go faster?",
         ["mini.2.p4"] = "Sure! Everybody does. Right before they crash.",
         ["mini.3.p1"] = "Big Kick! Ten penalties. That beach ball, that very wide goal, and a wooden keeper on wheels.",
-        ["mini.3.p2"] = "Run, take off and hit the ball with your whole body. One touch per kick. The faster you hit it, the more goals it's worth.",
+        ["mini.3.p2"] = "You start in the air. Speed up and hit the ball with your whole body. One touch per kick. Go faster and aim for the corners for more points.",
         ["mini.3.p3"] = "With my whole body?",
         ["mini.3.p4"] = "Well, you don't have a foot for it. Look at those legs.",
 
@@ -39,9 +39,9 @@ public static class MetinlerMini
         ["mini.0.ne"] = "Land dead center on giant dart boards. You have 90 seconds.",
         ["mini.0.kural"] = "Fly to the glowing board and land on it. Walking in doesn't count.\n"
             + "Your first touch scores: 10, 25, or 50 in the middle.\n"
-            + "Three hits in, the boards start shrinking. Seven in, they drift too.\n"
+            + "Two hits in, the boards shrink. Five in, they're half size or less, and they drift.\n"
             + "Miss the board or crash: 3 seconds gone. Roofs are not boards.",
-        ["mini.0.madalya"] = "Bronze 150 · Silver 250 · Gold 350",
+        ["mini.0.madalya"] = "Bronze 120 · Silver 200 · Gold 280",
         ["mini.0.soz.0"] = "Aim for the middle! It's the tiny part. The really tiny part.",
         ["mini.0.soz.0.kim"] = "kisi.pip",
         ["mini.0.soz.1"] = "If only you landed on doorsteps like that.",
@@ -60,14 +60,14 @@ public static class MetinlerMini
         // Roll With It
         ["mini.1.ad"] = "Roll With It",
         ["mini.1.yer"] = "Twisty Canyon",
-        ["mini.1.ne"] = "Race through the canyon ring and dodge everything in it.",
+        ["mini.1.ne"] = "Race through the twisty canyon and dodge everything in it.",
         ["mini.1.kural"] = "Your height stays the same. Steer left and right as usual.\n"
-            + "You keep getting faster, and there is more and more in your way.\n"
+            + "You keep getting faster, the gaps get tighter and some of the junk moves.\n"
             + "Hit something or cross the flag line and the run is over. Your distance is your score.",
-        ["mini.1.madalya"] = "Bronze 500 m · Silver 1,200 m · Gold 2,500 m",
+        ["mini.1.madalya"] = "Bronze 800 m · Silver 1,800 m · Gold 3,200 m",
         ["mini.1.soz.0"] = "Rocks don't move. You do. That's the whole trick!",
         ["mini.1.soz.0.kim"] = "kisi.pip",
-        ["mini.1.soz.1"] = "Five hundred meters without a crash. A company record.",
+        ["mini.1.soz.1"] = "Eight hundred meters without a crash. A company record.",
         ["mini.1.soz.1.kim"] = "kisi.janice",
         ["mini.1.soz.2"] = "I always pick the side with the rock in it.",
         ["mini.1.soz.2.kim"] = "kisi.omar",
@@ -78,7 +78,6 @@ public static class MetinlerMini
         ["mini.1.metre"] = "{0} m",
         ["mini.1.carpti"] = "Crash! {0} m",
         ["mini.1.disari"] = "Out of the course! {0} m",
-        ["mini.1.tur"] = "Lap {0}",
         ["mini.1.kenar"] = "Too close to the flag line!",
         ["mini.1.ters"] = "Wrong way!",
         ["mini.1.ipucu"] = "{yon}|Steer\n{RollSol}{RollSag}|Tilt and steer for a sharp turn",

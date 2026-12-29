@@ -1,0 +1,174 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d99eb847b875e4386076fe247504cd, type: 3}
+  m_Name: M8_Patlama
+  m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
+  perde: []
+  muzik: {fileID: 0}
+  sayfalar:
+  - paneller:
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 687
+        height: 504
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+      sesler: []
+    - ad: M8p_01
+      yer:
+        serializedVersion: 2
+        x: 755
+        y: 40
+        width: 1121
+        height: 504
+      resim: {fileID: 2800000, guid: ab23197709e5e5b4f85edf71c62f3e6c, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m8p.1ses
+        yer: {x: 0.24, y: 0.86}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 520
+        boyut: 90
+        egim: -6
+        yuz: {fileID: 0}
+        birlikte: 1
+      - tur: 2
+        metin: cr.m8p.1
+        yer: {x: 0.24, y: 0.19}
+        kuyruk: {x: 0.46, y: 0.36}
+        genislik: 380
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 2800000, guid: 51a3f9d7799c64a47ab87fea44228577, type: 3}
+        birlikte: 0
+      sesler:
+      - ad: 81
+        yazi: 0
+        gecikme: 0
+        duzey: 1
+        perde: 1
+    - ad: M8p_02
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 570
+        width: 1832
+        height: 466
+      resim: {fileID: 2800000, guid: ffd2adc25e972fb48a7cf8ac7f4c2f3f, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 0
+        metin: cr.m8p.2
+        yer: {x: 0.19, y: 0.12}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 560
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 0}
+        birlikte: 0
+      - tur: 3
+        metin: cr.m8p.2ses
+        yer: {x: 0.76, y: 0.8}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 800
+        boyut: 130
+        egim: -6
+        yuz: {fileID: 0}
+        birlikte: 1
+      sesler:
+      - ad: 135
+        yazi: 1
+        gecikme: 0
+        duzey: 1
+        perde: 1
+  - paneller:
+    - ad: M8p_03
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 40
+        width: 1832
+        height: 543
+      resim: {fileID: 2800000, guid: 33b643e2ece7df0498c9127670421270, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m8p.3ses
+        yer: {x: 0.24, y: 0.36}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 700
+        boyut: 240
+        egim: -10
+        yuz: {fileID: 0}
+        birlikte: 1
+      sesler:
+      - ad: 87
+        yazi: 0
+        gecikme: 0
+        duzey: 1
+        perde: 1
+    - ad: M8p_04
+      yer:
+        serializedVersion: 2
+        x: 44
+        y: 609
+        width: 1049
+        height: 427
+      resim: {fileID: 2800000, guid: c3c156edad7622441b593a11fc0f1f79, type: 3}
+      canli: 0
+      kayma: {x: 0.03, y: -0.02}
+      yazilar:
+      - tur: 3
+        metin: cr.m8p.4ses
+        yer: {x: 0.25, y: 0.24}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 560
+        boyut: 110
+        egim: -8
+        yuz: {fileID: 0}
+        birlikte: 1
+      - tur: 0
+        metin: cr.m8p.4
+        yer: {x: 0.32, y: 0.88}
+        kuyruk: {x: 0.5, y: 0.5}
+        genislik: 620
+        boyut: 0
+        egim: 0
+        yuz: {fileID: 0}
+        birlikte: 0
+      sesler:
+      - ad: 88
+        yazi: 0
+        gecikme: 0
+        duzey: 1
+        perde: 1
+    - ad: Oyun
+      yer:
+        serializedVersion: 2
+        x: 1117
+        y: 609
+        width: 759
+        height: 427
+      resim: {fileID: 0}
+      canli: 1
+      kayma: {x: 0, y: -0.02}
+      yazilar: []
+      sesler: []

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -36,6 +37,7 @@ public class GorevEkrani : MonoBehaviour
     Label gostergeYazi, puanUst, puanSayi, emzikYazi, soruSure, soruYazi, buyuk, uyari;
     readonly Label[] dunyaYazilari = new Label[4];
     readonly Vector3?[] dunyaYerleri = new Vector3?[4];
+    readonly float[] dunyaBoylari = new float[4];
 
     // Durum
     bool hedefVar, isaretVar;
@@ -185,9 +187,12 @@ public class GorevEkrani : MonoBehaviour
         SonrakiKapat();
     }
 
+    // Gece görevi bitince eve geçmeden önceki bekleme (sn). Sıradaki görev yazısı eve geçince kaldığı yerden sürer
+    public const float eveGecis = 3.8f;
+
     // Ana görev bitince sağ üstte sıradaki görevin adı; takip tuşuna basılırsa takipEt çalışır (Safa, Oturum 51)
     const float gelisGecikmesi = 0.6f, takipSonrasi = 1.6f;
-    public const float sonrakiSuresi = 7f + gelisGecikmesi;
+    const float sonrakiSuresi = 7f + gelisGecikmesi;
     VisualElement sonraki;
     Label sonrakiAd;
     TusluYazi sonrakiTus;
@@ -276,9 +281,11 @@ public class GorevEkrani : MonoBehaviour
     public void KenarVer(float guc) => kenarGucu = guc;
 
     // Dünyada bir yerin üstünde duran yazı (Görev 8'in cevapları); yer null ise kapanır
-    public void DunyaYazisi(int no, Vector3? yer, string metin = null)
+    // boy verilirse (m) yazı dünyadaki bir tabela gibi uzaklıkla küçülür
+    public void DunyaYazisi(int no, Vector3? yer, string metin = null, float boy = 0f)
     {
         dunyaYerleri[no] = yer;
+        dunyaBoylari[no] = boy;
         if (metin != null) dunyaYazilari[no].text = metin;
     }
 
@@ -344,7 +351,7 @@ public class GorevEkrani : MonoBehaviour
     public void Buyuk(string metin, float saniye = 0.9f)
     {
         buyuk.text = metin;
-        buyukZamani = Time.time;
+        buyukZamani = Time.unscaledTime;
         buyukSuresi = saniye;
         if (int.TryParse(metin, out _)) SesCalar.Cal(SesAdi.Sayac);   // geri sayım
         else foreach (string anahtar in baslaYazilari)
@@ -423,6 +430,7 @@ public class GorevEkrani : MonoBehaviour
         SoruVer(null, 0f);
         damgaZamani = bildirimZamani = buyukZamani = float.NegativeInfinity;
         for (int i = 0; i < dunyaYerleri.Length; i++) dunyaYerleri[i] = null;
+        cokluYerler = null;
     }
 
     static Texture2D KenarDokusu()
@@ -521,6 +529,7 @@ public class GorevEkrani : MonoBehaviour
         bool serbest = !Diyalog.Acik && !IcMekanGecisi.Mesgul;
         Goster(hedef, hedefVar && serbest && tamamGecen >= tamamSuresi && sonrakiGecen >= sonrakiSuresi);
         IsaretCiz(serbest);
+        CokluCiz(serbest);
         IpucuCiz(serbest);
         BildirimCiz(serbest);
         TamamCiz(serbest);
@@ -558,7 +567,7 @@ public class GorevEkrani : MonoBehaviour
             emzik.style.scale = new Scale(new Vector2(eb, eb));
         }
         emzik.style.top = ust + (puanVar ? 136f : 0f) + (hedefVar ? 62f : 0f);
-        float tb = Time.time - buyukZamani;
+        float tb = Time.unscaledTime - buyukZamani;
         bool buyukAcik = serbest && tb < buyukSuresi;
         Goster(buyuk, buyukAcik);
         if (buyukAcik)
@@ -595,7 +604,7 @@ public class GorevEkrani : MonoBehaviour
             Goster(dunyaYazilari[i], acik);
             if (!acik) continue;
             dunyaYazilari[i].style.translate = new Translate(v.x * en - 150f, (1f - v.y) * boy - 60f);
-            float o = Mathf.Clamp(110f / v.z, 0.45f, 1.5f);
+            float o = dunyaBoylari[i] > 0f ? Mathf.Clamp(dunyaBoylari[i] * boy / (2f * Mathf.Tan(k.fieldOfView * 0.5f * Mathf.Deg2Rad) * v.z) / 104f, 0.2f, 1.5f) : Mathf.Clamp(110f / v.z, 0.45f, 1.5f);
             dunyaYazilari[i].style.scale = new Scale(new Vector2(o, o));
         }
     }
@@ -625,6 +634,35 @@ public class GorevEkrani : MonoBehaviour
         if (metre == yazilanMetre) return;
         yazilanMetre = metre;
         isaretYazi.text = string.Format(Metinler.Al("gorev.metre"), metre);
+    }
+
+    // Aynı anda birden çok yer aynı işaretle gösterilir (Görev 7'nin kapıları). En yakını HedefVer'in işaretidir, ötekiler burada çizilir
+    readonly List<VisualElement> cokluIsaretler = new List<VisualElement>();
+    List<Vector3> cokluYerler;
+    public void CokluIsaret(List<Vector3> yerler) => cokluYerler = yerler;
+
+    void CokluCiz(bool serbest)
+    {
+        int adet = cokluYerler != null && serbest ? cokluYerler.Count : 0;
+        while (cokluIsaretler.Count < adet)
+        {
+            var i = new VisualElement { pickingMode = PickingMode.Ignore };
+            i.AddToClassList("gv-isaret");
+            var nokta = new VisualElement { pickingMode = PickingMode.Ignore };
+            nokta.AddToClassList("gv-elmas");
+            i.Add(nokta);
+            kok.Insert(0, i);
+            cokluIsaretler.Add(i);
+        }
+        Camera k = Camera.main;
+        float en = kok.parent.resolvedStyle.width, boy = kok.parent.resolvedStyle.height;
+        for (int i = 0; i < cokluIsaretler.Count; i++)
+        {
+            Vector3 v = i < adet && k != null ? k.WorldToViewportPoint(cokluYerler[i]) : Vector3.back;
+            bool acik = v.z > 0f && v.x > 0f && v.x < 1f && v.y > 0f && v.y < 1f && !(isaretVar && (cokluYerler[i] - hedefKonum).sqrMagnitude < 1f);
+            Goster(cokluIsaretler[i], acik);
+            if (acik) cokluIsaretler[i].style.translate = new Translate(v.x * en, (1f - v.y) * boy);
+        }
     }
 
     void IpucuCiz(bool serbest)

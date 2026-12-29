@@ -1385,9 +1385,10 @@ public class LeylekHareket : MonoBehaviour
     }
 
     // Görevdeki tehlike (dalga, avcı): mevcut kaza kuralı işler, son checkpoint'ten sürülür
-    public void Carpildi(bool su)
+    // normal verilirse duvara çarpmış gibi geri savrulur; altı denizse düşünce batar
+    public void Carpildi(bool su, Vector3 normal = default)
     {
-        if (durum != Durum.Kapaklanma) Kapaklan(su);
+        if (durum != Durum.Kapaklanma) Kapaklan(su, normal);
     }
 
     // Karakterler katıdır ama yakmaz, üstlerine konulmaz (KarakterTemasi). Işınlanma karesinde bakılmaz

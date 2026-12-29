@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Görev 9'un tehlikesi (KARARLAR "Avcı tasarımı"): denizde sabit duran tekneler, göğü tarayan projektörler.
+// Görev 10'un tehlikesi (KARARLAR "Avcı tasarımı"): iki ada arasındaki düz hat boyunca gidip gelen tekneler, göğü tarayan projektörler.
 // Işık Storky'yi yakalayınca birkaç saniye ondan yavaş dönerek peşinden gelir; ışıkta kaldıkça gösterge dolar, çıkınca yavaşça boşalır.
 // Dolarsa vurulur ve mevcut kaza kuralıyla son adacıktan sürer. Işık gerçek ışık değildir, ucuz bir konidir.
 public class AvciHatti : MonoBehaviour
@@ -18,6 +18,8 @@ public class AvciHatti : MonoBehaviour
     [SerializeField] float takipSuresi = 2.6f, takipHizi = 12f;
     [Tooltip("Işıktan çıkınca göstergenin saniyede boşalma payı.")]
     [SerializeField] float bosalma = 0.5f;
+    [Tooltip("Teknenin en yüksek hızı (m/s) ve uçlarda dönüşü (derece/sn).")]
+    [SerializeField] float tekneHizi = 8f, tekneDonusu = 24f;
     [Tooltip("Vurulduktan sonra korunulan süre (sn).")]
     [SerializeField] float korunma = 4f;
 
@@ -28,7 +30,8 @@ public class AvciHatti : MonoBehaviour
         public Transform govde, huzme;
         public MeshRenderer cizici;
         public int desen;
-        public float faz, uyari, yon, takip, dinlenme;
+        public float faz, uyari, yon, takip, dinlenme, yari, evre;      // yari: hat üstünde gidip geldiği yolun yarısı
+        public Vector3 orta;
         public SurenSes motor;
     }
     readonly List<Tekne> tekneler = new List<Tekne>();
@@ -36,6 +39,7 @@ public class AvciHatti : MonoBehaviour
     Renderer[] govde;
     MaterialPropertyBlock degerler;
     Mesh koni;
+    Vector3 hatYonu;
     float isikta, korunmaBitis, beyaz;
     Vector3 yakalayan;              // en son gören projektör
     const float sesMenzili = 600f;  // ışığın boyundan uzun: uzaktaki tekne de duyulur
@@ -60,16 +64,19 @@ public class AvciHatti : MonoBehaviour
         if (koni != null) Destroy(koni);
     }
 
-    // Kurulum: yerler deniz üstündedir; w teknenin yönü
-    public void Kur(GameObject tekneKalibi, Material malzeme, Vector4[] yerler)
+    // Kurulum: hat iki adanın arasındaki doğrudur. Yer: x, hattın yanına uzaklık (z), gidiş gelişin yarısı ve taramanın ortası (derece)
+    public void Kur(GameObject tekneKalibi, Material malzeme, Vector3 hatBasi, Vector3 hatSonu, Vector4[] yerler)
     {
+        hatYonu = new Vector3(hatSonu.x - hatBasi.x, 0f, hatSonu.z - hatBasi.z).normalized;
         koni = KoniKur();
         govde = leylek.GetComponentsInChildren<Renderer>(true);
         for (int i = 0; i < yerler.Length; i++)
         {
             Vector4 y = yerler[i];
-            var t = new Tekne { desen = i % 3, faz = i * 1.7f, yon = y.w };
-            t.govde = Instantiate(tekneKalibi, new Vector3(y.x, y.y, y.z), Quaternion.Euler(0f, y.w, 0f), transform).transform;
+            var t = new Tekne { desen = i % 3, faz = i * 1.7f, yon = y.w, yari = y.z, evre = i * 2.1f };
+            t.orta = new Vector3(y.x, 0f, hatBasi.z + (y.x - hatBasi.x) * hatYonu.z / hatYonu.x + y.y);
+            t.govde = Instantiate(tekneKalibi, t.orta, Quaternion.LookRotation(hatYonu), transform).transform;
+            Yuzdur(t, 0f);
             var h = new GameObject("Huzme", typeof(MeshFilter), typeof(MeshRenderer));
             h.transform.SetParent(transform, false);
             h.transform.position = t.govde.TransformPoint(lamba);
@@ -85,6 +92,16 @@ public class AvciHatti : MonoBehaviour
         }
     }
 
+    // Tekne hat boyunca gidip gelir; uçlarda yavaşlar ve döner
+    void Yuzdur(Tekne t, float dt)
+    {
+        float a = Time.time * tekneHizi / t.yari + t.evre;
+        Quaternion yon = Quaternion.LookRotation(Mathf.Cos(a) >= 0f ? hatYonu : -hatYonu);
+        t.govde.SetPositionAndRotation(t.orta + hatYonu * (t.yari * Mathf.Sin(a)), dt > 0f ? Quaternion.RotateTowards(t.govde.rotation, yon, tekneDonusu * dt) : yon);
+        if (t.huzme != null) t.huzme.position = t.govde.TransformPoint(lamba);
+        if (t.motor != null) t.motor.transform.position = t.govde.position;
+    }
+
     // Tarama
     void Update()
     {
@@ -96,6 +113,7 @@ public class AvciHatti : MonoBehaviour
         bool goruldu = false;
         foreach (Tekne t in tekneler)
         {
+            Yuzdur(t, dt);
             float a = zaman * 0.32f + t.faz, yon, dik;
             if (t.desen == 0) { yon = 75f * Mathf.Sin(a); dik = 38f + 12f * Mathf.Sin(a * 0.6f); }             // sağa sola
             else if (t.desen == 1) { yon = 25f * Mathf.Sin(a * 0.5f); dik = 46f + 34f * Mathf.Sin(a * 1.1f); }  // aşağı yukarı

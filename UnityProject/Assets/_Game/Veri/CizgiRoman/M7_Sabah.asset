@@ -27,6 +27,7 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: M7s_01
       yer:
         serializedVersion: 2
@@ -47,6 +48,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: M7s_02
       yer:
         serializedVersion: 2
@@ -76,6 +78,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: 1e0c41b85222d5c479a2e65086e59e8a, type: 3}
         birlikte: 0
+      sesler: []
   - paneller:
     - ad: M7s_03
       yer:
@@ -97,6 +100,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: 7ed71f2b19c225f4d88ff26a453a70f6, type: 3}
         birlikte: 0
+      sesler: []
     - ad: Oyun
       yer:
         serializedVersion: 2
@@ -108,3 +112,4 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []

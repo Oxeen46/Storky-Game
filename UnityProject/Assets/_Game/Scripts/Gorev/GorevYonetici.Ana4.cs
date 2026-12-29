@@ -5,14 +5,15 @@ using UnityEngine;
 // Ana görev 10 "The Big Delivery" ve dört son (docs/HIKAYE.md). Hikâye bitince görev istenen zaman yeniden oynanır; son, o anki yan görev sayısına göre değişir.
 public partial class GorevYonetici
 {
-    // Tekneler: x, z ve yön (w). Batıdan doğuya sıklaşır: seyrek hat, adacıkların çevresi, liman ağzı
+    // Tekneler: x, kule ile başkanın evi arasındaki düz hattın yanına uzaklık, gidip geldiği yolun yarısı ve taramanın ortası. Doğuya doğru sıklaşır.
+    // Hiçbir tekne adacıklara ve kıyıya girmez; bu dizilişte ışığa hiç girmeden geçilen bir yolun her an kaldığı hesapla denendi (Oturum 53)
     static readonly Vector4[] tekneYerleri =
     {
-        new Vector4(-1450f, 0f, -120f, 150f), new Vector4(-1120f, 0f, 330f, 200f), new Vector4(-975f, 0f, 60f, 160f), new Vector4(-1000f, 0f, -330f, 30f),
-        new Vector4(-330f, 0f, -10f, 20f), new Vector4(-360f, 0f, -340f, 10f), new Vector4(-300f, 0f, 340f, 170f), new Vector4(170f, 0f, -130f, 60f),
-        new Vector4(330f, 0f, 60f, 160f), new Vector4(360f, 0f, -320f, 0f), new Vector4(300f, 0f, 420f, 190f), new Vector4(1000f, 0f, -40f, 20f),
-        new Vector4(1010f, 0f, -380f, 340f), new Vector4(960f, 0f, 320f, 200f),
-        new Vector4(1640f, 0f, -60f, 270f), new Vector4(1700f, 0f, 170f, 250f), new Vector4(1690f, 0f, -290f, 290f), new Vector4(1880f, 0f, 40f, 270f), new Vector4(1850f, 0f, -170f, 280f), new Vector4(1800f, 0f, 390f, 240f),
+        new Vector4(-1560f, -70f, 170f, 235f), new Vector4(-1389f, 10f, 210f, 300f), new Vector4(-1217f, -200f, 190f, 270f), new Vector4(-1046f, 200f, 150f, 315f),
+        new Vector4(-874f, -70f, 170f, 250f), new Vector4(-703f, 50f, 210f, 235f), new Vector4(-531f, -140f, 190f, 300f), new Vector4(-341f, 190f, 150f, 270f),
+        new Vector4(-115f, -70f, 170f, 315f), new Vector4(110f, 130f, 210f, 250f), new Vector4(336f, -200f, 190f, 235f), new Vector4(561f, 200f, 150f, 300f),
+        new Vector4(787f, -70f, 170f, 270f), new Vector4(1012f, 70f, 210f, 315f), new Vector4(1178f, -200f, 190f, 250f), new Vector4(1319f, 200f, 150f, 235f),
+        new Vector4(1459f, -110f, 170f, 300f), new Vector4(1599f, 70f, 210f, 270f), new Vector4(1740f, -200f, 190f, 315f), new Vector4(1880f, 260f, 150f, 250f),
     };
     const float safakSuresi = 540f;
 
@@ -43,7 +44,7 @@ public partial class GorevYonetici
             kundak = KundakKoy("KuleKundak2");
             avcilar = new GameObject("Avcilar").AddComponent<AvciHatti>();
             avcilar.transform.SetParent(gecici, false);
-            avcilar.Kur(System.Array.Find(kaliplar, k => k != null && k.name == "AvciTekne01"), huzmeMalzemesi, tekneYerleri);
+            avcilar.Kur(System.Array.Find(kaliplar, k => k != null && k.name == "AvciTekne01"), huzmeMalzemesi, Yer("KuleStorky").position, Yer("Kapi9").position, tekneYerleri);
             avcilar.vuruldu = () => ekran.Damgala("gorev.10.bang");
         }
         yield return Sayfalar("M9_Ofis", GeceKur);
