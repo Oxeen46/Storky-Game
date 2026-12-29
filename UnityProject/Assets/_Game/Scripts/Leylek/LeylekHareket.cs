@@ -310,7 +310,7 @@ public class LeylekHareket : MonoBehaviour
     // İç mekân kuralları (KARARLAR "İç mekânda"): uçma yok, evde koşma yok; IcMekanGecisi ayarlar
     public bool IcMekan { get; set; }
     public bool KosmaKapali { get; set; }
-    bool Kosuyor => giris.Itme && !KosmaKapali;
+    bool Kosuyor => giris.Kosma && !KosmaKapali;
     public float YerUstu { get; private set; }
     public float YerUstuMesafe => YerUstu;
     public Vector3 Merkez => transform.position + Vector3.up * merkezYuksekligi;

@@ -52,6 +52,13 @@ Kare süreleri editörde, profil açıkken ölçüldü; build'de daha kısadır 
 4. **Ölçüldü, dokunulmadı:** akşam çizim sayısı artıyor ama kare süresi artmıyor (Featherby sokak: gündüz 7,0 ms, akşam 5,9 ms; akşam sokak boş). 3 gölge kademesi üçgeni %12 azaltıyor, süreyi kısaltmıyor. Gece, fırtına, termik ve görev yazıları da ek yük getirmiyor.
 5. Ölçüm turu artık akşam, gece, fırtına, görev yazıları ve termiği de ölçer.
 
+## Yapıldı (Oturum 54, ölçülmedi)
+
+1. Canlıların hareket vektörü kapalı (`Canli.Awake`): TAA ve hareket bulanıklığı kullanılmıyor, önceki karenin köşeleri boşuna tutuluyordu. İkisinden biri açılırsa geri açılır.
+2. 216 konuşma klibi bellekte sıkışık durur (~15 MB az).
+3. Uzun bir kareden sonra fizik en çok 0,1 sn'lik adım yetiştirir (önce 0,33): takılma arkasından ikinci takılma getirmesin.
+4. Tarandı, dokunulmadı: dokular sıkıştırılmış, geçici kamera ve eksik betik yok, gölgelendirici ayıklama açık.
+
 ## Kalanlar
 
 1. **Isıtma kaydını projeye almak.** Kayıt yalnızca Development Build'de toplanır; normal build'in kaydı boş çıktı (Oturum 46), yani ısıtma henüz hiç çalışmadı. Safa Development Build alınmayacağına karar verdi (Oturum 46); şimdilik bekler.

@@ -85,6 +85,8 @@ public abstract class Canli : MonoBehaviour
         YerDegistirir = Ucan || GetComponent<Yuruyen>() != null;
         yaricap = (anim.isHuman ? 0.24f : 0.22f) * Mathf.Clamp(transform.lossyScale.y, 0.6f, 1.2f);
         ciziciler = GetComponentsInChildren<Renderer>(true);
+        // Hareket bulanıklığı ve TAA yok: önceki karenin köşeleri ekran kartında ikinci kez tutulmasın
+        foreach (Renderer r in ciziciler) if (r is SkinnedMeshRenderer s) s.skinnedMotionVectors = false;
         uzuvlar = GetComponent<ElAyak>();
         faz = Mathf.Repeat(transform.position.x * 0.37f + transform.position.z * 0.61f, 1f);
         foreach (var t in GetComponentsInChildren<Transform>(true))

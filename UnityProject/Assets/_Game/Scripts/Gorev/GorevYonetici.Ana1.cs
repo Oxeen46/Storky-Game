@@ -177,7 +177,7 @@ public partial class GorevYonetici
         yield return Bekle(0.5f, Ucuyor);
         yield return DonukDers(Ipucu.Cirp, "ders.cirp", Zipladi);
         yield return Bekle(2.2f, Ucuyor);
-        yield return DonukDers(Ipucu.Hizlan, "ders.hizlan", () => Tuslar.Basili(Tuslar.Islem.Kos));
+        yield return DonukDers(Ipucu.Hizlan, "ders.hizlan", () => Tuslar.Basili(Tuslar.Islem.Hizlan));
 
         // İlk konma yeri: hızlı gelinebilir, o yüzden uzaklık hıza göredir
         Vector3 onu = Yer("FabrikaOnu").position;

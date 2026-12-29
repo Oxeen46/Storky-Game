@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 // Leyleğin oyuncu girişi. Gamepad ve klavye/fare birlikte okunur (KARARLAR "Kontroller ve kamera").
 // Tuşlar Tuslar sınıfından gelir ve ayarlar menüsünden değiştirilir; aşağıdakiler varsayılanlardır.
 // Gamepad: sol çubuk hareket, sağ çubuk kamera, A zıplama/kanat, R2 koşma/itme, L2 fren, L1/R1 Air Roll, X etkileşim, R3 kamerayı arkaya al.
-// Klavye/fare: WASD, Q/E Air Roll, Space zıplama/kanat, sol tık koşma/itme, sağ tık fren, F etkileşim, fare kamera, orta tık kamerayı arkaya al.
+// Klavye/fare: WASD, Q/E Air Roll, Space zıplama/kanat, sol Shift koşma, sol tık havada itme, sağ tık fren, F etkileşim, fare kamera, orta tık kamerayı arkaya al.
 [DefaultExecutionOrder(-50)]
 public class LeylekGiris : MonoBehaviour
 {
@@ -30,7 +30,8 @@ public class LeylekGiris : MonoBehaviour
     public Vector2 Hareket { get; private set; }
     public Vector2 KameraDelta { get; private set; }
     public bool KameraGirisiVar { get; private set; }
-    public bool Itme { get; private set; }
+    public bool Itme { get; private set; }      // havada hızlanma
+    public bool Kosma { get; private set; }     // yerde koşma
     public bool ZiplamaBasili { get; private set; }
     public bool CirpmaBasili { get; private set; }      // tuşun kendisi; uçma dersinin tamZiplama'sından etkilenmez
     public bool Fren { get; private set; }
@@ -63,7 +64,7 @@ public class LeylekGiris : MonoBehaviour
     {
         CihazBul();
         Vector2 hareket = Vector2.zero, kamera = Vector2.zero;
-        bool itme = false, fren = false, rollSol = false, rollSag = false, ziplamaBasili = false;
+        bool itme = false, kosma = false, fren = false, rollSol = false, rollSag = false, ziplamaBasili = false;
 
         if (etkin)
         {
@@ -72,7 +73,8 @@ public class LeylekGiris : MonoBehaviour
             if (Tuslar.Basili(Tuslar.Islem.Geri)) hareket.y -= 1f;
             if (Tuslar.Basili(Tuslar.Islem.Sag)) hareket.x += 1f;
             if (Tuslar.Basili(Tuslar.Islem.Sol)) hareket.x -= 1f;
-            itme = Tuslar.Basili(Tuslar.Islem.Kos);
+            itme = Tuslar.Basili(Tuslar.Islem.Hizlan);
+            kosma = Tuslar.Basili(Tuslar.Islem.Kos);
             fren = Tuslar.Basili(Tuslar.Islem.Fren);
             rollSol = Tuslar.Basili(Tuslar.Islem.RollSol);
             rollSag = Tuslar.Basili(Tuslar.Islem.RollSag);
@@ -96,10 +98,10 @@ public class LeylekGiris : MonoBehaviour
         if (yalnizBakis)
         {
             hareket = Vector2.zero;
-            itme = fren = rollSol = rollSag = ziplamaBasili = ziplamaBekliyor = etkilesimBekliyor = false;
+            itme = kosma = fren = rollSol = rollSag = ziplamaBasili = ziplamaBekliyor = etkilesimBekliyor = false;
         }
         if (ziplamaKapali) ziplamaBasili = ziplamaBekliyor = false;
-        if (itmeKapali) itme = false;
+        if (itmeKapali) itme = kosma = false;
         if (dikeyKapali) hareket.y = 0f;
         if (hareket.sqrMagnitude > 1f) hareket.Normalize();
         if (kameraYTers != OyunAyarlari.Acik(OyunAyarlari.Ayar.KameraTersi)) kamera.y = -kamera.y;
@@ -108,6 +110,7 @@ public class LeylekGiris : MonoBehaviour
         KameraDelta = kamera;
         KameraGirisiVar = kamera.sqrMagnitude > 1e-4f;
         Itme = itme;
+        Kosma = kosma;
         ZiplamaBasili = ziplamaBasili || tamZiplama;
         CirpmaBasili = ziplamaBasili;
         Fren = fren;

@@ -11,7 +11,7 @@ public static class MetinlerAna
         ["ders.zipla"] = "{Zipla}|Jump",
         ["ders.kalk"] = "{Zipla}|Press again in the air to fly",
         ["ders.cirp"] = "{Zipla}|Hold to flap and climb",
-        ["ders.hizlan"] = "{Kos}|Hold to speed up",
+        ["ders.hizlan"] = "{Hizlan}|Hold to speed up",
         ["ders.fren"] = "{Fren}|Hold to brake",
         ["ders.kon"] = "{Fren}{yon}|Keep holding, and steer to your landing spot",
         ["ders.konSur"] = "{Fren}{yon}|Brake and steer down into the circle",

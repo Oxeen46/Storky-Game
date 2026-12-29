@@ -138,7 +138,7 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 | Konu | Karar |
 | --- | --- |
 | Gamepad | Sol çubuk: yürüme, havada burun ve dönüş. Sağ çubuk: kamera; R3 havada kamerayı arkaya alır. A: zıplama, havada kalkış, kanat vuruşu, düşerken kanat açma. R2: koşma, itme. L2: fren. L1/R1: Air Roll. X: etkileşim (yalnızca yerde). Tetikler dijital. |
-| Klavye ve fare | W/S burun, A/D dönüş, Q/E Air Roll, Space zıplama ve kanat, sol tık koşma ve itme, sağ tık fren (O54), F etkileşim, fare kamera. |
+| Klavye ve fare | W/S burun, A/D dönüş, Q/E Air Roll, Space zıplama ve kanat, sol Shift yerde koşma, sol tık havada itme, sağ tık fren (O54), F etkileşim, fare kamera. |
 | Tuş değiştirme | Klavye/fare ve gamepad ayrı değişir; seçilen tuş başka işlemdeyse ikisi yer değiştirir. Çubuklar, fareyle kamera, Esc ve Start sabit. Xbox, PlayStation ve Nintendo kolunda tuşların yeri aynıdır; Nintendo'nun ters onay düzeni kullanılmaz. |
 | Kamera | Yerde ve havada serbest: bırakıldığı yerde kalır, kuşa kilitlenmez, asla ters dönmez. Frende biraz geri çekilip yukarıdan bakar (konma yeri görünsün). |
 | Kamera ayarları | Kamera uzaklığı, görüş açısı, hız genişlemesi, Air Roll yatışı (0°–45°, varsayılan yarısı) ve titreme oyuncunun ayarıdır; yeni kamera işi bu ayarlara uyar (O51). |

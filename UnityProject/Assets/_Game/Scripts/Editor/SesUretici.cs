@@ -167,12 +167,12 @@ public partial class SesUretici : EditorWindow
             for (int i = 0; i < x[c].Length; i++) x[c][i] *= hedef / g[c];
     }
 
-    // Kısa sesler açılışta çözülür (gecikmesiz), döngüler sıkışık durur. MP3 kullanılmaz: Unity'de 0,05 sn geç başlar
+    // Kısa sesler açılışta çözülür (gecikmesiz), döngüler ve konuşmalar (216 klip) sıkışık durur. MP3 kullanılmaz: Unity'de 0,05 sn geç başlar
     static void IceAktarmaAyari(string yol, bool dongu)
     {
         var i = (AudioImporter)AssetImporter.GetAtPath(yol);
         AudioImporterSampleSettings a = i.defaultSampleSettings;
-        AudioClipLoadType yukleme = dongu ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
+        AudioClipLoadType yukleme = dongu || Path.GetFileName(yol).StartsWith("Homurtu") ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
         if (i.forceToMono && a.compressionFormat == AudioCompressionFormat.Vorbis && a.loadType == yukleme && Mathf.Approximately(a.quality, 0.8f)) return;
         i.forceToMono = true;
         a.loadType = yukleme;

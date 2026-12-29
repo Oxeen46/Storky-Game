@@ -8,7 +8,7 @@ using UnityEngine.InputSystem.DualShock;
 // Çubuklar, fareyle kamera, Esc ve Start burada değildir; sabittir.
 public static class Tuslar
 {
-    public enum Islem { Ileri, Geri, Sol, Sag, Zipla, Kos, Fren, RollSol, RollSag, Etkilesim, KameraArkaya }
+    public enum Islem { Ileri, Geri, Sol, Sag, Zipla, Kos, Hizlan, Fren, RollSol, RollSag, Etkilesim, KameraArkaya }
     public enum Cihaz { KlavyeFare, Gamepad }
 
     // Varsayılanlar (sıra Islem ile aynıdır; boş gamepad yolu: sol çubukla yapılır, değiştirilemez)
@@ -19,6 +19,7 @@ public static class Tuslar
         { "<Keyboard>/a", "" },
         { "<Keyboard>/d", "" },
         { "<Keyboard>/space", "<Gamepad>/buttonSouth" },
+        { "<Keyboard>/leftShift", "<Gamepad>/rightTrigger" },      // koşma yerde, hızlanma havada: kolda ikisi de R2
         { "<Mouse>/leftButton", "<Gamepad>/rightTrigger" },
         { "<Mouse>/rightButton", "<Gamepad>/leftTrigger" },
         { "<Keyboard>/q", "<Gamepad>/leftShoulder" },
