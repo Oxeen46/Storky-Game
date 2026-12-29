@@ -29,7 +29,7 @@ public static class OyunAyarlari
     public static event System.Action FpsSayaciDegisti;
 
     // Tablodaki ayarlar. Değer tam sayı adımdır; oyuncuya görünen sayı = adım x carpan
-    public enum Ayar { KameraUzakligi, GorusAcisi, HizGenislemesi, YatisKamerasi, KameraTitremesi, FareHizi, CubukHizi, KameraTersi, BurunTersi, Titresim, SesGenel, SesMuzik, SesEfekt, SesKonusma }
+    public enum Ayar { KameraUzakligi, GorusAcisi, HizGenislemesi, YatisKamerasi, KameraTitremesi, FareHizi, CubukHizi, KameraTersi, BurunTersi, Titresim, SesGenel, SesMuzik, SesEfekt, SesKonusma, MiniHarita, MiniHaritaDonusu }
 
     public readonly struct Tanim
     {
@@ -53,6 +53,7 @@ public static class OyunAyarlari
         new Tanim(14, 30, 20), new Tanim(50, 80, 60, 1f, "°"), new Tanim(0, 20, 20), new Tanim(0, 18, 9, 2.5f, "°"), new Tanim(0, 1, 1),
         new Tanim(2, 60, 20), new Tanim(4, 40, 20), new Tanim(0, 1, 0), new Tanim(0, 1, 0), new Tanim(0, 1, 1),
         new Tanim(0, 20, 20), new Tanim(0, 20, 20), new Tanim(0, 20, 20), new Tanim(0, 20, 20),
+        new Tanim(0, 1, 1), new Tanim(0, 1, 0),
     };
     static readonly int[] degerler = new int[tanimlar.Length];
 

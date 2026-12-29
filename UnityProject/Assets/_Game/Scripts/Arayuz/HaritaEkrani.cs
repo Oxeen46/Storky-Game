@@ -8,7 +8,9 @@ using Cursor = UnityEngine.Cursor;
 // Harita (Safa, Oturum 29): Select / F3 ile açılır. Şimdilik ışınlanma aracıdır; "testSurumu" kapalıysa build'de kendini kapatır.
 // Resimler ve noktalar Kaynak/Dunya/HaritaCiz.mjs ile güncel dizimden üretilir (Textures/Harita, Arayuz/HaritaVeri.json).
 // Gamepad: sol çubuk ve D-pad nokta seçer, sağ çubuk kaydırır, R2 yakınlaştırır, L2 uzaklaştırır, A ışınlar, B kapatır, Y açıklamayı açıp kapatır.
-// Klavye: oklar seçer, WASD kaydırır, E/Q yakınlaştırır, Enter/Space ışınlar, Esc/F3 kapatır, L açıklamayı açıp kapatır.
+// Klavye: oklar seçer, WASD kaydırır, E/Q yakınlaştırır, Enter/Space ışınlar, Esc/F3 kapatır, L açıklamayı açıp kapatır. R3 / C Storky'ye döner.
+// Düzen (Safa, Oturum 52: açık dünya oyunlarındaki gibi): uzakta yalnızca adalar ve işler, yaklaştıkça bölgeler, sonra parklar görünür; simgeler birbirini iter,
+// üst üste binecek adlar gizlenir; pencerenin dışında kalan Storky, hedef ve takip edilen iş kenara tutunur. Resimleri mini harita da kullanır (MiniHarita).
 [RequireComponent(typeof(UIDocument))]
 public class HaritaEkrani : MonoBehaviour
 {
@@ -23,6 +25,7 @@ public class HaritaEkrani : MonoBehaviour
         public NoktaVeri v;
         public VisualElement isaret;
         public Label yazi;
+        public float guney, kuzey;      // adın durabileceği yerler (z); keşif adasında adanın kıyısı, ötekilerde noktanın kendisi
         public Vector2 Yer => new Vector2(v.x, v.z);
     }
 
@@ -42,6 +45,10 @@ public class HaritaEkrani : MonoBehaviour
     [SerializeField] float takipNabizHizi = 5f;
     [SerializeField] float isBoyu = 40f;
     [SerializeField] float emzikBoyu = 30f;
+    const float storkyBoyu = 54f, ruzgarBoyu = 26f;
+    const int itmeTuru = 4;
+    static readonly Vector2 kenarPayi = new Vector2(70f, 130f);     // kenara tutunan işaretin payı (yan, üst)
+    const float kenarAltPayi = 110f, kenarOkUzakligi = 44f, gorunmePayi = 24f;
 
     // Açıklama kutusu ve tuş ipuçları
     [Header("Açıklama ve ipuçları")]
@@ -53,9 +60,12 @@ public class HaritaEkrani : MonoBehaviour
     const float acilisOlcegi = 0.6f;
     const float enBuyukOlcek = 6f;
     const float adaResmiOlcegi = 0.45f;   // bunun altında yalnızca dünya resmi
-    const float bolgeAdiOlcegi = 0.5f;
+    const float bolgeAdiOlcegi = 0.45f;   // bunun altında bölge, kayalık ve ışınlanma noktası yok
     const float parkOlcegi = 1.1f;
+    static readonly Vector4 dunyaPayi = new Vector4(1230f, 500f, 360f, 500f);     // en uzak görünüşte adaların batısında (açıklama kutusunun yeri), güneyinde, doğusunda ve kuzeyinde kalan deniz (m)
+    const float serbestCarpani = 1.6f;    // en uzaktan bu kadar yaklaşınca bütün dünya gezilebilir
     const float adaAdiOlcegi = 0.9f;      // bunun altında büyük ada adları
+    const float kiyiPayi = 60f;           // ada resminin çevresindeki deniz payı (HaritaCiz.mjs)
     const float tetikHizi = 1.8f;
     const float kaydirmaHizi = 900f;      // ekran pikseli / sn
     const float takipHizi = 10f;
@@ -81,11 +91,13 @@ public class HaritaEkrani : MonoBehaviour
     LeylekHareket leylek;
     LeylekGiris giris;
     LeylekKamera kamera;
-    VisualElement kok, pencere, resimKatmani, isaretKatmani, storky, hedef;
-    VisualElement aciklamaSatirlari;
+    VisualElement kok, pencere, resimKatmani, isaretKatmani, hedef;
+    VisualElement aciklama, aciklamaSatirlari, baslikKutusu, ipucuKutusu;
+    StorkyIsareti storky;
     TusluYazi aciklamaTusu, ipucu;
     bool aciklamaAcik;
-    Label seciliYazi;
+    Label seciliYazi, uzaklikYazi;
+    int yazilanUzaklik = -1;
     readonly List<VisualElement> adaResimleri = new List<VisualElement>();
     readonly List<Nokta> noktalar = new List<Nokta>();
     readonly List<(Label yazi, Vector2 yer)> adaYazilari = new List<(Label, Vector2)>();
@@ -93,6 +105,10 @@ public class HaritaEkrani : MonoBehaviour
     readonly Dictionary<string, Vector2> adaMerkezleri = new Dictionary<string, Vector2>();
     readonly List<GorevYonetici.HaritaIsareti> isler = new List<GorevYonetici.HaritaIsareti>();
     readonly List<(VisualElement isaret, Label ad)> isIsaretleri = new List<(VisualElement, Label)>();    // isler ile aynı sıra
+    readonly List<Vector2> isKonumlari = new List<Vector2>();       // itilmiş ekran konumları, isler ile aynı sıra
+    readonly List<Rect> doluYerler = new List<Rect>();              // bu karede simge ve yazıların kapladığı yerler
+    readonly List<VisualElement> kenarOklari = new List<VisualElement>();
+    int kullanilanOk;
     Vector2 fareYeri = new Vector2(-10000f, -10000f);
     Veri veri;
     Vector2 merkez, hedefMerkez;
@@ -104,6 +120,37 @@ public class HaritaEkrani : MonoBehaviour
     bool giristeBekleyenVar, saklananGirisEtkin;
     bool surukleniyor, surukleOldu;
     Vector2 surukleBas, surukleMerkez;
+
+    // Mini haritanın kullandıkları
+    public static readonly Color DenizRengi = new Color32(47, 127, 158, 255);
+    public bool VeriVar => VeriOku() != null;
+
+    Veri VeriOku() => veri ??= veriDosyasi != null ? JsonUtility.FromJson<Veri>(veriDosyasi.text) : null;
+
+    // Resimleri katmana metre ölçüsünde dizer; sol üst köşenin dünyadaki yerini döner (en batı, en kuzey)
+    public Vector2 ResimleriEkle(VisualElement katman, List<VisualElement> adalar)
+    {
+        VeriOku();
+        float dx0 = veri.dunya[0], dz1 = veri.dunya[3];
+        katman.style.width = veri.dunya[2] - dx0;
+        katman.style.height = dz1 - veri.dunya[1];
+        foreach (Parca p in veri.parcalar)
+        {
+            Texture2D resim = Array.Find(resimler, r => r != null && r.name == "Harita_" + p.ad);
+            if (resim == null) { Debug.LogWarning("HaritaEkrani: resim yok: Harita_" + p.ad, this); continue; }
+            var e = new VisualElement { pickingMode = PickingMode.Ignore };
+            e.style.position = Position.Absolute;
+            e.style.backgroundImage = new StyleBackground(resim);
+            e.style.backgroundSize = new BackgroundSize(Length.Percent(100f), Length.Percent(100f));
+            e.style.left = p.kutu[0] - dx0;
+            e.style.top = dz1 - p.kutu[3];
+            e.style.width = p.kutu[2] - p.kutu[0];
+            e.style.height = p.kutu[3] - p.kutu[1];
+            katman.Add(e);
+            if (p.ad != "Dunya") adalar.Add(e);
+        }
+        return new Vector2(dx0, dz1);
+    }
 
     // Kurulum
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -133,11 +180,14 @@ public class HaritaEkrani : MonoBehaviour
             return;
         }
 
-        veri = JsonUtility.FromJson<Veri>(veriDosyasi.text);
+        VeriOku();
         pencere = kok.Q<VisualElement>("pencere");
         resimKatmani = kok.Q<VisualElement>("resimler");
         isaretKatmani = kok.Q<VisualElement>("isaretler");
         seciliYazi = kok.Q<Label>("secili");
+        uzaklikYazi = kok.Q<Label>("uzaklik");
+        baslikKutusu = kok.Q<VisualElement>("baslik");
+        aciklama = kok.Q<VisualElement>("aciklama");
         Kur();
         KutulariKur();
 
@@ -165,34 +215,22 @@ public class HaritaEkrani : MonoBehaviour
         termikler.Clear();
         isIsaretleri.Clear();
 
-        float dx0 = veri.dunya[0], dz1 = veri.dunya[3];
-        resimKatmani.style.width = veri.dunya[2] - dx0;
-        resimKatmani.style.height = dz1 - veri.dunya[1];
-        foreach (Parca p in veri.parcalar)
-        {
-            Texture2D resim = Array.Find(resimler, r => r != null && r.name == "Harita_" + p.ad);
-            if (resim == null) { Debug.LogWarning("HaritaEkrani: resim yok: Harita_" + p.ad, this); continue; }
-            var e = new VisualElement { pickingMode = PickingMode.Ignore };
-            e.AddToClassList("harita-resim");
-            e.style.backgroundImage = new StyleBackground(resim);
-            e.style.left = p.kutu[0] - dx0;
-            e.style.top = dz1 - p.kutu[3];
-            e.style.width = p.kutu[2] - p.kutu[0];
-            e.style.height = p.kutu[3] - p.kutu[1];
-            resimKatmani.Add(e);
-            if (p.ad != "Dunya") adaResimleri.Add(e);
-        }
+        ResimleriEkle(resimKatmani, adaResimleri);
 
         var toplam = new Dictionary<string, Vector3>();
         foreach (NoktaVeri v in veri.noktalar)
         {
-            var n = new Nokta { v = v };
+            var n = new Nokta { v = v, guney = v.z, kuzey = v.z };
+            Parca ada = v.tur == "kesif" ? Array.Find(veri.parcalar, p => p.ad == v.ad.Replace(" ", "")) : null;
+            if (ada != null) { n.guney = ada.kutu[1] + kiyiPayi; n.kuzey = ada.kutu[3] - kiyiPayi; }
             n.isaret = new VisualElement { pickingMode = PickingMode.Ignore };
             n.isaret.AddToClassList("harita-nokta");
             if (v.tur == "park") n.isaret.AddToClassList("harita-nokta--park");
             if (v.tur == "kesif" || v.tur == "adacik") n.isaret.AddToClassList("harita-nokta--ada");
             n.yazi = new Label(v.ad) { pickingMode = PickingMode.Ignore };
             n.yazi.AddToClassList("harita-ad");
+            if (v.tur == "park") n.yazi.AddToClassList("harita-ad--park");
+            if (v.tur == "kesif") n.yazi.AddToClassList("harita-ad--kesif");
             isaretKatmani.Add(n.isaret);
             isaretKatmani.Add(n.yazi);
             noktalar.Add(n);
@@ -213,7 +251,14 @@ public class HaritaEkrani : MonoBehaviour
         hedef = Oge("harita-hedef");
         isaretKatmani.Add(hedef);
 
-        storky = StorkyIsareti();
+        kenarOklari.Clear();
+        for (int i = 0; i < 3; i++)
+        {
+            VisualElement ok = Oge("harita-kenar-ok");
+            isaretKatmani.Add(ok);
+            kenarOklari.Add(ok);
+        }
+        storky = new StorkyIsareti(storkyBoyu, storkyBoyu * 2.4f);
         isaretKatmani.Add(storky);
     }
 
@@ -221,13 +266,6 @@ public class HaritaEkrani : MonoBehaviour
     {
         var e = new VisualElement { pickingMode = PickingMode.Ignore };
         e.AddToClassList(sinif);
-        return e;
-    }
-
-    static VisualElement StorkyIsareti()
-    {
-        VisualElement e = Oge("harita-storky");
-        e.Add(Oge("harita-storky-ok"));
         return e;
     }
 
@@ -253,8 +291,8 @@ public class HaritaEkrani : MonoBehaviour
         IsSatiri(GorevSimgesi.Tur.Emzik, "emzik");
         IsaretSatiri(Oge("harita-halka-ornek"), "takip", 1f, 0f);
         IsaretSatiri(Oge("harita-hedef"), "hedef", 0.7f, 0f);
-        IsaretSatiri(StorkyIsareti(), "storky", 0.55f, 6f);
-        IsaretSatiri(Oge("harita-termik"), "termik", 1f, 0f);
+        IsaretSatiri(new StorkyIsareti(32f, 0f), "storky", 1f, 0f);
+        IsaretSatiri(new RuzgarIsareti(26f), "termik", 1f, 0f);
         IsaretSatiri(Oge("harita-nokta"), "nokta", 1f, 0f);
         VisualElement park = Oge("harita-nokta");
         park.AddToClassList("harita-nokta--park");
@@ -263,7 +301,7 @@ public class HaritaEkrani : MonoBehaviour
         kesif.AddToClassList("harita-nokta--ada");
         IsaretSatiri(kesif, "kesif", 1f, 0f);
 
-        VisualElement ipucuKutusu = kok.Q<VisualElement>("ipucu");
+        ipucuKutusu = kok.Q<VisualElement>("ipucu");
         ipucuKutusu.Clear();
         ipucu = new TusluYazi();
         ipucuKutusu.Add(ipucu);
@@ -321,8 +359,7 @@ public class HaritaEkrani : MonoBehaviour
         termikler.Clear();
         foreach (Termik t in FindObjectsByType<Termik>(FindObjectsSortMode.None))
         {
-            var e = new VisualElement { pickingMode = PickingMode.Ignore };
-            e.AddToClassList("harita-termik");
+            var e = new RuzgarIsareti(ruzgarBoyu);
             isaretKatmani.Insert(0, e);
             termikler.Add((e, t.transform));
         }
@@ -361,26 +398,82 @@ public class HaritaEkrani : MonoBehaviour
 
     float IsBoyu(GorevYonetici.HaritaIsareti i) => i.emzik ? emzikBoyu : isBoyu;
 
-    // İşaretler yerine konur; takip edilen halkalı, büyük ve nabız atar, ötekilerin adı yaklaşınca görünür
-    void IsleriCiz()
+    // Simgelerin ekrandaki yeri: üst üste binenler birbirini iter, Storky'nin üstünde duran kenara çekilir
+    void IsleriYerlestir(Vector2 storkyYeri)
     {
+        float boyCarpani = IsBoyCarpani;
+        isKonumlari.Clear();
+        foreach (GorevYonetici.HaritaIsareti i in isler) isKonumlari.Add(EkranKonumu(new Vector2(i.yer.x, i.yer.z)));
+        for (int tur = 0; tur < itmeTuru; tur++)
+            for (int a = 0; a < isKonumlari.Count; a++)
+            {
+                float boyA = IsBoyu(isler[a]) * boyCarpani * (isler[a].takipte ? takipBoyu : 1f);
+                for (int b = a + 1; b < isKonumlari.Count; b++)
+                {
+                    float gereken = (boyA + IsBoyu(isler[b]) * boyCarpani * (isler[b].takipte ? takipBoyu : 1f)) * 0.5f;
+                    Vector2 fark = isKonumlari[b] - isKonumlari[a];
+                    float uzak = fark.magnitude;
+                    if (uzak >= gereken) continue;
+                    Vector2 yon = uzak > 0.5f ? fark / uzak : Vector2.right;
+                    isKonumlari[a] -= yon * (gereken - uzak) * 0.5f;
+                    isKonumlari[b] += yon * (gereken - uzak) * 0.5f;
+                }
+                Vector2 s = isKonumlari[a] - storkyYeri;
+                float sUzak = s.magnitude, sGereken = (boyA + storkyBoyu) * 0.5f;
+                if (sUzak < sGereken) isKonumlari[a] = storkyYeri + (sUzak > 0.5f ? s / sUzak : Vector2.up) * sGereken;
+            }
+    }
+
+    // Uzakta küçük, yaklaşınca tam boy
+    float IsBoyCarpani => Mathf.Lerp(0.75f, 1f, Mathf.InverseLerp(0.3f, 0.9f, olcek));
+
+    // İşaretler yerine konur; takip edilen halkalı, büyük ve nabız atar, ötekilerin adı yaklaşınca görünür
+    void IsleriCiz(Vector2 storkyYeri)
+    {
+        IsleriYerlestir(storkyYeri);
         // Gamepad'de yaklaşma seçili noktayla (yoksa ekranın ortasıyla), farede imleçle ölçülür
         Vector2 bakis = !LeylekGiris.GamepadKullaniliyor ? fareYeri : secili != null ? EkranKonumu(secili.Yer) : PencereMerkezi();
         float nabiz = takipBoyu + takipNabzi * Mathf.Sin(Time.unscaledTime * takipNabizHizi);
         for (int n = 0; n < isIsaretleri.Count; n++)
         {
-            (VisualElement isaret, Label ad) = isIsaretleri[n];
+            VisualElement isaret = isIsaretleri[n].isaret;
             GorevYonetici.HaritaIsareti i = isler[n];
-            Vector2 e = EkranKonumu(new Vector2(i.yer.x, i.yer.z));
-            Konumla(isaret, e);
-            float boy = i.takipte ? nabiz : 1f;
+            if (i.takipte) isKonumlari[n] = Kenarda(isKonumlari[n]);
+            Konumla(isaret, isKonumlari[n]);
+            float boy = (i.takipte ? nabiz : 1f) * IsBoyCarpani;
             isaret.style.scale = new Scale(new Vector2(boy, boy));
-            bool adAcik = !string.IsNullOrEmpty(i.ad) && (i.takipte || (e - bakis).sqrMagnitude < isAdiUzakligi * isAdiUzakligi || !i.emzik && olcek >= isAdiOlcegi);
-            ad.style.display = adAcik ? DisplayStyle.Flex : DisplayStyle.None;
-            // Ad simgenin üstünde durur; takip edilende halka ve büyüme payı eklenir
-            float yukari = i.takipte ? (IsBoyu(i) * 0.5f + 8f) * takipBoyu + 34f : IsBoyu(i) * 0.5f + 34f;
-            if (adAcik) Yazi(ad, e + new Vector2(0f, -yukari));
+            DoluYap(isKonumlari[n], IsBoyu(i) * IsBoyCarpani * (i.takipte ? takipBoyu : 1f));
         }
+        // Adlar bütün simgelerden sonra: önce takip edilen, sonra yaklaşılan
+        for (int gecis = 0; gecis < 2; gecis++)
+            for (int n = 0; n < isIsaretleri.Count; n++)
+            {
+                GorevYonetici.HaritaIsareti i = isler[n];
+                if (i.takipte != (gecis == 0)) continue;
+                Vector2 e = isKonumlari[n];
+                bool adAcik = !string.IsNullOrEmpty(i.ad) && (i.takipte || (e - bakis).sqrMagnitude < isAdiUzakligi * isAdiUzakligi || !i.emzik && olcek >= isAdiOlcegi);
+                float aralik = IsBoyu(i) * IsBoyCarpani * 0.5f * (i.takipte ? takipBoyu + takipNabzi : 1f) + (i.takipte ? 12f : 4f);
+                Yazi(isIsaretleri[n].ad, adAcik, e, e, aralik, true, i.takipte);
+            }
+    }
+
+    // Pencerenin dışında kalan önemli işaret kenara çekilir, ok nerede olduğunu gösterir
+    Vector2 Kenarda(Vector2 e)
+    {
+        Vector2 b = PencereBoyu(), o = b * 0.5f;
+        // Açıklama kutusu açıksa onun da dışında durur
+        float sol = kenarPayi.x + (aciklamaAcik && aciklama.layout.width > 0f ? aciklama.layout.xMax : 0f);
+        var ic = new Rect(sol, kenarPayi.y, b.x - kenarPayi.x - sol, b.y - kenarPayi.y - kenarAltPayi);
+        bool gorunur = e.x > gorunmePayi && e.y > gorunmePayi && e.x < b.x - gorunmePayi && e.y < b.y - gorunmePayi && !(aciklamaAcik && aciklama.layout.Contains(e));
+        if (gorunur || kullanilanOk >= kenarOklari.Count) return e;
+        Vector2 yon = e - o;
+        float t = Mathf.Min(yon.x > 0f ? (ic.xMax - o.x) / yon.x : yon.x < 0f ? (ic.xMin - o.x) / yon.x : 1f, yon.y > 0f ? (ic.yMax - o.y) / yon.y : yon.y < 0f ? (ic.yMin - o.y) / yon.y : 1f);
+        Vector2 yer = o + yon * Mathf.Clamp01(t);
+        VisualElement ok = kenarOklari[kullanilanOk++];
+        ok.style.display = DisplayStyle.Flex;
+        Konumla(ok, yer + yon.normalized * kenarOkUzakligi);
+        ok.style.rotate = new Rotate(new Angle(Mathf.Atan2(yon.x, -yon.y) * Mathf.Rad2Deg, AngleUnit.Degree));
+        return yer;
     }
 
     // Açma ve kapama
@@ -475,6 +568,14 @@ public class HaritaEkrani : MonoBehaviour
         if (klavye != null) tetik += (klavye.eKey.isPressed || klavye.equalsKey.isPressed ? 1f : 0f) - (klavye.qKey.isPressed || klavye.minusKey.isPressed ? 1f : 0f);
         if (Mathf.Abs(tetik) > 0.05f) Yakinlas(Mathf.Exp(tetikHizi * tetik * dt), PencereMerkezi());
 
+        // Storky'ye dön
+        if ((gamepad != null && gamepad.rightStickButton.wasPressedThisFrame) || (klavye != null && klavye.cKey.wasPressedThisFrame))
+        {
+            Vector3 p = IcMekanGecisi.HaritaKonumu(leylek.transform.position);
+            hedefMerkez = new Vector2(p.x, p.z);
+            takip = true;
+        }
+
         // Kaydırma (sağ çubuk, WASD)
         Vector2 kay = Vector2.zero;
         if (gamepad != null) kay += gamepad.rightStick.ReadValue();
@@ -559,11 +660,13 @@ public class HaritaEkrani : MonoBehaviour
             secili.yazi.RemoveFromClassList("harita-ad--secili");
         }
         secili = n;
-        if (n == null) { seciliYazi.text = ""; return; }
+        yazilanUzaklik = -1;
+        if (n == null) return;
         n.isaret.AddToClassList("harita-nokta--secili");
         n.yazi.AddToClassList("harita-ad--secili");
         n.isaret.BringToFront();
         n.yazi.BringToFront();
+        storky.BringToFront();      // seçili nokta Storky'yi örtmesin
         seciliYazi.text = n.v.ad;
         if (!kaydir) return;
 
@@ -650,11 +753,25 @@ public class HaritaEkrani : MonoBehaviour
 
     Vector2 PencereMerkezi() => PencereBoyu() * 0.5f;
 
+    // En uzak görünüş: bütün adalar pencereyi doldurur, dünyanın dışı görünmez
     float EnKucukOlcek()
     {
+        if (adalarKutusu.width <= 0f)
+        {
+            float x0 = float.MaxValue, z0 = float.MaxValue, x1 = float.MinValue, z1 = float.MinValue;
+            foreach (Parca p in veri.parcalar)
+            {
+                if (p.ad == "Dunya") continue;
+                x0 = Mathf.Min(x0, p.kutu[0]); z0 = Mathf.Min(z0, p.kutu[1]);
+                x1 = Mathf.Max(x1, p.kutu[2]); z1 = Mathf.Max(z1, p.kutu[3]);
+            }
+            adalarKutusu = Rect.MinMaxRect(x0 - dunyaPayi.x, z0 - dunyaPayi.y, x1 + dunyaPayi.z, z1 + dunyaPayi.w);
+        }
         Vector2 boy = PencereBoyu();
-        return Mathf.Min(boy.x / (veri.dunya[2] - veri.dunya[0]), boy.y / (veri.dunya[3] - veri.dunya[1]));
+        float adalar = Mathf.Min(boy.x / adalarKutusu.width, boy.y / adalarKutusu.height);
+        return Mathf.Max(adalar, boy.x / (veri.dunya[2] - veri.dunya[0]), boy.y / (veri.dunya[3] - veri.dunya[1]));
     }
+    Rect adalarKutusu;
 
     Vector2 EkranKonumu(Vector2 d)
     {
@@ -671,9 +788,11 @@ public class HaritaEkrani : MonoBehaviour
     // Çizim
     void Ciz()
     {
-        // Harita dünyanın dışına çok kaçmasın
-        merkez.x = Mathf.Clamp(merkez.x, veri.dunya[0], veri.dunya[2]);
-        merkez.y = Mathf.Clamp(merkez.y, veri.dunya[1], veri.dunya[3]);
+        // En uzakta adalar ortalanır; yaklaştıkça bütün dünya gezilir ama dışı görünmez
+        Vector2 yarim = PencereBoyu() * 0.5f / olcek;
+        float enKucuk = EnKucukOlcek(), serbest = Mathf.InverseLerp(enKucuk, enKucuk * serbestCarpani, olcek);
+        merkez.x = Sinirla(merkez.x, Mathf.Lerp(adalarKutusu.xMin, veri.dunya[0], serbest), Mathf.Lerp(adalarKutusu.xMax, veri.dunya[2], serbest), yarim.x, veri.dunya[0], veri.dunya[2]);
+        merkez.y = Sinirla(merkez.y, Mathf.Lerp(adalarKutusu.yMin, veri.dunya[1], serbest), Mathf.Lerp(adalarKutusu.yMax, veri.dunya[3], serbest), yarim.y, veri.dunya[1], veri.dunya[3]);
 
         Vector2 sol = EkranKonumu(new Vector2(veri.dunya[0], veri.dunya[3]));
         resimKatmani.style.left = sol.x;
@@ -682,49 +801,110 @@ public class HaritaEkrani : MonoBehaviour
         bool adaResmi = olcek >= adaResmiOlcegi;
         foreach (VisualElement e in adaResimleri) e.style.display = adaResmi ? DisplayStyle.Flex : DisplayStyle.None;
 
+        doluYerler.Clear();
+        foreach (VisualElement kutu in new[] { aciklama, baslikKutusu, ipucuKutusu }) if (kutu.layout.width > 0f) doluYerler.Add(kutu.layout);
+        kullanilanOk = 0;
+
+        float ruzgarOlcegi = IsBoyCarpani;
         foreach (var (isaret, t) in termikler)
         {
-            if (t == null) { isaret.style.display = DisplayStyle.None; continue; }
+            bool gorunur = t != null && olcek >= bolgeAdiOlcegi;      // uzakta işlerin üstüne binmesin
+            isaret.style.display = gorunur ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!gorunur) continue;
             Konumla(isaret, EkranKonumu(new Vector2(t.position.x, t.position.z)));
+            isaret.style.scale = new Scale(new Vector2(ruzgarOlcegi, ruzgarOlcegi));
         }
 
-        foreach (Nokta n in noktalar)
-        {
-            bool secim = n == secili;
-            bool gorunur = secim || Secilebilir(n);
-            bool yaziGorunur = secim || n.v.tur == "kesif" || n.v.tur == "adacik"
-                               || (n.v.tur == "bolge" && olcek >= bolgeAdiOlcegi) || (n.v.tur == "park" && olcek >= parkOlcegi);
-            Vector2 e = EkranKonumu(n.Yer);
-            n.isaret.style.display = gorunur ? DisplayStyle.Flex : DisplayStyle.None;
-            n.yazi.style.display = yaziGorunur ? DisplayStyle.Flex : DisplayStyle.None;
-            Konumla(n.isaret, e);
-            Yazi(n.yazi, e + new Vector2(0f, secim ? 34f : 26f));
-        }
+        // Storky, aktif görevin hedefi ve işler: önce simgeler yerini alır, adlar kalan boşluğa yazılır
+        Vector3 p = IcMekanGecisi.HaritaKonumu(leylek.transform.position);
+        Vector2 storkyYeri = Kenarda(EkranKonumu(new Vector2(p.x, p.z)));
+        Konumla(storky, storkyYeri);
+        storky.Yon(leylek.transform.eulerAngles.y, kamera.transform.eulerAngles.y);
+        DoluYap(storkyYeri, storkyBoyu);
 
-        bool buyukAd = olcek < adaAdiOlcegi;
-        foreach (var (yazi, yer) in adaYazilari)
-        {
-            yazi.style.display = buyukAd ? DisplayStyle.Flex : DisplayStyle.None;
-            Yazi(yazi, EkranKonumu(yer));
-        }
-
-        IsleriCiz();
-        IpuclariniYaz();
-
-        // Aktif görevin hedefi
         bool hedefVar = GorevYonetici.HaritaHedefi(out Vector3 h);
         hedef.style.display = hedefVar ? DisplayStyle.Flex : DisplayStyle.None;
-        if (hedefVar) Konumla(hedef, EkranKonumu(new Vector2(h.x, h.z)));
+        if (hedefVar)
+        {
+            Vector2 e = Kenarda(EkranKonumu(new Vector2(h.x, h.z)));
+            Konumla(hedef, e);
+            DoluYap(e, 40f);
+        }
 
-        Vector3 p = IcMekanGecisi.HaritaKonumu(leylek.transform.position);
-        Konumla(storky, EkranKonumu(new Vector2(p.x, p.z)));
-        storky.style.rotate = new Rotate(new Angle(leylek.transform.eulerAngles.y, AngleUnit.Degree));
+        IsleriCiz(storkyYeri);
+        for (int i = kullanilanOk; i < kenarOklari.Count; i++) kenarOklari[i].style.display = DisplayStyle.None;
+
+        // Adlar: ada, seçili nokta, keşif adası, bölge, park. Sonraki öncekinin üstüne binecekse gizlenir
+        bool buyukAd = olcek < adaAdiOlcegi;
+        foreach (var (yazi, yer) in adaYazilari) Yazi(yazi, buyukAd, EkranKonumu(yer), EkranKonumu(yer), 0f, true, true);
+        for (int sira = 0; sira < 4; sira++)
+            foreach (Nokta n in noktalar)
+            {
+                bool secim = n == secili;
+                if ((secim ? 0 : n.v.tur == "kesif" ? 1 : n.v.tur == "park" ? 3 : 2) != sira) continue;
+                bool gorunur = secim || olcek >= (n.v.tur == "park" ? parkOlcegi : bolgeAdiOlcegi);
+                Vector2 e = EkranKonumu(n.Yer);
+                n.isaret.style.display = gorunur ? DisplayStyle.Flex : DisplayStyle.None;
+                Konumla(n.isaret, e);
+                bool kiyida = n.v.tur == "kesif";
+                Yazi(n.yazi, gorunur || kiyida, kiyida ? EkranKonumu(new Vector2(n.v.x, n.guney)) : e, kiyida ? EkranKonumu(new Vector2(n.v.x, n.kuzey)) : e, kiyida ? 4f : secim ? 17f : 10f, false, false);
+            }
+
+        IpuclariniYaz();
+        BasligiYaz(p);
     }
+
+    // Üstteki başlık: seçili yer ve Storky'ye uzaklığı
+    void BasligiYaz(Vector3 storkyYeri)
+    {
+        baslikKutusu.style.display = secili != null ? DisplayStyle.Flex : DisplayStyle.None;
+        if (secili == null) return;
+        int metre = Mathf.RoundToInt(Vector2.Distance(secili.Yer, new Vector2(storkyYeri.x, storkyYeri.z)) / 10f) * 10;
+        if (metre == yazilanUzaklik) return;
+        yazilanUzaklik = metre;
+        seciliYazi.text = secili.v.ad;
+        string uzaklik = metre < 1000 ? metre + " m" : (metre / 1000f).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " km";
+        uzaklikYazi.text = string.Format(Metinler.Al("harita.uzaklik"), uzaklik);
+    }
+
+    // Görünen parça [enAz, enCok] içinde kalır; sığmıyorsa ortalanır, dünyanın dışına taşmaz
+    static float Sinirla(float v, float enAz, float enCok, float yarim, float dunyaAz, float dunyaCok)
+    {
+        v = enCok - enAz <= yarim * 2f ? (enAz + enCok) * 0.5f : Mathf.Clamp(v, enAz + yarim, enCok - yarim);
+        return dunyaCok - dunyaAz <= yarim * 2f ? (dunyaAz + dunyaCok) * 0.5f : Mathf.Clamp(v, dunyaAz + yarim, dunyaCok - yarim);
+    }
+
+    void DoluYap(Vector2 orta, float boy) => doluYerler.Add(new Rect(orta.x - boy * 0.5f, orta.y - boy * 0.5f, boy, boy));
 
     static void Konumla(VisualElement e, Vector2 ekran)
     {
         e.style.left = ekran.x;
         e.style.top = ekran.y;
+    }
+
+    // Ad, yatayda ortalı: önce noktanın altına, sığmazsa üstüne yazılır (ustte ise tersi); ikisi de doluysa gizlenir (zorunlu olan yine yazılır)
+    void Yazi(Label y, bool gorunur, Vector2 altYer, Vector2 ustYer, float aralik, bool ustte, bool zorunlu)
+    {
+        y.style.display = gorunur ? DisplayStyle.Flex : DisplayStyle.None;
+        if (!gorunur) return;
+        float gen = y.resolvedStyle.width, boy = y.resolvedStyle.height;
+        if (float.IsNaN(gen) || gen < 1f) { y.style.visibility = Visibility.Hidden; return; }      // ölçüsü bir kare sonra belli olur
+        var alt = new Rect(altYer.x - gen * 0.5f, altYer.y + aralik, gen, boy);
+        var ust = new Rect(ustYer.x - gen * 0.5f, ustYer.y - aralik - boy, gen, boy);
+        Rect ilk = ustte ? ust : alt, ikinci = ustte ? alt : ust;
+        bool ilkBos = Bos(ilk), sigar = ilkBos || Bos(ikinci) || zorunlu;
+        Rect yer = ilkBos || !Bos(ikinci) ? ilk : ikinci;
+        y.style.visibility = sigar ? Visibility.Visible : Visibility.Hidden;
+        if (!sigar) return;
+        y.style.left = yer.x;
+        y.style.top = yer.y;
+        doluYerler.Add(yer);
+    }
+
+    bool Bos(Rect r)
+    {
+        foreach (Rect d in doluYerler) if (d.Overlaps(r)) return false;
+        return true;
     }
 
     // Yazı noktanın altında, yatayda ortalı

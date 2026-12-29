@@ -73,6 +73,8 @@ public static class MetinlerMenu
         ["ayar.ad.SesMuzik"] = "Music",
         ["ayar.ad.SesEfekt"] = "Sound Effects",
         ["ayar.ad.SesKonusma"] = "Voices",
+        ["ayar.ad.MiniHarita"] = "Mini Map",
+        ["ayar.ad.MiniHaritaDonusu"] = "Turning Mini Map",
         ["grafik.fpsAyrinti"] = "Counter Details",
 
         // Ayar açıklamaları ve önerileri (ayar.aciklama.<kimlik>, ayar.oneri.<kimlik>)
@@ -107,6 +109,9 @@ public static class MetinlerMenu
         ["ayar.aciklama.SesMuzik"] = "The volume of the music.",
         ["ayar.aciklama.SesEfekt"] = "The volume of wings, wind, doors and other sounds.",
         ["ayar.aciklama.SesKonusma"] = "The volume of the characters.",
+        ["ayar.aciklama.MiniHarita"] = "Shows a small round map in the corner while you play.",
+        ["ayar.aciklama.MiniHaritaDonusu"] = "Turns the mini map with the camera, so up is always where you look.",
+        ["ayar.oneri.MiniHaritaDonusu"] = "Off: north stays up, like on the big map.",
 
         // Tuş işlemlerinin açıklamaları
         ["ayar.aciklama.islem.Ileri"] = "Walks forward on the ground. In the air it points the nose down.",

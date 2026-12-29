@@ -7,7 +7,16 @@
             <ui:VisualElement name="resimler" class="harita-resimler" />
             <ui:VisualElement name="isaretler" class="harita-isaretler" />
         </ui:VisualElement>
-        <ui:Label name="secili" class="harita-secili" picking-mode="Ignore" />
+        <ui:VisualElement class="harita-baslik-yeri" picking-mode="Ignore">
+            <ui:VisualElement name="baslik" class="harita-baslik" picking-mode="Ignore">
+                <ui:Label name="secili" class="harita-secili" picking-mode="Ignore" />
+                <ui:Label name="uzaklik" class="harita-uzaklik" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="harita-pusula" picking-mode="Ignore">
+            <ui:VisualElement class="harita-pusula-ok" picking-mode="Ignore" />
+            <ui:Label text="N" class="harita-pusula-harf" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="aciklama" class="harita-kutu harita-aciklama" picking-mode="Ignore">
             <ui:VisualElement name="aciklama-baslik" class="harita-aciklama-baslik" />
             <ui:VisualElement name="aciklama-satirlar" picking-mode="Ignore" />

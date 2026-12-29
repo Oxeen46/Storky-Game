@@ -65,6 +65,7 @@ public class LeylekHud : MonoBehaviour
 
     // Görsel ağaç
     VisualElement kok, halkaOgesi, karartmaOgesi, noktaKabi;
+    MiniHarita miniHarita;
     readonly VisualElement[] okOgeleri = new VisualElement[2];
     Label bilgiYazisi;
     float panelOlcek;   // panel yüksekliği / 1080
@@ -151,6 +152,7 @@ public class LeylekHud : MonoBehaviour
         if (!Mathf.Approximately(panelOlcek, bilgiOlcek)) BilgiOlcekle(panelOlcek);
 
         StaminaGuncelle(panelOlcek, genislik, yukseklik, ekranOrani);
+        miniHarita?.Ciz(leylek, panelOlcek);
         BilgiGuncelle();
         EtkilesimNoktalariGuncelle(panelOlcek, ekranOrani);
         IsaretleriGuncelle(panelOlcek, ekranOrani);
@@ -224,6 +226,8 @@ public class LeylekHud : MonoBehaviour
         bilgiOlcek = -1f;
         sonTusAdi = null;
         sonTusKontrol = -10f;
+
+        miniHarita = MiniHarita.Kur(kok);
 
         // Kararma en üstte
         karartmaOgesi = YeniOge(kok);

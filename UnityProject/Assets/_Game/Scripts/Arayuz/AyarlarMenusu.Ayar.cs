@@ -303,6 +303,8 @@ public partial class AyarlarMenusu
         KaydiriciSatiri(Sekme.Kamera, Ayar.HizGenislemesi, LeylekKamera.Onizleme.Hiz);
         KaydiriciSatiri(Sekme.Kamera, Ayar.YatisKamerasi, LeylekKamera.Onizleme.Yatis);
         SecimSatiri(Sekme.Kamera, Ayar.KameraTitremesi);
+        SecimSatiri(Sekme.Kamera, Ayar.MiniHarita);
+        SecimSatiri(Sekme.Kamera, Ayar.MiniHaritaDonusu);
     }
 
     // Oyun duruyor ama kamera çizilmeye devam eder (LeylekKamera). Ana menüde arkada oyun yoktur, önizleme açılmaz
@@ -348,7 +350,7 @@ public partial class AyarlarMenusu
                 Varsayilan(Ayar.FareHizi, Ayar.CubukHizi, Ayar.KameraTersi, Ayar.BurunTersi, Ayar.Titresim);
                 Tuslar.Sifirla();
                 break;
-            case Sekme.Kamera: Varsayilan(Ayar.KameraUzakligi, Ayar.GorusAcisi, Ayar.HizGenislemesi, Ayar.YatisKamerasi, Ayar.KameraTitremesi); break;
+            case Sekme.Kamera: Varsayilan(Ayar.KameraUzakligi, Ayar.GorusAcisi, Ayar.HizGenislemesi, Ayar.YatisKamerasi, Ayar.KameraTitremesi, Ayar.MiniHarita, Ayar.MiniHaritaDonusu); break;
         }
         AyarlariYenile();
     }

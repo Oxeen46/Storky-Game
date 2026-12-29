@@ -46,7 +46,7 @@ public static class Metinler
         ["nasil.10.baslik"] = "Saving",
         ["nasil.10.satirlar"] = "The game saves by itself.\nIn the air: every 10 seconds, over land only.\nOn the ground: when you stand still for 1 second.\nThere are 4 save slots. Pick one from Play in the main menu.",
         ["nasil.11.baslik"] = "Map",
-        ["nasil.11.satirlar"] = "{harita}|Open the map. In this test version you can teleport from it.\n{hata}|Report a problem (test version).\nReports go to the HataNotlari folder next to the game.",
+        ["nasil.11.satirlar"] = "{harita}|Open the map. In this test version you can teleport from it.\nThe round mini map shows what is around you. The white arrow is Storky, the red tip is where its beak points.\nThe light in front of the arrow is where you look.\nYour tracked quest stays on the rim until you get close.\nTurn the mini map off or let it rotate in Settings, Camera.\n{hata}|Report a problem (test version).\nReports go to the HataNotlari folder next to the game.",
 
         // Kayıt yuvaları
         ["yuva.baslik"] = "Choose a Save",
@@ -326,8 +326,9 @@ public static class Metinler
         ["m9.simone.1"] = "Storky, I need to ask you for something very important...",
 
         // Harita (şimdilik ışınlanma aracı)
-        ["harita.ipucu.kol"] = "{leftStick}{dpad} Select    {buttonSouth} Teleport    {rightTrigger}{leftTrigger} Zoom    {rightStick} Move    {buttonEast} Close",
-        ["harita.ipucu.klavye"] = "{key:arrows}{mouse:leftButton} Select    {key:enter}{key:space} Teleport    {mouse:scroll}{key:e}{key:q} Zoom    {key:w}{key:a}{key:s}{key:d} Move    {key:escape} Close",
+        ["harita.ipucu.kol"] = "{leftStick}{dpad} Select    {buttonSouth} Teleport    {rightTrigger}{leftTrigger} Zoom    {rightStick} Move    {rightStickPress} Find Storky    {buttonEast} Close",
+        ["harita.ipucu.klavye"] = "{key:arrows}{mouse:leftButton} Select    {key:enter}{key:space} Teleport    {mouse:scroll}{key:e}{key:q} Zoom    {key:w}{key:a}{key:s}{key:d} Move    {key:c} Find Storky    {key:escape} Close",
+        ["harita.uzaklik"] = "{0} from Storky",
         ["harita.aciklama.baslik"] = "Legend",
         ["harita.aciklama.ana"] = "Main mission",
         ["harita.aciklama.acik"] = "Side quest",

@@ -36,6 +36,7 @@ const R = {
 const ADA_ZEMIN = { "Twisty Canyon": { kum: [238, 204, 150], cimen: [232, 178, 122], cimenKoyu: [222, 158, 104], tepe: [206, 134, 88], kaya: [160, 84, 58] } };
 const ADA_TON = { "Villamar": [1.04, 1.02, 0.94], "Sunny Lagoon": [1.08, 1.05, 0.92] };
 const ALAN = { kumsal: ["#ecd9a6", 0.9], koru: ["#6fa357", 0.45], orman: ["#5f9450", 0.5], park: ["#b5e69a", 0.7], tarla: ["#e3cf7a", 0.75], zeytinlik: ["#a7c477", 0.5], meyve: ["#9cc96a", 0.45], meydan: ["#e6dccb", 0.95], avlu: ["#ddd3c2", 0.95], rihtim: ["#cfc6b6", 0.95], cicek: ["#e4d98f", 0.5], cayir: ["#bfe08f", 0.35], sazlik: ["#93bf86", 0.6], bahce: ["#c8d88a", 0.6], gol: ["#5cb8df", 1] };
+const silik = (tur) => tur === "sazlik" || ALAN[tur][1] <= 0.5;
 const AGAC = /^(Selvi|Kiraz|Yaprak|Begonvil|Limon|Portakal|Nar|Incir|Elma|KucukAgac|Zeytin|Cam|BuyukAgac|FistikCami|Palmiye|YasliZeytin|Agac|Ladin|Mese|Kavak|Sogut|Hurma)/;
 const AGAC_RENK = [[/^Kiraz/, "#f0a8c4"], [/^Begonvil/, "#d0479a"], [/^Limon/, "#d9cf4a"], [/^Portakal/, "#e9a040"], [/^Nar/, "#c0503c"], [/^(Zeytin|YasliZeytin)/, "#94a86a"], [/^Selvi/, "#2f6036"], [/^(Cam|FistikCami|Ladin)/, "#3f7344"], [/^Palmiye/, "#6fae4a"]];
 const ESYA = [[/PlajBari|KampCadiri|HasirSemsiye/, "#e8b45a"], [/YuzenSal/, "#b08a5c"], [/Havuz|Cesme|Banyosu/, "#4fb6e3"], [/Salincak|Kaydirak|KumKalesi/, "#f08a2a"], [/Pergola|Cardak|Kulubesi|Kovani/, "#b98a5a"], [/Tekne|Sandal|Kayik|Yelkenli/, "#f4f1ea"]];
@@ -83,8 +84,23 @@ function zeminResmi(adaAd) {
 
 const s = [];
 s.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${DX0} ${-DZ1} ${DX1 - DX0} ${DZ1 - DZ0}" preserveAspectRatio="none">`);
-s.push(`<defs><radialGradient id="deniz" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="${R.denizSig}"/><stop offset="1" stop-color="${R.denizDerin}"/></radialGradient></defs>`);
+s.push(`<defs><radialGradient id="deniz" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="${R.denizSig}"/><stop offset="1" stop-color="${R.denizDerin}"/></radialGradient><filter id="yumusak" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>`);
 s.push(`<rect x="${DX0}" y="${-DZ1}" width="${DX1 - DX0}" height="${DZ1 - DZ0}" fill="url(#deniz)"/>`);
+
+// Deniz: kilometre ızgarası, kıyıdan açığa derinlik halkaları ve seyrek dalga çizgileri (hepsi silik; karanın altında kalır)
+const izgara = [];
+for (let x = Math.ceil(DX0 / 1000) * 1000; x <= DX1; x += 1000) izgara.push(`<path d="M${x} ${-DZ1}V${-DZ0}"/>`);
+for (let z = Math.ceil(DZ0 / 1000) * 1000; z <= DZ1; z += 1000) izgara.push(`<path d="M${DX0} ${-z}H${DX1}"/>`);
+s.push(`<g stroke="#fff" stroke-width="3" stroke-opacity="0.1" fill="none">${izgara.join("")}</g>`);
+for (const [ana, kucuk] of [[620, 300], [420, 200]]) for (const k of kiyi.karalar) if (k.tur === "ana" || k.tur === "kesif") s.push(`<polygon points="${pts(k.kiyi)}" fill="${R.sig}" stroke="${R.sig}" stroke-width="${k.tur === "ana" ? ana : kucuk}" stroke-linejoin="round" opacity="0.12"/>`);
+let tohum = 7;
+const rastgele = () => (tohum = (tohum * 16807) % 2147483647) / 2147483647;
+const dalga = [], uzak = (x, z) => Math.min(...kiyi.karalar.map((k) => Math.min(...k.kiyi.map((q) => Math.hypot(q[0] - x, q[1] - z)))));
+for (let x = DX0 + 200; x < DX1; x += 420) for (let z = DZ0 + 160; z < DZ1; z += 360) {
+    const dx = x + (rastgele() - 0.5) * 300, dz = z + (rastgele() - 0.5) * 240;
+    if (rastgele() < 0.75 && uzak(dx, dz) > 170) dalga.push(`<path d="M${s1(dx - 36)} ${s1(-dz)}q9 -13 18 0t18 0t18 0t18 0"/>`);
+}
+s.push(`<g stroke="#fff" stroke-width="4.5" stroke-opacity="0.22" stroke-linecap="round" fill="none">${dalga.join("")}</g>`);
 
 // Sığlık ve köpük
 for (const k of kiyi.karalar) { const g = k.tur === "ana" ? 200 : k.tur.startsWith("kaya") ? 36 : 80; s.push(`<polygon points="${pts(k.kiyi)}" fill="${R.sig}" stroke="${R.sig}" stroke-width="${g}" stroke-linejoin="round" opacity="0.5"/>`); }
@@ -98,7 +114,9 @@ for (const ada of yer.adalar) {
     const kara = kiyi.karalar.find((k) => k.ad === ada.ad), kimlik = "kirp" + ada.ad.replace(/[^A-Za-z]/g, "");
     if (kara) s.push(`<clipPath id="${kimlik}"><polygon points="${pts(kara.kiyi)}"/></clipPath>`);
     s.push(`<g${kara ? ` clip-path="url(#${kimlik})"` : ""}>`);
-    for (const a of ada.alanlar) { const r = ALAN[a.tur]; if (r && a.noktalar && !(a.tur === "koru" && ADA_ZEMIN[ada.ad])) s.push(`<polygon points="${pts(a.noktalar)}" fill="${r[0]}" fill-opacity="${r[1]}"${a.tur === "park" ? ` stroke="#5d9a45" stroke-width="1.2"` : ""}/>`); }
+    // Silik doku alanları (koru, çayır, zeytinlik...) kenarsız geçer; planın köşeli bölge sınırları haritada iz bırakmasın
+    for (const a of ada.alanlar) { const r = ALAN[a.tur]; if (r && silik(a.tur) && a.noktalar && !(a.tur === "koru" && ADA_ZEMIN[ada.ad])) s.push(`<polygon points="${pts(a.noktalar)}" fill="${r[0]}" fill-opacity="${r[1]}" filter="url(#yumusak)"/>`); }
+    for (const a of ada.alanlar) { const r = ALAN[a.tur]; if (r && !silik(a.tur) && a.noktalar) s.push(`<polygon points="${pts(a.noktalar)}" fill="${r[0]}" fill-opacity="${r[1]}"${a.tur === "park" ? ` stroke="#5d9a45" stroke-width="1.2"` : ""}/>`); }
     for (const a of ada.alanlar) if (a.kum) s.push(`<circle cx="${a.kum.x}" cy="${-a.kum.z}" r="${a.kum.r}" fill="#ecd9a6"/>`);
     s.push("</g>");
 }
