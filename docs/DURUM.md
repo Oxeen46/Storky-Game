@@ -27,7 +27,7 @@ Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodl
 3. **Uçuş dengesi** (ayrıntı Safa'yla konuşulacak): düz süzülme, burun kaldırınca hız kaybı, termikten sonra ileri itme (süzülmeden geliyor: 10 m/s altında burun −15°'ye iner), A basılı tutulunca sürekli çırpma (Build 5 notu 7.3), R2'ye basınca aşağı hızlanma (7.4). Bitince How to Play baştan elden geçer.
 4. **Görev tasarım raporu** (`Gorev Tasarim Raporu (Oturum 51).txt`): Safa'nın seçtiği öneriler ("Alınacak kararlar").
 5. **Müzik ve ana menü:** 13 parça oyunda, menünün leylek harfli yazısı, seçenekleri ve yeni manzarası (Storky'siz Featherby limanı) yapıldı; Safa dinleyip baktıktan sonra çıkanlar düzeltilir. Dinleme sayfası: `Others/Storky-Others/Ses/Storky_Oyundaki_Sesler.html` (bütün sesler ve müzikler, döngü ayarlı; `Araclar/oyun_dinle.py` yeniler).
-6. **Seslerden kalanlar:** Safa `Supheli Sesler (Oturum 53).txt` listesini dinleyip karar verir; çoğu kodla düzelir, homurtuların gerçek düzelmesi yeni kayıt ister (fal kredisi). fal seslerinin herkese açık repoda durması aşağıda "Alınacak kararlar"da.
+6. **Seslerden kalanlar:** Safa hazır sesleri ve homurtuları beğendi, kalıyorlar. Kodla yapılanlardan jenerik duyulanlar (nota, çan, arpej, elektronik vızıltı) değişecek: Safa `Others/Storky-Others/Ses/Storky_Jenerik_Sesler.html`'de seçer. "Sploosh!" (Görev 5 sonu, `KovaSu`) oyunda duyulduktan sonra kararlaşır.
 7. **Yan görevler ve Son 2–4:** Safa oynadıktan sonra notları düzeltilir.
 8. **Hatalar:** "Bilinen küçük sorunlar" ve "Sıraya girmeyen işler"den finalden önce yapılacakları Safa seçer.
 9. **Yeni build ve performans:** build'i Safa ister; oynayarak, FPS Counter ve Details ile ölçülür (ölçüm turu Oturum 53'te kaldırıldı). Oturum 51 optimizasyonu yalnızca editörde ölçüldü, sesler ve mini harita sonra eklendi ([OPTIMIZASYON](OPTIMIZASYON.md)).
@@ -82,7 +82,7 @@ Bunlar yapıldı ama Safa denemedi ya da sonucunu söylemedi. Denenip beğenilen
 Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 **İşi bekleten**
-- **fal sesleri ve herkese açık repo:** ElevenLabs koşulları sesin tek başına dosya olarak dağıtılmasını yasaklıyor; `Sesler/Hazir/` GitHub'da herkese açık duruyor. Oyunun içinde kullanım serbest. Öneri: ders teslimi bitince repo gizli yapılsın ya da bu klasör repodan çıkarılsın.
+- **fal sesleri ve herkese açık repo:** ElevenLabs koşulları sesin tek başına dosya olarak dağıtılmasını yasaklıyor; `Sesler/Hazir/` GitHub'da herkese açık duruyor (oyunun içinde kullanım serbest). Safa'nın düşüncesi: ders geçilince repo gizliye alınsın (Oturum 53).
 - **Görev tasarım raporu:** hangi öneriler yapılacak? Başındaki 10 iş önerilir. *Omar's Dare*, *Wrong Address*, *Baby Boom* ve Görev 10 Oturum 53'te değişti; önce onlar oynanmalı.
 
 **Görevler**
