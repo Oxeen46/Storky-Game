@@ -4,7 +4,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-// Hazır sesler: Sesler/Hazir altındaki <Ad>_<n>.wav dosyaları (Storky-Others/Ses/Araclar: fal_oyuna.py, isaret_sesleri.py, konusan_tuba.py yazar). Yenisi aynı adla üstüne konur,
+// Hazır sesler: Sesler/Hazir altındaki <Ad>_<n>.wav dosyaları (Storky-Others/Ses/Araclar: fal_oyuna.py, isaret_sesleri.py, agiz_uret.py yazar). Yenisi aynı adla üstüne konur,
 // "Hazırları bağla" çeşitleri, içe aktarma ayarını ve düzeyi yeniler.
 public partial class SesUretici
 {

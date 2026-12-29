@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-// Bütün konuşmalar konuşan tubadır (Safa, Oturum 54; önce homurtuydu): balon ya da altyazı başına bir söz, kişiye sabit ses. Sözcük duyulmaz.
-// Her sesin üç söyleyişi vardır (Ses/Araclar/konusan_tuba.py gerçek tuba kaydından üretir); her söyleyişin altı klibi sırayla: kısa, orta, uzun, soru, kızgın, şaşkın. Klip metnin boyuna ve noktalamasına göre seçilir.
+// Bütün konuşmalar ağzı kapalı mırıltıdır (Safa, Oturum 54): balon ya da altyazı başına bir söz, kişiye sabit ses. Sözcük duyulmaz.
+// Her sesin üç söyleyişi vardır (Ses/Araclar/agiz.py boğaz ve ağız modeliyle, kayıt kullanmadan üretir); her söyleyişin altı klibi sırayla: kısa, orta, uzun, soru, kızgın, şaşkın. Klip metnin boyuna ve noktalamasına göre seçilir.
 public static class Homurtu
 {
     // Kişi (metin anahtarındaki "kisi." ya da resimdeki "Yuz_" sonrası), sesi ve perdesi. Listede olmayan ortak erkek sesiyle konuşur
@@ -32,9 +32,6 @@ public static class Homurtu
         ["cr.acilis.19"] = "storky", ["cr.acilis.20"] = "storky", ["cr.acilis.21"] = "storky",
     };
 
-    // Tuba sesleri beğenilmedi; yeni konuşma sesleri gelene kadar kişiler sessizdir, yalnız ördek yavruları duyulur (Safa, Oturum 54)
-    static readonly bool kisiSesleriAcik = false;
-
     const string kisiEki = "kisi.", yuzEki = "Yuz_";
     static readonly int[] yedek = { 1, 2, 1, 0, 5, 4 };     // aynı klip art arda gelince bunun yerine çalan
     static readonly Regex etiket = new Regex("<[^>]*>");
@@ -54,7 +51,6 @@ public static class Homurtu
         metin = etiket.Replace(metin, "").Trim();
         if (!Regex.IsMatch(metin, @"\p{L}")) return;        // "..." sessizdir
         (SesAdi ses, float perde) = kisi != null && kisiler.TryGetValue(kisi, out var bulunan) ? bulunan : (SesAdi.HomurtuErkek, 1f);
-        if (!kisiSesleriAcik && ses != SesAdi.OrdekYavrusu) return;
 
         int boy = metin.Length, klip = metin.Contains("?!") || boy < 8 && metin.EndsWith("-") ? 5 : metin.EndsWith("?") ? 3 : metin.EndsWith("!") ? boy < 14 ? 5 : 4 : boy < 24 ? 0 : boy < 65 ? 1 : 2;
         if (ses == SesAdi.Nida || ses == SesAdi.OrdekYavrusu) { if (ses == sonSes && klip == sonKlip) klip = yedek[klip]; }
