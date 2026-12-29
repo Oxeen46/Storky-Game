@@ -72,6 +72,7 @@ public partial class GorevYonetici
         float g = 0f;
         while (true)
         {
+            MuzikCalar.Iste(MuzikCalar.Parca.Sinsi);
             if (Serbest && !sureDurur && !Yaniyor)
             {
                 float once = g;
@@ -252,6 +253,7 @@ public partial class GorevYonetici
         for (float t = fizzSuresi; t > 0f; t -= Serbest ? Time.deltaTime : 0f)
         {
             ekran.GostergeVer(t / fizzSuresi, "gorev.6.fizz", t < 12f);
+            MuzikCalar.Iste(MuzikCalar.Parca.Telas);
             kamera.titreme = 0.35f;
             bool tekler = t < 10f && Mathf.Repeat(t * 3f, 1f) < 0.3f;
             if (Time.deltaTime > 0f) SesCalar.Ayarla(enerjiSesi, SesAdi.EnerjiDongu, fizzSuresi - t < 1.8f ? 0f : tekler ? 0.3f : 1f, Mathf.Lerp(0.85f, 1f, t / fizzSuresi), 8f);
@@ -272,6 +274,7 @@ public partial class GorevYonetici
         while (oku() > 0f)
         {
             yield return null;
+            if (oku() < acil) MuzikCalar.Iste(MuzikCalar.Parca.Telas);
             if (!Serbest || sureDurur || Yaniyor) continue;
             float k = oku() - Time.deltaTime;
             yaz(k);

@@ -852,6 +852,7 @@ public partial class GorevYonetici
             bool dondu = false;
             while (true)
             {
+                MuzikCalar.Iste(MuzikCalar.Parca.Telas);
                 if (!Serbest) { yield return null; continue; }
                 Vector3 p = leylek.transform.position;
                 Vector3 FenerNoktasi(int i, float t) => yanFener + Quaternion.Euler(0f, t * (-90f + 90f * i), 0f) * gidis * fenerYaricapi + Vector3.up * 26f;

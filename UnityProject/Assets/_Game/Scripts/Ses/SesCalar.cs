@@ -48,6 +48,7 @@ public static class SesCalar
         var g = new GameObject("SesHavuzu");
         Object.DontDestroyOnLoad(g);
         g.AddComponent<OrtamSesleri>();
+        g.AddComponent<MuzikCalar>().Kur(k);
         kaynaklar = new AudioSource[kaynakSayisi + menuKaynagi + yerKaynagi];
         for (int i = 0; i < kaynaklar.Length; i++)
         {

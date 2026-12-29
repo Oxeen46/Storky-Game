@@ -719,6 +719,7 @@ public partial class GorevYonetici : MonoBehaviour
         donusIpucu = gecilir;
         yield return Konul(t.position, yazi, 6f, () =>
         {
+            if (GunSaati.Simdi == GunSaati.Vakit.Safak) MuzikCalar.Iste(MuzikCalar.Parca.Safak);     // sonlara giden uçuş
             if (!gecilir || !Serbest || IcMekanGecisi.Iceride || leylek.AnlikDurum == LeylekHareket.Durum.Kapaklanma || etkilesim != null && etkilesim.Yakindaki != null) basili = 0f;
             else basili = Tuslar.Basili(Tuslar.Islem.Etkilesim) ? basili + Time.deltaTime : 0f;
             return gecildi = basili > 0.7f;

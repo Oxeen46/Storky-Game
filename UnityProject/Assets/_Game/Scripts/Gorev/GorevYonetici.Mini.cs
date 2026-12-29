@@ -141,6 +141,7 @@ public partial class GorevYonetici
             bool durdu = false;
             while (!o.Bitti && !o.Uzakta)
             {
+                MuzikCalar.Iste(MuzikCalar.Parca.Oyun, 1.5f);
                 if (Gec()) o.TestBitir();
                 // Menüden ya da haritadan dönünce oyun hemen sürmez: önce 3 saniye sayılır (Safa, Oturum 52)
                 if (AyarlarMenusu.Acik || HaritaEkrani.Acik) durdu = true;

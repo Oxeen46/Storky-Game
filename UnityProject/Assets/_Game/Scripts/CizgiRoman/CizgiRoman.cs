@@ -72,7 +72,6 @@ public class CizgiRoman : MonoBehaviour
     CizgiRomanMurekkep gorunus;
     RenderTexture donmus;       // ilk panelde kalan oyun görüntüsü
     LeylekGiris giris;
-    AudioSource muzik;
 
     // Arayüz öğeleri
     VisualElement ekran, kok, kagit, sayfa, perde;
@@ -86,7 +85,11 @@ public class CizgiRoman : MonoBehaviour
 
     // Kurulum
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void DegerleriSifirla() => Acik = false;
+    static void DegerleriSifirla()
+    {
+        Acik = false;
+        Muzik = null;
+    }
 
     void OnEnable()
     {
@@ -175,16 +178,10 @@ public class CizgiRoman : MonoBehaviour
         Goster(ilk, true);
     }
 
-    static float MuzikSesi => OyunAyarlari.Kazanc(OyunAyarlari.Ayar.SesMuzik);
+    // Bölümün müziği; MuzikCalar çalar ve son panel büyürken söndürür
+    public static AudioClip Muzik { get; private set; }
 
-    void MuzikBaslat()
-    {
-        if (bolum.muzik == null) return;
-        if (muzik == null) muzik = gameObject.AddComponent<AudioSource>();
-        muzik.clip = bolum.muzik;
-        muzik.volume = MuzikSesi;
-        muzik.Play();
-    }
+    void MuzikBaslat() => Muzik = bolum.muzik;
 
     // Akış
     void Update()
@@ -237,7 +234,7 @@ public class CizgiRoman : MonoBehaviour
             perdeYazi.text = Metinler.Al(bolum.perde[perdeNo]);
             perdeYazi.style.opacity = Mathf.SmoothStep(0f, 1f, Mathf.Min(t / perdeSureleri.x, (son - t) / perdeSureleri.z));
             if (t < son) return;
-            if (++perdeNo == bolum.perde.Length) MuzikBaslat();
+            if (++perdeNo >= bolum.perde.Length - 1) MuzikBaslat();      // son yazıyla birlikte girer
             sure = 0f;
             return;
         }
@@ -538,7 +535,7 @@ public class CizgiRoman : MonoBehaviour
         }
         else PencereyiKapat();
         if (dondur) Dondur(delik, en, boy);
-        if (asama == Asama.Buyume && muzik != null) muzik.volume = (1f - buyume) * MuzikSesi;
+        if (asama == Asama.Buyume) Muzik = null;
         if (asama == Asama.Buyume && sure >= buyumeSuresi) Bitir();
     }
 
@@ -617,7 +614,7 @@ public class CizgiRoman : MonoBehaviour
         PencereyiKapat();
         dondur = false;
         DonmusuSil();
-        if (muzik != null) muzik.Stop();
+        Muzik = null;
         if (kok != null) kok.style.display = DisplayStyle.None;
         sayfa?.Clear();
         paneller.Clear();

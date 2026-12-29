@@ -15,7 +15,7 @@ MonoBehaviour:
   perde:
   - cr.acilis.perde1
   - cr.acilis.perde2
-  muzik: {fileID: 0}
+  muzik: {fileID: 8300000, guid: e32b142af416154429822d21bbebfb4e, type: 3}
   sayfalar:
   - paneller:
     - ad: Acilis_Dunya

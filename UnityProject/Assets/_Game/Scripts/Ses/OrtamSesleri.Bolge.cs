@@ -70,6 +70,17 @@ public partial class OrtamSesleri
         return Icinde(p, kusKasabasi) ? SesAdi.OrtamKusKasabasi : Icinde(p, villamar) ? SesAdi.OrtamVillamar : SesAdi.OrtamKir;
     }
 
+    // Serbest uçuşta bu yere yakışan müzik: kasabaların üstünde kendi parçaları, yüksekte ve açık denizde geniş parça
+    public static MuzikCalar.Parca MuzikYeri(Vector3 p)
+    {
+        if (p.y > 130f) return MuzikCalar.Parca.AcikDeniz;
+        if (Icinde(p, kusKasabasi) || Icinde(p, fabrika)) return MuzikCalar.Parca.Featherby;
+        if (Icinde(p, villamar)) return MuzikCalar.Parca.Villamar;
+        if (KaraMi(p)) return MuzikCalar.Parca.Gezinti;
+        for (int i = 0; i < 4; i++) if (KaraMi(p + Quaternion.Euler(0f, i * 90f, 0f) * Vector3.forward * 150f)) return MuzikCalar.Parca.Gezinti;
+        return MuzikCalar.Parca.AcikDeniz;
+    }
+
     // Altında deniz yüzünün üstünde bir şey var mı (su yüzeyi sayılmaz)
     static bool KaraMi(Vector3 p) => Physics.Raycast(new Vector3(p.x, 300f, p.z), Vector3.down, 299.7f, ~(1 << 2 | 1 << 4), QueryTriggerInteraction.Ignore);
 

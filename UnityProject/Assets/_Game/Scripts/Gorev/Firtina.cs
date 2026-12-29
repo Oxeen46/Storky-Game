@@ -52,6 +52,7 @@ public class Firtina : MonoBehaviour
         // Fırtınanın gücü yavaş dalgalarla değişir (yaklaşık 7 sn)
         SesCalar.Ayarla(ruzgar, SesAdi.FirtinaRuzgari, Mathf.Lerp(0.6f, 1f, 0.5f + 0.5f * Mathf.Sin(Time.time * 0.85f)), 1f, 0.5f);
         SesCalar.Ayarla(yagmurSesi, SesAdi.Yagmur, IcMekanGecisi.Iceride ? 0.4f : 1f, 1f, 0.3f);
+        MuzikCalar.Iste(MuzikCalar.Parca.Firtina);
         gecen += dt;
         if ((sayac -= dt) <= 0f)
         {

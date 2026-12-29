@@ -298,6 +298,7 @@ public partial class GorevYonetici
             while (true)
             {
                 yield return null;
+                MuzikCalar.Iste(MuzikCalar.Parca.Telas);
                 if (!Serbest) continue;
                 if (Gec())
                 {

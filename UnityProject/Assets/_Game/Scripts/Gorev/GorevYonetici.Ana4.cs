@@ -120,6 +120,7 @@ public partial class GorevYonetici
         while (a != null)
         {
             bool tehlike = Serbest && a.Tehlike > 0f;
+            if (tehlike) MuzikCalar.Iste(MuzikCalar.Parca.Sinsi, 9f);
             ekran.KenarVer(tehlike ? 0.25f + 0.5f * a.Tehlike : 0f);
             ekran.GostergeVer(tehlike ? a.Tehlike : (float?)null, "gorev.10.isik", a.Tehlike > 0.6f);
             yield return null;

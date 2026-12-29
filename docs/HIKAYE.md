@@ -397,7 +397,7 @@ Hepsi gündüzdür ve ayrı bir uçuş işidir. Biten her görev dünyada bir iz
 | 15 | *Message in a Bottle* | Keşif adası | Kaptan, emekli korsan martı; Sunny Lagoon | 2. görevden sonra | Kumdaki şişeden bir hazine haritası çıkıyor ve parçaları rüzgâr sütununa kapılıyor. Bölümler: Uçan Harita → Kaptanın Yolu → X Burada. | X'i ıskalarsan sütuna dönüp yeniden dalarsın. | Plaj barı açılır, şezlonglar dolar. |
 | 16 | *The Miller's Birds* | Keşif adası | Değirmenci horoz; Windmill Knoll | 2. görevden sonra | Kırk kuş buğday tarlasına dadanmış, değirmen de durmuş. İkisi aslında aynı sorun. Bölümler: Tarladan Yola → Sıkışan Fren → Lunapark. | Yola giren kuş orada kalır, geri kaçmaz. Değirmen kanadına çarparsan yalnızca o geçişi tekrarlarsın. | Değirmen döner, kuşlar ekmek kuyruğuna girer. |
 
-Oyunda plandan ayrılanlar: Air Roll 45° ile sınırlı olduğu için *Say Cheese*'te yan yatış, *Air Show*'da kanat sallama istenir; *Air Show*'da henüz müzik yok; *Fort Ghost* konserinde halkaların %60'ı gerekir; ada görevlerindeki oyuncaklar yapılmadı.
+Oyunda plandan ayrılanlar: Air Roll 45° ile sınırlı olduğu için *Say Cheese*'te yan yatış, *Air Show*'da kanat sallama istenir; *Fort Ghost* konserinde halkaların %60'ı gerekir; ada görevlerindeki oyuncaklar yapılmadı.
 
 ### 19. Mini oyunlar (4)
 
@@ -445,4 +445,3 @@ Plandaki süreler tahmindir: ana hikâye yaklaşık 1 sa 45 dk, 16 yan görev ya
 - Ortak leylek iskeleti ve animasyonları korunur; şapkalar, tüyler ve emzik iğnesi başa takılan ayrı parçalardır.
 - Çizgi roman panelleri oyunun kendi 3D sahnelerinde çekilir ([ANLATIM](ANLATIM.md) "Nasıl yapılır").
 - Gece ve fırtına ışık ayarıdır; projektör ve lambalar gerçek ışık değildir.
-- Final dönüşü için müzik gerekir (ses işiyle gelir).

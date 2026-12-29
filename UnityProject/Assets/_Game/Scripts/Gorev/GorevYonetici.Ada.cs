@@ -311,6 +311,7 @@ public partial class GorevYonetici
             float vurus = Time.time;
             while (!yol.Bitti)
             {
+                MuzikCalar.Iste(MuzikCalar.Parca.Sus, 6f);      // tubayı Storky çaldırır
                 if (!Serbest) { yield return null; continue; }
                 if (Time.time >= vurus)
                 {

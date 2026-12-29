@@ -6,7 +6,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 ## Aşama
 
-**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa bütün ana görevleri ve mini oyunları oynadı; notları Oturum 53'te işlendi, yeniden denenmesi bekleniyor. Bütün ses efektleri, ortam sesleri ve konuşma homurtuları oyunda (Oturum 52); müzik yok.**
+**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa bütün ana görevleri ve mini oyunları oynadı; notları Oturum 53'te işlendi, yeniden denenmesi bekleniyor. Bütün ses efektleri, ortam sesleri ve konuşma homurtuları ve müzik oyunda.**
 
 | Alan | Durum |
 | --- | --- |
@@ -16,7 +16,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, konuşmada yüz resimleri, bütün tuşlar simgeyle, büyük harita (ışınlanmalı test sürümü) ve mini harita. |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Safa on ana görevi Oturum 51'de oynadı; notları Oturum 53'te işlendi. |
-| Ses | 144 efekt kodla üretildi, 51 ses fal'dan geldi (`Assets/_Game/Sesler/`, `Sesler/Hazir/`); hepsi yerlerine bağlandı ([TEKNIK](TEKNIK.md) bölüm 9). Yalnızca `KayitYapildi` çalmıyor (oyunda kayıt simgesi yok). Konuşmada 12 ses, her birinde 18 klip (Oturum 53, kodla türetildi). Ayarlarda %50 olağan düzey. Müzik yok. |
+| Ses | 144 efekt kodla üretildi, 51 ses fal'dan geldi (`Assets/_Game/Sesler/`, `Sesler/Hazir/`); hepsi yerlerine bağlandı ([TEKNIK](TEKNIK.md) bölüm 9). Yalnızca `KayitYapildi` çalmıyor (oyunda kayıt simgesi yok). Konuşmada 12 ses, her birinde 18 klip (Oturum 53, kodla türetildi). Ayarlarda %50 olağan düzey. Müzik: 13 parça (piyano ve tuba), menüden sonlara kadar bağlı (Oturum 53). |
 
 ## Yapılacaklar
 
@@ -26,8 +26,7 @@ Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodl
 2. **Ses ve harita notları:** Safa denedikten sonra çıkanlar düzeltilir.
 3. **Uçuş dengesi** (ayrıntı Safa'yla konuşulacak): düz süzülme, burun kaldırınca hız kaybı, termikten sonra ileri itme (süzülmeden geliyor: 10 m/s altında burun −15°'ye iner), A basılı tutulunca sürekli çırpma (Build 5 notu 7.3), R2'ye basınca aşağı hızlanma (7.4). Bitince How to Play baştan elden geçer.
 4. **Görev tasarım raporu** (`Gorev Tasarim Raporu (Oturum 51).txt`): Safa'nın seçtiği öneriler ("Alınacak kararlar").
-5. **Müzik:** yapay zekâ işi gibi duyulmayacak (Safa). 4 deneme dinlenmeyi bekliyor (`Others/Storky-Others/Ses/Storky_Muzik_Denemeleri.html`, `Araclar/muzik_kod2.py`). Seçilince menü, uçuş, açılış sayfaları, *Air Show*, final dönüşü.
-   **Ana menü:** sahne aynı kalır, yalnızca STORKY yazısı ve seçenekler değişir (Safa). 6 öneri seçim bekliyor (`Others/Storky-Others/Konseptler/AnaMenuYazi/`).
+5. **Müzik ve ana menü:** 13 parça oyunda, menünün leylek harfli yazısı ve seçenekleri yapıldı; Safa dinleyip baktıktan sonra çıkanlar düzeltilir. Dinleme sayfası: `Others/Storky-Others/Ses/Storky_Muzikler.html`.
 6. **Seslerden kalanlar:** beğenilmeyen homurtular (yeni kayıt fal kredisi ister), Mirelo'nun ticari kullanım koşulunun doğrulanması, `KayitYapildi` sesi (kayıt simgesi yok; ya simge yapılır ya ses silinir).
 7. **Yan görevler ve Son 2–4:** Safa oynadıktan sonra notları düzeltilir.
 8. **Hatalar:** Edna konuşurken gagası oynamıyor (kod `AltGaga` kemiğini arıyor, modelinde adı `GagaAlt`; `LeylekNpc.Awake`). "Bilinen küçük sorunlar" ve "Sıraya girmeyen işler"den finalden önce yapılacakları Safa seçer.
@@ -84,8 +83,7 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 **İşi bekleten**
 - **KARARLAR'ın değişecek satırları:** Masal gerçek (başkan bilir), Dalgalar, Görev 10 avcı tehlikesi, Mini oyunlar, Rakipler (kuryenin bakışı), Test sürümü. Öneri: oyunun bugünkü hâline göre yazılsın.
 - **Görev tasarım raporu:** hangi öneriler yapılacak? Başındaki 10 iş önerilir. *Omar's Dare*, *Wrong Address*, *Baby Boom* ve Görev 10 Oturum 53'te değişti; önce onlar oynanmalı.
-- **Müzik:** yolu seçilmedi (Gemini ve hazır parçalar beğenilmedi; öneri: bizim ezgimiz, gerçek çalgı kayıtlarıyla).
-- **Ana menü yazısı ve seçenekleri:** 6 öneriden seçim.
+- **Müzik ve ana menü KARARLAR'a yazılsın mı?** Müzik gerçek piyano ve tuba kayıtlarıyla, bizim ezgimizle; ana menüde leylek harfler (Safa seçti, Oturum 53).
 
 **Görevler**
 - **Ağır yük (Görev 4):** çırpış normalin %74'ü, hızlanma %72'si (önce %58 ve %55'ti). Safa görevi oynadı ama bunu söylemedi.

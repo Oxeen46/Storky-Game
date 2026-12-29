@@ -55,7 +55,7 @@ Birinci ve üçüncü son, dördüncünün gecesi sahnede konuşmayla oynanır; 
 
 ## Açılış ve Görev 1'in akışı (oyunda)
 
-1. Yeni oyun: siyah ekranda iki yazı, sonra açılış sayfaları. Müzik yeri hazır, dosyası yok (`Acilis.asset` → `muzik`).
+1. Yeni oyun: siyah ekranda iki yazı, sonra açılış sayfaları. Müzik ikinci yazıyla başlar (`Acilis.asset` → `muzik`).
 2. Storky evinde; "Leave the house". Mektup kapının altından gelir, sayfada gerçek kâğıdın üstünde okunur.
 3. Fabrikaya giderken hareketler oyun donarak öğretilir: altta tek tuş büyükçe görünür, oyuncu yapınca sürer.
 4. İçeride Omar, tur, Simoné.

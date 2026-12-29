@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Son4_Sabah
   m_EditorClassIdentifier: Assembly-CSharp::CizgiRomanVerisi
   perde: []
-  muzik: {fileID: 0}
+  muzik: {fileID: 8300000, guid: 363fee91a05af08478b9287461145745, type: 3}
   sayfalar:
   - paneller:
     - ad: Son4_01

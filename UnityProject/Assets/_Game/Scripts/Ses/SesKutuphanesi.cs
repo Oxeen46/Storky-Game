@@ -44,6 +44,9 @@ public class SesKutuphanesi : ScriptableObject
     }
 
     public Kayit[] sesler = { };
+    [Tooltip("MuzikCalar adıyla bulur (MuzikCalar.Parca).")] public AudioClip[] muzikler = { };
+
+    public AudioClip Muzik(string ad) => Array.Find(muzikler, m => m != null && m.name == ad);
 
     [NonSerialized] Kayit[] sirali;
 

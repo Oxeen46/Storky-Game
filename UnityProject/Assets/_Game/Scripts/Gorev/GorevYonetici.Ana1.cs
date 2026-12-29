@@ -650,6 +650,7 @@ public partial class GorevYonetici
             while (son == null && !kurye.Kondu)
             {
                 yield return null;
+                if (!kurye.bekle) MuzikCalar.Iste(MuzikCalar.Parca.Sinsi);
                 if (!Serbest) continue;
                 Vector3 yer = kurye.transform.position;
                 if (Gec())

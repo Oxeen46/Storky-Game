@@ -954,6 +954,7 @@ public partial class GorevYonetici
         while (puan < a.gosteriHedefi)
         {
             yield return null;
+            if (basladi) MuzikCalar.Iste(MuzikCalar.Parca.Oyun, 1.5f);
             float dt = Time.deltaTime, yaw = leylek.Yaw, hiz = leylek.Hiz;
             float donen = Mathf.DeltaAngle(oncekiYaw, yaw);
             oncekiYaw = yaw;

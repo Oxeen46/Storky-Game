@@ -1819,3 +1819,15 @@ MonoBehaviour:
     duzey: 0.7174754
     perdeOynamasi: 0.03
     enAzAra: 0
+  muzikler:
+  - {fileID: 8300000, guid: 827440e99f23d26419b3f1645be81ce2, type: 3}
+  - {fileID: 8300000, guid: 1cf120dee695cd643bcc8115411a5d3d, type: 3}
+  - {fileID: 8300000, guid: dd94549f3d743b04ca0def5f8ddbfc55, type: 3}
+  - {fileID: 8300000, guid: 34ce3e5852fed8e4abaceac8e2ad459d, type: 3}
+  - {fileID: 8300000, guid: 0ed56bf963b0c9d4489e7ef2f7d7a35b, type: 3}
+  - {fileID: 8300000, guid: 56b54426304db6f42924ccb19bfb0118, type: 3}
+  - {fileID: 8300000, guid: cfc33cdc7edb3fe4789c00d11b8e769b, type: 3}
+  - {fileID: 8300000, guid: 3bc4ba5cfbae87c47be231dd6a5525a7, type: 3}
+  - {fileID: 8300000, guid: b57f12e0f3cced849bf4ee7dbbc816cd, type: 3}
+  - {fileID: 8300000, guid: 73aad54b28f53fa4bb060731cf39662b, type: 3}
+  - {fileID: 8300000, guid: 9efa539589ac8504e80573d1c110055b, type: 3}
