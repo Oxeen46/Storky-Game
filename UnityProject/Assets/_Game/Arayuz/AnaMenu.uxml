@@ -3,11 +3,15 @@
     <ui:Style src="Tus.uss" />
     <ui:VisualElement name="kok" class="ana-menu">
         <ui:VisualElement name="icerik" class="ana-icerik">
-            <ui:Label name="ad" class="ana-ad" picking-mode="Ignore" />
-            <ui:Button name="oyna" class="ana-dugme ana-oyna" />
-            <ui:Button name="nasil" class="ana-dugme" />
-            <ui:Button name="ayarlar" class="ana-dugme" />
-            <ui:Button name="cikis" class="ana-dugme" />
+            <ui:VisualElement name="gaga" class="ana-gaga" picking-mode="Ignore">
+                <ui:VisualElement class="ana-gaga-ust" picking-mode="Ignore" />
+                <ui:VisualElement class="ana-gaga-alt" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="ad" class="ana-ad" picking-mode="Ignore" />
+            <ui:Button name="oyna" class="ana-secenek" />
+            <ui:Button name="nasil" class="ana-secenek" />
+            <ui:Button name="ayarlar" class="ana-secenek" />
+            <ui:Button name="cikis" class="ana-secenek" />
         </ui:VisualElement>
         <ui:VisualElement name="yuvaSayfasi" class="ana-yuva-sayfasi gizli">
             <ui:Label name="yuvaBaslik" class="ana-yuva-baslik" picking-mode="Ignore" />

@@ -15,7 +15,6 @@ public static class Metinler
         ["menu.geri"] = "Back",
 
         // Ana menü (kalan düğmeler duraklatma menüsüyle ortak)
-        ["anaMenu.ad"] = "Storky",
         ["anaMenu.oyna"] = "Play",
         ["anaMenu.yukleniyor"] = "Loading...",
         ["anaMenu.gamepad"] = "Gamepad Recommended",

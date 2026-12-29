@@ -9,18 +9,105 @@
     -unity-background-scale-mode: scale-and-crop;
 }
 
+/* Yazı ve seçenekler (Safa, Oturum 53): harfler leyleklerden, seçili seçeneği soldan uzanan gaga tutar */
 .ana-icerik {
-    width: 420px;
-    margin-left: 130px;
+    align-items: flex-start;
 }
 
 .ana-ad {
-    margin-bottom: 34px;
-    font-size: 150px;
-    -unity-font-style: bold;
+    width: 958px;
+    height: 328px;
+    margin: 0 0 30px 76px;
+    flex-shrink: 0;
+    background-image: url("../Textures/AnaMenuYazi.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ana-secenek {
+    height: 92px;
+    margin: 4px 0 4px 164px;
+    padding: 0 30px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    transform-origin: left center;
+    transition-property: scale;
+    transition-duration: 0.16s;
+    transition-timing-function: ease-out;
+}
+
+.ana-secenek.tutulan {
+    scale: 1.12 1.12;
+}
+
+.ana-secenek-yazi {
+    margin: 0;
+    padding: 0;
+    font-size: 66px;
+    -unity-text-outline-width: 1.6px;
+    -unity-text-outline-color: rgb(24, 40, 66);
+    -unity-font-definition: url("../Yazitipleri/ComicNeue-Bold.ttf");
     -unity-text-align: middle-left;
-    color: rgb(250, 243, 228);
-    text-shadow: 0 5px 10px rgba(12, 28, 40, 0.6);
+    color: rgb(24, 40, 66);
+}
+
+/* Yazının biçiminde yumuşak açık gölge: koyu harfler kasabanın üstünde de okunur */
+.ana-secenek-golge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0 30px;
+    color: rgb(255, 250, 236);
+    -unity-text-outline-color: rgb(255, 250, 236);
+    -unity-text-outline-width: 9px;
+    filter: blur(7px);
+    opacity: 0.8;
+}
+
+.tutulan > .ana-secenek-golge {
+    opacity: 1;
+}
+
+/* Gaga: yeri AnaMenu.cs'te seçili seçeneğe göre verilir; seçim değişince açılıp kapanır */
+.ana-gaga {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 222px;
+    height: 104px;
+    transition-property: translate;
+    transition-duration: 0.16s;
+    transition-timing-function: ease-out;
+}
+
+.ana-gaga-ust, .ana-gaga-alt {
+    position: absolute;
+    left: 0;
+    width: 222px;
+    height: 52px;
+    transform-origin: left center;
+    transition-property: rotate;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out-back;
+}
+
+.ana-gaga-ust {
+    top: 0;
+    background-image: url("../Textures/AnaMenuGagaUst.png");
+}
+
+.ana-gaga-alt {
+    top: 52px;
+    background-image: url("../Textures/AnaMenuGagaAlt.png");
+}
+
+.gaga-acik > .ana-gaga-ust {
+    rotate: -9deg;
+}
+
+.gaga-acik > .ana-gaga-alt {
+    rotate: 9deg;
 }
 
 .ana-dugme {
@@ -37,14 +124,6 @@
 
 .ana-dugme:hover {
     background-color: rgb(244, 205, 150);
-}
-
-.ana-oyna, .ana-oyna:hover {
-    height: 80px;
-    font-size: 36px;
-    -unity-font-style: bold;
-    background-color: rgb(217, 98, 52);
-    color: rgb(255, 255, 255);
 }
 
 .ana-dugme:focus {
@@ -88,11 +167,6 @@
 
 .gizli {
     display: none;
-}
-
-/* Turuncu düğmede odak çerçevesi seçilsin */
-.ana-oyna:focus {
-    border-color: rgb(250, 243, 228);
 }
 
 /* Kayıt yuvaları (Safa, Oturum 46) */

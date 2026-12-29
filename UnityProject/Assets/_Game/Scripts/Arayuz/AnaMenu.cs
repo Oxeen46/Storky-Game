@@ -46,8 +46,8 @@ public class AnaMenu : MonoBehaviour
     int kameraMaskesi;
 
     // Arayüz öğeleri
-    VisualElement kok, icerik, gamepad, yuvaSayfasi, silmeSorusu;
-    Button oyna, silmeVazgec;
+    VisualElement kok, icerik, gaga, gamepad, yuvaSayfasi, silmeSorusu;
+    Button oyna, tutulan, silmeVazgec;      // tutulan: gaganın tuttuğu seçenek
     Label yukleniyor, silmeYazi;
     TusluYazi yuvaBilgi;
     Tuslar.KolTuru yuvaKolu;     // yuva ipucunun çizildiği kol
@@ -75,15 +75,49 @@ public class AnaMenu : MonoBehaviour
         if (arkaPlan != null) kok.style.backgroundImage = new StyleBackground(arkaPlan);
         kok.Q<VisualElement>("gamepadSimge").generateVisualContent += KolCiz;
 
-        kok.Q<Label>("ad").text = Metinler.Al("anaMenu.ad");
         kok.Q<Label>("gamepadYazi").text = Metinler.Al("anaMenu.gamepad");
         yukleniyor.text = Metinler.Al("anaMenu.yukleniyor");
-        Bagla(oyna, "anaMenu.oyna", Ekran.Menu, () => EkranaGec(Ekran.Yuvalar));
-        Bagla(kok.Q<Button>("nasil"), "menu.nasil", Ekran.Menu, () => ayarlar.NasilAc());
-        Bagla(kok.Q<Button>("ayarlar"), "menu.ayarlar", Ekran.Menu, () => ayarlar.AyarlarAc());
-        Bagla(kok.Q<Button>("cikis"), "menu.cikis", Ekran.Menu, AyarlarMenusu.Cik);
+        gaga = kok.Q<VisualElement>("gaga");
+        Secenek(oyna, "anaMenu.oyna", () => EkranaGec(Ekran.Yuvalar));
+        Secenek(kok.Q<Button>("nasil"), "menu.nasil", () => ayarlar.NasilAc());
+        Secenek(kok.Q<Button>("ayarlar"), "menu.ayarlar", () => ayarlar.AyarlarAc());
+        Secenek(kok.Q<Button>("cikis"), "menu.cikis", AyarlarMenusu.Cik);
         YuvalariKur();
         return true;
+    }
+
+    // Menü seçeneği: yazı ve arkasında yazı biçimli yumuşak gölge. Odak alınca ya da fareyle üstüne gelince gaga onu tutar
+    void Secenek(Button dugme, string metin, Action islem)
+    {
+        foreach (string sinif in new[] { "ana-secenek-golge", "" })
+        {
+            var yazi = new Label(Metinler.Al(metin)) { pickingMode = PickingMode.Ignore };
+            yazi.AddToClassList("ana-secenek-yazi");
+            if (sinif != "") yazi.AddToClassList(sinif);
+            dugme.Add(yazi);
+        }
+        dugme.RegisterCallback<FocusInEvent>(_ => Tut(dugme));
+        dugme.RegisterCallback<PointerEnterEvent>(_ => dugme.Focus());
+        dugme.RegisterCallback<GeometryChangedEvent>(_ => { if (tutulan == dugme) GagayiKoy(); });
+        Bagla(dugme, null, Ekran.Menu, islem);
+    }
+
+    void Tut(Button dugme)
+    {
+        if (tutulan == dugme) return;
+        tutulan?.RemoveFromClassList("tutulan");
+        tutulan = dugme;
+        dugme.AddToClassList("tutulan");
+        GagayiKoy();
+        gaga.AddToClassList("gaga-acik");
+        gaga.schedule.Execute(() => gaga.RemoveFromClassList("gaga-acik")).StartingIn(110);
+    }
+
+    void GagayiKoy()
+    {
+        Rect r = tutulan.layout;
+        if (float.IsNaN(r.height) || r.height <= 0f) return;
+        gaga.style.translate = new Translate(0f, r.center.y - gaga.layout.height * 0.5f);
     }
 
     // Sağ alttaki oyun kolu çizimi: 150 x 100 birimlik alana göre yazılır, öğeye sığdırılır.
