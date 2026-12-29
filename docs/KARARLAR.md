@@ -50,7 +50,8 @@ Git, iş dağıtımı, efor, Antigravity ve kontrol ölçüsü [CLAUDE.md](../CL
 | Seçim | Safa görsel, model önizlemesi ve animasyon videosunu seçim sayfasında seçer. |
 | Model onayı | Yeni model önce Safa'ya gösterilir, onaylayınca oyuna girer; Safa aksini söylerse değişir (O47). |
 | Model üretimi | Sıra: standarda uyan hazır CC0 model → basit parça Blender'da elle → karmaşık simge yapı Meshy'den. Bütün karakterler Blender'da betikle. Kuş iskeleti ve animasyonu Blender'da elle; insanların iskeleti ve hazır hareketleri Meshy'den (`model-hatti` tarifi). |
-| Ses üretimi | Efektler Unity içinde kodla üretilir; kodla iyi olmayanlar (ortam, hayvan, bebek, konuşma homurtusu) fal ile (toplam tavan 7,5 $; krediyi Safa yükler). Sesler kısa, pes ve yumuşak olur; tiz ve gerçekçi ses istenmez. |
+| Ses üretimi | Efektler Unity içinde kodla üretilir; kodla iyi olmayanlar (ortam, hayvan, bebek, konuşma homurtusu) fal ile (toplam tavan 7,5 $; krediyi Safa yükler). Arayüz ve işaret sesleri kısa, pes ve yumuşak olur; jenerik duyulan bip, çan ve arpej istenmez, ses gerçek çalgıya, eşyaya ya da homurtuya benzer. Oyundaki hayvan sesleri ve homurtular beğenildi, değişmez (O53). |
+| Repo görünürlüğü | Repo ders bitene kadar herkese açık kalır; sonra Safa gizliye alır (O53). |
 | Müzik | Kendi ezgimiz, gerçek piyano ve tuba kayıtlarıyla (CC0) kodla çalınır; az çalgı, sık susar. Yapay zekâ müziği (Gemini dahil) kullanılmaz (O53). |
 | Ses düzeyi | Ses ayarlarında %50 olağan düzeydir; oyuncu iki katına kadar açabilir (O53). |
 | Harcama | Meshy: bakiye 200 krediye inene kadar sormadan; altına düşürecek işlem önce sorulur. fal: kredi yüklendiğinde tek iş 0,30 $'a, günde 2 $'a kadar sormadan; üstü ve video her zaman sorulur. |
