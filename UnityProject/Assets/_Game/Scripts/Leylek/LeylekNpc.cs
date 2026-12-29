@@ -54,7 +54,7 @@ public class LeylekNpc : Canli
         kirpmaSuresi = KlipSuresi("GozKirpma");
         foreach (var t in GetComponentsInChildren<Transform>(true))
         {
-            if (t.name != "AltGaga") continue;
+            if (t.name != "GagaAlt") continue;
             altGaga = t;
             gagaKapali = t.localRotation;
             gagaEkseni = Quaternion.Inverse(t.rotation) * transform.right;

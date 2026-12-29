@@ -301,10 +301,6 @@ public static partial class SesTarifleri
             KagitSes(s, 0.055f, 0.27f, 800f, 2100f, 0.13f, 0.9f);
             return s.Cisim(s.Ara(0.25f, 0.28f), new[] { 340f, 560f, 930f }, new[] { 0.8f, 1f, 0.5f }, new[] { 0.032f, 0.026f, 0.016f }, 0.004f, 2600f, 0.45f, 0.05f).Oda(0.1f, 0.02f).Yuksek(200f).Alcak(3200f);
         });
-        // Uzakta kapanan çekmece
-        Yeni(SesAdi.KayitYapildi, 1, 0.4f, fisilti, 0.01f, 1f, (c, s) => s
-            .Doku(0f, 0.24f, t => 300f + 200f * t / 0.24f, 0.9f, t => Tumsek(t, 0f, 0.17f, 0.24f), 200f, new Vector2(0.01f, 0.03f), 0.6f)
-            .Cisim(0.2f, new[] { 172f, 268f, 420f, 640f }, new[] { 1f, 0.9f, 0.5f, 0.2f }, new[] { 0.08f, 0.065f, 0.04f, 0.02f }, 0.008f, 900f, 1f, 0.02f).Oda(0.22f, 0.035f).Yuksek(110f).Alcak(950f));
     }
 
     static void Gostergeler()

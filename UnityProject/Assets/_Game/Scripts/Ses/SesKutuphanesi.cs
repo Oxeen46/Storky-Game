@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 // Oyundaki efektlerin adları. Yeni ses: buraya eklenir, Editor/SesTarifleri.cs'ye tarifi yazılır, "Storky/Sesler" penceresinden üretilir.
-// Kayıtlı varlıkta sıra numarası tutulur: araya değil, sona ekle. Caydanlik'ın sesi kaldırıldı, adı yalnızca sırayı korumak için duruyor.
+// Kayıtlı varlıkta sıra numarası tutulur: araya değil, sona ekle. Caydanlik ve KayitYapildi'nin sesi kaldırıldı, adları yalnızca sırayı korumak için duruyor.
 public enum SesAdi
 {
     MenuGezin, MenuOnay, MenuGeri, Sayac, Bildirim, Topla, Parilti, IsaretOdul, IsaretTamam, Olmadi,

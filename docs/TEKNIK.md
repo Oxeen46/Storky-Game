@@ -25,6 +25,7 @@ Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat e
 | Uzak vekiller | Bölge gözle görülür değişince yeniden üretilir (MODEL_STANDARDI bölüm 5). |
 | Harita | Dizim değişince `node Kaynak/Dunya/HaritaCiz.mjs` (`Textures/Harita`, `Arayuz/HaritaVeri.json`). |
 | Pencere görüntüleri | Play'e gir, ana menüde de Play'e bas, sonra `Storky/Ic mekan/Pencere goruntulerini cek`. Uzaklık da çekilir (`<Ad>_Uzaklik.exr`); kayma miktarı `_Kayma` (evde 0,55). |
+| Ana menü manzarası | Play'de, gündüz: `LeylekKamera` kapatılır, Storky ve termikler gizlenir; kamera (−2245, 46, −270), baktığı yer (−2420, 4, −424), görüş açısı 48. 5120×2880 çekilip 2560×1440'a küçültülür, `Textures/AnaMenuArka.png` üzerine yazılır. Yazı ve seçenekler solda olduğu için ada sağda kalır. |
 | Dünya denetimi | `DunyaDenetim.cs` sıkışma, havada duran ve yoldaki eşyayı listeler. |
 
 **Yaşayan dünya (Oturum 44):** kişilerin yeri `Kaynak/Dunya/CanliYerlesim.json`'dadır (alanlar dosyanın başında yazar). Kalabalık (Oturum 45) `CanliKalabalik.json`'dadır; elle düzenlenmez, `node Kaynak/Dunya/CanliKalabalik.mjs` üretir: tezgâhın arkasına satıcı, banka ve masaya oturan, tarlaya çiftçi, iskeleye balıkçı koyar, sohbet gruplarını ve turları yazar. Dizici iki dosyayı birleştirir. Yeni bir eşya kendiliğinden kişi alır; sayıları dosyadaki satırlardan değiştir, sonra diz.

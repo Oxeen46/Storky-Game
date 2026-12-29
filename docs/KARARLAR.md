@@ -50,7 +50,9 @@ Git, iş dağıtımı, efor, Antigravity ve kontrol ölçüsü [CLAUDE.md](../CL
 | Seçim | Safa görsel, model önizlemesi ve animasyon videosunu seçim sayfasında seçer. |
 | Model onayı | Yeni model önce Safa'ya gösterilir, onaylayınca oyuna girer; Safa aksini söylerse değişir (O47). |
 | Model üretimi | Sıra: standarda uyan hazır CC0 model → basit parça Blender'da elle → karmaşık simge yapı Meshy'den. Bütün karakterler Blender'da betikle. Kuş iskeleti ve animasyonu Blender'da elle; insanların iskeleti ve hazır hareketleri Meshy'den (`model-hatti` tarifi). |
-| Ses üretimi | Efektler Unity içinde kodla üretilir; kodla iyi olmayanlar (ortam, hayvan, bebek, konuşma homurtusu) fal ile (toplam tavan 7,5 $; krediyi Safa yükler). Müzikte Gemini kullanılmaz (O52). |
+| Ses üretimi | Efektler Unity içinde kodla üretilir; kodla iyi olmayanlar (ortam, hayvan, bebek, konuşma homurtusu) fal ile (toplam tavan 7,5 $; krediyi Safa yükler). Sesler kısa, pes ve yumuşak olur; tiz ve gerçekçi ses istenmez. |
+| Müzik | Kendi ezgimiz, gerçek piyano ve tuba kayıtlarıyla (CC0) kodla çalınır; az çalgı, sık susar. Yapay zekâ müziği (Gemini dahil) kullanılmaz (O53). |
+| Ses düzeyi | Ses ayarlarında %50 olağan düzeydir; oyuncu iki katına kadar açabilir (O53). |
 | Harcama | Meshy: bakiye 200 krediye inene kadar sormadan; altına düşürecek işlem önce sorulur. fal: kredi yüklendiğinde tek iş 0,30 $'a, günde 2 $'a kadar sormadan; üstü ve video her zaman sorulur. |
 | Performans ölçümü | Karar yalnızca Windows derlemesindeki ölçümle verilir; editör ölçümü kullanılmaz ve kaydedilmez. |
 | Others klasörü | Ham dosya, konsept, referans ve taslaklar repo dışında `Documents/Others/Storky-Others`'ta; düzeni oradaki `OKUBENI.md`'de. |
@@ -62,8 +64,8 @@ Hikâye, karakterler, görev akışları (Görev 1–10), teslimat, konuşma, ya
 | Konu | Karar |
 | --- | --- |
 | Taşınan yük | Leylek yalnızca kundaktaki bebeği taşır, gagasında; gagası çoğu zaman boştur. Bebeğin yüzü hiç görünmez. Yan görevde eşya taşınmaz. |
-| Rakipler | Şirket içinde terfi rakibi yok. Rakip dışarıdan: **Baby Basket** (Görev 3); ayrı harita veya fabrikası yok. Kuryesi önüne geçeni hep görür; arkasına bakınca açısı yalnızca yatayda sayılır, yükseklik saklamaz (O51). |
-| Masal gerçek | Bebekleri leylekler üretir ve getirir. Yetişkinler bebeklerin kliniğin tüp bebek programıyla geldiğini sanır; leylekler başvuruları kliniğin posta kutusundan alır, başkan Dr. Rosa gerçeği bilir ve sır olarak saklar, halk bilmez (O51; konuşmalar düzeltme listesiyle değişecek). Kimse hamile görünmez (O49). |
+| Rakipler | Şirket içinde terfi rakibi yok. Rakip dışarıdan: **Baby Basket** (Görev 3); ayrı harita veya fabrikası yok. Kuryesi önüne geçeni hep görür. Arada sağ ya da sol arka çaprazına rastgele bakar; önce haber verir, baktığı alan hafifçe görünür ve oyuncuyu izlemez. Yükseklik saklamaz (O53). |
+| Masal gerçek | Bebekleri leylekler üretir ve getirir. Yetişkinler bebeklerin kliniğin tüp bebek programıyla geldiğini sanır; leylekler başvuruları kliniğin posta kutusundan alır, başkan Dr. Rosa gerçeği bilir ve sır olarak saklar, halk bilmez; bu açıkça anlatılmaz, konuşmalardan anlaşılır (O53). Kimse hamile görünmez (O49). |
 | Görev akışı | 10 ana görev. Janice'le (Görev 1'de Omar'la) konuşulur; konuşma bitince görev başlar, onay kartı yok → aşamalar → "Bildirmeye dön?" sorusu (evet: kararmayla fabrikaya; hayır: uçarak) → rapor → oyun durmadan üstte **MISSION COMPLETE**. Yalnızca gece biten görevlerden sonra siyah ekranla sabah olur, Storky evinde uyanır. Kaçıncı görev olduğu hiçbir yerde yazmaz (O50). |
 | Hedef yazısı | Sağ üstte küçük, sayacın altında (O50). |
 | Sonlar | Görev 10'dan sonra Storky her durumda patron olur (O51'de yeniden onaylandı); şirketin hâli yan görev sayısına göre değişir: 0–4, 5–10, 11–15, 16. Yapılan iyilikler yalnızca finalde anılır. Hikâye bitince yalnızca The Big Delivery yeniden oynanır; hepsini görmek için yeni oyun gerekmez (O49). |
@@ -71,12 +73,12 @@ Hikâye, karakterler, görev akışları (Görev 1–10), teslimat, konuşma, ya
 | Görev takibi | Kendiliğinden hiçbir görev takip edilmez; oyuncu duraklatma ekranından elle seçer. Ana görev bitince sağ üstte 7 sn sıradaki görevin adı durur, o sırada takip tuşuna (Y / T) basılırsa takip edilir (O51). |
 | Kaybetme ve bırakma | Aşama kaybedilince **Try Again** ya da **Give Up**. Vazgeçince görev alınmamış hâline, Storky aldığı yere döner. Duraklatma ekranında **Restart Mission** ve bırakma vardır (O50). |
 | Eğitim | Bütün kontroller baştan açık. Görev 1'de oyun donar, tek hareket tuş simgesiyle gösterilir, yapılınca sürer. "Havada bir daha bas, uç" dersi zıplayışın tepesinde gelir; bu derste kısa basış da tam zıplatır. İlk kundak kuleye götürülürken fren altta yazar, oyun durmaz. Üçüncü kundak çemberin dışına konursa Storky onunla, havada, yolun yarısından yeniden dener. Air Roll zorunlu değildir (O51). |
-| Görev 10 avcı tehlikesi | Yalnızca denizde; geniş projektör (O51: 3 kat) Storky'yi bulunca yavaşça izler. Gizlenme sistemi ve avcı yapay zekâsı yok. |
+| Görev 10 avcı tehlikesi | Yalnızca denizde. Yirmi tekne iki ada arasındaki hatta gidip gelir; geniş projektörleri Storky'yi bulunca yavaşça izler. Her an ışığa girmeden geçilecek bir yol vardır. Gizlenme sistemi ve avcı yapay zekâsı yok (O53). |
 | Timmy | "Kuş Adası'nda insan yok" kuralının tek istisnası. Orada yalnızca çizgi romanda ve ağır kundak olarak görünür; ağır yük çırpışı ve hızlanmayı azaltır. Villamar'da yan görev verir. |
 | Dolaşan canlılar | Birebir aynı görünen iki kişi olmaz. Oturan hep oturur, yürüyen hep yürür; yürüyenler sokak ağında kapıdan kapıya gezer, kapıda solar. Bütün kuşlar ve insanlar homurtuyla konuşur (sözcük duyulmaz, O52) ve birbirini anlar. |
 | Yan görevler | 16 tane: 5 pano, 7 açık dünya, 4 keşif adası. Hepsi gündüz ve birbirinden farklı bir uçuş işi. Birden çoğu alınabilir, aynı anda biri oynanır. Görev verenin başındaki işaret haritadakiyle aynıdır (O50). |
 | Kayıp emzikler | 40 emzik; içinden geçince toplanır, haritada görünmez. Edna sayar: her 10 emzikte kanat gücü +%5; 30'dan sonra en yakın emziği haritada işaretler (O49). |
-| Mini oyunlar | 4 tane, her keşif adasında bir: Bullseye, Roll With It, Ribbon Snake, Big Kick. Pip konuşarak anlatır, 3'ten geri sayılır, çok uzaklaşınca iptal olur. Bronz, gümüş ve altın madalya; sonu değiştirmez (O50). Big Kick: 10 atış, süre yok, kalede yürüyen maket. Roll With It: yüksekliği sabit, hızlanan koridor; dışına çıkmak yanmaktır (O51). |
+| Mini oyunlar | 4 tane, her keşif adasında bir: Bullseye, Roll With It, Ribbon Snake, Big Kick. Pip konuşarak anlatır, 3'ten geri sayılır, çok uzaklaşınca iptal olur. Bronz, gümüş ve altın madalya; sonu değiştirmez (O50). Duraklatmadan dönünce de 3'ten sayılır. Bullseye: tahtalar giderek küçülür, sonra gezer. Roll With It: yüksekliği sabit, hızlanan koridor; dışına çıkmak yanmaktır. Big Kick: 10 atış, süre ve yanma yok; havada başlar, kalede maket yürür, puan hız × bölge (O53). |
 | İş panosu | Cargo Yard'da; Görev 1'den sonra Omar tanıtır. Yalnızca 5 pano görevi asılıdır, işler Görev 1–4'ten sonra 1, 2, 1, 1 açılır (O50). |
 
 ## Dünya
@@ -98,7 +100,7 @@ Yerleşim kuralları (villa sokağı, park, bahçe, çit, sokak eşyası, ada ö
 | Konma | Su ve ağaç dışındaki her sabit yüzeye konulabilir; hareketli eşyaya konulmaz. |
 | İç mekânlar | Açık dünyadaki modellerin içi yok. Etkileşim → siyah ekran → ayrı sahne; kapı ve pencere açılmaz. Oynanan iki sahne: Storky'nin evi ve fabrika. Çocuk odası yalnızca çizgi roman seti. İsteğe bağlı oda yok. |
 | İç mekânda | Yürüme, zıplama, konuşma, etkileşim; uçma yok. Evde koşma kapalı, fabrikada açık. İçeride kapatılan oyun binanın kapısının önünde başlar. |
-| Dalgalar | Yalnızca deniz üstünde uçarken, rastgele aralıklarla önde engel olarak çıkar; ses ve görsel uyarısı olur. Dalgaya her temas yanmadır. |
+| Dalgalar | Yalnızca Görev 2, 5 ve 10'da, deniz üstünde alçak uçarken önde engel olarak çıkar; fırtınada daha büyük ve sıktır. Dört türü vardır, biçimleri ve geliş yönleri değişir. Uyarısı yukarı kaçmaya yetecek kadar önce gelir. Dalgaya her temas yanmadır (O53). |
 | Görev eşyaları | Görev kurar, bitince kaldırır. Dünyada kalıcı tek toplanabilir kayıp emziklerdir. |
 
 ## Uçuş
@@ -166,7 +168,8 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 | Ayarlar | Tek "Settings"; solda Display, Audio, Controls, Camera. On/Off seçimi sağa sola geçince hemen uygulanır, onay istemez; yalnızca ekran kipi ve çözünürlük onay ister. Listelerde yön basılı tutulunca hızlı gezilir; kaydırma çubuğu ince ve saydamdır. Yeni ayar bu bölmelerden birine girer (O51). |
 | How to Play | Yeni sistem gelince ya da sistem değişince konusu güncellenir. Uçuş dengesi bitince baştan elden geçer (O51). |
 | Harita | El çizimi 2D; oynarken köşede mini harita durur (O52). Görünenler: Storky, bölge adları, termikler, aktif hedef, sıradaki ana görev, alınan ve açık yan görevler, mini oyunlar; işaretlerin açıklaması açılıp kapanır. Emzikler gösterilmez (Edna'nınkiler dışında). |
-| Test sürümü | Test build'inde haritadan ışınlanma ve F2 bilgisi açık; son sürümde ışınlanma kapanır. |
+| Test sürümü | Test paneli ve F2 bilgisi yok. Yalnızca haritadan ışınlanma ve hedef atlama (F1 ya da D-pad sol, basılı tutarak) açık; son sürümde ikisi de kapanır (O53). |
+| Ana menü | Yazı leylek harflerden oluşan STORKY; seçili seçeneği turuncu gaga tutar. Arkada oyundan çekilmiş Featherby manzarası durur, içinde Storky olmaz (O53). |
 
 ## Reddedilenler
 

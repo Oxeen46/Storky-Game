@@ -16,23 +16,23 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, konuşmada yüz resimleri, bütün tuşlar simgeyle, büyük harita (ışınlanmalı test sürümü) ve mini harita. |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Safa on ana görevi Oturum 51'de oynadı; notları Oturum 53'te işlendi. |
-| Ses | 144 efekt kodla üretildi, 51 ses fal'dan geldi (`Assets/_Game/Sesler/`, `Sesler/Hazir/`); hepsi yerlerine bağlandı ([TEKNIK](TEKNIK.md) bölüm 9). Yalnızca `KayitYapildi` çalmıyor (oyunda kayıt simgesi yok). Konuşmada 12 ses, her birinde 18 klip (Oturum 53, kodla türetildi). Ayarlarda %50 olağan düzey. Müzik: 13 parça (piyano ve tuba), menüden sonlara kadar bağlı (Oturum 53). |
+| Ses | 143 efekt kodla üretildi, 56 ses fal'dan geldi (kaynakları [CREDITS](../CREDITS.md)'te) (`Assets/_Game/Sesler/`, `Sesler/Hazir/`); hepsi yerlerine bağlandı ([TEKNIK](TEKNIK.md) bölüm 9). Konuşmada 12 ses, her birinde 18 klip (Oturum 53, kodla türetildi). Ayarlarda %50 olağan düzey. Müzik: 13 parça (piyano ve tuba), menüden sonlara kadar bağlı (Oturum 53). |
 
 ## Yapılacaklar
 
 Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodla da karşılaştırıldı; yapılmış olanlar çıkarıldı. Notların klasörü `Others/Storky-Others/GERİ BİLDİRİMLER/`.
 
-1. **Düzeltme listesinin sonucu:** Safa denedikten sonra çıkanlar düzeltilir ("Test edilmeyenler" A). KARARLAR'ın değişecek satırları Safa'nın onayını bekliyor.
+1. **Düzeltme listesinin sonucu:** Safa denedikten sonra çıkanlar düzeltilir ("Test edilmeyenler" A).
 2. **Ses ve harita notları:** Safa denedikten sonra çıkanlar düzeltilir.
 3. **Uçuş dengesi** (ayrıntı Safa'yla konuşulacak): düz süzülme, burun kaldırınca hız kaybı, termikten sonra ileri itme (süzülmeden geliyor: 10 m/s altında burun −15°'ye iner), A basılı tutulunca sürekli çırpma (Build 5 notu 7.3), R2'ye basınca aşağı hızlanma (7.4). Bitince How to Play baştan elden geçer.
 4. **Görev tasarım raporu** (`Gorev Tasarim Raporu (Oturum 51).txt`): Safa'nın seçtiği öneriler ("Alınacak kararlar").
-5. **Müzik ve ana menü:** 13 parça oyunda, menünün leylek harfli yazısı ve seçenekleri yapıldı; Safa dinleyip baktıktan sonra çıkanlar düzeltilir. Dinleme sayfası: `Others/Storky-Others/Ses/Storky_Muzikler.html`.
-6. **Seslerden kalanlar:** beğenilmeyen homurtular (yeni kayıt fal kredisi ister), Mirelo'nun ticari kullanım koşulunun doğrulanması, `KayitYapildi` sesi (kayıt simgesi yok; ya simge yapılır ya ses silinir).
+5. **Müzik ve ana menü:** 13 parça oyunda, menünün leylek harfli yazısı, seçenekleri ve yeni manzarası (Storky'siz Featherby limanı) yapıldı; Safa dinleyip baktıktan sonra çıkanlar düzeltilir. Dinleme sayfası: `Others/Storky-Others/Ses/Storky_Oyundaki_Sesler.html` (bütün sesler ve müzikler, döngü ayarlı; `Araclar/oyun_dinle.py` yeniler).
+6. **Seslerden kalanlar:** Safa `Supheli Sesler (Oturum 53).txt` listesini dinleyip karar verir; çoğu kodla düzelir, homurtuların gerçek düzelmesi yeni kayıt ister (fal kredisi). fal seslerinin herkese açık repoda durması aşağıda "Alınacak kararlar"da.
 7. **Yan görevler ve Son 2–4:** Safa oynadıktan sonra notları düzeltilir.
-8. **Hatalar:** Edna konuşurken gagası oynamıyor (kod `AltGaga` kemiğini arıyor, modelinde adı `GagaAlt`; `LeylekNpc.Awake`). "Bilinen küçük sorunlar" ve "Sıraya girmeyen işler"den finalden önce yapılacakları Safa seçer.
+8. **Hatalar:** "Bilinen küçük sorunlar" ve "Sıraya girmeyen işler"den finalden önce yapılacakları Safa seçer.
 9. **Yeni build ve performans:** build'i Safa ister; oynayarak, FPS Counter ve Details ile ölçülür (ölçüm turu Oturum 53'te kaldırıldı). Oturum 51 optimizasyonu yalnızca editörde ölçüldü, sesler ve mini harita sonra eklendi ([OPTIMIZASYON](OPTIMIZASYON.md)).
 10. **Son sürüm:** grafik kademeleri (Yüksek / Orta / Düşük); IL2CPP derlemesi (modülü ve Visual Studio C++ araçlarını Safa kurar); haritadan ışınlanma ve hedef atlama (F1 / D-pad sol) kapatılır, harita kalır ([TEKNIK](TEKNIK.md) bölüm 7; öteki test araçları Oturum 53'te kaldırıldı); beğenilmeyen modeller ayıklanır, son model kontrolü yapılır (`KopukTara.py` ~230 eski modelde işaret verdi; Safa'ya topluca gösterilir).
-11. **Microsoft Store:** paket ve mağaza sayfası. Belgelerde bu işe dair hiçbir hazırlık yok; hedef 22 Ocak 2027'den önce.
+11. **Microsoft Store:** sonraya bırakıldı (Safa, Oturum 53). Paket ve mağaza sayfası. Belgelerde bu işe dair hiçbir hazırlık yok; hedef 22 Ocak 2027'den önce.
 
 **Bu aşamada yapılmayacak:** Türkçe dil (Safa, Oturum 52).
 
@@ -56,6 +56,7 @@ Bunlar yapıldı ama Safa denemedi ya da sonucunu söylemedi. Denenip beğenilen
 6. **16 yan görev** ve sesleri (domates, tuba, ördek yavruları, alkış, değirmen freni, horoz); özellikle *Omar's Dare* (fenerin çevresi), T10 yavrular, T11 güvercinler, T12 liman gölgesi, T13 Fort Ghost.
 7. **Son 2, 3, 4** ve patron şapkasının dört süsü (T8).
 8. Konuşmaları atlamadan baştan sona akış: ajan görevleri konuşmaları geçerek denedi.
+9. **Menü, müzik, Edna:** yeni ana menü, 13 müzik parçası ve Edna'nın konuşurken oynayan gagası (`Test Listesi (Oturum 53).txt`, M1–M8).
 
 **B. Oturum 51–52'den kalanlar**
 1. **Homurtu:** her satırda bir homurtu, satır geçince eskisi susar, üst üste binmez. Düzeyi Settings > Audio > Voices. Storky daha genç duyulur, sesler daha az tekrar eder, düzey eskisinin yarısıdır.
@@ -81,9 +82,8 @@ Bunlar yapıldı ama Safa denemedi ya da sonucunu söylemedi. Denenip beğenilen
 Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 **İşi bekleten**
-- **KARARLAR'ın değişecek satırları:** Masal gerçek (başkan bilir), Dalgalar, Görev 10 avcı tehlikesi, Mini oyunlar, Rakipler (kuryenin bakışı), Test sürümü. Öneri: oyunun bugünkü hâline göre yazılsın.
+- **fal sesleri ve herkese açık repo:** ElevenLabs koşulları sesin tek başına dosya olarak dağıtılmasını yasaklıyor; `Sesler/Hazir/` GitHub'da herkese açık duruyor. Oyunun içinde kullanım serbest. Öneri: ders teslimi bitince repo gizli yapılsın ya da bu klasör repodan çıkarılsın.
 - **Görev tasarım raporu:** hangi öneriler yapılacak? Başındaki 10 iş önerilir. *Omar's Dare*, *Wrong Address*, *Baby Boom* ve Görev 10 Oturum 53'te değişti; önce onlar oynanmalı.
-- **Müzik ve ana menü KARARLAR'a yazılsın mı?** Müzik gerçek piyano ve tuba kayıtlarıyla, bizim ezgimizle; ana menüde leylek harfler (Safa seçti, Oturum 53).
 
 **Görevler**
 - **Ağır yük (Görev 4):** çırpış normalin %74'ü, hızlanma %72'si (önce %58 ve %55'ti). Safa görevi oynadı ama bunu söylemedi.
