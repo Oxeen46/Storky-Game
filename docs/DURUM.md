@@ -1,12 +1,12 @@
 # Storky · Durum
 
-**Son oturum:** [Oturum 50](oturumlar/Oturum-46-50/Oturum-50.md) · Görevler, eğitim, ekranlar ve mini oyunlar Safa'nın notlarıyla elden geçti
+**Son oturum:** [Oturum 51](oturumlar/Oturum-51-55/Oturum-51.md) · Menüler, optimizasyon, test paneli ve mini oyunlar; Safa oyunu baştan oynadı
 
 Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Yapılanların geçmişi [oturum notlarında](oturumlar/), nasıl yapıldığı [TEKNIK](TEKNIK.md)'te, onaylı kararlar [KARARLAR](KARARLAR.md)'dadır. 150 satırı geçmez; biten madde silinir.
 
 ## Aşama
 
-**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa ilk dört görevi oynadı; notları işlendi, yeniden deneyecek. Ses ve mini harita yok.**
+**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa bütün ana görevleri ve mini oyunları oynadı; notları Oturum 52'de işlenecek. Ses ve mini harita yok.**
 
 | Alan | Durum |
 | --- | --- |
@@ -15,16 +15,16 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
 | Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, test paneli (F6; son sürümde yok), konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
-| Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Oturum 50'de Safa'nın notlarıyla elden geçti; bot on ana görevi yeniden baştan sona oynadı. Süre, zorluk ve his gerçek uçuşla ayarlanmadı. |
+| Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Oturum 50'de Safa'nın notlarıyla elden geçti; Safa on ana görevi Oturum 51'de oynadı; süre, zorluk ve akış notları düzeltme listesinde. |
 | Ses | Başlanmadı. Yeni ses listesi `Others/Storky-Others/Ses/Oturum51/`de; Safa sayfada seçecek. |
 
 ## Sıradaki işler
 
-0. **Oturum 52'nin işi: Safa'nın test notlarını düzeltmek.** Liste `Others/Storky-Others/GERİ BİLDİRİMLER/Oturum 52 Duzeltme Listesi.md`de: test paneli, dört mini oyun, dalgalar, Görev 2–10, *Omar's Dare* ve Türkçe dil. Önce listenin "Safa'ya sorulacaklar" bölümündeki dört soru sorulur. Hiçbiri henüz düzeltilmedi.
+0. **Oturum 52'nin işi: Safa'nın test notlarını düzeltmek.** Liste `Others/Storky-Others/GERİ BİLDİRİMLER/Oturum 52 Duzeltme Listesi.md`de: test paneli, dört mini oyun, dalgalar, Görev 2–10, *Omar's Dare* ve Türkçe dil. Kararları verildi, soru kalmadı; önce test paneli. Hiçbiri henüz düzeltilmedi.
    - **Görev tasarımı:** her görevin oynanış raporu `Others/Storky-Others/GERİ BİLDİRİMLER/Gorev Tasarim Raporu (Oturum 51).txt`de. Hiçbiri düzeltilmedi; hangilerinin yapılacağını Safa seçecek.
-1. **Mini harita ve büyük haritanın yenilenmesi** (Safa, Oturum 51: sıradaki iş). Fikirler `Others/Storky-Others/GorevTasarimi/Kaynak/istekler.md`'de.
+1. **Mini harita ve büyük haritanın yenilenmesi** (Safa, Oturum 51: düzeltme listesinden sonra). Fikirler `Others/Storky-Others/GorevTasarimi/Kaynak/istekler.md`'de.
 2. **Uçuş dengesi** (haritadan hemen sonra): düz süzülme, burun kaldırınca hız kaybı, Canberk'in notları. Safa'nın Build 5 notlarından henüz yapılmayanlar da burada: A basılı tutulunca sürekli çırpma (7.3), R2'ye basınca aşağı hızlanma (7.4).
-3. **Sonraya kalanlar** (Safa, Oturum 51): Safa'nın Görev 5–10 ve yan görevleri oynaması; yeni build'in performansı.
+3. **Sonraya kalanlar** (Safa, Oturum 51): Safa'nın yan görevleri ve Son 2–4'ü oynaması (test paneli düzelince); yeni build'in performansı.
 4. **Optimizasyon:** Oturum 51'de yapıldı, yalnızca editörde ölçüldü; Safa'nın yeni build'inde `-olcumTuru` ile ve oynayarak doğrulanacak. Sonuç ve kalanlar [OPTIMIZASYON](OPTIMIZASYON.md).
 
 ## Yol haritası (Safa, Oturum 42)
@@ -53,7 +53,7 @@ Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve
 - **Fabrika bayrak direği:** 16 m/s üstünde çarpmak yanma; böyle kalsın mı?
 
 **Uçuş ve su**
-- **Termik (Oturum 51):** yeni görünüş ve 1,5 kat kaldırma Safa'nın denemesini bekliyor. İleri itme termikten değil süzülmeden geliyor (10 m/s altında burun −15°'ye iner); kaldırmak uçuşu değiştirir, uçuş dengesiyle birlikte ele alınacak.
+- **Termik:** görünüşünü ve kaldırmasını Safa onayladı (Oturum 51). İleri itme termikten değil süzülmeden geliyor (10 m/s altında burun −15°'ye iner); uçuş dengesiyle birlikte ele alınacak.
 - Hız ↔ yükseklik dönüşümü: burun kaldırınca aşırı hız kaybediliyor (Safa, Oturum 18).
 
 **Hikâye ve karakterler**
@@ -77,9 +77,8 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 ## Bekleyen testler (Safa)
 
 **Safa ve arkadaşı**
-- Oturum 51'in son 7 maddesi (P1–P7, geri bildirim TXT'sinde "Test bekleyenler"): çözünürlük ve ekran kipi, açılış yazıları, kule freni, üçüncü kundak, ana menüdeki siyah yazılar, hızlı kaydırma, ince çubuk. Çözünürlük penceresi editörde bir kez açıldı; gerçek ekran değişimi yalnızca build'de denenebilir.
-- **Oturum 51'in son listesi:** `Others/Storky-Others/GERİ BİLDİRİMLER/Test Listesi ve Duzeltilenler (Oturum 51).txt`. 14 hata notu, penaltı, Roll With It, takip, projektör ve test paneli; hiçbiri oyunda oynanmadı.
-0. Oturum 50 düzeltmeleri: Görev 1–4, mini oyunlar, pano, duraklatma ekranı, harita. Görev 5–10 ve yan görevler hâlâ oynanmadı; eski liste [Oturum 49](oturumlar/Oturum-46-50/Oturum-49.md) notunda.
+- Çözünürlük ve ekran kipi değişimi yalnızca build'de denenebilir (Oturum 51).
+- **Yan görevler ve Son 2–4:** test paneli düzelince. Liste `Others/Storky-Others/GERİ BİLDİRİMLER/Test Listesi ve Duzeltilenler (Oturum 51).txt`.
 1. Sallanan tekneler (6 tane, F3 haritasından ışınlanılabilir). Uçarak konmaya çalış: Storky yana kaymalı. İskeleden zıplayınca üstünde durabilir.
    - Villamar limanı, iskelelerin yanı: 3 balıkçı teknesi (x 2097, z −134 ve −148; x 2166, z −79).
    - Featherby Harbor, iskelelerin yanı: 2 yelkenli (x −2363, z −438; x −2359, z −338).

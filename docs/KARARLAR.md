@@ -31,7 +31,7 @@ Burada yalnızca başka işleri ve kararları etkileyen kararlar durur; her konu
 | Test donanımı | Yüksek: RTX 4060 Laptop. En düşük: RX 560 4 GB, 1080p 60 FPS. 21:9 desteklenir. |
 | Hazır modeller | Önce CC0. CC-BY'yi Claude inceler, kullanmadan önce Safa'ya sorar. Hepsi [CREDITS](../CREDITS.md)'e yazılır; CC-BY'de yapanın adı oyundaki emeği geçenler ekranında da yer alır. CC-BY-SA, ND ve NC kullanılmaz. |
 | Ölçek | 1 Unity birimi = 1 m. Leylek ~1,1 m, insan ~1,75 m; Kuş Adası'ndaki her yapı insan ölçüsünün ~0,63 katı. |
-| Oyun dili | Ana dil İngilizce: menü, arayüz, diyalog, kişi ve yer adları. Bütün metinler metin tablosundadır, koda gömülmez; Türkçe sonradan ikinci dil olabilir. Dosya ve kod adları Türkçe. |
+| Oyun dili | Ana dil İngilizce: menü, arayüz, diyalog, kişi ve yer adları. Bütün metinler metin tablosundadır, koda gömülmez; Türkçe ikinci dil olarak eklenir, oyun İngilizce açılır (O51; Oturum 52'de yapılacak). Dosya ve kod adları Türkçe. |
 | Modelde yazı | Okunur yazı yok; istisnalar park, bahçe ve zeytinlik adı ile ev numarası. |
 | Ton ve yaş kitlesi | Yetişkinlere sarkastik, absürt iş yeri komedisi. Küfür ve kara mizah olabilir. Grafik şiddet ve yaralanma gösterilmez; avcı tehlikesi (Görev 10) ve Timmy'nin bayılması (Görev 4) karikatürize ve panelle verilir. |
 | Tuş gösterimi | Bütün tuşlar her yerde simgeyle gösterilir (Xbox, PlayStation, Nintendo, klavye), yazıyla değil. Etkileşim noktası yaklaşınca tuş simgesine döner (O50). |
@@ -63,10 +63,10 @@ Hikâye, karakterler, görev akışları (Görev 1–10), teslimat, konuşma, ya
 | --- | --- |
 | Taşınan yük | Leylek yalnızca kundaktaki bebeği taşır, gagasında; gagası çoğu zaman boştur. Bebeğin yüzü hiç görünmez. Yan görevde eşya taşınmaz. |
 | Rakipler | Şirket içinde terfi rakibi yok. Rakip dışarıdan: **Baby Basket** (Görev 3); ayrı harita veya fabrikası yok. Kuryesi önüne geçeni hep görür; arkasına bakınca açısı yalnızca yatayda sayılır, yükseklik saklamaz (O51). |
-| Masal gerçek | Bebekleri leylekler üretir ve getirir. Yetişkinler bebeklerin kliniğin tüp bebek programıyla geldiğini sanır; leylekler başvuruları kliniğin posta kutusundan alır, Dr. Rosa kliniğin ruhsatını bilmeden imzalar. Kimse hamile görünmez (O49). |
+| Masal gerçek | Bebekleri leylekler üretir ve getirir. Yetişkinler bebeklerin kliniğin tüp bebek programıyla geldiğini sanır; leylekler başvuruları kliniğin posta kutusundan alır, başkan Dr. Rosa gerçeği bilir ve sır olarak saklar, halk bilmez (O51; konuşmalar Oturum 52'de değişecek). Kimse hamile görünmez (O49). |
 | Görev akışı | 10 ana görev. Janice'le (Görev 1'de Omar'la) konuşulur; konuşma bitince görev başlar, onay kartı yok → aşamalar → "Bildirmeye dön?" sorusu (evet: kararmayla fabrikaya; hayır: uçarak) → rapor → oyun durmadan üstte **MISSION COMPLETE**. Yalnızca gece biten görevlerden sonra siyah ekranla sabah olur, Storky evinde uyanır. Kaçıncı görev olduğu hiçbir yerde yazmaz (O50). |
 | Hedef yazısı | Sağ üstte küçük, sayacın altında (O50). |
-| Sonlar | Görev 10'dan sonra Storky her durumda patron olur; şirketin hâli yan görev sayısına göre değişir: 0–4, 5–10, 11–15, 16. Yapılan iyilikler yalnızca finalde anılır. Hikâye bitince yalnızca The Big Delivery yeniden oynanır; hepsini görmek için yeni oyun gerekmez (O49). |
+| Sonlar | Görev 10'dan sonra Storky her durumda patron olur (O51'de yeniden onaylandı); şirketin hâli yan görev sayısına göre değişir: 0–4, 5–10, 11–15, 16. Yapılan iyilikler yalnızca finalde anılır. Hikâye bitince yalnızca The Big Delivery yeniden oynanır; hepsini görmek için yeni oyun gerekmez (O49). |
 | Teslimat | Bebek hedef evin kapı önündeki konma halkasına bırakılır; sepet ve bırakma animasyonu yok, kararmayla geçilir. |
 | Görev takibi | Kendiliğinden hiçbir görev takip edilmez; oyuncu duraklatma ekranından elle seçer. Ana görev bitince sağ üstte 7 sn sıradaki görevin adı durur, o sırada takip tuşuna (Y / T) basılırsa takip edilir (O51). |
 | Kaybetme ve bırakma | Aşama kaybedilince **Try Again** ya da **Give Up**. Vazgeçince görev alınmamış hâline, Storky aldığı yere döner. Duraklatma ekranında **Restart Mission** ve bırakma vardır (O50). |
