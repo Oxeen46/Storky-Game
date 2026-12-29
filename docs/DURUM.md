@@ -6,31 +6,23 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 ## Aşama
 
-**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa bütün ana görevleri ve mini oyunları oynadı; notları henüz işlenmedi (aşağıda 1. iş). Bütün ses efektleri, ortam sesleri ve konuşma homurtuları oyunda (Oturum 52); müzik yok.**
+**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa bütün ana görevleri ve mini oyunları oynadı; notları Oturum 53'te işlendi, yeniden denenmesi bekleniyor. Bütün ses efektleri, ortam sesleri ve konuşma homurtuları oyunda (Oturum 52); müzik yok.**
 
 | Alan | Durum |
 | --- | --- |
 | Dünya | İki ana ada ve 4 keşif adası dizili. 5 adacığın içeriği dizilmedi; Görev 10'un avcı tekneleri yalnızca o görevde görünür. |
 | Leylek | Yürüme, koşma, zıplama, uçuş, fren, Air Roll, konma, kaza, su sıyırma, suya yürüyerek girme, 12 termik, checkpoint, 4 kayıt yuvası çalışıyor. |
 | İç mekân | Storky'nin evine ve fabrikaya girilip çıkılıyor. Çocuk odası sahnesi hazır (yalnızca çizgi roman seti). |
-| Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, test paneli (F6; son sürümde yok), konuşmada yüz resimleri, bütün tuşlar simgeyle, büyük harita (ışınlanmalı test sürümü) ve mini harita. |
+| Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, konuşmada yüz resimleri, bütün tuşlar simgeyle, büyük harita (ışınlanmalı test sürümü) ve mini harita. |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
-| Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Safa on ana görevi Oturum 51'de oynadı; notları düzeltme listesinde. |
-| Ses | 145 efekt kodla üretildi, 51 ses fal'dan geldi (`Assets/_Game/Sesler/`, `Sesler/Hazir/`); hepsi yerlerine bağlandı ([TEKNIK](TEKNIK.md) bölüm 9). Yalnızca `KayitYapildi` çalmıyor (oyunda kayıt simgesi yok). Müzik yok. |
+| Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Safa on ana görevi Oturum 51'de oynadı; notları Oturum 53'te işlendi. |
+| Ses | 144 efekt kodla üretildi, 51 ses fal'dan geldi (`Assets/_Game/Sesler/`, `Sesler/Hazir/`); hepsi yerlerine bağlandı ([TEKNIK](TEKNIK.md) bölüm 9). Yalnızca `KayitYapildi` çalmıyor (oyunda kayıt simgesi yok). Müzik yok. |
 
 ## Yapılacaklar
 
 Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodla da karşılaştırıldı; yapılmış olanlar çıkarıldı. Notların klasörü `Others/Storky-Others/GERİ BİLDİRİMLER/`.
 
-1. **Düzeltme listesi** (`Oturum 52 Duzeltme Listesi.md`): Safa'nın oynarken verdiği notlar. Kararları verildi, soru kalmadı.
-   1. Test paneli: görevler konuşmasıyla, sonlar öncesiyle başlasın; bitiş konuşması; çizgi roman döngüsü (olası sebep: sayfayı bitiren Enter / A, panelde aynı anda "yeniden oynat" sayılıyor).
-   2. Küçük işler: Night Shift 5 dk, Dr. Genius 4 dk ve doğru sayısına göre bitiş sözü, gece bitişi yarı süre, Timmy kartı, 7 ile 1'i karışan rakamlar, el sallayan kurye, *Omar's Dare*.
-   3. Dört mini oyun: duraklatmadan sonra geri sayım, dart, koridor, yılan, penaltı.
-   4. Deniz dalgaları (Görev 2 ve 5).
-   5. *The Tail*'in görüş alanı ve Görev 10'un hareketli avcı tekneleri.
-   6. *Night Shift*'in sabit adresleri ve bölge arama; *Wrong Address*'in altı kapıyla yeniden kurulması.
-   7. Konuşma ve çizgi roman: *Baby Boom*, başkan, müfettiş, Baby Basket şakası, Omar'ın kaskı.
-   8. Bitince KARARLAR (Safa'ya sorarak) ve HIKAYE'nin değişen satırları güncellenir; listesi dosyanın sonunda.
+1. **Düzeltme listesinin sonucu:** Safa denedikten sonra çıkanlar düzeltilir ("Test edilmeyenler" A). KARARLAR'ın değişecek satırları Safa'nın onayını bekliyor.
 2. **Ses ve harita notları:** Safa denedikten sonra çıkanlar düzeltilir.
 3. **Uçuş dengesi** (ayrıntı Safa'yla konuşulacak): düz süzülme, burun kaldırınca hız kaybı, termikten sonra ileri itme (süzülmeden geliyor: 10 m/s altında burun −15°'ye iner), A basılı tutulunca sürekli çırpma (Build 5 notu 7.3), R2'ye basınca aşağı hızlanma (7.4). Bitince How to Play baştan elden geçer.
 4. **Görev tasarım raporu** (`Gorev Tasarim Raporu (Oturum 51).txt`): Safa'nın seçtiği öneriler ("Alınacak kararlar").
@@ -38,8 +30,8 @@ Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodl
 6. **Seslerden kalanlar:** kasabalıların kendi homurtuları (şimdi perdesi değiştirilmiş kayıtlar; yenileri aynı adla `Sesler/Hazir`'a konup bağlanır; fal kredisi gerekir), Mirelo'nun ticari kullanım koşulunun doğrulanması, `KayitYapildi` sesi (kayıt simgesi yok; ya simge yapılır ya ses silinir).
 7. **Yan görevler ve Son 2–4:** Safa oynadıktan sonra notları düzeltilir.
 8. **Hatalar:** Edna konuşurken gagası oynamıyor (kod `AltGaga` kemiğini arıyor, modelinde adı `GagaAlt`; `LeylekNpc.Awake`). "Bilinen küçük sorunlar" ve "Sıraya girmeyen işler"den finalden önce yapılacakları Safa seçer.
-9. **Yeni build ve performans:** build'i Safa ister; `-olcumTuru` ile ve oynayarak ölçülür. Oturum 51 optimizasyonu yalnızca editörde ölçüldü, sesler ve mini harita sonra eklendi ([OPTIMIZASYON](OPTIMIZASYON.md)).
-10. **Son sürüm:** grafik kademeleri (Yüksek / Orta / Düşük); IL2CPP derlemesi (modülü ve Visual Studio C++ araçlarını Safa kurar); haritadan ışınlanma, F2 bilgisi, F4 hata bildirimi ([TEKNIK](TEKNIK.md) bölüm 7), test paneli (F6), hedef geçme (F8) ve ölçüm kaydı kapatılır; beğenilmeyen modeller ayıklanır, son model kontrolü yapılır (`KopukTara.py` ~230 eski modelde işaret verdi; Safa'ya topluca gösterilir).
+9. **Yeni build ve performans:** build'i Safa ister; oynayarak, FPS Counter ve Details ile ölçülür (ölçüm turu Oturum 53'te kaldırıldı). Oturum 51 optimizasyonu yalnızca editörde ölçüldü, sesler ve mini harita sonra eklendi ([OPTIMIZASYON](OPTIMIZASYON.md)).
+10. **Son sürüm:** grafik kademeleri (Yüksek / Orta / Düşük); IL2CPP derlemesi (modülü ve Visual Studio C++ araçlarını Safa kurar); haritadan ışınlanma kapatılır, harita kalır ([TEKNIK](TEKNIK.md) bölüm 7; öteki test araçları Oturum 53'te kaldırıldı); beğenilmeyen modeller ayıklanır, son model kontrolü yapılır (`KopukTara.py` ~230 eski modelde işaret verdi; Safa'ya topluca gösterilir).
 11. **Microsoft Store:** paket ve mağaza sayfası. Belgelerde bu işe dair hiçbir hazırlık yok; hedef 22 Ocak 2027'den önce.
 
 **Bu aşamada yapılmayacak:** Türkçe dil (Safa, Oturum 52).
@@ -55,7 +47,17 @@ Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodl
 
 Bunlar yapıldı ama Safa denemedi ya da sonucunu söylemedi. Denenip beğenilen silinir. Ayrıntılı adımlar: `Test Listesi ve Duzeltilenler (Oturum 51).txt` (aşağıda "T10" = o listenin 10. maddesi).
 
-**A. Şimdi denenebilir**
+**A. Düzeltme listesi (Oturum 53)**
+1. **Mini oyunlar:** duraklatmadan sonra 3-2-1 · *Bullseye* küçülen ve gezen tahtalar · *Roll With It* yeni hız, dar geçitler, sallar · *Ribbon Snake* dönüşü ve kenar uyarısı · *Big Kick* havada başlangıç, bölgeler, görünmez duvar. ×3 hız (30 m/s) denemede görülmedi, en çok 28 oldu.
+2. **Dalgalar (Görev 2, 5, 10):** dört tür, boyları ve çarpma.
+3. **Görev 3:** kuryenin görüş alanı, rastgele bakış. **Görev 4:** kart yazısı, Omar'ın kaskı.
+4. **Görev 6:** sabit adresler, 5 dakika, VIP evini arama. **Görev 7:** altı kapı, yanan pencereler, yakalanınca baştan başlama.
+5. **Görev 8:** önceki sayfalar ve konuşma, ağdaki bebekler. **Görev 9:** rakamlar, 4 dakika, bitiş sözleri. **Görev 10:** gezen tekneler, başkanın sözleri.
+6. **16 yan görev** ve sesleri (domates, tuba, ördek yavruları, alkış, değirmen freni, horoz); özellikle *Omar's Dare* (fenerin çevresi), T10 yavrular, T11 güvercinler, T12 liman gölgesi, T13 Fort Ghost.
+7. **Son 2, 3, 4** ve patron şapkasının dört süsü (T8).
+8. Konuşmaları atlamadan baştan sona akış: ajan görevleri konuşmaları geçerek denedi.
+
+**B. Oturum 51–52'den kalanlar**
 1. **Homurtu:** her satırda bir homurtu, satır geçince eskisi susar, üst üste binmez. Düzeyi Settings > Audio > Voices.
 2. **Ortam sesleri:** meydandan denize alçaktan uç; ses yumuşakça değişir, sessiz bölge kalmaz.
 3. **Fabrika avlusu:** kısık bebek ağlaması; her 10 emzikte bir bebek susar.
@@ -66,17 +68,11 @@ Bunlar yapıldı ama Safa denemedi ya da sonucunu söylemedi. Denenip beğenilen
 8. **Sallanan tekneler:** uçarak konunca Storky yana kaymalı, iskeleden zıplayınca üstünde durabilir. Villamar limanı 3 balıkçı teknesi (x 2097, z −134 ve −148; x 2166, z −79), Featherby Harbor 2 yelkenli (x −2363, z −438; x −2359, z −338), Sunny Lagoon 1 yelkenli (x 672, z −794).
 9. **Sokaklar (Safa ve arkadaşı):** kalabalık, yürüyüş hızı (`Yuruyen.tempo` 1,35), kapıda solma; uzun oynayınca belli olur.
 
-**B. Önce 1. iş bitmeli (şimdi deneme, değişecek)**
-1. **16 yan görev** ve sesleri (domates, tuba, ördek yavruları, alkış, değirmen freni, horoz); özellikle T10 yavrular, T11 güvercinler, T12 liman gölgesi, T13 Fort Ghost.
-2. **Son 2, 3, 4** ve patron şapkasının dört süsü (T8).
-3. **F8 ile hedef geçme** her görevin her adımında (T2).
-4. 1. işte değişen her şey: dört mini oyun, dalgalar, Görev 3, 6, 7, 8, 9, 10.
-
 **C. Yalnızca yeni build'de**
 1. Çözünürlük ve ekran kipi değişimi, 10 saniyelik onay; çok geniş ekran (21:9).
 2. Stamina halkası düzeltmesi: laptopta FPS düşüşü bitti mi; RX 560'ta FPS (önceki ortalama 90–100).
 3. Klavyeyle oynarken takılma; adalar arasında uçuşta geçişler.
-4. Oturum 45 build'inin 5 kez kapandığı bilgisayar: çökerse sonraki açılışta Unity günlüğü `Olcumler`'e kopyalanır.
+4. Oturum 45 build'inin 5 kez kapandığı bilgisayar: çökerse Unity günlüğü istenir (`AppData/LocalLow/StorkWorks/Storky/Player-prev.log`).
 
 **D. Elde olursa:** gerçek PlayStation ve Nintendo kolu (tuş simgeleri ve yerleri).
 
@@ -85,7 +81,8 @@ Bunlar yapıldı ama Safa denemedi ya da sonucunu söylemedi. Denenip beğenilen
 Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 **İşi bekleten**
-- **Görev tasarım raporu:** hangi öneriler yapılacak? Başındaki 10 iş önerilir. *Omar's Dare*, *Wrong Address*, *Baby Boom* ve Görev 10 düzeltme listesiyle çakışır; 1. iş oraya gelmeden seçilirse aynı yer iki kez yapılmaz.
+- **KARARLAR'ın değişecek satırları:** Masal gerçek (başkan bilir), Dalgalar, Görev 10 avcı tehlikesi, Mini oyunlar, Rakipler (kuryenin bakışı), Test sürümü. Öneri: oyunun bugünkü hâline göre yazılsın.
+- **Görev tasarım raporu:** hangi öneriler yapılacak? Başındaki 10 iş önerilir. *Omar's Dare*, *Wrong Address*, *Baby Boom* ve Görev 10 Oturum 53'te değişti; önce onlar oynanmalı.
 - **Müzik:** yolu seçilmedi (Gemini ve hazır parçalar beğenilmedi).
 
 **Görevler**
@@ -128,4 +125,4 @@ Bunlar oyunda; beğenilmeyen geri alınır. Yeni modeller artık önce gösteril
 - BalikciTeknesi02 ve BuharMotoru01'de birer dar nokta; YonDirek01'in ince tabelasına konulmuyor.
 - Dünya denetiminde kalanlar kabul edildi: Market Street'in dükkân önü eşyası, bitişik çatılar, koli istifleri, 2 ucu boş yol.
 - Simoné'nin şapkası ve monoklü, Omar'ın bareti modele yapışık (sayfalarda çıkaramıyorlar); Simoné'nin oturup kalkma animasyonu yok, ekran karanlıkken taşınır.
-- Neon'un gördükleri (Oturum 47, doğrulanmadı): koşarken açık kanat bank ve oturan kuşun içinden geçiyor; F2 yazısı açık gökte zor okunuyor; ~35 m/s'de stamina halkası küçülen leyleğin yanında büyük kalıyor.
+- Neon'un gördükleri (Oturum 47, doğrulanmadı): koşarken açık kanat bank ve oturan kuşun içinden geçiyor; ~35 m/s'de stamina halkası küçülen leyleğin yanında büyük kalıyor.

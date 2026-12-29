@@ -49,7 +49,7 @@ public class DalgaTehlikesi : MonoBehaviour
         public MeshFilter filtre;
         public bool cift, kirildi, duyuldu;
         public float gecen, uyari, tepe, en, kalinlik;
-        public bool Canli => cizici.enabled || gecen < 0f;
+        public bool Canli => !float.IsPositiveInfinity(gecen);      // boştaki dalganın süresi sonsuzdur (Kapat)
     }
     [System.NonSerialized] public bool etkin, firtina;
     readonly List<Dalga> dalgalar = new List<Dalga>();

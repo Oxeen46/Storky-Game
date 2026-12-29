@@ -508,7 +508,7 @@ public class GorevEkrani : MonoBehaviour
     // Çizim
     void LateUpdate()
     {
-        bool gizli = AnaMenu.Acik || AyarlarMenusu.Acik || HaritaEkrani.Acik || CizgiRoman.Acik || HataBildirimi.Acik || GorevKartlari.Acik && perdeGucu <= 0f;
+        bool gizli = AnaMenu.Acik || AyarlarMenusu.Acik || HaritaEkrani.Acik || CizgiRoman.Acik || GorevKartlari.Acik && perdeGucu <= 0f;
         Goster(kok, !gizli);
         if (hedefSesi && !gizli && Time.unscaledTime - bildirimSesAni > 0.5f) SesCalar.Cal(SesAdi.HedefYeni);
         hedefSesi = false;

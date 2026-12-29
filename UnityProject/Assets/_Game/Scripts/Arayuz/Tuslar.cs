@@ -126,7 +126,6 @@ public static class Tuslar
                 return new[] { Tek(Islem.Ileri), Tek(Islem.Sol), Tek(Islem.Geri), Tek(Islem.Sag) };
             case "bakis": return new[] { new TusSimgesi(pad ? "<Gamepad>/rightStick" : "<Mouse>/delta", "", boy) };
             case "harita": return new[] { new TusSimgesi(pad ? "<Gamepad>/select" : "<Keyboard>/f3", pad ? Doldur("{select}") : "F3", boy) };
-            case "hata": return new[] { new TusSimgesi(pad ? "<Gamepad>/dpad/down" : "<Keyboard>/f4", pad ? Metinler.Al("tus.asagi") : "F4", boy) };
             case "ileri": return new[] { new TusSimgesi(pad ? "<Gamepad>/buttonSouth" : "<Keyboard>/space", pad ? Doldur("{buttonSouth}") : "Space", boy) };
             case "atla": return new[] { new TusSimgesi(pad ? "<Gamepad>/buttonEast" : "<Keyboard>/tab", pad ? Doldur("{buttonEast}") : "Tab", boy) };
             case "takip": return new[] { new TusSimgesi(pad ? "<Gamepad>/buttonNorth" : "<Keyboard>/t", pad ? Doldur("{buttonNorth}") : "T", boy) };

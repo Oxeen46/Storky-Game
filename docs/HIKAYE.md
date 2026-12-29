@@ -182,11 +182,11 @@ Sırayla açılır; aralarda oyuncu gündüz serbesttir. Eski adı parantezdedir
 | 3 | *The Tail* (M4 Chase) | Gündüz takip, gece teslimat | Kuryelerini uzaktan izle, deposunu bul. Seni fark etmesin. |
 | 4 | *Timmy* (M5) | Gündüz fabrika, gece uçuş | Timmy'yi uyanmadan ve patron öğrenmeden evine götür. |
 | 5 | *Hurricane* (M6) | Gece, fırtına | Dev dalgaların arasından geç, karanlık kasabada evi şimşek ışığında bul. |
-| 6 | *Night Shift* (M7) | Gece | The Daisy teknesinden altı kundağı kasabanın altı köşesine dağıt. Sonra bir VIP var. |
-| 7 | *Wrong Address* (yeni) | Gece | Kimse uyanmadan kundakları değiştir. Aynı anda yalnızca birini taşıyabilirsin. |
+| 6 | *Night Shift* (M7) | Gece | The Daisy teknesinden altı kundağı kendi adreslerine dağıt. Sonra bir VIP var: evi bölgede ara. |
+| 7 | *Wrong Address* (yeni) | Gece | Altı kapıda altı yanlış kundak: kimse uyanmadan zincirleme değiştir. Aynı anda yalnızca birini taşıyabilirsin. |
 | 8 | *Baby Boom* (yeni) | Gündüz | Paraşütle süzülen kundakları denize ulaşmadan yakala. |
 | 9 | *Dr. Genius* (M8) | Gündüz | İki tur uç, doğru cevabın yazdığı halkadan geç. |
-| 10 | *The Big Delivery* (M9) | Gece, şafak, son | Avcı teknelerinin ışıkları arasından geç, şafaktan önce başkanın kapısına var. |
+| 10 | *The Big Delivery* (M9) | Gece, şafak, son | Gidip gelen avcı teknelerinin ışıkları arasından geç, şafaktan önce başkanın kapısına var. |
 
 ### 10. Açılış · *Bedtime Story*
 
@@ -211,11 +211,12 @@ Storky iki yıl sonra iş buldu ve daha ilk günden geç kaldı.
 
 İlk gerçek teslimat: bir bebek, denizin öbür yanındaki insan adasına gidecek.
 
-- **Deniz:** Beş adacık mola yeridir. 25 metrenin altında uçarsan önünde dalgalar çıkar.
+- **Deniz:** Beş adacık mola yeridir. 34 metrenin altında uçarsan önünde 12–18 metrelik dalgalar çıkar; biçimleri ve geliş yönleri değişir.
 - **Doğru ev:** Birbirine benzeyen dört ev var. Fişte üç işaret yazar; üçü birden yalnızca birinde bulunur.
 - **Yanlış ev:** Yanlış kapıya konarsan evin ışığı yanar, hemen kalkman gerekir.
 - **Teslimat:** Hamaktaki baba uykusunda döner, Storky tek ayak üstünde donar.
-- **El ilanı:** Çimlerin üstünde Baby Basket'ın müşteri ilanı durur: *"Faster than storks!"* Storky adı ilk kez burada görür.
+- **El ilanı:** Çimlerin üstünde Baby Basket'ın müşteri ilanı durur: *"Faster than storks!"* Storky adı ilk kez burada görür ve üç bacaklı leylek resminin yapay zekâ işi olmasıyla dalga geçer.
+- **Janice'in cevabı (görev öncesi):** başkan bebekleri leyleklerin getirdiğini bilir ve sırrı saklar; halk bilmez. Bu açıkça anlatılmaz, konuşmadan anlaşılır.
 - **Kaybetme:** Kundakla denize düşersen son adacıktan devam edersin.
 - **Sonra:** Storky eve döner, sabah olur.
 - Oyunda üç işaret: mavi balon (posta kutusuna bağlı, sallanır), limon ağacı, hamak. Yanlış evlerde işaretlerin yalnızca bir kısmı vardır.
@@ -224,13 +225,13 @@ Storky iki yıl sonra iş buldu ve daha ilk günden geç kaldı.
 
 Baby Basket adlı bir şirket bizim bölgede bebek dağıtıyor. Kimse nereden çıktığını bilmiyor.
 
-- **Akşam:** Simoné kuryenin izini bulmuştur; gün batımında yola çıkacaktır. *"That evening"* yazılı siyah ekrandan sonra ikisi kulenin tepesindedir; kamera feneriyle arkasını tarayan kuryeyi gösterir.
-- **Takip:** Uygun mesafe 25–160 m. Kurye arada feneriyle arkasını tarar; önce feneri titrer, sonra dar bir ışık bir yandan öbür yana gider. Yalnızca ışığın içinde görünürsün; yükseklik seni saklamaz. Önüne geçersen de görür.
-- **Mola:** Kurye bir adacığa konar. Görünmeden yakına kon, kendi kendine konuşmasını dinle.
+- **Akşam:** Simoné kuryenin izini bulmuştur; gün batımında yola çıkacaktır. *"That evening"* yazılı siyah ekrandan sonra ikisi kulenin tepesindedir; kamera arkasına bakan kuryeyi gösterir.
+- **Takip:** Uygun mesafe 25–160 m. Kurye arada sağ ya da sol arka çaprazına rastgele bakar; önce haber verir, sonra gördüğü yer hafif, saydam bir alanla görünür. Alan seni izlemez. Yalnızca içindeyken görünürsün; yükseklik seni saklamaz. Önüne geçersen de görür.
+- **Mola:** Kurye bir adacığa konar. Beklerken arkasına bakmaz. Görünmeden yakına kon, kendi kendine konuşmasını dinle.
 - **İkinci takip:** Daha kıvrımlı bir yol, iki bakış noktası.
 - **Depo:** Kutuların üstünde StorkWorks damgası var: kendi bebekleri yok, bizimkileri çalıyorlar.
 - **Yüzleşme ve gece:** Storky kuryeyi kovar. O gece adresi geciken son kundağı götürürsün.
-- **Kaybetme:** Çok yaklaşırsan ya da ışıkta kalırsan gösterge dolar ve kaçar. Çok geride kalırsan izini kaybedersin.
+- **Kaybetme:** Çok yaklaşırsan ya da görüş alanında kalırsan gösterge dolar ve kaçar. Çok geride kalırsan izini kaybedersin.
 - **Sonra:** Baby Basket kapanır. Kurye kasabadan kaçar; onu Twisty Canyon'daki yan görevde yeniden bulursun.
 
 #### Görev 4 · *Timmy* · Gündüz fabrika, gece uçuş
@@ -248,7 +249,7 @@ Bir insan çocuğu fabrikaya girdi. Omar panikledi, çocuk şimdi baygın.
 
 Yılın en büyük fırtınası geldi, Villamar'ın elektriği kesik.
 
-- **Dalgalar:** 45 metrenin altında uçarsan dalgalar sık ve büyük gelir. Yüksek uçmak güvenli ama kanat gücü yer.
+- **Dalgalar:** 68 metrenin altında uçarsan 33–54 metrelik dalgalar sık gelir. Dalgaya çarpan savrulup denize düşer. Yüksek uçmak güvenli ama kanat gücü yer.
 - **Adacıklar:** İki dalga arasında konup nefes alırsın.
 - **Karanlık kasaba:** Pencereler ve sokak lambaları sönük. Birkaç saniyede bir şimşek çakar, her yer iki saniye görünür.
 - **Ezber:** Işıkta işaretleri gör, karanlıkta oraya uç.
@@ -259,35 +260,36 @@ Yılın en büyük fırtınası geldi, Villamar'ın elektriği kesik.
 
 Fırtınada biriken bütün teslimatlar bu geceye kaldı.
 
-- **İlk kundak:** Alınca süre başlar. Başlangıç: 6 dakika, sen oynadıkça ayarlarız.
-- **Altı kapı:** Villamar'ın her köşesine bir teslimat. Sırayı sen seçersin; iyi rota süre kazandırır.
+- **İlk kundak:** Alınca süre başlar: 5 dakika.
+- **Altı kapı:** Villamar'ın her köşesine bir teslimat. Her kundağın tek ve sabit adresi vardır; işaret yer değiştirmez.
 - **Fizzberry:** Storky mola verirken enerji içeceği içer.
-- **VIP:** Ekran hafif titrer, 90 saniye kanat gücün bitmez. Kasabanın öbür ucuna tek nefeste yetişirsin.
+- **VIP:** Ekran hafif titrer, 90 saniye kanat gücün bitmez; toplam süre 150 saniye. Görev evin yalnızca bölgesini gösterir (East Villas), açık mavi villayı sen ararsın; teslim halkası ancak evin dibinde çıkar. Kapıdaki notta "Uyuyoruz, 10'dan önce zili çalmayın" yazar.
 - **Kaybetme:** Süre biterse aynı bölüm yeniden başlar. Altı kapı ve VIP ayrı bölümlerdir.
 - **Sonra:** Yarım kalan Fizzberry'yi Omar alır. 8. görevde bunun bedeli çıkar.
 
 #### Görev 7 · *Wrong Address* · Gece
 
-Uykusuz Storky iki kundağı karıştırdı. İki aile de sabah altıda uyanıyor.
+Uykusuz Storky altı kundağı karıştırdı. Bütün aileler sabah altıda uyanıyor.
 
-- **Bulmaca:** İki kapı, iki kundak, tek gaga. Birini önce çeşmenin yanına bırakman gerekir: üç taşıma.
-- **Birinci taşıma:** Horultu varsa ev uykudadır. Horultu kesilirse birazdan pencere yanar.
-- **İkinci taşıma:** Komşular da uyanmaya başlar, ışık hüzmeleri çoğalır.
-- **Son taşıma:** Horozlar ötmeden bitir.
-- **Kaybetme:** Yanan pencerenin ışığında kalırsan gösterge dolar. Saat altı olursa bölüm yeniden başlar.
-- **Sonra:** İki aile arkadaş olur, gündüz parkta birlikte görünürler.
+- **Bulmaca:** Üç kırmızı, üç mavi kapı; altısında da öbür renkten kundak. Zincirleme değiştirilir: birini alır, onun rengindeki kapıya bırakır, oradakini alırsın. Son kundak ilk boşalttığın kapıya gider: altı kapı, yedi durak.
+- **Kapılar:** Altısı da aynı sarı işaretle görünür; rengini yaklaşınca anlarsın.
+- **Işık:** Horultu varsa ev uykudadır. Horultu kesilirse birazdan o evin penceresi yanar. İş ilerledikçe komşular da uyanır.
+- **Süre:** 810 saniye; horozlar ötmeden bitir.
+- **Kaybetme:** Yanan pencerenin ışığında kalırsan gösterge dolar. Görülürsen ya da saat altı olursa hiç kundak taşınmamış gibi baştan başlar.
+- **Sonra:** Aileler arkadaş olur, gündüz parkta birlikte görünürler.
 
 #### Görev 8 · *Baby Boom* · Gündüz
 
-Omar yarım Fizzberry'yi üretim hattına döktü. Fabrika kundakları bacadan fırlatıyor.
+Omar yarım Fizzberry'yi üretim hattına döktü. Gaz boruların basıncını artırdı; baca kundakları gazoz kapağı gibi fırlatıyor.
 
+- **Önce anlatılır:** `M8_Patlama` sayfaları ve kısa konuşma, kundakların neden uçtuğunu ve paraşütü açıklar: her kundakta kendiliğinden açılan bir güvenlik paraşütü vardır.
 - **Nasıl yakalanır:** Paraşütün yanından geçip ipini çekersin; kundak kendi kendine avludaki ağa süzülür. Taşımak gerekmez.
 - **Birinci dalga:** Avlunun üstünde altı kundak, yavaş iner.
 - **İkinci dalga:** Kulenin çevresinde sekiz kundak, farklı yüksekliklerde. Yukarıdan aşağı sırala.
 - **Üçüncü dalga:** Fabrika altı kundağı denize doğru fırlatır, dalıp önlerini kesersin.
 - **Son kundak:** Biri rüzgâr sütununa kapılır ve düşeceğine yükselir.
 - **Kaybetme:** Üçten fazla kundak denize düşerse o dalga yeniden başlar. Düşenleri Omar kayıkla toplar, kimseye bir şey olmaz.
-- **Sonra:** Olay merkezin kulağına gider. Müfettiş bu yüzden gelir.
+- **Sonra:** Merkez gökten bebek yağdığını duyar. Müfettiş bu yüzden gelir.
 
 #### Görev 9 · *Dr. Genius* · Gündüz
 
@@ -296,16 +298,19 @@ Merkezin müfettişi kuryeleri sınıyor: uçarken hesap yapacaksın.
 - **Birinci tur:** Kuleden kalk, 6 soruluk daireyi çiz, kuleye geri kon.
 - **İkinci tur:** Konduğun an halkalar yenilenir, süre kesilmez. 6 soru daha, biraz daha zor.
 - **Soru nerede:** Ekranın alt ortasında büyük kutu, süre hemen üstünde. Cevaplar bugünkünden uzaktan görünür: 280 metre.
+- **Süre:** iki tur için toplam 4 dakika.
 - **Yanlış cevap:** Süre eklemez, ceza vermez; yalnızca doğru sayılmaz.
+- **Bitiş sözü:** Doğru sayısına göre değişir (8, 9, 10, 11 ve 12 için ayrı).
 - **Zarf:** Patron tam terfiden söz edecekken merkezden bir zarf gelir.
 - **Kaybetme:** Her turda 6 sorudan en az 4 doğru gerekir. Süre biterse ya da bir turda doğrun az kalırsa sınav yeniden istenir.
 - **Sonra:** Eve dönersin, sabah olur. Yeni hedef hemen çıkmaz.
 
 #### Görev 10 · *The Big Delivery* · Gece, şafak, son
 
-Av mevsimi erken başladı, merkez fabrikayı kapatıyor. Son bir bebek kaldı: belediye başkanının bebeği. O da ulaşmazsa fabrika bir daha açılmaz.
+Av mevsimi erken başladı, merkez fabrikayı kapatıyor. Son bir bebek kaldı: belediye başkanının bebeği. Başkan leyleklerin sırrını yıllardır koruyan kişidir; bebek gelmezse fabrika bir daha açılmaz.
 
 - **Ofis:** Omar ve Janice kapı aralığından bakar; camın önünde havada dizilen çalışanlar yok.
+- **Tekneler:** Yirmi avcı teknesi iki ada arasındaki hatta gidip gelir. Her an ışığa girmeden geçilecek bir yol vardır.
 - **Birinci hat:** Seyrek tekneler, büyük ve yavaş ışıklar.
 - **İkinci hat:** Adacıkların çevresinde kesişen ışıklar. Alçaktan ya da çok yüksekten geçiş yolu var.
 - **Liman ağzı:** En sık yer. Işıkların boşluğunu bekleyip tek hamlede geç.
@@ -380,7 +385,7 @@ Hepsi gündüzdür ve ayrı bir uçuş işidir. Biten her görev dünyada bir iz
 | 3 | *Not a Single Flap* | Pano | Alder, emekli kurye; Launch Tower – The Lighthouse | 4. görevden sonra | Emekli kurye Alder, kuleden fenere hiç kanat çırpmadan gidilebileceğini söylüyor. | Çırparsan, hızlanırsan ya da suya değersen son sütundan devam edersin. | Alder kulenin dibinde genç kuryelere ders vermeye başlar. |
 | 4 | *Five Ducklings* | Pano | Anne ördek; Reedmarsh sazlığı | 2. görevden sonra | Beş yavru sazlığa dağılmış. Alçaktan uçan bir kuş görünce peşine takılıyorlar. | Hızlanırsan sıra kopar, son yavru olduğu yerde bekler. Kaybolan olmaz. | Altı yavru iskelede sırayla suya atlar. |
 | 5 | *Runaway Post* | Pano | Posta müdürü güvercin; Plume Square ve sokakları | 3. görevden sonra | Üç posta güvercini iş başında kaçmış. Yakalayıp işe geri yollayacaksın. | Bir saniye dibinde kalman yeter. Kaçırırsan güvercin yakında yeniden görünür. | Mektup taşıyan üç güvercin meydanın üstünde uçar. |
-| 6 | *Omar's Dare* | Açık dünya | Omar; Cargo Yard – fener – Cargo Yard | 3. görevden sonra | Omar öğle yemeğine iddiaya giriyor: önce fenere, sonra avluya kim daha hızlı varır? | Kaybedersen Omar hemen rövanş verir. | Omar öğle yemeklerini gerçekten ısmarlar, sonra yeniden yarışabilirsin. |
+| 6 | *Omar's Dare* | Açık dünya | Omar; Cargo Yard – fener – Cargo Yard | 3. görevden sonra | Omar öğle yemeğine iddiaya giriyor: fenerin çevresinden dolanıp avluya kim önce döner? Fenerin çevresinde üç geçiş noktası vardır. | Kaybedersen Omar hemen rövanş verir. | Omar öğle yemeklerini gerçekten ısmarlar, sonra yeniden yarışabilirsin. |
 | 7 | *The Harbor Monster* | Açık dünya | Liman başkanı martı; Featherby Harbor | 3. görevden sonra | Limanda suyun altında kocaman bir gölge dolaşıyor. Kimse denize çıkmıyor. | İzi ya da bir yaklaşmayı kaçırırsan kabarcıklar yeni yerini gösterir. | Balon liman girişine şamandıra diye bağlanır. Gülümsemeye devam eder. |
 | 8 | *The Painter's View* | Açık dünya | Lucia, ressam; Fountain Square, Villamar | 2. görevden sonra | Lucia üç manzara çizmiş ama nereden baktığını unutmuş. Tabloyla aynı yeri havada bulacaksın. | Çerçeve yaklaştıkça griden altına döner. Doğru yerden o yöne bakarak geçmen yeter. | Meydanda küçük bir sergi açılır, dördüncü tabloda sen varsın. |
 | 9 | *Say Cheese* | Açık dünya | Canı sıkılan bir kaz; Old Town, Villamar | 4. görevden sonra | Turistler saatlerdir aynı pozu veriyor. Kaz, fotoğrafların içinden geçmeni istiyor. | Kadraj havada çerçeve olarak görünür, geri sayım duyulur. Kaçırırsan birkaç saniye sonra yeniden poz verirler. | Üç fotoğraf meydandaki dükkânın camında asılıdır. |
@@ -400,10 +405,10 @@ Her keşif adasında Pip'in bayrağının yanında biri vardır; Görev 1'den so
 
 | Oyun | Ada | Ne | Madalyalar |
 | --- | --- | --- | --- |
-| *Bullseye* | Rookstone Fort | Dev dart tahtalarının tam ortasına, yanmadan konuyorsun. 90 saniyen var. | 150 / 250 / 350 puan |
-| *Roll With It* | Twisty Canyon | Yüksekliği sabit bir kanyon koridoru: sürekli hızlanıyorsun, engeller artıyor. Oyunun kendi uçuşu ve kamerasıyla kaçıyorsun; koridorun dışına çıkmak da yanmaktır. | 500 / 1200 / 2500 m |
+| *Bullseye* | Rookstone Fort | Dev dart tahtalarının tam ortasına, yanmadan konuyorsun. 90 saniyen var. 3–5. tahtalar %25 küçüktür; 6. ve sonrası yarı boydadır, gezer ve biraz daha küçülür. | 120 / 200 / 280 puan |
+| *Roll With It* | Twisty Canyon | Yüksekliği sabit bir kanyon koridoru: sürekli hızlanıyorsun, engeller artıyor. Oyunun kendi uçuşu ve kamerasıyla kaçıyorsun; koridorun dışına çıkmak da yanmaktır. Tur yoktur, yalnızca mesafe sayılır. | 800 / 1800 / 3200 m |
 | *Ribbon Snake* | Sunny Lagoon | Eski telefonlardaki yılan oyunu: arkandaki kurdele uzar, ona çarpmadan elma topluyorsun. | 8 / 16 / 25 elma |
-| *Big Kick* | Windmill Knoll | Kapalı arenada 10 penaltı, süre yok: dev topa koşarak ya da uçarak bir kez vuruyorsun. Kalede sağa sola yavaşça yürüyen bir maket var; topun hızına göre 1, 2 ya da 3 gol. | 10 / 18 / 26 gol |
+| *Big Kick* | Windmill Knoll | Kapalı arenada 10 penaltı, süre yok: havada 10 m/s ile başlar, dev topa bir kez vurursun. Yanma yok; topun ilerisinde Storky'yi durduran görünmez bir duvar var. Kalede yürüyen bir maket durur. Puan = topun hızı (1, 2, 3) × bölge (iki üst köşe ×3, direk dipleri ve üst direğin altı ×2). | 12 / 24 / 40 puan |
 
 ### 20. Keşif adaları
 

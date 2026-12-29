@@ -31,11 +31,6 @@ public class AtlamaIpucu : VisualElement
         Sifirla();
     }
 
-    // Test tuşu (GorevYonetici.Test): izlenmemiş sahneyi de geçer
-    static int testKaresi = -10;
-    public static void TestAtla() => testKaresi = Time.frameCount;
-    public static bool TestGecti => Time.frameCount - testKaresi <= 1;
-
     // Her karede çağrılır; tuş yeterince tutulunca doğru döner; göstergenin önceden çıkmış olması gerekmez
     public bool Guncelle(bool acik)
     {

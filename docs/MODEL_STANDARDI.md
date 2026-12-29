@@ -265,8 +265,7 @@ Bir varlık repoya girmeden önce:
 | Ekrandaki üçgen | Hedef en fazla ~1,5 milyon (gölge dahil). |
 | Boyut | Sabit sınır yok; her varlık bu belgedeki bütçeye uyduğu sürece oyun kendiliğinden küçük kalır. |
 | Çizim düzeni | URP Forward+, SRP Batcher ve GPU Resident Drawer açık (BRG Keep All), static batching kapalı. Çevrenin tamamı tek materyal (`Dunya`) ve tek palet dokusu; arazi `Arazi`. |
-| Ölçüm | Karar yalnızca Windows derlemesindeki ölçümle verilir. Play modu (editör) sayıları karar için kullanılmaz ve kaydedilmez. Derleme her açılışta exe'nin yanındaki `Olcumler/`'e saniyede bir satır CSV yazar (FPS, kare süresi, CPU ve GPU ms, takılma, konum, ada, bölge). Gelen dosyalar `Others/Storky-Others/Olcumler/`'e konur ve Unity'de "Storky/Olcum haritasi" ile açılır (uçuş yolu FPS rengiyle, takılmalar, en kötü 10 an, bölge tablosu). Oyunda Ayarlar > Graphics > FPS Counter ve Details anlık değeri gösterir. |
-| Ölçüm yeri | Derleme `-olcumTuru` ile açılınca kendi kendine 14 sabit noktada ve 4 uçuş yolunda ölçer, sonucu yazıp kapanır (`OlcumTuru`, Oturum 41). İki derleme hep bu turla karşılaştırılır. |
+| Ölçüm | Karar yalnızca Windows derlemesindeki ölçümle verilir. Play modu (editör) sayıları karar için kullanılmaz ve kaydedilmez. Oyunda Ayarlar > Display > FPS Counter ve Details anlık değeri gösterir. Kendi kendine ölçen araçlar Oturum 53'te kaldırıldı. |
 
 ### Grafik ayarı
 

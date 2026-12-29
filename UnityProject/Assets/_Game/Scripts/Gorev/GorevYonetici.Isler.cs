@@ -184,7 +184,7 @@ public partial class GorevYonetici
         else
         {
             // Panodan alınan işte kart panoda görülmüştür. Kartta "Not now" denen iş de alınmış sayılır, listede durur
-            bool basla = i.tur == IsTuru.Pano || bastan || testHizli;
+            bool basla = i.tur == IsTuru.Pano || bastan;
             if (!bastan) yield return i.tanis(veren);
             if (!basla) yield return kartlar.YanKart(i.no, v => basla = v);
             OyunKaydi.YanAl(i.no);

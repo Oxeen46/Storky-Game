@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 // Konuma en yakın harita noktasından ada ve bölge adını bulur (HaritaVeri.json).
-// Veriyi HataBildirimi yükler (Yukle); hata bildirimi, ölçüm kaydı ve F2 bilgi ekranı aynı tabloyu kullanır.
+// Veriyi HaritaEkrani yükler (Yukle); kayıt yuvalarındaki yer adı buradan gelir.
 public static class BolgeBulucu
 {
     // Veri

@@ -141,7 +141,6 @@ public partial class GorevYonetici
             bool durdu = false;
             while (!o.Bitti && !o.Uzakta)
             {
-                if (Gec()) o.TestBitir();
                 // Menüden ya da haritadan dönünce oyun hemen sürmez: önce 3 saniye sayılır (Safa, Oturum 52)
                 if (AyarlarMenusu.Acik || HaritaEkrani.Acik) durdu = true;
                 else if (durdu && Time.timeScale > 0f) { yield return DevamSay(v => durdu = v); continue; }

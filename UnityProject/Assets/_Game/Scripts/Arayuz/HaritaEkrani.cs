@@ -163,6 +163,7 @@ public class HaritaEkrani : MonoBehaviour
 
     void OnEnable()
     {
+        BolgeBulucu.Yukle(veriDosyasi);     // kayıt yuvalarındaki yer adı da bu tablodandır
         if (!testSurumu && !Application.isEditor)
         {
             gameObject.SetActive(false);
@@ -485,7 +486,7 @@ public class HaritaEkrani : MonoBehaviour
             giristeBekleyenVar = false;
             giris.etkin = saklananGirisEtkin;
         }
-        if (AyarlarMenusu.Acik || TestPaneli.Acik || AnaMenu.Acik || CizgiRoman.Acik || Diyalog.Acik || GorevKartlari.Acik || HataBildirimi.Mesgul || IcMekanGecisi.Mesgul) return;
+        if (AyarlarMenusu.Acik || AnaMenu.Acik || CizgiRoman.Acik || Diyalog.Acik || GorevKartlari.Acik || IcMekanGecisi.Mesgul) return;
 
         var klavye = Keyboard.current;
         var gamepad = Gamepad.current;

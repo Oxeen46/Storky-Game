@@ -90,7 +90,6 @@ public partial class GorevYonetici
         KapiGecisi kapi = Kapi(fabrikaSahnesi);
         while (!(Serbest && IcMekanGecisi.Iceride && IcMekanGecisi.SahneAdi == fabrikaSahnesi && icOmar != null))
         {
-            if (Gec()) TestIceri(kapi);
             if (Serbest) HedefGoster("gorev.fabrikayaGir", kapi.transform.position, kapi.SimgeKonumu.y - kapi.transform.position.y);
             yield return null;
         }
@@ -105,13 +104,6 @@ public partial class GorevYonetici
         firtina.transform.SetParent(transform, false);
         firtina.yagmurMalzemesi = yagmurMalzemesi;
         firtina.simsekMalzemesi = halkaMalzemesi;
-    }
-
-    // Ölçüm turu için (OlcumTuru): fırtınayı görev olmadan açıp kapatır
-    public void FirtinaDene(bool ac)
-    {
-        FirtinaKapat();
-        if (ac) FirtinaAc();
     }
 
     void FirtinaKapat()

@@ -21,7 +21,7 @@ public static class Metinler
         ["anaMenu.gamepad"] = "Gamepad Recommended",
 
         // How to Play (Safa, Oturum 29 ve 46): solda konular, sağda kısa satırlar. Satırlar \n ile ayrılır.
-        // "{Zipla}|yazı": tuş simgesi ve yanında yazı. Tuş adları: Tuslar.Islem ya da yon, bakis, harita, hata (Tuslar.Adlari)
+        // "{Zipla}|yazı": tuş simgesi ve yanında yazı. Tuş adları: Tuslar.Islem ya da yon, bakis, harita (Tuslar.Adlari)
         ["nasil.sayi"] = "12",
         ["nasil.0.baslik"] = "Controls",
         ["nasil.0.satirlar"] = "{yon}|Walk. In the air: steer, nose up and down.\n{bakis}|Look around\n{Zipla}|Jump, take off, flap\n{Kos}|Run, boost\n{Fren}|Brake\n{RollSol}{RollSag}|Air Roll: tilt sideways\n{Etkilesim}|Talk, open doors, pick things up\n{KameraArkaya}|Camera behind Storky\n{harita}|Map\n{duraklat}|Pause: quests and settings",
@@ -46,7 +46,7 @@ public static class Metinler
         ["nasil.10.baslik"] = "Saving",
         ["nasil.10.satirlar"] = "The game saves by itself.\nIn the air: every 10 seconds, over land only.\nOn the ground: when you stand still for 1 second.\nThere are 4 save slots. Pick one from Play in the main menu.",
         ["nasil.11.baslik"] = "Map",
-        ["nasil.11.satirlar"] = "{harita}|Open the map. In this test version you can teleport from it.\nThe round mini map shows what is around you. The white arrow is Storky, the red tip is where its beak points.\nThe light in front of the arrow is where you look.\nYour tracked quest stays on the rim until you get close.\nTurn the mini map off or let it rotate in Settings, Camera.\n{hata}|Report a problem (test version).\nReports go to the HataNotlari folder next to the game.",
+        ["nasil.11.satirlar"] = "{harita}|Open the map.\nThe round mini map shows what is around you. The white arrow is Storky, the red tip is where its beak points.\nThe light in front of the arrow is where you look.\nYour tracked quest stays on the rim until you get close.\nTurn the mini map off or let it rotate in Settings, Camera.",
 
         // Kayıt yuvaları
         ["yuva.baslik"] = "Choose a Save",
@@ -355,19 +355,6 @@ public static class Metinler
         ["tus.kisa.escape"] = "Esc",
 
         // Hata bildirimi (test sürümü)
-        ["hata.baslik"] = "Report a Problem",
-        ["hata.bolge"] = "Area: {0}",
-        ["hata.tur.Yerlesim"] = "Placement",
-        ["hata.tur.Carpisma"] = "Collision",
-        ["hata.tur.Arazi"] = "Terrain",
-        ["hata.tur.Model"] = "Model",
-        ["hata.tur.Gorsel"] = "Visual",
-        ["hata.tur.Oynanis"] = "Gameplay",
-        ["hata.tur.Diger"] = "Other",
-        ["hata.not"] = "Note (optional)",
-        ["hata.bilgi"] = "Enter / {buttonSouth}: Save     Esc / {buttonEast}: Cancel     D-pad: type",
-        ["hata.kaydedildi"] = "Report #{0} saved",
-        ["hata.hata"] = "Could not save the report",
 
         // Grafik
         ["grafik.vsync"] = "VSync",

@@ -44,6 +44,7 @@ Bütün sayfalar oyundadır. Düzenin kaynağı `Kaynak/CizgiRoman/BolumKur.cs`'
 | `M6_Firtina`, `M6_Sabah` | Görev 5 başı ve sonu | Fırtına; ıslak dönüş |
 | `M7_Fizzberry` | Görev 6, VIP'ten önce | Fizzberry |
 | `M7_Sabah` | Görev 7 sonu | İki aile |
+| `M8_Patlama` | Görev 8 öncesi | Fizzberry hatta dökülür, basınç artar, kundak bacadan fırlar, paraşüt açılır |
 | `M8_Mufettis`, `M8_Zarf` | Görev 9 başı ve sonu | Müfettiş; acil belge |
 | `M9_Ofis`, `M9_Rosa` | Görev 10 başı; teslimattan sonra | Avcılar; başkanın kapısı |
 | `Final` | İkinci ve sonraki sonlar | Terfi, patron şapkası |
@@ -66,7 +67,7 @@ Bütün görevler aynı akıştadır (HIKAYE bölüm 14). Konuşmada Storky kar�
 ## Nasıl yapılır
 
 - **Oynatıcı:** `Scripts/CizgiRoman/CizgiRoman.cs`; `Oynat(bolum, bitince, sonSayfada)`. Süreler bileşende ayarlanır. Görünüş `Materials/CizgiRoman.mat` (kontur, renk kademesi, nokta); panel resimleri ve canlı panel aynı materyali kullanır.
-- **Sayfa düzeni:** `Veri/CizgiRoman/` içindeki bölümler `Kaynak/CizgiRoman/BolumKur.cs`'ten kurulur; elle değil oradan değiştirilir, yoksa sonraki kurulum siler.
+- **Sayfa düzeni:** `Veri/CizgiRoman/` içindeki bölümler `Kaynak/CizgiRoman/BolumKur.cs`'ten kurulur; elle değil oradan değiştirilir, yoksa sonraki kurulum siler. Panellerin sesleri adlarına göre korunur.
 - **Panel resmi:** Önce `BolumKur` (panelin ölçüsü), sonra çekim, sonra yine `BolumKur` (resimleri bağlar). `Kaynak/CizgiRoman/PanelCekimi.cs` oyunu oynatırken sahneyi kurar, karakterleri pozlar ve çeker. Gecesi oyunun kendi gecesidir (`GunSaati`).
-- **Deneme tuşları (geçici):** Shift + F8 sıradaki göreve geçer (F5–F7 ve yön tuşlarıyla sayfa açma Oturum 50'de kaldırıldı: oyunu donduruyordu). Unity arka plandayken betikle tuş denemek için `InputSystem.EnableDevice(Keyboard.current)` ve `InputSystem.settings.editorInputBehaviorInPlayMode = AllDeviceInputAlwaysGoesToGameView` gerekir.
+- **Deneme:** test tuşları kaldırıldı (Oturum 53). Unity arka plandayken betikle tuş denemek için `InputSystem.EnableDevice(Keyboard.current)` ve `InputSystem.settings.editorInputBehaviorInPlayMode = AllDeviceInputAlwaysGoesToGameView` gerekir.
 - **Geçici modeller:** anne `ParkAnne01`, kız `KizCocuk01`, Timmy `ParkCocuk01`.

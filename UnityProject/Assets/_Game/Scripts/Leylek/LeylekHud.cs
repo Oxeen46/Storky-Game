@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
-// Geçici gösterge: stamina göstergesi, etkileşim noktaları ve tuşu, iş verenlerin baş üstü işareti, kapaklanma kararması ve geliştirme bilgisi (F2 açar/kapar).
+// Geçici gösterge: stamina göstergesi, etkileşim noktaları ve tuşu, iş verenlerin baş üstü işareti, kapaklanma kararması, mini harita.
 // UI Toolkit ile çizilir (Oturum 33'te IMGUI'den taşındı); görsel ağaç kodla kurulur. Aynı nesnede UIDocument gerekir;
 // panel ayarlarının sıralaması menü panellerinin altında olmalı. Panel 1080p'ye göre ölçeklenir (PanelAyarlari), bu yüzden
 // bütün boyutlar "1080p pikseli"dir; panel başka bir yükseklikteyse oran kendiliğinden uygulanır.
@@ -40,11 +40,6 @@ public class LeylekHud : MonoBehaviour
     [Tooltip("Yer etkisi (yere yakın hızlı dolum) oklarının rengi: altın sarısı.")]
     public Color okRengi = new Color(1f, 0.8f, 0.06f);
 
-    // Geliştirme bilgisi
-    [Header("Geliştirme")]
-    [Tooltip("Sol üstteki geliştirme bilgisi; F2 açar/kapar. Test sürümünde açık başlar (Safa, Oturum 35).")]
-    public bool bilgiGoster = true;
-
     // Stamina göstergesi durumu
     Texture2D okDoku;
     Malzeme okMalzeme;
@@ -67,7 +62,6 @@ public class LeylekHud : MonoBehaviour
     VisualElement kok, halkaOgesi, karartmaOgesi, noktaKabi;
     MiniHarita miniHarita;
     readonly VisualElement[] okOgeleri = new VisualElement[2];
-    Label bilgiYazisi;
     float panelOlcek;   // panel yüksekliği / 1080
 
     // Etkileşim noktaları havuzu: her nokta bir dış halka ve içinde bir iç nokta
@@ -81,7 +75,7 @@ public class LeylekHud : MonoBehaviour
     VisualElement tusKabi;
     string sonTusAdi;
     bool sonGamepad;
-    float sonTusKontrol = -10f, bilgiOlcek = -1f;
+    float sonTusKontrol = -10f, sonOlcek = -1f;
 
     // Baş üstü işareti: görevi, mini oyunu ya da panosu olan; haritadaki simgenin aynısı (Safa, Oturum 50)
     const float isaretMesafesi = 25f, isaretBoyu = 50f, isaretYukseklik = 0.55f;
@@ -91,10 +85,6 @@ public class LeylekHud : MonoBehaviour
     static readonly List<Vector3> gorunenler = new List<Vector3>();
     static Vector3? tusYeri;        // görünen tuşun dünyadaki yeri
     float tusBelirme;
-
-    // F2 bilgisi: metin 0,1 sn'de bir yenilenir
-    float sonBilgiZamani = -10f;
-    bool bilgiGorunur;
 
     // Renk sabitleri
     static readonly Color koyuRenk = new Color(0.08f, 0.1f, 0.14f);
@@ -125,8 +115,6 @@ public class LeylekHud : MonoBehaviour
 
     void Update()
     {
-        var kb = Keyboard.current;
-        if (kb != null && kb.f2Key.wasPressedThisFrame) bilgiGoster = !bilgiGoster;
         if (stamina != null) doluSure = stamina.Oran >= 1f ? doluSure + Time.deltaTime : 0f;
     }
 
@@ -134,7 +122,7 @@ public class LeylekHud : MonoBehaviour
     void LateUpdate()
     {
         if (kok == null) return;
-        if (leylek == null || AyarlarMenusu.Acik || HaritaEkrani.Acik || AnaMenu.Acik || CizgiRoman.Acik || Diyalog.Acik || HataBildirimi.Acik)
+        if (leylek == null || AyarlarMenusu.Acik || HaritaEkrani.Acik || AnaMenu.Acik || CizgiRoman.Acik || Diyalog.Acik)
         {
             kok.style.display = DisplayStyle.None;
             return;
@@ -149,11 +137,10 @@ public class LeylekHud : MonoBehaviour
         kok.style.display = DisplayStyle.Flex;
         panelOlcek = yukseklik / 1080f;
         float ekranOrani = yukseklik / Screen.height;   // ekran pikseli -> panel birimi
-        if (!Mathf.Approximately(panelOlcek, bilgiOlcek)) BilgiOlcekle(panelOlcek);
+        if (!Mathf.Approximately(panelOlcek, sonOlcek)) { sonOlcek = panelOlcek; sonTusAdi = null; }
 
         StaminaGuncelle(panelOlcek, genislik, yukseklik, ekranOrani);
         miniHarita?.Ciz(leylek, panelOlcek);
-        BilgiGuncelle();
         EtkilesimNoktalariGuncelle(panelOlcek, ekranOrani);
         IsaretleriGuncelle(panelOlcek, ekranOrani);
 
@@ -189,23 +176,6 @@ public class LeylekHud : MonoBehaviour
             okOgeleri[i] = ok;
         }
 
-        // F2 bilgisi
-        bilgiYazisi = new Label { pickingMode = PickingMode.Ignore, enableRichText = true };
-        bilgiYazisi.style.position = Position.Absolute;
-        bilgiYazisi.style.left = 0f;
-        bilgiYazisi.style.top = 0f;
-        bilgiYazisi.style.whiteSpace = WhiteSpace.Normal;
-        bilgiYazisi.style.unityTextAlign = TextAnchor.UpperLeft;
-        bilgiYazisi.style.color = Color.white;
-        bilgiYazisi.style.marginLeft = bilgiYazisi.style.marginRight = bilgiYazisi.style.marginTop = bilgiYazisi.style.marginBottom = 0f;
-        bilgiYazisi.style.paddingLeft = bilgiYazisi.style.paddingRight = 3f;
-        bilgiYazisi.style.paddingTop = 1f;
-        bilgiYazisi.style.paddingBottom = 2f;
-        bilgiYazisi.style.display = DisplayStyle.None;
-        kok.Add(bilgiYazisi);
-        bilgiGorunur = false;
-        sonBilgiZamani = -10f;
-
         // Etkileşim noktaları (havuz)
         noktaKabi = YeniOge(kok);
         Doldur(noktaKabi);
@@ -223,7 +193,7 @@ public class LeylekHud : MonoBehaviour
         isaretKabi = YeniOge(kok);
         Doldur(isaretKabi);
         isaretler.Clear();
-        bilgiOlcek = -1f;
+        sonOlcek = -1f;
         sonTusAdi = null;
         sonTusKontrol = -10f;
 
@@ -433,47 +403,6 @@ public class LeylekHud : MonoBehaviour
         ic.style.height = cap;
         ic.style.backgroundColor = new Color(1f, 0.97f, 0.9f, a);
         Yuvarlat(ic, cap * 0.5f);
-    }
-
-    // F2 yazısının ölçeğe bağlı boyutları: ölçek değişince bir kez uygulanır
-    void BilgiOlcekle(float olcek)
-    {
-        bilgiOlcek = olcek;
-        sonTusAdi = null;
-        bilgiYazisi.style.left = 16f * olcek;
-        bilgiYazisi.style.top = 16f * olcek;
-        bilgiYazisi.style.width = 520f * olcek;
-        bilgiYazisi.style.fontSize = Mathf.RoundToInt(18f * olcek);
-        bilgiYazisi.style.textShadow = new TextShadow { offset = new Vector2(1.5f, 1.5f) * olcek, blurRadius = 0f, color = new Color(0f, 0f, 0f, 0.6f) };
-    }
-
-    // F2 geliştirme bilgisi: kapalıyken hiç üretilmez, açıkken 0,1 sn'de bir yenilenir
-    void BilgiGuncelle()
-    {
-        if (!bilgiGoster)
-        {
-            if (bilgiGorunur) { bilgiYazisi.style.display = DisplayStyle.None; bilgiGorunur = false; }
-            return;
-        }
-        if (!bilgiGorunur)
-        {
-            bilgiYazisi.style.display = DisplayStyle.Flex;
-            bilgiGorunur = true;
-            sonBilgiZamani = -10f;
-        }
-        if (Time.unscaledTime - sonBilgiZamani < 0.1f) return;
-        sonBilgiZamani = Time.unscaledTime;
-
-        Vector3 konum = leylek.transform.position;
-        bilgiYazisi.text =
-            $"<b>{leylek.AnlikDurum}</b>\n" +
-            $"Konum X {konum.x:0} Y {konum.y:0} Z {konum.z:0}\n" +
-            $"Ada: {BolgeBulucu.Ada(konum)}   Bölge: {BolgeBulucu.Bolge(konum)}\n" +
-            $"Yükseklik {konum.y:0} m (deniz)   Yer üstü {leylek.YerUstu:0.0} m\n" +
-            $"Hız {leylek.Hiz:0.0} m/s   Dikey {leylek.DikeyHiz:+0.0;-0.0} m/s\n" +
-            $"Burun {leylek.Pitch:0}°   Yatış {leylek.Yatis:0}°   Zemin {leylek.ZeminAcisi:0}°" + (leylek.Kayiyor ? " KAYIYOR" : "") + "\n" +
-            $"Stamina {(stamina != null ? stamina.Deger : 0f):0}" + (leylek.TermikOrani > 0f ? $"   Termik {leylek.TermikOrani * 100f:0}%" : "") + (leylek.YerEtkisinde && leylek.AnlikDurum == LeylekHareket.Durum.Ucus ? "   Yer etkisi" : "") + "\n" +
-            "F2 bilgi · F3 harita · F4 hata notu · Esc menü";
     }
 
     // Yuvarlak stamina göstergesi. Dolu ve sakinken ~1,5 sn sonra söner; yer etkisinde ve stamina yetmeyince görünür.

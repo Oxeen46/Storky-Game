@@ -35,9 +35,6 @@ public partial class GorevYonetici : MonoBehaviour
     [SerializeField] Vector4 storkyOfiste = new Vector4(18.2f, 2.8f, -10.5f, 90f);
     [SerializeField] Vector4 janiceOfiste = new Vector4(18.1f, 2.8f, -9.2f, 115f);
 
-    [Tooltip("Son sürümde kapatılır: F6 test paneli, basılı F8 sıradaki hedefi geçer, Shift + F8 sıradaki göreve geçer (GorevYonetici.Test.cs).")]
-    [SerializeField] bool testSurumu = true;
-
     const string evSahnesi = "StorkyEviIc", fabrikaSahnesi = "FabrikaIc";
 
     // Durum
@@ -85,7 +82,6 @@ public partial class GorevYonetici : MonoBehaviour
         ucusAyari = new Vector3(leylek.hizTavani, leylek.itmeTavani, leylek.itmeIvmesi);
         vurusAyari = new Vector2(leylek.kanatVurusYuksekligi, leylek.hizliVurusYuksekligi);
         staminaAyari = new Vector4(stamina.havuz, stamina.vurusMaliyeti, stamina.itmeMaliyeti, stamina.yuksekHizItmeMaliyeti);
-        if (testSurumu) TestPaneli.Kur();
     }
 
     void OnEnable() => IcMekanGecisi.Girildi += IceriGirildi;
@@ -132,7 +128,6 @@ public partial class GorevYonetici : MonoBehaviour
         dalga.Sifirla();
         GeciciSil();
         gorevYazisi = gorevDersi = null;
-        testHizli = false;
         hedefYeri = null;
         GizliHedef(null);
         sureDurur = false;
@@ -243,7 +238,6 @@ public partial class GorevYonetici : MonoBehaviour
     IEnumerator AnaBekle(int no)
     {
         bool tekrar = Simdi >= hikayeBitti;
-        testHizli = false;
         serbestGun = true;
         anaYeri = Yer("FabrikaJanice").position;
         while (KalanVar("Janice01") || KalanVar("Omar01")) yield return null;
@@ -271,7 +265,6 @@ public partial class GorevYonetici : MonoBehaviour
         while (!basildi)
         {
             if (Serbest) YaklasaniKarsila(kim);
-            if (Gec()) { TestYanina(kim); basildi = true; }
             yield return null;
         }
         Destroy(nokta);
@@ -317,8 +310,8 @@ public partial class GorevYonetici : MonoBehaviour
     {
         HedefKapat();
         yield return new WaitForSeconds(0.4f);
-        bool don = testHizli;
-        if (!testHizli) yield return kartlar.Sor("don.baslik", "don.metin", "don.evet", "don.hayir", v => don = v);
+        bool don = false;
+        yield return kartlar.Sor("don.baslik", "don.metin", "don.evet", "don.hayir", v => don = v);
         if (don)
         {
             yield return Kararma(() => StorkyKoy(yer));
@@ -327,22 +320,11 @@ public partial class GorevYonetici : MonoBehaviour
         yield return Donus("gorev.donus", true, yer);
     }
 
-    // Test: sıradaki görevin başı
     void Update()
     {
         IslerGuncelle();
         KalanTemizle();
-        TestGuncelle();
         if (!Serbest) return;
-        var k = UnityEngine.InputSystem.Keyboard.current;
-        if (testSurumu && Simdi != yok && Simdi < hikayeBitti && k != null && k.shiftKey.isPressed && k.f8Key.wasPressedThisFrame)
-        {
-            if (IcMekanGecisi.Iceride) IcMekanGecisi.Aktif.DunyayaDon();
-            int yeni = Simdi < 20 ? 20 : (Simdi / 10 + 1) * 10;
-            OyunKaydi.GorevVer(yeni);
-            Baslat(yeni, true);
-            return;
-        }
         IpucuGuncelle();
     }
 
@@ -457,7 +439,6 @@ public partial class GorevYonetici : MonoBehaviour
     {
         while (birak == null || !birak())
         {
-            if (Gec()) { TestYerde(yer); break; }
             if (Serbest && HedefGoster(yazi, yer, 2f, halka, degerler) && Yerde && Yatay(leylek.transform.position - yer) < halka && Mathf.Abs(leylek.transform.position.y - yer.y) < 3f)
             {
                 konmaIsareti.Parla();
@@ -481,7 +462,6 @@ public partial class GorevYonetici : MonoBehaviour
         while (!basildi)
         {
             if (kim == null) { HedefKapat(); yield break; }
-            if (Gec()) { TestYanina(kim); basildi = true; }
             if (Serbest)
             {
                 if (iceride != null && iceride()) { hedefYeri = null; konmaIsareti.Gizle(); ekran.HedefVer(yazi, kim.transform.position + Vector3.up * 1.6f); }
@@ -520,7 +500,6 @@ public partial class GorevYonetici : MonoBehaviour
     IEnumerator Konus(bool sahnedeKal, Diyalog.Satir[] satirlar)
     {
         HedefKapat();
-        if (testHizli) yield break;
         bool bitti = false;
         diyalog.Baslat(satirlar, () => bitti = true, sahnedeKal);
         while (!bitti) yield return null;
@@ -551,9 +530,9 @@ public partial class GorevYonetici : MonoBehaviour
     {
         HedefKapat();
         CizgiRomanVerisi veri = Array.Find(bolumler, b => b != null && b.name == bolum);
-        if (testHizli || veri == null || veri.sayfalar.Length == 0)
+        if (veri == null || veri.sayfalar.Length == 0)
         {
-            if (!testHizli) Debug.LogWarning("GorevYonetici: çizgi roman bölümü yok: " + bolum, this);
+            Debug.LogWarning("GorevYonetici: çizgi roman bölümü yok: " + bolum, this);
             yield return ekran.PerdeKay(true, 0.4f);
             kamera.SahnedenCik(true);
             sonSayfada?.Invoke();
@@ -563,7 +542,7 @@ public partial class GorevYonetici : MonoBehaviour
         }
         bool bitti = false;
         // Kart, menü ya da harita açıkken sayfa açılmaz; ikisi birden zamanı durdurup bırakamaz
-        while (GorevKartlari.Acik || Diyalog.Acik || CizgiRoman.Acik || AyarlarMenusu.Acik || HaritaEkrani.Mesgul || HaritaEkrani.Acik || HataBildirimi.Mesgul) yield return null;
+        while (GorevKartlari.Acik || Diyalog.Acik || CizgiRoman.Acik || AyarlarMenusu.Acik || HaritaEkrani.Mesgul || HaritaEkrani.Acik) yield return null;
         cizgiRoman.Oynat(veri, () =>
         {
             bitti = true;
@@ -616,7 +595,6 @@ public partial class GorevYonetici : MonoBehaviour
         while (!k.Alindi)
         {
             if (birak != null && birak()) yield break;
-            if (Gec()) { TestYerde(Zemin(k.transform.position - Duz(k.transform.forward).normalized * 0.9f), k.transform.eulerAngles.y); model.kundak = true; break; }
             if (Serbest) HedefGoster(yazi, k.transform.position, 0.9f, 0f, degerler);
             yield return null;
         }
@@ -830,12 +808,12 @@ public partial class GorevYonetici : MonoBehaviour
         for (float bas = Time.unscaledTime; ;)
         {
             // Menü ve harita kapanınca zamanı açar; ders bitmediyse yeniden dondurulur
-            if (!AyarlarMenusu.Acik && !HaritaEkrani.Mesgul && !HaritaEkrani.Acik && !HataBildirimi.Mesgul && !AnaMenu.Acik)
+            if (!AyarlarMenusu.Acik && !HaritaEkrani.Mesgul && !HaritaEkrani.Acik && !AnaMenu.Acik)
             {
                 Time.timeScale = 0f;
                 ekran.DersVer(yazi);
                 if (Time.unscaledTime - bas < 0.3f) giris.ZiplamaTuket();      // donmadan önceki basış sayılmasın
-                else if (oldu() || Gec()) break;
+                else if (oldu()) break;
             }
             yield return null;
         }

@@ -9,7 +9,7 @@ public enum SesAdi
     AdimSert, AdimYumusak, KanatVurus, Konma, Carpma, Damga, Pat, Kagit, Belirme, KundakAl,
     UcusRuzgari, TermikRuzgar, SuyaDusme, SuSicrama, SuSiyirma,
     MenuYumusak, Kaydirma, Ileri, KapiAc, KapiKapan, FrenKanat,
-    AdimAhsap, AdimKum, AdimSu, AgirKanat, ItmeKanat, KanatAcma, YatisKumas, Yigilma, Toparlanma, AgacHisirti, KarakterTemasi, GagaTakirdatma,
+    AdimAhsap, AdimKum, AdimSu, AgirKanat, ItmeKanat, KanatAcma, YatisKumas, Yigilma, Toparlanma, AgacHisirti, KarakterTemasi, Bosluk,      // Bosluk: kaldırılan ses; yeri durur ki kayıtlı numaralar kaymasın
     TuyDuzeltme, StaminaAz, StaminaDoldu, TermikGiris, KundakBirak, KundakRuzgar, SapkaTak, Batma, DalgaYaklasma, Kabarcik, SuFiskirma, MenuAcilis,
     SekmeDegis, AyarAcKapa, Yapilamaz, HaritaIsaret, PanoKagit, KayitYapildi, HedefYeni, HedefTamam, SayimBasla, SureBitti, PuanSayimi, Madalya,
     Konfeti, IsaretKayip, Gosterge, Yakalandin, DersDur, HalkaBelirme, Isabet, MektupKay, IsikAc, HamakGicirti, FenerTitreme, FenerTarama, DepoKoli,

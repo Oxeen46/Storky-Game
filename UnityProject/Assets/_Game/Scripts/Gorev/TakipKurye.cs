@@ -154,9 +154,6 @@ public class TakipKurye : MonoBehaviour
         koniCizici.SetPropertyBlock(degerler);
     }
 
-    // Test: yolun sonuna konar
-    public void TestBitir() { bekle = false; u = yol.Length; daireAgirlik = 0f; }
-
     // Sonraki bakış: sağ arka ya da sol arka çapraz
     void YanSec() => bakis = Random.Range(caprazAcisi.x, caprazAcisi.y) * (Random.value < 0.5f ? -1f : 1f);
 

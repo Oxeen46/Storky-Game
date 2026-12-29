@@ -454,7 +454,7 @@ public class GorevKartlari : MonoBehaviour
         Gizle();
     }
 
-    static bool Engel => AyarlarMenusu.Acik || HaritaEkrani.Mesgul || HataBildirimi.Mesgul || CizgiRoman.Acik || Diyalog.Acik;
+    static bool Engel => AyarlarMenusu.Acik || HaritaEkrani.Mesgul || CizgiRoman.Acik || Diyalog.Acik;
 
     // Kart menünün üstüne açılmaz; menü oyun girdisini geri verdikten sonra açılır
     IEnumerator EngelBekle()
@@ -577,7 +577,6 @@ public class GorevKartlari : MonoBehaviour
     {
         if (!Acik || kok == null) return;
         Canlandir(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
-        if (HataBildirimi.Mesgul) return;
 
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;

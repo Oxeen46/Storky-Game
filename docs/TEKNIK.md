@@ -10,7 +10,7 @@ Bir şeyin nasıl yeniden üretildiği, nerede ayarlandığı ve nelere dikkat e
 | 4 | Menü, HUD, harita, etkileşim, iç mekân |
 | 5 | Test ve ölçüm |
 | 6 | Build |
-| 7 | Hata bildirimini kaldırma |
+| 7 | Son sürümden önce kapatılacaklar |
 | 8 | Unity ve Blender tuzakları |
 
 ## 1. Dünya
@@ -172,7 +172,7 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 
 - **Menüler:** UI Toolkit; görünüm `Assets/_Game/Arayuz/`, kod `Scripts/Arayuz/`. `AnaMenu`, `AyarlarMenusu` (Esc / Start), `OyunAyarlari` (bütün ayarlar; PlayerPrefs), `Tuslar` (değiştirilebilir tuşlar, kol tanıma), `Metinler` (metin tablosu; tuş `{buttonSouth}` gibi yer tutucuyla yazılır).
 - **Duraklatma ekranı (Oturum 51):** `AyarlarMenusu` dört dosyadır: çekirdek ve How to Play, `.Gorev.cs` (görev listesi, özet kartı, şapka), `.Ayar.cs` (sekmeler), `.Ekran.cs` (ekran kipi, çözünürlük penceresi, 10 sn onay). Sunulan çözünürlükler `OyunAyarlari.hazirlar` ile ekranın bildirdikleridir; yalnızca onaylanan kaydedilir (`Ayar_Ekran`). Editörde ekran gerçekten değişmez, bu ayar yalnızca derlemede denenir. Sayfa değişince yalnızca sol liste değişir; içerik odakla gösterilir, fare üstüne gelince odağı alır. Yeni ayar: `OyunAyarlari.Ayar`'a ve tablosuna eklenir, `.Ayar.cs`'te sekmesine satırı konur, `ayar.ad.*` ve `ayar.aciklama.*` metni yazılır. Kamera kaydırıcısı oynarken `LeylekKamera.onizleme` kamerayı oyun dururken de çizer.
-- **HUD:** stamina halkası, etkileşim noktası, tuş kutusu ve F2 bilgisi `LeylekHud`'dadır; ayrı panel ayarı `PanelAyarlari_Hud.asset`. Halkanın boş ve dolu hâli açılışta boyanır, oyunda yalnızca karıştırılır; her karede baştan boyamak 4060 Laptop'ta kareyi 7–12 ms'ye çıkarıyordu (Oturum 46).
+- **HUD:** stamina halkası, etkileşim noktası ve tuş kutusu `LeylekHud`'dadır; ayrı panel ayarı `PanelAyarlari_Hud.asset`. Halkanın boş ve dolu hâli açılışta boyanır, oyunda yalnızca karıştırılır; her karede baştan boyamak 4060 Laptop'ta kareyi 7–12 ms'ye çıkarıyordu (Oturum 46).
 - **Harita:** `HaritaEkrani`, Select / F3. Son sürümde `testSurumu` kapatılır. Yakınlık kademeleri `bolgeAdiOlcegi`, `parkOlcegi`, `adaAdiOlcegi`'dedir; adlar `Yazi` ile öncelik sırasına göre yerleşir, sığmayan gizlenir. Storky'nin oku, kenar oku ve rüzgâr işareti `HaritaSimgeleri.cs`'te, iş simgeleri `GorevSimgesi`'dedir.
 - **Mini harita (Oturum 52):** `MiniHarita`, `LeylekHud` kurar ve çizer; resimleri ve veriyi sahnedeki `HaritaEkrani`'ndan alır (`testSurumu` kapanınca da alır, nesne silinmesin). Boy, yarıçap ve hız eşikleri dosyanın başındadır. Ayarlar: `MiniHarita`, `MiniHaritaDonusu`. Kare başına ~0,3 ms (editörde ölçüldü).
 - **Kayıt yuvası yazısı:** yer adı, oyun süresi, son tarih. **How to Play konuları:** kontroller, uçuş, Air Roll, stamina, alçak uçuş, termik, konma, kaza, görevler, konuşma, kayıt, harita.
@@ -184,11 +184,10 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
   - **Kaybetme:** aşama `Basarisiz(neden, yeniden)` ile kaybedilir: "Try Again" aşamayı siyah ekranda yeniden kurar, "Give Up" `Birak()` çağırır (iş alınmamış olur, Storky aldığı yere döner). Duraklatmadaki "Restart Mission" `BastanBaslat()`tır. Çarpma kayıp değildir: `Yaniyor` iken süre işlemez, gösterge dolmaz.
   - **Dosyalar:** ana görevler `GorevYonetici.Ana1–4.cs`; yan görev ve mini oyun listesi `.Isler.cs`; içerikleri `.Yan1.cs` (1–6), `.Yan2.cs` (7–12), `.Ada.cs` (13–16), `.Mini.cs`, `.Pano.cs`, `.Emzik.cs`. Metinler `Scripts/Arayuz/Metinler*.cs`.
   - **Yeni yan görev:** `Is` kaydı (veren, yer, açılış, `tanis`, `oyun`, `kalici`) eklenir. `kalici`, biten görevin dünyada bıraktığıdır ve kayıt açılınca yeniden çağrılır. Görev sırasında konan her şey `gecici` altına konur; bitince `GeciciSil` siler.
-  - **Mini oyunlar:** `MiniOyun` tabanından `MiniDart`, `MiniKoridor`, `MiniKurdele`, `MiniTop`; madalya sınırları `.Mini.cs`'te. `MiniKoridor` kapalı halka bir kanyondur: 9 m'de uçulur, hız 16'dan 38 m/s'ye çıkar, 11 engel düzeni karışık dizilir.
-  - **Test paneli:** `TestPaneli` (F6 / D-pad yukarı) her görevi, sonu ve mini oyunu tek tıkla başlatır, çizgi romanları sırayla gösterir. F8 / D-pad sağ basılı tutulunca `GorevYonetici.Test.cs` sıradaki hedefi geçer; görev adımları bunun için `Gec()`'e bakar. `testSurumu` kapalıyken kurulmaz.
+  - **Mini oyunlar:** `MiniOyun` tabanından `MiniDart`, `MiniKoridor`, `MiniKurdele`, `MiniTop`; madalya sınırları `.Mini.cs`'te. Duraklatmadan dönünce 3'ten sayılır. `MiniKoridor` kapalı halka bir kanyondur: 9 m'de uçulur, hız 22'den 45 m/s'ye ~2000 m'de çıkar; engel düzenleri karışık dizilir ve geçilebilen boşluklar hesaplanır. `MiniTop` puanı hız × bölge; bölge topun değdiği alanla ölçülür. Mini oyunda mini harita gizlidir (`MiniOynaniyor`).
   - **Emzik:** 40 yer `.Emzik.cs`'te; ödül 10, 20, 30, 40'ta. Kanat gücü +%5, vuruş maliyetini düşürür. Altın iğne `LeylekModel.IgneTak`.
   - **Gece ve hava:** `GunSaati.Gec(Vakit)`, `Firtina` (yağmur, şimşek, sönen pencereler), `GeceLambasi` Storky'nin çevresini hafifçe aydınlatır.
-  - **Göreve özel:** `TakipKurye` (Görev 3; fener ışığı: `gorusAcisi`, `taramaAcisi`, `gorusDolma`), `DalgaTehlikesi` (2, 5), `IsikKonisi` (7), `ParasutluKundak` (8), `MatematikParkuru` (9), `AvciHatti` (10; `huzmeAcisi`), `BalonDemeti` (Görev 2'nin sallanan balonları), `YanYavruHareket` (yan 4: yavru yürür, yüzer, uçar), `YanGuvercin` (yan 5), `YanLimanIzi` ve `Shaders/SuGolgesi.shader` (yan 7), `AdaSuru` (yan 13'ün kuşları).
+  - **Göreve özel:** `TakipKurye` (Görev 3; görüş alanı: `gorusAcisi`, `caprazAcisi`, `gorusDolma`, `alanGucu`), `DalgaTehlikesi` (2, 5; `sakin` ve `firtinada` ayarı, dört tür, aynı anda birden çok dalga; uyarı süresi tırmanmaya yetecek kadar hesaplanır), `IsikKonisi` (7), `ParasutluKundak` (8), `MatematikParkuru` (9), `YanlisKapi` (7; kapıları `Kaynak/Gorev/YanlisAdresKur.cs` kurar, evi adla bulur), `AvciHatti` (10; `huzmeAcisi`; tekneler hatta gidip gelir, yerleri `Ana4.cs` → `tekneYerleri`: x hat boyunca, y yana; adacıklara girmemeli), `BalonDemeti` (Görev 2'nin sallanan balonları), `YanYavruHareket` (yan 4: yavru yürür, yüzer, uçar), `YanGuvercin` (yan 5), `YanLimanIzi` ve `Shaders/SuGolgesi.shader` (yan 7), `AdaSuru` (yan 13'ün kuşları).
   - **Ağır yük (Görev 4):** `GorevYonetici` → `agirVurus` 0,74 (çırpış) ve `agirItme` 0,72 (hızlanma); 1 normal uçuştur.
   - **Donan ders (Görev 1):** `DonukDers`; aynı anda tek ders görünür, `gorevDersi` o anki derstir.
   - **Çimde boşluk:** yere konan küçük eşyanın üstünü ot kapatmasın diye `CimCizici.BoslukVer(yer, yarıçap)`; `GeciciSil` kapatır.
@@ -199,11 +198,11 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
 
 ## 5. Test ve ölçüm
 
-- **Karar ölçümü yalnızca derlemede yapılır** (MODEL_STANDARDI bölüm 14). Derleme `-olcumTuru` ile açılınca kendi kendine ölçüp kapanır; ek bayraklar `-goruntu`, `-ucus`, `-denemeler`. Her turda akşam, gece, fırtına, görev yazıları ve termik de ölçülür (~2 dk). Kayıtlar `Others/Storky-Others/Olcumler/`'e konur, `Storky/Olcum haritasi` ile açılır.
+- **Karar ölçümü yalnızca derlemede yapılır** (MODEL_STANDARDI bölüm 14). Ölçüm kaydı ve `-olcumTuru` Oturum 53'te kaldırıldı; bakılacak yer Ayarlar > Display > FPS Counter ve Details'tir (`KareOlcer`, `FpsSayaci`). Kendi kendine ölçüm gerekirse kod `8fe3086` commit'indedir.
 - **Son ölçüm (Oturum 45, 1080p, VSync kapalı, RTX 4060 Laptop, Unity editörü açıkken):** kare ortalaması 3,00 ms (en ağır yer Villamar sokağı ve Olive Groves, 3,64 ms), GPU 1,14 ms, en çok 1,48 M üçgen, bellek ~1.340 MB. 835 canlı dahil; Oturum 44'te 68 kişiyle 2,37 ms, Oturum 41'de 2,18 ms'ydi. RX 560'ta ölçülmedi.
 - **Kademeler kurulurken kullanılacak GPU kazançları:** MSAA 4x → 2x %10, SSAO kapalı %7, gölge 2048 %6, çim kapalı %10.
 - **Uçuşu ajan nasıl dener:** Play'de `script eval` ile sanal gamepad eklenir (`InputSystem.AddDevice<Gamepad>`), tetikler `leftTrigger` / `rightTrigger` değeriyle verilir. Komutlar arası gecikme ~0,5 sn'dir; kısa basış böyle denenemez, kalkış yansımayla `KalkisBaslat` çağrılarak başlatılır. Tekrarlanabilir ölçüm için bileşenler kapatılıp `UcusGuncelle` sabit adımla çağrılır. Bitince sanal gamepad silinir, Run In Background kapatılır.
-- **Oyunu açıp deneme:** `Kaynak/Oyna.sh` (`ac`, `dene`, `kapat`; `ac acilis` açılış ve görevle başlatır); denemeler tek açılışta toplanır.
+- **Oyunu açıp deneme:** `Kaynak/Oyna.sh` (`ac`, `dene`, `kapat`; `ac acilis` açılış ve görevle başlatır); denemeler tek açılışta toplanır. 5. kayıt yuvasını kullanır; Safa'nın 1–4. yuvalarına dokunmaz.
 - **Görev botu:** `Kaynak/Gorev/GorevBotu.sh` görevleri kendi oynar (oyun `Oyna.sh ac` ile açıkken): `ana "12;2.5;110"` = adım 12'den 110'a 2,5 kat hızla; `yan "14;2"` = yan görev 4 (kimlik 10 + no, mini oyun 31 + sıra). Günlük ve görüntüler çıktı klasörüne yazılır. Görevin bitebildiğini gösterir; zorluk ve his için ölçü değildir. Önceki bot bitmeden yenisi başlatılmaz: eskisinin durdurma işareti yeniyi de durdurur.
 - **Çizgi roman sayfasını oyundaki gibi görme:** `Oyna.sh dene Kaynak/CizgiRoman/SayfaGoster.cs SayfaGoster.Yap 60 '["M1_Tur,M5_Yatak","<klasör>"]'` her sayfanın tam görüntüsünü yazar. Canlı paneller o anki oyunu gösterir.
 - **Neon'a kontrol ettirme:** `neon-kontrol` tarifi (`.claude/skills/neon-kontrol/`); kayıt betiği `Kaynak/PlayKaydi.cs`, sessizdir, oyuna ses gelince ses eklenir.
@@ -214,7 +213,6 @@ Oyunlarda bunun adı "snap" (hizalama) ya da "motion warping"dir. Unity'nin haz�
   - Çöp toplama elle çağrılır: menüden çıkarken, kapı geçişinde ve kaza kararmasında. `OnGUI` yalnız su damlası varken açıktır.
   - `AcilisIsitmasi` (Oturum 51): yazı tiplerinin bütün harfleri, ayarlar ve How to Play sayfaları ekranın dışında bir kez çizilir, oyunun kodu karede 3 ms'yi aşmadan önceden derlenir; görev listesi, harita ve çizgi roman görünüşü kayıt seçilince yükleme yazısının arkasında ısınır. Yeni yazı tipi eklenirse adı `yaziTipleri` listesine, büyük yeni bir ekran eklenirse `AnaMenu.SayfalariIsit`'e yazılır.
   - `GolgelendiriciIsitma` (AnaMenu nesnesinde): `koleksiyon` alanındaki kaydı ana menünün arkasında ısıtır; alan boşsa ısıtma yapılmaz. Kayıt yalnızca **Development Build**'de toplanır (normal build'de Unity izlemez, dosya boş çıkar): bütün adalar gezilip oyun kapatılınca `%USERPROFILE%/AppData/LocalLow/StorkWorks/Storky/Golgelendirici_*.graphicsstate` oluşur; projeye alınıp alana bağlanır.
-- **Hata notları:** test edenlerin klasörü `Others/Storky-Others/HataNotlari/<kişi>/`'ye açılır, `Storky/Dunya/Hata notlari` penceresinde listelenir.
 
 ## 6. Build
 
@@ -222,9 +220,9 @@ Build'i Safa alır: Windows, normal **Build**, Development Build ve Diagnostics 
 
 **Build sonrası temizlik:** build bazı ayar dosyalarını değiştirir ve boş `Assets/Resources` klasörü bırakır. `URP_*`, `VarsayilanVolume`, `GraphicsSettings`, `ProjectSettings` ve `UnityConnectSettings` `git restore` ile geri alınır; Unity açıksa ardından ForceUpdate yeniden içe aktarma + SaveAssets. `git status` temiz olmalıdır.
 
-## 7. Hata bildirimini kaldırma (son sürümden önce)
+## 7. Son sürümden önce kapatılacaklar
 
-F4 / D-pad aşağı raporu kaldırılırken: `HataBildirimi.cs`, `HataNotlariPenceresi.cs`, `Arayuz/HataBildirimi.uxml` ve `.uss`, `Dunya` sahnesindeki `HataBildirimi` nesnesi, `Metinler`'deki `hata.*` ve `nasil.6` F4 satırı, `HaritaEkrani`, `AyarlarMenusu`, `LeylekHud` ve `LeylekKamera`'daki `HataBildirimi` koşulları.
+Test paneli, hedef ve görev geçme, F2 bilgisi, hata bildirimi ve ölçüm kaydı Oturum 53'te kaldırıldı. Kalan tek test aracı haritadan ışınlanmadır: `Dunya` sahnesinde `HaritaEkrani.testSurumu` kapatılır. Bu alan kapalıyken build'de haritanın kendisi de kapanır; önce ışınlanma haritadan ayrılmalıdır. Haritadaki "Teleport" yazıları da o zaman kalkar.
 
 ## 8. Tuzaklar
 

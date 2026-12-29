@@ -88,7 +88,6 @@ public partial class GorevYonetici
             else if (uzak > 60f) fabrikayaKondu = false;
             if (fabrikayaKondu) HedefGoster("gorev.fabrikayaGir", kapi.transform.position, kapi.SimgeKonumu.y - kapi.transform.position.y);
             else HedefGoster("gorev.1.fabrika", onu.position, 2f, 6f);
-            if (Gec()) TestIceri(kapi);
         }
 
         StopCoroutine(ders);
@@ -220,7 +219,6 @@ public partial class GorevYonetici
         while (!yol.Bitti)
         {
             if (Serbest) HedefGoster(yazi, yol.Siradaki, 0f, 0f, yol.No + 1, yol.halkalar.Length);
-            if (Gec()) yol.TestBitir();
             yield return null;
         }
         Destroy(yol.gameObject, 1f);
@@ -268,7 +266,6 @@ public partial class GorevYonetici
         while (!OyunKaydi.EmzikAlindi(0))
         {
             if (Serbest) HedefGoster("gorev.1.emzik", EmzikYeri(0), 1.4f);
-            if (Gec()) TestYerde(Zemin(EmzikYeri(0)));
             yield return null;
         }
         yield return KonusmayaGit(omar, "gorev.omaraDon");
@@ -650,14 +647,6 @@ public partial class GorevYonetici
                 yield return null;
                 if (!Serbest) continue;
                 Vector3 yer = kurye.transform.position;
-                if (Gec())
-                {
-                    // Kurye yolun sonuna konar, Storky gerisinden yaklaşır
-                    Vector3 sonu = kurye.yol[kurye.yol.Length - 1], geri = Duz(kurye.yol[kurye.yol.Length - 3] - sonu).normalized;
-                    kurye.TestBitir();
-                    TestHavada(sonu + geri * 80f + Vector3.up * 26f, sonu);
-                    continue;
-                }
                 if (kurye.bekle)
                 {
                     HedefGoster("gorev.3.havalan", yer, 1.6f);

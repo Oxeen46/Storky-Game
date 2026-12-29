@@ -137,7 +137,7 @@ public class Diyalog : MonoBehaviour
                     sonrakiKonusma = Time.time + konusmaTekrari;
                     model.Konus();
                 }
-                if (AtlamaIpucu.TestGecti || atlanir && ekran.DiyalogAtla()) { atlandi = true; break; }
+                if (atlanir && ekran.DiyalogAtla()) { atlandi = true; break; }
                 bool basildi = IleriBasildi();
                 if (basildi) SesCalar.Cal(SesAdi.Ileri);
                 if (basildi && !bitmedi) break;
@@ -163,7 +163,7 @@ public class Diyalog : MonoBehaviour
         bitti?.Invoke();
     }
 
-    static bool Duraklatildi => AyarlarMenusu.Acik || AnaMenu.Acik || HaritaEkrani.Mesgul || HataBildirimi.Mesgul;
+    static bool Duraklatildi => AyarlarMenusu.Acik || AnaMenu.Acik || HaritaEkrani.Mesgul;
 
     // Yalnızca ekranda gösterilen tuş ("ileri", Tuslar.Simgeler) ilerletir; çizgi roman da bunu kullanır (Safa, Oturum 50)
     public static bool IleriBasildi() =>

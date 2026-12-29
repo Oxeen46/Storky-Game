@@ -173,21 +173,6 @@ public static partial class SesTarifleri
             return Bez(s, 0f, 0.17f, 640f, 460f, 0.03f, 0.6f).Yuksek(100f).Alcak(1300f);
         });
 
-        // Leyleklerin selamı: iki tahta kaşık, hızlanıp yavaşlar
-        // Klipte gaga saniyede 7,5 kez, sekiz kez kapanır; vuruşlar o aralıktadır (perde oynamaz ki aralık kaymasın)
-        Yeni(SesAdi.GagaTakirdatma, 4, 1.1f, eylem, 0f, 0.4f, (c, s) =>
-        {
-            const int n = 8;
-            float an = 0f, b = s.Ara(0.94f, 1.06f);
-            for (int i = 0; i < n; i++)
-            {
-                float yol = i / (n - 1f), g = Mathf.Lerp(0.7f, 1f, Mathf.Sin(Mathf.PI * Mathf.Clamp01(yol * 1.1f))) * s.Ara(0.8f, 1.1f);
-                s.Cisim(an, Kat(b * s.Ara(0.97f, 1.03f), 470f, 790f, 1240f, 1900f), new[] { 0.8f, 1f, 0.5f, 0.18f }, new[] { 0.03f, 0.024f, 0.014f, 0.007f }, 0.0018f, 3200f, g, 0.02f);
-                an += 4f / 30f;
-            }
-            return s.Oda(0.12f, 0.022f).Yuksek(200f).Alcak(2700f);
-        });
-
         // Klipte gaga tüye 1/3 sn arayla dört kez girer
         Yeni(SesAdi.TuyDuzeltme, 3, 1.3f, fisilti, 0f, 0.5f, (c, s) =>
         {

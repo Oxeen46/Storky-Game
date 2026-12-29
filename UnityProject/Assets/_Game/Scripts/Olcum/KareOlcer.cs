@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-// Ortak kare ölçer: oyun başında kendiliğinden kurulur. FPS sayacı, ölçüm kaydı ve F2 ekranı bu değerleri okur.
+// Ortak kare ölçer: oyun başında kendiliğinden kurulur. FPS sayacı bu değerleri okur.
 // Her karede bellek ayırmaz; sıralama ve özet hesabı yalnızca 0,5 sn'de bir, önceden ayrılmış dizilerde yapılır.
 // İşlemci ve ekran kartı süreleri için Player Settings'te "Frame Timing Stats" açık olmalıdır.
 public class KareOlcer : MonoBehaviour

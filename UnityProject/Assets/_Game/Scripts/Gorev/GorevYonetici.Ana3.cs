@@ -49,12 +49,6 @@ public partial class GorevYonetici
             {
                 yield return null;
                 if (!Serbest) continue;
-                if (Gec())
-                {
-                    model.kundak = false;
-                    foreach (YanlisKapi k in yanlisKapilar) { if (k.yanlis != null) Destroy(k.yanlis); k.yanlis = null; k.dogru = true; Koy(seritliKundak[k.Renk], k.transform.position, k.transform.eulerAngles.y); }
-                    break;
-                }
                 KapilariGoster();
                 Vector3 p = leylek.transform.position;
                 if (tasinan < 0)
@@ -299,12 +293,6 @@ public partial class GorevYonetici
             {
                 yield return null;
                 if (!Serbest) continue;
-                if (Gec())
-                {
-                    foreach (ParasutluKundak k in hepsi) if (k != null && k.Havada) Destroy(k.gameObject);
-                    kacan = 0;
-                    break;
-                }
                 // Bacadan birer birer, ötekiler birlikte
                 sonraki -= Time.deltaTime;
                 while (kurulan < yerler_.Length && sonraki <= 0f)
@@ -388,7 +376,6 @@ public partial class GorevYonetici
                 {
                     yield return null;
                     if (!Serbest || parkur.Bitti) continue;
-                    if (Gec()) { parkur.TestBitir(); break; }
                     basladi |= !Yerde;
                     if (basladi && !Yaniyor) kalan -= Time.deltaTime;
                     MatematikParkuru.Soru s = parkur.sorular[parkur.No];

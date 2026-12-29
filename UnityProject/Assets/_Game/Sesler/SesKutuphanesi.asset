@@ -384,15 +384,6 @@ MonoBehaviour:
     duzey: 0.2911282
     perdeOynamasi: 0.05
     enAzAra: 0.3
-  - ad: 42
-    klipler:
-    - {fileID: 8300000, guid: 5377f80655666e442be607024a2dce7e, type: 3}
-    - {fileID: 8300000, guid: 05db163a42464b842a8fe05b7b0ffdf1, type: 3}
-    - {fileID: 8300000, guid: 440024d1e52765649a0d6c23f5d76480, type: 3}
-    - {fileID: 8300000, guid: 743bae605218be44fa24e03391c41459, type: 3}
-    duzey: 0.441091
-    perdeOynamasi: 0
-    enAzAra: 0.4
   - ad: 43
     klipler:
     - {fileID: 8300000, guid: 89eb5032f9af1824982c88566d3714e2, type: 3}
