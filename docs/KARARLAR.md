@@ -31,7 +31,7 @@ Burada yalnızca başka işleri ve kararları etkileyen kararlar durur; her konu
 | Test donanımı | Yüksek: RTX 4060 Laptop. En düşük: RX 560 4 GB, 1080p 60 FPS. 21:9 desteklenir. |
 | Hazır modeller | Önce CC0. CC-BY'yi Claude inceler, kullanmadan önce Safa'ya sorar. Hepsi [CREDITS](../CREDITS.md)'e yazılır; CC-BY'de yapanın adı oyundaki emeği geçenler ekranında da yer alır. CC-BY-SA, ND ve NC kullanılmaz. |
 | Ölçek | 1 Unity birimi = 1 m. Leylek ~1,1 m, insan ~1,75 m; Kuş Adası'ndaki her yapı insan ölçüsünün ~0,63 katı. |
-| Oyun dili | Ana dil İngilizce: menü, arayüz, diyalog, kişi ve yer adları. Bütün metinler metin tablosundadır, koda gömülmez; Türkçe ikinci dil olarak eklenir, oyun İngilizce açılır (O51; Oturum 52'de yapılacak). Dosya ve kod adları Türkçe. |
+| Oyun dili | Ana dil İngilizce: menü, arayüz, diyalog, kişi ve yer adları. Bütün metinler metin tablosundadır, koda gömülmez; Türkçe ikinci dil bu aşamada yapılmayacak (O52). Dosya ve kod adları Türkçe. |
 | Modelde yazı | Okunur yazı yok; istisnalar park, bahçe ve zeytinlik adı ile ev numarası. |
 | Ton ve yaş kitlesi | Yetişkinlere sarkastik, absürt iş yeri komedisi. Küfür ve kara mizah olabilir. Grafik şiddet ve yaralanma gösterilmez; avcı tehlikesi (Görev 10) ve Timmy'nin bayılması (Görev 4) karikatürize ve panelle verilir. |
 | Tuş gösterimi | Bütün tuşlar her yerde simgeyle gösterilir (Xbox, PlayStation, Nintendo, klavye), yazıyla değil. Etkileşim noktası yaklaşınca tuş simgesine döner (O50). |
@@ -50,7 +50,7 @@ Git, iş dağıtımı, efor, Antigravity ve kontrol ölçüsü [CLAUDE.md](../CL
 | Seçim | Safa görsel, model önizlemesi ve animasyon videosunu seçim sayfasında seçer. |
 | Model onayı | Yeni model önce Safa'ya gösterilir, onaylayınca oyuna girer; Safa aksini söylerse değişir (O47). |
 | Model üretimi | Sıra: standarda uyan hazır CC0 model → basit parça Blender'da elle → karmaşık simge yapı Meshy'den. Bütün karakterler Blender'da betikle. Kuş iskeleti ve animasyonu Blender'da elle; insanların iskeleti ve hazır hareketleri Meshy'den (`model-hatti` tarifi). |
-| Ses üretimi | Efekt, ortam, arayüz, gibberish konuşma ve kısa müzik fal ile (toplam tavan 7,5 $; kredi bitti, Safa yükler). Uzun müziği Safa Gemini uygulamasıyla yapar. Liste `Others/Storky-Others/Ses/`. |
+| Ses üretimi | Efektler Unity içinde kodla üretilir; kodla iyi olmayanlar (ortam, hayvan, bebek, konuşma homurtusu) fal ile (toplam tavan 7,5 $; krediyi Safa yükler). Müzikte Gemini kullanılmaz (O52). |
 | Harcama | Meshy: bakiye 200 krediye inene kadar sormadan; altına düşürecek işlem önce sorulur. fal: kredi yüklendiğinde tek iş 0,30 $'a, günde 2 $'a kadar sormadan; üstü ve video her zaman sorulur. |
 | Performans ölçümü | Karar yalnızca Windows derlemesindeki ölçümle verilir; editör ölçümü kullanılmaz ve kaydedilmez. |
 | Others klasörü | Ham dosya, konsept, referans ve taslaklar repo dışında `Documents/Others/Storky-Others`'ta; düzeni oradaki `OKUBENI.md`'de. |
@@ -63,7 +63,7 @@ Hikâye, karakterler, görev akışları (Görev 1–10), teslimat, konuşma, ya
 | --- | --- |
 | Taşınan yük | Leylek yalnızca kundaktaki bebeği taşır, gagasında; gagası çoğu zaman boştur. Bebeğin yüzü hiç görünmez. Yan görevde eşya taşınmaz. |
 | Rakipler | Şirket içinde terfi rakibi yok. Rakip dışarıdan: **Baby Basket** (Görev 3); ayrı harita veya fabrikası yok. Kuryesi önüne geçeni hep görür; arkasına bakınca açısı yalnızca yatayda sayılır, yükseklik saklamaz (O51). |
-| Masal gerçek | Bebekleri leylekler üretir ve getirir. Yetişkinler bebeklerin kliniğin tüp bebek programıyla geldiğini sanır; leylekler başvuruları kliniğin posta kutusundan alır, başkan Dr. Rosa gerçeği bilir ve sır olarak saklar, halk bilmez (O51; konuşmalar Oturum 52'de değişecek). Kimse hamile görünmez (O49). |
+| Masal gerçek | Bebekleri leylekler üretir ve getirir. Yetişkinler bebeklerin kliniğin tüp bebek programıyla geldiğini sanır; leylekler başvuruları kliniğin posta kutusundan alır, başkan Dr. Rosa gerçeği bilir ve sır olarak saklar, halk bilmez (O51; konuşmalar düzeltme listesiyle değişecek). Kimse hamile görünmez (O49). |
 | Görev akışı | 10 ana görev. Janice'le (Görev 1'de Omar'la) konuşulur; konuşma bitince görev başlar, onay kartı yok → aşamalar → "Bildirmeye dön?" sorusu (evet: kararmayla fabrikaya; hayır: uçarak) → rapor → oyun durmadan üstte **MISSION COMPLETE**. Yalnızca gece biten görevlerden sonra siyah ekranla sabah olur, Storky evinde uyanır. Kaçıncı görev olduğu hiçbir yerde yazmaz (O50). |
 | Hedef yazısı | Sağ üstte küçük, sayacın altında (O50). |
 | Sonlar | Görev 10'dan sonra Storky her durumda patron olur (O51'de yeniden onaylandı); şirketin hâli yan görev sayısına göre değişir: 0–4, 5–10, 11–15, 16. Yapılan iyilikler yalnızca finalde anılır. Hikâye bitince yalnızca The Big Delivery yeniden oynanır; hepsini görmek için yeni oyun gerekmez (O49). |
@@ -73,7 +73,7 @@ Hikâye, karakterler, görev akışları (Görev 1–10), teslimat, konuşma, ya
 | Eğitim | Bütün kontroller baştan açık. Görev 1'de oyun donar, tek hareket tuş simgesiyle gösterilir, yapılınca sürer. "Havada bir daha bas, uç" dersi zıplayışın tepesinde gelir; bu derste kısa basış da tam zıplatır. İlk kundak kuleye götürülürken fren altta yazar, oyun durmaz. Üçüncü kundak çemberin dışına konursa Storky onunla, havada, yolun yarısından yeniden dener. Air Roll zorunlu değildir (O51). |
 | Görev 10 avcı tehlikesi | Yalnızca denizde; geniş projektör (O51: 3 kat) Storky'yi bulunca yavaşça izler. Gizlenme sistemi ve avcı yapay zekâsı yok. |
 | Timmy | "Kuş Adası'nda insan yok" kuralının tek istisnası. Orada yalnızca çizgi romanda ve ağır kundak olarak görünür; ağır yük çırpışı ve hızlanmayı azaltır. Villamar'da yan görev verir. |
-| Dolaşan canlılar | Birebir aynı görünen iki kişi olmaz. Oturan hep oturur, yürüyen hep yürür; yürüyenler sokak ağında kapıdan kapıya gezer, kapıda solar. Bütün kuşlar ve insanlar gibberish konuşur ve birbirini anlar. |
+| Dolaşan canlılar | Birebir aynı görünen iki kişi olmaz. Oturan hep oturur, yürüyen hep yürür; yürüyenler sokak ağında kapıdan kapıya gezer, kapıda solar. Bütün kuşlar ve insanlar homurtuyla konuşur (sözcük duyulmaz, O52) ve birbirini anlar. |
 | Yan görevler | 16 tane: 5 pano, 7 açık dünya, 4 keşif adası. Hepsi gündüz ve birbirinden farklı bir uçuş işi. Birden çoğu alınabilir, aynı anda biri oynanır. Görev verenin başındaki işaret haritadakiyle aynıdır (O50). |
 | Kayıp emzikler | 40 emzik; içinden geçince toplanır, haritada görünmez. Edna sayar: her 10 emzikte kanat gücü +%5; 30'dan sonra en yakın emziği haritada işaretler (O49). |
 | Mini oyunlar | 4 tane, her keşif adasında bir: Bullseye, Roll With It, Ribbon Snake, Big Kick. Pip konuşarak anlatır, 3'ten geri sayılır, çok uzaklaşınca iptal olur. Bronz, gümüş ve altın madalya; sonu değiştirmez (O50). Big Kick: 10 atış, süre yok, kalede yürüyen maket. Roll With It: yüksekliği sabit, hızlanan koridor; dışına çıkmak yanmaktır (O51). |
@@ -165,7 +165,7 @@ Geçerli sayılar [TEKNIK](TEKNIK.md) bölüm 3'tedir; buradaki sayılar Safa'n�
 | Duraklatma ekranı | Oyun durur, arkada kararmış görünür; paneller saydam koyu. Solda menü; sağda açılıp kapanan gruplarla ana hikâye, yalnızca alınan yan görevler ve bitenler; ortada seçilenin özeti. Mini oyunlar listede yazmaz (O51). |
 | Ayarlar | Tek "Settings"; solda Display, Audio, Controls, Camera. On/Off seçimi sağa sola geçince hemen uygulanır, onay istemez; yalnızca ekran kipi ve çözünürlük onay ister. Listelerde yön basılı tutulunca hızlı gezilir; kaydırma çubuğu ince ve saydamdır. Yeni ayar bu bölmelerden birine girer (O51). |
 | How to Play | Yeni sistem gelince ya da sistem değişince konusu güncellenir. Uçuş dengesi bitince baştan elden geçer (O51). |
-| Harita | El çizimi 2D. Görünenler: Storky, bölge adları, termikler, aktif hedef, sıradaki ana görev, alınan ve açık yan görevler, mini oyunlar; işaretlerin açıklaması açılıp kapanır. Emzikler gösterilmez (Edna'nınkiler dışında). |
+| Harita | El çizimi 2D; oynarken köşede mini harita durur (O52). Görünenler: Storky, bölge adları, termikler, aktif hedef, sıradaki ana görev, alınan ve açık yan görevler, mini oyunlar; işaretlerin açıklaması açılıp kapanır. Emzikler gösterilmez (Edna'nınkiler dışında). |
 | Test sürümü | Test build'inde haritadan ışınlanma ve F2 bilgisi açık; son sürümde ışınlanma kapanır. |
 
 ## Reddedilenler

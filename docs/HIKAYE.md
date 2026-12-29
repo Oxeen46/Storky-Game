@@ -132,7 +132,7 @@ Storky işe mecburiyetten başlar; ilk teslimattan sonra terfi istemeye karar ve
 
 ### 6. Çizgi roman sayfaları
 
-Ana görevlerin başlangıç ve bitişleri 1–2 çizgi roman sayfasıyla anlatılır. Kalın çerçeveler, konuşma balonları, ses yazıları ve gibberish ses kullanılır. Oyuncu tıklayarak ilerler; atlama yalnızca daha önce izlenmiş sahnededir (ANLATIM). Paneller mevcut 3D sahnelerde ortak sabit pozlarla hazırlanır; özel animasyon zorunlu değildir. Timmy'nin bayılması ve kundaklanması panel geçişiyle anlatılır; uçuşta standart kundak görseli kullanılır.
+Ana görevlerin başlangıç ve bitişleri 1–2 çizgi roman sayfasıyla anlatılır. Kalın çerçeveler, konuşma balonları, ses yazıları ve homurtu sesi kullanılır. Oyuncu tıklayarak ilerler; atlama yalnızca daha önce izlenmiş sahnededir (ANLATIM). Paneller mevcut 3D sahnelerde ortak sabit pozlarla hazırlanır; özel animasyon zorunlu değildir. Timmy'nin bayılması ve kundaklanması panel geçişiyle anlatılır; uçuşta standart kundak görseli kullanılır.
 
 **➕ Ayrıntı (Oturum 9):**
 - **Görünüş:** Ses yazıları örnekleri: "FLAP!", "ZZZ…", "COCK-A-DOODLE-DOO!", "BANG!".
