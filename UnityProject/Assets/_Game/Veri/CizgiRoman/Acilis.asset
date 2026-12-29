@@ -189,7 +189,8 @@ MonoBehaviour:
         yazi: 0
         gecikme: 0
         duzey: 1
-        perde: 1
+        perde: 0.96
+        cesit: 1
     - ad: Acilis_07
       yer:
         serializedVersion: 2
@@ -344,6 +345,7 @@ MonoBehaviour:
         gecikme: 0.15
         duzey: 1
         perde: 1
+        cesit: 0
     - ad: Acilis_14
       yer:
         serializedVersion: 2
@@ -382,6 +384,7 @@ MonoBehaviour:
         gecikme: 0.2
         duzey: 1
         perde: 1
+        cesit: 0
   - paneller:
     - ad: Acilis_Sabah
       yer:
@@ -440,6 +443,7 @@ MonoBehaviour:
         gecikme: 0
         duzey: 1
         perde: 1
+        cesit: 0
     - ad: Acilis_17
       yer:
         serializedVersion: 2
@@ -530,6 +534,7 @@ MonoBehaviour:
         gecikme: 0
         duzey: 1
         perde: 1
+        cesit: 0
     - ad: Acilis_21
       yer:
         serializedVersion: 2
@@ -556,6 +561,7 @@ MonoBehaviour:
         gecikme: 0.15
         duzey: 1
         perde: 1
+        cesit: 0
     - ad: Acilis_22
       yer:
         serializedVersion: 2
@@ -625,6 +631,7 @@ MonoBehaviour:
         gecikme: 0.15
         duzey: 1
         perde: 1
+        cesit: 0
     - ad: Oyun
       yer:
         serializedVersion: 2

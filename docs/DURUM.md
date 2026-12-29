@@ -16,7 +16,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, konuşmada yüz resimleri, bütün tuşlar simgeyle, büyük harita (ışınlanmalı test sürümü) ve mini harita. |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Safa on ana görevi Oturum 51'de oynadı; notları Oturum 53'te işlendi. |
-| Ses | 143 efekt kodla üretildi, 56 ses fal'dan geldi (kaynakları [CREDITS](../CREDITS.md)'te) (`Assets/_Game/Sesler/`, `Sesler/Hazir/`); hepsi yerlerine bağlandı ([TEKNIK](TEKNIK.md) bölüm 9). Konuşmada 12 ses, her birinde 18 klip (Oturum 53, kodla türetildi). Ayarlarda %50 olağan düzey. Müzik: 13 parça (piyano ve tuba), menüden sonlara kadar bağlı (Oturum 53). |
+| Ses | 139 efekt kodla üretildi, 56 ses fal'dan geldi, 4'ü gerçek çalgı ve homurtudan kesildi (kaynakları [CREDITS](../CREDITS.md)'te) (`Assets/_Game/Sesler/`, `Sesler/Hazir/`); hepsi yerlerine bağlandı ([TEKNIK](TEKNIK.md) bölüm 9). Konuşmada 12 ses, her birinde 18 klip (Oturum 53, kodla türetildi). Ayarlarda %50 olağan düzey. Müzik: 13 parça (piyano ve tuba), menüden sonlara kadar bağlı (Oturum 53). |
 
 ## Yapılacaklar
 
@@ -27,7 +27,7 @@ Sıra budur; biten madde silinir. Oturum 53'te notlarla, başlıca maddeler kodl
 3. **Uçuş dengesi** (ayrıntı Safa'yla konuşulacak): düz süzülme, burun kaldırınca hız kaybı, termikten sonra ileri itme (süzülmeden geliyor: 10 m/s altında burun −15°'ye iner), A basılı tutulunca sürekli çırpma (Build 5 notu 7.3), R2'ye basınca aşağı hızlanma (7.4). Bitince How to Play baştan elden geçer.
 4. **Görev tasarım raporu** (`Gorev Tasarim Raporu (Oturum 51).txt`): Safa'nın seçtiği öneriler ("Alınacak kararlar").
 5. **Müzik ve ana menü:** 13 parça oyunda, menünün leylek harfli yazısı, seçenekleri ve yeni manzarası (Storky'siz Featherby limanı) yapıldı; Safa dinleyip baktıktan sonra çıkanlar düzeltilir. Dinleme sayfası: `Others/Storky-Others/Ses/Storky_Oyundaki_Sesler.html` (bütün sesler ve müzikler, döngü ayarlı; `Araclar/oyun_dinle.py` yeniler).
-6. **Seslerden kalanlar:** Safa hazır sesleri ve homurtuları beğendi, kalıyorlar. Kodla yapılanlardan jenerik duyulanlar (nota, çan, arpej, elektronik vızıltı) değişecek: Safa `Others/Storky-Others/Ses/Storky_Jenerik_Sesler.html`'de seçer. "Sploosh!" (Görev 5 sonu, `KovaSu`) oyunda duyulduktan sonra kararlaşır.
+6. **Seslerden kalanlar:** Safa jenerik duyulanlardan yalnızca dördünün değişmesini istedi (görev tamam, küçük başarı, olmadı, "?!"); yenilendi (Oturum 53), Safa oyunda dinleyecek. Ötekiler, hazır sesler ve homurtular olduğu gibi kalıyor. "Sploosh!" (Görev 5 sonu, `KovaSu`) oyunda duyulduktan sonra kararlaşır.
 7. **Yan görevler ve Son 2–4:** Safa oynadıktan sonra notları düzeltilir.
 8. **Hatalar:** "Bilinen küçük sorunlar" ve "Sıraya girmeyen işler"den finalden önce yapılacakları Safa seçer.
 9. **Yeni build ve performans:** build'i Safa ister; oynayarak, FPS Counter ve Details ile ölçülür (ölçüm turu Oturum 53'te kaldırıldı). Oturum 51 optimizasyonu yalnızca editörde ölçüldü, sesler ve mini harita sonra eklendi ([OPTIMIZASYON](OPTIMIZASYON.md)).
@@ -82,7 +82,7 @@ Bunlar yapıldı ama Safa denemedi ya da sonucunu söylemedi. Denenip beğenilen
 Karar değildir. Safa onaylayınca madde [KARARLAR](KARARLAR.md)'a taşınır ve buradan silinir.
 
 **İşi bekleten**
-- **fal sesleri ve herkese açık repo:** ElevenLabs koşulları sesin tek başına dosya olarak dağıtılmasını yasaklıyor; `Sesler/Hazir/` GitHub'da herkese açık duruyor (oyunun içinde kullanım serbest). Safa'nın düşüncesi: ders geçilince repo gizliye alınsın (Oturum 53).
+- **fal sesleri ve herkese açık repo:** ElevenLabs koşulları sesin tek başına dosya olarak dağıtılmasını yasaklıyor; `Sesler/Hazir/` GitHub'da herkese açık duruyor (oyunun içinde kullanım serbest). Safa ders bitince repoyu gizliye alacak (Oturum 53).
 - **Görev tasarım raporu:** hangi öneriler yapılacak? Başındaki 10 iş önerilir. *Omar's Dare*, *Wrong Address*, *Baby Boom* ve Görev 10 Oturum 53'te değişti; önce onlar oynanmalı.
 
 **Görevler**

@@ -4,7 +4,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-// Hazır sesler: Sesler/Hazir altındaki <Ad>_<n>.wav dosyaları (Storky-Others/Ses/Araclar/fal_oyuna.py yazar). Yenisi aynı adla üstüne konur,
+// Hazır sesler: Sesler/Hazir altındaki <Ad>_<n>.wav dosyaları (Storky-Others/Ses/Araclar: fal_oyuna.py, isaret_sesleri.py yazar). Yenisi aynı adla üstüne konur,
 // "Hazırları bağla" çeşitleri, içe aktarma ayarını ve düzeyi yeniler.
 public partial class SesUretici
 {
@@ -29,6 +29,8 @@ public partial class SesUretici
         (SesAdi.HomurtuErkek, -26f, 0.03f, 0f, false), (SesAdi.HomurtuKadin, -26f, 0.03f, 0f, false), (SesAdi.HomurtuCocuk, -27f, 0.03f, 0f, false), (SesAdi.Nida, -26f, 0.04f, 0f, false),
         (SesAdi.HomurtuErkek2, -26f, 0.03f, 0f, false), (SesAdi.HomurtuErkek3, -26f, 0.03f, 0f, false), (SesAdi.HomurtuKadin2, -26f, 0.03f, 0f, false), (SesAdi.HomurtuKadin3, -26f, 0.03f, 0f, false),
         (SesAdi.HomurtuCocuk2, -27f, 0.03f, 0f, false),
+        // isaret_sesleri.py: tuba, piyano, damga ve homurtudan
+        (SesAdi.IsaretTamam, -23f, 0f, 0.5f, false), (SesAdi.IsaretOdul, -23f, 0f, 0.3f, false), (SesAdi.IsaretKayip, -25f, 0.02f, 0.5f, false), (SesAdi.Saskinlik, -26f, 0f, 0.3f, false),
     };
 
     // Yalnızca hazır sesleri yeniler; kodla üretilenlere dokunmaz (dz: tablodaki düzeyler geri gelsin)

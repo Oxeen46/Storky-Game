@@ -354,15 +354,6 @@ public static partial class SesTarifleri
             .Gurultu(0f, 0.06f, t => Mathf.Lerp(1100f, 500f, t / 0.06f), 0.7f, Vurus(0.001f, 0.04f), 0.6f)
             .Citirti(0.07f, 0.5f, 26f, new Vector2(700f, 1900f), 0.008f, t => Tumsek(t, 0f, 0.1f, 0.5f), 0.4f).Oda(0.14f, 0.026f).Yuksek(140f).Alcak(3000f));
 
-        // Tekrar dene: marşın başı ağır ve pes, sonunda çalmayan zil
-        Yeni(SesAdi.IsaretKayip, 1, 1.45f, olay, 0f, 0.5f, (c, s) =>
-        {
-            float[] nota = { G4, E4, C4 };
-            for (int i = 0; i < 3; i++) s.Marimba(0.24f * i, nota[i], 0.26f + 0.1f * i, 0.6f).Tel(0.24f * i + 0.004f, nota[i] / 2f, 0.2f + 0.08f * i, 0.9f, 1100f);
-            s.Cisim(0.98f, new[] { 310f, 690f, 1010f, 1650f }, new[] { 1f, 0.7f, 0.5f, 0.2f }, new[] { 0.04f, 0.03f, 0.028f, 0.014f }, 0.0025f, 2600f, 0.6f, 0.01f);
-            return s.Oda(0.15f, 0.032f).Yuksek(95f).Alcak(2600f);
-        });
-
         // Yaklaşan saat tıkı: gerilimi sıklığı verir
         Yeni(SesAdi.Gosterge, 3, 0.11f, eylem, 0.01f, 0.1f, (c, s) => Tak(s, 0f, 294f, 0.042f, 1f, 0.002f, 2200f).Oda(0.1f, 0.018f).Yuksek(150f).Alcak(2200f));
 

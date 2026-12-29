@@ -148,6 +148,7 @@ MonoBehaviour:
         gecikme: 0
         duzey: 1
         perde: 1
+        cesit: 0
     - ad: M5_06
       yer:
         serializedVersion: 2
@@ -174,6 +175,7 @@ MonoBehaviour:
         gecikme: 0
         duzey: 1
         perde: 1
+        cesit: 0
   - paneller:
     - ad: M5_07
       yer:
@@ -225,12 +227,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: 9fa502506b603644b91585246c02161a, type: 3}
         birlikte: 0
-      sesler:
-      - ad: 121
-        yazi: -1
-        gecikme: 0.12
-        duzey: 1
-        perde: 1
+      sesler: []
     - ad: M5_09
       yer:
         serializedVersion: 2
@@ -291,6 +288,7 @@ MonoBehaviour:
         gecikme: 0
         duzey: 1
         perde: 1
+        cesit: 0
     - ad: M5_12
       yer:
         serializedVersion: 2

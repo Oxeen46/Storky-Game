@@ -38,8 +38,6 @@ public static partial class SesTarifleri
             .Doku(bas, 0.07f, t => 1100f, 0.7f, Vurus(0.003f, 0.05f), 600f, new Vector2(0.002f, 0.008f), 0.8f * guc)   // lastiğin kâğıda yapışması
             .Tik(geri, 1700f, 0.008f, 0.2f * guc).Cisim(geri, new[] { 480f, 910f }, new[] { 1f, 0.6f }, new[] { 0.035f, 0.025f }, 0.002f, 3000f, 0.22f * guc);
     }
-    static void Daktilo(SesSentezi s, float bas, float guc) => s.Tik(bas, 3600f, 0.005f, 0.5f * guc)
-        .Cisim(bas + 0.009f, new[] { 235f, 520f, 1050f, 1760f, 3100f }, new[] { 1f, 0.7f, 0.5f, 0.4f, 0.25f }, new[] { 0.045f, 0.04f, 0.03f, 0.035f, 0.016f }, 0.0014f, 7000f, 1.2f * guc, 0.03f);
 
     static SesTarifleri()
     {
@@ -139,31 +137,6 @@ public static partial class SesTarifleri
             .Tel(0.18f, G4, 0.2f, 0.8f, 2000f).Tel(0.182f, G4 / 2f, 0.2f, 0.5f, 1200f).Tel(0.32f, C5, 0.5f, 0.9f, 2000f).Tel(0.323f, C4, 0.5f, 0.6f, 1200f).Tel(0.326f, E5, 0.4f, 0.4f, 2000f)
             .Zil(0.32f, 2093f, 0.6f, 0.15f)
             .Oda(0.16f, 0.035f).Yuksek(110f).Alcak(5500f).Bitir(0.75f, 1f));
-
-        // Küçük başarı: damga, üç nota, zil
-        Ekle(SesAdi.IsaretOdul, 1, 1.9f, 0.58f, 0f, 0.3f, (c, s) =>
-        {
-            Kase(s, 0f, 0.5f);
-            float[] nota = { G4, G4, C5 }, an = { 0.2f, 0.32f, 0.5f };
-            for (int i = 0; i < 3; i++) s.Tel(an[i], nota[i], i < 2 ? 0.14f : 0.6f, 0.6f + 0.1f * i).Tel(an[i] + 0.004f, nota[i] / 2f, i < 2 ? 0.14f : 0.5f, 0.5f, 1500f);
-            s.Tel(0.504f, E5, 0.6f, 0.5f).Tel(0.2f, C4 / 2f, 0.2f, 0.7f, 900f).Tel(0.5f, C4 / 2f, 0.6f, 0.9f, 900f);
-            return s.Zil(0.72f, 2093f, 1f, 0.32f).Oda(0.16f, 0.035f).Yuksek(55f).Alcak(7500f).Bitir(0.8f, 1.2f);
-        });
-
-        // Görev tamam: daktilo, aksak küçük marş, zil, en sonda gecikmiş kuru damga
-        Ekle(SesAdi.IsaretTamam, 1, 3f, 0.64f, 0f, 0.5f, (c, s) =>
-        {
-            for (int i = 0; i < 4; i++) Daktilo(s, 0.075f * i + (i == 3 ? 0.02f : 0f), 0.42f);
-            // pizzicato: aksak, kendini biraz fazla ciddiye alan küçük marş
-            float[] nota = { G4, C5, C5, E5, D5, G4, C5 }, an = { 0.42f, 0.6f, 0.72f, 0.84f, 1.02f, 1.2f, 1.38f }, sure = { 0.14f, 0.14f, 0.12f, 0.18f, 0.16f, 0.14f, 0.8f };
-            for (int i = 0; i < nota.Length; i++) s.Tel(an[i] + s.Ara(-0.004f, 0.004f), nota[i], sure[i], 0.7f).Tel(an[i] + 0.005f, nota[i] / 2f, sure[i], 0.45f, 1500f);
-            s.Tel(1.384f, E5, 0.8f, 0.5f).Tel(1.388f, G5, 0.7f, 0.35f);
-            float[] bas = { C4 / 2f, G4 / 4f, C4 / 2f, G4 / 4f, C4 / 4f }, basAn = { 0.6f, 0.84f, 1.02f, 1.2f, 1.38f };
-            for (int i = 0; i < bas.Length; i++) s.Tel(basAn[i], bas[i], i < 4 ? 0.2f : 0.9f, 1.1f, 800f);
-            s.Zil(1.62f, 2093f, 1.1f, 0.34f);
-            Kase(s, 2.1f, 1.15f);   // memur en sonda damgayı vurur
-            return s.Oda(0.16f, 0.04f).Yuksek(45f).Alcak(7500f).Bitir(0.88f, 1.4f);
-        });
 
         Ekle(SesAdi.Olmadi, 2, 0.55f, 0.52f, 0f, 0.1f, (c, s) => s
             .Tel(0f, E4, 0.12f, 0.8f, 1500f).Cisim(0f, new[] { 165f, 330f, 700f }, new[] { 1f, 0.7f, 0.4f }, new[] { 0.05f, 0.04f, 0.02f }, 0.003f, 2500f, 0.5f)

@@ -41,6 +41,8 @@ public class CizgiRomanVerisi : ScriptableObject
         [Tooltip("Ondan sonra bekleme (sn).")]
         public float gecikme;
         public float duzey = 1f, perde = 1f;
+        [Tooltip("Sesin kaçıncı çeşidi çalsın; 0 ise rastgele.")]
+        public int cesit;
     }
 
     [Serializable]

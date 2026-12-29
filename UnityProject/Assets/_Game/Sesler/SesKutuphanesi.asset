@@ -120,18 +120,6 @@ MonoBehaviour:
     duzey: 0.5
     perdeOynamasi: 0
     enAzAra: 0.15
-  - ad: 7
-    klipler:
-    - {fileID: 8300000, guid: 724e360174390d54698b1add85b42ccc, type: 3}
-    duzey: 0.58
-    perdeOynamasi: 0
-    enAzAra: 0.3
-  - ad: 8
-    klipler:
-    - {fileID: 8300000, guid: 9474ad9b615920f498d8b8b35adc4b74, type: 3}
-    duzey: 0.64
-    perdeOynamasi: 0
-    enAzAra: 0.5
   - ad: 9
     klipler:
     - {fileID: 8300000, guid: 2655ea1b3341ebf438c0fc9c664d3719, type: 3}
@@ -560,12 +548,6 @@ MonoBehaviour:
     duzey: 0.43350375
     perdeOynamasi: 0.03
     enAzAra: 0.3
-  - ad: 68
-    klipler:
-    - {fileID: 8300000, guid: cb883bb39fcf4b740934e01ade14f924, type: 3}
-    duzey: 0.28916043
-    perdeOynamasi: 0
-    enAzAra: 0.5
   - ad: 69
     klipler:
     - {fileID: 8300000, guid: addc88afa26f74545b2be4c0e44f292e, type: 3}
@@ -956,13 +938,6 @@ MonoBehaviour:
     duzey: 0.20812544
     perdeOynamasi: 0
     enAzAra: 0
-  - ad: 121
-    klipler:
-    - {fileID: 8300000, guid: dc875c0966e6af2408e81046f7b0f8b6, type: 3}
-    - {fileID: 8300000, guid: 974273dc5bd729849af983943ede688e, type: 3}
-    duzey: 0.22897477
-    perdeOynamasi: 0
-    enAzAra: 0.3
   - ad: 122
     klipler:
     - {fileID: 8300000, guid: ce97de6173f1a8b4dbafa72944101b2f, type: 3}
@@ -1813,6 +1788,32 @@ MonoBehaviour:
     duzey: 0.7174754
     perdeOynamasi: 0.03
     enAzAra: 0
+  - ad: 8
+    klipler:
+    - {fileID: 8300000, guid: 2916a453abbfc2c428cb035c27ca92e3, type: 3}
+    duzey: 0.30306122
+    perdeOynamasi: 0
+    enAzAra: 0.5
+  - ad: 7
+    klipler:
+    - {fileID: 8300000, guid: ed45e470fb55f9d42aa31d4d4edd8aad, type: 3}
+    duzey: 0.5121048
+    perdeOynamasi: 0
+    enAzAra: 0.3
+  - ad: 68
+    klipler:
+    - {fileID: 8300000, guid: 6ddb66ffc8c3994429b272953795a456, type: 3}
+    - {fileID: 8300000, guid: eeccb6f10ba594d4ab0632adca92daae, type: 3}
+    duzey: 0.2828941
+    perdeOynamasi: 0.02
+    enAzAra: 0.5
+  - ad: 121
+    klipler:
+    - {fileID: 8300000, guid: b0b8524152e46474d85dc389d5335388, type: 3}
+    - {fileID: 8300000, guid: 119aaea10cf8da447b0bc51359c5121d, type: 3}
+    duzey: 0.24325424
+    perdeOynamasi: 0
+    enAzAra: 0.3
   muzikler:
   - {fileID: 8300000, guid: 827440e99f23d26419b3f1645be81ce2, type: 3}
   - {fileID: 8300000, guid: 1cf120dee695cd643bcc8115411a5d3d, type: 3}

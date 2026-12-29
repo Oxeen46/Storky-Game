@@ -53,7 +53,8 @@ MonoBehaviour:
         yazi: 0
         gecikme: 0
         duzey: 1
-        perde: 1
+        perde: 0.97
+        cesit: 2
     - ad: M3b_02
       yer:
         serializedVersion: 2

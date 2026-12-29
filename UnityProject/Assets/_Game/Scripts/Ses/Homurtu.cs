@@ -52,7 +52,7 @@ public static class Homurtu
         if (!Regex.IsMatch(metin, @"\p{L}")) return;        // "..." sessizdir
         (SesAdi ses, float perde) = kisi != null && kisiler.TryGetValue(kisi, out var bulunan) ? bulunan : (SesAdi.HomurtuErkek, 1f);
 
-        int boy = metin.Length, klip = metin.Contains("?!") ? 5 : metin.EndsWith("?") ? 3 : metin.EndsWith("!") ? boy < 14 ? 5 : 4 : boy < 24 ? 0 : boy < 65 ? 1 : 2;
+        int boy = metin.Length, klip = metin.Contains("?!") || boy < 8 && metin.EndsWith("-") ? 5 : metin.EndsWith("?") ? 3 : metin.EndsWith("!") ? boy < 14 ? 5 : 4 : boy < 24 ? 0 : boy < 65 ? 1 : 2;
         if (ses == SesAdi.Nida || ses == SesAdi.OrdekYavrusu) { if (ses == sonSes && klip == sonKlip) klip = yedek[klip]; }
         else
         {

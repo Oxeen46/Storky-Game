@@ -310,7 +310,7 @@ public class CizgiRoman : MonoBehaviour
     static void SesleriCal(PanelOgesi p, int yazi, float gecikme)
     {
         foreach (CizgiRomanVerisi.PanelSesi s in p.veri.sesler)
-            if (s.yazi == yazi) SesCalar.Cal(s.ad, s.duzey, s.perde, gecikme + s.gecikme, menu: true);
+            if (s.yazi == yazi) SesCalar.Cal(s.ad, s.duzey, s.perde, gecikme + s.gecikme, menu: true, cesit: s.cesit - 1);
     }
 
     // Sıradaki yazıyı ve onunla birlikte gelenleri açar

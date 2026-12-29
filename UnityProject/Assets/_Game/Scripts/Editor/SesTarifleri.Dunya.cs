@@ -345,8 +345,6 @@ public static partial class SesTarifleri
 
     static void CizgiRoman()
     {
-        // "?!": yanlış tuşa basılmış iki tel, havada kalır
-        Yeni(SesAdi.Saskinlik, 2, 0.4f, eylem, 0f, 0.3f, (c, s) => s.Tel(0f, 330f, 0.09f, 0.8f, 1100f).Tel(0.075f, c == 0 ? 466f : 494f, 0.22f, 1f, 1100f).Cisim(0f, new[] { 200f, 380f }, new[] { 1f, 0.7f }, new[] { 0.04f, 0.03f }, 0.003f, 1800f, 0.4f).Oda(0.12f, 0.024f).Yuksek(140f).Alcak(1600f));
         // "...": duvar saatinin iki tıkı
         Yeni(SesAdi.Sessizlik, 1, 0.95f, fisilti, 0f, 1f, (c, s) =>
         {
