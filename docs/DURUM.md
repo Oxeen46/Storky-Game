@@ -20,7 +20,8 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 ## Sıradaki işler
 
-0. **Görev tasarımı:** her görevin oynanış raporu `Others/Storky-Others/GERİ BİLDİRİMLER/Gorev Tasarim Raporu (Oturum 51).txt`de. Hiçbiri düzeltilmedi; hangilerinin yapılacağını Safa seçecek.
+0. **Oturum 52'nin işi: Safa'nın test notlarını düzeltmek.** Liste `Others/Storky-Others/GERİ BİLDİRİMLER/Oturum 52 Duzeltme Listesi.md`de: test paneli, dört mini oyun, dalgalar, Görev 2–10, *Omar's Dare* ve Türkçe dil. Önce listenin "Safa'ya sorulacaklar" bölümündeki dört soru sorulur. Hiçbiri henüz düzeltilmedi.
+   - **Görev tasarımı:** her görevin oynanış raporu `Others/Storky-Others/GERİ BİLDİRİMLER/Gorev Tasarim Raporu (Oturum 51).txt`de. Hiçbiri düzeltilmedi; hangilerinin yapılacağını Safa seçecek.
 1. **Mini harita ve büyük haritanın yenilenmesi** (Safa, Oturum 51: sıradaki iş). Fikirler `Others/Storky-Others/GorevTasarimi/Kaynak/istekler.md`'de.
 2. **Uçuş dengesi** (haritadan hemen sonra): düz süzülme, burun kaldırınca hız kaybı, Canberk'in notları. Safa'nın Build 5 notlarından henüz yapılmayanlar da burada: A basılı tutulunca sürekli çırpma (7.3), R2'ye basınca aşağı hızlanma (7.4).
 3. **Sonraya kalanlar** (Safa, Oturum 51): Safa'nın Görev 5–10 ve yan görevleri oynaması; yeni build'in performansı.
