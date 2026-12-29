@@ -300,7 +300,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 022dcb2caf138a143b050a474a650c1e, type: 3}
     - {fileID: 8300000, guid: c835b7c77e436e745aacb567b1e1af82, type: 3}
     - {fileID: 8300000, guid: 67b44766f894ea9469cd18c3448af142, type: 3}
-    duzey: 0.30761176
+    duzey: 0.08697646
     perdeOynamasi: 0.05
     enAzAra: 0.09
   - ad: 33
@@ -363,7 +363,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 16d827a38bec6454e8e870bcf47301af, type: 3}
     - {fileID: 8300000, guid: 517de67e0fe46d8458a25da1a736c85d, type: 3}
     - {fileID: 8300000, guid: cb2f359284fcb6649a2f326bccff30f7, type: 3}
-    duzey: 0.14566782
+    duzey: 0.13242349
     perdeOynamasi: 0.04
     enAzAra: 0.5
   - ad: 40
@@ -372,7 +372,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: d7ad9fe2086db534d9436889f057c5f3, type: 3}
     - {fileID: 8300000, guid: 1641e39eba6587944b441d569a6e9611, type: 3}
     - {fileID: 8300000, guid: ce82058eef1659442aee1e922aee688b, type: 3}
-    duzey: 0.20477064
+    duzey: 0.23080571
     perdeOynamasi: 0.05
     enAzAra: 0.25
   - ad: 41
@@ -431,7 +431,7 @@ MonoBehaviour:
   - ad: 48
     klipler:
     - {fileID: 8300000, guid: b6e95c39a76a9374596f95b13fd7984d, type: 3}
-    duzey: 0.062265743
+    duzey: 0.069525674
     perdeOynamasi: 0
     enAzAra: 0
   - ad: 49
@@ -453,7 +453,7 @@ MonoBehaviour:
     klipler:
     - {fileID: 8300000, guid: 0e5a9f0dd2800a74fbabac97217d27ef, type: 3}
     - {fileID: 8300000, guid: 1736f8f28692054499b1e407c6004646, type: 3}
-    duzey: 0.20949955
+    duzey: 0.22582377
     perdeOynamasi: 0.02
     enAzAra: 0.4
   - ad: 52
@@ -528,7 +528,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 8a34581a2009c164ab06b61fed300a26, type: 3}
     - {fileID: 8300000, guid: 7672a8fa67012b54e9dc3bdcc31d2347, type: 3}
     - {fileID: 8300000, guid: cf19cae866b08e04d8752c08086f7620, type: 3}
-    duzey: 0.28784475
+    duzey: 0.19051227
     perdeOynamasi: 0.03
     enAzAra: 0.3
   - ad: 62
@@ -599,7 +599,7 @@ MonoBehaviour:
     klipler:
     - {fileID: 8300000, guid: b558634d2d64cc949a1382ca8c609595, type: 3}
     - {fileID: 8300000, guid: a9c191793ee018b4b846dc4135a22ede, type: 3}
-    duzey: 0.3109526
+    duzey: 0.42818758
     perdeOynamasi: 0
     enAzAra: 0.2
   - ad: 72
@@ -651,7 +651,7 @@ MonoBehaviour:
   - ad: 78
     klipler:
     - {fileID: 8300000, guid: de0a089b7b163634784fcc20ed4444ee, type: 3}
-    duzey: 0.40823922
+    duzey: 0.20120914
     perdeOynamasi: 0
     enAzAra: 0
   - ad: 79
@@ -680,7 +680,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 9185f12185d471843ba582cf0ef4f330, type: 3}
     - {fileID: 8300000, guid: d257889359f5b784399491264743c311, type: 3}
     - {fileID: 8300000, guid: fd6d6caf52a165440906a145fe4cf79e, type: 3}
-    duzey: 0.16415466
+    duzey: 0.4018817
     perdeOynamasi: 0.04
     enAzAra: 0.3
   - ad: 83
@@ -776,14 +776,14 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 2d9f5ef465028244e8d7a2b16fc9c7d7, type: 3}
     - {fileID: 8300000, guid: 4e6240363a5f1174dbbec49add355986, type: 3}
     - {fileID: 8300000, guid: eb29125448135be498d23a87bc7d6116, type: 3}
-    duzey: 0.3349494
+    duzey: 0.31896833
     perdeOynamasi: 0.03
     enAzAra: 0.2
   - ad: 96
     klipler:
     - {fileID: 8300000, guid: 764170f305a231442a032339c1d034bb, type: 3}
     - {fileID: 8300000, guid: 46266ed8308ca424b8cb00f9fa4c03d1, type: 3}
-    duzey: 0.1616199
+    duzey: 0.37634265
     perdeOynamasi: 0.03
     enAzAra: 0.3
   - ad: 97
@@ -882,7 +882,7 @@ MonoBehaviour:
     klipler:
     - {fileID: 8300000, guid: db456a2c1ff0a2942bb9b255e283c87d, type: 3}
     - {fileID: 8300000, guid: 79da74a0f45377e41877065c742e47a5, type: 3}
-    duzey: 0.32319558
+    duzey: 0.3250057
     perdeOynamasi: 0.03
     enAzAra: 0.3
   - ad: 110
@@ -904,7 +904,7 @@ MonoBehaviour:
   - ad: 112
     klipler:
     - {fileID: 8300000, guid: ebb43049d763f7c47918198525263a82, type: 3}
-    duzey: 0.14329115
+    duzey: 0.13166612
     perdeOynamasi: 0
     enAzAra: 0
   - ad: 113
@@ -920,7 +920,7 @@ MonoBehaviour:
     klipler:
     - {fileID: 8300000, guid: c830dc85e08a8894da2679ca0d7392d3, type: 3}
     - {fileID: 8300000, guid: 8545d7fc0523b564e8143200bec5ae81, type: 3}
-    duzey: 0.23354478
+    duzey: 0.27606392
     perdeOynamasi: 0.03
     enAzAra: 0.3
   - ad: 115
@@ -954,7 +954,7 @@ MonoBehaviour:
     klipler:
     - {fileID: 8300000, guid: f8714dbebe864f44395a787f303b1c2e, type: 3}
     - {fileID: 8300000, guid: 36534a9d9c993534f8f5e959c453a225, type: 3}
-    duzey: 0.17982768
+    duzey: 0.21473674
     perdeOynamasi: 0.03
     enAzAra: 0.3
   - ad: 119
@@ -1011,7 +1011,7 @@ MonoBehaviour:
   - ad: 127
     klipler:
     - {fileID: 8300000, guid: 54af47b3a8e94bd47bca6c8604e5533d, type: 3}
-    duzey: 0.2582909
+    duzey: 0.14963229
     perdeOynamasi: 0
     enAzAra: 0.4
   - ad: 128
@@ -1041,7 +1041,7 @@ MonoBehaviour:
   - ad: 132
     klipler:
     - {fileID: 8300000, guid: 78c1743fb7c3c454cb65eef7d38728c2, type: 3}
-    duzey: 0.40732333
+    duzey: 0.26571885
     perdeOynamasi: 0
     enAzAra: 0
   - ad: 133
@@ -1056,7 +1056,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 555c155b96c21fa43890a81d466ffabc, type: 3}
     - {fileID: 8300000, guid: 682f2ff1c826dc14cae1f48ebafd39cc, type: 3}
     - {fileID: 8300000, guid: 3cac35d0ba3a94b4c817c46b0cdff2cc, type: 3}
-    duzey: 0.21770673
+    duzey: 0.21417476
     perdeOynamasi: 0.05
     enAzAra: 1.5
   - ad: 135
@@ -1087,13 +1087,13 @@ MonoBehaviour:
   - ad: 138
     klipler:
     - {fileID: 8300000, guid: 8c973e51ce57f4f43bd47fdd5f495fe9, type: 3}
-    duzey: 0.18266885
+    duzey: 0.12015526
     perdeOynamasi: 0
     enAzAra: 0
   - ad: 139
     klipler:
     - {fileID: 8300000, guid: 4dfd4cff893bb6e458cbb932fd4cb97f, type: 3}
-    duzey: 0.21123375
+    duzey: 0.15902118
     perdeOynamasi: 0
     enAzAra: 0
   - ad: 140
@@ -1108,7 +1108,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 8745b79bd82e65444bb70f287cb21155, type: 3}
     - {fileID: 8300000, guid: 006bcd6e0c3f6504a9b41a6c565b8b7a, type: 3}
     - {fileID: 8300000, guid: 4a4fe1f51ccffe1408fd736d1e508131, type: 3}
-    duzey: 0.097171456
+    duzey: 0.1599383
     perdeOynamasi: 0.05
     enAzAra: 0.5
   - ad: 142
