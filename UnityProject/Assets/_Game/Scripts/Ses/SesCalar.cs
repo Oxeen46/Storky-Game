@@ -19,8 +19,10 @@ public static class SesCalar
     // Test: son çalan sesler (Play denemesi ve ses kaydı okur)
     public static event System.Action<SesAdi, AudioClip, float, float> Caldi;
 
-    public static float EfektDuzeyi => OyunAyarlari.Sayi(OyunAyarlari.Ayar.SesEfekt) / 100f;
-    static float KonusmaDuzeyi => OyunAyarlari.Sayi(OyunAyarlari.Ayar.SesKonusma) / 100f;
+    public static float EfektDuzeyi => OyunAyarlari.Kazanc(OyunAyarlari.Ayar.SesEfekt);
+    // Konuşma eskisinin yarısıdır (Safa, Oturum 53): genel %80 kısma ile birlikte 0,5
+    const float konusmaKisma = 0.625f;
+    static float KonusmaDuzeyi => OyunAyarlari.Kazanc(OyunAyarlari.Ayar.SesKonusma) * konusmaKisma;
     public static float Duzey(SesAdi ad) => kutuphane != null && kutuphane.Bul(ad) is SesKutuphanesi.Kayit k ? k.duzey : 0f;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -155,7 +157,7 @@ public static class SesCalar
         s.Stop();
         s.ignoreListenerPause = menu;
         s.clip = klip;
-        s.volume = k.duzey * KonusmaDuzeyi;
+        s.volume = Mathf.Clamp01(k.duzey * KonusmaDuzeyi);
         s.pitch = perde * Random.Range(1f - k.perdeOynamasi, 1f + k.perdeOynamasi);
         agizSonu[agiz] = Time.unscaledTime + gecikme + enCok;
         if (gecikme > 0f) s.PlayDelayed(gecikme); else s.Play();

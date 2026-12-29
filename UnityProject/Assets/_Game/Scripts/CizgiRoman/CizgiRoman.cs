@@ -175,7 +175,7 @@ public class CizgiRoman : MonoBehaviour
         Goster(ilk, true);
     }
 
-    static float MuzikSesi => OyunAyarlari.Sayi(OyunAyarlari.Ayar.SesMuzik) / 100f;
+    static float MuzikSesi => OyunAyarlari.Kazanc(OyunAyarlari.Ayar.SesMuzik);
 
     void MuzikBaslat()
     {

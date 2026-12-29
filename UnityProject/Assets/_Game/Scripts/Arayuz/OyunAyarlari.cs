@@ -52,7 +52,7 @@ public static class OyunAyarlari
     {
         new Tanim(14, 30, 20), new Tanim(50, 80, 60, 1f, "°"), new Tanim(0, 20, 20), new Tanim(0, 18, 9, 2.5f, "°"), new Tanim(0, 1, 1),
         new Tanim(2, 60, 20), new Tanim(4, 40, 20), new Tanim(0, 1, 0), new Tanim(0, 1, 0), new Tanim(0, 1, 1),
-        new Tanim(0, 20, 20), new Tanim(0, 20, 20), new Tanim(0, 20, 20), new Tanim(0, 20, 20),
+        new Tanim(0, 20, 10), new Tanim(0, 20, 10), new Tanim(0, 20, 10), new Tanim(0, 20, 10),
         new Tanim(0, 1, 1), new Tanim(0, 1, 0),
     };
     static readonly int[] degerler = new int[tanimlar.Length];
@@ -62,6 +62,9 @@ public static class OyunAyarlari
     public static bool Acik(Ayar a) => degerler[(int)a] == 1;
     // Görünen sayı ve varsayılana oranı
     public static float Sayi(Ayar a) => degerler[(int)a] * tanimlar[(int)a].carpan;
+    // Ses ayarlarının kazancı: %50 olağan düzeydir, üstü yükseltme payıdır (Safa, Oturum 53)
+    public static float Kazanc(Ayar a) => Sayi(a) / 50f;
+    const float genelKisma = 0.8f;      // bütün oyun %20 kısık (Safa, Oturum 53)
     public static float Oran(Ayar a) => (float)degerler[(int)a] / tanimlar[(int)a].varsayilan;
 
     // Diske menü kapanırken yazılır (Kaydet); kaydırıcı sürüklenirken her adımda yazılmaz
@@ -70,7 +73,7 @@ public static class OyunAyarlari
         Tanim t = tanimlar[(int)a];
         degerler[(int)a] = Mathf.Clamp(deger, t.enAz, t.enCok);
         PlayerPrefs.SetInt("Ayar_" + a, degerler[(int)a]);
-        if (a == Ayar.SesGenel) AudioListener.volume = Sayi(a) / 100f;
+        if (a == Ayar.SesGenel) AudioListener.volume = Kazanc(a) * genelKisma;
     }
 
     public static void Varsayilan(Ayar a) => Ver(a, tanimlar[(int)a].varsayilan);
@@ -211,8 +214,9 @@ public static class OyunAyarlari
         FpsAyrinti = PlayerPrefs.GetInt(fpsAyrintiAnahtari, 0) == 1;
         FpsSiniri = FpsDuzelt(PlayerPrefs.GetInt(fpsAnahtari, varsayilanFps));
         KareHiziUygula();
+        SesOlceginiTasi();
         for (int i = 0; i < tanimlar.Length; i++) degerler[i] = Mathf.Clamp(PlayerPrefs.GetInt("Ayar_" + (Ayar)i, tanimlar[i].varsayilan), tanimlar[i].enAz, tanimlar[i].enCok);
-        AudioListener.volume = Sayi(Ayar.SesGenel) / 100f;
+        AudioListener.volume = Kazanc(Ayar.SesGenel) * genelKisma;
         EkranAc();
         // Test derlemesinde L3 + R3 Unity'nin hata ayıklama ekranını açmasın (Safa, Oturum 46)
         UnityEngine.Rendering.DebugManager.instance.enableRuntimeUI = false;
@@ -220,6 +224,17 @@ public static class OyunAyarlari
         UnityEditor.EditorApplication.playModeStateChanged -= EditordeGeriAl;
         UnityEditor.EditorApplication.playModeStateChanged += EditordeGeriAl;
 #endif
+    }
+
+    // Eski kayıtta %100 olağan düzeydi, şimdi %50: kaydedilmiş ses ayarları bir kez yarıya iner, duyulan düzey değişmez
+    static void SesOlceginiTasi()
+    {
+        const string anahtar = "Ayar_SesOlcegi";
+        if (PlayerPrefs.GetInt(anahtar, 0) == 1) return;
+        foreach (Ayar a in new[] { Ayar.SesGenel, Ayar.SesMuzik, Ayar.SesEfekt, Ayar.SesKonusma })
+            if (PlayerPrefs.HasKey("Ayar_" + a)) PlayerPrefs.SetInt("Ayar_" + a, (PlayerPrefs.GetInt("Ayar_" + a) + 1) / 2);
+        PlayerPrefs.SetInt(anahtar, 1);
+        PlayerPrefs.Save();
     }
 
     // Seçimler (hemen uygulanır ve kaydedilir)

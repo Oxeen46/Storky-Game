@@ -27,6 +27,8 @@ public partial class SesUretici
         (SesAdi.OrtamKanyon, -39f, 0f, 0f, true), (SesAdi.OrtamKale, -39f, 0f, 0f, true), (SesAdi.OrtamFabrika, -38f, 0f, 0f, true),
         (SesAdi.HomurtuStorky, -26f, 0.03f, 0f, false), (SesAdi.HomurtuOmar, -26f, 0.03f, 0f, false), (SesAdi.HomurtuJanice, -26f, 0.03f, 0f, false), (SesAdi.HomurtuSimone, -26f, 0.03f, 0f, false),
         (SesAdi.HomurtuErkek, -26f, 0.03f, 0f, false), (SesAdi.HomurtuKadin, -26f, 0.03f, 0f, false), (SesAdi.HomurtuCocuk, -27f, 0.03f, 0f, false), (SesAdi.Nida, -26f, 0.04f, 0f, false),
+        (SesAdi.HomurtuErkek2, -26f, 0.03f, 0f, false), (SesAdi.HomurtuErkek3, -26f, 0.03f, 0f, false), (SesAdi.HomurtuKadin2, -26f, 0.03f, 0f, false), (SesAdi.HomurtuKadin3, -26f, 0.03f, 0f, false),
+        (SesAdi.HomurtuCocuk2, -27f, 0.03f, 0f, false),
     };
 
     // Yalnızca hazır sesleri yeniler; kodla üretilenlere dokunmaz (dz: tablodaki düzeyler geri gelsin)

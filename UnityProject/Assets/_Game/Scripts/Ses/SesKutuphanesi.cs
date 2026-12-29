@@ -24,7 +24,8 @@ public enum SesAdi
     DomatesIsabet, TubaNota, TubaInleme, SandikCikis, DegirmenFren, DegirmenDonus, SuruKalkis, SuruUcus, SeyirciAlkis, SeyirciOoo, GokYirtilma, KovaSu,
     OrtamDeniz, OrtamKiyi, OrtamLiman, OrtamKir, OrtamKusKasabasi, OrtamVillamar, OrtamGece, OrtamKanyon, OrtamKale, OrtamFabrika,
     Cesme, Nehir, CocukOyunu, MartiSesi, Horoz, BebekGulme, BebekSaskin, BebekAglama,
-    HomurtuStorky, HomurtuOmar, HomurtuJanice, HomurtuSimone, HomurtuErkek, HomurtuKadin, HomurtuCocuk, Nida
+    HomurtuStorky, HomurtuOmar, HomurtuJanice, HomurtuSimone, HomurtuErkek, HomurtuKadin, HomurtuCocuk, Nida,
+    HomurtuErkek2, HomurtuErkek3, HomurtuKadin2, HomurtuKadin3, HomurtuCocuk2
 }
 
 // Efektlerin klipleri ve çalma ayarları. Klipler kodla üretilir (Editor/SesUretici.cs); düzeyler burada elle değiştirilebilir.

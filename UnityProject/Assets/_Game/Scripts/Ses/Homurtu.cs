@@ -4,23 +4,23 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 
 // Bütün konuşmalar homurtudur (Safa, Oturum 52): balon ya da altyazı başına bir homurtu, kişiye sabit ses. Sözcük duyulmaz.
-// Her sesin altı klibi sırayla: kısa, orta, uzun, soru, kızgın, şaşkın. Klip metnin boyuna ve noktalamasına göre seçilir.
+// Her sesin üç söyleyişi vardır (Ses/Araclar/homurtu_cesit.py üretir); her söyleyişin altı klibi sırayla: kısa, orta, uzun, soru, kızgın, şaşkın. Klip metnin boyuna ve noktalamasına göre seçilir.
 public static class Homurtu
 {
     // Kişi (metin anahtarındaki "kisi." ya da resimdeki "Yuz_" sonrası), sesi ve perdesi. Listede olmayan ortak erkek sesiyle konuşur
     static readonly Dictionary<string, (SesAdi ses, float perde)> kisiler = new Dictionary<string, (SesAdi, float)>(StringComparer.OrdinalIgnoreCase)
     {
         ["storky"] = (SesAdi.HomurtuStorky, 1f), ["omar"] = (SesAdi.HomurtuOmar, 1f), ["janice"] = (SesAdi.HomurtuJanice, 1f),
-        ["simone"] = (SesAdi.HomurtuSimone, 1f), ["mufettis"] = (SesAdi.HomurtuSimone, 0.9f), ["postaci"] = (SesAdi.HomurtuSimone, 0.95f),
-        ["rakip"] = (SesAdi.HomurtuErkek, 1.04f), ["baba"] = (SesAdi.HomurtuErkek, 0.95f), ["baba1"] = (SesAdi.HomurtuErkek, 0.92f), ["baba2"] = (SesAdi.HomurtuErkek, 1.06f),
-        ["iskelemarti"] = (SesAdi.HomurtuErkek, 1.08f), ["marti"] = (SesAdi.HomurtuErkek, 1.08f), ["yanki"] = (SesAdi.HomurtuErkek, 0.8f), ["gus"] = (SesAdi.HomurtuErkek, 0.88f),
-        ["degirmenci"] = (SesAdi.HomurtuErkek, 0.93f), ["yeniKurye"] = (SesAdi.HomurtuErkek, 1.1f), ["percy"] = (SesAdi.HomurtuErkek, 1.07f), ["cormac"] = (SesAdi.HomurtuErkek, 0.86f),
-        ["guvercin"] = (SesAdi.HomurtuErkek, 1.1f), ["liman"] = (SesAdi.HomurtuErkek, 0.9f), ["bianchi"] = (SesAdi.HomurtuErkek, 0.97f),
+        ["simone"] = (SesAdi.HomurtuSimone, 1f), ["mufettis"] = (SesAdi.HomurtuKadin3, 0.95f), ["postaci"] = (SesAdi.HomurtuErkek, 1.06f),
+        ["rakip"] = (SesAdi.HomurtuErkek3, 1f), ["baba"] = (SesAdi.HomurtuErkek, 0.97f), ["baba1"] = (SesAdi.HomurtuErkek2, 1f), ["baba2"] = (SesAdi.HomurtuErkek3, 0.94f),
+        ["iskelemarti"] = (SesAdi.HomurtuErkek3, 1.08f), ["marti"] = (SesAdi.HomurtuErkek, 1.1f), ["yanki"] = (SesAdi.HomurtuErkek2, 0.88f), ["gus"] = (SesAdi.HomurtuErkek2, 0.95f),
+        ["degirmenci"] = (SesAdi.HomurtuErkek2, 1.07f), ["yeniKurye"] = (SesAdi.HomurtuErkek3, 1.1f), ["percy"] = (SesAdi.HomurtuErkek, 1.08f), ["cormac"] = (SesAdi.HomurtuErkek2, 0.92f),
+        ["guvercin"] = (SesAdi.HomurtuErkek3, 1.12f), ["liman"] = (SesAdi.HomurtuErkek2, 1.03f), ["bianchi"] = (SesAdi.HomurtuErkek, 0.93f),
         ["tubaci"] = (SesAdi.HomurtuOmar, 1.12f), ["kaptan"] = (SesAdi.HomurtuOmar, 0.95f), ["alder"] = (SesAdi.HomurtuOmar, 1.05f), ["rossi"] = (SesAdi.HomurtuOmar, 1.08f),
-        ["timmyAnne"] = (SesAdi.HomurtuKadin, 1f), ["anne"] = (SesAdi.HomurtuKadin, 0.96f), ["rosa"] = (SesAdi.HomurtuKadin, 0.94f), ["lucia"] = (SesAdi.HomurtuKadin, 1.04f),
-        ["edna"] = (SesAdi.HomurtuKadin, 0.86f), ["ordek"] = (SesAdi.HomurtuKadin, 0.92f), ["anneOrdek"] = (SesAdi.HomurtuKadin, 0.92f), ["kaz"] = (SesAdi.HomurtuKadin, 0.9f),
-        ["hoopla"] = (SesAdi.HomurtuKadin, 1.08f), ["turist"] = (SesAdi.HomurtuKadin, 1.1f), ["gorevli"] = (SesAdi.HomurtuKadin, 1.02f),
-        ["timmy"] = (SesAdi.HomurtuCocuk, 0.97f), ["arkadas"] = (SesAdi.HomurtuCocuk, 1.05f), ["kiz"] = (SesAdi.HomurtuCocuk, 1.05f), ["pip"] = (SesAdi.HomurtuCocuk, 0.92f),
+        ["timmyAnne"] = (SesAdi.HomurtuKadin, 1f), ["anne"] = (SesAdi.HomurtuKadin2, 0.96f), ["rosa"] = (SesAdi.HomurtuKadin2, 0.92f), ["lucia"] = (SesAdi.HomurtuKadin2, 1.04f),
+        ["edna"] = (SesAdi.HomurtuKadin3, 0.9f), ["ordek"] = (SesAdi.HomurtuKadin3, 1.04f), ["anneOrdek"] = (SesAdi.HomurtuKadin3, 1.04f), ["kaz"] = (SesAdi.HomurtuKadin3, 0.97f),
+        ["hoopla"] = (SesAdi.HomurtuKadin2, 1.08f), ["turist"] = (SesAdi.HomurtuKadin, 1.1f), ["gorevli"] = (SesAdi.HomurtuKadin, 1.02f),
+        ["timmy"] = (SesAdi.HomurtuCocuk, 0.97f), ["arkadas"] = (SesAdi.HomurtuCocuk2, 0.97f), ["kiz"] = (SesAdi.HomurtuCocuk2, 1.03f), ["pip"] = (SesAdi.HomurtuCocuk, 0.92f),
         ["ev"] = (SesAdi.Nida, 0.95f), ["komsu"] = (SesAdi.Nida, 1f), ["yavru"] = (SesAdi.OrdekYavrusu, 0.95f), ["ordekYavrusu"] = (SesAdi.OrdekYavrusu, 1f),
     };
     static readonly HashSet<string> sessizler = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "not", "kuslar" };
@@ -36,6 +36,7 @@ public static class Homurtu
     static readonly int[] yedek = { 1, 2, 1, 0, 5, 4 };     // aynı klip art arda gelince bunun yerine çalan
     static readonly Regex etiket = new Regex("<[^>]*>");
     static SesAdi sonSes;
+    const int klipSayisi = 6, soyleyis = 3;
     static int sonKlip = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -52,7 +53,14 @@ public static class Homurtu
         (SesAdi ses, float perde) = kisi != null && kisiler.TryGetValue(kisi, out var bulunan) ? bulunan : (SesAdi.HomurtuErkek, 1f);
 
         int boy = metin.Length, klip = metin.Contains("?!") ? 5 : metin.EndsWith("?") ? 3 : metin.EndsWith("!") ? boy < 14 ? 5 : 4 : boy < 24 ? 0 : boy < 65 ? 1 : 2;
-        if (ses == sonSes && klip == sonKlip) klip = yedek[klip];
+        if (ses == SesAdi.Nida || ses == SesAdi.OrdekYavrusu) { if (ses == sonSes && klip == sonKlip) klip = yedek[klip]; }
+        else
+        {
+            // Aynı söyleyiş art arda gelmez
+            int no = UnityEngine.Random.Range(0, soyleyis);
+            if (ses == sonSes && klip + no * klipSayisi == sonKlip) no = (no + 1) % soyleyis;
+            klip += no * klipSayisi;
+        }
         sonSes = ses;
         sonKlip = klip;
         SesCalar.Konus(ses, klip, perde, Mathf.Clamp(0.8f + boy * 0.05f, 1.1f, 4.5f), menu, gecikme);
