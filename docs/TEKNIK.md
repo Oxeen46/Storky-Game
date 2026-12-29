@@ -237,3 +237,12 @@ F4 / D-pad aşağı raporu kaldırılırken: `HataBildirimi.cs`, `HataNotlariPen
 - **Timeline ve uGUI** paketleri ara sahneler için durur. Play'e girişte kod yenilemesi açık kalır (Safa).
 - **Blender MCP** eski sürüm uyarısı verirse Safa eklentiyi günceller (`uvx mcp-for-blender install-addon`, sonra eklentiyi kapatıp açar).
 - **HIKAYE'de** düz metin "✅ Karar" ile çelişirse karar geçerlidir.
+
+## 9. Ses
+
+- **Yeni ses:** `SesAdi`'nın **sonuna** ad eklenir (sıra kayıtlıdır, araya girilmez), tarif `Scripts/Editor/SesTarifleri*.cs`'ye yazılır, Unity'de **Storky > Sesler > Hepsini yeniden üret**. Dosyalar, içe aktarma ayarı ve `Sesler/SesKutuphanesi.asset` kendiliğinden yenilenir; dosyalar elle değiştirilmez.
+- **Düzey:** tarife `gurluk` verilir, oyundaki düzey ondan hesaplanır. Ölçü kulağa göredir (A eğrisi, 180 Hz altı kesik, en gür 50 ms): fısıltı −37, dokunuş −32, eylem −28, olay −24, vurgu −21, döngü −31, ortam −40 dB. Sık çalan ses kısa, kısık ve pes olur.
+- **Çalma:** `SesCalar.Cal` (2D), `CalYer` (dünyada bir yer), `Dongu` + `Ayarla` + `Sustur` (süren ses), `MenuSesi` (menüde; genel onay sesinin yerine geçer). Denemede `SesCalar.Caldi` olayı çalan her sesi verir.
+- **Kendiliğinden bulunanlar:** `OrtamSesleri` ateş, bayrak, kovan, tekne, buhar, çan ve benzerini **prefab adının başından** tanır; adı değişen prefab susar. Kasabalıların adım, süpürge ve çapa anları ile leyleklerin gaga ve tüy anları klipten ölçülüp koda yazılmıştır; klip değişirse yeniden ölçülür.
+- **Adım zemini:** `StorkySesleri.AdimSesi`: su, ahşap (prefab adları), sonra arazinin palet satırı. Varlıkların çarpışması `Carpisma` adlı çocuktadır; ad üst nesneden okunur.
+- **Çizgi roman:** her panelin `sesler` listesi vardır; `yazi` −1 ise panelle, değilse o sıradaki yazıyla çalar.

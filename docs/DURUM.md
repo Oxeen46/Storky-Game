@@ -6,7 +6,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 ## Aşama
 
-**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa bütün ana görevleri ve mini oyunları oynadı; notları Oturum 52'de işlenecek. Ses efektleri oyunda (Oturum 52); müzik, konuşma sesleri ve mini harita yok.**
+**Bütün görevler oyunda (10 ana görev, 4 son, 16 yan görev, 40 emzik, 4 mini oyun, pano). Safa bütün ana görevleri ve mini oyunları oynadı; notları Oturum 52'de işlenecek. Kodla yapılan bütün ses efektleri oyunda (Oturum 52); ortam sesleri, konuşma homurtuları, müzik ve mini harita yok.**
 
 | Alan | Durum |
 | --- | --- |
@@ -16,7 +16,7 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 | Arayüz | Ana menü, saydam duraklatma ekranı (gruplu görev listesi, üzerinde durulanın özeti, şapkalar), Settings (Display, Audio, Controls, Camera), tuş değiştirme, How to Play, pano, test paneli (F6; son sürümde yok), konuşmada yüz resimleri, bütün tuşlar simgeyle, harita (işaret listesi ve tuşlarıyla; ışınlanmalı test sürümü). |
 | Karakterler | Adı olan 82 model ve 730 kalabalık modeli. Dünyada 835 canlı (678'i yerde, 157'si gökte; 243'ü yürüyor, 168'i sokak ağında kapıdan kapıya), fabrikada 5 leylek var. Mayor Rosa, Müfettiş ve rakip kurye görevleriyle görünür. |
 | Görevler | Hepsi oyunda ([HIKAYE](HIKAYE.md) bölüm 9–21, [ANLATIM](ANLATIM.md)). Oturum 50'de Safa'nın notlarıyla elden geçti; Safa on ana görevi Oturum 51'de oynadı; süre, zorluk ve akış notları düzeltme listesinde. |
-| Ses | 31 efekt oyunda, hepsi Unity içinde kodla üretildi (109 dosya, `Assets/_Game/Sesler/`). Safa'nın ilk dinleme notları işlendi (menü, kapı, fren, çizgi roman tuşu eklendi; adım, rüzgâr, kundak yumuşadı; tiz vuuş kalktı); ikinci dinlemesini bekliyor. Dinleme ve düzey: Unity menüsü **Storky > Sesler**. Ortam, homurtu, bebek ve müzik yok. |
+| Ses | 146 efekt Unity içinde kodla üretildi (403 dosya, `Assets/_Game/Sesler/`) ve yerlerine bağlandı: Storky, kasabalılar, dünya, görevler, mini oyunlar, menü, çizgi roman ([TEKNIK](TEKNIK.md) bölüm 9). Yalnızca `KayitYapildi` çalmıyor (oyunda kayıt simgesi yok). **Safa'nın dinleyip seçmesini bekliyor.** Ortam sesleri, hayvanlar, bebek, homurtu ve müzik yok. |
 
 ## Sıradaki işler
 
@@ -31,9 +31,10 @@ Bu belge yalnızca bugünü anlatır: neredeyiz, sırada ne var, ne bekliyor. Ya
 
 1. **Görev ve hikâyenin oyuna bağlanması:** kuruldu; Safa'nın denemesi ve düzeltmeler kaldı.
 2. **Ses ve müzik** (Safa, Oturum 52: üretilen ve bulunan hiçbir sesi beğenmedi; efektler kodla yapılsın):
-   - **Efektler:** 31 ses oyunda. Tarifler `Scripts/Editor/SesTarifleri.cs`, sentez `SesSentezi.cs`, üretim ve dinleme penceresi `SesUretici.cs` (Storky > Sesler), çalma `Scripts/Ses/`. Safa'nın notuna göre tarif değişir, "Hepsini yeniden üret" ile dosyalar yenilenir. Düzey ham sese değil kulağa göre ölçülür (A eğrisi, 180 Hz altı kesik). Neon'un zayıf bulduğu: fren çırpışı ve kapı açılışı.
-   - **Yeni efekt listesi (müziksiz):** `Others/Storky-Others/Ses/Storky_Efekt_Listesi.html`; 170 eksik ses, her birinin yeri, çalma anı, süresi, gürlük ailesi, tarifi ya da fal isteği yazılı. Kaynağı `Ses/EfektListesi/*.txt`, sayfayı `kur.py` yazar. **Safa'nın bakışını bekliyor.** Önerilen sıra: 1. öncelikli 40 kod sesi ve bağlama işleri, 6 sesle fal denemesi (~0,25 $), sonra kalan fal sesleri (toplam ~5 $; kredi yok). Mirelo'nun ticari kullanım koşulu doğrulanmadı.
-   - Listede "kısılmalı" yazan 5 ses (Bildirim, Topla, Carpma, SuSiyirma, TermikRuzgar) Safa onaylarsa kısılacak.
+   - **Oyundaki sesler:** Safa `Others/Storky-Others/Ses/Storky_Oyundaki_Sesler.html` sayfasında dinleyip Değişsin ve Çıkar dediklerini yapıştıracak; tarif ona göre değişir. Sayfayı `Araclar/oyun_dinle.py` yeniler. Oyunda uzun deneme yapılmadı.
+   - **fal paketi:** `Ses/FalPaketi/Storky_Fal_Sesleri.zip` hazır, sesler bekleniyor. 1. aşama (deneme): 5 ses ve Storky'nin homurtusu üç yöntemle, ~0,6 $. 2. aşama: homurtu dışındaki 44 ses, ~4,2 $; yalnızca Safa devam deyince. Sesler gelince `uv run Araclar/fal_dinle.py <klasör ya da zip>` işler ve dinleme sayfasını kurar. Mirelo'nun ticari kullanım koşulu doğrulanmadı.
+   - **Homurtu** (Safa, Oturum 52): bütün konuşmalar homurtu olacak; sözcük duyulmaz, ağız kapalı, cümle melodili. Balon başına tek homurtu, kişiye sabit ses. Yöntem seçilince bütün kişiler üretilir ve oyuna çalıcı yazılır.
+   - **Liste:** `Ses/Storky_Efekt_Listesi.html` (kaynağı `Ses/EfektListesi/*.txt`, sayfayı `kur.py` yazar).
    - **Müzik:** Gemini bırakıldı, hazır parçalar da beğenilmedi; yönü Safa'yla konuşulacak.
    - KARARLAR "Ses üretimi" satırı eski (fal ve Gemini); Safa'nın onayıyla güncellenecek.
    - Eski denemeler `Others/Storky-Others/Ses/` içinde.
