@@ -111,6 +111,7 @@ public partial class GorevYonetici
             ekran.SureVer(null);
             ekran.GostergeVer(null);
             if (kalan > 0f) break;
+            SesCalar.Cal(SesAdi.SaatVurusu, gecikme: 0.5f, menu: true);      // süre bitti: saat altı
             yield return Basarisiz("gorev.7.alti", DegisKur);
         }
         ekran.Damgala("gorev.7.oldu");
@@ -290,7 +291,7 @@ public partial class GorevYonetici
                     k.ag = ag + new Vector3(Random.Range(-1.4f, 1.4f), 0.5f, Random.Range(-1.4f, 1.4f));
                     k.Kur(System.Array.Find(kaliplar, x => x != null && x.name == "Parasut01"));
                     hepsi.Add(k);
-                    if (bacadan) { sonraki = 4.2f; ekran.Buyuk(Metinler.Al("gorev.8.pat"), 0.7f); }
+                    if (bacadan) { sonraki = 4.2f; ekran.Buyuk(Metinler.Al("gorev.8.pat"), 0.7f); SesCalar.CalYer(SesAdi.BacaFirlat, p, 300f); }
                 }
                 ParasutluKundak yakin = null;
                 float en = float.MaxValue;
@@ -316,7 +317,7 @@ public partial class GorevYonetici
                 if (kacan > sinir || kurulan == yerler_.Length && yakin == null) break;
             }
             HedefKapat();
-            if (kacan <= sinir) { yield return new WaitForSeconds(1.6f); yield break; }
+            if (kacan <= sinir) { SesCalar.Cal(SesAdi.HedefTamam, gecikme: 0.5f); yield return new WaitForSeconds(1.6f); yield break; }
             yield return Basarisiz("gorev.8.cok", () => { foreach (ParasutluKundak k in hepsi) if (k != null) Destroy(k.gameObject); });
         }
     }
@@ -422,7 +423,11 @@ public partial class GorevYonetici
             p.sorular[i] = new MatematikParkuru.Soru { yer = new Vector3(y.x, y.y + (tur == 0 ? 0f : i % 2 == 0 ? 14f : -10f), y.z), yon = y.w, soru = soru, sol = sol, sag = sag, dogruSolda = solda };
         }
         p.malzeme = halkaMalzemesi;
-        p.gecildi = dogru => ekran.Altyazi("kisi.mufettis", dogru ? "m8.dogru." + Random.Range(1, 4) : "m9.yanlis", 2.2f);
+        p.gecildi = dogru =>
+        {
+            SesCalar.Cal(SesAdi.MufettisKalem, gecikme: 0.25f, cesit: dogru ? 0 : 1);     // 0 tik, 1 çizik
+            ekran.Altyazi("kisi.mufettis", dogru ? "m8.dogru." + Random.Range(1, 4) : "m9.yanlis", 2.2f);
+        };
         return p;
     }
 }

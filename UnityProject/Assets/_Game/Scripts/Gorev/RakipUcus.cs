@@ -10,13 +10,15 @@ public class RakipUcus : MonoBehaviour
     public Vector3 hizlar = new Vector3(25f, 17.5f, 11f);
     [Tooltip("Bu hızların uzaklıkları (m).")]
     public Vector3 uzakliklar = new Vector3(18f, 80f, 230f);
+    [Tooltip("Hızlanırken ya da tırmanırken iki kanat sesi arası (sn).")]
+    [SerializeField] float kanatAraligi = 0.8f;
 
     // Durum
     public bool Kondu { get; private set; }
     public float Uzaklik { get; private set; }
     Transform storky;
     LeylekNpc npc;
-    float u, hiz = 14f, yatma;
+    float u, hiz = 14f, yatma, sonrakiKanat;
 
     void Start()
     {
@@ -53,6 +55,12 @@ public class RakipUcus : MonoBehaviour
         float don = Vector3.SignedAngle(new Vector3(ileri.x, 0f, ileri.z), new Vector3(sonra.x, 0f, sonra.z), Vector3.up);
         yatma = Mathf.Lerp(yatma, Mathf.Clamp(-don * 2.2f, -42f, 42f), 1f - Mathf.Exp(-4f * dt));
         transform.SetPositionAndRotation(p, Quaternion.LookRotation(ileri) * Quaternion.AngleAxis(yatma, Vector3.forward));
+        // Süzülürken susar
+        if (Time.time >= sonrakiKanat && (hedef > hiz + 0.5f || ileri.y > 0.08f * ileri.magnitude))
+        {
+            sonrakiKanat = Time.time + kanatAraligi;
+            SesCalar.CalYer(SesAdi.KanatVurus, p, 30f, 0.7f);
+        }
     }
 
     Vector3 Nokta(float t) => YolNoktasi(yol, t);

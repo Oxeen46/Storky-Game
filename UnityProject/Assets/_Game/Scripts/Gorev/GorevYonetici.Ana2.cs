@@ -74,7 +74,9 @@ public partial class GorevYonetici
         {
             if (Serbest && !sureDurur && !Yaniyor)
             {
+                float once = g;
                 g = Mathf.Clamp01(g + (goruldu() ? Time.deltaTime / dolma : -Time.deltaTime * 0.35f));
+                if (once < 1f && g >= 1f) SesCalar.Cal(SesAdi.Yakalandin, menu: true);
                 yaz(g);
                 ekran.GostergeVer(g > 0.02f ? g : (float?)null, yazi, g > 0.6f);
             }
@@ -239,12 +241,21 @@ public partial class GorevYonetici
     IEnumerator FizzSuresi()
     {
         Fizzberry(true);
+        // Aç, yut, güç gelir; süren vızıltı başlangıç sesi bitince açılır
+        SesCalar.Cal(SesAdi.FizzAc);
+        SesCalar.Cal(SesAdi.Yutkunma, gecikme: 0.6f);
+        SesCalar.Cal(SesAdi.EnerjiBasla, gecikme: 0.9f);
+        if (enerjiSesi == null) enerjiSesi = SesCalar.Dongu(SesAdi.EnerjiDongu, transform);
         for (float t = fizzSuresi; t > 0f; t -= Serbest ? Time.deltaTime : 0f)
         {
             ekran.GostergeVer(t / fizzSuresi, "gorev.6.fizz", t < 12f);
             kamera.titreme = 0.35f;
+            bool tekler = t < 10f && Mathf.Repeat(t * 3f, 1f) < 0.3f;
+            if (Time.deltaTime > 0f) SesCalar.Ayarla(enerjiSesi, SesAdi.EnerjiDongu, fizzSuresi - t < 1.8f ? 0f : tekler ? 0.3f : 1f, Mathf.Lerp(0.85f, 1f, t / fizzSuresi), 8f);
+            else SesCalar.Sustur(enerjiSesi);
             yield return null;
         }
+        SesCalar.Cal(SesAdi.EnerjiBitti);
         ekran.GostergeVer(null);
         kamera.titreme = 0f;
         Fizzberry(false);

@@ -23,9 +23,12 @@ public class Firtina : MonoBehaviour
     LineRenderer simsek;
     Transform yagmur;
     Mesh yagmurOrgusu;
+    AudioSource ruzgar;
 
     void Start()
     {
+        ruzgar = SesCalar.Dongu(SesAdi.FirtinaRuzgari, transform);
+        StorkySesleri.RuzgarPayi = 0.7f;     // uçuş rüzgârı fırtınaya yer açar
         gok = GunSaati.Gok;
         YagmurKur();
         SimsekKur();
@@ -34,6 +37,7 @@ public class Firtina : MonoBehaviour
 
     void OnDestroy()
     {
+        StorkySesleri.RuzgarPayi = 1f;
         if (yagmurOrgusu != null) Destroy(yagmurOrgusu);
         GunSaati.Yenile();
     }
@@ -43,7 +47,9 @@ public class Firtina : MonoBehaviour
         float dt = Time.deltaTime;
         Camera k = Camera.main;
         if (k != null && yagmur != null) yagmur.position = k.transform.position;
-        if (dt <= 0f) return;
+        if (dt <= 0f) { SesCalar.Sustur(ruzgar); return; }
+        // Fırtınanın gücü yavaş dalgalarla değişir (yaklaşık 7 sn)
+        SesCalar.Ayarla(ruzgar, SesAdi.FirtinaRuzgari, Mathf.Lerp(0.6f, 1f, 0.5f + 0.5f * Mathf.Sin(Time.time * 0.85f)), 1f, 0.5f);
         gecen += dt;
         if ((sayac -= dt) <= 0f)
         {

@@ -33,6 +33,12 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     [Tooltip("Çarpışmada Storky'nin yarıçapı (m); kanat uçları sayılmaz.")]
     [SerializeField] float govde = 0.65f;
 
+    [Header("Ses")]
+    [Tooltip("Engelin bu kadar yakınından geçince vuuş duyulur (gövdeyle engel arası, m).")]
+    [SerializeField] float yakinGecis = 1.5f;
+    [Tooltip("Hız sesi her bu kadar metrede bir, yarım ses yukarıdan çalar.")]
+    [SerializeField, Min(1f)] float hizKademesiYolu = 250f;
+
     // Engeller: yarı en ve yarı derinlik uçuş yüksekliğindeki ölçülerdir
     public enum Tur { Sutun, KalinSutun, Duvar, Kemer, Sal }
     static readonly string[] kaliplar = { "KoridorSutun01", "KoridorSutun02", "KoridorDuvar01", "KoridorKemer01", "KoridorSal01" };
@@ -90,6 +96,9 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     float yol, enIleri, yan, gecen, dusmeHizi, geriHizi, kizarma, puanZamani, donusYaw;
     Vector3 donusYeri;
     Sira son;
+    AudioSource ipSesi;
+    float ipHedefi;
+    int hizKademesi;
 
     // ---- Orta çizgi
     const int durakSayisi = 1200;
@@ -179,6 +188,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         kamera.SahnedenCik(true);
         kamera.IsinlanmayaUy(Aci(yon));
         kuruldu = true;
+        ipSesi = SesCalar.Dongu(SesAdi.IpUyari, transform);
         ekran.HedefVer("mini.1.hedef", null);
         PuanYaz();
     }
@@ -191,6 +201,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         if (leylek != null && ReferenceEquals(leylek.surucu, this)) leylek.surucu = null;
         if (!kuruldu) return;
         kuruldu = false;
+        SesCalar.Sustur(ipSesi);
         if (ekran != null) { ekran.UyariVer(null); ekran.KenarVer(0f); }
         // yarıda bırakıldıysa Storky hâlâ denizin üstündedir: bayrağa döner
         if (leylek == null || !gameObject.scene.isLoaded) return;
@@ -213,6 +224,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         KendiDonusu(dt, ref yaw, ref yatis);
         konum += Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * (hiz * dt);
         konum.y = merkez.y + yukseklik;
+        float oncekiYol = yol;
         yol = Izdusum(konum - merkez, yol, out yan);
         enIleri = Mathf.Max(enIleri, yol);
         Puan = Mathf.Max(0, (int)enIleri);
@@ -222,6 +234,13 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
 
         if (Mathf.Abs(yan) > koridorYari - 0.5f) { Yan("mini.1.disari"); return; }
         if (CarpanVar(yol, yan)) { Yan("mini.1.carpti"); return; }
+        YakinGecisDinle(oncekiYol, yol);
+        int kademe = (int)(Puan / hizKademesiYolu);
+        if (kademe > hizKademesi)
+        {
+            hizKademesi = kademe;
+            SesCalar.Cal(SesAdi.HizArtisi, perde: Mathf.Pow(2f, Mathf.Min(kademe - 1, 12) / 12f));
+        }
 
         // Uyarılar: ipe yaklaşınca ve ters yöne dönünce
         Nokta(yol, out _, out Vector3 ileri);
@@ -229,10 +248,37 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
         bool ters = Mathf.Abs(Mathf.DeltaAngle(yaw, Aci(ileri))) > 110f;
         ekran.UyariVer(kenar > 0f ? "mini.1.kenar" : ters ? "mini.1.ters" : null, true);
         ekran.KenarVer(kenar * 0.7f);
+        ipHedefi = kenar;
+        if (ipSesi != null && kenar > 0f) ipSesi.panStereo = Mathf.Sign(yan) * 0.7f;
+    }
+
+    // Engel sırasının hizasından geçildiği kare: en yakın parça payın içindeyse, onun olduğu kulakta
+    void YakinGecisDinle(float once, float simdi)
+    {
+        float enYakin = yakinGecis, taraf = 0f;
+        foreach (Sira r in siralar)
+        {
+            if (r.s > simdi) break;
+            if (r.s <= once) continue;
+            foreach (Parca p in r.parcalar)
+            {
+                float dx = yan - Yeri(p, gecen), en = yariEn[(int)p.tur], pay, yon;
+                if (p.tur == Tur.Duvar) { pay = -dx * p.yon - govde; yon = p.yon; }
+                else if (p.tur == Tur.Kemer) { pay = en - govde - Mathf.Abs(dx); yon = Mathf.Sign(dx); }
+                else { pay = Mathf.Abs(dx) - en - govde; yon = -Mathf.Sign(dx); }
+                if (pay <= enYakin) { enYakin = pay; taraf = yon; }
+            }
+        }
+        if (taraf != 0f) SesCalar.Cal(SesAdi.EngelGecis, yon: taraf);
     }
 
     // Tuş ipucu ilk saniyelerde; öteki uçuş ipuçları oyun sırasında susar (ekrandan önce, her karede)
-    void LateUpdate() => ekran.IpucuVer(!Bitti && gecen < 7f ? "mini.1.ipucu" : null);
+    void LateUpdate()
+    {
+        ekran.IpucuVer(!Bitti && gecen < 7f ? "mini.1.ipucu" : null);
+        if (Time.deltaTime > 0f) SesCalar.Ayarla(ipSesi, SesAdi.IpUyari, Bitti ? 0f : ipHedefi);
+        else SesCalar.Sustur(ipSesi);
+    }
 
     // Sersem düşüş: yatış düze gelir, Storky geri sekip suya iner
     void Dus(float dt, ref Vector3 konum, float yaw, ref float pitch, ref float yatis)
@@ -250,6 +296,7 @@ public class MiniKoridor : MiniOyun, LeylekHareket.ISurucu
     void Yan(string yazi)
     {
         carpti = Bitti = true;
+        SesCalar.Cal(SesAdi.Carpma);      // leylek kapaklanmaz, StorkySesleri duymaz
         kizarma = 0.8f;
         geriHizi = 7f;
         ekran.UyariVer(null);

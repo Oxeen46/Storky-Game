@@ -148,11 +148,29 @@ public class HalkaYolu : MonoBehaviour
         int no = No;
         parlama[no] = 1f;
         iyi[no] = oldu;
-        SesCalar.Cal(oldu ? SesAdi.Topla : SesAdi.Olmadi);
+        if (oldu) SesCalar.Cal(SesAdi.Topla, perde: ArtArdaPerde());
+        else { ArtArdaSifirla(); SesCalar.Cal(SesAdi.Olmadi); }
         if (oldu) Gecilen++;
         if (oldu || kacanGecer) No++;
         gecildi?.Invoke(no, oldu);
     }
+
+    // Art arda toplamada perde do re mi sol la diye yükselir (halkalar ve mini oyunlar ortak kullanır)
+    static readonly float[] artArdaPerdeleri = { 1f, 1.122f, 1.26f, 1.498f, 1.682f };
+    const float artArdaArasi = 2.5f;
+    static int artArdaSayisi;
+    static float sonAlis;
+
+    public static float ArtArdaPerde()
+    {
+        if (Time.time < sonAlis || Time.time - sonAlis > artArdaArasi) artArdaSayisi = 0;
+        sonAlis = Time.time;
+        float perde = artArdaPerdeleri[Mathf.Min(artArdaSayisi, artArdaPerdeleri.Length - 1)];
+        artArdaSayisi++;
+        return perde;
+    }
+
+    public static void ArtArdaSifirla() => artArdaSayisi = 0;
 
     void Ciz()
     {

@@ -245,9 +245,16 @@ public partial class GorevYonetici
         balon.transform.position = alt;
         iz.buyukluk = 2.4f;
         iz.sutun = true;
+        bool fiskirdi = false;
         for (float t = 0f; t < 2.5f; t += Time.deltaTime)
         {
             balon.transform.position = Vector3.Lerp(alt, ust, Mathf.SmoothStep(0f, 1f, t / 2.5f));
+            // Tepesi su yüzünü deldiği kare (başta 0,6 m altta)
+            if (!fiskirdi && balon.transform.position.y - alt.y >= 0.6f)
+            {
+                fiskirdi = true;
+                SesCalar.CalYer(SesAdi.SuFiskirma, cikis, 90f);
+            }
             yield return null;
         }
         iz.sutun = false;
@@ -315,6 +322,7 @@ public partial class GorevYonetici
         {
             ekran.PuanVer("yan.8.h.sayac", no + " / 3");
             float gecen = 0f, uyumda = 0f;
+            int firca = 0, nota = 0;
             while (uyumda < a.uyumSuresi)
             {
                 yield return null;
@@ -326,12 +334,20 @@ public partial class GorevYonetici
                 float uyum = konum * aci;
                 ekran.CerceveVer(resimler[no], uyum);
                 uyumda = uyum >= a.uyumEsigi ? uyumda + Time.deltaTime : 0f;
+                // Fırça yakınlığın her üçte birinde; sınırda gidip gelince yinelenmez
+                if (firca < 2 && uyum >= (firca + 1) / 3f) { firca++; SesCalar.Cal(SesAdi.FircaDarbesi); }
+                else if (firca > 0 && uyum < firca / 3f - 0.1f) firca--;
+                // Tutarken iki nota; üçüncünün yerinde çerçeve oturur
+                if (uyumda <= 0f) nota = 0;
+                else if (nota < 2 && uyumda >= a.uyumSuresi * (nota + 1) / 3f) SesCalar.Cal(SesAdi.Isabet, cesit: nota++);
                 gecen += Time.deltaTime;
                 if (gecen >= a.yerIpucuSuresi) HedefGoster("yan.8.h.git", noktalar[no], 0f);
                 else { hedefYeri = null; ekran.HedefVer("yan.8.h.bul", null); }
             }
             HedefKapat();
             ekran.CerceveVer(resimler[no], 1f);
+            SesCalar.Cal(SesAdi.CerceveOtur);
+            SesCalar.Cal(SesAdi.Parilti, gecikme: 0.08f);
             ekran.Buyuk(Metinler.Al("yan.8.h.oldu"), 1.4f);
             ekran.PuanVer("yan.8.h.sayac", (no + 1) + " / 3");
             yield return new WaitForSeconds(2f);
@@ -372,6 +388,7 @@ public partial class GorevYonetici
         for (int i = 0; i < turistler.Length; i++)
             turistler[i] = InsanKoy("Halk00" + (i + 1), Zemin(grup + yan * ((i - 1) * 1.1f)), yon, "kisi.turist");
         InsanKoy("Halk005", Zemin(grup + on * 8f), yon + 180f, "kisi.turist");
+        Vector3 makine = Zemin(grup + on * 8f) + Vector3.up * 1.4f;
 
         var cerceve = new GameObject("Kadraj").transform;
         cerceve.SetParent(gecici, false);
@@ -440,6 +457,7 @@ public partial class GorevYonetici
                     sayim = 4;
                     ekran.Buyuk(Metinler.Al("yan.9.h.tik"), 0.8f);
                     KadrajFlasi();
+                    SesCalar.CalYer(SesAdi.Deklansor, makine, 45f);
                 }
                 if (t < 3f + a.klikPayi) continue;
                 t = -1f;
@@ -569,6 +587,7 @@ public partial class GorevYonetici
                 bool dogru = no % 2 == 0 ? taraf > 0f : taraf < 0f;
                 bool islak = Time.time - leylek.SonSuTemasi <= a.sicramaPayi;
                 if (!dogru || !islak) sure += a.slalomCezasi;
+                else SesCalar.CalYer(SesAdi.SamandiraGec, yerleri[no], 45f);
                 ekran.Buyuk(Metinler.Al(!dogru ? "yan.10.h.yanlis" : !islak ? "yan.10.h.kuru" : "yan.10.h.sicradi"), 0.8f);
                 no++;
                 ekran.PuanVer("yan.10.h.sayac", no + " / " + adet);
@@ -785,6 +804,7 @@ public partial class GorevYonetici
                     omurler[i] = 0f;
                     savruk[i] = false;
                     if (atan is Koylu kk) kk.Oynat("Selam");
+                    SesCalar.CalYer(SesAdi.DomatesAt, el, 45f);
                     atilan++;
                     sonrakiAtis = Time.time + Mathf.Clamp(a.pazarYariBoyu * 2f / Mathf.Max(6f, hizi.magnitude) / (a.ilkDomates + gecis), 0.15f, 0.45f);
                     break;
@@ -806,6 +826,7 @@ public partial class GorevYonetici
                 if (yatik && uzak < a.savurmaUzakligi)
                 {
                     savruk[i] = true;
+                    SesCalar.Cal(SesAdi.DomatesSavur);
                     hizlar[i] = ((yeni - p).normalized + Vector3.up * 0.4f) * 10f;
                     ekran.Buyuk(Metinler.Al("yan.11.h.savurdu"), 0.5f);
                 }
@@ -898,6 +919,7 @@ public partial class GorevYonetici
             else { tekrar = 0; carpan = gecen - sonHareket <= a.komboSuresi ? Mathf.Min(carpan + 1, 3) : 1; }
             int kazanc = (a.hareketPuanlari[h] >> Mathf.Min(tekrar, 10)) * carpan;
             puan += kazanc;
+            SesCalar.Cal(SesAdi.Topla);
             son = h;
             sonHareket = gecen;
             ekran.Buyuk(carpan > 1 ? "+" + kazanc + " x" + carpan : "+" + kazanc, 1f);

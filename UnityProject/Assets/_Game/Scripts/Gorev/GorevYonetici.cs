@@ -660,6 +660,7 @@ public partial class GorevYonetici : MonoBehaviour
         yield return ekran.PerdeKay(true, 0.3f);
         model.kundak = false;
         Koy(teslimKalibi, k.position, k.eulerAngles.y).transform.localScale *= teslimOlcegi;
+        SesCalar.Cal(SesAdi.KundakBirak);
         Vector3 storky = KapidaYer(k);
         leylek.Yerlestir(storky, Quaternion.LookRotation(Duz(k.position - storky)).eulerAngles.y);
         Vector3 bak = k.position + k.right * 0.35f + Vector3.up * 0.55f;
@@ -782,7 +783,9 @@ public partial class GorevYonetici : MonoBehaviour
         leylek.hizTavani = acik ? 62f : ucusAyari.x;
         leylek.itmeTavani = acik ? 50f : ucusAyari.y;
         leylek.itmeIvmesi = acik ? 26f : ucusAyari.z;
+        if (!acik) SesCalar.Sustur(enerjiSesi);      // süre yarıda kesilse de döngü susar
     }
+    AudioSource enerjiSesi;
 
     // Ağır yük (Görev 4): çırpış daha az yükseltir, hızlanma yavaştır; düşüş hızı değişmez (Safa, Oturum 50: 0,58 ve 0,55 fazlaydı)
     const float agirVurus = 0.74f, agirItme = 0.72f;
@@ -820,6 +823,7 @@ public partial class GorevYonetici : MonoBehaviour
         if (!Goster(i)) yield break;
         while (!Serbest) yield return null;
         donuk = true;
+        SesCalar.Cal(SesAdi.DersDur, menu: true);
         for (float bas = Time.unscaledTime; ;)
         {
             // Menü ve harita kapanınca zamanı açar; ders bitmediyse yeniden dondurulur
@@ -833,6 +837,7 @@ public partial class GorevYonetici : MonoBehaviour
             yield return null;
         }
         Coz();
+        SesCalar.Cal(SesAdi.DersDur, perde: 1.15f, menu: true);
         IpucuBitti(i);
     }
 

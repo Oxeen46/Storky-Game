@@ -27,6 +27,7 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: M3a_01
       yer:
         serializedVersion: 2
@@ -47,6 +48,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: M3a_02
       yer:
         serializedVersion: 2
@@ -58,6 +60,7 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: M3a_03
       yer:
         serializedVersion: 2
@@ -78,6 +81,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
   - paneller:
     - ad: M3a_05
       yer:
@@ -99,6 +103,12 @@ MonoBehaviour:
         egim: -8
         yuz: {fileID: 0}
         birlikte: 1
+      sesler:
+      - ad: 82
+        yazi: 0
+        gecikme: 0
+        duzey: 1
+        perde: 1
     - ad: M3a_04
       yer:
         serializedVersion: 2
@@ -119,6 +129,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: Oyun
       yer:
         serializedVersion: 2
@@ -130,3 +141,4 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []

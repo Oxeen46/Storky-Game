@@ -33,6 +33,17 @@ public class CizgiRomanVerisi : ScriptableObject
     }
 
     [Serializable]
+    public class PanelSesi
+    {
+        public SesAdi ad;
+        [Tooltip("Hangi yazıyla çalar (0: panelin ilk yazısı); -1 ise panel açılınca.")]
+        public int yazi = -1;
+        [Tooltip("Ondan sonra bekleme (sn).")]
+        public float gecikme;
+        public float duzey = 1f, perde = 1f;
+    }
+
+    [Serializable]
     public class Panel
     {
         public string ad;
@@ -45,6 +56,7 @@ public class CizgiRomanVerisi : ScriptableObject
         [Tooltip("Açıkken görüntü ağır ağır bu yöne kayar (panel boyunun oranı).")]
         public Vector2 kayma = new Vector2(0f, -0.02f);
         public Yazi[] yazilar = { };
+        public PanelSesi[] sesler = { };
     }
 
     [Serializable]

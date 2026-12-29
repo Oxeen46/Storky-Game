@@ -11,6 +11,7 @@ public class YanLimanIzi : MonoBehaviour
     // Ayarlar
     [SerializeField] int adet = 90;
     [SerializeField] float omur = 1.8f, siklik = 16f;
+    [SerializeField] float sesAraligi = 1.4f, sesMenzili = 45f;
 
     // Durum
     const float golgeYuksekligi = 0.28f;            // en yüksek dalganın hemen üstü: dalgayla titremez
@@ -20,7 +21,7 @@ public class YanLimanIzi : MonoBehaviour
     float[] yaslar, boylar;
     Vector3[] hizlar;
     Transform golge;
-    float birikim;
+    float birikim, sonrakiSes;
     int sira;
 
     public void Kur(Material malzeme, Material golgeMalzemesi)
@@ -59,6 +60,11 @@ public class YanLimanIzi : MonoBehaviour
         if (dt <= 0f || kabarciklar == null) return;
 
         golge.gameObject.SetActive(!kapali);
+        if (!kapali && Time.time >= sonrakiSes)
+        {
+            sonrakiSes = Time.time + sesAraligi;
+            SesCalar.CalYer(SesAdi.Kabarcik, yer, sesMenzili);
+        }
         float salinim = 1f + 0.05f * Mathf.Sin(Time.time * 2.3f);
         Vector3 ileri = new Vector3(yon.x, 0f, yon.z);
         golge.SetPositionAndRotation(new Vector3(yer.x, golgeYuksekligi, yer.z),

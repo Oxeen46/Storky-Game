@@ -104,6 +104,20 @@ public class MiniTop : MiniOyun
     // Durum: kaleci maketi
     float maketX, maketYonu = 1f, sallanma, sallanmaHizi;
 
+    // Durum: ses
+    const float sekmeEnAzHizi = 2f, sekmeTamHizi = 25f, maketDurusu = 0.25f;
+    AudioSource tekerSesi;
+    GameObject kaleCarpismasi;
+    float maketDonusu;
+    bool golOldu, agDegdi;
+
+    // Çarpışma olayı topun kendi nesnesine gelir
+    class TopTemasi : MonoBehaviour
+    {
+        public System.Action<Collision> carpti;
+        void OnCollisionEnter(Collision c) => carpti?.Invoke(c);
+    }
+
     // Kurulum
     public override void Kur()
     {
@@ -150,6 +164,7 @@ public class MiniTop : MiniOyun
     {
         if (!kuruldu) return;
         kuruldu = oynaniyor = false;
+        SesCalar.Sustur(tekerSesi);
         if (leylek != null)
         {
             leylek.Yandi -= Yandim;
@@ -300,7 +315,7 @@ public class MiniTop : MiniOyun
     {
         MiniDart.CarpismaKapat(koy("Kale01", merkez + new Vector3(0f, 0f, kaleCizgisi), 180f));
 
-        var g = new GameObject("KaleCarpismasi") { layer = 2 };
+        var g = kaleCarpismasi = new GameObject("KaleCarpismasi") { layer = 2 };
         g.transform.SetParent(transform, false);
         g.transform.SetPositionAndRotation(merkez, Quaternion.identity);
         float h = kaleYuksekligi, w = kaleYariEn, z = kaleCizgisi, d = kaleDerinligi;
@@ -349,6 +364,7 @@ public class MiniTop : MiniOyun
         rb.maxAngularVelocity = 30f;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        g.AddComponent<TopTemasi>().carpti = TopCarpti;
 
         GameObject gorsel = koy("DevTop01", top.position, 0f);
         MiniDart.CarpismaKapat(gorsel);
@@ -368,6 +384,24 @@ public class MiniTop : MiniOyun
         maket = g.transform;
         maket.localScale *= maketOlcegi;
         maketX = -MaketSiniri;
+        tekerSesi = SesCalar.Dongu(SesAdi.MaketTeker, maket, 90f);
+    }
+
+    // Topun zemine, duvara, direğe ve ağa değmesi
+    void TopCarpti(Collision c)
+    {
+        if (!kuruldu || !vuruldu) return;
+        float hiz = c.relativeVelocity.magnitude;
+        if (hiz < sekmeEnAzHizi) return;
+        Vector3 yer = rb.position;
+        bool kale = c.collider.gameObject == kaleCarpismasi;
+        if (kale && c.collider is CapsuleCollider) SesCalar.CalYer(SesAdi.DirekVurus, yer, 160f);
+        else if (kale && golOldu)
+        {
+            if (!agDegdi) SesCalar.CalYer(SesAdi.KaleAgi, yer, 160f);
+            agDegdi = true;
+        }
+        else SesCalar.CalYer(SesAdi.TopSekme, yer, 90f, Mathf.Lerp(0.3f, 1f, Mathf.InverseLerp(sekmeEnAzHizi, sekmeTamHizi, hiz)));
     }
 
     void OmarKur()
@@ -455,7 +489,7 @@ public class MiniTop : MiniOyun
     void YeniAtis()
     {
         atis++;
-        vuruldu = kaleciDegdi = false;
+        vuruldu = kaleciDegdi = golOldu = agDegdi = false;
         sonucBekleme = 0f;
 
         Vector3 nokta = PenaltiNoktasi();
@@ -492,7 +526,9 @@ public class MiniTop : MiniOyun
             vurusNabzi = Mathf.MoveTowards(vurusNabzi, 0f, 5f * dt);
             topGorseli.localScale = gorselOlcegi * (1f + 0.14f * vurusNabzi);
             GolgeleriGuncelle();
+            SesCalar.Ayarla(tekerSesi, SesAdi.MaketTeker, oynaniyor && maketDonusu <= 0f ? 1f : 0f, 1f, 12f);
         }
+        else SesCalar.Sustur(tekerSesi);
         // uçuş ipuçları (GorevYonetici) oyun sırasında görünmesin
         ekran.IpucuVer(!Bitti && atis == 1 && !vuruldu ? "mini.3.ipucu" : null);
     }
@@ -556,7 +592,9 @@ public class MiniTop : MiniOyun
             topa.y = 0f;
             if (Vector3.Dot(Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.forward, topa) > 0f) kademe = GolDegeri(Mathf.Abs(leylek.Hiz));
         }
-        if (kademe != gosterilenHiz) HedefYaz(kademe);
+        if (kademe == gosterilenHiz) return;
+        HedefYaz(kademe);
+        ekran.HedefSesiniYut();      // hız yazısı yeni hedef değildir
     }
 
     int GolDegeri(float hiz) => hiz >= golEsikleri.y ? 3 : hiz >= golEsikleri.x ? 2 : 1;
@@ -604,11 +642,15 @@ public class MiniTop : MiniOyun
         rb.linearVelocity = Quaternion.Euler(-yukselme, aci, 0f) * Vector3.forward * guc;
         rb.angularVelocity = Vector3.Cross(Vector3.up, Quaternion.Euler(0f, aci, 0f) * Vector3.forward) * (guc / topYaricapi);
 
+        // çeşit: 0-1 zayıf, 2-3 orta, 4-5 güçlü (ekrandaki 1, 2, 3 gollük hız kademeleri)
+        SesCalar.Cal(SesAdi.TopVurus, cesit: (GolDegeri(hiz) - 1) * 2 + Random.Range(0, 2));
+
         vuruldu = true;
         vurusHizi = hiz;
         vurusGecen = 0f;
         vurusNabzi = Mathf.InverseLerp(4f, 30f, guc);
         ekran.HedefVer(hedefAnahtarlari[0], null, atis, atisSayisi);
+        ekran.HedefSesiniYut();
     }
 
     void Sonuclandir(Sonuc sonuc)
@@ -619,6 +661,7 @@ public class MiniTop : MiniOyun
         if (sonuc == Sonuc.Gol)
         {
             int gol = GolDegeri(vurusHizi);
+            golOldu = true;
             Puan += gol;
             ekran.PuanVer("mini.3.sayac", Puan.ToString());
             ekran.Buyuk(string.Format(Metinler.Al("mini.3.gol"), gol), sonucSuresi);
@@ -627,6 +670,7 @@ public class MiniTop : MiniOyun
         }
         else if (sonuc == Sonuc.Kurtaris)
         {
+            SesCalar.Cal(SesAdi.Olmadi, gecikme: 0.3f);      // maket sesinin ardından
             ekran.Buyuk(Metinler.Al("mini.3.kurtaris"), sonucSuresi);
             if (omar != null) omar.Oynat("GagaTakirdatma");
             OmarSoyle(kurtarisSozu++ % 2 == 0 ? "mini.3.omar.kurtaris1" : "mini.3.omar.kurtaris2");
@@ -647,8 +691,10 @@ public class MiniTop : MiniOyun
     void MaketGuncelle(float dt)
     {
         maketX += maketYonu * maketHizi * dt;
+        maketDonusu -= dt;
         if (Mathf.Abs(maketX) >= MaketSiniri)
         {
+            maketDonusu = maketDurusu;
             maketYonu = -Mathf.Sign(maketX);
             maketX = Mathf.Clamp(maketX, -MaketSiniri, MaketSiniri);
         }
@@ -666,6 +712,7 @@ public class MiniTop : MiniOyun
         if (uzak > topYaricapi) return;
 
         kaleciDegdi = true;
+        SesCalar.CalYer(SesAdi.MaketVurus, rb.position, 160f);
         Vector3 v = rb.linearVelocity;
         sallanmaHizi = -Mathf.Clamp(v.magnitude * 3.5f, 40f, 150f);
         rb.linearVelocity = new Vector3(v.x * 0.4f + (p.x >= maketX ? 3f : -3f), Mathf.Abs(v.y) * 0.3f + 3f, -Mathf.Max(5f, Mathf.Abs(v.z) * 0.4f));

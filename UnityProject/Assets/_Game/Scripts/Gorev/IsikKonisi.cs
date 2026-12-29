@@ -21,6 +21,7 @@ public class IsikKonisi : MonoBehaviour
     Mesh orgu;
     GeceLambasi lamba;
     float guc;
+    bool sesliAcik;
 
     public static IsikKonisi Kur(Transform ust, Vector3 yer, Vector3 hedef, float yaricap, Material malzeme)
     {
@@ -55,6 +56,11 @@ public class IsikKonisi : MonoBehaviour
 
     void LateUpdate()
     {
+        if (acik != sesliAcik)
+        {
+            sesliAcik = acik;
+            SesCalar.CalYer(SesAdi.IsikAc, transform.position, 45f, perde: acik ? 1f : 0.85f);
+        }
         guc = Mathf.MoveTowards(guc, acik ? 1f : 0f, Time.deltaTime * 4f);
         bool gorunur = guc > 0f;
         if (cizici.enabled != gorunur) { cizici.enabled = gorunur; lamba.gameObject.SetActive(gorunur); }

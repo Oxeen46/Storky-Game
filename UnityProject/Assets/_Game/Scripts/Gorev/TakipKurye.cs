@@ -54,6 +54,8 @@ public class TakipKurye : MonoBehaviour
     Renderer[] govde;
     float bakis;                    // huzmenin arkaya göre yatay yönü (derece)
     float u, sayac, yatma, donus, daire, daireAgirlik, yan = 1f, uyari, beyaz;
+    AudioSource tarama;
+    bool titriyordu;
 
     void Start()
     {
@@ -79,7 +81,11 @@ public class TakipKurye : MonoBehaviour
         fener = YanIkiYardim.Sekil(PrimitiveType.Sphere, huzmeMalzemesi, isikRengi, transform.parent);
         fener.localScale = Vector3.one * 0.45f;
         govde = leylek.GetComponentsInChildren<Renderer>(true);
+        tarama = SesCalar.Dongu(SesAdi.FenerTarama, transform, 160f);
     }
+
+    // Depoda betik kapatılır; döngü açık kalmasın
+    void OnDisable() => SesCalar.Sustur(tarama);
 
     void OnDestroy()
     {
@@ -92,7 +98,7 @@ public class TakipKurye : MonoBehaviour
     void Update()
     {
         float dt = Time.deltaTime;
-        if (dt <= 0f) return;
+        if (dt <= 0f) { SesCalar.Sustur(tarama); return; }
         Vector3 kus = leylek.Merkez, bas = transform.position + Vector3.up * 0.8f;
         Uzaklik = Vector3.Distance(kus, bas);
         if (!Kondu) Uc(dt);
@@ -129,7 +135,13 @@ public class TakipKurye : MonoBehaviour
         bool dibinde = !kapali && Uzaklik < yakin, gordu = Onde || !kapali && Bakiyor && yatay.magnitude < gorusUzakligi && Vector3.Angle(yon, yatay) < gorusAcisi * 1.05f
                     && !Physics.Raycast(bas, d.normalized, d.magnitude - 1.5f, leylek.carpismaKatmanlari, QueryTriggerInteraction.Ignore);
         Goruyor = gordu;
+        float onceki = Gosterge;
         Gosterge = Mathf.Clamp01(Gosterge + (Onde ? dt / ondeDolma : dibinde ? dt / yakinDolma : gordu ? dt / gorusDolma : -dt * 0.2f));
+        if (onceki < 1f && Gosterge >= 1f) SesCalar.Cal(SesAdi.Yakalandin, menu: true);
+
+        // Tarama vızıltısı: ışık Storky'ye yaklaştıkça 3 dB açılır
+        float yakinlik = Mathf.InverseLerp(taramaAcisi, 0f, Vector3.Angle(yon, yatay));
+        SesCalar.Ayarla(tarama, SesAdi.FenerTarama, Bakiyor ? Mathf.Lerp(0.7f, 1f, yakinlik) : 0f);
 
         // Işık ve Storky'nin parlaması
         uyari = Mathf.MoveTowards(uyari, gordu ? 1f : 0f, dt * 6f);
@@ -137,6 +149,8 @@ public class TakipKurye : MonoBehaviour
         beyaz = Mathf.MoveTowards(beyaz, gordu ? 0.45f + 0.25f * Mathf.Sin(Time.time * 24f) : 0f, dt * 8f);
         if (beyaz > 0f || once > 0f) AvciHatti.Parlat(govde, degerler, beyaz);
         bool titrer = Isaret && Mathf.Sin(Time.time * 22f) > -0.2f;
+        if (titrer && !titriyordu) SesCalar.CalYer(SesAdi.FenerTitreme, bas, 160f);
+        titriyordu = titrer;
         degerler.Clear();
         degerler.SetColor(idRenk, Color.Lerp(isikRengi, yakaladi, uyari) * 1.6f);
         degerler.SetFloat(idGuc, 1f);

@@ -250,7 +250,9 @@ public partial class AyarlarMenusu
 
     void TakipDegistir(int kimlik)
     {
-        if (!isler.TryGetValue(kimlik, out GorevYonetici.ListeSatiri s) || !s.takipEdilir) return;
+        if (!isler.TryGetValue(kimlik, out GorevYonetici.ListeSatiri s)) return;
+        if (!s.takipEdilir) { SesCalar.MenuSesi(SesAdi.Yapilamaz); return; }
+        SesCalar.MenuSesi(SesAdi.HaritaIsaret);     // işi haritada işaretler
         GorevYonetici.TakipEt(kimlik);
         TakipYenile();
     }
@@ -320,6 +322,7 @@ public partial class AyarlarMenusu
             Secili(dugme, OyunKaydi.Sapka == i);
             Tikla(dugme, () =>
             {
+                if (OyunKaydi.Sapka != no) SesCalar.MenuSesi(SesAdi.SapkaTak);
                 GorevYonetici.SapkaTak(no);
                 foreach (VisualElement d in sapkalar.Children()) Secili(d, (int)d.userData == OyunKaydi.Sapka);
             });

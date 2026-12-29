@@ -10,8 +10,12 @@ public static class KarakterTemasi
     // Sabitler
     const float itmeHizi = 4f, bosluk = 0.02f, sikismaPayi = 0.06f, sikismaSuresi = 0.15f, ortaPayi = 0.25f;
 
+    public static float SonTemas { get; private set; } = -10f;      // sesi bununla çalar (StorkySesleri)
     static float sikisma;
     static Canli sikisan;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void DegerleriSifirla() => SonTemas = -10f;
 
     // Storky "once"den "konum"a gitti. alt-ust: gövdesinin kapladığı yükseklik. Değdiyse true; normal karakterden Storky'ye bakar
     public static bool Coz(Vector3 once, ref Vector3 konum, float yaricap, float alt, float ust, bool havada, float dt, int duvarMaskesi, out Vector3 normal)
@@ -67,6 +71,7 @@ public static class KarakterTemasi
             }
         }
         normal = temas;
+        if (degdi) SonTemas = Time.time;
         return degdi;
     }
 }

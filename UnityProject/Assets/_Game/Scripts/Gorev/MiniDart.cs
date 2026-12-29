@@ -180,6 +180,8 @@ public class MiniDart : MiniOyun
         {
             float d = Yatay(p - t.kok.position), olcek = t.yaricap / modelYaricapi;
             int kazanc = d <= bolgeler.x * olcek ? ortaPuani : d <= bolgeler.y * olcek ? halkaPuani : disPuani;
+            SesCalar.Cal(SesAdi.DartKonma, cesit: d <= bolgeler.x * olcek ? 2 : d <= bolgeler.y * olcek ? 1 : 0);
+            SesCalar.Cal(SesAdi.Topla, perde: HalkaYolu.ArtArdaPerde(), gecikme: 0.2f);     // saplanma sesinin ardından
             Puan += kazanc;
             konma++;
             ekran.Buyuk("+" + kazanc);
@@ -201,6 +203,8 @@ public class MiniDart : MiniOyun
     {
         if (!basladi || Bitti || yanmaBekliyor) return;
         yanmaBekliyor = true;
+        HalkaYolu.ArtArdaSifirla();
+        SesCalar.Cal(SesAdi.Olmadi);
         donusKalan = yanmaBeklemesi;
         kalan -= yanmaCezasi;
         ekran.Buyuk(string.Format(Metinler.Al("mini.0.yandi"), yanmaCezasi));
@@ -245,6 +249,7 @@ public class MiniDart : MiniOyun
         for (int i = 0; i < balonSayisi; i++)
             t.balon[i].localPosition = Quaternion.Euler(0f, i * 360f / balonSayisi, 0f) * Vector3.forward * (t.yaricap * 0.7f) + Vector3.down * 2.4f;
         t.kok.gameObject.SetActive(true);
+        if (basladi) SesCalar.CalYer(SesAdi.TahtaBelirme, yer, 160f);    // ilk tahta siyah ekranda kurulur
 
         hareketli = konma >= hareketBaslar;
         salinimT = 0f;

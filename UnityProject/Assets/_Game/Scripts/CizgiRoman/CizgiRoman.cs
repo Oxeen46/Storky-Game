@@ -305,7 +305,15 @@ public class CizgiRoman : MonoBehaviour
         p.acilis = 0f;
         SesCalar.Cal(SesAdi.Belirme, menu: true);
         if (OyunPenceresi(p)) CanliyiAc();
+        SesleriCal(p, -1, 0f);
         YaziAc(p, p.sure);
+    }
+
+    // Panelin kendi sesleri: panelle ya da belirttiği yazıyla birlikte
+    static void SesleriCal(PanelOgesi p, int yazi, float gecikme)
+    {
+        foreach (CizgiRomanVerisi.PanelSesi s in p.veri.sesler)
+            if (s.yazi == yazi) SesCalar.Cal(s.ad, s.duzey, s.perde, gecikme + s.gecikme, menu: true);
     }
 
     // Sıradaki yazıyı ve onunla birlikte gelenleri açar
@@ -314,6 +322,7 @@ public class CizgiRoman : MonoBehaviour
         bool ilk = true;
         while (p.acilanYazi < p.yazilar.Count && (ilk || p.veri.yazilar[p.acilanYazi].birlikte))
         {
+            SesleriCal(p, p.acilanYazi, gecikme);
             p.gecen[p.acilanYazi++] = -gecikme;
             gecikme += yaziAraligi;
             ilk = false;

@@ -341,6 +341,7 @@ public partial class GorevYonetici
         yield return new WaitForSeconds(0.35f);
         model.kundak = false;
         GameObject g = Koy(kalip, yer, yaw);
+        SesCalar.Cal(SesAdi.KundakBirak);
         birakilan?.Invoke(g);
         yield return new WaitForSeconds(0.4f);
         giris.etkin = true;
@@ -417,6 +418,7 @@ public partial class GorevYonetici
         {
             model.donakaldi = true;
             Vector3 b = baba.BasYeri;
+            SesCalar.CalYer(SesAdi.HamakGicirti, b, 25f);
             yield return Cekim(b + Yer("Kapi3").forward * 2.6f + Vector3.up * 0.9f, b, 34f, 0.8f);
             ekran.Altyazi("kisi.baba", "m3.baba", 2.6f);
             yield return new WaitForSeconds(2.8f);
@@ -475,11 +477,17 @@ public partial class GorevYonetici
                     e.isik.transform.position = e.kapi + Quaternion.Euler(0f, e.yon, 0f) * new Vector3(0f, 2.8f, 0.8f);
                     e.isik.guc = 3.2f;
                     e.isik.menzil = 14f;
+                    SesCalar.CalYer(SesAdi.IsikAc, e.isik.transform.position, 45f);
                     ekran.Altyazi("kisi.ev", "m2.ev." + Random.Range(1, 4), 3f);
                     yield return new WaitForSeconds(3f);
                     if (Yerde) ekran.Altyazi("kisi.storky", "m2.s.yanlis", 3f);
                 }
-                else if (!orada && e.isik != null && Yatay(leylek.transform.position - e.kapi) > 25f) Destroy(e.isik.gameObject);
+                else if (!orada && e.isik != null && Yatay(leylek.transform.position - e.kapi) > 25f)
+                {
+                    SesCalar.CalYer(SesAdi.IsikAc, e.isik.transform.position, 45f, perde: 0.85f);
+                    Destroy(e.isik.gameObject);
+                    e.isik = null;      // Destroy kare sonunda olur; ses yinelenmesin
+                }
             }
         }
     }

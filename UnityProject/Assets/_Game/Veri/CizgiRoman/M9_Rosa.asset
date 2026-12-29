@@ -27,6 +27,7 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: M9b_01
       yer:
         serializedVersion: 2
@@ -47,6 +48,12 @@ MonoBehaviour:
         egim: -7
         yuz: {fileID: 0}
         birlikte: 1
+      sesler:
+      - ad: 28
+        yazi: 0
+        gecikme: 0
+        duzey: 1
+        perde: 1
     - ad: M9b_02
       yer:
         serializedVersion: 2
@@ -67,6 +74,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: 16541d060e0c65d4991718a1fe411791, type: 3}
         birlikte: 0
+      sesler: []
     - ad: M9b_03
       yer:
         serializedVersion: 2
@@ -78,6 +86,7 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar: []
+      sesler: []
   - paneller:
     - ad: M9b_04
       yer:
@@ -99,6 +108,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 2800000, guid: 16541d060e0c65d4991718a1fe411791, type: 3}
         birlikte: 0
+      sesler: []
     - ad: M9b_05
       yer:
         serializedVersion: 2
@@ -110,6 +120,7 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: Oyun
       yer:
         serializedVersion: 2
@@ -121,3 +132,4 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []

@@ -11,7 +11,7 @@ public class AtlamaIpucu : VisualElement
     const int basisSayisi = 3;
 
     readonly VisualElement dolu, tusYeri;
-    float basili, kapanis, gorunum;
+    float basili, kapanis, gorunum, sonTirtik;
     readonly float[] basislar = new float[basisSayisi];     // son basışların zamanı
     int siradaki;
     bool? cizilenKol;
@@ -64,6 +64,13 @@ public class AtlamaIpucu : VisualElement
             tusYeri.Add(new TusSimgesi(yol, kol ? Tuslar.Doldur("{buttonEast}") : "Tab", 40f));
         }
         dolu.style.width = Length.Percent(Mathf.Clamp01(basili / sure) * 100f);
+        // Dolarken kurulan saat gibi sıklaşan ve incelen tırtık; bırakınca kendiliğinden susar
+        float oran = Mathf.Clamp01(basili / sure);
+        if (basili > tutmaPayi && simdi - sonTirtik >= Mathf.Lerp(0.09f, 0.04f, oran))
+        {
+            sonTirtik = simdi;
+            SesCalar.Cal(SesAdi.Kaydirma, perde: Mathf.Lerp(0.9f, 1.1f, oran), menu: true);
+        }
         if (basili < sure) return false;
         Sifirla();
         return true;

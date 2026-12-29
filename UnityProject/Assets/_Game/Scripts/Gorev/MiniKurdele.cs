@@ -85,6 +85,8 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
     float donusYonu, kameraYaw, hiz, oynananSure, carpmaAni;
     bool kuruldu, oynaniyor, carpti;
     string puanYazisi = "0";
+    AudioSource ipSesi;
+    float ipHedefi;
 
     // Kurulum
     public override void Kur()
@@ -113,6 +115,7 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         leylek.HavayaKoy(baslangic, 0f, hiz);
         leylek.surucu = this;
         kuruldu = true;
+        ipSesi = SesCalar.Dongu(SesAdi.IpUyari, transform);
 
         model = leylek.GetComponentInChildren<Animator>().transform;
         modelOlcegi = model.localScale;
@@ -133,6 +136,7 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
     {
         if (!kuruldu) return;
         kuruldu = oynaniyor = false;
+        SesCalar.Sustur(ipSesi);
         if (model != null) model.localScale = modelOlcegi;
         if (leylek != null && ReferenceEquals(leylek.surucu, this)) leylek.surucu = null;
         if (giris != null) giris.dikeyKapali = false;
@@ -306,6 +310,8 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         }
         KameraGuncelle(dt, false);
         EkranGuncelle();
+        if (Time.deltaTime > 0f) SesCalar.Ayarla(ipSesi, SesAdi.IpUyari, oynaniyor ? ipHedefi : 0f);
+        else SesCalar.Sustur(ipSesi);
     }
 
     void Oyna(float dt)
@@ -331,6 +337,7 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         carpti = true;
         carpmaAni = Time.time;
         tutulan = leylek.transform.position;
+        SesCalar.Cal(neden == "mini.2.kurdele" ? SesAdi.KurdeleDegme : SesAdi.Carpma);
         Bitti = true;
         ekran.Buyuk(Metinler.Al(neden), 1.4f);
         ekran.HedefVer(null, null);
@@ -343,6 +350,9 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
     void ElmaAlindi(bool altinMi)
     {
         elmaSayisi++;
+        SesCalar.Cal(SesAdi.ElmaIsirik);
+        if (altinMi) SesCalar.Cal(SesAdi.Parilti);
+        else SesCalar.Cal(SesAdi.Topla, perde: HalkaYolu.ArtArdaPerde());
         Puan += altinMi ? altinPuani : 1;
         puanYazisi = Puan.ToString();
         hiz = Mathf.Min(baslangicHizi + elmaSayisi * elmaHizArtisi, enCokHiz);
@@ -556,6 +566,9 @@ public class MiniKurdele : MiniOyun, LeylekHareket.ISurucu
         float yonelme = Mathf.Clamp01(Vector3.Dot(Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.forward, disari) * 2f);
         float tehlike = Mathf.InverseLerp(12f, 3f, KenaraUzaklik(leylek.transform.position)) * yonelme;
         ekran.KenarVer(oynaniyor ? tehlike * 0.8f : 0f);
+        ipHedefi = tehlike;
+        if (ipSesi != null && tehlike > 0f)     // sınırın olduğu kulak, Storky'nin yönüne göre
+            ipSesi.panStereo = Vector3.Dot(Quaternion.Euler(0f, leylek.Yaw, 0f) * Vector3.right, disari) >= 0f ? 0.7f : -0.7f;
         Color renk = Color.Lerp(halkaRengi, kirmizi, tehlike) * (1.15f + 0.2f * Mathf.Sin(Time.time * (3f + 9f * tehlike)));
         foreach (MeshRenderer s in sinirlar) Boya(s, renk, 0);
     }

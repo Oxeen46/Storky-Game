@@ -138,7 +138,10 @@ public class Koylu : Canli
         anim.CrossFadeInFixedTime(klip, gecis, 0, 0f);
         tekSeferlik = true;
         tekSeferlikBitis = Time.time + Mathf.Max(0.3f, KlipSuresi(klip) / Mathf.Max(0.1f, anim.speed) - gecis);
+        if (Kus && klip == "Selam") SesCalar.CalYer(SesAdi.KusSelam, BasYeri, 24f);
     }
+
+    public bool Kus => altGaga != null;
 
     void Gec(string klip, bool zorla)
     {

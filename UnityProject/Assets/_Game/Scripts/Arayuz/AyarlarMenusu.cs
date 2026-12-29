@@ -211,7 +211,7 @@ public partial class AyarlarMenusu : MonoBehaviour
     {
         if (Acik) return;
         Acik = true;
-        SesCalar.MenuSesi(SesAdi.MenuOnay);
+        SesCalar.MenuSesi(ilk == Sayfa.Ana ? SesAdi.MenuAcilis : SesAdi.MenuOnay);
         anaMenuden = ilk != Sayfa.Ana;
         kok.EnableInClassList("menuden", anaMenuden);
 
@@ -240,7 +240,9 @@ public partial class AyarlarMenusu : MonoBehaviour
     // B ve Esc: önce kamera önizlemesinden, sonra ortadaki ayardan sol listeye, sonra duraklatma sayfasına, en son oyuna döner
     void Geri()
     {
-        SesCalar.MenuSesi(SesAdi.MenuGeri);
+        // Menüyü kapatan basışın sesini Kapat verir
+        bool kapanir = !PencereAcik && onizlenen == null && !(sayfa == Sayfa.Ayarlar && Odakli is VisualElement v && ortaAyarlar.Contains(v)) && (sayfa == Sayfa.Ana || anaMenuden);
+        if (!kapanir) SesCalar.MenuSesi(SesAdi.MenuGeri);
         if (PencereAcik) PencereGeri();
         else if (onizlenen != null) OnizlemeBitir();
         else if (sayfa == Sayfa.Ayarlar && Odakli is VisualElement o && ortaAyarlar.Contains(o)) sekmeDugmeleri[(int)sekme].Focus();
@@ -252,7 +254,8 @@ public partial class AyarlarMenusu : MonoBehaviour
     {
         if (!Acik) return;
         Acik = false;
-        SesCalar.MenuSesi(SesAdi.MenuGeri);
+        if (anaMenuden) SesCalar.MenuSesi(SesAdi.MenuGeri);
+        else SesCalar.MenuSesi(SesAdi.MenuAcilis, 0.93f);      // duraklatma menüsü kapanıyor
         PencereGeri();
         OnizlemeBitir();
         FpsKaydiniBitir();

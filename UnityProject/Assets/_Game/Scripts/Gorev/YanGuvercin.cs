@@ -19,7 +19,7 @@ public class YanGuvercin : MonoBehaviour
     Koylu koylu;
     float yorulma, yorgun, yaw, yawHizi, yatis, simdikiHiz;
     Vector3 akis;                               // o anki hız (m/s)
-    bool eveDonuyor;
+    bool eveDonuyor, kaciyor;
     Vector3 ev;
     float evYonu;
 
@@ -73,10 +73,17 @@ public class YanGuvercin : MonoBehaviour
         else if (kovalayan != null && (kovalayan.position - transform.position).sqrMagnitude < kacmaUzakligi * kacmaUzakligi)
         {
             v = kacisHizi;
+            if (!kaciyor) SesCalar.CalYer(SesAdi.GuvercinKacis, transform.position, 60f);
+            kaciyor = true;
             yorulma += dt;
-            if (yorulma > dayanma) { yorgun = dinlenme; yorulma = 0f; }
+            if (yorulma > dayanma) { yorgun = dinlenme; yorulma = 0f; kaciyor = false; }
         }
-        else yorulma = Mathf.Max(0f, yorulma - dt);
+        else
+        {
+            yorulma = Mathf.Max(0f, yorulma - dt);
+            // Sınırda gidip gelince yeniden ürkmüş sayılmaz
+            if (kovalayan != null && (kovalayan.position - transform.position).sqrMagnitude > 2.25f * kacmaUzakligi * kacmaUzakligi) kaciyor = false;
+        }
 
         simdikiHiz = Mathf.MoveTowards(simdikiHiz, v, hizlanma * dt);
         Vector3 d = Nokta(u + 0.01f) - Nokta(u);

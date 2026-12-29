@@ -22,7 +22,7 @@ public class KonmaIsareti : MonoBehaviour
     const int izgara = 17;
     readonly List<Vector3> koseler = new List<Vector3>();
     float gorunum, parlama;
-    bool acik;
+    bool acik, belirdi;
     Vector3 istenen;
 
     void Awake()
@@ -44,6 +44,7 @@ public class KonmaIsareti : MonoBehaviour
         yaricap = cap;
         transform.localScale = new Vector3(cap / orguYaricapi, 1f, cap / orguYaricapi);
         istenen = yer;
+        belirdi = false;
         transform.position = Zemin(yer);
     }
 
@@ -73,8 +74,9 @@ public class KonmaIsareti : MonoBehaviour
 
     public void Parla()
     {
-        acik = false;
+        acik = belirdi = false;
         parlama = 1f;
+        SesCalar.Cal(SesAdi.HedefTamam);
     }
 
     void LateUpdate()
@@ -86,7 +88,13 @@ public class KonmaIsareti : MonoBehaviour
         if (!cizici.enabled) return;
         Camera k = Camera.main;
         float uzak = k != null ? Vector3.Distance(k.transform.position, transform.position) : 0f;
-        degerler.SetFloat(idGorunum, gorunum * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(belirme.x, belirme.y, uzak)));
+        float saydam = gorunum * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(belirme.x, belirme.y, uzak));
+        if (acik && !belirdi && saydam >= 0.99f)
+        {
+            belirdi = true;
+            SesCalar.Cal(SesAdi.HalkaBelirme);
+        }
+        degerler.SetFloat(idGorunum, saydam);
         degerler.SetFloat(idParlama, parlama);
         degerler.SetFloat(idYaricap, orguYaricapi);
         cizici.SetPropertyBlock(degerler);

@@ -31,6 +31,7 @@ public partial class GorevYonetici
         yield return kartlar.Pano(PanoListesi(), v => secilen = v);
         if (!(Array.Find(Isler, i => i.Kimlik == secilen) is Is i)) yield break;
         OyunKaydi.YanAl(i.no);
+        SesCalar.Cal(SesAdi.PanoKagit);
         OyunKaydi.TakipVer(i.Kimlik);
         isTaramasi = 0f;
         ekran.Bildir("yan.alindi", i.Metin("ad"));

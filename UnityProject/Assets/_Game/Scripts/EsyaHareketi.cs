@@ -108,5 +108,8 @@ public class EsyaHareketi : MonoBehaviour
         }
     }
 
+    // Salla: kaçıncı sallanışın neresinde (OrtamSesleri gıcırtıyı bununla tam ucunda çalar)
+    public float Evre => Time.time / hiz + faz;
+
     float Aci(float t) => Mathf.Repeat(t * hiz, 360f) * Mathf.Deg2Rad;
 }

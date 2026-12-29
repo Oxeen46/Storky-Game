@@ -36,6 +36,8 @@ public class AvciHatti : MonoBehaviour
     MaterialPropertyBlock degerler;
     Mesh koni;
     float isikta, korunmaBitis, beyaz;
+    Vector3 yakalayan;              // en son gören projektör
+    const float sesMenzili = 600f;  // ışığın boyundan uzun: uzaktaki tekne de duyulur
 
     // 0 güvende, 1 vurulmak üzere
     public float Tehlike => Mathf.Clamp01(isikta / sabir);
@@ -105,6 +107,11 @@ public class AvciHatti : MonoBehaviour
 
             bool icinde = ucuyor && zaman > korunmaBitis && d.sqrMagnitude < huzmeBoyu * huzmeBoyu && Vector3.Angle(t.huzme.forward, d) < huzmeAcisi * 1.12f
                           && !Physics.Raycast(kus, -d.normalized, d.magnitude - 8f, leylek.carpismaKatmanlari, QueryTriggerInteraction.Ignore);
+            if (icinde)
+            {
+                yakalayan = t.huzme.position;
+                if (!goruldu && isikta <= 0f) SesCalar.CalYer(SesAdi.ProjektorAc, yakalayan, sesMenzili);     // gösterge boşken yeni yakalama
+            }
             goruldu |= icinde;
             if (icinde && t.takip <= 0f && t.dinlenme <= 0f) t.takip = takipSuresi;
             t.uyari = Mathf.MoveTowards(t.uyari, icinde ? 1f : 0f, dt * 6f);
@@ -118,6 +125,7 @@ public class AvciHatti : MonoBehaviour
         if (isikta < sabir) return;
         isikta = 0f;
         korunmaBitis = zaman + korunma;
+        SesCalar.CalYer(SesAdi.AvciAtis, yakalayan, sesMenzili);
         leylek.Carpildi(false);
         vuruldu?.Invoke();
     }

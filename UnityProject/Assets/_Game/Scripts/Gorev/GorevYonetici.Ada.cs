@@ -684,6 +684,8 @@ public partial class GorevYonetici
         }
         Vector3 yon = Duz(haritaSutunu - sise).normalized;
         yield return Cekim(sise - yon * 7f + Vector3.up * 3f, sise + yon * 12f + Vector3.up * 8f, 55f, 0.3f);
+        SesCalar.Cal(SesAdi.SiseMantar);
+        SesCalar.Cal(SesAdi.Kagit, gecikme: 0.3f);       // harita parçaları havalanır
         const float ucusSure = 2.8f;
         for (float t = 0f; t < 1f; t += Time.deltaTime / ucusSure)
         {
@@ -719,6 +721,7 @@ public partial class GorevYonetici
                 {
                     parcalar[i].gameObject.SetActive(false);
                     toplanan++;
+                    SesCalar.Cal(SesAdi.Topla);
                     ekran.PuanVer("yan.15.h.puan", toplanan + " / " + parcalar.Length);
                     ekran.Buyuk(toplanan + " / " + parcalar.Length);
                 }
@@ -847,6 +850,8 @@ public partial class GorevYonetici
             yield return null;
         }
         sandik.position = x;
+        SesCalar.CalYer(SesAdi.SandikAc, x, 45f);
+        SesCalar.Cal(SesAdi.Parilti, gecikme: 0.6f);
         for (int i = 0; i < 9; i++)
         {
             float a = i * 0.7f;
@@ -1088,6 +1093,7 @@ public partial class GorevYonetici
                 if (Vector3.Distance(q, gobek) < 10.5f)
                 {
                     ara = Time.time + 1.2f;
+                    SesCalar.CalYer(SesAdi.KanatGecis, q, 40f);
                     if (DegirmenCarpti(q - gobek))
                     {
                         ekran.Altyazi("kisi.storky", "yan.16.h.carpti", 3f);

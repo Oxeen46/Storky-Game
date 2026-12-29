@@ -137,6 +137,7 @@ public class Diyalog : MonoBehaviour
                 }
                 if (AtlamaIpucu.TestGecti || atlanir && ekran.DiyalogAtla()) { atlandi = true; break; }
                 bool basildi = IleriBasildi();
+                if (basildi) SesCalar.Cal(SesAdi.Ileri);
                 if (basildi && !bitmedi) break;
                 harf = basildi ? metin.Length : harf + yaziHizi * Time.deltaTime;
                 if (harf >= metin.Length) Konustur(s.kim, false);

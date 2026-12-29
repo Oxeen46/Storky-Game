@@ -743,6 +743,7 @@ public class HaritaEkrani : MonoBehaviour
         if (!ZeminAra(n.Yer, out Vector3 konum))
         {
             Debug.LogWarning("HaritaEkrani: uygun zemin bulunamadı: " + n.v.ad, this);
+            SesCalar.MenuSesi(SesAdi.Yapilamaz);
             return;
         }
 

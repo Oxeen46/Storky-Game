@@ -16,6 +16,7 @@ public class AdaKemer : MonoBehaviour
     readonly List<float> yonler = new List<float>();
     float baslangic, acilma;
     int sonTur = -1;
+    bool aciliyor;
 
     public float Evre => Mathf.Repeat(Time.time - baslangic, periyot);
     public bool Acik => Evre < acikSure + pay;
@@ -39,7 +40,12 @@ public class AdaKemer : MonoBehaviour
             sonTur = tur;
             caldi?.Invoke();
         }
-        acilma = Mathf.MoveTowards(acilma, Evre < acikSure ? 1f : 0f, dt / hareketSuresi);
+        bool acilsin = Evre < acikSure;
+        // Ritim tutulabilsin diye hep ortadaki kemerden duyulur
+        if (acilsin != aciliyor && menteseler.Count > 0)
+            SesCalar.CalYer(SesAdi.KemerAc, menteseler[menteseler.Count / 2].position, 60f, 1f, acilsin ? 1f : 0.88f);
+        aciliyor = acilsin;
+        acilma = Mathf.MoveTowards(acilma, acilsin ? 1f : 0f, dt / hareketSuresi);
         float a = acilmaAcisi * Mathf.SmoothStep(0f, 1f, acilma);
         for (int i = 0; i < menteseler.Count; i++) menteseler[i].localRotation = Quaternion.Euler(0f, yonler[i] * a, 0f);
     }

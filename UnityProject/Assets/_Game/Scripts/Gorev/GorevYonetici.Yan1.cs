@@ -104,6 +104,7 @@ public partial class GorevYonetici
         for (int i = 0; i < tunekler.Length; i++)
         {
             float sure = 0f;
+            int nota = 0;
             while (sure < yanTunemeSuresi)
             {
                 if (!Serbest) { yield return null; continue; }
@@ -114,6 +115,9 @@ public partial class GorevYonetici
                     if (sure > 0.5f) ekran.Bildir("yan.1.ad", "yan.1.h.kaydi");
                     sure = 0f;
                 }
+                // Üçüncü nota yerine bitişteki bildirim sesi duyulur
+                if (sure <= 0f) nota = 0;
+                else if (nota < 2 && sure >= yanTunemeSuresi * (nota + 1) / 3f) SesCalar.Cal(SesAdi.Isabet, cesit: nota++);
                 HedefGoster(hedefler[i], tunekler[i], 1.5f, yaricaplar[i], i + 1);
                 if (Gec()) { TestYerde(tunekler[i]); break; }
                 ekran.GostergeVer(sure > 0f ? sure / yanTunemeSuresi : (float?)null, "yan.1.h.dur");
@@ -277,6 +281,7 @@ public partial class GorevYonetici
         var tepeler = new Vector3[adet];
         var uyandi = new bool[adet];
         var yazilan = new bool[adet];
+        var titredi = new bool[adet];       // yavaş geçişte camı bir kez titrer
         for (int i = 0; i < adet; i++)
         {
             Bounds b = evler[i].b;
@@ -303,7 +308,19 @@ public partial class GorevYonetici
             bool hizli = !Yerde && leylek.Hiz >= yanUyandirmaHizi;
             for (int i = 0; i < adet; i++)
             {
-                if (uyandi[i] || !hizli || evler[i].b.SqrDistance(s) > yanUyandirmaUzakligi * yanUyandirmaUzakligi) continue;
+                if (uyandi[i]) continue;
+                if (evler[i].b.SqrDistance(s) > yanUyandirmaUzakligi * yanUyandirmaUzakligi)
+                {
+                    titredi[i] = false;
+                    continue;
+                }
+                if (!hizli)
+                {
+                    if (!Yerde && !titredi[i]) SesCalar.CalYer(SesAdi.CamTitremesi, evler[i].b.center, 45f, 0.35f, gecikme: 0.05f);
+                    titredi[i] |= !Yerde;
+                    continue;
+                }
+                SesCalar.CalYer(SesAdi.CamTitremesi, evler[i].b.center, 45f, gecikme: 0.05f);
                 uyandi[i] = true;
                 uyanan++;
                 ekran.PuanVer("yan.2.h.sayac", uyanan + " / " + adet);
@@ -314,6 +331,8 @@ public partial class GorevYonetici
                 isik.color = new Color(1f, 0.78f, 0.4f);
                 isik.range = 9f;
                 isik.intensity = 4f;
+                SesCalar.CalYer(SesAdi.IsikAc, isik.transform.position, 45f);
+                SesCalar.CalYer(SesAdi.PerdeAc, isik.transform.position, 45f, gecikme: 0.2f);
                 if (uyanan < adet) ekran.Altyazi("kisi.komsu", "yan.2.h.komsu" + (uyanan % 3 + 1), 2.5f);
             }
 
@@ -510,6 +529,7 @@ public partial class GorevYonetici
                 if (durum[i] != 0 || leylek.Hiz > yanYavruHizi || Yatay(d) > 5f || d.y < -1.5f || d.y > yanYavruYuksekligi) continue;
                 durum[i] = 1;
                 sira.Add(i);
+                SesCalar.Cal(SesAdi.Topla);
                 ekran.Altyazi("kisi.ordekYavrusu", "yan.4.h.vak", 1.2f);
             }
             hizli = sira.Count > 0 && !Yerde && leylek.Hiz > yanKopmaHizi ? hizli + Time.deltaTime : 0f;
@@ -665,12 +685,15 @@ public partial class GorevYonetici
             g.yorgunHizi = yanGuvercinHizlari.z;
             g.kovalayan = leylek.transform;
             float yakin = 0f;
+            int nota = 0;
             while (yakin < yanYakalamaSuresi)
             {
                 if (!Serbest) { yield return null; continue; }
                 if (Gec()) break;
                 float d = Vector3.Distance(leylek.Merkez, g.transform.position);
                 yakin = d < yanYakalamaUzakligi ? yakin + Time.deltaTime : Mathf.Max(0f, yakin - 2f * Time.deltaTime);
+                if (yakin <= 0f) nota = 0;
+                else if (nota < 3 && yakin >= yanYakalamaSuresi * (nota + 1) / 3f) SesCalar.Cal(SesAdi.Isabet, cesit: nota++);
                 if (d > yanBelirmeUzakligi) g.Yaklas(leylek.transform.position);
                 HedefGoster("yan.5.h.kovala", g.transform.position, 0.8f, 0f, no + 1);
                 ekran.GostergeVer(yakin > 0f ? yakin / yanYakalamaSuresi : (float?)null, "yan.5.h.tut");
@@ -679,6 +702,7 @@ public partial class GorevYonetici
             ekran.GostergeVer(null);
             HedefKapat();
             ekran.Altyazi("kisi.guvercin", "yan.5.h.yakalandi" + (no + 1), 2.8f);
+            SesCalar.Cal(SesAdi.Kagit, gecikme: 0.25f);       // mektup; son notadan sonra
             Vector3 yer = Zemin(m.position + m.forward * 0.6f + m.right * (no == 0 ? -1.1f : no == 1 ? 1.1f : 2f));
             g.EveDon(yer, m.eulerAngles.y);
         }

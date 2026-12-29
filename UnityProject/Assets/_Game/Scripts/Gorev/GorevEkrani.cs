@@ -14,6 +14,19 @@ public class GorevEkrani : MonoBehaviour
     [SerializeField] float bildirimSuresi = 3.6f;
     public const float tamamSuresi = 5f;
 
+    // Ayarlar: ses
+    [Tooltip("Dolarken saat tıkı veren tehlike göstergelerinin yazı anahtarları.")]
+    [SerializeField] string[] tikliGostergeler = { "gorev.3.fark", "gorev.gorunme", "gorev.10.isik", "yan.11.h.isabet" };
+    [Tooltip("İki tık arası: gösterge boşken ve doluyken (sn).")]
+    [SerializeField] Vector2 tikAraligi = new Vector2(0.7f, 0.16f);
+    [Tooltip("Sayımın sonunda \"Go!\" sesi veren yazıların anahtarları.")]
+    [SerializeField] string[] baslaYazilari = { "mini.basla", "yan.6.h.basla" };
+
+    // Durum: ses
+    string sesliHedef, gostergeAnahtari, sesliSoru;
+    bool hedefSesi;
+    float gostergeOrani, sonTik = float.NegativeInfinity, bildirimSesAni = float.NegativeInfinity;
+
     // Öğeler
     [Tooltip("Konuşanların yüzleri (Yuz_*). Kaynak/Gorev/GorevKur.cs bağlar.")]
     [SerializeField] Texture2D[] yuzler = { };
@@ -121,7 +134,12 @@ public class GorevEkrani : MonoBehaviour
         if (hedefVar) hedefYazi.text = degerler.Length > 0 ? string.Format(Metinler.Al(anahtar), degerler) : Metinler.Al(anahtar);
         isaretVar = hedefVar && konum.HasValue;
         if (isaretVar) hedefKonum = konum.Value;
+        // Ses LateUpdate'te: aynı karede sonradan Bildir gelirse çalmaz
+        if (hedefVar && anahtar != sesliHedef) { sesliHedef = anahtar; hedefSesi = true; }
     }
+
+    // Az önce verilen hedef yazısı yeni bir hedef sayılmaz
+    public void HedefSesiniYut() => hedefSesi = false;
 
     // İpucu: "{Zipla}|yazı" parçaları \n ile ayrılır; null kapatır
     public void IpucuVer(string anahtar) => ipucuAnahtar = anahtar;
@@ -145,6 +163,7 @@ public class GorevEkrani : MonoBehaviour
         bildirimUst.text = string.Format(Metinler.Al(ustAnahtar), degerler);
         bildirimAd.text = Metinler.Al(adAnahtar);
         SesCalar.Cal(SesAdi.Bildirim);
+        bildirimSesAni = Time.unscaledTime;
         // Cümle uzunluğundaki başlık ekranı kaplamasın
         bildirimAd.style.fontSize = Mathf.Clamp(2300f / Mathf.Max(1, bildirimAd.text.Length), 64f, 120f);
         bildirimZamani = Time.time;
@@ -221,6 +240,7 @@ public class GorevEkrani : MonoBehaviour
         sureYazi.EnableInClassList("gv-acil", acil);
         if (s == yazilanSure) return;
         if (acil && s > 0) SesCalar.Cal(SesAdi.Sayac, 0.7f);
+        if (s == 0 && yazilanSure > 0) SesCalar.Cal(SesAdi.SureBitti);
         yazilanSure = s;
         sureYazi.text = s / 60 + ":" + (s % 60).ToString("00");
     }
@@ -263,7 +283,9 @@ public class GorevEkrani : MonoBehaviour
     public void GostergeVer(float? oran, string anahtar = null, bool tehlike = false)
     {
         gostergeVar = oran.HasValue;
-        if (!gostergeVar) return;
+        if (!gostergeVar) { sonTik = float.NegativeInfinity; return; }
+        gostergeOrani = Mathf.Clamp01(oran.Value);
+        gostergeAnahtari = anahtar;
         gostergeDolu.style.width = Length.Percent(Mathf.Clamp01(oran.Value) * 100f);
         gostergeDolu.EnableInClassList("gv-gosterge-dolu--tehlike", tehlike);
         gostergeYazi.text = anahtar != null ? Metinler.Al(anahtar) : "";
@@ -303,7 +325,8 @@ public class GorevEkrani : MonoBehaviour
     public void SoruVer(string metin, float saniye, bool acil = false)
     {
         soruVar = metin != null;
-        if (!soruVar) return;
+        if (!soruVar) { sesliSoru = null; return; }
+        if (metin != sesliSoru) { sesliSoru = metin; SesCalar.Cal(SesAdi.SoruGeldi); }
         soruYazi.text = metin;
         int s = Mathf.Max(0, Mathf.CeilToInt(saniye));
         if (s != yazilanSoruSuresi)
@@ -321,6 +344,8 @@ public class GorevEkrani : MonoBehaviour
         buyukZamani = Time.time;
         buyukSuresi = saniye;
         if (int.TryParse(metin, out _)) SesCalar.Cal(SesAdi.Sayac);   // geri sayım
+        else foreach (string anahtar in baslaYazilari)
+            if (metin == Metinler.Al(anahtar)) { SesCalar.Cal(SesAdi.SayimBasla); break; }
     }
 
     // Siyah perde: hemen ya da yumuşak; üstünde iki satır yazı olabilir. Menü dışında her şeyi örter
@@ -378,6 +403,8 @@ public class GorevEkrani : MonoBehaviour
     public void Temizle()
     {
         HedefVer(null, null);
+        sesliHedef = null;
+        hedefSesi = false;
         IpucuVer(null);
         DersVer(null);
         UyariVer(null);
@@ -472,6 +499,8 @@ public class GorevEkrani : MonoBehaviour
     {
         bool gizli = AnaMenu.Acik || AyarlarMenusu.Acik || HaritaEkrani.Acik || CizgiRoman.Acik || HataBildirimi.Acik || GorevKartlari.Acik && perdeGucu <= 0f;
         Goster(kok, !gizli);
+        if (hedefSesi && !gizli && Time.unscaledTime - bildirimSesAni > 0.5f) SesCalar.Cal(SesAdi.HedefYeni);
+        hedefSesi = false;
         if (gizli) return;
 
         // FPS yazısı açıkken sağ üstteki sayaçlar onun altında durur; hedef yazısı sayacın altındadır
@@ -494,6 +523,18 @@ public class GorevEkrani : MonoBehaviour
         TamamCiz(serbest);
         SonrakiCiz(serbest);
         DigerleriniCiz(serbest);
+        GostergeTikla(serbest);
+    }
+
+    // Tehlike göstergesi doldukça tık sıklaşır ve incelir
+    void GostergeTikla(bool serbest)
+    {
+        if (!gostergeVar || !serbest || Time.deltaTime <= 0f || gostergeOrani < 0.05f) return;
+        if (System.Array.IndexOf(tikliGostergeler, gostergeAnahtari) < 0) return;
+        float t = Mathf.InverseLerp(0.05f, 1f, gostergeOrani);
+        if (Time.time - sonTik < Mathf.Lerp(tikAraligi.x, tikAraligi.y, t)) return;
+        sonTik = Time.time;
+        SesCalar.Cal(SesAdi.Gosterge, Mathf.Lerp(0.4f, 1f, t), Mathf.Lerp(1f, 1.25f, t));
     }
 
     float ust;

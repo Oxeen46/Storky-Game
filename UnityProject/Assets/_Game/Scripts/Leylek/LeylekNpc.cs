@@ -148,6 +148,18 @@ public class LeylekNpc : Canli
         anim.CrossFadeInFixedTime(klip, gecisSuresi, 0, 0f);
         tekSeferlik = true;
         tekSeferlikBitis = Time.time + Mathf.Max(0.1f, KlipSuresi(klip) - gecisSuresi);
+        HareketSesi(klip);
+    }
+
+    public bool Yuruyor => karisim > 0f;
+
+    // Gaganın ilk kapandığı ve tüye girdiği an (klibin oranı; Oturum 52'de kemikten ölçüldü). Uzun klipte vuruşlar da açılır: perde o oranda iner
+    const float gagaAni = 0.293f, gagaKlibi = 2.5f, tuyAni = 0.22f;
+    void HareketSesi(string klip)
+    {
+        float sure = KlipSuresi(klip);
+        if (klip == "GagaTakirdatma") SesCalar.CalYer(SesAdi.GagaTakirdatma, BasYeri, 28f, 1f, gagaKlibi / sure, sure * gagaAni);
+        else if (klip == "TuyDuzeltme") SesCalar.CalYer(SesAdi.TuyDuzeltme, BasYeri, 16f, 1f, 1f, sure * tuyAni);
     }
 
     // Göz kırpma: kapak katmanı yalnızca kırparken açılır

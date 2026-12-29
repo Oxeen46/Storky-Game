@@ -74,6 +74,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 1
+      sesler: []
   - paneller:
     - ad: Acilis_01
       yer:
@@ -95,6 +96,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: Acilis_02
       yer:
         serializedVersion: 2
@@ -106,6 +108,7 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: Acilis_03
       yer:
         serializedVersion: 2
@@ -117,6 +120,7 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: Acilis_04
       yer:
         serializedVersion: 2
@@ -137,6 +141,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
   - paneller:
     - ad: Acilis_05
       yer:
@@ -158,6 +163,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: Acilis_06
       yer:
         serializedVersion: 2
@@ -178,6 +184,12 @@ MonoBehaviour:
         egim: 8
         yuz: {fileID: 0}
         birlikte: 1
+      sesler:
+      - ad: 121
+        yazi: 0
+        gecikme: 0
+        duzey: 1
+        perde: 1
     - ad: Acilis_07
       yer:
         serializedVersion: 2
@@ -207,6 +219,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: Acilis_08
       yer:
         serializedVersion: 2
@@ -227,6 +240,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
   - paneller:
     - ad: Acilis_09
       yer:
@@ -248,6 +262,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: Acilis_10
       yer:
         serializedVersion: 2
@@ -268,6 +283,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: Acilis_11
       yer:
         serializedVersion: 2
@@ -288,6 +304,7 @@ MonoBehaviour:
         egim: -5
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
   - paneller:
     - ad: Acilis_12
       yer:
@@ -300,6 +317,7 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: Acilis_13
       yer:
         serializedVersion: 2
@@ -320,6 +338,12 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler:
+      - ad: 124
+        yazi: -1
+        gecikme: 0.15
+        duzey: 1
+        perde: 1
     - ad: Acilis_14
       yer:
         serializedVersion: 2
@@ -331,6 +355,7 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: Acilis_15
       yer:
         serializedVersion: 2
@@ -351,6 +376,12 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler:
+      - ad: 15
+        yazi: -1
+        gecikme: 0.2
+        duzey: 1
+        perde: 1
   - paneller:
     - ad: Acilis_Sabah
       yer:
@@ -381,6 +412,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
   - paneller:
     - ad: Acilis_16
       yer:
@@ -402,6 +434,7 @@ MonoBehaviour:
         egim: -5
         yuz: {fileID: 0}
         birlikte: 1
+      sesler: []
     - ad: Acilis_17
       yer:
         serializedVersion: 2
@@ -413,6 +446,7 @@ MonoBehaviour:
       canli: 0
       kayma: {x: 0.03, y: -0.02}
       yazilar: []
+      sesler: []
     - ad: Acilis_18
       yer:
         serializedVersion: 2
@@ -433,6 +467,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: Acilis_19
       yer:
         serializedVersion: 2
@@ -462,6 +497,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
   - paneller:
     - ad: Acilis_20
       yer:
@@ -483,6 +519,12 @@ MonoBehaviour:
         egim: -10
         yuz: {fileID: 0}
         birlikte: 1
+      sesler:
+      - ad: 74
+        yazi: 0
+        gecikme: 0
+        duzey: 1
+        perde: 1
     - ad: Acilis_21
       yer:
         serializedVersion: 2
@@ -503,6 +545,12 @@ MonoBehaviour:
         egim: -4
         yuz: {fileID: 0}
         birlikte: 0
+      sesler:
+      - ad: 127
+        yazi: -1
+        gecikme: 0.15
+        duzey: 1
+        perde: 1
     - ad: Acilis_22
       yer:
         serializedVersion: 2
@@ -523,6 +571,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
   - paneller:
     - ad: Acilis_23
       yer:
@@ -544,6 +593,7 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler: []
     - ad: Acilis_24
       yer:
         serializedVersion: 2
@@ -564,6 +614,12 @@ MonoBehaviour:
         egim: 0
         yuz: {fileID: 0}
         birlikte: 0
+      sesler:
+      - ad: 125
+        yazi: -1
+        gecikme: 0.15
+        duzey: 1
+        perde: 1
     - ad: Oyun
       yer:
         serializedVersion: 2
@@ -575,3 +631,4 @@ MonoBehaviour:
       canli: 1
       kayma: {x: 0, y: -0.02}
       yazilar: []
+      sesler: []

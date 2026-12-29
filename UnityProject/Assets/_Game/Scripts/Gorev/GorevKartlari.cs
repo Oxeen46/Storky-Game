@@ -82,6 +82,7 @@ public class GorevKartlari : MonoBehaviour
     Label sayimYazisi;
     int sayimHedefi, sayimYazilan;
     float sayimAni;
+    int madalyaCesidi = -1;         // sonuç kartındaki madalya (0 bronz, 1 gümüş, 2 altın); yoksa -1
     Vector2 cubukYonu;
     float tekrarSayaci;
 
@@ -135,6 +136,7 @@ public class GorevKartlari : MonoBehaviour
             return;
         }
         OgeleriBul();
+        SesCalar.MenuyeBagla(kok);
         DugmeleriBagla();
 
         isinlar.generateVisualContent += IsinCiz;
@@ -255,7 +257,7 @@ public class GorevKartlari : MonoBehaviour
         soruHayir.text = Metinler.Al(hayir);
         kartSoru.EnableInClassList("kk-kayip", kayip);
 
-        int o = Ac(kartSoru, girdiBeklemesi);
+        int o = Ac(kartSoru, girdiBeklemesi, kayip ? SesAdi.IsaretKayip : SesAdi.Kagit);
         Secenekler(0, (soruEvet, 1), (soruHayir, 0));
         while (o == oturum && secim < 0) yield return null;
         if (o != oturum) yield break;
@@ -397,6 +399,7 @@ public class GorevKartlari : MonoBehaviour
         sayimAni = Time.unscaledTime + gecisSuresi;
         float inis = gecisSuresi + puanSayimSuresi;
         Damgala(sonucMadalya, inis);
+        madalyaCesidi = madalya - 1;
         if (yeniRekor) Damgala(sonucDamga, inis + 0.3f);
         if (madalya > 0 || yeniRekor) KonfetiHazirla(konfetiSayisi * Mathf.Max(1, madalya) / 3, inis + damgaInisi);
         Secenekler(0, (sonucTekrar, 1), (sonucBitti, 0));
@@ -461,9 +464,10 @@ public class GorevKartlari : MonoBehaviour
         yield return null;
     }
 
-    int Ac(VisualElement yeni, float bekleme)
+    int Ac(VisualElement yeni, float bekleme, SesAdi ses = SesAdi.Kagit)
     {
         oturum++;
+        SesCalar.MenuSesi(ses);
         if (!girisBekliyor)
         {
             if (giris == null) giris = FindAnyObjectByType<LeylekGiris>();
@@ -686,7 +690,10 @@ public class GorevKartlari : MonoBehaviour
             (VisualElement oge, float an) = damgalar[i];
             float t = simdi - an;
             if (t < 0f) continue;
-            if (t >= damgaInisi - damgaSesiOnu && t - Time.unscaledDeltaTime < damgaInisi - damgaSesiOnu) SesCalar.Cal(SesAdi.Damga, menu: true);
+            // Madalya kendi sesiyle durur, öteki damgalar kaşe sesiyle
+            bool pul = oge == sonucMadalya && madalyaCesidi >= 0;
+            float sesAni = pul ? damgaInisi : damgaInisi - damgaSesiOnu;
+            if (t >= sesAni && t - Time.unscaledDeltaTime < sesAni) SesCalar.Cal(pul ? SesAdi.Madalya : SesAdi.Damga, menu: true, cesit: pul ? madalyaCesidi : -1);
             float b = 1f + 1.6f * Mathf.Pow(1f - Mathf.Clamp01(t / damgaInisi), 2f);
             oge.style.scale = new Scale(new Vector2(b, b));
             oge.style.opacity = Mathf.Clamp01(t / 0.08f);
@@ -710,6 +717,7 @@ public class GorevKartlari : MonoBehaviour
             {
                 sayimYazilan = deger;
                 sayimYazisi.text = deger.ToString();
+                SesCalar.Cal(SesAdi.PuanSayimi, menu: true);
             }
         }
 
@@ -724,6 +732,7 @@ public class GorevKartlari : MonoBehaviour
         if (simdi >= konfetiAni)
         {
             konfetiAni = float.PositiveInfinity;
+            SesCalar.Cal(SesAdi.Konfeti, menu: true);
             for (int i = 0; i < konfetiAdedi; i++)
             {
                 ref Konfeti k = ref konfetiler[i];

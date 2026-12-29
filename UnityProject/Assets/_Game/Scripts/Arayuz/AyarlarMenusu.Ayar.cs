@@ -69,7 +69,11 @@ public partial class AyarlarMenusu
             izgaralar[i] = new List<VisualElement[]>();
             sekmeSayfalari[i] = kok.Q<ScrollView>("ayar" + bu);
             ayarSolu[i] = sekmeDugmeleri[i] = SolDugme("sekme" + bu, "ayar.sekme." + bu, SekmeyeGir);
-            sekmeDugmeleri[i].RegisterCallback<FocusInEvent>(_ => SekmeGoster(bu));
+            sekmeDugmeleri[i].RegisterCallback<FocusInEvent>(_ =>
+            {
+                if (Acik && sekme != bu) SesCalar.MenuSesi(SesAdi.SekmeDegis);     // gezinme tıkının yerine
+                SekmeGoster(bu);
+            });
         }
         ayarSolu[sayi] = ayarGeri;
 
@@ -152,6 +156,8 @@ public partial class AyarlarMenusu
         var hayir = Ekle(kap, new Button { text = Metinler.Al(yanlis) }, "secenek");
         void Sec(bool deger)
         {
+            // Yalnızca Açık–Kapalı satırlarında: çeşit 1 açılış, 0 kapanış
+            if (dogru == "grafik.acik" && oku() != deger) SesCalar.MenuSesi(SesAdi.AyarAcKapa, cesit: deger ? 1 : 0);
             yaz(deger);
             AyarlariYenile();
         }

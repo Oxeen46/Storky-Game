@@ -83,6 +83,8 @@ public class DalgaTehlikesi : MonoBehaviour
         tepe = Random.Range(b.x, b.y);
         gecen = 0f;
         cizici.enabled = true;
+        // Hızlı uçarken dalga 90 m'den uzakta doğar; uyarı yine de duyulsun
+        SesCalar.CalYer(SesAdi.DalgaYaklasma, p, Mathf.Max(90f, SesCalar.Uzaklik(p) * 2f));
     }
 
     void Ilerlet(float dt, Vector3 yer)
