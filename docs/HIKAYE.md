@@ -1,10 +1,10 @@
 # 🪶 Storky · Hikâye, karakterler ve görevler
 
-> **Onaylı sürüm (Oturum 49, 28 Aralık 2026).** Bölüm 9–21 Oturum 49'da onaylanan görev planıdır ve oyunda kuruludur. Bölüm 1–8 Oturum 21'deki revizyondan kalır; "M" ile başlayan eski görev adları orada geçerse yeni karşılığı bölüm 9'daki listededir.
+> **Onaylı ve oyunda kurulu sürüm.** Kısa özeti: [Storky_Hikaye_ve_Gorevler.pdf](Storky_Hikaye_ve_Gorevler.pdf).
 >
-> **Replikler** burada değil, oyunun metin tablosundadır (`Scripts/Arayuz/Metinler*.cs`); Türkçe asılları ve kare kare akış `Others/Storky-Others/GorevTasarimi/Storky_GorevPlani.pdf`'tedir. Özet kararlar [KARARLAR](KARARLAR.md)'dadır.
+> **Replikler** burada değil, oyunun metin tablosundadır (`Scripts/Arayuz/Metinler*.cs`). Çizgi roman sayfalarının akışı [ANLATIM](ANLATIM.md)'da, özet kararlar [KARARLAR](KARARLAR.md)'dadır.
 
-Orijinal senaryo ve karakterler: Canberk. Dünya, yarı açık dünya düzeni ve teknik görev altyapısı: Safa'nın HIKAYE.md dokümanı. Bu revizyon, orijinal iş yeri komedisini mevcut oyun sistemlerine uyarlamaktadır. İngilizce görev adları korunur; Türkçe replikler senaryo referansıdır ve oyuna aktarılırken aynı tonla İngilizceye çevrilir.
+Orijinal senaryo ve karakterler: Canberk. Dünya, yarı açık dünya düzeni ve görevlerin oynanışa uyarlanması: Safa. Görev adları ve oyundaki bütün metinler İngilizcedir; buradaki Türkçe replikler referanstır.
 
 ## İçindekiler
 
@@ -32,7 +32,7 @@ Storky rakip firmanın kuryesini izleyip deposunu bulur, fabrikaya giren bir ço
 ### 1. Dünyanın kuralları
 
 - Bebekler StorkWorks'ün **Cradle Line** adlı büyülü üretim hattından kundaklı çıkar. Nasıl üretildikleri açıklanmaz.
-- İnsan yetişkinler leylek hikâyesini masal sanır; bebeklerin kasabadaki kliniğin **tüp bebek programıyla** geldiğine inanır. Klinik yalnızca bir kapı, bir tabela ve bir posta kutusudur: başvuruları leylekler alır, bebeği üretip kapıya bırakır. Mayor Rosa kliniğin ruhsatını ne olduğunu bilmeden imzalar. Kimse hamile görünmez (Oturum 49).
+- İnsan yetişkinler leylek hikâyesini masal sanır; bebeklerin kasabadaki kliniğin **tüp bebek programıyla** geldiğine inanır. Klinik yalnızca bir kapı, bir tabela ve bir posta kutusudur: başvuruları leylekler alır, bebeği üretip kapıya bırakır. Kliniğin kâğıtlarını imzalayan Mayor Rosa gerçeği bilir ve sır olarak saklar; halk bilmez. Bu açıkça anlatılmaz, konuşmalardan anlaşılır (Oturum 53). Kimse hamile görünmez (Oturum 49).
 - Çocuklar leyleklere inanır. Timmy, gerçeği kendi gözleriyle gören istisnadır; fabrikaya nasıl ulaştığı açıklanmak zorunda değildir.
 - İnsanlara bebek teslimatı gece yapılır. Kundak evin kapısına bırakılır. Gündüz kuşlarla insanlar konuşabilir; Storky mesleğini "lojistik" diye geçiştirir.
 - Featherby kuşların, Villamar insanların adasıdır. StorkWorks'te leylekler çalışır. Rakip firma **Baby Basket** (orijinalde Bebeksepeti) StorkWorks'ün dağıtım bölgesine girmiştir; ayrı bir harita veya fabrika gerekmez.
@@ -103,10 +103,10 @@ Gece görevi başlatıldığında "That night…" çizgi roman karesi, gece ış
 | **Pip** | Enerjik serçe; mini oyunların kurucusu, altın madalyaların sahibi. Kırmızı şapka. StorkWorks çalışanı değildir. |
 | **Gus, rakip kurye** | Görev 3'te Baby Basket kuryesi; iki yıl işsiz kalmış, kötü patrona düşmüş. Sonra Twisty Canyon'da *Echo Rocks*'ta yeniden karşılaşılır, uçuş okulu açar. |
 | **Dr. Genius, müfettiş** | Genel merkezden gelen denetçi; Görev 9'daki iki turluk sınavı yapar. |
-| **Mayor Rosa** | Villamar belediye başkanı; Görev 10'daki teslimatın alıcısı. |
+| **Mayor Rosa** | Villamar belediye başkanı; leyleklerin sırrını yıllardır saklar. Görev 10'daki teslimatın alıcısı. |
 | **Edna** | Fabrikanın kreş bakıcısı; gözleri çökmüş. Kayıp emzikleri sayar (bölüm 21). |
 
-Gale ve Quill ana hikâyeden çıkarılır. Mevcut modelleri gerekiyorsa rakip kurye, dekoratif NPC veya mini oyun skoru için tekrar kullanılabilir; ayrı entrika hikâyesi yoktur. Pemberton, Doris ve Hector isimleri sırasıyla Simoné, Janice ve Omar ile değiştirilir. Ortak leylek iskeleti korunur.
+Bütün adlı leylekler ortak leylek iskeletini kullanır.
 
 > **✅ Karar (Oturum 21):**
 > - **Ayrı leylek türü yok.** Bütün adlı leylekler Storky'nin gövdesini, iskeletini ve animasyonlarını kullanır. Karakterler aksesuar, tüy rengi ve ses tonuyla ayrılır: Simoné silindir şapka (top hat) ve monokl; Janice kadınsı uzun kızıl saç; Omar baret ve kahverengi tüy. Ayrı tür modellemek işi artırır ve tanınırlığı azaltır.
@@ -132,7 +132,7 @@ Storky işe mecburiyetten başlar; ilk teslimattan sonra terfi istemeye karar ve
 
 ### 6. Çizgi roman sayfaları
 
-Ana görevlerin başlangıç ve bitişleri 1–2 çizgi roman sayfasıyla anlatılır. Kalın çerçeveler, konuşma balonları, ses yazıları ve homurtu sesi kullanılır. Oyuncu tıklayarak ilerler; atlama yalnızca daha önce izlenmiş sahnededir (ANLATIM). Paneller mevcut 3D sahnelerde ortak sabit pozlarla hazırlanır; özel animasyon zorunlu değildir. Timmy'nin bayılması ve kundaklanması panel geçişiyle anlatılır; uçuşta standart kundak görseli kullanılır.
+Ana görevlerin başlangıç ve bitişleri 1–2 çizgi roman sayfasıyla anlatılır. Kalın çerçeveler, konuşma balonları, ses yazıları ve mırıltı sesleri kullanılır. Oyuncu tıklayarak ilerler; atlama yalnızca daha önce izlenmiş sahnededir (ANLATIM). Paneller mevcut 3D sahnelerde ortak sabit pozlarla hazırlanır; özel animasyon zorunlu değildir. Timmy'nin bayılması ve kundaklanması panel geçişiyle anlatılır; uçuşta standart kundak görseli kullanılır.
 
 **➕ Ayrıntı (Oturum 9):**
 - **Görünüş:** Ses yazıları örnekleri: "FLAP!", "ZZZ…", "COCK-A-DOODLE-DOO!", "BANG!".
@@ -145,7 +145,7 @@ NPC yanında etkileşim → karakterlerin birbirine dönmesi → yakın kamera �
 
 **➕ Ayrıntı (Oturum 9):**
 - Konuşma balonu yalnızca çizgi roman sayfalarındadır; oyun içindeki konuşmalar altyazıyla yapılır.
-- Storky etkileşim tuşuna basar; karakter yerinde dönüp Storky'ye bakar, Storky de ona döner; kamera ikisini gösteren yakın bir açıya geçer; ekranın altında konuşanın adı ve altyazı çıkar, gibberish ses duyulur; her basışta sonraki satıra geçilir.
+- Storky etkileşim tuşuna basar; karakter yerinde dönüp Storky'ye bakar, Storky de ona döner; kamera ikisini gösteren yakın bir açıya geçer; ekranın altında konuşanın adı ve altyazı çıkar, konuşanın mırıltısı duyulur; her basışta sonraki satıra geçilir.
 - Konuşma boyunca hareket kontrolü kapalıdır. Uçarken kimse konuşmaz.
 
 ### 8. Yazım kuralları
@@ -173,20 +173,20 @@ NPC yanında etkileşim → karakterlerin birbirine dönmesi → yakın kamera �
 
 ### 9. Görev listesi
 
-Sırayla açılır; aralarda oyuncu gündüz serbesttir. Eski adı parantezdedir.
+Sırayla açılır; aralarda oyuncu gündüz serbesttir. Bazı belgelerde ve dosya adlarında eski kodlar geçer: M1–M2 = Görev 1, M3 = 2, M4 = 3, M5 = 4, M6 = 5, M7 = 6, M8 = 9, M9 = 10.
 
 | No | Görev | Zaman | İş |
 | ---: | --- | --- | --- |
-| 1 | *First Day* (M1 ve M2) | Gündüz | Fabrikaya uç, ekiple tanış, avlu eğitimini bitir. |
-| 2 | *Across the Water* (M3) | Gece | Denizi geç, adres fişindeki üç işarete uyan evi bul, kimseyi uyandırmadan bırak. |
-| 3 | *The Tail* (M4 Chase) | Gündüz takip, gece teslimat | Kuryelerini uzaktan izle, deposunu bul. Seni fark etmesin. |
-| 4 | *Timmy* (M5) | Gündüz fabrika, gece uçuş | Timmy'yi uyanmadan ve patron öğrenmeden evine götür. |
-| 5 | *Hurricane* (M6) | Gece, fırtına | Dev dalgaların arasından geç, karanlık kasabada evi şimşek ışığında bul. |
-| 6 | *Night Shift* (M7) | Gece | The Daisy teknesinden altı kundağı kendi adreslerine dağıt. Sonra bir VIP var: evi bölgede ara. |
-| 7 | *Wrong Address* (yeni) | Gece | Altı kapıda altı yanlış kundak: kimse uyanmadan zincirleme değiştir. Aynı anda yalnızca birini taşıyabilirsin. |
-| 8 | *Baby Boom* (yeni) | Gündüz | Paraşütle süzülen kundakları denize ulaşmadan yakala. |
-| 9 | *Dr. Genius* (M8) | Gündüz | İki tur uç, doğru cevabın yazdığı halkadan geç. |
-| 10 | *The Big Delivery* (M9) | Gece, şafak, son | Gidip gelen avcı teknelerinin ışıkları arasından geç, şafaktan önce başkanın kapısına var. |
+| 1 | *First Day* | Gündüz | Fabrikaya uç, ekiple tanış, avlu eğitimini bitir. |
+| 2 | *Across the Water* | Gece | Denizi geç, adres fişindeki üç işarete uyan evi bul, kimseyi uyandırmadan bırak. |
+| 3 | *The Tail* | Akşam takip, gece teslimat | Kuryelerini uzaktan izle, deposunu bul. Seni fark etmesin. |
+| 4 | *Timmy* | Gündüz fabrika, gece uçuş | Timmy'yi uyanmadan ve patron öğrenmeden evine götür. |
+| 5 | *Hurricane* | Gece, fırtına | Dev dalgaların arasından geç, karanlık kasabada evi şimşek ışığında bul. |
+| 6 | *Night Shift* | Gece | The Daisy teknesinden altı kundağı kendi adreslerine dağıt. Sonra bir VIP var: evi bölgede ara. |
+| 7 | *Wrong Address* | Gece | Altı kapıda altı yanlış kundak: kimse uyanmadan zincirleme değiştir. Aynı anda yalnızca birini taşıyabilirsin. |
+| 8 | *Baby Boom* | Gündüz | Paraşütle süzülen kundakları denize ulaşmadan yakala. |
+| 9 | *Dr. Genius* | Gündüz | İki tur uç, doğru cevabın yazdığı halkadan geç. |
+| 10 | *The Big Delivery* | Gece, şafak, son | Gidip gelen avcı teknelerinin ışıkları arasından geç, şafaktan önce başkanın kapısına var. |
 
 ### 10. Açılış · *Bedtime Story*
 
@@ -297,7 +297,7 @@ Merkezin müfettişi kuryeleri sınıyor: uçarken hesap yapacaksın.
 
 - **Birinci tur:** Kuleden kalk, 6 soruluk daireyi çiz, kuleye geri kon.
 - **İkinci tur:** Konduğun an halkalar yenilenir, süre kesilmez. 6 soru daha, biraz daha zor.
-- **Soru nerede:** Ekranın alt ortasında büyük kutu, süre hemen üstünde. Cevaplar bugünkünden uzaktan görünür: 280 metre.
+- **Soru nerede:** Ekranın alt ortasında büyük kutu, süre hemen üstünde. Cevaplar 280 metreden görünür.
 - **Süre:** iki tur için toplam 4 dakika.
 - **Yanlış cevap:** Süre eklemez, ceza vermez; yalnızca doğru sayılmaz.
 - **Bitiş sözü:** Doğru sayısına göre değişir (8, 9, 10, 11 ve 12 için ayrı).
