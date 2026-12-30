@@ -4,7 +4,7 @@
 
 ### Küçük bir leylek. Büyük bir terfi yarışı.
 
-![Aşama](https://img.shields.io/badge/Aşama-Dünya%20ve%20uçuş%20hazır-f59e0b?style=flat-square)
+![Aşama](https://img.shields.io/badge/Aşama-Görevler%20ve%20sesler%20tamam-22c55e?style=flat-square)
 ![Windows PC](https://img.shields.io/badge/Hedef-Windows%20PC-38bdf8?style=flat-square)
 ![Unity](https://img.shields.io/badge/Unity-6000.3.27f1-a78bfa?style=flat-square)
 
@@ -33,6 +33,8 @@
 - **Uçmak bir denge işi.** Burnunu indir hızlan, kaldır yüksel. Kanat çırpmak ve hızlanmak stamina harcar, termikler seni bedavaya yukarı taşır.
 - **Yaklaşık 10 × 6 km açık dünya.** Kuşların yaşadığı Featherby, insanların yaşadığı Villamar, dört keşif adası ve denizde konacak onlarca kayalık.
 - **Sudan başka her sabit yüzeye konabilirsin.** Çatıya, kayalığa, iskeleye... Hızlı gelirsen kapaklanırsın.
+- **Baştan sona bir hikâye.** 10 ana görev, 16 yan görev ve yan görev sayına göre değişen 4 son. Aralar çizgi roman sayfalarıyla anlatılır.
+- **Keşfedecek çok şey.** Her keşif adasında bir mini oyun, dünyaya dağılmış 40 kayıp emzik.
 - **Girilebilen mekânlar.** Storky'nin evi ve bebek fabrikası.
 
 ## Kontroller
@@ -41,11 +43,13 @@
 | --- | --- | --- |
 | Yürüme, havada yön | Sol çubuk | W A S D |
 | Kamera | Sağ çubuk | Fare |
-| Zıplama, kalkış, kanat çırpma | A | Sol tık |
-| Koşma, havada hızlanma | RT | Sol Shift |
+| Zıplama, kalkış, kanat çırpma | A | Space |
+| Yerde koşma | RT | Sol Shift |
+| Havada hızlanma | RT | Sol tık |
 | Fren ve konma | LT | Sağ tık |
 | Yana yatma (Air Roll) | LB / RB | Q / E |
 | Etkileşim | X | F |
+| Harita | Select | F3 |
 | Menü | Start | Esc |
 
 Gamepad önerilir. PlayStation ve Nintendo kolları da tanınır; tuşlar ayarlardan değiştirilebilir.
@@ -56,8 +60,8 @@ Gamepad önerilir. PlayStation ve Nintendo kolları da tanınır; tuşlar ayarla
 - [x] Ana adalar ve keşif adaları
 - [x] Ana menü, ayarlar, harita, iki iç mekân
 - [x] Yaşayan dünya: kuşlar, insanlar, karakterler
-- [ ] Ses ve müzik
-- [ ] Görevler ve hikâye
+- [x] Ses ve müzik
+- [x] Görevler ve hikâye
 - [ ] Son rötuşlar
 
 Ayrıntılı durum: [docs/DURUM.md](docs/DURUM.md)
