@@ -162,6 +162,6 @@ Bu repoya giren her ajan önce [AGENTS.md](AGENTS.md)'yi okur: ortak kurallar ve
 
 </details>
 
-## Emeği geçenler ve lisans
+## Kaynaklar ve lisans
 
-Storky, dört kişilik bir ekibin dönem projesidir. Kullanılan dış kaynaklar ve yapay zekâ araçları [CREDITS.md](CREDITS.md)'de, kullanım koşulları [LICENSE](LICENSE)'tadır; bütün hakları saklıdır.
+Kullanılan dış kaynaklar ve yapay zekâ araçları [CREDITS.md](CREDITS.md)'de, kullanım koşulları [LICENSE](LICENSE)'tadır; bütün hakları saklıdır.

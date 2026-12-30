@@ -6,7 +6,7 @@ Bu dosya repoya giren her ajanın ilk okuduğu yerdir. Önce aşağıdaki kurall
 
 ## Kurallar
 
-- Kaynak sırası: Safa'nın son talimatı, sonra [docs/KARARLAR.md](docs/KARARLAR.md) (ne ve neden), sonra alanının belgesi (HIKAYE, TEKNIK, MODEL_STANDARDI, KARAKTERLER, YERLESTIRME), en son [docs/Storky_GDD.pdf](docs/Storky_GDD.pdf) (ilk tanıtım, hikâyesi eski). [docs/DURUM.md](docs/DURUM.md) içindeki "Alınacak kararlar" karar değildir. Çelişki görürsen uygulamadan önce yaz.
+- Kaynak sırası: Safa'nın son talimatı, sonra [docs/KARARLAR.md](docs/KARARLAR.md) (ne ve neden), sonra alanının belgesi (HIKAYE, TEKNIK, MODEL_STANDARDI, KARAKTERLER, YERLESTIRME), en son [docs/Storky_GDD.pdf](docs/Storky_GDD.pdf) (kısa genel tanıtım, 30 Aralık 2026; "(eski)" adlı sürüm kullanılmaz). [docs/DURUM.md](docs/DURUM.md) içindeki "Alınacak kararlar" karar değildir. Çelişki görürsen uygulamadan önce yaz.
 - Yalnızca sana verilen işi yap. Sana verilen klasör ve dosyalar dışında hiçbir şeyi değiştirme, silme veya "düzeltme". Fark ettiğin başka sorunları yalnızca raporla.
 - `_Legacy/` klasörünü okuma ve referans alma.
 - Alt ajanlar git komutu çalıştırmaz; commit'i yalnızca ana ajan atar.

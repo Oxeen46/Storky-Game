@@ -7,7 +7,7 @@ Oyunun bundan sonrasını etkileyen onaylı kararlar: **ne** ve gerekiyorsa **ne
 2. Safa'nın geri bildirimleri, en yenisi en üstte: Build 6, Oturum 50, Build 5 (`Others/Storky-Others/GERİ BİLDİRİMLER/Safa'nın Geri Bildirimleri`). Safa'nın isteyip oyuna giren değişiklik onaylı karardır; ayrıca onay beklemez.
 3. Bu dosya.
 4. Alanının belgesi: [HIKAYE](HIKAYE.md), [TEKNIK](TEKNIK.md), [MODEL_STANDARDI](MODEL_STANDARDI.md), [KARAKTERLER](KARAKTERLER.md), [YERLESTIRME](YERLESTIRME.md).
-5. [GDD](Storky_GDD.pdf): ilk tanıtım, hikâyesi eski.
+5. [GDD](Storky_GDD.pdf): kısa genel tanıtım, 30 Aralık 2026; "(eski)" adlı sürüm kullanılmaz.
 
 Henüz alınmamış kararlar [DURUM](DURUM.md) "Alınacak kararlar"dadır ve karar değildir. Yukarıdaki sıra çözmüyorsa çelişki Safa'ya sorulur.
 
