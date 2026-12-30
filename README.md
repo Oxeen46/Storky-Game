@@ -8,7 +8,7 @@
 ![Windows PC](https://img.shields.io/badge/Hedef-Windows%20PC-38bdf8?style=flat-square)
 ![Unity](https://img.shields.io/badge/Unity-6000.3.27f1-a78bfa?style=flat-square)
 
-<img width="1280" alt="Storky kapak görseli" src="https://github.com/user-attachments/assets/8a022a4e-3405-4034-9600-f150240b5e19" />
+<img width="1280" alt="Storky kapak görseli" src="docs/Gorseller/Kapak.jpg" />
 
 </div>
 
